@@ -60,7 +60,7 @@ class Session:
     def run(self):
         L, i0 = self.L, self.i0
         step = L["steps"][i0]
-        off = 2 if self.lid == "sit" else 0
+        off = 0  # 2.19.0 no longer prepends the first-run steps to "sit" (2.18 needed 2)
         extras = ["--es", "lesson", self.lid, "--ei", "step", str(i0 + off)]
         script = None
         if step["kind"] in INTERACTIVE:

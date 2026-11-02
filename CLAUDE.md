@@ -2823,7 +2823,12 @@ merged. The audit is docs/QA-2026-11-02-courses.md; its harness scripts/qa-audit
 - UI: the daily workout's three tiles stack as rows where a tile would be under 100 dp x the font scale (the cover screen at
   1.5), a one-word name shrinks instead of breaking, the art draws at font scale 1. Learn's header counts placement's skips:
   "0 of 64 lessons, 6 skipped" (was "0 of 64" on the 70-lesson road), CoursePath.progressLine, CoursePathTest.
-- Tests: 2103 JVM, all green but PopPrivateTest (keyless worktree). Lint 0 errors.
-- B-05, B-06 rendered 2026-11-02 for Rory, Claire and Sienna with the local Chatterbox course pipeline (tts-bakeoff/voices
-  course_render.py, rows in elevenlabs/course/coach_extra.json; all 9 picked takes WER 0). Liam's ac35d6394729a54a is still
-  missing (ElevenLabs credits): the pup's recording plays for that line.
+- Tests: 2104 JVM, all green but PopPrivateTest (keyless worktree). Lint 0 errors.
+- B-06 rendered 2026-11-02 for Rory, Claire and Sienna with the local Chatterbox course pipeline (tts-bakeoff/voices
+  course_render.py, rows in elevenlabs/course/coach_extra.json; picked takes WER 0). B-05 ("Listen to both hands together.",
+  ac35d6394729a54a) is not a gap: the kids' Hall uses the same words, so it is a kid line and CoachRulesTest forbids coach
+  audio for it; the normal voice says it. Give the grown-up course its own wording if it should be narrated.
+- Early keys (re-test, t2-touch step 3): a right key up to EARLY_RIGHT_MS (600) ahead of its group now counts; before, a
+  key over 200 ms early was dropped and the lesson waited for a note already played. Wrong keys keep the 200 ms window.
+- Re-test of all 70 Road lessons on the fixed build: 155 of 155 scripted steps passed (after the two fixes below), 0 wrong flags on 50 Perform steps,
+  62 of 62 Listen steps sounded. The first pass missed 2: the early-key bug above and a harness offset ("sit", walk.py and passcount.py).

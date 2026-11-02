@@ -20,7 +20,7 @@ for l in LESSONS:
         p = os.path.join(walk.WALK, f"{lid}-{i}.log")
         if not os.path.exists(p): continue
         L = open(p, encoding="utf8").read().splitlines()
-        k = i + 1 + (2 if lid == "sit" else 0)
+        k = i + 1  # 2.19.0: "sit" no longer has the first-run steps in front (2.18 added 2)
         ended = [x for x in L if re.search(r"lesson %s step %d ended" % (re.escape(lid), k), x)]
         ok = any("passed=true" in x for x in ended)
         tot["steps"] += 1; row[1] += 1
