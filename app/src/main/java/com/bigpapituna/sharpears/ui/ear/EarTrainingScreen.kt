@@ -96,14 +96,17 @@ fun EarTrainingScreen(
         })
     }
     val now = mode
-    BackHandler { voice.stop(); if (now is Mode.Hub) onBack() else mode = Mode.Hub }
+    // 2.18.3: a game or the workout opened from Learn's Ear training tab ([EarHub], so [start] is set) goes back to the tab,
+    // which is the hub, rather than to a second hub over it.
+    fun toHub() { voice.stop(); if (start != null) onBack() else mode = Mode.Hub }
+    BackHandler { if (now is Mode.Hub) { voice.stop(); onBack() } else toHub() }
     when (now) {
         Mode.Hub -> Hub(store, onBack, onGame = { k, l -> mode = Mode.Game(k, l, 0) }, onWorkout = { mode = Mode.Daily(Workout.plan(store, EarStore.today())) })
         is Mode.Game -> androidx.compose.runtime.key(now) {
-            GameRun(now.kind, now.level, env, store, onExit = { voice.stop(); mode = Mode.Hub },
+            GameRun(now.kind, now.level, env, store, onExit = ::toHub,
                 onAgain = { voice.stop(); mode = now.copy(session = now.session + 1) })
         }
-        is Mode.Daily -> WorkoutRun(now.plan, env, store, onExit = { voice.stop(); mode = Mode.Hub })
+        is Mode.Daily -> WorkoutRun(now.plan, env, store, onExit = ::toHub)
     }
 }
 
@@ -150,7 +153,7 @@ private fun GameRun(kind: EarKind, level: Int, env: EarEnv, store: EarStore, onE
  * button plays the level it shows straight away.
  */
 @Composable
-private fun Hub(store: EarStore, onBack: () -> Unit, onGame: (EarKind, Int) -> Unit, onWorkout: () -> Unit) {
+private fun Hub(store: EarStore, onBack: (() -> Unit)?, onGame: (EarKind, Int) -> Unit, onWorkout: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val v = store.version.intValue
     val today = EarStore.today()
@@ -163,7 +166,8 @@ private fun Hub(store: EarStore, onBack: () -> Unit, onGame: (EarKind, Int) -> U
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 4.dp, bottom = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 960.dp).fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // In Learn's tab ([EarHub]) the tab row says Ear training: no Back, no title.
+            if (onBack != null) Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back") }
                 Text("Ear training", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 4.dp).semantics { heading() })
             }
@@ -183,6 +187,13 @@ private fun Hub(store: EarStore, onBack: () -> Unit, onGame: (EarKind, Int) -> U
             onPlay = { l -> levels[kind] = l; sheet = null; onGame(kind, l) }, onDismiss = { sheet = null }) { EarArt(kind, big = true) }
     }
 }
+
+/**
+ * 2.18.3: the hub as Learn's Ear training tab draws it: the workout and the games, no Back and no title. A game or the workout
+ * opens through [onGame] and [onWorkout] (MainActivity pushes Screen.EarTraining with an [EarStart]; its end comes back here).
+ */
+@Composable
+fun EarHub(store: EarStore, onGame: (EarKind, Int) -> Unit, onWorkout: () -> Unit) = Hub(store, null, onGame, onWorkout)
 
 /** The daily workout: the one raised panel, in the pup's colours, with the streak and the three games of the plan. */
 @Composable
