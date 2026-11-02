@@ -2786,3 +2786,44 @@ Roy: "a delay in audio, where some keys are not being played when it's asking me
   the pup's recordings (the PLAY instruction 10.4 s vs 4.6 s), the step's feedback after the coach's step-passed line.
 - Not reproduced: demo notes not sounding. Listen steps (fingers-right 9/9, lh-pop 22/22) and Rondo in Listen (97 notes): every
   note started, no `did not sound`, no frame over 100 ms. Piano samples are 2 s long, so notes held longer fade out early.
+
+## 2.19.0 QA fix round
+2026-11-02, branch `qa-merge` (main + praise bags + Learn tabs + 2.18.3 audio QA + the audit), versionCode 39, not pushed or
+merged. The audit is docs/QA-2026-11-02-courses.md; its harness scripts/qa-audit (now `QA_OUT=<dir>` keeps a re-run's logs apart;
+`b01.py`, `b02.py`, `pace.py`, `hold_check.py`, `passcount.py`, `after_all.sh` added). Emulators: 5562 (Fold_QA_GU), 5566 (cover).
+- B-01: PerformScore graded a group on its first key and Transport called the chord's other keys WRONG (a perfect two-hand run
+  said "You missed F twice"; a Ramp logged 17 phantom wrong keys a pass). `PerformScore.covers`: a key of a group already graded,
+  inside its ok window, is CORRECT and counts nothing more. PerformTest. Before: 804 WRONG flags over the walk's Perform and Ramp steps; the 26 B-01 steps re-run: 0.
+- B-02: `assets.list("voice")` came back short (596 of 3,975) in some launches and the lines it missed went to the phone's TTS
+  for the rest of the process. engine/voice/AssetIndex: the listing, then an open of the file for a name it lacks (cached);
+  Voice's recordings and the coach's course folders use it (`voice: the listing missed <key>; found on disk`). AssetIndexTest.
+  80 launches: the listing was short in 4, 0 lines in the phone's voice (before: 13 of 307 launches).
+- Coach reactions mid-try (afterdark): 977c7e4a dropped them while the mic listens on the speaker. Now CoachHold keeps the most
+  relevant one (rank: hard > mistake = recovery > run and the rest > nudge; a newer one of the same rank or higher replaces it;
+  stale after 8 s) and says it when the player has been quiet 1.5 s (Extras.heard from CheerFeed on every key) or in place of
+  the line a step's end or a failed try gets (`coach: <id> held for a pause`, `said at a pause, held N ms`, `said for
+  step_passed`). The line said at a pause makes the mic deaf for its length, so keys played in its first seconds are lost (the
+  trade Roy asked for). Headphones, MIDI and `--es midi`: as before. CoachRulesTest aReactionMidTryIsHeldForThePauseAndExpires.
+- Pacing: no coach START line before a step's words (the coach narrates them anyway); at a step's end a clean pass gives the
+  moment to the coach's line ("Clean." stays on the bar, unsaid), a pass with something to say keeps the pup's feedback, said
+  right after the chime, and the coach takes no step-passed line. Liam's longer narration itself is unchanged (content).
+  Coach on (male_us), 6 steps: step open to its words 5.2-7.8 s before, 4-7 ms after; step open to play 14-19.5 s before,
+  8.5-11.4 s after; step end to the feedback 5.9-6.4 s before, 0.4 s after.
+- Long notes: assets/samples-long (scripts/extend_samples.py: each 2 s sample's sustain looped pitch-synchronously to 8 s, the
+  decay slowed to 2-6 dB/s, mono, 706 KB decoded, under SoundPool's 1 MB). The 2 s set loads first as before (2.2 s); the 8 s set
+  decodes about 5 times slower, so it loads behind and StageSound swaps it in (`sampler: 23 long samples in`, about 16 s after a
+  cold start on the emulator). noteOff fades over 90 ms (StageSound.RELEASE_MS) before the stop. APK contents +1.2 MB.
+- B-03: the phone's TTS engine starts 1.5 s after launch when the model will not say the run-time lines. B-04: the spoken
+  feedback names a C by place ("the C below middle C"), FeedbackTest. B-07: one silent prepare warms the clip decoder; clip
+  starts now log `clip: <asset> started, prepared in N ms` and `clip: <asset> end` (80 launches: median 77 ms, max 183 ms,
+  none over 500; before 18 of 614 over 500, worst 1,027). B-08: a failed rhythm round counts notes right on the beat ("0 of 6
+  ..., 6 close"), RhythmTest. B-09: a pass with misses is titled "Passed". B-10: `--es midi` reaches sight levels 1 and 2 (the
+  Debug routes notes above). QaFixWiringTest pins the wiring.
+- B-05, B-06: no audio made; docs/QA-2026-11-02-missing-lines.md lists the keys, files, folders and words per voice.
+- UI: the daily workout's three tiles stack as rows where a tile would be under 100 dp x the font scale (the cover screen at
+  1.5), a one-word name shrinks instead of breaking, the art draws at font scale 1. Learn's header counts placement's skips:
+  "0 of 64 lessons, 6 skipped" (was "0 of 64" on the 70-lesson road), CoursePath.progressLine, CoursePathTest.
+- Tests: 2103 JVM, all green but PopPrivateTest (keyless worktree). Lint 0 errors.
+- B-05, B-06 rendered 2026-11-02 for Rory, Claire and Sienna with the local Chatterbox course pipeline (tts-bakeoff/voices
+  course_render.py, rows in elevenlabs/course/coach_extra.json; all 9 picked takes WER 0). Liam's ac35d6394729a54a is still
+  missing (ElevenLabs credits): the pup's recording plays for that line.

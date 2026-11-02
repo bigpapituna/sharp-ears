@@ -38,3 +38,10 @@ if __name__ == "__main__":
     if a == "coach": plant_coach("progress", sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "w")
     if a == "clear": clear_coach("progress")
     if a == "kids": add_profiles()
+def mic_off(profile_file="progress"):
+    """2.19.0: the walk plays by the pretend MIDI keyboard; a tap that landed on the mic switch turned it on for every later step."""
+    adb("shell", "am", "force-stop", PKG)
+    xml = run_as_read(f"shared_prefs/{profile_file}.xml")
+    xml = re.sub(r'\s*<boolean\s+name="micDefault"[^>]*/>', "", xml)
+    run_as_write(f"shared_prefs/{profile_file}.xml", xml.replace("</map>", '    <boolean name="micDefault" value="false" />\n</map>'))
+if __name__ == "__main__" and sys.argv[1] == "micoff": clear_coach("progress"); mic_off()
