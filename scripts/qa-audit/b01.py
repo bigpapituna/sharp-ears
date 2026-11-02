@@ -13,7 +13,10 @@ def count(lines):
 rows = []
 for lid, i in STEPS:
     if sys.argv[1:] and lid not in sys.argv[1:]: continue
-    s = walk.Session(lid, i); r = s.run(); w, rep, said = count(s.lines)
+    try:
+        s = walk.Session(lid, i); r = s.run(); w, rep, said = count(s.lines)
+    except Exception as e:
+        rows.append((lid, i, "?", f"adb failed {e!r}"[:60], 0, "", "")); continue
     rows.append((lid, i, lesson(lid)["steps"][i]["kind"], r, w, rep[-1] if rep else "", said[-1] if said else ""))
     print(rows[-1], flush=True)
 P = 8000

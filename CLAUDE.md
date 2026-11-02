@@ -35,6 +35,10 @@ PupDebug, SkinDemo, WorldDemo) never see them. DebugRoutesWiringTest fails if a 
 - BuildConfig holds `DEBUG_ROUTE_KEY_SHA256` (the key's SHA-256), never the key. To try a keyed build without touching
   secrets.properties: `.\gradlew.bat installDebug -PdebugRouteKey=test123`, then `--es dk test123` (the property is read
   before the file); install again without it to go back to keyless.
+- 2.19.0 notes (QA 2026-11-02, B-10): `--es screen sight --ei level 1|2 --es midi "<script>"` now reaches the falling-note
+  pieces too (before, only `--es inject`); `--es screen practice --es tab arpeggios` opens the Arpeggios view in the Full layout
+  only: the Simple layout has no arpeggios, so it shows Scales (by design). `--es midi` is a pretend MIDI keyboard, so the coach
+  behaves as with MIDI (lines play at once); to see the mic rules (the held reaction) use `--es inject synth:...` with the mic on.
 
 ## Rules
 - Stdlib and platform APIs first. New dependency only if PLAN.md names it.
