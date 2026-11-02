@@ -129,7 +129,8 @@ All six teams' work merged and wired (Theory last). Emulator only (emulator-5556
 - Onboarding (ui/onboarding): first run only; anyone with XP after catchUp() counts as onboarded. Ends in the suggested lesson.
 - Practice tab (Team C, data/PracticeStore.kt "practice"): scales, arpeggios, warm-ups open in the full player, wait mode,
   at the exercise tempo (id "practice-" + title.hashCode()); metronome; tuner (needs the mic).
-- Learn: the course path (70 lessons, 10 levels, Team F) with three rows above it: Theory (Team A, TheoryCard, one
+- Learn: (2.18.3: four tabs, Road | Theory | Ear training | Sight reading, see "2.18.3 Learn tabs" below; before it:) the
+  course path (70 lessons, 10 levels, Team F) with three rows above it: Theory (Team A, TheoryCard, one
   TheoryStore "theory" in MainActivity shared with Screen.Theory/TheoryScreen; lessons record TheoryLesson, units
   TheoryUnit, a lesson's seconds count as practice), Ear training (Team D, Screen.EarTraining, data/EarStore.kt "ear")
   and Sight-read. The theory stage panel is sized by the lesson's scenes (Explainer stageRatio), centred on tall phones.
@@ -2732,3 +2733,34 @@ Roy: "a lot of the audio seems repetitive in terms of the praise it's giving."
 - Fix: `engine/praise/PraiseBags` (Android-free): one bag per moment, every line before any repeats, a new round keeps the last third of the pool (at least one line) off its opening, history persisted per profile (`Prefs.praiseStore`, "praise.<bag>" keys, no `version` bump, so it can be drawn while composing; `Praise.bags` is bound in MainActivity when a profile opens). Used by CheerCoach (bag per trigger family; a focus pop's minutes line goes first while unheard), CoachBrain (bag per bank and woman/man variant; CoachHost hands it `Praise.bags`), the cheer bar titles (`Praise.title()`, `rememberCheerTitle(key)` in ui/Celebrate.kt; LessonScreen, the quiz, both games, both ear trainers, sight reading) and a kid's recap title and line (RunRecap, one bag per star count). The old "never one of the last six" rule is now "never one of the last third of the pool".
 - Frequency needed no change: 30 x 200 correct notes gave 3.0 pops per 100 notes at Often (1.5 grown-up, 2.0 kid at Less), the 15 s / 12 s wait and the minute cap already hold. Thin pools are content gaps, not recorded or written here: the coach's focus5/10/15/20/30 (2 lines each, 1 for a man/woman at focus20 plus 1 for anyone), run5/run10/run20/run40 (3), stars2 (3), hard (4), streak (4), and the kid recap titles/lines (3 per star), CHEER_TITLES (6), the kid's step line (1: "You did it! On to the next one."), the grown-up step feedback ("Clean."), HIGH_FIVE (1).
 - Tests: PraiseBagsTest, the sims (they assert no immediate repeat), CheerRulesTest and CoachRulesTest updated. PopPrivateTest fails in a worktree with no secrets.properties (PRIVATE_BUILD false), same on main without it.
+
+## 2.18.3 Learn tabs and the open gate
+Branch `qa-tabs` (2026-11-02, from main b0c9bcd3; version not bumped). Emulator Fold_API37 on 5566 only.
+- Learn tabs (Roy: "easier tabs where you could press different learning modes, such as theory, ear training, sight read, and
+  also the current main learning road"). engine/nav/LearnTabs.kt (pure): Road | Theory | Ear training | Sight reading, Road the
+  default. Who sees them is the old side rows' rule, moved: `(!kid || reader) && Simple.learnSideRows(layout)` (Simple's "Show
+  more" widens it); otherwise the road alone and no tab row. ui/LearnScreen.kt: a fixed header ("Learn", the road's count, the
+  pup), then `LearnTabRow` (one segmented pill, the chosen tab in the accent; a two-word label breaks at its space and shrinks
+  with TextAutoSize before a word breaks, so all four stay visible on the cover screen at font scale 1.5), then the tab
+  (AnimatedContent). Road is the old path (`Road`, with the Chords section pinned and LayoutMore). Theory draws
+  `TheoryHome` (TheoryPath without Back or title), Ear training `EarHub` (the hub without Back or title), Sight reading
+  `SightHome` (ui/SightReadScreen.kt: each open level, SightLevels.open, with its best). A lesson, game, workout or level opens
+  as before as its own screen (`Screen.Theory(back, lesson)` with TheoryScreen `startLesson`, `Screen.EarTraining(back,
+  EarStart)`, `Screen.SightRead(back, n)`), and leaving it returns to the tab (TheoryScreen `toPath` and EarTrainingScreen
+  `toHub` call onBack when started from a tab). TheoryCard and SideRow are gone.
+- The tab is kept per profile: `Prefs.learnTab` (key "learnTab", wire name). Logcat `learn: open on tab <wire> (<tabs>)`,
+  `learn: tab <wire>`, `learn: sight level <n> opened`. Debug: `--es screen learn --es tab road|theory|ear|sight` (saved as the
+  profile's tab once, `learnTabStart`). The old `--es screen theory|ear|sight` routes still open the full screens.
+- Kids: a little kid has the map home (no Learn); a big kid in Simple has the road with "Show more" as before, in Full all four.
+- Parent gate (Roy: "I'd rather that be fairly open for now"): ui/family/ParentGate.kt `ParentGate` shows `OneTapConfirm`
+  ("Grown-ups only", the pup, "I'm a grown-up", "Not now"), marked `// ponytail: one-tap gate for Roy's testing; restore
+  HoldThePup + SumPad before kids get the app`. HoldThePup, SumPad (`@Suppress("unused")`), ParentGateController, its two
+  minutes, Lock now, the lockout and every caller are unchanged. Show Mum's light gate (KidBriefCard) still holds the pup.
+- Tests: LearnTabsTest, LearnTabsWiringTest (tabs wired, back to the tab, the one-tap gate with the hold and sum kept);
+  LayoutWiringTest and DepthWiringTest re-pinned. 2081 JVM, all green but PopPrivateTest (keyless worktree, as before). Lint 0
+  errors, 33 warnings.
+- Emulator: screenshots app/build/screens/qa-tabs-*.png (not committed): every tab on the inner and cover screens, the cover at
+  font scale 1.5, opening and leaving a theory lesson, an ear game and a sight level, Leo (big kid) in Simple and Full, Mia
+  (little kid) on her map, the gate, its pass (Settings with Lock now) and Not now.
+- Open: the Ear hub's own workout tiles wrap mid-word ("Progressi/ons") and clip their art on the cover screen at font scale
+  1.5 (the hub, unchanged by this branch).

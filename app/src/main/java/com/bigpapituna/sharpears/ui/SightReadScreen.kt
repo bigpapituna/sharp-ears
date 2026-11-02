@@ -1,7 +1,14 @@
 package com.bigpapituna.sharpears.ui
 
 import android.util.Log
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.Role
+import com.bigpapituna.sharpears.ui.motion.pressScale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -152,5 +159,35 @@ fun SightReadScreen(deps: LessonDeps, startLevel: Int = 1, inject: String? = nul
             if (onDrillDone != null) onDrillDone(sc) else seed = System.nanoTime()
         }
     }
+    }
+}
+
+/**
+ * 2.18.3: Learn's Sight reading tab. What sight-reading is, then each level this person has ([levels], SightLevels.open) as a row:
+ * its name, what it reads, and the best so far ([best]). A tap opens the drill at that level ([onOpen]: Screen.SightRead, which
+ * still has the level chips; Back returns to this tab).
+ */
+@Composable
+fun SightHome(levels: List<SightLevel>, best: (SightLevel) -> String?, onOpen: (Int) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PupSays(Pose.GET_READY, "Music you have never seen, read as it comes. Pick a level.", Modifier.padding(bottom = 4.dp), size = 56.dp)
+            levels.forEach { lv ->
+                val b = best(lv)
+                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).pressScale().clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerHigh)
+                    .clickable(role = Role.Button, onClickLabel = "Start ${lv.chip}") { Log.d(TAG, "learn: sight level ${lv.n} opened"); onOpen(lv.n) }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (lv.staff) "${lv.chip}: ${lv.title}" else lv.chip, style = MaterialTheme.typography.titleMedium)
+                        Text(lv.line, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                        b?.let { Text("Best $it", style = Numeric.merge(MaterialTheme.typography.labelLarge), color = c.primary, modifier = Modifier.padding(top = 2.dp)) }
+                    }
+                    Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = null, tint = c.primary, modifier = Modifier.size(24.dp))
+                }
+            }
+        }
     }
 }

@@ -251,6 +251,11 @@ class Prefs(context: Context, val profileId: String) {
             ?: if (p.contains("simpleMode")) com.bigpapituna.sharpears.engine.nav.Layout.fromSimpleMode(p.getBoolean("simpleMode", false)) else null
         set(v) = edit { remove("simpleMode"); if (v == null) remove("layout") else putString("layout", v.wire) }
 
+    /** 2.18.3: the Learn tab this person had open last (engine/nav/LearnTabs.kt, its wire name); null opens the road. */
+    var learnTab: com.bigpapituna.sharpears.engine.nav.LearnTabs.Tab?
+        get() = com.bigpapituna.sharpears.engine.nav.LearnTabs.parse(p.getString("learnTab", null))
+        set(v) = edit { if (v == null) remove("learnTab") else putString("learnTab", v.wire) }
+
     /** The 2.7 tour (engine/nav/Welcome.kt) was walked or skipped by this profile: it never shows again. */
     var tourDone: Boolean
         get() = p.getBoolean("tourDone", false)
