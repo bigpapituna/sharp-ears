@@ -113,7 +113,8 @@ fun SightReadScreen(deps: LessonDeps, startLevel: Int = 1, inject: String? = nul
                         key(level, seed) {
                             PlayerScreen(piece!!.exercise.toSong("sight-$level-$seed", "Sight-read"), null, deps.sampler, deps.midi, deps.mic, deps.voice, prefs,
                                 deps.ready, 0.0, false,
-                                PlayerStart(Mode.WAIT, piece.exercise.practice, mic = deps.prefs.micDefault && deps.mic.hasPermission(), inject = inject),
+                                PlayerStart(Mode.WAIT, piece.exercise.practice, mic = deps.prefs.micDefault && deps.mic.hasPermission(), inject = inject,
+                                    midiScript = midiScript),       // 2.19.0 (QA B-10): the pretend keyboard reaches levels 1 and 2 too
                                 onBack = onBack,
                                 onFinished = { r ->
                                     val s = SightScore.of(r.realMs, r.wrongKeys)

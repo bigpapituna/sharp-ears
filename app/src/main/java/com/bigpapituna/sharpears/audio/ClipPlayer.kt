@@ -54,6 +54,21 @@ class ClipPlayer(context: Context, private val report: String? = null) {
         }
     }
 
+    /**
+     * 2.19.0 (QA B-07): the first clip of a process took up to 1 s to prepare (the decoder and the media server's first track),
+     * so the app's first line started late. This prepares [asset] once, silently, and lets it go: the next real clip is warm.
+     */
+    fun warmUp(asset: String) {
+        val m = MediaPlayer()
+        runCatching {
+            app.assets.openFd(asset).use { m.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            m.setAudioAttributes(attrs)
+            m.setOnPreparedListener { it.release() }
+            m.setOnErrorListener { p, _, _ -> p.release(); true }
+            m.prepareAsync()
+        }.onFailure { m.release() }
+    }
+
     /** Cuts off the clip playing (its ended comes now, false). */
     fun stop() { mp?.let { finish(it, false) } }
 

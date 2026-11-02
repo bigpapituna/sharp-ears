@@ -91,14 +91,24 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     private val policy = SpeakingPolicy(world, { s -> when (s) { Source.SYSTEM -> system; Source.MODEL -> model; else -> clipSpeaker } },
         { System.currentTimeMillis() }, { Log.d(TAG, it) })
 
+    private val warm = Runnable { system.warmUp() }
+
     /** The Kokoro model is on the phone (else only the recorded lines use the natural voice). */
     val naturalModelInstalled get() = model.installed
 
     init {
         mic.onStopped = { onMain { policy.micStopped() } }
         // The recorded list and the coach's course list load in the background while the first screen opens.
-        Thread({ recorded.prime(); com.bigpapituna.sharpears.extras.Extras.narration("") }, "voice-lists").start()
+        Thread({
+            recorded.prime()
+            // 2.19.0 (QA B-07): one silent prepare warms the clip decoder before the first line.
+            recorded.firstOrNull()?.let { name -> main.post { clips.warmUp("voice/$name") } }
+            com.bigpapituna.sharpears.extras.Extras.narration("")
+        }, "voice-lists").start()
         if (enabled && prefs.naturalVoice) model.warmUp()
+        // 2.19.0 (QA B-03): the phone's engine started on the first line made at run time ("You missed C4 twice."), which then
+        // waited 1.1 to 2.4 s. Started a moment after launch instead (off the first frame) when it may be needed: no model.
+        if (enabled && !(prefs.naturalVoice && model.installed)) main.postDelayed(warm, WARM_DELAY_MS)
     }
 
     /** The voice is talking through the speaker: the mic should not start yet. Lines said over the mic do not hold it. */
@@ -130,6 +140,7 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     fun stop() = onMain { policy.stop() }
 
     fun release() {
+        main.removeCallbacks(warm)
         policy.stop()                                    // 2.18: a profile closed mid-line never leaves the mic deaf
         model.release()
         system.release()
@@ -155,4 +166,9 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
 
     /** The policy is the main thread's: a call from elsewhere goes there. */
     private fun onMain(block: () -> Unit) { if (Looper.myLooper() == Looper.getMainLooper()) block() else main.post(block) }
+
+    private companion object {
+        /** How long after the app opens the phone's engine starts (QA B-03): after the first screen has drawn. */
+        const val WARM_DELAY_MS = 1_500L
+    }
 }

@@ -376,7 +376,9 @@ fun LessonScreen(
         fails = 0
         // The last step goes straight to the celebration; any other waits on Continue.
         if (last) complete() else bar = Triple(Cheer.GOOD, if (letGo) "Good try!" else if (highFive) "High five!"
-            else if (index == firstNoteStep) FirstRun.FIRST_NOTE_TITLE else com.bigpapituna.sharpears.engine.praise.Praise.title(),
+            else if (index == firstNoteStep) FirstRun.FIRST_NOTE_TITLE
+            // 2.19.0 (QA B-09): a pass with notes missed is "Passed", not "You got it!" over "You missed C4 twice."
+            else if (!kid && !report.clean) "Passed" else com.bigpapituna.sharpears.engine.praise.Praise.title(),
             if (highFive) "You stuck with it. " + (line?.text ?: "") else line?.text)
     }
 
