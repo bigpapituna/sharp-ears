@@ -52,8 +52,13 @@ internal object CoachHost {
     private val banks = HashMap<String, CoachBank>()
     private var voiceList: List<CoachVoice>? = null
 
-    private class Pending(val line: CoachLine, val voice: String, val moment: Moment, val overlay: Boolean, val turn: ExtraTurn, val askedAt: Long = SystemClock.uptimeMillis())
+    /** [atPause]: a held reaction let go at a pause in the try (2.19.0): it may start while the mic listens (deaf for it). */
+    private class Pending(val line: CoachLine, val voice: String, val moment: Moment, val overlay: Boolean, val turn: ExtraTurn,
+                          val askedAt: Long = SystemClock.uptimeMillis(), val atPause: Boolean = false)
     private var pending: Pending? = null
+    /** 2.19.0: the reaction asked mid-try, held for the next pause (CoachHold); [lastKey] is the player's last key. */
+    private val reaction = CoachHold<Pending>()
+    private var lastKey = 0L
     /** The line loading or playing in [clips]. */
     private var playing: Pending? = null
     private var chimeUntil = 0L
@@ -141,22 +146,73 @@ internal object CoachHost {
         if (!on() || busy || held) return null
         if (afterMs == 0L && voice?.speaking?.value == true) return null
         // 2.18.3: never over the mic listening on the speaker (the player's turn): the bubble keeps the pup's words.
-        if (afterMs == 0L && !mayStartNow()) { Log.d(TAG, "coach: ${m.name.lowercase()} left to the pup, the mic listens on the speaker"); return null }
+        // 2.19.0: the coach's line for it is held for the next pause (holdReaction), not dropped.
+        if (afterMs == 0L && !mayStartNow()) { holdReaction(m, count); return null }
+        // 2.19.0: a reaction held from the try takes the moment's place when it says as much (the step's end: always).
+        reaction.claim(CoachHold.rank(m), now())?.let { h ->
+            Log.d(TAG, "coach: ${h.line.id} (${h.moment.name.lowercase()}, held ${now() - h.askedAt} ms) said for ${m.name.lowercase()}")
+            queue(Pending(h.line, h.voice, h.moment, overlay = false,
+                ExtraTurn(startAt = now() + afterMs, waitMs = CoachSound.SHOWN_WAIT_MS, outlastsTheVoice = false), h.askedAt))
+            return ExtraLine(h.line.caption, CoachSound.showMs(h.line.ms))
+        }
         val b = bank() ?: return null
         val l = brain.pick(m, count, now(), frequency(), b, forWho()) ?: return null
         queue(Pending(l, voice()!!, m, overlay = false, ExtraTurn(startAt = now() + afterMs, waitMs = CoachSound.SHOWN_WAIT_MS, outlastsTheVoice = false)))
         return ExtraLine(l.caption, CoachSound.showMs(l.ms))
     }
 
+    /**
+     * 2.19.0: a moment in the middle of a try, the mic listening on the speaker: its line is picked now (the waits and caps
+     * count it) and held for the next pause (CoachHold: quiet for 1.5 s, or the step's end), at most one, 8 s at most.
+     */
+    private fun holdReaction(m: Moment, count: Int?) {
+        val b = bank() ?: return
+        val l = brain.pick(m, count, now(), frequency(), b, forWho()) ?: return
+        val p = Pending(l, voice()!!, m, overlay = true, ExtraTurn(startAt = now(), waitMs = 0L, outlastsTheVoice = false))
+        val before = reaction.item
+        if (!reaction.offer(p, CoachHold.rank(m), now())) { Log.d(TAG, "coach: ${m.name.lowercase()} ${l.id} not held, ${before?.line?.id} says more"); return }
+        Log.d(TAG, "coach: ${m.name.lowercase()} ${l.id} held for a pause (the mic listens on the speaker)" +
+            (before?.let { ", replaces ${it.line.id}" } ?: ""))
+        main.removeCallbacks(pause)
+        main.postDelayed(pause, PAUSE_POLL_MS)
+    }
+
+    /** The player struck a key (a right one or not): the held reaction waits for a pause after it. */
+    fun heard() { lastKey = now() }
+
+    private val pause = Runnable { pausePoll() }
+
+    private fun pausePoll() {
+        if (reaction.item == null) return
+        if (!on()) { reaction.clear(); return }
+        // Something of the coach's, the voice or the chime first (the pause starts after them); the line still goes stale.
+        val turnTaken = busy || voice?.talkingOrAboutTo == true || now() < chimeUntil
+        val (next, h) = reaction.next(now(), lastKeyMs = if (turnTaken) now() else lastKey)
+        when (next) {
+            CoachHold.Next.STALE -> Log.d(TAG, "coach: ${h!!.line.id} dropped, no pause within ${CoachHold.STALE_MS} ms")
+            CoachHold.Next.SPEAK -> {
+                Log.d(TAG, "coach: ${h!!.line.id} said at a pause, held ${now() - h.askedAt} ms")
+                queue(Pending(h.line, h.voice, h.moment, overlay = true,
+                    ExtraTurn(startAt = now(), waitMs = CoachSound.SHOWN_WAIT_MS, outlastsTheVoice = true), h.askedAt, atPause = true))
+            }
+            else -> main.postDelayed(pause, PAUSE_POLL_MS)
+        }
+    }
+
     /** A moment with no bubble of its own: the line plays when the voice and the chime allow (CoachSound.WAIT_MS at most), its words in the overlay. */
     fun say(m: Moment) {
         if (!on() || busy || held) return
+        // 2.19.0: asked mid-try (the mic on the speaker), the line is held for the next pause instead of a 1.2 s wait.
+        if (!mayStartNow()) return holdReaction(m, null)
+        reaction.claim(CoachHold.rank(m), now())?.let { h ->
+            Log.d(TAG, "coach: ${h.line.id} (${h.moment.name.lowercase()}, held ${now() - h.askedAt} ms) said for ${m.name.lowercase()}")
+            return queue(Pending(h.line, h.voice, h.moment, overlay = true,
+                ExtraTurn(startAt = now(), waitMs = CoachSound.WAIT_MS, outlastsTheVoice = true), h.askedAt))
+        }
         val b = bank() ?: return
         val l = brain.pick(m, null, now(), frequency(), b, forWho()) ?: return
-        // 2.18.3: asked while the mic listens on the speaker, the line waits only a moment for the try to end (CoachSound.waitMs).
-        val inTurn = !mayStartNow()
         queue(Pending(l, voice()!!, m, overlay = true,
-            ExtraTurn(startAt = now(), waitMs = CoachSound.waitMs(overlay = true, inTurn = inTurn), outlastsTheVoice = !inTurn)))
+            ExtraTurn(startAt = now(), waitMs = CoachSound.waitMs(overlay = true, inTurn = false), outlastsTheVoice = true)))
     }
 
     /** 2.18.3: a line may start now: the mic is not listening through the phone's speaker (CoachSound.mayStart). */
@@ -206,6 +262,8 @@ internal object CoachHost {
     /** Everything stops: the line playing, the one waiting, its words. What waited on the line goes on now. */
     fun hush() {
         main.removeCallbacks(tick)
+        main.removeCallbacks(pause)
+        reaction.clear()
         pending = null
         clips?.stop()
         caption.value = null
@@ -228,7 +286,7 @@ internal object CoachHost {
     private fun step() {
         val p = pending ?: return
         val t = now()
-        when (p.turn.next(t, voiceTalking = voice?.talkingOrAboutTo == true, blocked = t < chimeUntil || playing != null || !mayStartNow())) {
+        when (p.turn.next(t, voiceTalking = voice?.talkingOrAboutTo == true, blocked = t < chimeUntil || playing != null || (!p.atPause && !mayStartNow()))) {
             ExtraTurn.Next.DROP -> { Log.d(TAG, "coach: ${p.line.id} dropped, no quiet moment${if (!mayStartNow()) " (the mic listens on the speaker)" else ""}"); pending = null; settle() }
             ExtraTurn.Next.WAIT -> main.postDelayed(tick, POLL_MS)
             ExtraTurn.Next.GO -> { pending = null; play(p) }
@@ -277,4 +335,5 @@ internal object CoachHost {
     }
 
     private const val POLL_MS = 50L
+    private const val PAUSE_POLL_MS = 100L
 }

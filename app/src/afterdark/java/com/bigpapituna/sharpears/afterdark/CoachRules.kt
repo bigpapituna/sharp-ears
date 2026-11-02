@@ -241,3 +241,65 @@ object CoachSound {
     const val MAX_SHOW_MS = 6_500L
     fun showMs(lineMs: Long): Long = lineMs.coerceIn(CheerCoach.HOLD_MS, MAX_SHOW_MS)
 }
+
+/**
+ * 2.19.0: a coach reaction asked in the middle of a try (a mistake, a recovery, a run, a nudge, a hint) while the mic listens
+ * through the phone's speaker. 2.18.3 dropped it, since a line there makes the mic deaf for 3 to 6 s and eats the player's
+ * keys; but the coach reacting to what was just played is the point. So the most relevant one is held (one at most) and said
+ * at the next natural pause: the player quiet for [quietMs] (a stall in wait mode, a stop), or in place of the line the step's
+ * end would get. One older than [staleMs] is dropped; a newer reaction of the same rank or higher replaces the held one ([rank]:
+ * a hint over a mistake or a recovery, those over a run or a halfway, everything over a nudge). Pure; the host polls it.
+ */
+class CoachHold<T : Any>(private val staleMs: Long = STALE_MS, private val quietMs: Long = QUIET_MS) {
+    enum class Next { NONE, WAIT, SPEAK, STALE }
+
+    private class Held<T>(val item: T, val rank: Int, val atMs: Long)
+    private var held: Held<T>? = null
+
+    /** The line held now, fresh or not (logs). */
+    val item: T? get() = held?.item
+
+    /** How long the held line has waited at [nowMs]. */
+    fun ageMs(nowMs: Long): Long = held?.let { nowMs - it.atMs } ?: 0L
+
+    /** Holds [item] of [rank] asked at [nowMs]: returns false (not held) when a fresher line of a higher rank is held. */
+    fun offer(item: T, rank: Int, nowMs: Long): Boolean {
+        val h = held
+        if (h != null && nowMs - h.atMs <= staleMs && rank < h.rank) return false
+        held = Held(item, rank, nowMs)
+        return true
+    }
+
+    /**
+     * At [nowMs], with the player's last key at [lastKeyMs]: [Next.SPEAK] (and the line, now let go) when the player has been
+     * quiet for [quietMs] since the later of the key and the line; [Next.STALE] (dropped) past [staleMs]; else WAIT, or NONE.
+     */
+    fun next(nowMs: Long, lastKeyMs: Long): Pair<Next, T?> {
+        val h = held ?: return Next.NONE to null
+        if (nowMs - h.atMs > staleMs) { held = null; return Next.STALE to h.item }
+        if (nowMs - maxOf(lastKeyMs, h.atMs) >= quietMs) { held = null; return Next.SPEAK to h.item }
+        return Next.WAIT to null
+    }
+
+    /** A moment of [rank] gets a line now (the step's end, a failed try): the held line instead, when fresh and at least as relevant. */
+    fun claim(rank: Int, nowMs: Long): T? {
+        val h = held ?: return null
+        held = null
+        return h.item.takeIf { nowMs - h.atMs <= staleMs && h.rank >= rank }
+    }
+
+    fun clear() { held = null }
+
+    companion object {
+        const val STALE_MS = 8_000L
+        const val QUIET_MS = 1_500L
+
+        /** How much a moment says about what was just played. */
+        fun rank(m: Moment): Int = when (m) {
+            Moment.HARD -> 3
+            Moment.MISTAKE, Moment.RECOVERY -> 2
+            Moment.NUDGE, Moment.STEP_PASSED, Moment.START -> 0
+            else -> 1
+        }
+    }
+}

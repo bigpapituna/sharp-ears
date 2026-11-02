@@ -58,6 +58,9 @@ object Extras {
     /** A step, a try or a run began (a wrong key and a hint may have their line again). */
     fun stepBegan() = CoachHost.stepBegan()
 
+    /** 2.19.0: the player struck a key: a coach reaction held mid-try waits for a pause after it. */
+    fun heard() = CoachHost.heard()
+
     /** Runs [then] once no line of the coach's waits or plays (at once when none does). */
     fun afterLine(then: () -> Unit) = CoachHost.afterLine(then)
 
