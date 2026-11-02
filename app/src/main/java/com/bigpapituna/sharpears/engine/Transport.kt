@@ -261,6 +261,7 @@ class Transport(val song: Song, val playable: IntRange = 0..127) {
             if (at < anchorMs - OK_MS) return InputResult.IGNORED      // the count-in: hands finding their place
             val open = score?.listening(at).orEmpty()
             if (score?.input(midi, at) != null) return InputResult.CORRECT
+            if (score?.covers(midi, at) == true) return InputResult.CORRECT   // a chord's other keys (B-01)
             log.wrong(midi, open)
             troubles.wrongAt += at
             return InputResult.WRONG
