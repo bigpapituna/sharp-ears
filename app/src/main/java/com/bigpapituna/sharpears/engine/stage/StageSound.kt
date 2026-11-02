@@ -147,7 +147,9 @@ class StageSound(
         val (sample, rate) = sampleFor(midi, piano.keys)
         val volume = 0.3f + 0.7f * velocity / 127f
         streams.remove(midi)?.let(bank::stop)
-        streams[midi] = bank.play(piano.getValue(sample), Ducking.volume(volume, ducked), rate, 1)
+        val stream = bank.play(piano.getValue(sample), Ducking.volume(volume, ducked), rate, 1)
+        if (stream == 0) { log("piano: $midi did not sound (no stream)"); return }
+        streams[midi] = stream
         struck[midi] = volume
     }
 
