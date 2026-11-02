@@ -212,7 +212,7 @@ class CoachRulesTest {
     @Test fun neverOneOfTheLastFewWhileTheBankHasAnother() {
         val b = CoachBrain(7)
         val got = (0 until 40).map { b.pick(Moment.START, null, it * 1_000L, CheerFrequency.OFTEN, bank, "w")!!.id }
-        for (i in got.indices) for (j in maxOf(0, i - CoachBrain.RECENT) until i) assertNotEquals("$i and $j", got[i], got[j])
+        for (i in got.indices) for (j in maxOf(0, i - com.bigpapituna.sharpears.engine.praise.PraiseBags.carry(10)) until i) assertNotEquals("$i and $j", got[i], got[j])
         assertEquals("all ten heard", 10, got.toSet().size)
         // A bank of two plays its lines in turn.
         val f = CoachBrain(8)

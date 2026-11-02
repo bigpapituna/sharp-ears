@@ -230,7 +230,8 @@ fun rememberCheerPops(sampler: Sampler, mic: MicInput, voice: Voice, prefs: Pref
     // 2.16: leaving the screen stops a line of the build's extra (extras/Extras.kt) still playing.
     androidx.compose.runtime.DisposableEffect(key) { onDispose { com.bigpapituna.sharpears.extras.Extras.hush() } }
     return remember(key, kid, profileKid) {
-        CheerPops(CheerCoach(kid, com.bigpapituna.sharpears.engine.family.PlainLook.cheerFrequency(plainNow.value, prefs.cheerFrequency)),
+        CheerPops(CheerCoach(kid, com.bigpapituna.sharpears.engine.family.PlainLook.cheerFrequency(plainNow.value, prefs.cheerFrequency),
+            bags = com.bigpapituna.sharpears.engine.praise.Praise.bags),
             sampler, mic, voice, prefs, scope, tonic, telemetry, profileKid).also { it.plain = { plainNow.value } }
     }
 }

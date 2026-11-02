@@ -149,18 +149,20 @@ object CoachMoments {
  * The coach's choices, deterministic for a seed: which line, if any, a moment gets now. Off with Encouragement Off; a play
  * moment waits [CheerCoach.gapMs] (15 s, 30 s with Less) after the last line and keeps to [CheerCoach.perMinute] (four, two
  * with Less) in any minute; a wrong key or a failed try ([Moment.MISTAKE], the sparing one) at most once a step, a hint or a
- * second failed try ([Moment.HARD]) once a step; never a line among the last [RECENT] played while its bank has another (a bank
- * of two plays them in turn).
+ * second failed try ([Moment.HARD]) once a step. QA praise pass: each bank (and the player's variant) is a shuffle bag
+ * ([com.bigpapituna.sharpears.engine.praise.PraiseBags]): every line of it before any repeats, never the same twice in a row,
+ * and the history kept across lessons and app restarts (the host hands the app's own bags; a test gets its own).
  */
-class CoachBrain(seed: Long = System.nanoTime()) {
+class CoachBrain(seed: Long = System.nanoTime(), bags: com.bigpapituna.sharpears.engine.praise.PraiseBags? = null) {
     private val random = java.util.Random(seed)
+    private val bags = bags ?: com.bigpapituna.sharpears.engine.praise.PraiseBags(random)
     private val recent = ArrayDeque<String>()
     private val times = ArrayDeque<Long>()
     private var lastMs: Long? = null
     private var mistakeThisStep = false
     private var hardThisStep = false
 
-    /** The ids played, newest last (tests). */
+    /** The last [RECENT] ids played, newest last (tests). */
     val played: List<String> get() = recent.toList()
 
     /** A step, a try or a run began: a wrong key and a hint may have their line again. */
@@ -180,10 +182,11 @@ class CoachBrain(seed: Long = System.nanoTime()) {
     /** The line for [m] now for a player who is [forWho] (null: none allowed, or none recorded for it), recorded as played. */
     fun pick(m: Moment, count: Int?, nowMs: Long, frequency: CheerFrequency, bank: CoachBank, forWho: String? = null): CoachLine? {
         if (!allowed(m, nowMs, frequency)) return null
-        val pool = CoachMoments.bankOf(m, count, numbered = random.nextBoolean())?.let { bank.of(it, forWho) }.orEmpty()
+        val name = CoachMoments.bankOf(m, count, numbered = random.nextBoolean())
+        val pool = name?.let { bank.of(it, forWho) }.orEmpty()
         if (pool.isEmpty()) return null
-        val fresh = pool.filter { it.id !in recent }.ifEmpty { pool.filter { it.id != recent.lastOrNull() }.ifEmpty { pool } }
-        val line = fresh[random.nextInt(fresh.size)]
+        val id = bags.next("coach.$name.${forWho ?: "-"}", pool.map { it.id })
+        val line = pool.first { it.id == id }
         recent.addLast(line.id); while (recent.size > RECENT) recent.removeFirst()
         times.addLast(nowMs); lastMs = nowMs
         if (m == Moment.MISTAKE) mistakeThisStep = true

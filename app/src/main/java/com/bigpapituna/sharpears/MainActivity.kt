@@ -640,6 +640,7 @@ class MainActivity : ComponentActivity() {
         com.bigpapituna.sharpears.analytics.Tester.profile(profile.isKid, profile.id)     // "kid" or "adult" only, never the name
         val intent = if (fromLaunch) intent else android.content.Intent()      // a switch carries no debug extras
         val prefs = Prefs(this, profile.id).also { it.logRestored() }
+        com.bigpapituna.sharpears.engine.praise.Praise.bags.bind(prefs.praiseStore)   // the praise bags remember this profile's lines
         // 2.17 (audit M5): when this profile first opened, for first_note's seconds; and how it plays now (input_mode).
         val firstOpen = prefs.firstOpenAt == 0L
         if (firstOpen) prefs.firstOpenAt = System.currentTimeMillis()

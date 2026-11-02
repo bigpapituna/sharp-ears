@@ -170,7 +170,6 @@ fun LessonScreen(
     // The bar after a try (the pup's verdict and one button), and what the finish celebration counts.
     var bar by remember { mutableStateOf<Triple<Cheer, String, String?>?>(null) }
     var retries by remember { mutableIntStateOf(0) }
-    var cheers by remember { mutableIntStateOf(lesson.id.hashCode()) }
     val openedAt = remember { com.bigpapituna.sharpears.engine.ForegroundClock.app.nowMs() }   // on-screen time: never negative
     // XP: each step passed is reported here, the lesson itself by onDone (MainActivity); the celebration shows the sum.
     val progress = com.bigpapituna.sharpears.ui.profile.LocalProgress.current
@@ -373,7 +372,7 @@ fun LessonScreen(
         fails = 0
         // The last step goes straight to the celebration; any other waits on Continue.
         if (last) complete() else bar = Triple(Cheer.GOOD, if (letGo) "Good try!" else if (highFive) "High five!"
-            else if (index == firstNoteStep) FirstRun.FIRST_NOTE_TITLE else cheerTitle(cheers++),
+            else if (index == firstNoteStep) FirstRun.FIRST_NOTE_TITLE else com.bigpapituna.sharpears.engine.praise.Praise.title(),
             if (highFive) "You stuck with it. " + (line?.text ?: "") else line?.text)
     }
 

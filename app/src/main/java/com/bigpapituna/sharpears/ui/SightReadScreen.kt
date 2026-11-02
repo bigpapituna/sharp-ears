@@ -132,18 +132,20 @@ fun SightReadScreen(deps: LessonDeps, startLevel: Int = 1, inject: String? = nul
         }
     }
     // The pup's verdict on the piece, and the way on to the next one.
+    val goodTitle = rememberCheerTitle(result)
     result?.let { (sc, newBest) ->
         val good = newBest || sc.wrong <= 2
         CheerBar(if (good) Cheer.GOOD else Cheer.MISS,
-            when { newBest -> "New best!"; good -> cheerTitle(seed.toInt()); else -> "Keep reading" },
+            when { newBest -> "New best!"; good -> goodTitle(); else -> "Keep reading" },
             // The title already says "New best!" (it read "New best! New best: 0:20, no wrong notes.").
             (if (newBest) "" else "Done: ") + sc.label + ".", "New piece", Modifier.align(Alignment.BottomCenter)) { seed = System.nanoTime() }
     }
     // The drill's two minutes are up: the score, and again (or on, in Practice today).
+    val drillTitle = rememberCheerTitle(drilled)
     drilled?.let { (sc, newBest) ->
         val met = goal == null || sc.right >= goal
         CheerBar(if (met || newBest) Cheer.GOOD else Cheer.MISS,
-            when { goal != null && met -> "Challenge met!"; newBest -> "New best!"; goal != null -> "Good reading"; else -> cheerTitle(seed.toInt()) },
+            when { goal != null && met -> "Challenge met!"; newBest -> "New best!"; goal != null -> "Good reading"; else -> drillTitle() },
             sc.label.replaceFirstChar { it.uppercase() } + "." + (goal?.let { if (met) "" else " The goal was $it." } ?: "") +
                 (if (goal != null && met && newBest) " A new best." else ""),
             if (onDrillDone != null) "Go on" else "Again", Modifier.align(Alignment.BottomCenter)) {

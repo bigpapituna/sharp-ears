@@ -48,7 +48,7 @@ internal object CoachHost {
         private set
     private var mic: MicInput? = null
     private var voice: Voice? = null
-    private var brain = CoachBrain()
+    private var brain = CoachBrain(bags = com.bigpapituna.sharpears.engine.praise.Praise.bags)
     private val banks = HashMap<String, CoachBank>()
     private var voiceList: List<CoachVoice>? = null
 
@@ -77,7 +77,7 @@ internal object CoachHost {
         this.prefs = prefs
         this.mic = mic
         this.voice = voice
-        brain = CoachBrain()
+        brain = CoachBrain(bags = com.bigpapituna.sharpears.engine.praise.Praise.bags)
         on()
     }
 
