@@ -41,7 +41,7 @@ def analyze_step(L, seg, scripted):
         m = re.search(r"voice: (?!\(|finished|stop|starting|using|engine|u\d|over|held|dropped|shown|mic)(.*)", ln)
         if m and "SharpEars: voice:" in ln: voice.append((ts(ln), "phone", m[1]))
     info["voice"] = voice
-    clips = [(ts(ln), re.search(r"prep=(\d+)", ln)[1]) for ln in lines if "QA clip started" in ln and "prep=" in ln]
+    clips = [(ts(ln), re.search(r"prep=(\d+)", ln)[1]) for ln in lines if "QA clip started" in ln and "prep=" in ln] +         [(ts(ln), re.search(r"prepared in (\d+) ms", ln)[1]) for ln in lines if re.search(r"clip: \S+ started, prepared in \d+ ms", ln)]
     info["prep"] = [int(p) for _, p in clips]
     for _, p in clips:
         if int(p) > 500: issues.append(("minor", f"clip prep {p} ms (>500)"))
@@ -72,6 +72,7 @@ def analyze_step(L, seg, scripted):
     return info, issues
 
 NOTE_RE = re.compile(r"QA piano noteOn (\d+) v(\d+)")
+APP_NOTE_RE = re.compile(r"app note (\S+) at -?\d+ ms on")
 def name_to_midi(n):
     try: return noteNumber(n)
     except Exception: return None
@@ -103,6 +104,8 @@ def deep(L, seg, scripted, wrong_expected):
         if not pl: issues.append(("major", "LISTEN never played (no transport play)")); return info, issues
         a = pl[0]; b = next((i for i in st if i > a), len(lines))
         got = [(ts(ln), int(NOTE_RE.search(ln)[1])) for ln in lines[a:b] if NOTE_RE.search(ln)]
+        if not got:   # 2.19.0: no QA patch; the app's own "app note <name> at <ms> ms on" line
+            got = [(ts(ln), name_to_midi(m[1])) for ln in lines[a:b] for m in [APP_NOTE_RE.search(ln)] if m]
         exp = sorted([(n[1], n[0]) for n in s["notes"]])
         info["listen"] = dict(exp=len(exp), got=len(got), dur=(ts(lines[b]) - ts(lines[a])) if b < len(lines) else None)
         from collections import Counter

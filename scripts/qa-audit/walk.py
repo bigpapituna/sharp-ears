@@ -93,7 +93,7 @@ class Session:
                 if sc and sc[-1][0] == sc[-1][1] and k not in tapped:
                     # wait for the clip to end after last scene line
                     t_last = sc[-1][2]
-                    ends = [ts(ln) for ln in lines if "QA clip end" in ln and ts(ln) and ts(ln) >= t_last]
+                    ends = [ts(ln) for ln in lines if ("QA clip end" in ln or re.search(r"clip: \S+ end$", ln)) and ts(ln) and ts(ln) >= t_last]
                     now_dev = ts(lines[-1])
                     if ends or now_dev - t_last > 22000:
                         time.sleep(1.2); tap(*NEXT_XY); tapped[k] = time.time()

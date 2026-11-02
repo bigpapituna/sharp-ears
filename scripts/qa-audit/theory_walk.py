@@ -11,7 +11,7 @@ def watch(lid, n):
         time.sleep(3); lines = log()
         sc = [l for l in lines if re.search(r"scene %d/%d" % (n, n), l)]
         if sc:
-            tl = ts(sc[-1]); ends = [l for l in lines if "QA clip end" in l and ts(l) >= tl]
+            tl = ts(sc[-1]); ends = [l for l in lines if ("QA clip end" in l or re.search(r"clip: \S+ end$", l)) and ts(l) >= tl]
             if ends: time.sleep(2); break
     lines = log(); open(os.path.join(TW, lid + "-watch.log"), "w", encoding="utf8").write("\n".join(lines)); return lines
 def quiz(lid, qs):

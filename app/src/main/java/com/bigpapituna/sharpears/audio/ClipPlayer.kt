@@ -33,6 +33,7 @@ class ClipPlayer(context: Context, private val report: String? = null) {
         val m = MediaPlayer()
         mp = m
         this.ended = ended
+        val asked = android.os.SystemClock.uptimeMillis()
         try {
             app.assets.openFd(asset).use { m.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
             m.setAudioAttributes(attrs)
@@ -41,10 +42,12 @@ class ClipPlayer(context: Context, private val report: String? = null) {
                 m.start()
                 val length = m.duration.toLong().takeIf { it > 0 }
                 started(length)
+                // 2.19.0: the prepare time (QA B-07) and the end below, for the QA harness and the timing logs.
+                Log.d(TAG, "clip: $asset started, prepared in ${android.os.SystemClock.uptimeMillis() - asked} ms, $length ms long")
                 // Should its end never be reported, the clip still ends.
                 main.postDelayed({ if (mp === m) finish(m, true) }, (length ?: LOST_MS) + 2_000)
             }
-            m.setOnCompletionListener { finish(m, true) }
+            m.setOnCompletionListener { Log.d(TAG, "clip: $asset end"); finish(m, true) }
             m.setOnErrorListener { _, what, extra -> Log.d(TAG, "clip: $asset failed ($what, $extra)"); finish(m, false); true }
             m.prepareAsync()
         } catch (e: Exception) {
