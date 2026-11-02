@@ -2725,3 +2725,21 @@ fine-tunes, shared HiFT vocoder, best of 5 takes by Whisper WER; Rory with the r
 src/afterdark/assets/coach/{female_us,female_au,male_irish}/course. The audio is committed locally only, not pushed: the repo was
 public at release time. Released as the keyed debug APK (AFTERDARK=true, 370 MB) so Roy can test; he wants the repo private afterwards.
 Play: over the 200 MB base limit, so the voices must move to asset packs before a Play release.
+
+## 2.18.3 audio QA (2026-11-02, branch `qa-audio`; version not bumped, emulator-5564 Pixel7_API37 only)
+Roy: "a delay in audio, where some keys are not being played when it's asking me to play the keys".
+- Root cause (proven): coach lines (afterdark) in the middle of a try ignored the pup's "skip the learner's turn" rule
+  (CheerRules.micRule) and held the mic deaf for their whole length (3 to 6 s) on the speaker. Same `--es inject` script (a wrong
+  A4 then six right notes) on fingers-right step 3 as Roy with Liam: before, `coach: mistake` 4320 ms, mic deaf 4620 ms, 5 of the
+  6 right notes dropped and the step stalled 18 s (nudge line, another 3.8 s deaf); after, `coach: mistake_06 dropped, no quiet
+  moment (the mic listens on the speaker)`, `coach: recovery left to the pup`, 6 of 6 heard, step passed. Fix (CoachHost,
+  CoachSound.mayStart/waitMs): no coach line starts while the mic listens through the speaker; a bubble's line leaves the bubble
+  to the pup, an overlay line asked during the turn waits 1.2 s for the try to end, then goes. Headphones or MIDI: as before.
+  CoachRulesTest `noCoachLineStartsWhileTheMicListensOnTheSpeaker`.
+- Timing logs added: `voice: uN sounds N ms after it was asked (source)`, `voice: mic stopped, ... held N ms`, the coach's `sounds
+  N ms after it was asked`, `app note <name> at <ms> ms on|quiet`, `piano: <midi> did not sound (no stream)`, `frame: N ms`.
+  Measured: voice lines 24-87 ms, coach lines 33-71 ms mid-run, 370-530 ms at a step's open (1252 ms on a cold launch).
+  The rest of the "delay" is by design: the coach's start line (2.9-4.1 s) before the instruction, Liam's narration 1.7-2.3x
+  the pup's recordings (the PLAY instruction 10.4 s vs 4.6 s), the step's feedback after the coach's step-passed line.
+- Not reproduced: demo notes not sounding. Listen steps (fingers-right 9/9, lh-pop 22/22) and Rondo in Listen (97 notes): every
+  note started, no `did not sound`, no frame over 100 ms. Piano samples are 2 s long, so notes held longer fade out early.

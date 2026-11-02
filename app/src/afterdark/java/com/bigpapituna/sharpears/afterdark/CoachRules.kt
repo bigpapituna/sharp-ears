@@ -212,6 +212,24 @@ object CoachSound {
      */
     fun deafens(headphones: Boolean): Boolean = com.bigpapituna.sharpears.engine.stage.StageRule.deafens(headphones)
 
+    /**
+     * 2.18.3 (Roy: "some keys are not being played when it's asking me to play the keys"): a line may start only when the mic
+     * is not listening through the phone's speaker (StageRule.quiet: the player's turn, no headphones). Before, a line in the
+     * middle of a try (a mistake, a recovery, a run, a nudge, the hint's "hard") made the mic deaf for its whole length, 3 to
+     * 6 s, and the keys played meanwhile were dropped (emulator: 7 injected notes lost to a mistake line plus the octave hint).
+     * The pup's cheers already skip the player's turn (CheerRules.micRule); the coach's lines are longer than any rest.
+     */
+    fun mayStart(micListening: Boolean, headphones: Boolean): Boolean =
+        !com.bigpapituna.sharpears.engine.stage.StageRule.quiet(micListening, headphones)
+
+    /**
+     * How long a line asked for may wait before it is dropped: one asked while the mic listens on the speaker ([inTurn]) waits
+     * [SHOWN_WAIT_MS] (the end of a try: the mic stops within a frame or two and the line plays; the middle of a run: the mic
+     * keeps listening, the moment has passed and the line goes); else [WAIT_MS] for an overlay line, [SHOWN_WAIT_MS] for a
+     * bubble's.
+     */
+    fun waitMs(overlay: Boolean, inTurn: Boolean): Long = if (overlay && !inTurn) WAIT_MS else SHOWN_WAIT_MS
+
     /** How long a line with no bubble of its own may wait for the voice, the chime or another line, before it is dropped. */
     const val WAIT_MS = 8_000L
     /** A line whose words a screen's bubble already shows must start almost at once: it waits this long at most past its delay. */

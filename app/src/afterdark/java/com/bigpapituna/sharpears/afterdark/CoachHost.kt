@@ -52,7 +52,7 @@ internal object CoachHost {
     private val banks = HashMap<String, CoachBank>()
     private var voiceList: List<CoachVoice>? = null
 
-    private class Pending(val line: CoachLine, val voice: String, val moment: Moment, val overlay: Boolean, val turn: ExtraTurn)
+    private class Pending(val line: CoachLine, val voice: String, val moment: Moment, val overlay: Boolean, val turn: ExtraTurn, val askedAt: Long = SystemClock.uptimeMillis())
     private var pending: Pending? = null
     /** The line loading or playing in [clips]. */
     private var playing: Pending? = null
@@ -140,6 +140,8 @@ internal object CoachHost {
     fun line(m: Moment, count: Int?, afterMs: Long): ExtraLine? {
         if (!on() || busy || held) return null
         if (afterMs == 0L && voice?.speaking?.value == true) return null
+        // 2.18.3: never over the mic listening on the speaker (the player's turn): the bubble keeps the pup's words.
+        if (afterMs == 0L && !mayStartNow()) { Log.d(TAG, "coach: ${m.name.lowercase()} left to the pup, the mic listens on the speaker"); return null }
         val b = bank() ?: return null
         val l = brain.pick(m, count, now(), frequency(), b, forWho()) ?: return null
         queue(Pending(l, voice()!!, m, overlay = false, ExtraTurn(startAt = now() + afterMs, waitMs = CoachSound.SHOWN_WAIT_MS, outlastsTheVoice = false)))
@@ -151,8 +153,14 @@ internal object CoachHost {
         if (!on() || busy || held) return
         val b = bank() ?: return
         val l = brain.pick(m, null, now(), frequency(), b, forWho()) ?: return
-        queue(Pending(l, voice()!!, m, overlay = true, ExtraTurn(startAt = now(), waitMs = CoachSound.WAIT_MS, outlastsTheVoice = true)))
+        // 2.18.3: asked while the mic listens on the speaker, the line waits only a moment for the try to end (CoachSound.waitMs).
+        val inTurn = !mayStartNow()
+        queue(Pending(l, voice()!!, m, overlay = true,
+            ExtraTurn(startAt = now(), waitMs = CoachSound.waitMs(overlay = true, inTurn = inTurn), outlastsTheVoice = !inTurn)))
     }
+
+    /** 2.18.3: a line may start now: the mic is not listening through the phone's speaker (CoachSound.mayStart). */
+    private fun mayStartNow(): Boolean = CoachSound.mayStart(mic?.listening == true, Stage.headphones())
 
     /** Each voice's course narration files (assets/coach/<voice>/course), listed once; read on the voice's worker thread too. */
     private val courseFiles = java.util.concurrent.ConcurrentHashMap<String, Set<String>>()
@@ -215,8 +223,8 @@ internal object CoachHost {
     private fun step() {
         val p = pending ?: return
         val t = now()
-        when (p.turn.next(t, voiceTalking = voice?.talkingOrAboutTo == true, blocked = t < chimeUntil || playing != null)) {
-            ExtraTurn.Next.DROP -> { Log.d(TAG, "coach: ${p.line.id} dropped, no quiet moment"); pending = null; settle() }
+        when (p.turn.next(t, voiceTalking = voice?.talkingOrAboutTo == true, blocked = t < chimeUntil || playing != null || !mayStartNow())) {
+            ExtraTurn.Next.DROP -> { Log.d(TAG, "coach: ${p.line.id} dropped, no quiet moment${if (!mayStartNow()) " (the mic listens on the speaker)" else ""}"); pending = null; settle() }
             ExtraTurn.Next.WAIT -> main.postDelayed(tick, POLL_MS)
             ExtraTurn.Next.GO -> { pending = null; play(p) }
         }
@@ -237,7 +245,7 @@ internal object CoachHost {
             // it (2.17) and shows "Listening again" after it (2.17), by its one rule (audio/Stage.kt).
             Stage.lineStarts(p, lengthMs, duck = true, cue = true)
             if (p.overlay) caption.value = Caption(++seq, p.line.caption, CoachSound.showMs(lengthMs))
-            Log.d(TAG, "coach: ${p.moment.name.lowercase()} ${p.voice}/${p.line.id} \"${p.line.caption}\" $lengthMs ms, mic deaf " +
+            Log.d(TAG, "coach: ${p.moment.name.lowercase()} ${p.voice}/${p.line.id} \"${p.line.caption}\" $lengthMs ms, sounds ${now() - p.askedAt} ms after it was asked, mic deaf " +
                 if (deafens) "${CoachSound.deafMs(lengthMs, headphones = false)} ms" else "no (headphones)")
         }, ended = { finished -> done(p, finished) })
     }

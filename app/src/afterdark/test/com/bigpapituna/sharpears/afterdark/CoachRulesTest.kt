@@ -290,7 +290,8 @@ class CoachRulesTest {
      */
     @Test fun theStarsLineWaitsOutLiamsNarrationAndPlaysAfterIt() {
         val host = File("src/afterdark/java/com/bigpapituna/sharpears/afterdark/CoachHost.kt").readText()
-        assertTrue("overlay = true, ExtraTurn(startAt = now(), waitMs = CoachSound.WAIT_MS, outlastsTheVoice = true)" in host)
+        assertTrue("ExtraTurn(startAt = now(), waitMs = CoachSound.waitMs(overlay = true, inTurn = inTurn), outlastsTheVoice = !inTurn)" in host)
+        assertEquals(CoachSound.WAIT_MS, CoachSound.waitMs(overlay = true, inTurn = false))
         assertTrue("overlay = false, ExtraTurn(startAt = now() + afterMs, waitMs = CoachSound.SHOWN_WAIT_MS, outlastsTheVoice = false)" in host)
         assertTrue("if (!on() || busy || held) return" in host)                       // one line waits at a time
         val turn = com.bigpapituna.sharpears.engine.voice.ExtraTurn(0, CoachSound.WAIT_MS, outlastsTheVoice = true)
@@ -299,5 +300,43 @@ class CoachRulesTest {
         assertEquals(com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.GO, turn.next(t, voiceTalking = false, blocked = false))
         // The lesson page and the song recap hush it as they go.
         assertTrue("onDispose { com.bigpapituna.sharpears.extras.Extras.hush() }" in File("src/main/java/com/bigpapituna/sharpears/ui/RunRecap.kt").readText())
+    }
+
+    /**
+     * 2.18.3 (Roy: "some keys are not being played when it's asking me to play the keys"): a coach line in the middle of a try
+     * made the mic deaf for its whole length (3 to 6 s; on the emulator a mistake line plus the octave hint dropped 7 injected
+     * notes, a recovery line 3). Now no line starts while the mic listens through the phone's speaker: a bubble's line leaves
+     * the bubble to the pup, an overlay line asked in the middle of a run is dropped after a moment, one asked as a try ends
+     * (the mic stops within a frame or two) plays once the mic stops. Headphones or the mic off: as before.
+     */
+    @Test fun noCoachLineStartsWhileTheMicListensOnTheSpeaker() {
+        assertFalse(CoachSound.mayStart(micListening = true, headphones = false))
+        assertTrue(CoachSound.mayStart(micListening = true, headphones = true))
+        assertTrue(CoachSound.mayStart(micListening = false, headphones = false))
+        val wait = CoachSound.waitMs(overlay = true, inTurn = true)
+        assertEquals(CoachSound.SHOWN_WAIT_MS, wait)
+        val next = com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.values()
+        // The middle of a run: the mic keeps listening, the line never starts and is dropped once its short wait is spent.
+        val mid = com.bigpapituna.sharpears.engine.voice.ExtraTurn(0, wait, outlastsTheVoice = false)
+        var t = 0L
+        var got = next[0]
+        while (t <= 3_000) {
+            got = mid.next(t, voiceTalking = false, blocked = !CoachSound.mayStart(micListening = true, headphones = false))
+            assertNotEquals(com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.GO, got)
+            if (got == com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.DROP) break
+            t += 50
+        }
+        assertEquals(com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.DROP, got)
+        assertTrue(t <= wait + 50)
+        // The end of a try: asked while the mic still listens, it plays as soon as the mic has stopped.
+        val end = com.bigpapituna.sharpears.engine.voice.ExtraTurn(0, wait, outlastsTheVoice = false)
+        assertEquals(com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.WAIT, end.next(0, voiceTalking = false, blocked = !CoachSound.mayStart(true, false)))
+        assertEquals(com.bigpapituna.sharpears.engine.voice.ExtraTurn.Next.GO, end.next(100, voiceTalking = false, blocked = !CoachSound.mayStart(false, false)))
+        // The host asks the rule for a bubble's line, an overlay line and each turn.
+        val host = File("src/afterdark/java/com/bigpapituna/sharpears/afterdark/CoachHost.kt").readText()
+        assertTrue("if (afterMs == 0L && !mayStartNow())" in host)
+        assertTrue("val inTurn = !mayStartNow()" in host)
+        assertTrue("playing != null || !mayStartNow()" in host)
+        assertTrue("CoachSound.mayStart(mic?.listening == true, Stage.headphones())" in host)
     }
 }
