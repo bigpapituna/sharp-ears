@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.audio.Clicks
 import com.bigpapituna.sharpears.audio.MicInput
@@ -214,22 +215,51 @@ private fun WorkoutHero(plan: WorkoutPlan, doneToday: Boolean, streak: Int, last
             if (streak > 0 && !com.bigpapituna.sharpears.ui.plainLook()) StreakBadge(streak)       // 2.15: no streak counter in the Plain look
         }
         Text(if (doneToday) "Next workout" else "Today", style = MaterialTheme.typography.labelLarge, color = c.onPrimaryContainer.copy(alpha = 0.75f))
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            plan.items.forEach { item ->
-                Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerLowest.copy(alpha = 0.7f)).padding(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Box(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(10.dp)).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
-                        EarArt(item.kind)
+        // 2.19.0 (QA): three tiles across broke "Progressions" mid-word and clipped the art on the Fold's cover screen at font
+        // scale 1.5; where a tile would be narrower than its words need, the three stack as rows (the art beside the words).
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val stacked = (maxWidth - 16.dp) / 3 < 100.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale
+            if (stacked) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                plan.items.forEach { item ->
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerLowest.copy(alpha = 0.7f)).padding(6.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(Modifier.size(width = 96.dp, height = 56.dp).clip(RoundedCornerShape(10.dp)).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+                            EarArt(item.kind)
+                        }
+                        Column(Modifier.weight(1f)) {
+                            TileTitle(item.kind.title)
+                            Text("${item.rounds} rounds", style = Numeric.merge(MaterialTheme.typography.labelSmall), color = c.onSurfaceVariant)
+                        }
                     }
-                    Text(item.kind.title, style = MaterialTheme.typography.labelLarge, color = c.onSurface, maxLines = 2,
-                        overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 2.dp))
-                    Text("${item.rounds} rounds", style = Numeric.merge(MaterialTheme.typography.labelSmall), color = c.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 2.dp))
+                }
+            } else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                plan.items.forEach { item ->
+                    Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerLowest.copy(alpha = 0.7f)).padding(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(10.dp)).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+                            EarArt(item.kind)
+                        }
+                        TileTitle(item.kind.title, Modifier.padding(horizontal = 2.dp))
+                        Text("${item.rounds} rounds", style = Numeric.merge(MaterialTheme.typography.labelSmall), color = c.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 2.dp))
+                    }
                 }
             }
         }
         ChunkyButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text(if (doneToday) "Do it again" else "Start workout") }
     }
+}
+
+/**
+ * A workout tile's game name: one line per word at most, so a one-word name ("Progressions") shrinks to fit (TextAutoSize)
+ * instead of breaking mid-word, and a two-word one breaks at its space.
+ */
+@Composable
+private fun TileTitle(title: String, modifier: Modifier = Modifier) {
+    val style = MaterialTheme.typography.labelLarge
+    androidx.compose.foundation.text.BasicText(title, modifier, style = style.copy(color = MaterialTheme.colorScheme.onSurface),
+        maxLines = title.trim().split(" ").size.coerceIn(1, 2),
+        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize))
 }
 
 /** Days in a row with a workout: a big number in a ring, or a nudge to start one. */

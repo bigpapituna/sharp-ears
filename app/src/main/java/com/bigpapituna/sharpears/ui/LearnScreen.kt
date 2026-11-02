@@ -163,7 +163,7 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 Text("Learn", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 // A kid's path has no count to keep up with (the map and its ticks say it). The road's count only; the line stays
                 // (empty) on the other tabs so the tab row does not jump.
-                if (!kid) Text(if (tab != LearnTabs.Tab.ROAD) "" else "${path.counted.count { done(it.id) && !skipped(it.id) }} of ${path.counted.count { !skipped(it.id) }} lessons",
+                if (!kid) Text(if (tab != LearnTabs.Tab.ROAD) "" else path.progressLine(done, skipped),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Pup(Pose.LEARNING, size = 56.dp)
