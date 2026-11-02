@@ -223,8 +223,12 @@ private fun WorkoutHero(plan: WorkoutPlan, doneToday: Boolean, streak: Int, last
                 plan.items.forEach { item ->
                     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerLowest.copy(alpha = 0.7f)).padding(6.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Box(Modifier.size(width = 96.dp, height = 56.dp).clip(RoundedCornerShape(10.dp)).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
-                            EarArt(item.kind)
+                        Box(Modifier.size(width = 112.dp, height = 56.dp).clip(RoundedCornerShape(10.dp)).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+                            // The art's own labels ("mi", "I V vi IV") are drawing, not reading: at the font scale of 1 they fit its box.
+                            val d = androidx.compose.ui.platform.LocalDensity.current
+                            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, 1f)) {
+                                EarArt(item.kind)
+                            }
                         }
                         Column(Modifier.weight(1f)) {
                             TileTitle(item.kind.title)
