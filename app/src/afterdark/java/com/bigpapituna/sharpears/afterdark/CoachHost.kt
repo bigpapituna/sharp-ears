@@ -175,7 +175,12 @@ internal object CoachHost {
         val v = voice() ?: return null
         if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook))) return null
         val c = context ?: return null
-        val files = courseFiles.getOrPut(v) { runCatching { c.assets.list("coach/$v/course").orEmpty().toSet() }.getOrDefault(emptySet()) }
+        // 2.19.0 (B-02): a short listing is checked file by file (AssetIndex), never a line in the pup's voice by mistake.
+        val files = courseFiles.getOrPut(v) {
+            com.bigpapituna.sharpears.engine.voice.AssetIndex({ c.assets.list("coach/$v/course").orEmpty().toList() },
+                { n -> c.assets.open("coach/$v/course/$n").close(); true }, { Log.w(TAG, "coach: the $v listing missed $it; found on disk") })
+                .also { it.prime() }
+        }
         return CoachGate.narrationOf(key, forWho(), files)?.let { "coach/$v/course/$it" }
     }
 

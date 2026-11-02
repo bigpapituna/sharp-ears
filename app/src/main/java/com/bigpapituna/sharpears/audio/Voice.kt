@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.Prefs
+import com.bigpapituna.sharpears.engine.voice.AssetIndex
 import com.bigpapituna.sharpears.engine.voice.Source
 import com.bigpapituna.sharpears.engine.voice.Speaker
 import com.bigpapituna.sharpears.engine.voice.SpeakingPolicy
@@ -51,8 +52,12 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     private val system = SystemSpeaker(context, prefs)
     private val model = KokoroSpeaker(context)
     private val clips = ClipPlayer(context, report = "natural_voice")
-    /** The recorded lines' file names: listing 3000 assets took about 100 ms of the first frame, so a thread reads it first. */
-    private val recorded: Set<String> by lazy { runCatching { context.assets.list("voice").orEmpty().toSet() }.getOrDefault(emptySet()) }
+    /**
+     * The recorded lines' file names: listing 3000 assets took about 100 ms of the first frame, so a thread reads it first.
+     * 2.19.0 (B-02): a name the listing lacks is checked on disk before the line goes to the phone's voice (a short listing).
+     */
+    private val recorded = AssetIndex({ context.assets.list("voice").orEmpty().toList() },
+        { n -> context.assets.open("voice/$n").close(); true }, { Log.w(TAG, "voice: the listing missed $it; found on disk") })
 
     /** The recorded clip speaker: the line's recording or the coach's narration of it. */
     private val clipSpeaker = object : Speaker {
@@ -92,7 +97,7 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     init {
         mic.onStopped = { onMain { policy.micStopped() } }
         // The recorded list and the coach's course list load in the background while the first screen opens.
-        Thread({ recorded.size; com.bigpapituna.sharpears.extras.Extras.narration("") }, "voice-lists").start()
+        Thread({ recorded.prime(); com.bigpapituna.sharpears.extras.Extras.narration("") }, "voice-lists").start()
         if (enabled && prefs.naturalVoice) model.warmUp()
     }
 
