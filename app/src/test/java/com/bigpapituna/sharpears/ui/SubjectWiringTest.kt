@@ -46,7 +46,10 @@ class SubjectWiringTest {
         assertTrue(host > 0 && host < lesson.indexOf("} else if (step.exercise == null) {"))
         assertTrue("SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) }" in lesson)
         val stage = src("ui/Subjects.kt")
-        for (g in listOf("ChessPuzzle", "ChessReach", "CookSession")) assertTrue(g, "is Game.$g -> ComingSoon(" in stage)
+        // 2.20 merge: each subject's line draws its own stage now.
+        assertTrue("is Game.ChessPuzzle -> Box(modifier) { com.bigpapituna.sharpears.ui.chess.ChessPuzzleStage(g, onEnded) }" in stage)
+        assertTrue("is Game.ChessReach -> Box(modifier) { com.bigpapituna.sharpears.ui.chess.ChessReachStage(g, onEnded) }" in stage)
+        assertTrue("is Game.CookSession -> ComingSoon(" in stage)
         // The predicates: a subject's step is never a Playground stage, a Playground step never a subject's.
         val puzzle = Step(StepKind.PLAY, "Find the mate.", game = Game.ChessPuzzle("mateIn1", 400..800, 5))
         val withExercise = puzzle.copy(exercise = Exercise(right = "C4:1"))

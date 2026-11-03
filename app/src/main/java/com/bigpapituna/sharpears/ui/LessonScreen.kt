@@ -358,6 +358,10 @@ fun LessonScreen(
                 val text = "$what: $score percent. " + if (passed) (if (last) "Passed." else "Passed. On to the next step.") else "You need ${s.exercise?.pass ?: 80}. Play it again."
                 com.bigpapituna.sharpears.engine.Feedback(text, text)
             }
+            // packs (chess): moves, not notes (engine/chess ChessWords); the stage ends a step only once it is solved.
+            else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle || s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessReach)
+                (if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle) com.bigpapituna.sharpears.engine.chess.ChessWords.puzzles(report.groups, report.wrongKeys, !last)
+                else com.bigpapituna.sharpears.engine.chess.ChessWords.reach(report.groups, report.wrongKeys, !last)).let { com.bigpapituna.sharpears.engine.Feedback(it, it) }
             else if (s.kind == StepKind.RAMP) com.bigpapituna.sharpears.engine.Feedback("Full speed. " + if (last) "Lesson done." else "On to the next step.",
                 "Full speed. " + if (last) "Lesson done." else "On to the next step.")
             else feedbackLine(report, perform = s.kind == StepKind.PERFORM, pass = s.exercise?.pass ?: 80, next = !last, flats = s.exercise?.flats == true)
@@ -455,9 +459,11 @@ fun LessonScreen(
                 // runner around it (Next, the step pop, the cheers, the finish) is shared.
                 Column(Modifier.weight(1f)) {
                     PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
-                    key(index, run) {
-                        SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) }, Modifier.weight(1f).fillMaxWidth())
-                    }
+                    // The cheers (a right move or a wrong one, as a key) and the step pop's area, as the player's steps have them.
+                    key(index, run) { androidx.compose.runtime.CompositionLocalProvider(com.bigpapituna.sharpears.ui.pup.LocalCheers provides cheerPops) {
+                        SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) },
+                            Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { stepArea.value = it.boundsInRoot() })
+                    } }
                 }
             } else if (step.exercise == null) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -47,7 +47,7 @@ fun PlaygroundStage(step: Step, lessonId: String, deps: LessonDeps, inject: Stri
     SharpEarsTheme(dark = true) {
         Box(modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)).background(Stage)) {
             androidx.compose.runtime.CompositionLocalProvider(LocalStageHearing provides hearing) {
-            when (step.game) {
+            when (val g = step.game) {
                 Game.HIGH_LOW -> HighLowStage(step, lessonId, deps, inject, onEnded)
                 Game.KEY_HUNT -> KeyHuntStage(step, lessonId, deps, inject, onEnded)
                 Game.CLAP -> ClapStage(step, lessonId, deps, inject, onEnded)

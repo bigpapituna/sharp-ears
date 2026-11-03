@@ -60,10 +60,10 @@ fun hasSubjectStage(step: Step): Boolean = when (step.game) {
 @Composable
 fun SubjectStage(step: Step, lessonId: String, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
     LaunchedEffect(step) { Log.d(TAG, "subject: $lessonId ${step.game?.name} step drawn") }
-    when (step.game) {
+    when (val g = step.game) {
         // Chess (ui/chess): the puzzle board and the reach board.
-        is Game.ChessPuzzle -> ComingSoon("Chess puzzles", modifier)
-        is Game.ChessReach -> ComingSoon("Moving the pieces", modifier)
+        is Game.ChessPuzzle -> Box(modifier) { com.bigpapituna.sharpears.ui.chess.ChessPuzzleStage(g, onEnded) }
+        is Game.ChessReach -> Box(modifier) { com.bigpapituna.sharpears.ui.chess.ChessReachStage(g, onEnded) }
 
         // Cooking (ui/cooking): the guided session.
         is Game.CookSession -> ComingSoon("The cooking session", modifier)

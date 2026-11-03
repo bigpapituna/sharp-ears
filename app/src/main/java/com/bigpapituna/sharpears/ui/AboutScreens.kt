@@ -176,6 +176,8 @@ private val COMPONENTS = listOf(
         "Apache License 2.0; MIT License; GPL 3.0 (pronunciation data)", "apache-2.0.txt"),
     Component("VSCO 2 Community Edition upright piano samples", "Simon Dalzell (Ivy Audio) and Versilian Studios", "CC0 1.0 (public domain)", null),
     Component("Fluid R3 GM SoundFont (the ukulele and guitar notes)", "Frank Wen and Toby Smithe", "MIT License", "mit-fluidr3.txt"),
+    Component("chesslib, with Apache Commons Lang", "Ben-Hur Carlos Vieira Langoni Junior, The Apache Software Foundation", "Apache License 2.0", "apache-2.0.txt"),
+    Component("Chess puzzles from the Lichess puzzle database", "lichess.org", "CC0 1.0 (public domain)", null),
 )
 
 /** Every third-party component and song source, with its licence; tap a licence to read its full text. */
