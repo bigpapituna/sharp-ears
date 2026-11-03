@@ -156,6 +156,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             Spacer(Modifier.weight(1f))
             EarChip(ears.state)
         }
+        // 2.20.2: the step's photo, or its streamed clip (StepClip.kt).
+        StepPicture(recipe.id, index, Modifier.fillMaxWidth().weight(1f))
         Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 34.sp),
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })

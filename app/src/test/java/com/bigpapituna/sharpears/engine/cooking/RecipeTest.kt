@@ -17,7 +17,7 @@ class RecipeTest {
     }
 
     @Test fun everyFileIsListedAndEveryIdHasAFile() {
-        val files = DIR.listFiles { f -> f.extension == "json" && !f.name.startsWith("coach_") }!!.map { it.nameWithoutExtension }.toSet()
+        val files = DIR.listFiles { f -> f.extension == "json" && !f.name.startsWith("coach_") && f.name != "clips.json" }!!.map { it.nameWithoutExtension }.toSet()
         assertEquals("assets/cooking files vs Recipes.BUNDLED", files, Recipes.BUNDLED.toSet())
         assertEquals("ids listed once", Recipes.BUNDLED.size, Recipes.BUNDLED.toSet().size)
     }

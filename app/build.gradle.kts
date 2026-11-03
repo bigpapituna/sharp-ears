@@ -54,8 +54,8 @@ android {
         applicationId = "com.bigpapituna.sharpears"
         minSdk = 28   // Android 9: microphone addresses (bottom/back) need API 28
         targetSdk = 37
-        versionCode = 41
-        versionName = "2.20.1"
+        versionCode = 42
+        versionName = "2.20.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The Fold's ABI only: the x86_64 emulators run arm64 apps through their ARM translation (the speech library loads
         // only with the Kokoro model installed, which the emulators never have). x86_64 cost 26 MB of every install.
@@ -80,10 +80,16 @@ android {
         buildConfigField("String", "DEBUG_ROUTE_KEY_SHA256", "\"$debugRouteKeySha256\"")
         // Songs marked privateOnly (engine/chords/PopSongsTemp.kt) show only when secrets.properties says PRIVATE_BUILD=true (scripts/set-private-build.ps1); public by default.
         buildConfigField("boolean", "PRIVATE_BUILD", "${secret("PRIVATE_BUILD", "false").trim().equals("true", ignoreCase = true)}")
+        // 2.20.2: where streamed media lives (cooking step clips at <base>cooking/<file>.mp4, ui/cooking/StepClip.kt);
+        // `-Psharpears.mediabaseurl=<url>` (http://127.0.0.1:8766/ with adb reverse, debug builds only), else secrets.properties'
+        // MEDIA_BASE_URL, else empty: nothing streams and every step shows its photo.
+        val mediaUrl = providers.gradleProperty("sharpears.mediabaseurl").orNull ?: secret("MEDIA_BASE_URL")
+        buildConfigField("String", "MEDIA_BASE_URL", "\"$mediaUrl\"")
         // 2.20 voice packs (src/afterdark VoicePacks.kt): where <voice>.zip is downloaded from; `-Psharpears.voicepackurl=<url>` for
-        // a local server (http://127.0.0.1:8765/ with adb reverse tcp:8765 tcp:8765, debug builds only), else secrets.properties' VOICE_PACK_URL, else the GitHub release.
+        // a local server (http://127.0.0.1:8765/ with adb reverse tcp:8765 tcp:8765, debug builds only), else secrets.properties'
+        // VOICE_PACK_URL, else <MEDIA_BASE_URL>voices/ when that is set (2.20.2), else the GitHub release.
         val packUrl = providers.gradleProperty("sharpears.voicepackurl").orNull
-            ?: secret("VOICE_PACK_URL", "https://github.com/bigpapituna/sharp-ears/releases/download/voices-1/")
+            ?: secret("VOICE_PACK_URL", mediaUrl.takeIf { it.isNotEmpty() }?.let { "${it}voices/" } ?: "https://github.com/bigpapituna/sharp-ears/releases/download/voices-1/")
         buildConfigField("String", "VOICE_PACK_URL", "\"$packUrl\"")
     }
 
@@ -125,6 +131,7 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.window)           // Fold tabletop posture (DESIGN 2.2)
     implementation(libs.youtube.player)   // official IFrame embed for tutorials (PLAN 6.3)
+    implementation(libs.media3.exoplayer) // 2.20.2: streamed cooking step clips (ui/cooking/StepClip.kt)
     if (withPostHog) implementation(libs.posthog.android)   // tester analytics, only on a build with POSTHOG_KEY (above)
     implementation("com.github.bhlangonijr:chesslib:1.3.4")   // chess legal moves, check and mate (Apache 2.0), JitPack (settings.gradle.kts)
     implementation(files("libs/sherpa-onnx-1.13.8.aar"))   // on-device Kokoro speech (Apache 2.0), github.com/k2-fsa/sherpa-onnx

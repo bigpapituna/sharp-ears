@@ -2890,13 +2890,48 @@ in that order), versionCode 40, not pushed, tagged or released. The plan is docs
 - Picker (Roy chose "badge + photo gallery"): engine/subject/SubjectPicker.kt (who gets the gallery, done/next per subject via CoursePath.next); ui/Subjects.kt badge atop the rail (slim row on phone and cover), photo-card gallery sheet ("What do you want to learn?", `--es screen subjects`, opens once after the update via Prefs.subjectGalleryShown); Today on a non-piano subject shows that subject's Continue card and hides piano rows; Songs/Practice headers say "Piano" off piano.
 - Lesson pictures (Roy: "why are the new lessons just words"): engine/theory/SubjectVisuals.kt FretboardVisual (drawn with FretboardLane's shared drawFretboard/drawChordDiagram; strings via Neck "string:fret" counted from the floor), BoardVisual (read-only ChessBoard with tints and arrows; SubjectVisualsTest checks every FEN, move and promised mate/check/pin), PhotoVisual (12 technique_* photos from Roy's Gemini plan, falls back to recipeArt). Every READ scene has one except 7 posture scenes. PacksSpokenLinesTest + test/resources/packs-spoken-keys.txt freeze the spoken lines (the subjects coach render is keyed on them): change a caption only together with a re-render.
 
-## 2.20.2 chess board restyle (branch packs-chessboard, not merged)
+## 2.20.2 chess board restyle (branch packs-chessboard, merged in 2.20.2 below)
 - Roy: "not a fan of how the chessboard looks". ui/chess/Board.kt: cream (#EDDFC4) and walnut-plum (#8B5D4F) squares in a dark wood frame with a groove, lamp sheen and inner shadow; coordinates inside the edge squares in the other colour; amber wash for last move (soft) and selected (strong), dots (rings on captures), red radial on a king in check (`BoardLook.check`, `checkedKing(board)`, "in check" added to the square's TalkBack label), teal tint for a lesson's squares, one rounded 78% amber arrow that stops short of its pieces. BoardColors holds the colours (BoardColorsTest holds the contrast).
 - Pieces: res/drawable/chess_{w,b}_{k,q,r,b,n,p}.xml, Colin M.L. Burnett's Wikimedia set used under its 3-clause BSD option (also offered under GFDL, GPL, CC BY-SA 3.0); scripts/chess_pieces_to_vector.py converts scripts/chess-pieces/*.svg (fills warmed to ivory and near-black). Licences screen entry + assets/licenses/bsd3-cburnett-chess.txt. No glyphs left.
 - Motion: a piece slides in 180 ms ease-out (wrong move: out 110 ms, back 180 ms); skipped when the system's animations are off (`reducedMotion()`), arrows then appear grown. Soft piece shadow: blurred silhouette on Android 12+, hard offset below.
 
-## 2.20.2 riffs (branch packs-riffs, off main 2.20.1, not merged)
+## 2.20.2 riffs (branch packs-riffs, merged in 2.20.2 below)
 - A sixth level, "Riffs", ends each strings course (CourseUkulele.kt RIFFS 6 lessons `uke-riff-*`, CourseGuitar.kt RIFFS 8 `gtr-riff-*`; the old five levels untouched). Each lesson: READ (3-4 FretboardVisual scenes), LISTEN the whole, PLAY half one, PLAY half two, PLAY whole, PERFORM twice through (pass 80). Built by the file-private `riff(...)` helper, so LISTEN = first + second, the last PLAY = the same, the PERFORM starts with the first half.
 - Uke: chop (reggae off-beat, 72), island strum (calypso, 72), rolling fingerpick (C Am F G, 66), When the Saints (public domain tune, 80), campfire hook (hammer-on pairs as plain notes, 72), blues lick in C (blues scale, 76). Guitar: power chord riff (E5 A5, 80), boogie in E (72), pentatonic lick in E minor (80), campfire hook (76), Travis-style thumb and fingers (66), walking bass (76), Greensleeves in E minor (public domain, 3/4, 72), A minor roll (3/4 six-note roll, 66). Everything else is original, written in a plain style. No G2 anywhere, nothing past the fourth fret.
 - RiffsTest guards what the matcher needs: no pitch at B4 or lower struck again within 400 ms at the lesson's tempo, no G2, the halves make the whole, the lane's dots (Placement, lowest fret) are all shown by the READ pictures. ExerciseRangeTest counts 26 and 32 lessons and a sixth level title.
 - Spoken lines: 150 new lines (docs/RIFFS-NEW-LINES.json, [{key, orig}] for the coach render); packs-spoken-keys.txt only gained lines (289 added, none changed). The old levels' words are byte-identical.
+
+### 2.20.2 status (branch `packs-merge2`, versionCode 42; main 2.20.1 + packs-chessboard + packs-riffs, CLAUDE.md the only conflict, both kept; not pushed or released)
+- Chessboard and Riffs: the two sections above, unchanged by the merge.
+- Step photos: every one of the 196 cooking steps has one. scripts/step_photos.py reads art/steps/steps-map.json, copies the 134 step-*.webp
+  into res/drawable-nodpi as step_<recipe>_<index>.webp (3.7 MB; shared steps copied once) and writes ui/cooking/StepPhotos.kt
+  (`STEP_PHOTOS`, recipe id -> one drawable per step, technique_/skill_/dinner_ reused). Rerun it when the set changes.
+  CookSession shows ui/cooking/StepClip.kt `StepPicture` above the step text: the photo with SubjectScenes' kenBurns over 20 s,
+  a 600 ms cross-fade between steps.
+- Streamed clips: assets/cooking/clips.json ({recipeId: {stepIndex: file}}, `Recipes.clips`, `Recipes.clipUrl(base, id, i)`;
+  RecipeTest and CourseContentTest skip it like coach_cooking.json) lists 25 steps over 18 clips: dice-onion, mince-garlic,
+  pan-hot on every step whose photo is that technique, and steak-pan-sauce-greens-0..14 on that recipe's own steps (a recipe's
+  own clip wins). A step with a clip plays it muted and looping in the photo's place from MEDIA_BASE_URL + "cooking/" + file:
+  Media3 ExoPlayer 1.11.1 (media3-exoplayer only, no media3-ui: a TextureView cropped to cover, clipped round), one process-wide
+  SimpleCache (cacheDir/clips, 200 MB LRU), the next step's clip prefetched by CacheWriter. The photo stays on top until the
+  clip's first frame renders and comes back on any error, no network or empty base URL (no spinner, nothing waits). No audio
+  focus is taken; the player is released when the session leaves (logged `cook: clip player released`). Logs: `cook: clip
+  loading|playing|prefetched|prefetch failed|failed (<code>), the photo stays`. StepMediaTest: a photo per step, clips on real steps.
+- scripts/encode_clips.py: art/video/*.mp4 -> art/video/stream/<same>.mp4 (960x540 H.264 High, CRF 26 capped at 1.5 Mbps, no
+  audio, +faststart, 8 s; these clips come out at 0.37-0.84 Mbps, 0.37-0.84 MB each), skips a file still being written, then
+  rewrites clips.json from what is in stream/. Clips are never in the APK; upload stream/*.mp4 to <MEDIA_BASE_URL>cooking/.
+- MEDIA_BASE_URL (build.gradle.kts): `-Psharpears.mediabaseurl=<url>`, else secrets.properties MEDIA_BASE_URL, else empty (photos
+  only). VOICE_PACK_URL now defaults to MEDIA_BASE_URL + "voices/" when MEDIA_BASE_URL is set and VOICE_PACK_URL is not (else
+  the GitHub release as before). Roy's host is an R2 bucket (voices/<voice>.zip, cooking/<clip>.mp4), set in his secrets.properties.
+- Emulator test (5562 Fold_QA_GU, `-gpu swiftshader_indirect`): the stock `c2.goldfish.h264.decoder` fails under swiftshader
+  (ERROR_CODE_DECODING_FAILED; the photo stayed, so the fallback held); start the AVD with `-feature -HardwareDecoder` and
+  c2.android.avc plays. Local server: a folder with cooking/<file>.mp4, `python -m http.server 8766`, `adb reverse tcp:8766
+  tcp:8766`, build with `-Psharpears.mediabaseurl=http://127.0.0.1:8766/`, `--es lesson cook-shakshuka --ei step 1`. Seen:
+  dice-onion streamed and played (one GET, loops from cache), mince-garlic prefetched and played 0.4 s after Next with no new
+  GET, step 3 photo only, player released on Back; server stopped + cache cleared: prefetch failed, then
+  ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, the photo shown throughout. Screens app/build/screens/2202-*.png (not committed).
+- Checks: 2,196 JVM tests, all green but PopPrivateTest (keyless worktree); lint 0 errors, 35 warnings. Keyed-style debug APK on a
+  clean package: 199,129,298 bytes (under 200,000,000 by 0.87 MB; step photos 3.7 MB, Media3 the rest of the growth).
+- Open: the clips are not uploaded by this branch; no real-phone or real-R2 playback check yet; the muted clip keeps playing if the
+  app goes to the background mid-step (it stops when the session closes); the APK margin is thin (next trims: re-encode the step
+  photos at a lower webp quality, about 1.5 MB, or move them to the media host like the clips).

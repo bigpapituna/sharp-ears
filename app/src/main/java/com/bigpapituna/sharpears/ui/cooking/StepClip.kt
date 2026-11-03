@@ -1,0 +1,135 @@
+package com.bigpapituna.sharpears.ui.cooking
+
+import android.content.Context
+import android.net.Uri
+import android.util.Log
+import android.view.TextureView
+import androidx.annotation.OptIn
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.database.StandaloneDatabaseProvider
+import androidx.media3.datasource.DataSpec
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.cache.CacheDataSource
+import androidx.media3.datasource.cache.CacheWriter
+import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
+import androidx.media3.datasource.cache.SimpleCache
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import com.bigpapituna.sharpears.BuildConfig
+import com.bigpapituna.sharpears.TAG
+import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.ui.theory.kenBurns
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runInterruptible
+import java.io.File
+
+/**
+ * 2.20.2: the cook session's picture of step [index]: its photo (STEP_PHOTOS) with a slow Ken Burns, cross-fading between
+ * steps; on a step with a clip (Recipes.clips) and a media host (BuildConfig.MEDIA_BASE_URL), the clip streams muted and
+ * looping in its place. The photo stays on top until the clip's first frame renders and comes back on any error, so a slow
+ * or missing network never blocks the step. The next step's clip is cached while this one shows. The player is the
+ * session's and goes with it; it takes no audio focus (no sound), so the recogniser keeps the mic.
+ */
+@OptIn(UnstableApi::class)
+@Composable
+internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val base = BuildConfig.MEDIA_BASE_URL
+    val url = Recipes.clipUrl(base, recipeId, index)
+    val player = remember(recipeId) {
+        if (base.isEmpty() || Recipes.clips[recipeId].isNullOrEmpty()) null
+        else ExoPlayer.Builder(context).setMediaSourceFactory(DefaultMediaSourceFactory(ClipCache.source(context))).build()
+            .apply { volume = 0f; repeatMode = Player.REPEAT_MODE_ONE }
+    }
+    var showing by remember { mutableStateOf<String?>(null) }   // the clip whose first frame is on screen
+    DisposableEffect(player) {
+        val listener = object : Player.Listener {
+            override fun onRenderedFirstFrame() {
+                val now = player?.currentMediaItem?.localConfiguration?.uri?.toString()
+                if (now != showing) Log.d(TAG, "cook: clip playing $now")   // once, not on every loop
+                showing = now
+            }
+            override fun onPlayerError(error: PlaybackException) {
+                Log.d(TAG, "cook: clip failed (${error.errorCodeName}), the photo stays")
+                showing = null
+            }
+        }
+        player?.addListener(listener)
+        onDispose { player?.run { release(); Log.d(TAG, "cook: clip player released") } }
+    }
+    LaunchedEffect(player, index) {
+        player ?: return@LaunchedEffect
+        showing = null
+        if (url == null) player.clearMediaItems()
+        else { player.setMediaItem(MediaItem.fromUri(url)); player.prepare(); player.play(); Log.d(TAG, "cook: clip loading $url") }
+        Recipes.clipUrl(base, recipeId, index + 1)?.takeIf { it != url }?.let { ClipCache.prefetch(context, it) }
+    }
+
+    BoxWithConstraints(modifier.clip(RoundedCornerShape(14.dp))) {
+        if (player != null) {
+            // Cover the box at the clip's 16:9, cropped like the photo.
+            val w = maxOf(maxWidth, maxHeight * 16 / 9)
+            AndroidView({ TextureView(it).also(player::setVideoTextureView) }, Modifier.requiredSize(w, w * 9 / 16))
+        }
+        val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, tween(400), label = "photo")
+        Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, tween(600), label = "step photo") { i ->
+            (STEP_PHOTOS[recipeId]?.getOrNull(i) ?: recipeArt(recipeId))?.let { KenBurns(ImageBitmap.imageResource(it), i) }
+        }
+    }
+}
+
+/** One photo, zooming and drifting slowly over 20 s (SubjectScenes' kenBurns, as the lesson's photo scenes do). */
+@Composable
+private fun KenBurns(img: ImageBitmap, index: Int) {
+    val p = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { p.animateTo(1f, tween(20_000, easing = LinearEasing)) }
+    Canvas(Modifier.fillMaxSize()) { kenBurns(img, index, p.value, 1f) }
+}
+
+/** The clips' download cache, one for the process: 200 MB in cacheDir, least recently used out first. */
+@OptIn(UnstableApi::class)
+private object ClipCache {
+    private var cache: SimpleCache? = null
+
+    @Synchronized fun source(context: Context): CacheDataSource.Factory {
+        val c = cache ?: SimpleCache(File(context.cacheDir, "clips"), LeastRecentlyUsedCacheEvictor(200L shl 20),
+            StandaloneDatabaseProvider(context.applicationContext)).also { cache = it }
+        return CacheDataSource.Factory().setCache(c)
+            .setUpstreamDataSourceFactory(DefaultHttpDataSource.Factory().setConnectTimeoutMs(4000).setReadTimeoutMs(6000))
+    }
+
+    /** Downloads [url] into the cache (a no-op when it is there); quiet on failure, the step will just show its photo. */
+    suspend fun prefetch(context: Context, url: String) = runCatching {
+        val writer = CacheWriter(source(context).createDataSource(), DataSpec(Uri.parse(url)), null, null)
+        runInterruptible(Dispatchers.IO) { writer.cache() }
+        Log.d(TAG, "cook: clip prefetched $url")
+    }.onFailure { Log.d(TAG, "cook: clip prefetch failed $url (${it.javaClass.simpleName})") }
+}

@@ -210,7 +210,7 @@ internal fun DrawScope.photoScene(v: PhotoVisual, photos: List<ImageBitmap>, t: 
     }
 }
 
-private fun DrawScope.kenBurns(img: ImageBitmap, index: Int, p: Float, alpha: Float) {
+internal fun DrawScope.kenBurns(img: ImageBitmap, index: Int, p: Float, alpha: Float) {
     val iw = img.width.toFloat(); val ih = img.height.toFloat()
     val cover = maxOf(size.width / iw, size.height / ih)
     val zoomIn = index % 2 == 0

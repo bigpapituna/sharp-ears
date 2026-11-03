@@ -41,6 +41,21 @@ object Recipes {
 
     fun of(id: String): Recipe = all.firstOrNull { it.id == id } ?: error("no bundled recipe \"$id\" (Recipes.BUNDLED)")
 
+    /**
+     * 2.20.2: assets/cooking/clips.json ({recipeId: {stepIndex: "<file>.mp4"}}, written by scripts/encode_clips.py), the steps
+     * whose photo gives way to a streamed clip. Not a recipe: RecipeTest skips it like coach_*.json.
+     */
+    val clips: Map<String, Map<Int, String>> by lazy {
+        val r = read ?: { f -> java.io.File("src/main/assets/cooking/$f").readText() }
+        (MiniJson.read(r("clips.json")) as Map<*, *>).entries.associate { (id, steps) ->
+            id as String to (steps as Map<*, *>).entries.associate { (i, f) -> (i as String).toInt() to f as String }
+        }
+    }
+
+    /** Where [recipeId]'s step [index] clip streams from: null without a clip or without a media host ([base] empty). */
+    fun clipUrl(base: String, recipeId: String, index: Int): String? =
+        clips[recipeId]?.get(index)?.takeIf { base.isNotEmpty() }?.let { "${base}cooking/$it" }
+
     private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill")
     private val STEP = setOf("text", "seconds", "timer", "checkIn")
 
