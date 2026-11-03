@@ -24,6 +24,11 @@
         <exclude domain="file" path="kokoro" />
         <!-- 2.20: downloaded voice packs (about 60 MB each), downloaded again when wanted -->
         <exclude domain="file" path="coach" />
+        <!-- 2.22.1 (review R-02): the plates' photos (data/KitchenStore.kt) and the media host's mirror (ui/cooking/Media.kt) are
+             over the quota after a few plates. The Cookbook entries (the "kitchen" preference file) still back up. A
+             phone-to-phone transfer has no quota: the photos and the mirror go along. -->
+        <exclude domain="file" path="cookbook" />
+        <exclude domain="file" path="media" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="reports.xml" />

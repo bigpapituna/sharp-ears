@@ -43,4 +43,21 @@ class BackupRulesTest {
         }
         assertEquals(2, Regex("<(cloud-backup|device-transfer)>").findAll(extraction).count())
     }
+
+    /**
+     * 2.22.1 (review R-02): the plates' photos and the media mirror stay out of the cloud backup (over the 25 MB quota after a
+     * few plates, which stopped the whole backup); the kitchen's own preference file (the Cookbook, the plan) still goes.
+     */
+    @Test fun theKitchensPhotosAndMirrorStayOutOfTheCloudBackup() {
+        val code = main.resolve("java/com/bigpapituna/sharpears")
+        assertTrue(code.resolve("data/KitchenStore.kt").readText().contains("File(context.filesDir, \"cookbook\")"))
+        assertTrue(code.resolve("ui/cooking/Media.kt").readText().contains("File(context.filesDir, \"media\")"))
+        val full = File(main, "res/xml/backup_rules.xml").readText()
+        val cloud = Regex("(?s)<cloud-backup>(.*?)</cloud-backup>").find(File(main, "res/xml/data_extraction_rules.xml").readText())!!.groupValues[1]
+        for ((name, text) in listOf("backup_rules" to full, "cloud-backup" to cloud)) {
+            assertTrue(name, text.contains("<exclude domain=\"file\" path=\"cookbook\" />"))
+            assertTrue(name, text.contains("<exclude domain=\"file\" path=\"media\" />"))
+            assertFalse(name, text.contains("path=\"${KitchenStore.FILE}"))
+        }
+    }
 }
