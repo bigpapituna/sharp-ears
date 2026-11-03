@@ -134,7 +134,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null },
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
-    if (planning) PlanSheet(dinners, kitchen, week, onDismiss = { planning = false })
+    if (planning) PlanSheet(Kitchen.dinners(dinners), kitchen, week, onDismiss = { planning = false })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         PantryChips(have, { have = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
             Modifier.padding(horizontal = 20.dp))
@@ -228,7 +228,10 @@ internal fun PantryChips(have: Set<String>, onChange: (Set<String>) -> Unit, mod
 @Composable
 private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val picked = remember { mutableStateListOf<String>().apply { addAll(kitchen.book.plan(week).filter { id -> dinners.any { it.id == id } }) } }
+    val picked = remember { mutableStateListOf<String>().apply {
+        addAll(Kitchen.planKept(kitchen.book.plan(week), dinners.map { it.id }.toSet(),
+            TrendingFeed.manifest.value?.entries?.filter { it.category == "dinner" }?.map { it.id }?.toSet()))
+    } }
     var listing by remember { mutableStateOf(picked.isNotEmpty()) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
