@@ -49,7 +49,11 @@ data class TrendingManifest(val week: String, val entries: List<TrendingEntry>) 
  */
 class TrendingCache(private val dir: File, private val fetch: (String) -> ByteArray?) {
     /** The manifest kept from the last good fetch, or null. */
-    fun load(): TrendingManifest? = file(TrendingManifest.PATH)?.takeIf { it.isFile }?.let { TrendingManifest.parse(it.readText()) }
+    fun load(): TrendingManifest? = file(TrendingManifest.PATH)?.let(::read)?.let { TrendingManifest.parse(it) }
+
+    /** 2.22.1: the last [refresh] got a good manifest from the host (not the kept copy). */
+    var fetched = false
+        private set
 
     /**
      * Fetches the manifest: a good one is kept (written whole, then put in place) and the folders of recipes no longer in it
@@ -57,20 +61,32 @@ class TrendingCache(private val dir: File, private val fetch: (String) -> ByteAr
      */
     fun refresh(): TrendingManifest? {
         val bytes = fetch(TrendingManifest.PATH)
-        val fresh = bytes?.let { TrendingManifest.parse(String(it, Charsets.UTF_8)) } ?: return load()
+        val fresh = bytes?.let { TrendingManifest.parse(String(it, Charsets.UTF_8)) } ?: return load().also { fetched = false }
+        fetched = true
         write(TrendingManifest.PATH, bytes)
         val keep = fresh.entries.map { it.id }.toSet()
         File(dir, "trending").listFiles { f -> f.isDirectory && f.name !in keep }?.forEach { it.deleteRecursively() }
         return fresh
     }
 
-    /** [e]'s recipe: from the mirror, else fetched once and kept; null when neither has a good one. */
-    fun recipe(e: TrendingEntry): Recipe? {
+    /**
+     * [e]'s recipe: from the mirror, else fetched and kept; null when neither has a good one. 2.22.1 (review R-06, QA U-1): only a
+     * recipe that parses is kept, and a kept one that no longer parses is deleted, so a fixed upload reaches the phone. [fresh]
+     * (the manifest just came from the host, once per app start) asks the host again: a recipe corrected under the same id
+     * replaces the kept one; the kept one stays when the host fails or sends a bad one.
+     */
+    // ponytail: photos are kept by path and never asked again; a changed photo goes up under a new file name (the manifest's
+    // "photo", the recipe's "photos"). A Last-Modified check per photo is the upgrade if that is too strict.
+    fun recipe(e: TrendingEntry, fresh: Boolean = false): Recipe? {
         val f = file(e.json) ?: return null
-        val text = if (f.isFile) f.readText() else fetch(e.json)?.also { write(e.json, it) }?.let { String(it, Charsets.UTF_8) } ?: return null
-        return runCatching { Recipes.parse(e.json, text, remote = true, id = e.id) }.getOrNull()
-            ?.let { r -> r.copy(category = e.category, shelves = (r.shelves + e.shelves.filter { it in Recipes.SHELVES }).distinct()) }
+        fun fetched() = fetch(e.json)?.let { bytes -> parse(e, String(bytes, Charsets.UTF_8))?.also { write(e.json, bytes) } }
+        if (fresh || !f.isFile) fetched()?.let { return it }
+        val kept = read(f) ?: return null
+        return parse(e, kept) ?: run { f.delete(); if (fresh) null else fetched() }
     }
+
+    private fun parse(e: TrendingEntry, text: String): Recipe? = runCatching { Recipes.parse(e.json, text, remote = true, id = e.id) }.getOrNull()
+        ?.let { r -> r.copy(category = e.category, shelves = (r.shelves + e.shelves.filter { it in Recipes.SHELVES }).distinct()) }
 
     /** A recipe kept from an earlier start by its id (a lesson restored before the feed loaded). */
     fun cached(id: String): Recipe? = load()?.entries?.firstOrNull { it.id == id }?.let { e -> file(e.json)?.takeIf { it.isFile }?.let { recipe(e) } }
@@ -78,12 +94,21 @@ class TrendingCache(private val dir: File, private val fetch: (String) -> ByteAr
     /** [path] in the mirror; null for a path that could leave it. */
     fun file(path: String): File? = path.takeIf(Recipes::safePath)?.let { File(dir, it) }
 
-    /** Writes [bytes] at [path] whole: into a temporary file beside it, then moved in place. */
-    fun write(path: String, bytes: ByteArray) {
-        val f = file(path) ?: return
-        f.parentFile?.mkdirs()
-        val tmp = File(f.parentFile, f.name + ".part")
-        tmp.writeBytes(bytes)
-        if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f) }
+    /** [f]'s text, or null when it is not there or cannot be read. */
+    private fun read(f: File): String? = runCatching { f.takeIf { it.isFile }?.readText() }.getOrNull()
+
+    /**
+     * Writes [bytes] at [path] whole: into a temporary file beside it, then moved in place. 2.22.1: false, never a throw, when the
+     * mirror cannot take it (review R-04: a full disk, or a kept file where this path's folder goes, crashed the app); each write
+     * has its own temporary file (review R-11: two downloads of one path shared a ".part" and one could read the other's half).
+     */
+    fun write(path: String, bytes: ByteArray): Boolean {
+        val f = file(path) ?: return false
+        var tmp: File? = null
+        return runCatching {
+            f.parentFile?.mkdirs()
+            tmp = File.createTempFile(f.name + ".", ".part", f.parentFile).apply { writeBytes(bytes) }
+            check(tmp!!.renameTo(f) || (f.delete() && tmp!!.renameTo(f))) { "not moved in place" }
+        }.onFailure { tmp?.delete() }.isSuccess
     }
 }

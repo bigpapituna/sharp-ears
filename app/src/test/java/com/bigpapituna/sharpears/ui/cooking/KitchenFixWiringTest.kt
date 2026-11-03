@@ -21,4 +21,21 @@ class KitchenFixWiringTest {
         // A step opened before the recreate is not opened again (said, its clock reset, its check-in rearmed).
         assertTrue("if (opened == at) return@LaunchedEffect" in s)
     }
+
+    @Test fun aTrendingPictureStartsTheFeed() {
+        // K-01: the Cookbook, "Cook again" and a session drew a Trending dish as the cooking tile until Tonight had opened.
+        val clip = src("ui/cooking/StepClip.kt")
+        assertTrue("@Composable\ninternal fun trendingPhoto(recipeId: String): String? {\n    LaunchedEffect(Unit) { TrendingFeed.start() }" in clip)
+        assertTrue("rememberMedia(trendingPhoto(recipeId), 900)" in src("ui/cooking/Tonight.kt"))
+    }
+
+    @Test fun aNewPathShowsItsOwnPicture() {
+        // R-05: produceState kept the first plate's bitmap when the path changed ("Take it again" showed and shared it).
+        val media = src("ui/cooking/Media.kt")
+        assertTrue("value = path?.let { decoded.get(it) }\n        if (path == null || value != null) return@produceState" in media)
+        assertTrue("value = file?.let { decoded.get(it.path) }" in media)
+        // R-04: the feed's IO errors are logged, not thrown out of its scope; R-12: a fetch has a size cap.
+        assertTrue("CoroutineExceptionHandler { _, e -> Log.d(TAG, \"trending: failed (\$e)\") }" in media)
+        assertTrue("c.inputStream.use { capped(it) }" in media && "override fun sizeOf(key: String, value: ImageBitmap)" in media)
+    }
 }
