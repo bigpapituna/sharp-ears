@@ -3,6 +3,11 @@
   "title": "Shakshuka",
   "serves": 2,
   "minutes": 35,
+  "shelves": [
+    "comfort",
+    "date-night"
+  ],
+  "pairing": "Mint tea or a cold lager, something with a slow, rolling groove",
   "ingredients": [
     "1 onion",
     "3 cloves garlic",

@@ -29,6 +29,18 @@ enum class PaceBag(val key: String, val lines: List<String>) {
     CHECK_IN("pace.check_in", listOf(
         "Still with me? Take your time.", "Everything alright over there?", "Just checking in. I'm here when you're ready.",
         "How's it looking? Carry on when you're set.", "I'm still here. No hurry.", "All good at the stove?",
+    )),
+    /** 2.21, the coach as a dinner companion: the recipe page, before you start. */
+    DINNER_START("dinner.start", listOf(
+        "Good choice. This one rewards a little patience.", "Pour yourself something and let's get going.",
+        "Clear a bit of counter. We'll take it one step at a time.", "Put some music on. This is the fun part.",
+        "I'll keep the timers. You keep the knife.", "Tonight's dinner, made by you. Let's start.",
+    )),
+    /** 2.21: the finish screen, the dish on the table. */
+    DINNER_DONE("dinner.done", listOf(
+        "That smells like a proper dinner. Sit down and enjoy it.", "Look at that. You made it from scratch.",
+        "Plates out. You've earned this one.", "That's dinner sorted, and it looks good.",
+        "Take a picture before it disappears.", "Well cooked. The washing up can wait.",
     ));
 
     /** The next line of this bag, from the app's bags ([Praise.bags], bound to the open profile) unless a test hands its own. */

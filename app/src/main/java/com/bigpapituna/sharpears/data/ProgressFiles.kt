@@ -26,7 +26,7 @@ import com.bigpapituna.sharpears.engine.family.Roster
  * songs a learner added and an import writes their files back (data/SongRepository.kt).
  */
 object ProgressFiles {
-    val NAMES = listOf("progress", "mastery", "mic", "profile", "ear", "practice", "theory", "world", "play", "skin", "kid", "brief", "email",
+    val NAMES = listOf("progress", "mastery", "mic", "profile", "ear", "practice", "theory", "world", "play", "skin", "kid", "brief", "email", "kitchen",
         SongRepository.MINE_FILE)
 
     /** Per-profile data kept as files under the app's files folder rather than preferences: backed up and deleted too. */

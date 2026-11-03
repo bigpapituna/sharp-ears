@@ -1,0 +1,149 @@
+package com.bigpapituna.sharpears.ui.cooking
+
+import android.util.Log
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.bigpapituna.sharpears.R
+import com.bigpapituna.sharpears.TAG
+import com.bigpapituna.sharpears.data.KitchenStore
+import com.bigpapituna.sharpears.engine.CourseLesson
+import com.bigpapituna.sharpears.engine.cooking.COOK_PREFIX
+import com.bigpapituna.sharpears.engine.cooking.Cookbook
+import com.bigpapituna.sharpears.engine.cooking.Kitchen
+import com.bigpapituna.sharpears.engine.cooking.Recipe
+import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.Servings
+import com.bigpapituna.sharpears.engine.cooking.cookLesson
+import com.bigpapituna.sharpears.engine.praise.PaceBag
+import com.bigpapituna.sharpears.ui.ChunkyButton
+import com.bigpapituna.sharpears.ui.Numeric
+
+/**
+ * 2.21: a dish's recipe page, in a sheet over Tonight or the Cookbook: the photo, servings (the ingredient lines that start
+ * with a number scale, Servings.scale; the choice is kept per dish), the ingredients, what it uses ("New to searing?" opens
+ * that skill's lesson until it is learned), the coach's line and the pairing, then "Shopping list" (the share sheet, as text)
+ * and "Start cooking" ([onStart] with its lesson).
+ */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onDismiss: () -> Unit, onStart: (CourseLesson) -> Unit,
+                onLesson: (CourseLesson) -> Unit) {
+    val context = LocalContext.current
+    val c = MaterialTheme.colorScheme
+    var serves by remember(r.id) { mutableIntStateOf(kitchen.book.servings(r.id) ?: r.serves) }
+    val lines = r.ingredients.map { Servings.scale(it, r.serves, serves) }
+    val skills = remember(r.id) { Kitchen.skillsOf(r) }
+    val learn = skills.firstOrNull { !done(COOK_PREFIX + it.recipeId) }
+    // The coach as a dinner companion: a line from his bag each time a dish's page opens (grown-ups only, as cooking is).
+    val coach = remember(r.id) { if (r.skill) null else PaceBag.DINNER_START.next() }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp,
+        containerColor = c.surfaceContainerLow) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(MaterialTheme.shapes.large))
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (r.category != "dinner") Text(Kitchen.categoryLabel(r.category), style = MaterialTheme.typography.labelLarge, color = c.primary)
+                Text(r.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
+                    Text(Kitchen.difficulty(r), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                }
+                r.inspiredBy?.let { Text("Inspired by $it", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant) }
+            }
+            coach?.let {
+                CoachLine(it)
+            }
+            if (r.serves > 0) Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Serves", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                IconButton(onClick = { serves = (serves - 1).coerceAtLeast(1); kitchen.book.saveServings(r.id, serves) }, enabled = serves > 1) {
+                    Icon(painterResource(R.drawable.ic_remove), contentDescription = "Fewer servings")
+                }
+                Text("$serves", style = Numeric.merge(MaterialTheme.typography.titleLarge), modifier = Modifier.padding(horizontal = 6.dp))
+                IconButton(onClick = { serves = (serves + 1).coerceAtMost(Cookbook.SERVES_MAX); kitchen.book.saveServings(r.id, serves)
+                    Log.d(TAG, "tonight: ${r.id} for $serves") }, enabled = serves < Cookbook.SERVES_MAX) {
+                    Icon(painterResource(R.drawable.ic_add), contentDescription = "More servings")
+                }
+            }
+            Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.surfaceContainerHigh).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("You need", style = MaterialTheme.typography.labelLarge, color = c.primary)
+                lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+            }
+            if (r.allergens.isNotEmpty()) Text("Contains ${r.allergens.joinToString(", ")}", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            if (skills.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    Text("Uses", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+                    skills.forEach { SkillTag(it.label) }
+                }
+                learn?.let { s ->
+                    val lesson = Recipes.find(s.recipeId)?.let(::cookLesson)
+                    if (lesson != null) TextButton(onClick = { Log.d(TAG, "tonight: ${r.id} opens the ${s.recipeId} lesson"); onLesson(lesson) }) {
+                        Text("New to ${s.label.lowercase()}? A ${Recipes.of(s.recipeId).minutes}-minute lesson")
+                    }
+                }
+            }
+            r.pairing?.let {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("To go with it", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+                    Text(it, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(onClick = {
+                    shareText(context, "Share the shopping list", r.title + (if (r.serves > 0) " for $serves" else "") + "\n\n" + lines.joinToString("\n"))
+                }) { Text("Shopping list") }
+                Spacer(Modifier.weight(1f))
+                ChunkyButton(onClick = { onStart(cookLesson(r)) }) { Text("Start cooking") }
+            }
+        }
+    }
+}
+
+/** The coach's line beside a short accent bar (the recipe page, the finish). */
+@Composable
+internal fun CoachLine(line: String, modifier: Modifier = Modifier) {
+    Row(modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(3.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp)))
+        Text(line, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 2.dp))
+    }
+}

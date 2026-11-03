@@ -16,21 +16,32 @@ import com.bigpapituna.sharpears.engine.subject.Subject
  */
 object LearnTabs {
     enum class Tab(val label: String) {
-        ROAD("Road"), THEORY("Theory"), EAR("Ear training"), SIGHT("Sight reading");
+        ROAD("Road"), THEORY("Theory"), EAR("Ear training"), SIGHT("Sight reading"),
+        // 2.21: cooking's three areas (CLAUDE.md "2.21.0 kitchen"): the menu, the eight skills as a short road, what you cooked.
+        TONIGHT("Tonight"), SKILLS("Skills"), COOKBOOK("Cookbook");
 
         /** The preference's and the debug route's spelling (`--es screen learn --es tab ear`). */
-        val wire: String get() = when (this) { ROAD -> "road"; THEORY -> "theory"; EAR -> "ear"; SIGHT -> "sight" }
+        val wire: String get() = when (this) { ROAD -> "road"; THEORY -> "theory"; EAR -> "ear"; SIGHT -> "sight"
+            TONIGHT -> "tonight"; SKILLS -> "skills"; COOKBOOK -> "cookbook" }
     }
+
+    /** Piano's four, the 2.18.3 tabs. */
+    val PIANO = listOf(Tab.ROAD, Tab.THEORY, Tab.EAR, Tab.SIGHT)
 
     /**
      * The tabs this person has, in order: always the road; the other three for grown-ups and readers in a layout with them.
-     * 2.20: and only the [subject]'s own (Subject.tabs: the strings keep Theory and Ear training, chess and cooking the road).
+     * 2.20: and only the [subject]'s own (Subject.tabs: the strings keep Theory and Ear training, chess the road). 2.21: a subject
+     * with no road of its own (cooking) is its tabs, in every layout: they are the subject, not extras.
      */
     fun tabs(kid: Boolean, reader: Boolean, layout: Layout, subject: Subject = Subject.PIANO): List<Tab> =
-        (if ((!kid || reader) && Simple.learnSideRows(layout)) Tab.entries else listOf(Tab.ROAD)).filter { it in subject.tabs }
+        if (Tab.ROAD !in subject.tabs) subject.tabs
+        else (if ((!kid || reader) && Simple.learnSideRows(layout)) PIANO else listOf(Tab.ROAD)).filter { it in subject.tabs }
 
-    /** The tab to open: the one asked for (the last one used, or the debug route's) when this person has it, else the road. */
-    fun pick(wanted: Tab?, shown: List<Tab>): Tab = wanted?.takeIf { it in shown } ?: Tab.ROAD
+    /**
+     * The tab to open: the one asked for (the last one used, or the debug route's) when this person has it, else the first
+     * shown (the road; cooking's Tonight).
+     */
+    fun pick(wanted: Tab?, shown: List<Tab>): Tab = wanted?.takeIf { it in shown } ?: shown.firstOrNull() ?: Tab.ROAD
 
     /** A tab by its wire name, enum name or label, any case ("ear", "EAR", "Ear training"); null for anything else. */
     fun parse(s: String?): Tab? {

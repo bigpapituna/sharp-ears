@@ -157,7 +157,8 @@ fun LessonScreen(
         if (subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) com.bigpapituna.sharpears.engine.subject.Courses.path(subject)
         else com.bigpapituna.sharpears.engine.CoursePath(who.firstUnitId, bigKid = kid && who.reader)
     }
-    val level = path.levelOf(lessonIn) ?: ALL.first { it.second == lessonIn }.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+    // 2.21: null for a dinner or a Trending dish, on no road (Tonight is a menu): its header says "Tonight".
+    val level = path.levelOf(lessonIn) ?: ALL.firstOrNull { it.second == lessonIn }?.first      // the course's own lesson (2.17: [lesson] may have the first note first)
     val world = com.bigpapituna.sharpears.ui.world.LocalWorld.current
     var reward by remember { mutableStateOf<com.bigpapituna.sharpears.engine.world.Reward?>(null) }
     var index by remember { mutableIntStateOf(startStep.coerceIn(0, lesson.steps.lastIndex)) }
@@ -407,7 +408,7 @@ fun LessonScreen(
                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = arrowLabel ?: if (kid) "Back to the map" else "Back to lessons")
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    if (!kid) Text("${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
+                    if (!kid) Text(if (level == null) "Tonight" else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
                     Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, modifier = Modifier.semantics { heading() })
                 }

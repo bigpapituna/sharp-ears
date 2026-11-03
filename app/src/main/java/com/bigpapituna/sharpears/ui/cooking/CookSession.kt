@@ -3,28 +3,36 @@ package com.bigpapituna.sharpears.ui.cooking
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -35,31 +43,53 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
+import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.Report
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import com.bigpapituna.sharpears.engine.cooking.CookPace
+import com.bigpapituna.sharpears.engine.cooking.CookTimers
+import com.bigpapituna.sharpears.engine.cooking.KitchenTimer
 import com.bigpapituna.sharpears.engine.cooking.Pace
 import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.Servings
 import com.bigpapituna.sharpears.engine.playground.Game
 import com.bigpapituna.sharpears.engine.praise.PaceBag
 import com.bigpapituna.sharpears.ui.ChunkyButton
 import com.bigpapituna.sharpears.ui.LessonDeps
+import com.bigpapituna.sharpears.ui.Numeric
 import kotlinx.coroutines.delay
 
+/** The session's three parts (2.21): what you need on the counter, the steps, the finish. */
+private enum class Phase { PREP, COOK, FINISH }
+
+/** 2.21: said as the checklist opens. */
+internal const val PREP_LINE = "First, get everything out. Tick each thing off as it lands on the counter."
+/** A recipe with this many ingredients or fewer goes straight to its first step. */
+internal const val PREP_MIN = 3
+
 /**
- * A guided cooking session (packs, docs/PACKS-PLAN.md "Cooking"): the step's text large, its kitchen timer when it has one
- * (the voice says "Time's up." at the end), the mic's state, Repeat and Next. Each step's text is said as it opens. Next
- * (the button, or "next" / "done") grades the pace against the step's seconds (CookPace) and says a line from that pace's
- * bag; a step's checkIn seconds with nothing said or tapped gets the CHECK_IN line once. The last Next ends the session:
- * [onEnded] gets a Report whose extraScore carries the stars (CookPace.score), so LessonScreen passes the lesson unchanged.
- * The session owns the mic: piano's MicInput is stopped if it runs and never started here; the recogniser goes with the screen.
+ * A guided cooking session (packs, docs/PACKS-PLAN.md "Cooking"; 2.21 kitchen). It opens on the mise en place: each ingredient
+ * (for the servings chosen on the recipe page) a box to tick, Ready or "next" starts, Skip too; a dish of two things or fewer
+ * goes straight in. Then the step's text large, its picture, the mic's state, Repeat and Next. Each step's text is said as it
+ * opens. A step with a timer starts one that keeps running after Next (CookTimers): a slim bar over the step shows every
+ * timer with its time left, a tap shows that step (Next then goes back to the step being cooked), and the voice says "Time's
+ * up: the onion." as each ends. Next (the button, or "next" / "done") grades the pace of the step being cooked against its
+ * seconds (CookPace) and says a line from that pace's bag; a step's checkIn seconds with nothing said or tapped gets the
+ * CHECK_IN line once. The last Next opens the finish (CookFinish: the coach's line, the plate's photo, a rating, a note, the
+ * Cookbook, the share card); leaving it ends the session: [onEnded] gets a Report whose extraScore carries the stars
+ * (CookPace.score), so LessonScreen passes the lesson unchanged. The session owns the mic: piano's MicInput is stopped if it
+ * runs and never started here; the recogniser goes with the screen.
  */
 @Composable
 fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
@@ -67,82 +97,101 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val steps = recipe.steps
     val voice = deps.voice
     val context = LocalContext.current
-    var index by remember { mutableIntStateOf(0) }
-    val step = steps[index]
+    val kitchen = remember(deps.prefs.profileId) { KitchenStore(context, deps.prefs.profileId) }
+    val needs = remember(recipe.id) { recipe.ingredients.map { Servings.scale(it, recipe.serves, kitchen.book.servings(recipe.id) ?: recipe.serves) } }
+    var phase by remember { mutableStateOf(if (recipe.ingredients.size < PREP_MIN) Phase.COOK else Phase.PREP) }
+    val ticked = remember { mutableStateListOf<Int>() }
+    var at by remember { mutableIntStateOf(0) }          // the step being cooked
+    var view by remember { mutableIntStateOf(0) }        // the step shown (a timer's, when tapped)
     var stepAt by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     var quietFrom by remember { mutableLongStateOf(stepAt) }
     var now by remember { mutableLongStateOf(stepAt) }
     var checkedIn by remember { mutableStateOf(false) }
-    var timerSaid by remember { mutableStateOf(false) }
-    var ended by remember { mutableStateOf(false) }
+    var timers by remember { mutableStateOf(emptyList<KitchenTimer>()) }
+    var report by remember { mutableStateOf<Report?>(null) }
+    val doneLine = remember { mutableStateOf("") }
     val paces = remember { mutableListOf<Pace?>() }
 
     fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
 
+    fun start(by: String) {
+        if (phase != Phase.PREP) return
+        Log.d(TAG, "cook: ${recipe.id} prep ${ticked.size}/${needs.size} ticked, started by $by")
+        phase = Phase.COOK
+    }
     fun next(by: String) {
-        if (ended) return
+        if (phase != Phase.COOK) return
         val t = SystemClock.elapsedRealtime()
-        val step = steps[index]
+        if (view != at) { Log.d(TAG, "cook: back from step ${view + 1} to step ${at + 1} by $by"); view = at; return }
+        val step = steps[at]
         val pace = CookPace.of(t - stepAt, step.seconds)
         paces += pace
         val line = pace?.bag?.next()
-        Log.d(TAG, "cook: ${recipe.id} step ${index + 1}/${steps.size} next by $by after ${(t - stepAt) / 100 / 10.0} s " +
+        Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} next by $by after ${(t - stepAt) / 100 / 10.0} s " +
             "(expected ${step.seconds} s): ${pace?.name?.lowercase() ?: "untimed"}${line?.let { " \"$it\"" } ?: ""}")
         line?.let { say(it, interrupt = true) }
-        if (index == steps.lastIndex) {
-            ended = true
+        timers = CookTimers.clear(timers, at, t)
+        if (at == steps.lastIndex) {
             val stars = CookPace.stars(paces)
             Log.d(TAG, "cook: ${recipe.id} finished, ${paces.count { it == Pace.LATE }} step(s) over double time, $stars stars")
             say(CookPace.finish(stars), interrupt = line == null)
-            onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size))
-        } else index++
+            doneLine.value = if (recipe.skill) CookPace.finish(stars) else PaceBag.DINNER_DONE.next().also { say(it) }
+            report = Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)
+            phase = Phase.FINISH
+        } else { at++; view = at }
     }
     fun command(c: CookCommand, by: String) {
         quietFrom = SystemClock.elapsedRealtime()
-        when (c) {
-            CookCommand.NEXT -> next(by)
-            CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${index + 1} repeat by $by"); say(steps[index].text, interrupt = true) }
-            CookCommand.HOW_LONG -> CookPace.howLong(steps[index], quietFrom - stepAt).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
+        when {
+            phase == Phase.PREP -> if (c == CookCommand.NEXT) start(by) else say(PREP_LINE, interrupt = true)
+            phase == Phase.FINISH -> {}
+            c == CookCommand.NEXT -> next(by)
+            c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true) }
+            else -> CookPace.howLong(steps[at], quietFrom - stepAt).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
         }
     }
     val onCommand by rememberUpdatedState(::command)
 
     // The mic is the session's: the note matcher must not hold it too.
     val ears = remember { CookListener(context) { c, heard -> onCommand(c, "voice (\"$heard\")") } }
-    val view = LocalView.current
+    val view0 = LocalView.current
     DisposableEffect(ears) {
         if (deps.mic.source.value != null) { deps.mic.stop(); Log.d(TAG, "cook: piano mic stopped, the session owns the mic") }
         ears.open(deps.mic.hasPermission())
-        view.keepScreenOn = true        // hands are busy: the screen stays on while the session is open
-        onDispose { ears.release(); view.keepScreenOn = false }
+        view0.keepScreenOn = true        // hands are busy: the screen stays on while the session is open
+        onDispose { ears.release(); view0.keepScreenOn = false }
     }
     // The app's own voice comes out of the speaker next to the mic: the recogniser waits while it talks.
     val talking = voice.speaking.value || voice.extraTalking.value
     LaunchedEffect(talking) { if (talking) ears.pause() else { delay(300); ears.resume() } }
 
-    // Each step: said as it opens, its clock started.
-    LaunchedEffect(index) {
+    LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things"); say(PREP_LINE) } }
+    // Each step: said as it opens, its clock started, its timer (if it has one) started.
+    LaunchedEffect(at, phase == Phase.COOK) {
+        if (phase != Phase.COOK) return@LaunchedEffect
         val t = SystemClock.elapsedRealtime()
-        val step = steps[index]
-        stepAt = t; quietFrom = t; checkedIn = false; timerSaid = false
-        Log.d(TAG, "cook: ${recipe.id} step ${index + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""})")
+        val step = steps[at]
+        stepAt = t; quietFrom = t; checkedIn = false
+        if (step.timer) timers = CookTimers.start(timers, at, step.seconds, CookTimers.shortName(step.text), t)
+        Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""})")
         say(step.text)
     }
-    // The clock: the timer's end and the check-in.
+    // The clock: every timer's end (on the steps and at the finish) and the step's check-in.
     LaunchedEffect(Unit) {
         while (true) {
             now = SystemClock.elapsedRealtime()
-            val step = steps[index]
-            if (!ended) {
-                if (step.timer && !timerSaid && now - stepAt >= step.seconds * 1000L) {
-                    timerSaid = true; Log.d(TAG, "cook: step ${index + 1} timer up"); say(CookPace.TIMER_UP)
+            if (phase != Phase.PREP) {
+                val due = CookTimers.due(timers, now)
+                if (due.isNotEmpty()) {
+                    timers = CookTimers.said(timers, due)
+                    due.forEach { t -> CookTimers.line(t).let { Log.d(TAG, "cook: step ${t.step + 1} timer up: \"$it\""); say(it) } }
                 }
-                if (CookPace.checkInDue(now - quietFrom, step.checkIn, checkedIn)) {
-                    checkedIn = true
-                    val line = PaceBag.CHECK_IN.next()
-                    Log.d(TAG, "cook: step ${index + 1} check-in after ${(now - quietFrom) / 1000} s quiet: \"$line\"")
-                    say(line)
-                }
+            }
+            if (phase == Phase.COOK && CookPace.checkInDue(now - quietFrom, steps[at].checkIn, checkedIn)) {
+                checkedIn = true
+                val line = PaceBag.CHECK_IN.next()
+                Log.d(TAG, "cook: step ${at + 1} check-in after ${(now - quietFrom) / 1000} s quiet: \"$line\"")
+                say(line)
             }
             delay(250)
         }
@@ -150,32 +199,97 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
 
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // 2.20 merge: the dish (or the skill) in the header.
-            recipeArt(recipe.id)?.let { RecipeThumb(it, 44); Spacer(Modifier.size(10.dp)) }
-            Text("Step ${index + 1} of ${steps.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            // 2.20 merge: the dish (or the skill) in the header; 2.21: a Trending dish's own photo too.
+            RecipeImage(recipe.id, Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)))
+            Spacer(Modifier.size(10.dp))
+            Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> if (recipe.category == "dinner") "Dinner's ready" else "Ready"
+                else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
-            EarChip(ears.state)
+            if (phase != Phase.FINISH) EarChip(ears.state)
         }
-        // 2.20.2: the step's photo, or its streamed clip (StepClip.kt).
-        StepPicture(recipe.id, index, Modifier.fillMaxWidth().weight(1f))
-        Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 34.sp),
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })
-        if (step.timer) {
-            val left = step.seconds * 1000L - (now - stepAt)
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(if (left > 0) CookPace.clock(left) else "0:00", style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
-                    color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
-                Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        when (phase) {
+            Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), onReady = { start("button") }, onSkip = { start("skip") })
+            Phase.FINISH -> {
+                if (timers.any { !it.said }) TimerBar(CookTimers.shown(timers).filter { !it.said }, now, -1) {}
+                CookFinish(recipe, kitchen, doneLine.value, onDone = { report?.let(onEnded) }, Modifier.weight(1f))
             }
-        } else if (step.seconds > 0) {
-            Text("About ${CookPace.words(step.seconds * 1000L)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Phase.COOK -> {
+                val step = steps[view]
+                val bar = CookTimers.shown(timers)
+                // The slim bar: every timer, unless the only one is the step on screen (its own clock is below).
+                if (bar.size > 1 || bar.singleOrNull()?.step?.let { it != view } == true) TimerBar(bar, now, view) { t ->
+                    Log.d(TAG, "cook: timer of step ${t.step + 1} tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
+                    view = t.step
+                    timers = CookTimers.clear(timers, t.step, now)
+                }
+                // 2.20.2: the step's photo, or its streamed clip (StepClip.kt).
+                StepPicture(recipe.id, view, Modifier.fillMaxWidth().weight(1f))
+                Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 34.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })
+                val mine = timers.firstOrNull { it.step == view }
+                if (step.timer && mine != null) {
+                    val left = CookTimers.leftMs(mine, now)
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(CookPace.clock(left), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
+                            color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
+                        Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                } else if (step.seconds > 0) {
+                    Text("About ${CookPace.words(step.seconds * 1000L)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }) { Text("Repeat") }
+                    ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, Modifier.weight(1f)) {
+                        Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The mise en place: each thing the dish needs, a box to tick; Ready (or "next") starts the steps, Skip does too. */
+@Composable
+private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifier, onReady: () -> Unit, onSkip: () -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Get everything out", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+        Text("${ticked.size} of ${needs.size} on the counter", style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            needs.forEachIndexed { i, line ->
+                val on = i in ticked
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Checkbox) { if (on) ticked -= i else ticked += i }
+                    .padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = on, onCheckedChange = null, modifier = Modifier.padding(12.dp))
+                    Text(line, style = MaterialTheme.typography.bodyLarge, color = if (on) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+                }
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }) { Text("Repeat") }
-            ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, Modifier.weight(1f), enabled = !ended) {
-                Text(if (index == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = onSkip) { Text("Skip") }
+            ChunkyButton(onClick = onReady, Modifier.weight(1f)) { Text("Ready", style = MaterialTheme.typography.titleMedium) }
+        }
+    }
+}
+
+/** The running timers, slim: each one's name and time left (ended ones in the accent), the one on screen marked; a tap shows its step. */
+@Composable
+private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap: (KitchenTimer) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(timers, key = { it.step }) { t ->
+            val left = CookTimers.leftMs(t, now)
+            val up = left == 0L
+            val bg = when { up -> c.primary; t.step == showing -> c.secondaryContainer; else -> c.surfaceContainerHigh }
+            val ink = if (up) c.onPrimary else c.onSurface
+            Row(Modifier.clip(CircleShape).background(bg).clickable(role = Role.Button, onClickLabel = "Show step ${t.step + 1}") { onTap(t) }
+                .padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_timer), contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.size(6.dp))
+                Text(CookTimers.label(t), style = MaterialTheme.typography.labelLarge, color = ink)
+                Spacer(Modifier.size(8.dp))
+                Text(if (up) "Up" else CookPace.clock(left), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = ink)
             }
         }
     }

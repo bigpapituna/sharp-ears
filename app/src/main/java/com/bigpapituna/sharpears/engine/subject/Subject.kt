@@ -5,7 +5,11 @@ import com.bigpapituna.sharpears.engine.CourseLesson
 import com.bigpapituna.sharpears.engine.CourseLevel
 import com.bigpapituna.sharpears.engine.CoursePath
 import com.bigpapituna.sharpears.engine.chess.COURSE_CHESS
+import com.bigpapituna.sharpears.engine.cooking.COOK_SKILLS_ID
 import com.bigpapituna.sharpears.engine.cooking.COURSE_COOKING
+import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.cookLesson
+import com.bigpapituna.sharpears.engine.cooking.recipeIdOf
 import com.bigpapituna.sharpears.engine.family.Audience
 import com.bigpapituna.sharpears.engine.family.Profile
 import com.bigpapituna.sharpears.engine.nav.LearnTabs
@@ -22,11 +26,12 @@ import com.bigpapituna.sharpears.engine.strings.COURSE_UKULELE
  * whether the subject listens through the note matcher. The choice is kept per profile (Prefs.subject).
  */
 enum class Subject(val id: String, val title: String, val prefix: String, val tabs: List<LearnTabs.Tab>, val mic: Boolean) {
-    PIANO("piano", "Piano", "", LearnTabs.Tab.entries, true),
+    PIANO("piano", "Piano", "", LearnTabs.PIANO, true),
     UKULELE("uke", "Ukulele", "uke-", listOf(ROAD, THEORY, EAR), true),
     GUITAR("guitar", "Guitar", "gtr-", listOf(ROAD, THEORY, EAR), true),
     CHESS("chess", "Chess", "chess-", listOf(ROAD), false),
-    COOKING("cooking", "Cooking", "cook-", listOf(ROAD), false);
+    // 2.21: cooking is three areas (Tonight, Skills, Cookbook), not one road.
+    COOKING("cooking", "Cooking", "cook-", listOf(LearnTabs.Tab.TONIGHT, LearnTabs.Tab.SKILLS, LearnTabs.Tab.COOKBOOK), false);
 
     companion object {
         /** The subject a lesson belongs to, by its id's prefix ("uke-3" is the ukulele's); every other id is piano's. */
@@ -77,12 +82,18 @@ object Courses {
      */
     fun recorded(): List<CourseLesson> = of(Subject.PIANO).flatMap { it.lessons }
 
-    /** A lesson of any subject by its id (a debug route, a screen restored after a fold); null when no course has it. */
+    /**
+     * A lesson of any subject by its id (a debug route, a screen restored after a fold); null when no course has it. 2.21: a
+     * Trending recipe ("cook-<id>", from the media host) is a cooking lesson too while it is on the phone.
+     */
     fun lesson(id: String): CourseLesson? = of(Subject.of(id)).flatMap { it.lessons }.firstOrNull { it.id == id }
+        ?: recipeIdOf(id)?.let(Recipes::find)?.let(::cookLesson)
 
     /**
      * The road of a subject other than piano: its course as written, every lesson counted, nothing an extra. Piano's road is the
-     * person's own CoursePath (the kid pages, placement), which the caller keeps.
+     * person's own CoursePath (the kid pages, placement), which the caller keeps. 2.21: cooking's road is its Skills (the
+     * dinners are Tonight's menu, not stops), so a dinner leads on to nothing and the gallery counts the skills.
      */
-    fun path(subject: Subject): CoursePath = CoursePath(firstUnitId = "", course = of(subject))
+    fun path(subject: Subject): CoursePath = CoursePath(firstUnitId = "",
+        course = of(subject).let { c -> if (subject == Subject.COOKING) c.filter { it.id == COOK_SKILLS_ID } else c })
 }

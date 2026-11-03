@@ -1,0 +1,86 @@
+{
+  "id": "frozen-yogurt-berry-clusters",
+  "title": "Frozen yogurt berry clusters with dark chocolate",
+  "serves": 4,
+  "minutes": 130,
+  "ingredients": [
+    "250 g thick Greek yogurt",
+    "1 tablespoon honey",
+    "150 g strawberries or blueberries",
+    "60 g dark chocolate",
+    "baking paper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Line a tray that fits your freezer with baking paper.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Stir the yogurt and honey together in a bowl until smooth.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Spoon the yogurt onto the tray in twelve small mounds, each about a tablespoon.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Press a few berries into each mound.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Freeze the tray until the clusters are solid, at least two hours.",
+      "seconds": 7200,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Melt the chocolate in short bursts in the microwave, stirring between each, until smooth.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Drizzle the chocolate over the frozen clusters and let it set for one minute.",
+      "seconds": 90,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Let the clusters sit for one minute before you eat them, and keep the rest in a tub in the freezer.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    }
+  ],
+  "category": "snack",
+  "shelves": [
+    "trending",
+    "snack"
+  ],
+  "pairing": "A cold glass of sparkling water with lime, or a small glass of tawny port, with a mellow late-night lo-fi beat.",
+  "allergens": [
+    "milk",
+    "soy",
+    "may contain nuts"
+  ],
+  "inspiredBy": "the frozen yogurt fruit clusters trend",
+  "photos": {
+    "0": "trending/frozen-yogurt-berry-clusters/step-0.webp",
+    "1": "trending/frozen-yogurt-berry-clusters/step-0.webp",
+    "2": "trending/frozen-yogurt-berry-clusters/step-2.webp",
+    "3": "trending/frozen-yogurt-berry-clusters/step-3.webp",
+    "4": "trending/frozen-yogurt-berry-clusters/step-4.webp",
+    "5": "trending/frozen-yogurt-berry-clusters/step-5.webp",
+    "6": "trending/frozen-yogurt-berry-clusters/step-5.webp",
+    "7": "trending/frozen-yogurt-berry-clusters/step-7.webp"
+  }
+}

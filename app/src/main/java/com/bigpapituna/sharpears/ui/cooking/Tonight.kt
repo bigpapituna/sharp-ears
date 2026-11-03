@@ -1,0 +1,288 @@
+package com.bigpapituna.sharpears.ui.cooking
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.util.Log
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.bigpapituna.sharpears.R
+import com.bigpapituna.sharpears.TAG
+import com.bigpapituna.sharpears.data.AppClock
+import com.bigpapituna.sharpears.data.KitchenStore
+import com.bigpapituna.sharpears.engine.CourseLesson
+import com.bigpapituna.sharpears.engine.cooking.Cookbook
+import com.bigpapituna.sharpears.engine.cooking.Kitchen
+import com.bigpapituna.sharpears.engine.cooking.Pantry
+import com.bigpapituna.sharpears.engine.cooking.Recipe
+import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.Servings
+import com.bigpapituna.sharpears.engine.cooking.Shelf
+import com.bigpapituna.sharpears.engine.plural
+import com.bigpapituna.sharpears.ui.ChunkyButton
+import com.bigpapituna.sharpears.ui.Numeric
+
+/*
+ * 2.21 kitchen, Tonight (CLAUDE.md "2.21.0 kitchen"): cooking's menu. Shelves of big photo cards, each a dish with its time,
+ * difficulty and the skills it uses; a tap opens its recipe page (RecipePage.kt). "Plan my week" picks up to five dinners
+ * and makes one grocery list. Skills are not on it: they are their own tab.
+ */
+
+/**
+ * Learn's Tonight tab for cooking. [onCook] opens a dish's session (its lesson), [onLesson] a skill's lesson from a recipe
+ * page's "New to ...?" link; [done] tells which skills were learned.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (CourseLesson) -> Unit, onLesson: (CourseLesson) -> Unit) {
+    LaunchedEffect(Unit) { TrendingFeed.start() }
+    val trending = TrendingFeed.manifest.value?.entries.orEmpty().mapNotNull { TrendingFeed.recipes[it.id] }
+    val dinners = remember(trending) { Recipes.all.filter { !it.skill } + trending }
+    var open by remember { mutableStateOf<Recipe?>(null) }
+    var planning by remember { mutableStateOf(false) }
+    var picking by remember { mutableStateOf(false) }
+    var have by remember { mutableStateOf(emptySet<String>()) }
+    var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
+    val week = Cookbook.week(AppClock.today())
+    val planned = remember(kitchen.version.intValue, week) { kitchen.book.plan(week) }
+    fun show(r: Recipe, from: String) { Log.d(TAG, "tonight: ${r.id} opened from $from"); open = r }
+
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        item(key = "plan") {
+            Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, "dinner")} planned",
+                    style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).clickable(enabled = planned.isNotEmpty()) { planning = true })
+                OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
+            }
+        }
+        if (trending.isNotEmpty()) item(key = "trending") {
+            val kinds = Recipes.CATEGORIES.filter { c -> trending.any { it.category == c } }
+            Shelf(Shelf.TRENDING.title, trending.filter { only == null || it.category == only }, onOpen = { show(it, "trending") }, fresh = true,
+                // More than four: chips to show one kind (only the kinds there are).
+                extra = if (trending.size <= 4 || kinds.size < 2) null else ({
+                    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        item { FilterChip(selected = only == null, onClick = { only = null }, label = { Text("All") }) }
+                        items(kinds) { k -> FilterChip(selected = only == k, onClick = { only = if (only == k) null else k; Log.d(TAG, "tonight: trending shows ${only ?: "all"}") },
+                            label = { Text(Kitchen.categoryLabel(k)) }) }
+                    }
+                }))
+        }
+        for (s in listOf(Shelf.QUICK, Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) {
+            val on = Kitchen.shelf(dinners, s)
+            if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
+        }
+        item(key = "pantry") {
+            val shown = Pantry.filter(dinners, have)
+            Shelf(Shelf.PANTRY.title, shown, onOpen = { show(it, "pantry") },
+                action = { TextButton(onClick = { picking = true; Log.d(TAG, "cook: pantry opened from Tonight") }) { Text(if (have.isEmpty()) "Choose" else "Change") } },
+                note = when { have.isEmpty() -> "Tell me what is in the fridge"; shown.isEmpty() -> "Nothing with that yet. Try fewer things."
+                    else -> "${shown.size} with ${have.joinToString(", ") { it.lowercase() }}" })
+        }
+    }
+
+    open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null },
+        onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
+        onLesson = { l -> open = null; onLesson(l) }) }
+    if (planning) PlanSheet(dinners, kitchen, week, onDismiss = { planning = false })
+    if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        PantryChips(have, { have = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
+            Modifier.padding(horizontal = 20.dp))
+        ChunkyButton(onClick = { picking = false }, Modifier.fillMaxWidth().padding(20.dp).navigationBarsPadding()) {
+            Text(Pantry.filter(dinners, have).size.let { if (have.isEmpty()) "Show every dinner" else "Show ${plural(it, "dish", "dishes")}" })
+        }
+    }
+}
+
+/** One shelf: its title (and [action] at the end of the header), a [note] under it, [extra] (Trending's chips), then the cards. */
+@Composable
+private fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Unit, fresh: Boolean = false, action: (@Composable () -> Unit)? = null,
+                  note: String? = null, extra: (@Composable () -> Unit)? = null) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
+            action?.invoke()
+        }
+        note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp)) }
+        extra?.invoke()
+        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(recipes, key = { it.id }) { r -> RecipeCard(r, fresh, onClick = { onOpen(r) }) }
+        }
+    }
+}
+
+/** A dish as a big photo card: the photo (with "New" and its kind on a Trending one), the title, time, difficulty, its skills. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MaterialTheme.colorScheme
+    Column(modifier.width(240.dp).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
+        .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick)) {
+        Box {
+            RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(4f / 3f))
+            if (fresh) Text("New", style = MaterialTheme.typography.labelMedium, color = c.onPrimary,
+                modifier = Modifier.padding(10.dp).clip(RoundedCornerShape(8.dp)).background(c.primary).padding(horizontal = 8.dp, vertical = 3.dp))
+        }
+        Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (fresh) Text(Kitchen.categoryLabel(r.category), style = MaterialTheme.typography.labelMedium, color = c.primary)
+            Text(r.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = c.onSurfaceVariant)
+                Text(Kitchen.difficulty(r), style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+            }
+            val skills = Kitchen.skillsOf(r)
+            if (skills.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                skills.forEach { SkillTag(it.label) }
+            }
+        }
+    }
+}
+
+/** A skill's small label ("Searing"). */
+@Composable
+internal fun SkillTag(label: String) = Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
+    modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 3.dp))
+
+/** A dish's photo, cropped: the bundled art, a Trending card's photo once here, the cooking tile until then. */
+@Composable
+fun RecipeImage(recipeId: String, modifier: Modifier = Modifier) {
+    val art = recipeArt(recipeId)
+    val img = if (art == null) rememberMedia(trendingPhoto(recipeId), 900) else null
+    when {
+        art != null -> Image(painterResource(art), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
+        img != null -> Image(img, contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
+        else -> Image(painterResource(R.drawable.tile_cooking), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
+    }
+}
+
+/** The pantry's chips ("What have you got?"): [have] is what is picked. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun PantryChips(have: Set<String>, onChange: (Set<String>) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("What have you got?", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Pantry.CHIPS.forEach { chip ->
+                val on = chip.label in have
+                FilterChip(selected = on, onClick = { onChange(if (on) have - chip.label else have + chip.label) }, label = { Text(chip.label) })
+            }
+        }
+    }
+}
+
+/**
+ * "Plan my week": up to five dishes picked, then one grocery list (Servings.groceries: the same things merged, the rest as
+ * written), shared or copied. The pick is saved for this week ([week]) as soon as the list is made.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val picked = remember { mutableStateListOf<String>().apply { addAll(kitchen.book.plan(week).filter { id -> dinners.any { it.id == id } }) } }
+    var listing by remember { mutableStateOf(picked.isNotEmpty()) }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (!listing) {
+                Text("Plan my week", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text("Pick up to ${Cookbook.PLAN_MAX}. ${picked.size} picked.", style = Numeric.merge(MaterialTheme.typography.bodyMedium),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                dinners.forEach { r ->
+                    val on = r.id in picked
+                    val can = on || picked.size < Cookbook.PLAN_MAX
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = can, role = Role.Checkbox) { if (on) picked -= r.id else picked += r.id }
+                        .padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        RecipeImage(r.id, Modifier.size(56.dp).clip(RoundedCornerShape(10.dp)))
+                        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                            Text(r.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.bodySmall), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Checkbox(checked = on, onCheckedChange = null, enabled = can)
+                    }
+                }
+                ChunkyButton(onClick = {
+                    kitchen.book.savePlan(week, picked.toList()); listing = true
+                    Log.d(TAG, "tonight: week $week planned ${picked.toList()}")
+                }, Modifier.fillMaxWidth().padding(vertical = 8.dp), enabled = picked.isNotEmpty()) { Text("Make the grocery list") }
+            } else {
+                val chosen = picked.mapNotNull { id -> dinners.firstOrNull { it.id == id } }
+                val list = Servings.groceries(chosen.map { r -> r.ingredients.map { Servings.scale(it, r.serves, kitchen.book.servings(r.id) ?: r.serves) } })
+                val text = "Groceries for the week\n\n" + list.joinToString("\n") + "\n\nFor: " + chosen.joinToString(", ") { it.title }
+                Text("Your grocery list", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text("For ${chosen.joinToString(", ") { it.title }}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    list.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+                }
+                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { listing = false }) { Text("Change") }
+                    Spacer(Modifier.weight(1f))
+                    OutlinedButton(onClick = { copyText(context, "Grocery list", text) }) { Text("Copy") }
+                    ChunkyButton(onClick = { shareText(context, "Share the grocery list", text) }) { Text("Share") }
+                }
+            }
+        }
+    }
+}
+
+/** The share sheet for plain [text] (a shopping list). */
+internal fun shareText(context: Context, title: String, text: String) {
+    Log.d(TAG, "tonight: shared \"$title\", ${text.lines().size} lines")
+    context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), title))
+}
+
+/** [text] on the clipboard (the system shows that it was copied). */
+internal fun copyText(context: Context, label: String, text: String) {
+    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, text))
+    Log.d(TAG, "tonight: copied \"$label\"")
+}

@@ -42,7 +42,8 @@ class ProgressFilesCoverageTest {
      */
     @Test fun thePerProfileLogsAreBackedUpRestoredAndDeletedWithTheirProfile() {
         val folders = sources.flatMap { f -> Regex("""File\(context\.filesDir, "([a-z-]+)"""").findAll(f.readText()).map { it.groupValues[1] }.toList() }.toSet()
-        assertEquals(setOf("runs", "user", "kokoro", "songs-import"), folders)
+        // 2.21: the plates' photos (named after their profile) and the media host's mirror (step photos, Trending) are the phone's.
+        assertEquals(setOf("runs", "user", "kokoro", "songs-import", "cookbook", "media"), folders)
         assertEquals(listOf(EventLog.DIR), ProgressFiles.LOGS)
         fun source(name: String) = sources.first { it.name == name }.readText()
         val files = source("ProgressFiles.kt")

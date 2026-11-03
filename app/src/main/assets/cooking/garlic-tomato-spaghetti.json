@@ -3,6 +3,11 @@
   "title": "Garlic and tomato spaghetti",
   "serves": 2,
   "minutes": 40,
+  "shelves": [
+    "comfort",
+    "date-night"
+  ],
+  "pairing": "A glass of Chianti, something Italian and warm on a low volume",
   "ingredients": [
     "200 g dried pasta, spaghetti or linguine",
     "4 cloves garlic",

@@ -1,0 +1,30 @@
+package com.bigpapituna.sharpears.data
+
+import android.content.Context
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.core.content.edit
+import com.bigpapituna.sharpears.engine.cooking.Cookbook
+import com.bigpapituna.sharpears.engine.cooking.KitchenStorage
+import java.io.File
+
+/**
+ * 2.21 kitchen: one profile's Cookbook, week plan and chosen servings (engine/cooking/Cookbook.kt), in its own preference file
+ * ("kitchen" for the owner, "kitchen.<id>" for everyone else; in [ProgressFiles.NAMES], so backup, import and deleting the
+ * profile cover it). The plates' photos are files in filesDir/cookbook ([photos]), named after the profile.
+ */
+class KitchenStore(context: Context, val profileId: String) {
+    private val p = context.getSharedPreferences(ProgressFiles.fileFor(FILE, profileId), Context.MODE_PRIVATE)
+    /** Bumps on every write, so the Cookbook and Tonight's plan line recompose. */
+    val version = mutableIntStateOf(0)
+    val book = Cookbook(object : KitchenStorage {
+        override fun get(key: String): String? = p.getString(key, null)
+        override fun put(key: String, value: String?) { p.edit { if (value == null) remove(key) else putString(key, value) }; version.intValue++ }
+    })
+    /** Where the plates' photos are kept (the camera writes there through the FileProvider, res/xml/file_paths.xml). */
+    val photos: File = File(context.filesDir, "cookbook").apply { mkdirs() }
+
+    /** A new file for a plate's photo: "<profile>-<time>.jpg". */
+    fun newPhoto(): File = File(photos, "$profileId-${System.currentTimeMillis()}.jpg")
+
+    companion object { const val FILE = "kitchen" }
+}

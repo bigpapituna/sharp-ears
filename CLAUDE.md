@@ -2935,3 +2935,66 @@ in that order), versionCode 40, not pushed, tagged or released. The plan is docs
 - Open: the clips are not uploaded by this branch; no real-phone or real-R2 playback check yet; the muted clip keeps playing if the
   app goes to the background mid-step (it stops when the session closes); the APK margin is thin (next trims: re-encode the step
   photos at a lower webp quality, about 1.5 MB, or move them to the media host like the clips).
+
+## 2.21.0 kitchen
+Branch `packs-kitchen` (2026-11-03, from main 2.20.3 cf930f44), versionCode 44, not pushed, merged or released. Roy: dinner is not a
+Duolingo-style path. Cooking is three areas: Learn on the cooking subject has three tabs (LearnTabs TONIGHT, SKILLS, COOKBOOK; wire
+"tonight", "skills", "cookbook"; Subject.COOKING.tabs; a subject with no ROAD tab shows its tabs in every layout; `pick` falls back to
+the first tab shown, so cooking opens on Tonight and a piano tab kept never lands on Skills). Debug: `--es screen learn --es tab tonight`.
+- Tonight (ui/cooking/Tonight.kt `KitchenTonight`): "What are we cooking tonight?" or "This week: N dinners planned" with Plan my week, then
+  shelves of 240 dp photo cards (RecipeCard: photo 4:3, title, Kitchen.time, Kitchen.difficulty, up to three skill tags): Trending this week
+  (from the media host, a "New" ribbon and its category; chips per category present when there are more than 4), Under 30 minutes (the
+  dish's whole minutes <= 30, worked out, never a tag; no bundled dinner is that quick, so it fills from Trending), Date night, Comfort
+  food, Impress someone (the recipe JSON's new "shelves": date-night, comfort, impress; all 8 dinners tagged), and What have you got? (the
+  pantry, now a shelf: Choose opens the chips in a sheet). Skills are never on Tonight. PantryButton and the road's levelExtra are gone;
+  `--es screen pantry` still shows PantryPicker alone.
+- Recipe page (RecipePage.kt `RecipeSheet`, a full sheet): hero, category (not dinner), time and difficulty, "Inspired by ..." (Trending),
+  the coach's DINNER_START line, Serves - n + (Servings.scale: only a line's leading number, "1 1/2", "3/4", plural unit words; kept per
+  dish in the kitchen store), You need, Contains <allergens>, Uses <skills> with "New to searing? A 40-minute lesson" (the first skill
+  not done; its lesson), To go with it (the new "pairing": a drink and a song mood, all 8 dinners), Shopping list (ACTION_SEND text,
+  scaled), Start cooking (the dish's lesson opened at step 1, the session: the recipe page and the checklist replace "what you need").
+- Skills: the road (Road, unchanged) on Courses.path(COOKING), which is now the Skills level only, so the gallery and Today count the 8
+  skills and a dinner's finish has Done, not Next lesson. COURSE_COOKING keeps both levels (the spoken catalog and Courses.lesson unchanged);
+  Courses.lesson also finds a Trending recipe ("cook-<id>"); LessonScreen's header says "Tonight" for a lesson on no road.
+- Cookbook (CookbookTab.kt `KitchenCookbook`): a grid of plates (the photo taken, else the dish's), day, category, stars, note, Cook again
+  (its recipe page); empty: a warm line and "Find something for tonight". Stored per profile: data/KitchenStore.kt, preference file
+  "kitchen" (ProgressFiles.NAMES, so backup, import and profile deletion carry it) through engine/cooking/Cookbook.kt (KitchenStorage:
+  "cookbook" JSON newest first, "plan" = "<ISO week>|ids", "serves:<id>"). Plates' photos: filesDir/cookbook/<profile>-<ms>.jpg.
+- The session (CookSession.kt): PREP (each ingredient for the servings chosen as a checkbox, PREP_LINE said, Ready or "next" or Skip; a
+  dish of 2 ingredients or fewer goes straight in), COOK, FINISH. Timers (engine/cooking/CookTimers.kt): a timed step starts its timer when
+  it opens, once; it keeps running after Next; a slim bar shows every timer (label = CookTimers.shortName, the step's food: "Onion",
+  "Tomato paste", else "Step 5"), ended ones in the accent; a tap shows that step (Next reads "Back to step N" and returns without
+  grading); each end is said once: "Time's up: the onion." / "Time's up on step 5." The old single "Time's up." is gone. Pace, check-ins,
+  voice commands, clips, stars as before. FINISH (CookFinish.kt): the coach's DINNER_DONE line (a skill: the stars line), Snap your plate
+  (ActivityResultContracts.TakePicture into a FileProvider uri, res/xml/file_paths.xml `files-path cookbook/`, no CAMERA permission;
+  EXIF turned upright), 1 to 5 stars, a note, Save to Cookbook / Not now (deletes the photo), then the share card (ShareCard drawn by
+  Compose, captured with rememberGraphicsLayer, PNG in cache/share, Share.files) and Done; Done calls onEnded, then the usual finish.
+- Coach: PaceBag DINNER_START and DINNER_DONE, 6 grown-up lines each; coach rows in src/afterdark/coach/coach_pace.json (key =
+  SpokenCatalog.key). Cooking is grown-ups only (Subject.forProfile), so kids never see it.
+- Remote (ui/cooking/Media.kt; MediaHost.bind in MainActivity): everything from BuildConfig.MEDIA_BASE_URL is mirrored at the same path
+  under filesDir/media (engine/cooking/Trending.kt TrendingCache, written whole then renamed; a 404 is not asked again this process).
+  Trending: `trending/trending.json` ({"week","recipes":[{id,title,category,photo,json,shelves}]}) fetched once per app start
+  (TrendingFeed.start, the first time Tonight opens), the kept copy shown first and on any failure (none: no shelf), old recipes' folders
+  pruned; each `trending/<id>/recipe.json` fetched once (Recipes.parse remote=true: the strict shape plus "photos"/"clips"
+  {stepIndex: path}, "allergens", "inspiredBy"; unknown shelves such as "trending" dropped; the manifest's category wins; a bad entry,
+  bad path or bundled id is left out). Card photo `trending/<id>/hero.webp`, step photos as the recipe names them, clips at base + path.
+  Step photos: the 134 step_*.webp are out of res; scripts/step_photos.py writes StepPhotos.kt (local(R.drawable.technique_x) or
+  host("step-x-n.webp") = `cooking/steps/step-x-n.webp`) and art/steps/upload-list.txt (134 host paths, files in art/steps). A host photo
+  shows the dish's hero until it is here and when it never comes; the next step's is fetched ahead.
+- Tests: KitchenTest (shelves, skills, difficulty, time, scaling, groceries), CookTimersTest, TrendingTest (the W45 manifest and one recipe
+  in test/resources/trending, the mirror with a fake host), CookbookTest; RecipeTest, StepMediaTest, PaceBagsTest, LearnTabsTest,
+  SubjectTest, SubjectWiringTest, ProfilesStoreTest, ProgressFilesCoverageTest updated. 2,212 JVM tests, all green but PopPrivateTest
+  (keyless worktree). Lint 0 errors, 36 warnings.
+- APK (keyed-style debug, `-Psharpears.afterdark=true`, app/build/outputs/apk deleted first): 195,766,355 bytes (2.20.2: 199,129,298; the 134 step photos, 3.7 MB, are on the media host now).
+- Emulator (5562 Fold_QA_GU, `-gpu swiftshader_indirect -feature -HardwareDecoder`; a scratch folder with cooking/steps and the W45 drop
+  served by `python -m http.server 8766`, adb reverse, `-Psharpears.mediabaseurl=http://127.0.0.1:8766/`; then the real
+  https://pub-7518ad1cba3b4747815b445b25704d47.r2.dev/ with filesDir/media cleared): Tonight with Trending (5, then 6 with a 3-step,
+  2-ingredient QA drink that skipped the checklist and went through to the Cookbook), a recipe page at 4 servings, the share of the list,
+  the checklist, Garlic, Onion and Tomatoes timers at once, "Time's up: the garlic." said, a timer tapped and back, the finish with the
+  emulator camera's photo, 4 stars and a note, the share card shared (878x1110), the Cookbook with entries, Plan my week (4 dinners, 14
+  cloves garlic merged) and "This week: 4 dinners planned"; on the real host Trending loaded and the not yet uploaded step photos fell
+  back to the hero. Screens app/build/screens/2210-*.png (not committed).
+- Open: upload art/steps per upload-list.txt to <MEDIA_BASE_URL>cooking/steps/ (until then the bundled steps show their dish's photo);
+  the plates' photos stay when a profile is deleted (named after it, not removed); the new lines (PREP_LINE, timer lines, dinner bags)
+  are not rendered (the phone's voice); "Under 30 minutes" is empty without a quick Trending dish; LessonScreen's Back button shows under
+  the finish screen (it steps back to "what you need").

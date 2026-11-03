@@ -34,9 +34,10 @@ class SubjectTest {
         assertEquals(listOf("piano", "uke", "guitar", "chess", "cooking"), Subject.entries.map { it.id })
         assertEquals(listOf("", "uke-", "gtr-", "chess-", "cook-"), Subject.entries.map { it.prefix })
         assertEquals(listOf(true, true, true, false, false), Subject.entries.map { it.mic })
-        assertEquals(Tab.entries, PIANO.tabs)
+        assertEquals(LearnTabs.PIANO, PIANO.tabs)
         assertEquals(listOf(Tab.ROAD, Tab.THEORY, Tab.EAR), UKULELE.tabs)
         assertEquals(listOf(Tab.ROAD), CHESS.tabs)
+        assertEquals(listOf(Tab.TONIGHT, Tab.SKILLS, Tab.COOKBOOK), COOKING.tabs)
     }
 
     @Test fun aLessonBelongsToTheSubjectItsIdStartsWith() {
@@ -81,7 +82,14 @@ class SubjectTest {
         assertEquals("uke-1", road.next { false }?.id)
         assertEquals("uke-2", road.after(lv.lessons[0])?.id)
         assertEquals("0 of 2 lessons", road.progressLine({ false }, { false }))
-        for (s in Subject.entries - PIANO) assertEquals(s.name, Courses.of(s).sumOf { it.lessons.size }, Courses.path(s).lessons.size)
+        for (s in Subject.entries - PIANO - COOKING) assertEquals(s.name, Courses.of(s).sumOf { it.lessons.size }, Courses.path(s).lessons.size)
+        // 2.21: cooking's road is its eight skills; the dinners are Tonight's menu, still found by id, leading on to nothing.
+        val cooking = Courses.path(COOKING)
+        assertEquals(listOf(com.bigpapituna.sharpears.engine.cooking.COOK_SKILLS_ID), cooking.levels.map { it.id })
+        assertEquals(8, cooking.lessons.size)
+        val dinner = Courses.lesson("cook-shakshuka")!!
+        assertNull(cooking.levelOf(dinner))
+        assertNull(cooking.after(dinner))
     }
 
     @Test fun littleKidsSeePianoAloneBigKidsChessToo() {
@@ -105,13 +113,14 @@ class SubjectTest {
     }
 
     @Test fun learnShowsOnlyTheSubjectsTabs() {
-        assertEquals(Tab.entries, LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = PIANO))
+        assertEquals(LearnTabs.PIANO, LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = PIANO))
         assertEquals(listOf(Tab.ROAD, Tab.THEORY, Tab.EAR), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = UKULELE))
         assertEquals(listOf(Tab.ROAD, Tab.THEORY, Tab.EAR), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = GUITAR))
         assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = CHESS))
-        assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = COOKING))
-        // The old rule still comes first: Simple and a kid who cannot read have the road alone, whatever the subject.
-        for (s in Subject.entries) {
+        // 2.21: cooking is its three areas, in any layout (it is grown-ups only).
+        assertEquals(listOf(Tab.TONIGHT, Tab.SKILLS, Tab.COOKBOOK), LearnTabs.tabs(kid = false, reader = true, layout = Layout.SIMPLE, subject = COOKING))
+        // The old rule still comes first: Simple and a kid who cannot read have the road alone, whatever subject has a road.
+        for (s in Subject.entries - COOKING) {
             assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = false, reader = true, layout = Layout.SIMPLE, subject = s))
             assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = true, reader = false, layout = Layout.FULL, subject = s))
         }

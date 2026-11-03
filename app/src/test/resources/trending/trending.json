@@ -1,0 +1,60 @@
+{
+  "week": "2026-W45",
+  "recipes": [
+    {
+      "id": "ginger-broth-salmon-rice",
+      "title": "Crisp-skin salmon in a ginger-garlic broth over rice",
+      "category": "dinner",
+      "photo": "trending/ginger-broth-salmon-rice/hero.webp",
+      "json": "trending/ginger-broth-salmon-rice/recipe.json",
+      "shelves": [
+        "trending",
+        "dinner"
+      ]
+    },
+    {
+      "id": "french-onion-pasta",
+      "title": "One-pan French onion pasta with melting Gruyere",
+      "category": "dinner",
+      "photo": "trending/french-onion-pasta/hero.webp",
+      "json": "trending/french-onion-pasta/recipe.json",
+      "shelves": [
+        "trending",
+        "dinner"
+      ]
+    },
+    {
+      "id": "coffee-yogurt-tiramisu-cups",
+      "title": "Coffee-soaked yogurt tiramisu cups",
+      "category": "dessert",
+      "photo": "trending/coffee-yogurt-tiramisu-cups/hero.webp",
+      "json": "trending/coffee-yogurt-tiramisu-cups/recipe.json",
+      "shelves": [
+        "trending",
+        "dessert"
+      ]
+    },
+    {
+      "id": "frozen-yogurt-berry-clusters",
+      "title": "Frozen yogurt berry clusters with dark chocolate",
+      "category": "snack",
+      "photo": "trending/frozen-yogurt-berry-clusters/hero.webp",
+      "json": "trending/frozen-yogurt-berry-clusters/recipe.json",
+      "shelves": [
+        "trending",
+        "snack"
+      ]
+    },
+    {
+      "id": "chunky-white-bean-salad",
+      "title": "Chunky white bean and sun-dried tomato salad",
+      "category": "side",
+      "photo": "trending/chunky-white-bean-salad/hero.webp",
+      "json": "trending/chunky-white-bean-salad/recipe.json",
+      "shelves": [
+        "trending",
+        "side"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+package com.bigpapituna.sharpears.engine.cooking
+
+/**
+ * 2.21: one of the session's kitchen timers. A step with a timer starts one when it opens; it keeps running after Next, so
+ * the onions can soften while the garlic is minced. [said]: its "Time's up" has been spoken; [cleared]: off the bar (tapped
+ * after it ended, or its step left after it ended).
+ */
+data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false)
+
+/** The timers' bookkeeping, Android-free (CookTimersTest): every function takes the list and gives the new one. */
+object CookTimers {
+    /** [step]'s timer started at [now] for [seconds]: once per step, so going back to it never starts it again. */
+    fun start(timers: List<KitchenTimer>, step: Int, seconds: Int, name: String?, now: Long): List<KitchenTimer> =
+        if (seconds <= 0 || timers.any { it.step == step }) timers else timers + KitchenTimer(step, name, now + seconds * 1000L)
+
+    /** The timers that have ended at [now] and not been announced yet, soonest first. */
+    fun due(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { !it.said && now >= it.endsAt }.sortedBy { it.endsAt }
+
+    /** [due] ones marked said. */
+    fun said(timers: List<KitchenTimer>, due: List<KitchenTimer>): List<KitchenTimer> = timers.map { t -> if (due.any { it.step == t.step }) t.copy(said = true) else t }
+
+    /** What the bar shows: every timer not cleared, the one ending soonest first (ended ones lead). */
+    fun shown(timers: List<KitchenTimer>): List<KitchenTimer> = timers.filter { !it.cleared }.sortedBy { it.endsAt }
+
+    /** [step]'s timer off the bar once it has ended (a running one stays: it is still counting for you). */
+    fun clear(timers: List<KitchenTimer>, step: Int, now: Long): List<KitchenTimer> =
+        timers.map { if (it.step == step && now >= it.endsAt) it.copy(cleared = true) else it }
+
+    fun leftMs(t: KitchenTimer, now: Long): Long = (t.endsAt - now).coerceAtLeast(0)
+
+    /** The spoken line: "Time's up: the onion." with the step's short name, else "Time's up on step 5." */
+    fun line(t: KitchenTimer): String = t.name?.let { "${CookPace.TIMER_UP.removeSuffix(".")}: the $it." } ?: "${CookPace.TIMER_UP.removeSuffix(".")} on step ${t.step + 1}."
+
+    /** The bar's label: "Onion", else "Step 5". */
+    fun label(t: KitchenTimer): String = t.name?.replaceFirstChar(Char::uppercase) ?: "Step ${t.step + 1}"
+
+    private val STOP = setOf("and", "with", "in", "into", "on", "over", "to", "for", "until", "from", "of", "is", "are", "has", "as", "out",
+        "alone", "down", "up", "under", "then", "without", "away", "one", "two", "a", "an", "rest", "sit", "cool", "covered", "steam", "dry",
+        "simmer", "cook", "back", "off", "at", "by", "about", "now")
+    /** Things a pan holds or sits on, not the food: never a timer's name. */
+    private val NOT_FOOD = setOf("heat", "lid", "pan", "pot", "edges", "top", "fridge", "counter", "plate", "oven", "grill", "boil", "water",
+        "timer", "spoon", "knife", "board", "bowl", "tray", "side", "skillet", "wok")
+
+    /**
+     * The food a timed step is about, from its words: the first "the <food>" ("Add the onion and carrot" is "onion", "Stir
+     * in the tomato paste" is "tomato paste"), at most three words; null when it names none ("Simmer uncovered").
+     */
+    fun shortName(text: String): String? {
+        val words = text.lowercase().split(Regex("\\s+"))
+        for (i in words.indices) {
+            if (words[i] != "the" && words[i] != "your") continue
+            val name = mutableListOf<String>()
+            for (w in words.drop(i + 1)) {
+                val clean = w.trimEnd(',', '.', ';', ':')
+                if (clean.isEmpty() || clean in STOP || !clean.all { it.isLetter() || it == '-' }) break
+                name += clean
+                if (clean != w || name.size == 3) break     // a comma or full stop ends the name
+            }
+            if (name.isNotEmpty() && name.first() !in NOT_FOOD) return name.joinToString(" ")
+        }
+        return null
+    }
+}

@@ -482,6 +482,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         // Packs (cooking): the recipes are read from assets/cooking on first use.
         com.bigpapituna.sharpears.engine.cooking.Recipes.read = { name -> assets.open("cooking/$name").bufferedReader().use { it.readText() } }
+        com.bigpapituna.sharpears.ui.cooking.MediaHost.bind(this)      // 2.21: step photos and Trending from the media host, kept in filesDir/media
         // Debug routes (security review 2026-10-22, finding 1): this launch's extras act only when DebugRoutes allows them
         // (a keyed build wants `--es dk <key>`); any other launch loses them here, before anything reads them.
         // 2.14 (persona walk, Theo: "profiles: switched to owner" at "One more"): a launch's extras act once. The activity's intent
@@ -2158,6 +2159,7 @@ class MainActivity : ComponentActivity() {
                                             com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience)) }
                                         val piano = subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO
                                         val learnPath = remember(subject) { if (piano) path else com.bigpapituna.sharpears.engine.subject.Courses.path(subject) }
+                                        val kitchen = remember(current.id) { com.bigpapituna.sharpears.data.KitchenStore(this@MainActivity, current.id) }
                                         LearnScreen(done = { pv >= 0 && prefs.lessonDone(it) }, skipped = { pv >= 0 && prefs.lessonSkipped(it) },
                                             onOpen = { screen = Screen.Lesson(it, s) },
                                             pinned = remember(pv, kv, piano) { if (piano) kidStore.pace().pin?.let(path::lesson) else null },
@@ -2173,6 +2175,16 @@ class MainActivity : ComponentActivity() {
                                                     onOpen = { n -> screen = Screen.SightRead(s, n) })
                                             },
                                             path = learnPath, subject = subject,
+                                            // 2.21 kitchen: cooking's Tonight (a dish opens at its session, past the "what you need" page the
+                                            // recipe page and the checklist cover) and its Cookbook.
+                                            tonight = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else ({
+                                                com.bigpapituna.sharpears.ui.cooking.KitchenTonight(kitchen, done = { pv >= 0 && prefs.lessonDone(it) },
+                                                    onCook = { screen = Screen.Lesson(it, s, step = 1) }, onLesson = { screen = Screen.Lesson(it, s) })
+                                            }),
+                                            cookbook = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else ({ toTonight ->
+                                                com.bigpapituna.sharpears.ui.cooking.KitchenCookbook(kitchen, done = { pv >= 0 && prefs.lessonDone(it) },
+                                                    onCook = { screen = Screen.Lesson(it, s, step = 1) }, onLesson = { screen = Screen.Lesson(it, s) }, onTonight = toTonight)
+                                            }),
                                             // 2.7: the Chords tab's places, at the top of Learn (a kid's chords are on their own Songs; piano's only).
                                             chords = if (current.mapHome || !piano) null else ({
                                                 com.bigpapituna.sharpears.ui.ChordsSection(if (chordsOpen) due else 0, onLearnChords = { screen = Screen.LearnChords(s) },

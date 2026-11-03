@@ -10,7 +10,21 @@ import com.bigpapituna.sharpears.engine.MiniJson
 
 // assets/cooking/<id>.json, one per recipe
 data class Recipe(val id: String, val title: String, val serves: Int, val minutes: Int, val ingredients: List<String>,
-                  val steps: List<CookStep>, val skill: Boolean = false)
+                  val steps: List<CookStep>, val skill: Boolean = false,
+                  /** 2.21: Tonight's shelves it sits on ([Recipes.SHELVES]); "Under 30 minutes" is worked out from [minutes]. */
+                  val shelves: List<String> = emptyList(),
+                  /** 2.21: a drink and a song mood for the table ("A glass of pinot noir, something slow with a piano"). */
+                  val pairing: String? = null,
+                  /** 2.21: "skill" for a skill, else one of [Recipes.CATEGORIES] ("dinner" when the file says none). */
+                  val category: String = if (skill) "skill" else "dinner",
+                  /** 2.21, a Trending recipe only: step index to its photo's path on the media host. */
+                  val photos: Map<Int, String> = emptyMap(),
+                  /** 2.21, a Trending recipe only: step index to its clip's path on the media host. */
+                  val clips: Map<Int, String> = emptyMap(),
+                  /** 2.21: what it contains for the allergic ("milk", "may contain nuts"), shown on the recipe page. */
+                  val allergens: List<String> = emptyList(),
+                  /** 2.21, Trending: the trend it comes from ("the viral yogurt tiramisu trend"). */
+                  val inspiredBy: String? = null)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0)
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
 // checkIn: seconds of silence before the coach asks whether you're still there (0 = never).
@@ -39,7 +53,17 @@ object Recipes {
         BUNDLED.map { id -> "$id.json".let { f -> parse(f, r(f)) } }
     }
 
-    fun of(id: String): Recipe = all.firstOrNull { it.id == id } ?: error("no bundled recipe \"$id\" (Recipes.BUNDLED)")
+    fun of(id: String): Recipe = find(id) ?: error("no recipe \"$id\" (Recipes.BUNDLED, or a Trending one)")
+
+    /**
+     * 2.21: the Trending recipes read so far (ui/cooking/Trending.kt puts each one here as it arrives); [remoteRead] reads one
+     * kept on disk from an earlier start, for a lesson restored before the feed has loaded.
+     */
+    val remote = java.util.concurrent.ConcurrentHashMap<String, Recipe>()
+    @Volatile var remoteRead: ((String) -> Recipe?)? = null
+
+    /** A bundled recipe, else a Trending one; null for neither. */
+    fun find(id: String): Recipe? = all.firstOrNull { it.id == id } ?: remote[id] ?: remoteRead?.invoke(id)?.also { remote[id] = it }
 
     /**
      * 2.20.2: assets/cooking/clips.json ({recipeId: {stepIndex: "<file>.mp4"}}, written by scripts/encode_clips.py), the steps
@@ -52,23 +76,40 @@ object Recipes {
         }
     }
 
-    /** Where [recipeId]'s step [index] clip streams from: null without a clip or without a media host ([base] empty). */
-    fun clipUrl(base: String, recipeId: String, index: Int): String? =
-        clips[recipeId]?.get(index)?.takeIf { base.isNotEmpty() }?.let { "${base}cooking/$it" }
+    /**
+     * Where [recipeId]'s step [index] clip streams from: null without a clip or without a media host ([base] empty). A Trending
+     * recipe names its own clip paths (2.21); a bundled one's are in clips.json, under cooking/.
+     */
+    fun clipUrl(base: String, recipeId: String, index: Int): String? {
+        if (base.isEmpty()) return null
+        remote[recipeId]?.let { r -> return r.clips[index]?.let { base + it } }
+        return clips[recipeId]?.get(index)?.let { "${base}cooking/$it" }
+    }
 
-    private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill")
+    /** 2.21: Tonight's tagged shelves (engine/cooking/Kitchen.kt Shelf); a Trending recipe's unknown ones are dropped. */
+    val SHELVES = listOf("date-night", "comfort", "impress")
+    /** 2.21: what a dish is (a skill's category is "skill"), in the order Trending's chips show them. */
+    val CATEGORIES = listOf("dinner", "breakfast", "side", "snack", "dessert", "drink")
+
+    /** A path on the media host read from a remote file: relative, plain characters, no way out of the folder it is kept in. */
+    fun safePath(p: String): Boolean = Regex("[a-z0-9][a-z0-9/_.-]*").matches(p) && ".." !in p && "//" !in p
+
+    private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill", "shelves", "pairing", "category", "allergens", "inspiredBy")
+    private val REMOTE = setOf("photos", "clips")
     private val STEP = setOf("text", "seconds", "timer", "checkIn")
 
     /**
      * Reads one recipe file ([file] is its name, "eggs.json", for the messages). Strict: unknown fields, a wrong type, an id
      * that is not the file's name, an empty list, a timer with no time, a dinner without `serves` are all errors naming
-     * "cooking/<file>: <field>".
+     * "cooking/<file>: <field>". 2.21: a [remote] file (a Trending recipe.json, whose id must be [id]) may also carry "photos"
+     * and "clips" ({"<step index>": "<path on the media host>"}), and a shelf it names that this version does not know is dropped.
      */
-    fun parse(file: String, json: String): Recipe {
+    fun parse(file: String, json: String, remote: Boolean = false, id: String = file.removeSuffix(".json")): Recipe {
         fun fail(field: String, why: String): Nothing = throw IllegalArgumentException("cooking/$file: $field: $why")
         val root = runCatching { MiniJson.read(json) }.getOrElse { fail("(file)", "not JSON (${it.message})") } as? Map<*, *>
             ?: fail("(file)", "expected an object")
-        (root.keys - TOP).firstOrNull()?.let { fail("$it", "unknown field (fields: ${TOP.joinToString()})") }
+        val top = if (remote) TOP + REMOTE else TOP
+        (root.keys - top).firstOrNull()?.let { fail("$it", "unknown field (fields: ${top.joinToString()})") }
         fun str(m: Map<*, *>, k: String, at: String): String = when (val v = m[k]) {
             null -> fail(at, "missing")
             is String -> v.trim().ifEmpty { fail(at, "empty") }
@@ -86,8 +127,8 @@ object Recipes {
         }
         fun list(k: String): List<*> = (root[k] ?: fail(k, "missing")) as? List<*> ?: fail(k, "expected a list")
 
-        val id = str(root, "id", "id")
-        if ("$id.json" != file) fail("id", "\"$id\" is not the file's name")
+        val rid = str(root, "id", "id")
+        if (rid != id) fail("id", "\"$rid\" is not " + if (remote) "the manifest's id \"$id\"" else "the file's name")
         val skill = bool(root, "skill", "skill")
         val serves = int(root, "serves", "serves", if (skill) 0 else null)
         if (!skill && serves < 1) fail("serves", "a dinner serves at least 1")
@@ -103,6 +144,20 @@ object Recipes {
             if (step.timer && step.seconds == 0) fail("$at.timer", "a timer needs seconds")
             step
         }.ifEmpty { fail("steps", "empty") }
-        return Recipe(id, str(root, "title", "title"), serves, int(root, "minutes", "minutes", null), ingredients, steps, skill)
+        fun texts(k: String): List<String> = (root[k] ?: emptyList<Any>()).let { it as? List<*> ?: fail(k, "expected a list") }
+            .mapIndexed { i, v -> (v as? String)?.trim()?.ifEmpty { null } ?: fail("$k[$i]", "expected text") }
+        // A Trending recipe's shelves may name ones this version does not have ("trending", its category): those are dropped.
+        val shelves = texts("shelves").filter { it in SHELVES || if (remote) false else fail("shelves", "\"$it\" is not a shelf (${SHELVES.joinToString()})") }
+        fun opt(k: String) = if (root[k] == null) null else str(root, k, k)
+        val category = opt("category") ?: if (skill) "skill" else "dinner"
+        if (skill && category != "skill") fail("category", "a skill's category is skill")
+        if (!skill && category !in CATEGORIES) fail("category", "\"$category\" is not one of ${CATEGORIES.joinToString()}")
+        fun paths(k: String): Map<Int, String> = (root[k] ?: emptyMap<String, Any>()).let { it as? Map<*, *> ?: fail(k, "expected an object") }
+            .entries.associate { (i, p) ->
+                val n = (i as String).toIntOrNull()?.takeIf { it in steps.indices } ?: fail("$k.$i", "not a step index")
+                n to ((p as? String)?.takeIf(::safePath) ?: fail("$k.$i", "expected a plain relative path"))
+            }
+        return Recipe(rid, str(root, "title", "title"), serves, int(root, "minutes", "minutes", null), ingredients, steps, skill,
+            shelves, opt("pairing"), category, paths("photos"), paths("clips"), texts("allergens"), opt("inspiredBy"))
     }
 }

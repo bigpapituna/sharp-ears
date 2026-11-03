@@ -10,7 +10,7 @@ import org.junit.Test
 /** The cooking pace bags: six grown-up lines each, none a spoken command, drawn through the shuffle bags. */
 class PaceBagsTest {
     @Test fun sixPlainGrownUpLinesEach() {
-        assertEquals(listOf("pace.on_time", "pace.early", "pace.late", "pace.check_in"), PaceBag.entries.map { it.key })
+        assertEquals(listOf("pace.on_time", "pace.early", "pace.late", "pace.check_in", "dinner.start", "dinner.done"), PaceBag.entries.map { it.key })
         for (b in PaceBag.entries) {
             assertEquals("${b.name}: six lines", 6, b.lines.toSet().size)
             b.lines.forEach { l ->
@@ -19,7 +19,7 @@ class PaceBagsTest {
                 assertNull("$l: the recogniser would take it for a command", CookCommand.of(l))
             }
         }
-        assertEquals("no line in two bags", 24, PaceBag.entries.flatMap { it.lines }.toSet().size)
+        assertEquals("no line in two bags", 36, PaceBag.entries.flatMap { it.lines }.toSet().size)
     }
 
     @Test fun everyLineBeforeAnyRepeatsAndNeverTwiceInARow() {

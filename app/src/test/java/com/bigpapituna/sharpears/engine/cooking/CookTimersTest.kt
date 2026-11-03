@@ -1,0 +1,53 @@
+package com.bigpapituna.sharpears.engine.cooking
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
+import org.junit.Test
+import java.io.File
+
+/** 2.21: several kitchen timers at once: started once per step, kept running past Next, each announced once, by name. */
+class CookTimersTest {
+    companion object {
+        @BeforeClass @JvmStatic fun bind() { Recipes.read = { File("src/main/assets/cooking", it).readText() } }
+    }
+
+    @Test fun twoTimersRunAtOnceAndEachIsSaidOnce() {
+        var t = CookTimers.start(emptyList(), 4, 360, "onion", now = 0)
+        t = CookTimers.start(t, 4, 360, "onion", now = 50_000)          // back on step 5: not started again
+        t = CookTimers.start(t, 6, 600, "tomatoes", now = 100_000)       // Next went on: the onion's keeps running
+        t = CookTimers.start(t, 7, 0, null, now = 100_000)               // no time, no timer
+        assertEquals(listOf(4, 6), CookTimers.shown(t).map { it.step })
+        assertEquals(260_000L, CookTimers.leftMs(t[0], 100_000))
+        assertEquals(emptyList<KitchenTimer>(), CookTimers.due(t, 359_999))
+        val first = CookTimers.due(t, 360_000)
+        assertEquals(listOf(4), first.map { it.step })
+        t = CookTimers.said(t, first)
+        assertEquals("said once", emptyList<KitchenTimer>(), CookTimers.due(t, 500_000))
+        assertEquals(listOf(6), CookTimers.due(t, 700_000).map { it.step })
+        assertEquals("Time's up: the onion.", CookTimers.line(t[0]))
+        assertEquals("Time's up on step 8.", CookTimers.line(KitchenTimer(7, null, 0)))
+        assertEquals("Onion", CookTimers.label(t[0]))
+        // Cleared from the bar only once it has ended; the running one stays.
+        assertEquals(listOf(4, 6), CookTimers.shown(CookTimers.clear(t, 6, 400_000)).map { it.step })
+        assertEquals(listOf(6), CookTimers.shown(CookTimers.clear(t, 4, 400_000)).map { it.step })
+        assertEquals("ended ones first", listOf(4, 6), CookTimers.shown(t).map { it.step })
+        assertEquals(0L, CookTimers.leftMs(t[0], 999_999))
+    }
+
+    @Test fun aTimedStepIsNamedByItsFood() {
+        assertEquals("onion", CookTimers.shortName("Add the onion and carrot with a pinch of salt and cook until soft, about six minutes."))
+        assertEquals("tomato paste", CookTimers.shortName("Stir in the tomato paste and cook for two minutes."))
+        assertEquals("beef", CookTimers.shortName("Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes."))
+        assertEquals("risotto", CookTimers.shortName("Cover the pan and let the risotto rest for two minutes."))
+        assertEquals("garlic", CookTimers.shortName("Stir in the garlic, paprika and cumin and cook for one minute."))
+        assertEquals("steak", CookTimers.shortName("Take the steak out of the fridge and let it sit on the counter for twenty minutes."))
+        assertNull(CookTimers.shortName("Turn the heat to low and simmer, partly covered, for forty minutes, stirring now and then."))
+        assertNull(CookTimers.shortName("Simmer uncovered for ninety minutes."))
+        // Every bundled timer gets a name or its step's number, never an empty or long one.
+        for (r in Recipes.all) for (s in r.steps.filter { it.timer }) CookTimers.shortName(s.text)?.let { n ->
+            assertTrue("${r.id}: \"$n\" from \"${s.text}\"", n.isNotBlank() && n.split(' ').size <= 3 && n.all { it.isLetter() || it == ' ' || it == '-' })
+        }
+    }
+}

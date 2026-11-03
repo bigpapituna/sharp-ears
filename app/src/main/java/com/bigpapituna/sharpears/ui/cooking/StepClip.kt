@@ -69,7 +69,7 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
     val base = BuildConfig.MEDIA_BASE_URL
     val url = Recipes.clipUrl(base, recipeId, index)
     val player = remember(recipeId) {
-        if (base.isEmpty() || Recipes.clips[recipeId].isNullOrEmpty()) null
+        if (base.isEmpty() || Recipes.clips[recipeId].isNullOrEmpty() && Recipes.remote[recipeId]?.clips.isNullOrEmpty()) null
         else ExoPlayer.Builder(context).setMediaSourceFactory(DefaultMediaSourceFactory(ClipCache.source(context))).build()
             .apply { volume = 0f; repeatMode = Player.REPEAT_MODE_ONE }
     }
@@ -110,11 +110,37 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
             }
             val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, tween(400), label = "photo")
             Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, tween(600), label = "step photo") { i ->
-                (STEP_PHOTOS[recipeId]?.getOrNull(i) ?: recipeArt(recipeId))?.let { KenBurns(ImageBitmap.imageResource(it), i) }
+                // 2.21: a photo on the media host shows the dish's own picture until it is here (and offline, if it never comes).
+                val p = stepPhoto(recipeId, i)
+                val hero = heroBitmap(recipeId)
+                val img = if (p != null && p.res != 0) ImageBitmap.imageResource(p.res) else p?.path?.let { rememberMedia(it) } ?: hero
+                img?.let { KenBurns(it, i) }
             }
         }
     }
+    // The next step's photo is fetched while this one shows, so Next never waits on it.
+    LaunchedEffect(recipeId, index) { stepPhoto(recipeId, index + 1)?.path?.let { MediaHost.file(it) } }
 }
+
+/** 2.21: a step's photo, a drawable in the APK ([res]) or a file on the media host ([path]). */
+internal class StepPhoto(val res: Int = 0, val path: String? = null)
+internal fun local(res: Int) = StepPhoto(res = res)
+/** One of the bundled steps' photos, at <MEDIA_BASE_URL>cooking/steps/[file] (scripts/step_photos.py lists them for upload). */
+internal fun host(file: String) = StepPhoto(path = "cooking/steps/$file")
+
+/** Step [i]'s photo: a bundled recipe's (STEP_PHOTOS), a Trending one's own ("photos" in its recipe.json), or null. */
+internal fun stepPhoto(recipeId: String, i: Int): StepPhoto? =
+    STEP_PHOTOS[recipeId]?.getOrNull(i) ?: Recipes.find(recipeId)?.photos?.get(i)?.let { StepPhoto(path = it) }
+
+/** A dish's own picture: the bundled art, else its Trending card's photo once here, else null. */
+@Composable
+internal fun heroBitmap(recipeId: String): ImageBitmap? {
+    val art = recipeArt(recipeId)
+    return if (art != null) ImageBitmap.imageResource(art) else rememberMedia(trendingPhoto(recipeId))
+}
+
+/** A Trending recipe's card photo on the media host, or null. */
+internal fun trendingPhoto(recipeId: String): String? = TrendingFeed.manifest.value?.entries?.firstOrNull { it.id == recipeId }?.photo
 
 /** One photo, zooming and drifting slowly over 20 s (SubjectScenes' kenBurns, as the lesson's photo scenes do). */
 @Composable

@@ -3,6 +3,12 @@
   "title": "Parmesan risotto with lemon",
   "serves": 2,
   "minutes": 45,
+  "shelves": [
+    "date-night",
+    "impress",
+    "comfort"
+  ],
+  "pairing": "A glass of Pinot Grigio, something slow and jazzy with brushed drums",
   "ingredients": [
     "1 cup risotto rice, such as arborio",
     "1 onion",

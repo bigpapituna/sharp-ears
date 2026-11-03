@@ -68,5 +68,20 @@ class RecipeTest {
         starts("cooking/x.json: (file): not JSON", bad("{oops"))
         // A skill needs no serves.
         assertEquals(0, Recipes.parse("x.json", ok.replace("\"serves\":2,", "\"skill\":true,")).serves)
+        // 2.21: shelves, category, pairing, allergens; a bundled file's shelf must be one Tonight has, and a skill is a skill.
+        val full = Recipes.parse("x.json", ok.replace("\"minutes\":10", "\"minutes\":10,\"shelves\":[\"comfort\"],\"category\":\"dessert\",\"pairing\":\"Tea, a slow song\",\"allergens\":[\"milk\"]"))
+        assertEquals(listOf("comfort"), full.shelves)
+        assertEquals("dessert", full.category)
+        assertEquals(listOf("milk"), full.allergens)
+        assertEquals("dinner", Recipes.parse("x.json", ok).category)
+        starts("cooking/x.json: shelves: \"trending\" is not a shelf", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"shelves\":[\"trending\"]")))
+        starts("cooking/x.json: category: \"lunch\" is not one of", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"category\":\"lunch\"")))
+        starts("cooking/x.json: category: a skill's category is skill", bad(ok.replace("\"serves\":2,", "\"skill\":true,\"category\":\"snack\",")))
+        starts("cooking/x.json: photos: unknown field", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"photos\":{}")))
+        // A remote recipe drops the shelves it does not know and may not point a photo outside its folder.
+        assertEquals(emptyList<String>(), Recipes.parse("r", ok.replace("\"minutes\":10", "\"minutes\":10,\"shelves\":[\"trending\"]"), remote = true, id = "x").shelves)
+        starts("cooking/r: photos.0: expected a plain relative path", (runCatching {
+            Recipes.parse("r", ok.replace("\"minutes\":10", "\"minutes\":10,\"photos\":{\"0\":\"../../x.webp\"}"), remote = true, id = "x")
+        }.exceptionOrNull()!!.message!!))
     }
 }

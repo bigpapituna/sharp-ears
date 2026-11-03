@@ -73,12 +73,20 @@ class SubjectWiringTest {
         assertFalse(hasSubjectStage(clap))
     }
 
-    /** 2.20 merge: cooking's Dinners level opens the pantry picker, and every bundled recipe has its picture (a new one needs one). */
-    @Test fun theDinnersOpenThePantryAndEveryRecipeHasItsPicture() {
+    /**
+     * 2.21 kitchen: cooking's Learn is Tonight (the shelves, the pantry its last shelf), Skills (the road) and the Cookbook; a dish
+     * from Tonight opens at its session; every bundled recipe has its picture (a new one needs one).
+     */
+    @Test fun cookingIsTonightSkillsAndCookbookAndEveryRecipeHasItsPicture() {
         val learn = src("ui/LearnScreen.kt")
-        assertTrue("levelExtra = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else { level ->" in learn)
-        assertTrue("if (level.id != com.bigpapituna.sharpears.engine.cooking.COOK_DINNERS_ID) null" in learn)
-        assertTrue("levelExtra?.invoke(r.level)?.invoke()" in learn)
+        assertTrue("LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> androidx.compose.runtime.key(subject) {" in learn)
+        assertTrue("LearnTabs.Tab.TONIGHT -> tonight?.invoke()" in learn)
+        assertTrue("LearnTabs.Tab.COOKBOOK -> cookbook?.invoke { choose(LearnTabs.Tab.TONIGHT) }" in learn)
+        assertTrue("PantryButton" !in learn && "levelExtra" !in learn)
+        assertTrue("com.bigpapituna.sharpears.ui.cooking.KitchenTonight(kitchen, done = { pv >= 0 && prefs.lessonDone(it) }," in activity)
+        assertTrue("onCook = { screen = Screen.Lesson(it, s, step = 1) }" in activity)
+        assertTrue("com.bigpapituna.sharpears.ui.cooking.KitchenCookbook(kitchen," in activity)
+        assertTrue("Shelf.PANTRY.title" in src("ui/cooking/Tonight.kt"))
         for (id in com.bigpapituna.sharpears.engine.cooking.Recipes.BUNDLED) assertTrue(id, com.bigpapituna.sharpears.ui.cooking.recipeArt(id) != null)
     }
 

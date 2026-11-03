@@ -8,21 +8,21 @@ import org.junit.Test
 /** 2.18.3: Learn in four tabs (Road, Theory, Ear training, Sight reading), shown to whoever had the side rows before. */
 class LearnTabsTest {
     @Test fun fourTabsRoadFirst() {
-        assertEquals(listOf("Road", "Theory", "Ear training", "Sight reading"), Tab.entries.map { it.label })
-        assertEquals(listOf("road", "theory", "ear", "sight"), Tab.entries.map { it.wire })
+        assertEquals(listOf("Road", "Theory", "Ear training", "Sight reading"), LearnTabs.PIANO.map { it.label })
+        assertEquals(listOf("road", "theory", "ear", "sight"), LearnTabs.PIANO.map { it.wire })
     }
 
     @Test fun grownUpsHaveAllFourExceptInSimple() {
-        assertEquals(Tab.entries, LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL))
-        assertEquals(Tab.entries, LearnTabs.tabs(kid = false, reader = false, layout = Layout.ADVANCED))
+        assertEquals(LearnTabs.PIANO, LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL))
+        assertEquals(LearnTabs.PIANO, LearnTabs.tabs(kid = false, reader = false, layout = Layout.ADVANCED))
         // Simple keeps the road; its "Show more" widens the layout (Simple.shown) and brings the rest.
         assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = false, reader = true, layout = Layout.SIMPLE))
-        assertEquals(Tab.entries, LearnTabs.tabs(kid = false, reader = true, layout = Simple.shown(Layout.SIMPLE, more = true)))
+        assertEquals(LearnTabs.PIANO, LearnTabs.tabs(kid = false, reader = true, layout = Simple.shown(Layout.SIMPLE, more = true)))
     }
 
     @Test fun aKidWhoCannotReadHasTheRoadAlone() {
         assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = true, reader = false, layout = Layout.FULL))
-        assertEquals(Tab.entries, LearnTabs.tabs(kid = true, reader = true, layout = Layout.FULL))
+        assertEquals(LearnTabs.PIANO, LearnTabs.tabs(kid = true, reader = true, layout = Layout.FULL))
     }
 
     @Test fun theSameRuleAsTheOldSideRows() {
@@ -31,9 +31,23 @@ class LearnTabsTest {
     }
 
     @Test fun pickKeepsTheLastTabWhenItIsShownElseTheRoad() {
-        assertEquals(Tab.EAR, LearnTabs.pick(Tab.EAR, Tab.entries))
+        assertEquals(Tab.EAR, LearnTabs.pick(Tab.EAR, LearnTabs.PIANO))
         assertEquals(Tab.ROAD, LearnTabs.pick(Tab.EAR, listOf(Tab.ROAD)))
-        assertEquals(Tab.ROAD, LearnTabs.pick(null, Tab.entries))
+        assertEquals(Tab.ROAD, LearnTabs.pick(null, LearnTabs.PIANO))
+    }
+
+    /** 2.21: cooking is Tonight, Skills and Cookbook, Tonight first, in every layout (they are the subject, not extras). */
+    @Test fun cookingHasItsThreeAreasTonightFirst() {
+        val three = listOf(Tab.TONIGHT, Tab.SKILLS, Tab.COOKBOOK)
+        assertEquals(listOf("Tonight", "Skills", "Cookbook"), three.map { it.label })
+        for (l in Layout.entries) assertEquals("$l", three, LearnTabs.tabs(kid = false, reader = true, layout = l, subject = com.bigpapituna.sharpears.engine.subject.Subject.COOKING))
+        assertEquals(Tab.TONIGHT, LearnTabs.pick(null, three))
+        assertEquals("a piano tab kept is not cooking's", Tab.TONIGHT, LearnTabs.pick(Tab.ROAD, three))
+        assertEquals(Tab.COOKBOOK, LearnTabs.pick(Tab.COOKBOOK, three))
+        assertEquals("and cooking's is not piano's", Tab.ROAD, LearnTabs.pick(Tab.SKILLS, LearnTabs.PIANO))
+        assertEquals(Tab.TONIGHT, LearnTabs.parse("tonight"))
+        // Chess keeps its road alone.
+        assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = com.bigpapituna.sharpears.engine.subject.Subject.CHESS))
     }
 
     @Test fun parseReadsTheWireTheNameAndTheLabel() {

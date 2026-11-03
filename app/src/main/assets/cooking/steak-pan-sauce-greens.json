@@ -3,6 +3,11 @@
   "title": "Seared steak with a pan sauce and garlic greens",
   "serves": 2,
   "minutes": 50,
+  "shelves": [
+    "date-night",
+    "impress"
+  ],
+  "pairing": "A glass of Malbec, something low and smoky with a double bass",
   "ingredients": [
     "2 beef steaks, about 250 g each and 3 cm thick",
     "1 small onion",

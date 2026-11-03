@@ -3,6 +3,10 @@
   "title": "Slow beef bolognese",
   "serves": 2,
   "minutes": 90,
+  "shelves": [
+    "comfort"
+  ],
+  "pairing": "A glass of Sangiovese, an old Italian record turned down low",
   "ingredients": [
     "300 g ground beef",
     "1 onion",

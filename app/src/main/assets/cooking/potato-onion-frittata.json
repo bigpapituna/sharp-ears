@@ -3,6 +3,10 @@
   "title": "Potato, onion and cheese frittata with salad",
   "serves": 2,
   "minutes": 40,
+  "shelves": [
+    "comfort"
+  ],
+  "pairing": "A crisp glass of cava, a bright record for a lazy evening",
   "ingredients": [
     "300 g waxy potatoes",
     "1 onion",

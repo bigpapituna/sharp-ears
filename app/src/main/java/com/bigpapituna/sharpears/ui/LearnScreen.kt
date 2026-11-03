@@ -141,14 +141,19 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 /** The Chords section (2.7, [ChordsSection]) pinned at the top of the road; null for a kid. */
                 chords: (@Composable () -> Unit)? = null,
                 /** 2.20: the subject chosen on Home: [path] is its course, and only its tabs show (Subject.tabs). */
-                subject: com.bigpapituna.sharpears.engine.subject.Subject = com.bigpapituna.sharpears.engine.subject.Subject.PIANO) {
+                subject: com.bigpapituna.sharpears.engine.subject.Subject = com.bigpapituna.sharpears.engine.subject.Subject.PIANO,
+                /** 2.21: cooking's Tonight (ui/cooking/Tonight.kt). */
+                tonight: (@Composable () -> Unit)? = null,
+                /** 2.21: cooking's Cookbook (ui/cooking/CookbookTab.kt); its empty state's button shows Tonight (the lambda's argument). */
+                cookbook: (@Composable (toTonight: () -> Unit) -> Unit)? = null) {
     val kid = com.bigpapituna.sharpears.ui.family.isKid()
     val reader = com.bigpapituna.sharpears.ui.family.reader()
     val layout = LocalLayout.current.layout
     var more by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // The tabs this person has (the side rows' rule before 2.18.3: Simple.learnSideRows, readers only), less any not wired.
     val tabs = LearnTabs.tabs(kid, reader, com.bigpapituna.sharpears.engine.nav.Simple.shown(layout, more), subject).filter {
-        when (it) { LearnTabs.Tab.ROAD -> true; LearnTabs.Tab.THEORY -> theory != null; LearnTabs.Tab.EAR -> ear != null; LearnTabs.Tab.SIGHT -> sight != null }
+        when (it) { LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> true; LearnTabs.Tab.THEORY -> theory != null; LearnTabs.Tab.EAR -> ear != null; LearnTabs.Tab.SIGHT -> sight != null
+            LearnTabs.Tab.TONIGHT -> tonight != null; LearnTabs.Tab.COOKBOOK -> cookbook != null }
     }
     var wanted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(startTab) }
     val tab = LearnTabs.pick(wanted, tabs)
@@ -167,7 +172,7 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 // A kid's path has no count to keep up with (the map and its ticks say it). The road's count only; the line stays
                 // (empty) on the other tabs so the tab row does not jump.
                 // 2.20: another subject's road names it ("Ukulele, 0 of 20 lessons"; "Ukulele" before it has any).
-                if (!kid) Text(if (tab != LearnTabs.Tab.ROAD) "" else if (subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) path.progressLine(done, skipped)
+                if (!kid) Text(if (tab != LearnTabs.Tab.ROAD && tab != LearnTabs.Tab.SKILLS) "" else if (subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) path.progressLine(done, skipped)
                     else if (path.lessons.isEmpty()) subject.title else "${subject.title}, ${path.progressLine(done, skipped)}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -180,19 +185,17 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
             label = "learnTab") { t ->
             when (t) {
                 // 2.20: each subject's road is its own (scrolled to its own next lesson); one with no lessons yet says so.
-                LearnTabs.Tab.ROAD -> androidx.compose.runtime.key(subject) {
+                // 2.21: cooking's Skills tab is its road (Courses.path: the eight skills), drawn the same way.
+                LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> androidx.compose.runtime.key(subject) {
                     if (path.lessons.isEmpty()) SubjectSoon(subject) else Road(done, onOpen, path, grownUp, pinned, skipped, chords,
                     // Simple's "Show more" (2.7; a layout since 2.8) brings the other three tabs.
-                    more = if (kid) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }),
-                    // 2.20 merge: cooking's Dinners level opens "What have you got?" (ui/cooking/PantryPicker.kt) under its banner.
-                    levelExtra = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else { level ->
-                        if (level.id != com.bigpapituna.sharpears.engine.cooking.COOK_DINNERS_ID) null
-                        else ({ com.bigpapituna.sharpears.ui.cooking.PantryButton(onOpen = { id -> path.lesson(com.bigpapituna.sharpears.engine.cooking.COOK_PREFIX + id)?.let(onOpen) }) })
-                    })
+                    more = if (kid || t == LearnTabs.Tab.SKILLS) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }))
                 }
                 LearnTabs.Tab.THEORY -> theory?.invoke()
                 LearnTabs.Tab.EAR -> ear?.invoke()
                 LearnTabs.Tab.SIGHT -> sight?.invoke()
+                LearnTabs.Tab.TONIGHT -> tonight?.invoke()
+                LearnTabs.Tab.COOKBOOK -> cookbook?.invoke { choose(LearnTabs.Tab.TONIGHT) }
             }
         }
     }
@@ -227,8 +230,7 @@ private fun LearnTabRow(tabs: List<LearnTabs.Tab>, selected: LearnTabs.Tab, onSe
 /** The road: the course path (with the Chords section pinned over it and Simple's "Show more" before the first unit). */
 @Composable
 private fun Road(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit, path: CoursePath, grownUp: (@Composable () -> Unit)?,
-                 pinned: CourseLesson?, skipped: (String) -> Boolean, chords: (@Composable () -> Unit)?, more: (@Composable () -> Unit)?,
-                 levelExtra: ((com.bigpapituna.sharpears.engine.CourseLevel) -> (@Composable () -> Unit)?)? = null) {
+                 pinned: CourseLesson?, skipped: (String) -> Boolean, chords: (@Composable () -> Unit)?, more: (@Composable () -> Unit)?) {
     val next = pinned ?: path.next(done)
     val who = com.bigpapituna.sharpears.ui.family.profile()
     var open by remember { mutableStateOf<String?>(null) }
@@ -286,11 +288,8 @@ private fun Road(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit, path
         items(rows, key = { r -> when (r) { is PathRow.Banner -> "b-${r.level.id}"; is PathRow.Stop -> r.lesson.id; is PathRow.Card -> "c-${r.lesson.id}"
             is PathRow.Trophy -> "t-${r.level.id}"; is PathRow.Scene -> "s-${r.level.id}" } }) { r ->
             when (r) {
-                is PathRow.Banner -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    UnitBanner(r.level, r.level.lessons.count { done(it.id) && !skipped(it.id) }, r.level.lessons.count { skipped(it.id) }, current = r.level.lessons.any { it == next },
-                        number = path.levels.indexOf(r.level) + 1, extra = path.isExtra(r.level))
-                    levelExtra?.invoke(r.level)?.invoke()       // 2.20: a level's own row under its banner (cooking's pantry)
-                }
+                is PathRow.Banner -> UnitBanner(r.level, r.level.lessons.count { done(it.id) && !skipped(it.id) }, r.level.lessons.count { skipped(it.id) },
+                    current = r.level.lessons.any { it == next }, number = path.levels.indexOf(r.level) + 1, extra = path.isExtra(r.level))
                 is PathRow.Stop -> {
                     val state = when { skipped(r.lesson.id) -> StopState.SKIPPED; done(r.lesson.id) -> StopState.DONE; r.lesson == next -> StopState.NEXT; else -> StopState.LATER }
                     StopRow(r.lesson, path.numberOf(r.lesson), WIND[r.i % WIND.size], state) {
