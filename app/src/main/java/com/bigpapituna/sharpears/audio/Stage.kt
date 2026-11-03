@@ -48,6 +48,16 @@ object Stage {
     /** "Listening again" earned: counts up per cue (0: none yet). The pill shows for StageRule.CUE_MS. */
     val listeningAgain = mutableIntStateOf(0)
 
+    /**
+     * 2.22.1 (QA S-06): the string instruments whose sets have settled: every sample loaded, or one failed (Android 9 cannot
+     * decode them: the piano plays). A lesson's playing steps wait for theirs ([instrumentReady]); before, a cold start into a
+     * Listen step played its first notes, or the whole demo on a slow phone, as the piano.
+     */
+    private val settled = androidx.compose.runtime.mutableStateOf(emptySet<com.bigpapituna.sharpears.engine.strings.Instrument>())
+
+    /** Whether [inst]'s notes sound as it now (or never will on this phone); read in composition, it follows the load. */
+    fun instrumentReady(inst: com.bigpapituna.sharpears.engine.strings.Instrument): Boolean = inst in settled.value
+
     private val bank = object : SoundBank {
         override fun play(sound: Int, volume: Float, rate: Float, priority: Int): Int {
             val p = pools ?: return 0
@@ -80,7 +90,11 @@ object Stage {
         val strings = HashMap<com.bigpapituna.sharpears.engine.strings.Instrument, StringSet>()
         val stringIds = HashMap<Int, com.bigpapituna.sharpears.engine.strings.Instrument>()
     }
-    private class StringSet(val count: Int) { val ids = HashMap<Int, Int>(); var loaded = 0; val ready get() = loaded >= count }
+    private class StringSet(val count: Int) {
+        val ids = HashMap<Int, Int>(); var loaded = 0; var failed = 0
+        val ready get() = loaded >= count
+        val settled get() = loaded + failed >= count       // 2.22.1: nothing more will come
+    }
 
     /** Loads the bank (once per process; again after [release]). The mic it rules over comes with [attach]. */
     fun init(context: Context) {
@@ -99,8 +113,8 @@ object Stage {
         val files = app.assets.list("samples").orEmpty()
         p.pianoCount = files.size
         p.music.setOnLoadCompleteListener { _, id, status ->
+            if (stringLoaded(p, id, status == 0)) return@setOnLoadCompleteListener
             if (status != 0) return@setOnLoadCompleteListener
-            if (stringLoaded(p, id)) return@setOnLoadCompleteListener
             val n = ++p.pianoLoaded
             if (n == p.pianoCount) {
                 Log.d(TAG, "sampler: ${p.pianoCount} samples loaded")
@@ -159,13 +173,19 @@ object Stage {
             }
         }
         if (set.ready) { core.strings(HashMap(set.ids)); Log.d(TAG, "sampler: ${inst.title} (${set.count} samples)") }
+        if (set.settled) settle(inst)
     }
 
-    /** A string sample finished loading: the set goes live once complete, if it is still the one wanted. */
-    private fun stringLoaded(p: Pools, id: Int): Boolean {
-        val (inst, set) = synchronized(p) { val i = p.stringIds[id] ?: return false; i to p.strings.getValue(i).also { it.loaded++ } }
+    /** A string sample finished loading ([ok], or failed): the set goes live once complete, if it is still the one wanted. */
+    private fun stringLoaded(p: Pools, id: Int, ok: Boolean): Boolean {
+        val (inst, set) = synchronized(p) { val i = p.stringIds[id] ?: return false; i to p.strings.getValue(i).also { if (ok) it.loaded++ else it.failed++ } }
         if (set.ready && wanted == inst) { core.strings(HashMap(set.ids)); Log.d(TAG, "sampler: ${inst.title} loaded (${set.count} samples)") }
+        if (set.settled) settle(inst)
         return true
+    }
+
+    private fun settle(inst: com.bigpapituna.sharpears.engine.strings.Instrument) {
+        main.post { if (inst !in settled.value) { settled.value = settled.value + inst; Log.d(TAG, "sampler: ${inst.title} settled") } }
     }
 
     /** The mic the rule is about (MainActivity's, for the activity's life). */
@@ -175,6 +195,7 @@ object Stage {
     fun release() {
         core.hushLines(); core.allNotesOff()
         core.strings(emptyMap())                    // 2.22.1 (R-03): a set's ids belong to the pool going away
+        settled.value = emptySet()                  // and the next pool loads its sets again (S-06)
         val p = synchronized(this) { pools.also { pools = null } } ?: return
         p.music.release(); p.effects.release()
     }

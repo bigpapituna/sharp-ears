@@ -20,6 +20,9 @@ class Sampler(context: Context, onReady: () -> Unit = {}) {
     /** 2.20: the notes sound as [inst] (a ukulele or guitar lesson), or as the piano again (null). See [Stage.instrument]. */
     fun instrument(inst: com.bigpapituna.sharpears.engine.strings.Instrument?) = Stage.instrument(inst)
 
+    /** 2.22.1: [inst]'s samples have settled (loaded, or never will here). See [Stage.instrumentReady]. */
+    fun instrumentReady(inst: com.bigpapituna.sharpears.engine.strings.Instrument): Boolean = Stage.instrumentReady(inst)
+
     /** The activity's end: the Stage lets go of its pools (the next activity loads them again). */
     fun release() = Stage.release()
 }

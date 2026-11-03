@@ -236,6 +236,9 @@ fun LessonScreen(
     cheerPops.chiming = { pops.chiming }
     // 2.20: a ukulele or guitar lesson plays on a fretboard, sounds as its instrument and listens with the strings' preset.
     val stringsLane = com.bigpapituna.sharpears.ui.strings.rememberStringsLane(lesson.id, deps.sampler, deps.mic)
+    // 2.22.1 (QA S-06): and its playing steps start once its samples are in, not as the piano.
+    val stringsReady = com.bigpapituna.sharpears.ui.strings.stringsSoundReady(lesson.id, deps.sampler)
+    val soundReady = deps.ready && stringsReady
     // The header (the title row and the step dots): the cheer pop sits over its end, above the instruction.
     val headerBox = remember { mutableStateOf<Rect?>(null) }
     // The pup's beat when a step passes: the pop's hop (none with animations off), or the jump as before.
@@ -527,7 +530,7 @@ fun LessonScreen(
                     SharpEarsTheme(dark = true) {
                         key(index, run) {
                             PlayerScreen(
-                                ex.toSong("${lesson.id}-${index + 1}", lesson.title), null, deps.sampler, deps.midi, deps.mic, voice, deps.prefs, deps.ready,
+                                ex.toSong("${lesson.id}-${index + 1}", lesson.title), null, deps.sampler, deps.midi, deps.mic, voice, deps.prefs, soundReady,
                                 0.0, false,
                                 PlayerStart(step.mode, ex.practice, mic = step.kind != StepKind.LISTEN && !step.kind.needsMidi && deps.prefs.micDefault && deps.mic.hasPermission(),
                                     midiScript = midiScript?.takeIf { index == startStep && run == 0 },
