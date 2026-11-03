@@ -268,9 +268,15 @@ class CoachRulesTest {
         val titles = Regex("\"title\": \"([^\"]+)\",\\s*\"composer\"").findAll(File("src/main/assets/songs/index.json").readText())
             .map { it.groupValues[1] }.toList()
         val kid = com.bigpapituna.sharpears.engine.SpokenCatalog.kidLines().toSet()
-        // 2.20: the lessons recorded so far (piano's; Courses.recorded() says why and when that ends).
-        val grown = com.bigpapituna.sharpears.engine.SpokenCatalog.all(titles, com.bigpapituna.sharpears.engine.subject.Courses.recorded()).filter { it !in kid }
-            .map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet()
+        // 2.21.1: Liam narrates every subject's lessons (the other voices' packs still hold piano's only, a subset).
+        val grown = com.bigpapituna.sharpears.engine.SpokenCatalog.all(titles, com.bigpapituna.sharpears.engine.subject.Courses.lessons()).filter { it !in kid }
+            .map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet() +
+            // 2.21.1: the cook session says each recipe step itself (CookSession say(step.text)), not through a lesson step.
+            com.bigpapituna.sharpears.engine.cooking.Recipes.all.flatMap { r -> r.steps.map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it.text) } } +
+            // and its pace lines, sentences written into CookPace.kt (ponytail: read from the source; a CookPace.lines() if they grow).
+            Regex("\"([A-Z][^\"$]*[.?!])\"").findAll(File("src/main/java/com/bigpapituna/sharpears/engine/cooking/CookPace.kt").readText())
+                .map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it.groupValues[1]) } +
+            com.bigpapituna.sharpears.engine.praise.PaceBag.entries.flatMap { b -> b.lines.map(com.bigpapituna.sharpears.engine.SpokenCatalog::key) }
         for (dir in voiceDirs) {
             val stems = File(dir, "course").listFiles { f -> f.name.endsWith(".ogg") }!!.map { it.name.removeSuffix(".ogg") }
             val byKey = stems.groupBy { it.substringBefore('_') }
