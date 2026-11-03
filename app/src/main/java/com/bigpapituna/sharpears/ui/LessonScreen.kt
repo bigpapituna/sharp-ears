@@ -665,7 +665,7 @@ fun LessonScreen(
     val dropSlot: @Composable () -> Unit = {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             drop?.invoke()
-            com.bigpapituna.sharpears.ui.TomorrowSlot()
+            com.bigpapituna.sharpears.ui.TomorrowSlot(lessonId = lessonIn.id, nextLesson = next?.title)
         }
     }
     val nextDrop = remember(reward, next) {
@@ -709,7 +709,7 @@ fun LessonScreen(
                 com.bigpapituna.sharpears.engine.world.RewardQueue.line(items, (xpAtEnd - xpAtOpen).takeIf { it > 0 }, xpAtEnd),
                 items, say = { line -> deps.voice.speak(line) }, onLeave = { progress?.consumeLevelUp() },
                 below = {
-                    com.bigpapituna.sharpears.ui.TomorrowSlot()
+                    com.bigpapituna.sharpears.ui.TomorrowSlot(lessonId = lessonIn.id, nextLesson = next?.title)     // 2.22.1: its own road's
                     // 2.17 (audit H2): the owner's first finished lesson offers tomorrow's nudge; only Yes asks Android.
                     val nudge = remember { FirstRun.asksNudge(who.isOwner, anyKid, deps.prefs.nudgeAsked, deps.prefs.reminderOn) }
                     if (nudge) NudgeOffer(deps.prefs, Modifier.widthIn(max = 420.dp).padding(top = 4.dp))

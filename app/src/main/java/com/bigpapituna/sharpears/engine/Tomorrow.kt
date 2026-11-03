@@ -15,4 +15,13 @@ object Tomorrow {
         song != null -> "Tomorrow: $song again"
         else -> null
     }
+
+    /**
+     * 2.22.1 (QA S-03): the line on [lessonId]'s finish. Piano's is tomorrow's [plan] (the song, its hands, the next lesson);
+     * another subject's names the next lesson on its own road ([nextLesson]), or nothing at the road's end: the ukulele's
+     * finish said "Tomorrow: the right hand of Twinkle, Twinkle, Little Star".
+     */
+    fun after(lessonId: String, nextLesson: String?, plan: () -> String?): String? =
+        if (com.bigpapituna.sharpears.engine.subject.Subject.of(lessonId) == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) plan()
+        else line(null, null, nextLesson)
 }

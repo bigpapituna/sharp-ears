@@ -18,6 +18,17 @@ class TomorrowTest {
         assertNull(Tomorrow.line(null, null, null))
     }
 
+    /** 2.22.1, QA S-03: a ukulele or guitar finish names its own next lesson, never piano's plan; nothing at its road's end. */
+    @Test fun anotherSubjectsFinishNamesItsOwnNextLesson() {
+        val plan = { "Tomorrow: the right hand of Twinkle, Twinkle, Little Star" }
+        assertEquals(plan(), Tomorrow.after("five-g", "Finger numbers", plan))
+        val road = com.bigpapituna.sharpears.engine.subject.Courses.path(com.bigpapituna.sharpears.engine.subject.Subject.UKULELE)
+        val first = road.lessons.first().second
+        assertEquals("Tomorrow: ${road.after(first)!!.title}", Tomorrow.after(first.id, road.after(first)?.title, plan))
+        assertEquals("Tomorrow: Strum the C chord", Tomorrow.after("gtr-chord-em", "Strum the C chord", plan))
+        assertNull(Tomorrow.after("gtr-riff-roll", null, plan))
+    }
+
     @Test fun retentionEventsCarryTheProfileKindOnly() {
         assertEquals(TesterEvent("comeback_shown", mapOf("profile_kind" to "kid")), Retention.event(Retention.COMEBACK_SHOWN, kid = true))
         assertEquals(TesterEvent("surprise_opened", mapOf("profile_kind" to "kid")), Retention.event(Retention.SURPRISE_OPENED, kid = true))

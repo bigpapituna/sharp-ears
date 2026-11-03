@@ -112,7 +112,9 @@ val LocalRetention = staticCompositionLocalOf<Retention?> { null }
  * checks again whenever the progress store changes (a lesson's last step writes its time a moment after the finish).
  */
 @Composable
-fun TomorrowSlot(modifier: Modifier = Modifier, onDark: Boolean = false) {
+fun TomorrowSlot(modifier: Modifier = Modifier, onDark: Boolean = false,
+                 /** 2.22.1: the lesson whose finish this is, and the next on its road (Tomorrow.after: another subject's line). */
+                 lessonId: String? = null, nextLesson: String? = null) {
     val r = LocalRetention.current ?: return
     // 2.15: the Plain look never shows the gift (a little kid's only, where the Plain look is never on); the line stays.
     if (r.kid && LocalPlain.current.on) return
@@ -129,7 +131,9 @@ fun TomorrowSlot(modifier: Modifier = Modifier, onDark: Boolean = false) {
                 if (!gift && fresh) { delay(2600); say(RetentionLines.WRAPPED) }
                 gift = true
             }
-        } else if (line == null) line = withContext(Dispatchers.IO) { runCatching { r.tomorrow() }.getOrNull() }
+        } else if (line == null) line = withContext(Dispatchers.IO) {
+            runCatching { if (lessonId == null) r.tomorrow() else com.bigpapituna.sharpears.engine.Tomorrow.after(lessonId, nextLesson, r.tomorrow) }.getOrNull()
+        }
     }
     if (r.kid) { if (gift) WrappedGift(modifier, captions = com.bigpapituna.sharpears.ui.family.profile().reader) }
     else line?.let { l ->
