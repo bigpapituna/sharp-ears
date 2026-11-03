@@ -140,9 +140,11 @@ object Stage {
      */
     fun instrument(inst: com.bigpapituna.sharpears.engine.strings.Instrument?) {
         wanted = inst
+        // 2.22.1 (review R-03): back to the piano before the pools check: after a recreate the lesson's dispose comes once
+        // release() has dropped the pools, and the old set's ids silenced piano notes in its range in the new pool.
+        if (inst == null) { core.strings(emptyMap()); return }
         val p = pools ?: return
         val am = assets ?: return
-        if (inst == null) { core.strings(emptyMap()); return }
         val set = synchronized(p) {
             p.strings[inst] ?: run {
                 val files = runCatching { am.list(inst.sampleDir).orEmpty() }.getOrDefault(emptyArray())
@@ -172,6 +174,7 @@ object Stage {
     /** Frees the pools (the activity's end); the next [init] loads again. Sounding notes stop, lines let go of the mic. */
     fun release() {
         core.hushLines(); core.allNotesOff()
+        core.strings(emptyMap())                    // 2.22.1 (R-03): a set's ids belong to the pool going away
         val p = synchronized(this) { pools.also { pools = null } } ?: return
         p.music.release(); p.effects.release()
     }
