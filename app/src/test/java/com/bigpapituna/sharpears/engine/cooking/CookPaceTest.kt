@@ -41,6 +41,20 @@ class CookPaceTest {
         assertEquals(CookCommand.HOW_LONG, CookCommand.of("how long until it's done"))
         assertNull(CookCommand.of("the onions look nice"))
         assertNull("a word inside another is not it", CookCommand.of("abandoned"))
+        // 2.22: the answers to the coach's question.
+        assertEquals(CookCommand.YES, CookCommand.of("yeah it's ready"))
+        assertEquals(CookCommand.NOT_YET, CookCommand.of("not yet"))
+        assertEquals(CookCommand.NOT_YET, CookCommand.of("no, give it a minute"))
+        assertNull("know is not no", CookCommand.of("I know"))
+    }
+
+    @Test fun chattyAsksWhenAStepShouldBeReady() {
+        assertEquals(120, CookPace.askAfter(CookStep("t", 120)))
+        assertEquals(45, CookPace.askAfter(CookStep("t", 120, checkIn = 45)))
+        assertEquals("a quick step is not asked", 0, CookPace.askAfter(CookStep("t", 30)))
+        assertEquals("a timer's step is asked when it ends", 0, CookPace.askAfter(CookStep("t", 600, timer = true)))
+        assertEquals(CookTalk.CHATTY, CookTalk.of(null))
+        assertEquals(CookTalk.QUIET, CookTalk.of("quiet"))
     }
 
     @Test fun howLongAndTheClock() {

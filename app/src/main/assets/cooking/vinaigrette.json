@@ -22,19 +22,23 @@
       "text": "Add the mustard and a pinch of salt.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Mustard helps the oil and vinegar stay together. It's the quiet hero here."
     },
     {
       "text": "Whisk until the salt dissolves.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Salt dissolves in the vinegar, but not in oil, so do it now."
     },
     {
       "text": "Pour in the oil in a thin stream, whisking all the time.",
       "seconds": 60,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A thin, steady stream is the secret. It lets the oil break into tiny droplets and hold.",
+      "ask": "Is the dressing starting to thicken and turn creamy?"
     },
     {
       "text": "Keep whisking until the dressing looks thick and glossy.",
@@ -46,19 +50,22 @@
       "text": "Dip a lettuce leaf into the dressing and taste it.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A leaf tells you more than a spoon, because it's how the dressing will actually taste."
     },
     {
       "text": "If it is too sharp, whisk in a little more oil. If it is flat, add a pinch of salt or a drop of vinegar.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Trust your tongue. A small tweak makes a big difference."
     },
     {
       "text": "Spoon the dressing into a jar, close the lid and shake.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Shaking brings it back together if it separates. It will keep in the fridge for several days."
     }
   ]
 }

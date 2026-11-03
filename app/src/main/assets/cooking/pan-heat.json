@@ -14,19 +14,22 @@
       "text": "Set the dry pan on the burner and turn the heat to medium.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Always start dry. Oil in a cold pan smokes before the pan is ready."
     },
     {
       "text": "Wait two minutes and let the pan heat up.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Give it time. Rushing the pan is how food sticks and burns."
     },
     {
       "text": "Flick a few drops of water into the pan. If they sizzle and vanish, the pan is at medium heat.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Careful with the splash. A few drops tell you more than any dial."
     },
     {
       "text": "Wait one more minute, then flick a few more drops.",
@@ -38,7 +41,8 @@
       "text": "If the drops gather into beads that skate across the pan, it is hot, the heat you want for searing.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Those little silver beads are the sign of the right heat. Remember how they look."
     },
     {
       "text": "Add a teaspoon of oil and tilt the pan. It should shimmer and run like water.",
@@ -50,13 +54,15 @@
       "text": "If the oil smokes, lift the pan off the burner for 30 seconds, then set it back on a lower setting.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Smoke means the oil is breaking down, and burnt oil tastes bitter. Better to cool it a little."
     },
     {
       "text": "Turn the burner off and let the pan cool before you wash it.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A hot pan plunged into cold water can warp, so let it cool first."
     }
   ]
 }

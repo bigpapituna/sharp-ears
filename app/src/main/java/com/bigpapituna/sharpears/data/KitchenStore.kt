@@ -3,6 +3,7 @@ package com.bigpapituna.sharpears.data
 import android.content.Context
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.core.content.edit
+import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.KitchenStorage
 import java.io.File
@@ -20,6 +21,10 @@ class KitchenStore(context: Context, val profileId: String) {
         override fun get(key: String): String? = p.getString(key, null)
         override fun put(key: String, value: String?) { p.edit { if (value == null) remove(key) else putString(key, value) }; version.intValue++ }
     })
+    /** 2.22: how much the coach says while this profile cooks. */
+    var talk: CookTalk
+        get() = CookTalk.of(p.getString("talk", null))
+        set(v) { p.edit { putString("talk", v.name.lowercase()) }; version.intValue++ }
     /** Where the plates' photos are kept (the camera writes there through the FileProvider, res/xml/file_paths.xml). */
     val photos: File = File(context.filesDir, "cookbook").apply { mkdirs() }
 

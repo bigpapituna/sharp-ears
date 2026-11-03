@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +34,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,6 +54,7 @@ import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
 import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.Servings
 import com.bigpapituna.sharpears.engine.cooking.cookLesson
 import com.bigpapituna.sharpears.engine.praise.PaceBag
@@ -71,6 +74,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     val context = LocalContext.current
     val c = MaterialTheme.colorScheme
     var serves by remember(r.id) { mutableIntStateOf(kitchen.book.servings(r.id) ?: r.serves) }
+    var talk by remember { mutableStateOf(kitchen.talk) }
     val lines = r.ingredients.map { Servings.scale(it, r.serves, serves) }
     val skills = remember(r.id) { Kitchen.skillsOf(r) }
     val learn = skills.firstOrNull { !done(COOK_PREFIX + it.recipeId) }
@@ -127,6 +131,18 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                     Text("To go with it", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
                     Text(it, style = MaterialTheme.typography.bodyLarge)
                 }
+            }
+            // 2.22: how much the coach says while you cook, kept per profile.
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("While you cook", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CookTalk.entries.reversed().forEach { t ->
+                        FilterChip(talk == t, { talk = t; kitchen.talk = t; Log.d(TAG, "tonight: cook talk ${t.name.lowercase()}") }, label = { Text(t.label) })
+                    }
+                }
+                Text(when (talk) { CookTalk.CHATTY -> "Tips as you go, and a question on how it's looking. Answer yes or not yet."
+                    CookTalk.NORMAL -> "Each step, a word on your pace, and a check-in."; CookTalk.QUIET -> "Just the steps and the timers." },
+                    style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
             Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = {

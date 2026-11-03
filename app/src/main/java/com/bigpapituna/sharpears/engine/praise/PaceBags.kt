@@ -41,6 +41,31 @@ enum class PaceBag(val key: String, val lines: List<String>) {
         "That smells like a proper dinner. Sit down and enjoy it.", "Look at that. You made it from scratch.",
         "Plates out. You've earned this one.", "That's dinner sorted, and it looks good.",
         "Take a picture before it disappears.", "Well cooked. The washing up can wait.",
+    )),
+    // 2.22, CookTalk.CHATTY (docs/COOK-CHAT-BAGS.json; Liam's takes in coach_chat.json).
+    /** The first step opens. */
+    CHAT_START("chat.start", listOf(
+        "Here we go. Take a breath, and let's enjoy this.", "Right, we're off. I'll be right here with you.",
+        "Apron on, music low. Let's begin.", "Everything's ready, so let's cook.",
+        "Alright, here we go. Trust your hands.", "Let's make something lovely together.",
+    )),
+    /** A readiness question for a step with no ask of its own (answered yes / not yet). */
+    CHAT_ASK("chat.ask", listOf(
+        "How's it looking over there? Ready to move on?", "Tell me how it's going. Is this step ready?",
+        "Has it got to where it needs to be?", "Take a look for me. Are we good to move on?",
+        "Is it ready, or does it want a little longer?", "Check on it for me. Is it looking right?",
+    )),
+    /** The answer was yes: said before the following step. */
+    CHAT_YES("chat.yes", listOf(
+        "Lovely. On to the good part.", "Perfect. Let's keep the momentum going.",
+        "Good. You're doing this properly.", "Wonderful. Your eyes are a better judge than any timer.",
+        "Mm, that's it. Here's what comes after that.", "Beautiful. Let's carry on.",
+    )),
+    /** The answer was not yet. */
+    CHAT_NOT_YET("chat.not_yet", listOf(
+        "Give it another minute. I'll check back.", "That's fine. Good things take a little patience.",
+        "Take your time. I'll check in with you shortly.", "Not a problem. Let it have a bit longer.",
+        "Stay with it. A little more time won't hurt.", "Leave it be for a moment. I'll ask once more soon.",
     ));
 
     /** The next line of this bag, from the app's bags ([Praise.bags], bound to the open profile) unless a test hands its own. */

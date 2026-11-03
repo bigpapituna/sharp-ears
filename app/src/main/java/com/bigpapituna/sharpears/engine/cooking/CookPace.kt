@@ -5,21 +5,37 @@ import com.bigpapituna.sharpears.engine.praise.PaceBag
 /** How a step's Next came against its expected time. */
 enum class Pace(val bag: PaceBag) { ON_TIME(PaceBag.PACE_ON_TIME), EARLY(PaceBag.PACE_EARLY), LATE(PaceBag.PACE_LATE) }
 
-/** What a heard phrase asks the session for. */
-enum class CookCommand { NEXT, REPEAT, HOW_LONG;
+/** What a heard phrase asks the session for. YES and NOT_YET answer the coach's question (CookTalk.CHATTY), else nothing. */
+enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET;
     companion object {
-        /** "how long" first, then "repeat" / "again", then "next" / "done" / "finished"; anything else is nothing. */
+        /** "how long" first, then "repeat" / "again", "not yet" / "no", "next" / "done" / "finished", "yes" / "ready"; else nothing. */
         fun of(heard: String): CookCommand? {
             val t = heard.lowercase()
             val w = t.split(Regex("[^a-z]+")).toSet()
+            val spaced = t.replace(Regex("[^a-z]+"), " ")
             return when {
-                "how long" in t.replace(Regex("[^a-z]+"), " ") -> HOW_LONG
+                "how long" in spaced -> HOW_LONG
                 "repeat" in w || "again" in w -> REPEAT
+                "not yet" in spaced || w.any { it in NOT_YET_WORDS } -> NOT_YET
                 "next" in w || "done" in w || "finished" in w -> NEXT
+                w.any { it in YES_WORDS } -> YES
                 else -> null
             }
         }
+        private val NOT_YET_WORDS = setOf("no", "nope", "wait", "longer", "minute", "almost")
+        private val YES_WORDS = setOf("yes", "yeah", "yep", "yup", "ready", "sure", "ok", "okay")
     }
+}
+
+/** How much the coach says while you cook (2.22, the recipe page; kept per profile in KitchenStore). */
+enum class CookTalk(val label: String) {
+    /** Steps and timers only. */
+    QUIET("Quiet"),
+    /** 2.21's session: the steps, a line on your pace, a check-in when it goes quiet. */
+    NORMAL("Normal"),
+    /** NORMAL plus a remark after each step and a question on whether it's ready ("yes" moves on, "not yet" waits). */
+    CHATTY("Chatty");
+    companion object { fun of(stored: String?): CookTalk = entries.firstOrNull { it.name.equals(stored, true) } ?: CHATTY }
 }
 
 /** The session's rules, Android-free (CookPaceTest). */
@@ -46,6 +62,20 @@ object CookPace {
 
     /** The step's checkIn is due: [quietMs] with nothing said or tapped, not yet asked this step. */
     fun checkInDue(quietMs: Long, checkIn: Int, asked: Boolean): Boolean = !asked && checkIn > 0 && quietMs >= checkIn * 1000L
+
+    /**
+     * CHATTY: seconds of quiet before the coach asks whether [step] is ready, the first time: its checkIn, else its time once
+     * it takes a minute or more; 0 never (a quick step, and a timer's step, asked when its timer ends instead).
+     */
+    fun askAfter(step: CookStep): Int = when {
+        step.timer -> 0
+        step.checkIn > 0 -> step.checkIn
+        step.seconds >= 60 -> step.seconds
+        else -> 0
+    }
+    /** After "not yet", asked again this many seconds later, up to [MAX_ASKS] times a step. */
+    const val REASK = 60
+    const val MAX_ASKS = 3
 
     /** The finish, said after the last step. */
     fun finish(stars: Int): String = when (stars) {

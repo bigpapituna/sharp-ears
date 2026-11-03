@@ -23,7 +23,8 @@
       "text": "Slice the potatoes into thin rounds, about the thickness of a coin.",
       "seconds": 240,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Even thickness means even cooking, so every slice turns tender at the same time."
     },
     {
       "text": "Slice the onion thinly.",
@@ -35,31 +36,38 @@
       "text": "Heat one tablespoon of the oil in an ovenproof frying pan over medium heat.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Make sure the pan can go in the oven, handle and all. Plastic handles don't survive the grill.",
+      "ask": "Is the oil loose and shimmering?"
     },
     {
       "text": "Add the potatoes and onion with a pinch of salt, and stir now and then until the potatoes are tender, about twelve minutes.",
       "seconds": 720,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Cook them gently and stir now and then. You want them soft, not crisp.",
+      "ask": "Does a potato slice break easily when you press it with a spoon?"
     },
     {
       "text": "Crack the eggs into a bowl and whisk them with salt and pepper.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Whisk until you can't see any streaks. More air in the eggs makes the frittata lighter."
     },
     {
       "text": "Grate the cheese into the eggs and stir.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Cheese stirred into the eggs melts all the way through, rather than sitting on top."
     },
     {
       "text": "Pour the eggs over the potatoes and shake the pan so they settle.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A little shake spreads the egg into every gap and gives you an even top."
     },
     {
       "text": "Turn the oven grill to high.",
@@ -71,31 +79,38 @@
       "text": "Cook on low heat for six minutes, until the edges are set.",
       "seconds": 360,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Low heat sets the bottom gently without burning it. The middle will still be soft, and the grill will fix that.",
+      "ask": "Are the edges set, with the middle still a little soft?"
     },
     {
       "text": "Slide the pan under the grill for three minutes, until the top is golden and puffed.",
       "seconds": 180,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Use oven gloves, the handle will be hot. Keep an eye on it, the grill works quickly.",
+      "ask": "Is the top golden and puffed?"
     },
     {
       "text": "Let the frittata rest in the pan for three minutes.",
       "seconds": 180,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Resting helps it firm up, so the wedges hold together and the flavour settles."
     },
     {
       "text": "Whisk the vinegar, the rest of the oil and a pinch of salt in a bowl.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The vinegar gives the salad brightness against the rich, eggy frittata."
     },
     {
       "text": "Toss the salad greens in the dressing.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Toss just before serving, so the leaves stay crisp rather than turning limp."
     },
     {
       "text": "Cut the frittata into wedges and serve with the salad.",

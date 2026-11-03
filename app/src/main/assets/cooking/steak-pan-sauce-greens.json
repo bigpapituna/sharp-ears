@@ -24,13 +24,15 @@
       "text": "Take the steaks out of the fridge and let them sit on the counter for twenty minutes.",
       "seconds": 1200,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Cold steaks cook unevenly. A rest on the counter lets the middle warm up, and I'll watch the clock."
     },
     {
       "text": "Pat the steaks very dry and season both sides with salt and pepper.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Dry steaks brown, wet ones steam. Salt just before they hit the pan."
     },
     {
       "text": "Chop the onion finely.",
@@ -42,19 +44,25 @@
       "text": "Heat the oil in a heavy pan over medium-high heat until it shimmers.",
       "seconds": 150,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The oil needs to be properly hot, or the steaks will sit in it and turn grey.",
+      "ask": "Is the oil rippling and shimmering across the pan?"
     },
     {
       "text": "Lay the steaks in the pan, away from you, and leave them alone for three minutes.",
       "seconds": 180,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Laying them away from you keeps splashes off your arm. Then resist moving them.",
+      "ask": "Is there a steady, lively sizzle coming from the pan?"
     },
     {
       "text": "Flip the steaks and cook for three more minutes, for medium rare.",
       "seconds": 180,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "You're looking for a deep brown crust on the first side. The second side will be quicker.",
+      "ask": "Does the underside look deep and brown?"
     },
     {
       "text": "Move the steaks to a plate and cover them loosely with foil.",
@@ -66,25 +74,31 @@
       "text": "Pour off all but a spoonful of fat from the pan.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The fat left behind holds all the flavour. Careful, the pan is hot and the fat is too."
     },
     {
       "text": "Add the onion and cook until soft, about two minutes.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The onion picks up the browned bits, and softens fast in the hot pan.",
+      "ask": "Is the onion soft and glossy?"
     },
     {
       "text": "Pour in the wine and scrape up the browned bits as it simmers down by half, about four minutes.",
       "seconds": 270,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The wine will hiss and steam when it hits the pan. Scrape well, because the bits you lift make the sauce.",
+      "ask": "Has the wine reduced by about half?"
     },
     {
       "text": "Take the pan off the heat and swirl in one tablespoon of the butter.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Butter off the heat is what makes the sauce glossy and smooth. Swirl until it melts."
     },
     {
       "text": "Slice the garlic thinly.",
@@ -96,13 +110,16 @@
       "text": "Melt the rest of the butter in a small pan and cook the garlic for 30 seconds.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Watch the garlic closely. It goes from golden to bitter very quickly."
     },
     {
       "text": "Add the greens and toss until just wilted, about two minutes.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Quick and hot keeps the greens bright. Take them off the heat as they soften.",
+      "ask": "Are the greens soft and glossy but still bright?"
     },
     {
       "text": "Spoon the sauce over the steaks and serve them beside the greens.",

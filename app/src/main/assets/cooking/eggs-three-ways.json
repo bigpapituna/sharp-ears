@@ -15,43 +15,53 @@
       "text": "Bring a small pot of water to a gentle boil.",
       "seconds": 240,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A gentle boil, with small bubbles rolling, keeps the egg from bouncing around and cracking.",
+      "ask": "Is the water at a gentle boil, with steady small bubbles?"
     },
     {
       "text": "Lower one egg into the water with a spoon.",
       "seconds": 15,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Lower it slowly, close to the water, so it doesn't crack on the bottom."
     },
     {
       "text": "Boil the egg for six and a half minutes.",
       "seconds": 390,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Six and a half minutes gives a set white and a soft, jammy yolk."
     },
     {
       "text": "Move the egg into a bowl of cold water to stop it cooking.",
       "seconds": 60,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The cold water stops the cooking straight away, and it makes the shell easier to peel."
     },
     {
       "text": "Melt half the butter in a small pan over medium-low heat.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Medium-low is gentle enough to melt the butter without browning it.",
+      "ask": "Has the butter melted completely?"
     },
     {
       "text": "Crack an egg into a cup, then slide it into the pan.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Cracking into a cup first lets you fish out any shell, and keeps the yolk whole."
     },
     {
       "text": "Cook the egg for two minutes, until the white is set and the yolk is still shiny.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "If the white looks slow to set, spoon a little hot butter over the top.",
+      "ask": "Is the white set while the yolk still looks shiny?"
     },
     {
       "text": "Whisk three eggs with a pinch of salt in a bowl.",
@@ -63,25 +73,31 @@
       "text": "Melt the rest of the butter in a pan over low heat.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Low heat is the secret to soft, creamy eggs.",
+      "ask": "Has the butter melted and gone quiet?"
     },
     {
       "text": "Pour in the eggs and stir slowly with a spatula, pushing from the edges to the middle.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Slow, gentle pushes make soft, creamy curds. Let the pan tell you when to move.",
+      "ask": "Are the eggs forming soft, small curds?"
     },
     {
       "text": "Take the pan off the heat while the eggs still look slightly wet.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "They carry on cooking in the hot pan, so they'll set a little more on the way to the plate."
     },
     {
       "text": "Peel the boiled egg and taste all three.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Taste the soft egg first, then the fried one, then the scrambled. They'll each surprise you."
     }
   ]
 }

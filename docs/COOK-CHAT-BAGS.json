@@ -1,0 +1,34 @@
+{
+  "CHAT_YES": [
+    "Lovely. On to the good part.",
+    "Perfect. Let's keep the momentum going.",
+    "Good. You're doing this properly.",
+    "Wonderful. Your eyes are a better judge than any timer.",
+    "Mm, that's it. Here's what comes after that.",
+    "Beautiful. Let's carry on."
+  ],
+  "CHAT_NOT_YET": [
+    "Give it another minute. I'll check back.",
+    "That's fine. Good things take a little patience.",
+    "Take your time. I'll check in with you shortly.",
+    "Not a problem. Let it have a bit longer.",
+    "Stay with it. A little more time won't hurt.",
+    "Leave it be for a moment. I'll ask once more soon."
+  ],
+  "CHAT_ASK": [
+    "How's it looking over there? Ready to move on?",
+    "Tell me how it's going. Is this step ready?",
+    "Has it got to where it needs to be?",
+    "Take a look for me. Are we good to move on?",
+    "Is it ready, or does it want a little longer?",
+    "Check on it for me. Is it looking right?"
+  ],
+  "CHAT_START": [
+    "Here we go. Take a breath, and let's enjoy this.",
+    "Right, we're off. I'll be right here with you.",
+    "Apron on, music low. Let's begin.",
+    "Everything's ready, so let's cook.",
+    "Alright, here we go. Trust your hands.",
+    "Let's make something lovely together."
+  ]
+}

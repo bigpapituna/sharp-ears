@@ -16,25 +16,29 @@
       "text": "Lay a damp cloth under your cutting board so it cannot slide.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A steady board is the biggest safety gain in any kitchen."
     },
     {
       "text": "Hold the knife with a pinch grip: thumb and first finger pinch the blade just above the handle, and the other fingers wrap the handle.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Holding the blade this way gives you control, and the knife feels like part of your hand."
     },
     {
       "text": "Curl your other hand into a claw, with the fingertips tucked back and the knuckles facing the blade.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Your fingertips stay safely out of the way, and the flat of the blade rides against your knuckles."
     },
     {
       "text": "Slice the carrot into coins about as thick as a pencil, rocking the knife with your knuckles guiding the blade.",
       "seconds": 120,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Keep the tip of the knife on the board and let the blade do the work. Light pressure is plenty."
     },
     {
       "text": "Julienne the coins: stack a few and cut them into thin matchsticks.",
@@ -46,31 +50,36 @@
       "text": "Dice the matchsticks: gather them and cut across to make small, even cubes.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Even cubes cook at the same pace, so nothing ends up raw while something else turns to mush."
     },
     {
       "text": "Halve the onion from tip to root, leaving the root on, and peel it.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The root holds the layers together, which makes the cuts that follow much easier."
     },
     {
       "text": "Dice the onion: make two horizontal cuts towards the root, then vertical cuts tip to root, then slice across.",
       "seconds": 180,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Take your time here. The root end is what keeps the whole thing from falling apart."
     },
     {
       "text": "Mince the garlic: crush the clove under the flat of the blade, peel it, and rock the knife over it until it is as fine as sand.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Sand-fine garlic melts into a dish, so nobody bites into a harsh piece."
     },
     {
       "text": "Wash the knife by hand, wiping away from the edge, and dry it.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Washing straight away protects the edge, and your fingers. Never leave a knife soaking."
     }
   ]
 }

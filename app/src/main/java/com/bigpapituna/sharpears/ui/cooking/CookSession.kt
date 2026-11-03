@@ -58,6 +58,7 @@ import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.Report
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import com.bigpapituna.sharpears.engine.cooking.CookPace
+import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.CookTimers
 import com.bigpapituna.sharpears.engine.cooking.KitchenTimer
 import com.bigpapituna.sharpears.engine.cooking.Pace
@@ -89,7 +90,11 @@ internal const val PREP_MIN = 3
  * CHECK_IN line once. The last Next opens the finish (CookFinish: the coach's line, the plate's photo, a rating, a note, the
  * Cookbook, the share card); leaving it ends the session: [onEnded] gets a Report whose extraScore carries the stars
  * (CookPace.score), so LessonScreen passes the lesson unchanged. The session owns the mic: piano's MicInput is stopped if it
- * runs and never started here; the recogniser goes with the screen.
+ * runs and never started here; the recogniser goes at the finish (the camera and the rating need no ears) or with the screen.
+ * 2.22, how much the coach says (KitchenStore.talk): QUIET only the steps and the timers; NORMAL as above; CHATTY adds a
+ * line as the first step opens, each step's chat after its text, and a question on whether the step is ready (its ask, else
+ * CHAT_ASK) after CookPace.askAfter of quiet or as its timer ends, in place of the check-in: "yes" moves on (CHAT_YES, no
+ * pace line), "not yet" waits (CHAT_NOT_YET) and asks again CookPace.REASK later, up to MAX_ASKS times a step.
  */
 @Composable
 fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
@@ -111,6 +116,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     var report by remember { mutableStateOf<Report?>(null) }
     val doneLine = remember { mutableStateOf("") }
     val paces = remember { mutableListOf<Pace?>() }
+    val talk = remember { kitchen.talk }
+    var asking by remember { mutableStateOf(false) }     // CHATTY: a question waits for yes / not yet
+    var asks by remember { mutableIntStateOf(0) }        // questions asked on this step
 
     fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
 
@@ -119,14 +127,20 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         Log.d(TAG, "cook: ${recipe.id} prep ${ticked.size}/${needs.size} ticked, started by $by")
         phase = Phase.COOK
     }
-    fun next(by: String) {
+    fun ask(why: String) {
+        asking = true; asks++
+        val line = steps[at].ask.ifBlank { PaceBag.CHAT_ASK.next() }
+        Log.d(TAG, "cook: step ${at + 1} asks ($why, ${asks}/${CookPace.MAX_ASKS}): \"$line\"")
+        say(line)
+    }
+    fun next(by: String, react: Boolean = talk != CookTalk.QUIET) {
         if (phase != Phase.COOK) return
         val t = SystemClock.elapsedRealtime()
         if (view != at) { Log.d(TAG, "cook: back from step ${view + 1} to step ${at + 1} by $by"); view = at; return }
         val step = steps[at]
         val pace = CookPace.of(t - stepAt, step.seconds)
         paces += pace
-        val line = pace?.bag?.next()
+        val line = if (react) pace?.bag?.next() else null
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} next by $by after ${(t - stepAt) / 100 / 10.0} s " +
             "(expected ${step.seconds} s): ${pace?.name?.lowercase() ?: "untimed"}${line?.let { " \"$it\"" } ?: ""}")
         line?.let { say(it, interrupt = true) }
@@ -134,8 +148,11 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         if (at == steps.lastIndex) {
             val stars = CookPace.stars(paces)
             Log.d(TAG, "cook: ${recipe.id} finished, ${paces.count { it == Pace.LATE }} step(s) over double time, $stars stars")
-            say(CookPace.finish(stars), interrupt = line == null)
-            doneLine.value = if (recipe.skill) CookPace.finish(stars) else PaceBag.DINNER_DONE.next().also { say(it) }
+            doneLine.value = if (recipe.skill) CookPace.finish(stars) else PaceBag.DINNER_DONE.next()
+            if (talk != CookTalk.QUIET) {
+                say(CookPace.finish(stars), interrupt = line == null && react)   // not over CHAT_YES
+                if (!recipe.skill) say(doneLine.value)
+            }
             report = Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)
             phase = Phase.FINISH
         } else { at++; view = at }
@@ -143,8 +160,18 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     fun command(c: CookCommand, by: String) {
         quietFrom = SystemClock.elapsedRealtime()
         when {
-            phase == Phase.PREP -> if (c == CookCommand.NEXT) start(by) else say(PREP_LINE, interrupt = true)
+            phase == Phase.PREP -> when (c) {
+                CookCommand.NEXT, CookCommand.YES -> start(by)
+                CookCommand.NOT_YET -> {}
+                else -> say(PREP_LINE, interrupt = true)
+            }
             phase == Phase.FINISH -> {}
+            c == CookCommand.YES || c == CookCommand.NOT_YET -> if (asking) {
+                asking = false
+                Log.d(TAG, "cook: step ${at + 1} answered ${c.name.lowercase()} by $by")
+                if (c == CookCommand.YES) { say(PaceBag.CHAT_YES.next(), interrupt = true); next(by, react = false) }
+                else say(PaceBag.CHAT_NOT_YET.next(), interrupt = true)
+            }
             c == CookCommand.NEXT -> next(by)
             c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true) }
             else -> CookPace.howLong(steps[at], quietFrom - stepAt).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
@@ -165,16 +192,20 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val talking = voice.speaking.value || voice.extraTalking.value
     LaunchedEffect(talking) { if (talking) ears.pause() else { delay(300); ears.resume() } }
 
-    LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things"); say(PREP_LINE) } }
+    LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things, talk ${talk.name.lowercase()}"); if (talk != CookTalk.QUIET) say(PREP_LINE) } }
+    // QA-2.21 K-02: the mic closes at the finish, not when the screen goes (the camera and the rating come first).
+    LaunchedEffect(phase == Phase.FINISH) { if (phase == Phase.FINISH) ears.release() }
     // Each step: said as it opens, its clock started, its timer (if it has one) started.
     LaunchedEffect(at, phase == Phase.COOK) {
         if (phase != Phase.COOK) return@LaunchedEffect
         val t = SystemClock.elapsedRealtime()
         val step = steps[at]
-        stepAt = t; quietFrom = t; checkedIn = false
+        stepAt = t; quietFrom = t; checkedIn = false; asking = false; asks = 0
         if (step.timer) timers = CookTimers.start(timers, at, step.seconds, CookTimers.shortName(step.text), t)
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""})")
+        if (talk == CookTalk.CHATTY && at == 0) say(PaceBag.CHAT_START.next())
         say(step.text)
+        if (talk == CookTalk.CHATTY && step.chat.isNotBlank()) say(step.chat)
     }
     // The clock: every timer's end (on the steps and at the finish) and the step's check-in.
     LaunchedEffect(Unit) {
@@ -185,9 +216,13 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 if (due.isNotEmpty()) {
                     timers = CookTimers.said(timers, due)
                     due.forEach { t -> CookTimers.line(t).let { Log.d(TAG, "cook: step ${t.step + 1} timer up: \"$it\""); say(it) } }
+                    if (talk == CookTalk.CHATTY && phase == Phase.COOK && asks == 0 && due.any { it.step == at }) ask("its timer ended")
                 }
             }
-            if (phase == Phase.COOK && CookPace.checkInDue(now - quietFrom, steps[at].checkIn, checkedIn)) {
+            val askIn = if (asks == 0) CookPace.askAfter(steps[at]) else CookPace.REASK
+            if (talk == CookTalk.CHATTY && phase == Phase.COOK && !asking && asks < CookPace.MAX_ASKS && askIn > 0 && now - quietFrom >= askIn * 1000L)
+                ask("${(now - quietFrom) / 1000} s quiet")
+            if (talk == CookTalk.NORMAL && phase == Phase.COOK && CookPace.checkInDue(now - quietFrom, steps[at].checkIn, checkedIn)) {
                 checkedIn = true
                 val line = PaceBag.CHECK_IN.next()
                 Log.d(TAG, "cook: step ${at + 1} check-in after ${(now - quietFrom) / 1000} s quiet: \"$line\"")
@@ -205,7 +240,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> if (recipe.category == "dinner") "Dinner's ready" else "Ready"
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
-            if (phase != Phase.FINISH) EarChip(ears.state)
+            if (phase != Phase.FINISH) EarChip(ears.state, asking)
         }
         when (phase) {
             Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), onReady = { start("button") }, onSkip = { start("skip") })
@@ -295,11 +330,11 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
     }
 }
 
-/** The mic's state in words: listening (say next, repeat, how long), waiting for the voice, or off (the buttons). */
+/** The mic's state in words: what you can say (yes or not yet while a question waits), waiting for the voice, or off (the buttons). */
 @Composable
-private fun EarChip(state: EarState) {
+private fun EarChip(state: EarState, asking: Boolean) {
     val (dot, words) = when (state) {
-        EarState.LISTENING -> Color(0xFF4CAF50) to "Listening"
+        EarState.LISTENING -> Color(0xFF4CAF50) to if (asking) "Say yes or not yet" else "Say next, repeat, how long"
         EarState.PAUSED -> Color(0xFFFFB300) to "Paused while I talk"
         EarState.STARTING -> Color(0xFFFFB300) to "Starting the mic"
         EarState.OFF -> MaterialTheme.colorScheme.outline to "Voice off, use the buttons"

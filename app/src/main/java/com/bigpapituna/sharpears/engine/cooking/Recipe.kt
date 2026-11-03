@@ -25,9 +25,11 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                   val allergens: List<String> = emptyList(),
                   /** 2.21, Trending: the trend it comes from ("the viral yogurt tiramisu trend"). */
                   val inspiredBy: String? = null)
-data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0)
+data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,
+                    val chat: String = "", val ask: String = "")
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
 // checkIn: seconds of silence before the coach asks whether you're still there (0 = never).
+// 2.22, CookTalk.CHATTY only: chat, said after the step's text; ask, a yes / not yet question on whether the step is ready.
 
 object Recipes {
     /**
@@ -96,7 +98,7 @@ object Recipes {
 
     private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill", "shelves", "pairing", "category", "allergens", "inspiredBy")
     private val REMOTE = setOf("photos", "clips")
-    private val STEP = setOf("text", "seconds", "timer", "checkIn")
+    private val STEP = setOf("text", "seconds", "timer", "checkIn", "chat", "ask")
 
     /**
      * Reads one recipe file ([file] is its name, "eggs.json", for the messages). Strict: unknown fields, a wrong type, an id
@@ -140,7 +142,8 @@ object Recipes {
             val m = v as? Map<*, *> ?: fail(at, "expected an object")
             (m.keys - STEP).firstOrNull()?.let { fail("$at.$it", "unknown field (fields: ${STEP.joinToString()})") }
             val step = CookStep(str(m, "text", "$at.text"), int(m, "seconds", "$at.seconds", 0), bool(m, "timer", "$at.timer"),
-                int(m, "checkIn", "$at.checkIn", 0))
+                int(m, "checkIn", "$at.checkIn", 0), if (m["chat"] == null) "" else str(m, "chat", "$at.chat"),
+                if (m["ask"] == null) "" else str(m, "ask", "$at.ask"))
             if (step.timer && step.seconds == 0) fail("$at.timer", "a timer needs seconds")
             step
         }.ifEmpty { fail("steps", "empty") }

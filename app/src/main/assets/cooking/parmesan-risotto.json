@@ -26,13 +26,15 @@
       "text": "Warm the stock in a small pot over low heat and keep it just steaming.",
       "seconds": 120,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Warm stock keeps the rice cooking steadily. Cold stock would stall the pan every time you add a ladle."
     },
     {
       "text": "Dice the onion finely.",
       "seconds": 180,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Fine pieces melt into the rice so the texture stays creamy and smooth."
     },
     {
       "text": "Mince the garlic.",
@@ -50,13 +52,16 @@
       "text": "Melt one tablespoon of the butter with the oil in a wide, heavy pan over medium heat.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Butter and oil together let you cook the onion longer before anything browns."
     },
     {
       "text": "Add the onion and a pinch of salt and cook until soft but not brown, about five minutes.",
       "seconds": 300,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Stir every so often and keep the heat steady. You're after sweet and soft, not golden.",
+      "ask": "Is the onion soft and see-through, without any browning?"
     },
     {
       "text": "Stir in the garlic for 30 seconds.",
@@ -68,43 +73,53 @@
       "text": "Add the rice and stir for two minutes, until the grains look glassy at the edges.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Toasting the rice first helps it hold its shape, so it stays firm in the centre later.",
+      "ask": "Do the edges of the grains look glassy?"
     },
     {
       "text": "Pour in the wine and stir until it is absorbed.",
       "seconds": 120,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The wine adds acidity and lifts the toasted flavour from the pan.",
+      "ask": "Has the wine been absorbed into the rice?"
     },
     {
       "text": "Add the stock one ladle at a time, stirring, and wait until each ladle is almost absorbed before the next, for about eighteen minutes.",
       "seconds": 1080,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Stirring rubs starch off the grains, and that starch is what makes the risotto creamy. Keep the pace relaxed.",
+      "ask": "Is the last ladle almost absorbed?"
     },
     {
       "text": "Taste a grain. It should be tender with a slight bite.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A tender grain with a little resistance is exactly right. Don't wait for it to go soft."
     },
     {
       "text": "Take the pan off the heat and stir in the rest of the butter.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Butter off the heat makes it glossy and rich, and it won't split."
     },
     {
       "text": "Stir in the Parmesan and the zest of the lemon.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The lemon zest cuts the richness, so the whole thing tastes brighter."
     },
     {
       "text": "Cover the pan and let the risotto rest for two minutes.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Resting lets the rice relax and the sauce come together. The texture should be creamy and a little loose."
     },
     {
       "text": "Loosen with a splash of warm stock if it feels stiff, then serve.",

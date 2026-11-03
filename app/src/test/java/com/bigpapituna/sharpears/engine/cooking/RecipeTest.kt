@@ -27,6 +27,10 @@ class RecipeTest {
             assertTrue("${r.id}: steps", r.steps.isNotEmpty())
             r.steps.forEachIndexed { i, s ->
                 assertTrue("${r.id} step ${i + 1}: a check-in comes before the step is twice over", s.checkIn == 0 || s.seconds == 0 || s.checkIn <= 2 * s.seconds)
+                // 2.22: the chatty lines are said while the recogniser waits, but never one it would take for a command.
+                for (l in listOf(s.chat, s.ask).filter(String::isNotBlank))
+                    assertTrue("${r.id} step ${i + 1}: \"$l\" holds a command", CookCommand.of(l).let { it == null || it == CookCommand.YES || it == CookCommand.NOT_YET })
+                if (s.ask.isNotBlank()) assertTrue("${r.id} step ${i + 1}: an ask is a question", s.ask.trimEnd().endsWith("?"))
             }
             if (!r.skill) assertTrue("${r.id}: a dinner serves someone", r.serves >= 1)
         }

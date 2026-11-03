@@ -16,19 +16,23 @@
       "text": "Lift the cooked meat onto a plate and leave the browned bits in the pan.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Those brown bits are called fond, and they are the heart of the sauce. Don't scrub them away."
     },
     {
       "text": "Turn the heat to medium and pour off all but a spoonful of fat.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Leaving a spoonful of fat gives the sauce body and carries the flavour."
     },
     {
       "text": "Add two tablespoons of finely chopped shallot and stir for one minute.",
       "seconds": 60,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Shallot is milder and sweeter than onion, which is why it suits a quick sauce.",
+      "ask": "Has the shallot gone soft and glossy?"
     },
     {
       "text": "Pour in the stock or wine.",
@@ -40,25 +44,30 @@
       "text": "Scrape the bottom of the pan with a wooden spoon to loosen the browned bits.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Scrape firmly but gently. Everything you lift now goes straight into the sauce."
     },
     {
       "text": "Simmer until the liquid has reduced by half, about four minutes.",
       "seconds": 240,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Reducing concentrates the flavour. The bubbles will get bigger and slower as it thickens.",
+      "ask": "Has the liquid reduced by about half?"
     },
     {
       "text": "Take the pan off the heat and drop in the cold butter.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Cold butter, off the heat, is what makes the sauce silky instead of oily."
     },
     {
       "text": "Swirl the pan until the butter melts into a glossy sauce.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Keep the pan moving in a circle. It melts in smoothly and gives the sauce a shine."
     },
     {
       "text": "Taste the sauce and add a pinch of salt if it needs it.",
@@ -70,7 +79,8 @@
       "text": "Pour the sauce over the meat.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Pour it slowly so it pools around the meat and not just on top. Pour any juices from the plate in too."
     }
   ]
 }

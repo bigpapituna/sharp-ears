@@ -3,23 +3,26 @@ package com.bigpapituna.sharpears.engine.praise
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The cooking pace bags: six grown-up lines each, none a spoken command, drawn through the shuffle bags. */
 class PaceBagsTest {
+    private val ANSWERS = setOf(CookCommand.YES, CookCommand.NOT_YET)
+
     @Test fun sixPlainGrownUpLinesEach() {
-        assertEquals(listOf("pace.on_time", "pace.early", "pace.late", "pace.check_in", "dinner.start", "dinner.done"), PaceBag.entries.map { it.key })
+        assertEquals(listOf("pace.on_time", "pace.early", "pace.late", "pace.check_in", "dinner.start", "dinner.done",
+            "chat.start", "chat.ask", "chat.yes", "chat.not_yet"), PaceBag.entries.map { it.key })
         for (b in PaceBag.entries) {
             assertEquals("${b.name}: six lines", 6, b.lines.toSet().size)
             b.lines.forEach { l ->
                 assertTrue("$l: no exclamation marks", '!' !in l)
                 assertTrue("$l: ends a sentence", l.last() in ".?")
-                assertNull("$l: the recogniser would take it for a command", CookCommand.of(l))
+                // The recogniser waits while the voice talks; an answer word ("ready", "wait") only counts while a question waits.
+                assertTrue("$l: the recogniser would take it for a command", CookCommand.of(l).let { it == null || it in ANSWERS })
             }
         }
-        assertEquals("no line in two bags", 36, PaceBag.entries.flatMap { it.lines }.toSet().size)
+        assertEquals("no line in two bags", 60, PaceBag.entries.flatMap { it.lines }.toSet().size)
     }
 
     @Test fun everyLineBeforeAnyRepeatsAndNeverTwiceInARow() {

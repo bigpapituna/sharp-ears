@@ -24,19 +24,22 @@
       "text": "Fill a large pot with water and set it over high heat to boil.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Start the water early. A big pot takes its time, and you want it ready when the sauce is."
     },
     {
       "text": "Slice the garlic thinly.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Thin slices cook evenly and turn sweet. Aim for see-through, if your knife is sharp."
     },
     {
       "text": "Chop the tomatoes roughly.",
       "seconds": 150,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Ripe tomatoes taste best at room temperature. Don't fuss over the pieces, the pan will break them down."
     },
     {
       "text": "Grate the cheese.",
@@ -48,55 +51,68 @@
       "text": "Warm the olive oil in a wide pan over medium-low heat.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Gentle heat lets the oil take on the garlic flavour without scorching anything."
     },
     {
       "text": "Add the garlic and cook, stirring, until it smells sweet but is not brown.",
       "seconds": 60,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Garlic goes from sweet to bitter in a heartbeat, so stay close and keep stirring.",
+      "ask": "Does the garlic smell sweet and still look pale?"
     },
     {
       "text": "Tip in the tomatoes and a pinch of salt.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "The salt draws the juice out of the tomatoes and starts the sauce."
     },
     {
       "text": "Simmer gently, pressing the tomatoes with a spoon now and then, for twelve minutes.",
       "seconds": 720,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Patience here turns raw tomato into a proper sauce. Press them gently and let the juice thicken.",
+      "ask": "Has the sauce thickened and the tomatoes broken down?"
     },
     {
       "text": "Salt the boiling water generously.",
       "seconds": 20,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Salt the water well. It's the only chance you get to season the pasta itself."
     },
     {
       "text": "Add the pasta and stir so it does not stick.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Stirring in the first minute stops the strands from clumping together."
     },
     {
       "text": "Cook the pasta for about ten minutes, until it has a little bite.",
       "seconds": 600,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Start tasting a minute or two before the end. You want a little bite in the middle.",
+      "ask": "Is the pasta tender with a little bite in the middle?"
     },
     {
       "text": "Scoop out a mugful of the cooking water, then drain the pasta.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "That starchy water is liquid gold. It turns the sauce silky and helps it cling."
     },
     {
       "text": "Tip the pasta into the sauce with a splash of the cooking water and toss for a minute.",
       "seconds": 75,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Keep it moving. The starch and the splash of water bind the sauce to every strand.",
+      "ask": "Is the sauce clinging to the pasta, glossy rather than watery?"
     },
     {
       "text": "Tear in the basil and stir in half the cheese.",

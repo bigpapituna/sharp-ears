@@ -25,13 +25,15 @@
       "text": "Dice the onion finely.",
       "seconds": 180,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Small, even pieces melt into the sauce, so nobody bites into a big chunk later."
     },
     {
       "text": "Dice the carrot small.",
       "seconds": 120,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Carrot adds a gentle sweetness that rounds off the tomato. Cut it close to the size of the onion."
     },
     {
       "text": "Mince the garlic.",
@@ -43,73 +45,93 @@
       "text": "Heat the oil in a heavy pot over medium heat.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A heavy pot holds its heat evenly, which keeps the bottom from scorching later.",
+      "ask": "Is the oil loose and just starting to shimmer?"
     },
     {
       "text": "Add the onion and carrot with a pinch of salt and cook until soft, about six minutes.",
       "seconds": 360,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Salt pulls water out of the vegetables, so they soften and sweeten instead of browning. Stir now and then.",
+      "ask": "Is the onion soft and see-through yet?"
     },
     {
       "text": "Stir in the garlic and cook for 30 seconds.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "You will smell it before you see it. Keep it moving so it stays pale."
     },
     {
       "text": "Turn the heat to high, add the beef and break it up with a spoon.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Let the pan do the work. Hot and hungry is how you get good flavour on the meat.",
+      "ask": "Has the beef started to lose its raw red colour?"
     },
     {
       "text": "Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes.",
       "seconds": 480,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Browning is where the flavour lives. If it looks pale and wet, give it a little more time on the heat.",
+      "ask": "Is all the pink gone and the beef nicely browned?"
     },
     {
       "text": "Stir in the tomato paste and cook for two minutes.",
       "seconds": 120,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Cooking the paste darkens it and takes away the raw, tinned taste.",
+      "ask": "Has the paste turned a shade darker, like brick?"
     },
     {
       "text": "Add the tomatoes and half a cup of water, and scrape up the bottom of the pot.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Those stuck bits are concentrated flavour. The liquid will lift them right off the bottom."
     },
     {
       "text": "Turn the heat to low and simmer, partly covered, for forty minutes, stirring now and then.",
       "seconds": 2400,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Low and slow is the whole trick. You want a lazy bubble every few seconds, never a rolling boil.",
+      "ask": "Is it bubbling lazily, just a bubble every few seconds?"
     },
     {
       "text": "Fill a large pot with water, salt it generously and bring it to a boil.",
       "seconds": 540,
       "timer": false,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Plenty of water and plenty of salt. It should taste pleasantly salty, like a calm sea.",
+      "ask": "Is the water at a full rolling boil?"
     },
     {
       "text": "Cook the pasta until it has a little bite, about ten minutes.",
       "seconds": 600,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Taste a strand near the end. You want firm in the middle, but not chalky.",
+      "ask": "Does the pasta have a little bite when you taste it?"
     },
     {
       "text": "Drain the pasta, toss it with the sauce, and taste for salt.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Toss until every strand is glossy and coated, then taste. Salt is the last thing to fix."
     },
     {
       "text": "Grate the Parmesan over the bowls.",
       "seconds": 45,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Grate it fine so it melts the moment it lands. A little more than you think."
     }
   ]
 }

@@ -32,37 +32,46 @@
       "text": "Mince the garlic.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Garlic is easier to mince with a little salt sprinkled on top, and it stays on the board."
     },
     {
       "text": "Chop the tomatoes roughly.",
       "seconds": 120,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Juicy, ripe tomatoes work best here. Keep the juice that collects on the board and tip it in."
     },
     {
       "text": "Heat the olive oil in a wide, deep pan over medium heat.",
       "seconds": 90,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "A wide pan gives the sauce room to thicken, and room for the eggs later."
     },
     {
       "text": "Add the onion and a pinch of salt, and cook until soft and golden at the edges, about six minutes.",
       "seconds": 360,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Salt softens the onion and keeps it sweet. Stir now and then and let the edges colour.",
+      "ask": "Is the onion soft, with golden edges?"
     },
     {
       "text": "Stir in the garlic, paprika and cumin and cook for one minute.",
       "seconds": 60,
       "timer": true,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Spices wake up in hot oil. Stir constantly, so they bloom and don't scorch.",
+      "ask": "Can you smell the paprika and cumin warming up?"
     },
     {
       "text": "Add the tomatoes and simmer for ten minutes, until the sauce is thick.",
       "seconds": 600,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Let it bubble gently. The tomatoes will break down, and the sauce will go from watery to rich.",
+      "ask": "Is the sauce thick enough that a spoon leaves a trail?"
     },
     {
       "text": "Taste the sauce and add salt if it needs it.",
@@ -74,19 +83,23 @@
       "text": "Make four wells in the sauce with the back of a spoon.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Make them deep enough to hold an egg each, and keep them evenly spaced."
     },
     {
       "text": "Crack an egg into each well.",
       "seconds": 60,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Crack each egg into a cup first, so a stray shell can't end up in the sauce."
     },
     {
       "text": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft.",
       "seconds": 360,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "The lid traps steam, which sets the tops of the eggs while the yolks stay soft.",
+      "ask": "Are the whites set while the yolks still wobble?"
     },
     {
       "text": "Crumble the feta over the top.",
@@ -98,7 +111,8 @@
       "text": "Set the pan on a board in the middle of the table and tear some bread to dip.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Hot pan, soft eggs, torn bread. Dip the bread straight in, and don't wait for it to cool."
     }
   ]
 }

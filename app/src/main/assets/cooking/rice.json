@@ -21,7 +21,9 @@
       "text": "Rinse the rice under cold water, swirling with your hand, until the water runs almost clear.",
       "seconds": 120,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Rinsing washes off loose starch, so the grains stay separate and fluffy instead of gluey.",
+      "ask": "Is the water running almost clear?"
     },
     {
       "text": "Drain the rice well.",
@@ -33,13 +35,16 @@
       "text": "Put the rice, one and a half cups of water and a pinch of salt in the pot.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Level the rice with a finger so it cooks evenly. Just a pinch of salt is enough."
     },
     {
       "text": "Bring the pot to a boil over high heat, uncovered.",
       "seconds": 240,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Boiling hard at the start gets everything hot quickly, and then you turn it right down.",
+      "ask": "Is it at a full boil, with steam rising?"
     },
     {
       "text": "Put on the lid and turn the heat to the lowest setting.",
@@ -51,19 +56,23 @@
       "text": "Cook for twelve minutes without lifting the lid.",
       "seconds": 720,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "Lifting the lid lets the steam escape and the rice cooks unevenly. Trust the timer and keep your hands off.",
+      "ask": "Can you hear a faint, quiet simmer?"
     },
     {
       "text": "Turn off the heat and leave the rice covered for ten minutes.",
       "seconds": 600,
       "timer": true,
-      "checkIn": 120
+      "checkIn": 120,
+      "chat": "This rest finishes the cooking gently. The grains firm up and any wet patches disappear."
     },
     {
       "text": "Fluff the rice with a fork.",
       "seconds": 30,
       "timer": false,
-      "checkIn": 0
+      "checkIn": 0,
+      "chat": "Use a fork, not a spoon. It separates the grains without squashing them."
     }
   ]
 }

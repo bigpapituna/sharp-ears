@@ -272,7 +272,7 @@ class CoachRulesTest {
         val grown = com.bigpapituna.sharpears.engine.SpokenCatalog.all(titles, com.bigpapituna.sharpears.engine.subject.Courses.lessons()).filter { it !in kid }
             .map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet() +
             // 2.21.1: the cook session says each recipe step itself (CookSession say(step.text)), not through a lesson step.
-            com.bigpapituna.sharpears.engine.cooking.Recipes.all.flatMap { r -> r.steps.map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it.text) } } +
+            com.bigpapituna.sharpears.engine.cooking.Recipes.all.flatMap { r -> r.steps.flatMap { listOf(it.text, it.chat, it.ask) }.filter(String::isNotBlank).map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it) } } +
             // and its pace lines, sentences written into CookPace.kt (ponytail: read from the source; a CookPace.lines() if they grow).
             Regex("\"([A-Z][^\"$]*[.?!])\"").findAll(File("src/main/java/com/bigpapituna/sharpears/engine/cooking/CookPace.kt").readText())
                 .map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it.groupValues[1]) } +
