@@ -71,7 +71,9 @@ class CoachFirstRunTest {
         val door = File("src/afterdark/java/com/bigpapituna/sharpears/extras/Extras.kt").readText()
         assertTrue("fun hold(on: Boolean) = CoachHost.hold(on)" in door)
         val lesson = File("src/main/java/com/bigpapituna/sharpears/ui/LessonScreen.kt").readText()
-        assertTrue("Extras.hold(FirstRun.holdsExtra(firstLesson, passedSteps))" in lesson)
+        assertTrue("Extras.hold(coachHeld || FirstRun.holdsExtra(firstLesson, passedSteps))" in lesson)
+        // 2.20: held for the whole lesson of another subject (his lines speak of keys and notes).
+        assertTrue("val coachHeld = subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO" in lesson)
         assertTrue("!anyKid && com.bigpapituna.sharpears.engine.COURSE" in lesson)      // a kid's first lesson has no extra to hold
     }
 

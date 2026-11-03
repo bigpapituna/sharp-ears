@@ -2832,3 +2832,56 @@ merged. The audit is docs/QA-2026-11-02-courses.md; its harness scripts/qa-audit
   key over 200 ms early was dropped and the lesson waited for a note already played. Wrong keys keep the 200 ms window.
 - Re-test of all 70 Road lessons on the fixed build: 155 of 155 scripted steps passed (after the two fixes below), 0 wrong flags on 50 Perform steps,
   62 of 62 Listen steps sounded. The first pass missed 2: the early-key bug above and a harness offset ("sit", walk.py and passcount.py).
+
+## 2.20.0 subject packs
+2026-11-02, branch `packs-merge` (main + packs-core, -voices, -strings, -chess, -cook, -content-strings, -content-chess-cook, merged
+in that order), versionCode 40, not pushed, tagged or released. The plan is docs/PACKS-PLAN.md, the wave-1 reports docs/PACKS-NOTES.md.
+- What exists: five subjects (engine/subject/Subject.kt: piano, ukulele `uke-`, guitar `gtr-`, chess `chess-`, cooking `cook-`),
+  kept per profile (`Prefs.subject`), chosen by the chips on Today (grown-ups all five, big kids piano and chess, little kids none).
+  Learn shows the subject's road and only its tabs, with its picture where piano has the pup. Courses: `Courses.of(subject)`
+  (piano COURSE; engine/strings CourseUkulele.kt 20 lessons and CourseGuitar.kt 24; engine/chess/CourseChess.kt 20;
+  engine/cooking/CourseCooking.kt from the 16 recipes in assets/cooking, Recipes.BUNDLED, 8 skills then 8 dinners). Any lookup by
+  id goes through `Courses.lesson(id)` / `Subject.of(id)` (the debug route, a restored screen, Next lesson, LessonScreen's number).
+- Steps with a `Game` carry no exercise. `Game` is a sealed interface (the Playground's 24 objects, `ChessPuzzle`, `ChessReach`,
+  `CookSession`); ui/Subjects.kt `SubjectStage` draws the three new ones inside the shared runner (LocalCheers provided, the step
+  pop's area set); `LessonStars.graded` counts a game step (Next asks before skipping a puzzle); a subject's last step has no Finish
+  button (the puzzles or the session end the lesson).
+- Strings: ui/Lane.kt (`Lane { Notes(LaneNotes); Surface(LaneSurface) }`, KeyboardLane exactly as before); ui/strings/FretboardLane
+  draws through it (LaneNotes gained `expected`, LaneSurface `song` and `lights`, unused by the keyboard). StringsLesson swaps the
+  sampler (samples-uke, samples-guitar) and the mic preset (MatcherConfig.strings) per lesson. Shapes gained E5 and A5 (the
+  guitar's power chords); StringsTest checks every course chord is a shape and every note in range.
+- Chess: chesslib 1.3.4 (JitPack, settings.gradle.kts exclusiveContent), assets/chess/puzzles.json (600 Lichess puzzles), ui/chess
+  Board (tap, tap) and ChessStages. Cooking: CookSession (voice commands with a Next/Repeat fallback, pace bags), the pantry picker
+  ("What have you got?") as a button under the Dinners banner on Learn's cooking road (ui/cooking/PantryPicker.kt PantryButton,
+  `--es screen pantry` alone).
+- Art (Roy's Gemini set, res/drawable-nodpi): tile_* in the chips and Learn's header, skill_*/dinner_* (ui/cooking `recipeArt`) on
+  the recipe's lesson card, the pantry rows and the session header. Licences: a "Subject and recipe pictures" line. docs/ART-REQUESTS.md
+  notes what they satisfy and what is still asked for (fretboard woods, hands, chess pieces: glyphs stay).
+- Piano's words stay piano's: on another subject no "Got a piano?" ask, no pup at the piano (LISTENING in strings steps,
+  GET_READY for a PLAY scene), no 3-star rule line on the finish, no pup-world drop (lessonDone returns null), no Chords tile on
+  Today, "Your turn, the notes wait" for "Right hand, ...", and the coach (afterdark) held for the whole lesson (his bank speaks of
+  keys and notes). Piano's paths are unchanged.
+- Recordings: `Courses.recorded()` (piano's lessons) is what SpokenCatalogTest (both recording tests) and
+  CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines check against; `SpokenCatalog.all(library, lessons)` lists every subject
+  by default. The render job removes the exemption (recorded() = lessons()). Until then the new subjects speak in the phone's voice.
+- Voice packs: the APK ships Liam only; Claire, Sienna and Rory download (afterdark/VoicePacks.kt, scripts/voice_packs.py).
+- APK: `packaging.jniLibs.useLegacyPackaging = true` stores the sherpa-onnx library deflated (24.2 MB to 9.7 MB, unpacked at
+  install, ~24 MB more on the phone). Keyed-style debug APK (`-Psharpears.afterdark=true`, app/build/outputs/apk deleted first):
+  202,605,013 bytes before, 188,155,073 after (the final 2.20.0 build). Assets, piano and Liam untouched.
+- Tests: 2,173 JVM, all green but PopPrivateTest (keyless worktree). Lint 0 errors, 34 warnings.
+- QA (emulator-5562 Fold_QA_GU): piano re-test `python run_all.py sit together five-g` (QA_COURSE = the 2.19 dump, QA_OUT and QA_SCR
+  under app/build) 3 lessons done, every step passed. New subjects: scripts/qa-audit/packs_walk.py (copy jvm/QaPacksDumpTest.kt
+  into app/src/test once to dump the courses to app/build/qa-packs; `--learn` for Learn and the pantry only; `PACKS_SLOW=2` on a
+  busy host): Learn per subject, the first two lessons of each step by step (strings by `--es midi`, chess by tapping the squares
+  found in a uiautomator dump with the targets and solution from the log, cooking by Next), one chess puzzle step, the pantry.
+  Screenshots app/build/screens/2.20-*.png (not committed).
+- Open (from PACKS-NOTES and the merge): voice-pack hosting is Roy's call (a public GitHub release publishes the voices; R2 or
+  similar), until then Claire, Sienna and Rory cannot download and their existing users go quiet until they tap the row; no delete
+  button, fixed "60 MB" label. New subjects' lines (lessons, pace bags, coach_cooking.json, coach_pace.json) not rendered. Cooking's
+  voice commands untested by real speech (the emulator's recognizer has no on-device model, error 13); recognizer restarts may beep.
+  Chess: the "check" lesson uses mateIn1 400..500, the "endgame" theme at 400..1100 may not be K+Q, "Nf3"/"d4" captions may need
+  `say` overrides when rendered, glyph pieces, no drag. Strings: no hint glow, pointing hand, ghost hand or octave arrow on the
+  fretboard; RunReplay and the lane dump are keyboard-only; no mic walk (scripted MIDI only), matcher gaps (G2 heard as G3, fast
+  repeats under 500 Hz); Android 9 plays the piano samples; Oh Susanna and Amazing Grace want an ear check. Today (plan, Continue,
+  comeback) and the road's last line ("Keep going with songs") stay piano's. The stock skill is 125 min, bolognese 90. AVD
+  Fold_PK_Core (4.5 GB) can be deleted.

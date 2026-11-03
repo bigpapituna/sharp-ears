@@ -277,8 +277,10 @@ fun LessonScreen(
     // 2.17 (audit M3): in a profile's first lesson the extra's lines wait until a step is passed (the first note heard first).
     val firstLesson = remember(lesson.id) { !anyKid && com.bigpapituna.sharpears.engine.COURSE.flatMap { it.lessons }.none { deps.prefs.lessonPlayed(it.id) } }
     var passedSteps by remember(lesson.id) { mutableIntStateOf(0) }
+    // 2.20: the coach's bank speaks of keys, notes and songs: he keeps quiet in another subject's lesson until it has lines of its own.
+    val coachHeld = subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO
     DisposableEffect(firstLesson) {
-        com.bigpapituna.sharpears.extras.Extras.hold(FirstRun.holdsExtra(firstLesson, 0))
+        com.bigpapituna.sharpears.extras.Extras.hold(coachHeld || FirstRun.holdsExtra(firstLesson, 0))
         onDispose { com.bigpapituna.sharpears.extras.Extras.hold(false) }
     }
     // Read each exercise step out as it opens. After an automatic advance the feedback line is already queued, so no interrupt.
@@ -330,7 +332,7 @@ fun LessonScreen(
         val letGo = !judged && s.kind != StepKind.LISTEN && com.bigpapituna.sharpears.engine.playground.StepRetry.letGo(lesson.id, fails + 1)
         val passed = judged || letGo
         // 2.17 (M3): a step passed where the player played lets the extra speak again (its step passed line included).
-        if (passed && s.kind != StepKind.LISTEN) { passedSteps++; com.bigpapituna.sharpears.extras.Extras.hold(FirstRun.holdsExtra(firstLesson, passedSteps)) }
+        if (passed && s.kind != StepKind.LISTEN) { passedSteps++; com.bigpapituna.sharpears.extras.Extras.hold(coachHeld || FirstRun.holdsExtra(firstLesson, passedSteps)) }
         val tally = runTally[0]
         runTally[0] = null
         stepLog.run(report, tally, letGo)
@@ -532,7 +534,7 @@ fun LessonScreen(
                                     beatLines = ex.beatLines),
                                 onBack = onBack,
                                 onFinished = { exerciseEnded(step, it) },
-                                embedded = Embedded(if (kid) kidStateLabel(step) else stateLabel(step), labels = step.labels, ramp = step.kind == StepKind.RAMP,
+                                embedded = Embedded(if (kid) kidStateLabel(step) else stateLabel(step, piano = subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO), labels = step.labels, ramp = step.kind == StepKind.RAMP,
                                     special = step.kind.takeIf { it.needsMidi }, onTally = { runTally[0] = it }),
                                 modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp).fillMaxHeight().clip(MaterialTheme.shapes.medium),
                                 anyOfLessons = com.bigpapituna.sharpears.engine.playground.ANY_OF_LESSONS,
@@ -784,9 +786,10 @@ private val MIDI_NEEDED = com.bigpapituna.sharpears.engine.theory.MidiVisual(lis
     com.bigpapituna.sharpears.engine.theory.MidiSignal(60, 112, "Loud, 112")))
 
 /** The step's fixed hand and mode, shown in the embedded player's bar. */
-private fun stateLabel(step: Step): String {
+private fun stateLabel(step: Step, piano: Boolean = true): String {
     val ex = step.exercise ?: return ""
-    val hand = when (ex.practice) { Practice.BOTH -> "Both hands"; Practice.LEFT -> "Left hand"; Practice.RIGHT -> "Right hand" }
+    // 2.20: a hand is piano's word; on the ukulele or guitar both hands play every note.
+    val hand = if (!piano) "Your turn" else when (ex.practice) { Practice.BOTH -> "Both hands"; Practice.LEFT -> "Left hand"; Practice.RIGHT -> "Right hand" }
     return when (step.kind) {
         StepKind.LISTEN -> "Listen"
         StepKind.PLAY -> "$hand, the notes wait"

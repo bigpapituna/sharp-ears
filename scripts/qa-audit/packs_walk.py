@@ -226,7 +226,7 @@ def lesson(sub, L, mid_shot):
         elif game.startswith("CookSession"): ok, why = cook_step(L["id"], i, n, step, name)
         else: ok, why = play_step(L["id"], i, n, step, RANGE[sub], name)
         if name and ok: mid_shot = None
-        crash = [l for l in log() if "FATAL" in l or "AndroidRuntime" in l]
+        crash = [l for l in log() if "FATAL" in l or " E AndroidRuntime" in l]      # D AndroidRuntime is adb's own shell commands
         if crash: ok, why = False, why + " CRASH " + crash[0]
         print(f"   step {i + 1} {k}{' ' + game.split('(')[0] if game else ''}: {'ok' if ok else 'FAIL'}, {why}")
         open(os.path.join(OUT, f"{L['id']}-{i}.log"), "w", encoding="utf8").write("\n".join(log()))
@@ -239,6 +239,8 @@ def subject(sub):
     start("--es", "subject", sub, "--es", "screen", "learn", "--es", "tab", "road")
     l = wait_for(r"learn: open on tab", 25); time.sleep(2.5 * SLOW)
     print(f"## {sub}: {said(l) if l else 'Learn did not log'}")
+    # The profile's first look at Home walks the 2.7 tour over it: skipped once, it never comes back.
+    if find("One Start for your day"): tap_label("Skip"); time.sleep(1.5)
     shot(f"{sub}-learn")
     if sub == "cooking":
         for _ in range(8):
@@ -249,6 +251,7 @@ def subject(sub):
             time.sleep(2); tap_label("Eggs"); time.sleep(1.5); shot("cooking-pantry")
             p = wait_for(r"cook: pantry \[Eggs\] -> ", 5)
             print(f"   pantry: {said(p) if p else 'no pantry log'}")
+    if LEARN_ONLY: return
     for k, L in enumerate(course[:2]):
         lesson(sub, L, f"{sub}-mid" if k == 0 else None)
     if sub == "chess":      # the first two lessons only reach; one puzzle step too
@@ -259,8 +262,10 @@ def subject(sub):
         results.append((L["id"], i + 1, ok))
 
 
+LEARN_ONLY = "--learn" in sys.argv        # Learn's screenshots (and cooking's pantry) only
+
 if __name__ == "__main__":
-    for s in sys.argv[1:] or ["uke", "guitar", "chess", "cooking"]: subject(s)
+    for s in [a for a in sys.argv[1:] if not a.startswith("--")] or ["uke", "guitar", "chess", "cooking"]: subject(s)
     print(f"{sum(r[2] for r in results)}/{len(results)} steps ok")
     for r in results:
         if not r[2]: print("   FAILED", r)
