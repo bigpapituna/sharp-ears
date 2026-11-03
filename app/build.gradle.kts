@@ -116,6 +116,7 @@ dependencies {
     implementation(libs.window)           // Fold tabletop posture (DESIGN 2.2)
     implementation(libs.youtube.player)   // official IFrame embed for tutorials (PLAN 6.3)
     if (withPostHog) implementation(libs.posthog.android)   // tester analytics, only on a build with POSTHOG_KEY (above)
+    implementation("com.github.bhlangonijr:chesslib:1.3.4")   // chess legal moves, check and mate (Apache 2.0), JitPack (settings.gradle.kts)
     implementation(files("libs/sherpa-onnx-1.13.8.aar"))   // on-device Kokoro speech (Apache 2.0), github.com/k2-fsa/sherpa-onnx
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)

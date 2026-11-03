@@ -47,7 +47,7 @@ fun PlaygroundStage(step: Step, lessonId: String, deps: LessonDeps, inject: Stri
     SharpEarsTheme(dark = true) {
         Box(modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)).background(Stage)) {
             androidx.compose.runtime.CompositionLocalProvider(LocalStageHearing provides hearing) {
-            when (step.game) {
+            when (val g = step.game) {
                 Game.HIGH_LOW -> HighLowStage(step, lessonId, deps, inject, onEnded)
                 Game.KEY_HUNT -> KeyHuntStage(step, lessonId, deps, inject, onEnded)
                 Game.CLAP -> ClapStage(step, lessonId, deps, inject, onEnded)
@@ -74,6 +74,9 @@ fun PlaygroundStage(step: Step, lessonId: String, deps: LessonDeps, inject: Stri
                 Game.TEMPO -> TempoStage(forStage(step), step, lessonId, deps, inject, onEnded)
                 Game.SKY_CHORD -> SkyChordStage(step, lessonId, deps, inject, onEnded)
                 Game.JAM -> StarJamStage(forStage(step), step, lessonId, deps, inject, onEnded)
+                // packs 2.20.0: the chess steps' boards (ui/chess).
+                is Game.ChessPuzzle -> com.bigpapituna.sharpears.ui.chess.ChessPuzzleStage(g, onEnded)
+                is Game.ChessReach -> com.bigpapituna.sharpears.ui.chess.ChessReachStage(g, onEnded)
                 null -> {}
             }
             }

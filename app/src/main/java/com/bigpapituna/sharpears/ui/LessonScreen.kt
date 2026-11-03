@@ -152,7 +152,10 @@ fun LessonScreen(
     val lesson = remember(lessonIn, who.level, anyKid) { FirstRun.lessonFor(lessonIn, who.level, anyKid) }
     val firstNoteStep = remember(lessonIn, who.level, anyKid) { FirstRun.firstNoteStep(lessonIn, who.level, anyKid) }
     val path = remember(who.firstUnitId, who.reader) { com.bigpapituna.sharpears.engine.CoursePath(who.firstUnitId, bigKid = kid && who.reader) }
-    val level = path.levelOf(lessonIn) ?: ALL.first { it.second == lessonIn }.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+    val level = path.levelOf(lessonIn) ?: ALL.firstOrNull { it.second == lessonIn }?.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+        // packs (chess): a lesson of another subject's course. ponytail: until core's Courses.of picks the subject's course.
+        ?: com.bigpapituna.sharpears.engine.chess.COURSE_CHESS.first { lessonIn in it.lessons }
+    val lessonNumber = path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)
     val world = com.bigpapituna.sharpears.ui.world.LocalWorld.current
     var reward by remember { mutableStateOf<com.bigpapituna.sharpears.engine.world.Reward?>(null) }
     var index by remember { mutableIntStateOf(startStep.coerceIn(0, lesson.steps.lastIndex)) }
@@ -351,6 +354,10 @@ fun LessonScreen(
                 val text = "$what: $score percent. " + if (passed) (if (last) "Passed." else "Passed. On to the next step.") else "You need ${s.exercise?.pass ?: 80}. Play it again."
                 com.bigpapituna.sharpears.engine.Feedback(text, text)
             }
+            // packs (chess): moves, not notes (engine/chess ChessWords); the stage ends a step only once it is solved.
+            else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle || s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessReach)
+                (if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle) com.bigpapituna.sharpears.engine.chess.ChessWords.puzzles(report.groups, report.wrongKeys, !last)
+                else com.bigpapituna.sharpears.engine.chess.ChessWords.reach(report.groups, report.wrongKeys, !last)).let { com.bigpapituna.sharpears.engine.Feedback(it, it) }
             else if (s.kind == StepKind.RAMP) com.bigpapituna.sharpears.engine.Feedback("Full speed. " + if (last) "Lesson done." else "On to the next step.",
                 "Full speed. " + if (last) "Lesson done." else "On to the next step.")
             else feedbackLine(report, perform = s.kind == StepKind.PERFORM, pass = s.exercise?.pass ?: 80, next = !last, flats = s.exercise?.flats == true)
@@ -391,7 +398,7 @@ fun LessonScreen(
                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = arrowLabel ?: if (kid) "Back to the map" else "Back to lessons")
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    if (!kid) Text("${level.title}, lesson ${path.numberOf(lessonIn)}", style = MaterialTheme.typography.labelLarge,
+                    if (!kid) Text("${level.title}, lesson $lessonNumber", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
                     Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, modifier = Modifier.semantics { heading() })
                 }

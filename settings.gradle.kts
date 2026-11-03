@@ -10,6 +10,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // chesslib (packs, chess) is published on JitPack only; nothing else may come from there.
+        exclusiveContent {
+            forRepository { maven("https://jitpack.io") }
+            filter { includeGroup("com.github.bhlangonijr") }
+        }
     }
 }
 rootProject.name = "SharpEars"

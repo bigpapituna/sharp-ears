@@ -175,6 +175,8 @@ private val COMPONENTS = listOf(
     Component("sherpa-onnx speech runtime, with ONNX Runtime and eSpeak NG data", "Xiaomi Corporation (k2-fsa), Microsoft, the eSpeak NG authors",
         "Apache License 2.0; MIT License; GPL 3.0 (pronunciation data)", "apache-2.0.txt"),
     Component("VSCO 2 Community Edition upright piano samples", "Simon Dalzell (Ivy Audio) and Versilian Studios", "CC0 1.0 (public domain)", null),
+    Component("chesslib, with Apache Commons Lang", "Ben-Hur Carlos Vieira Langoni Junior, The Apache Software Foundation", "Apache License 2.0", "apache-2.0.txt"),
+    Component("Chess puzzles from the Lichess puzzle database", "lichess.org", "CC0 1.0 (public domain)", null),
 )
 
 /** Every third-party component and song source, with its licence; tap a licence to read its full text. */
