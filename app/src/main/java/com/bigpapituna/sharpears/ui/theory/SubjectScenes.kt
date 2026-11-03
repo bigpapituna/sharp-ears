@@ -169,7 +169,8 @@ internal fun BoardScene(v: BoardVisual, time: () -> Int, modifier: Modifier, des
         BoardSlide(board.getPiece(b), a, b, back = false, seq = step)
     }
     val look = BoardLook(version = step + 1, flipped = v.flip, last = slide?.let { it.from to it.to }, slide = slide,
-        tints = st?.highlights.orEmpty().map(BoardVisual::square).toSet(), arrows = st?.arrows.orEmpty().map(BoardVisual::arrow))
+        tints = st?.highlights.orEmpty().map(BoardVisual::square).toSet(), arrows = st?.arrows.orEmpty().map(BoardVisual::arrow),
+        check = com.bigpapituna.sharpears.ui.chess.checkedKing(board))
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.semantics { if (description.isNotEmpty()) contentDescription = description },
         contentAlignment = Alignment.Center) {
         // Square, as big as the stage's shorter side allows (a wide stage cut off ranks 1 and 8).
