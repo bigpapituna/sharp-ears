@@ -1,0 +1,109 @@
+{
+  "id": "lemon-chicken-potatoes",
+  "title": "Lemon butter chicken with crisp potatoes",
+  "serves": 2,
+  "minutes": 55,
+  "ingredients": [
+    "4 boneless, skin-on chicken thighs",
+    "500 g small potatoes",
+    "3 cloves garlic",
+    "1 lemon",
+    "2 tablespoons butter",
+    "1 tablespoon olive oil",
+    "salt and pepper",
+    "a handful of parsley"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Put the potatoes in a pot, cover them with cold water and add a big pinch of salt.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Bring the pot to a boil over high heat.",
+      "seconds": 420,
+      "timer": false,
+      "checkIn": 120
+    },
+    {
+      "text": "Turn the heat down and simmer until a knife slides easily into a potato, about fifteen minutes.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Pat the chicken dry and season both sides with salt and pepper.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Slice the garlic thinly and cut the lemon in half.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Drain the potatoes and let them steam dry in the pot.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the olive oil in a large frying pan over medium-high heat.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Lay the chicken in the pan, skin side down, and leave it for seven minutes.",
+      "seconds": 420,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Flip the chicken and cook until the juices run clear, about five minutes.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Lift the chicken onto a plate and cover it loosely with foil.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Tip the potatoes into the pan and press each one flat with a spatula.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Crisp the potatoes until golden underneath, about four minutes.",
+      "seconds": 240,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Flip the potatoes and crisp them for three more minutes.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Turn the heat to low, add the butter and garlic, and stir for 30 seconds.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Squeeze in the juice of half the lemon, scrape up the browned bits, and spoon the butter over the chicken and potatoes.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

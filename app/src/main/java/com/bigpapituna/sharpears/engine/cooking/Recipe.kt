@@ -21,7 +21,13 @@ object Recipes {
      * assets/cooking needs its id here; RecipeTest fails on a file not listed and an id with no file. Files named coach_*.json
      * (the coach's rewrites, {"key","orig","coach"} rows) are not recipes and are never listed.
      */
-    val BUNDLED: List<String> = listOf("proof-eggs", "proof-pasta")
+    val BUNDLED: List<String> = listOf(
+        // Skills, in the plan's order (docs/PACKS-PLAN.md "Cooking").
+        "knife-cuts", "pan-heat", "eggs-three-ways", "pan-sauce", "stock", "vinaigrette", "rice", "searing",
+        // Dinners, the quick and familiar first, the long simmer last.
+        "garlic-tomato-spaghetti", "shakshuka", "potato-onion-frittata", "salmon-lemon-rice", "parmesan-risotto",
+        "steak-pan-sauce-greens", "lemon-chicken-potatoes", "beef-bolognese",
+    )
 
     /** Where the files come from: MainActivity binds the app's assets ("cooking/<id>.json" -> its text); a test binds the folder. */
     @Volatile var read: ((String) -> String)? = null

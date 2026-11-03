@@ -89,7 +89,7 @@ class PuzzlesTest {
         assertTrue(r.done); assertEquals(1, r.wrong)
     }
 
-    @Test fun theProvingLessonsAreChessAndPlayable() {
+    @Test fun theLessonsAreChessAndPlayable() {
         val lessons = COURSE_CHESS.flatMap { it.lessons }
         assertTrue(lessons.isNotEmpty() && lessons.all { it.id.startsWith("chess-") })
         for (l in lessons) for (s in l.steps) when (val g = s.game) {

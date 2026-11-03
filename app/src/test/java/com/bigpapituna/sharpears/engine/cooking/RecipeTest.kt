@@ -35,7 +35,9 @@ class RecipeTest {
     @Test fun theCourseIsSkillsThenDinnersEachTwoSteps() {
         val course = cookingCourse(Recipes.all)
         assertEquals(listOf(COOK_SKILLS_ID, COOK_DINNERS_ID), course.map { it.id })
-        assertTrue(course[0].lessons.any { it.id == "cook-proof-eggs" })
+        // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone).
+        assertEquals(listOf(8, 8), course.map { it.lessons.size })
+        assertTrue(course[0].lessons.any { it.id == "cook-eggs-three-ways" })
         for (lv in course) for (l in lv.lessons) {
             assertTrue(l.id.startsWith(COOK_PREFIX))
             assertEquals(2, l.steps.size)
@@ -45,8 +47,8 @@ class RecipeTest {
             assertTrue("2.20 merge: a game step carries no exercise (ui/Subjects.kt draws the session)", l.steps[1].exercise == null)
         }
         // Every ingredient is said in some scene.
-        val eggs = course[0].lessons.first { it.id == "cook-proof-eggs" }
-        Recipes.of("proof-eggs").ingredients.forEach { ing -> assertTrue(ing, eggs.steps[0].text.contains(ing.replaceFirstChar(Char::lowercase))) }
+        val eggs = course[0].lessons.first { it.id == "cook-eggs-three-ways" }
+        Recipes.of("eggs-three-ways").ingredients.forEach { ing -> assertTrue(ing, eggs.steps[0].text.contains(ing.replaceFirstChar(Char::lowercase))) }
     }
 
     private fun bad(json: String, file: String = "x.json"): String =

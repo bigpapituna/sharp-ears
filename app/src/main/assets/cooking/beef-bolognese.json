@@ -1,0 +1,111 @@
+{
+  "id": "beef-bolognese",
+  "title": "Slow beef bolognese",
+  "serves": 2,
+  "minutes": 90,
+  "ingredients": [
+    "300 g ground beef",
+    "1 onion",
+    "1 carrot",
+    "2 cloves garlic",
+    "400 g tin of tomatoes",
+    "2 tablespoons tomato paste",
+    "200 g dried pasta, such as tagliatelle or spaghetti",
+    "30 g Parmesan cheese",
+    "1 tablespoon olive oil",
+    "salt"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Dice the onion finely.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Dice the carrot small.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Mince the garlic.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the oil in a heavy pot over medium heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the onion and carrot with a pinch of salt and cook until soft, about six minutes.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Stir in the garlic and cook for 30 seconds.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Turn the heat to high, add the beef and break it up with a spoon.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Stir in the tomato paste and cook for two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the tomatoes and half a cup of water, and scrape up the bottom of the pot.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Turn the heat to low and simmer, partly covered, for forty minutes, stirring now and then.",
+      "seconds": 2400,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Fill a large pot with water, salt it generously and bring it to a boil.",
+      "seconds": 540,
+      "timer": false,
+      "checkIn": 120
+    },
+    {
+      "text": "Cook the pasta until it has a little bite, about ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Drain the pasta, toss it with the sauce, and taste for salt.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Grate the Parmesan over the bowls.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

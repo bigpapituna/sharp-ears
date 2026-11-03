@@ -772,7 +772,7 @@ class MainActivity : ComponentActivity() {
         //   --es screen onboarding   (the first-run flow, whatever was answered before)
         //   --es screen placement [--es said A_LITTLE|SOME|A_LOT] [--ei task n] [--es inject ...]   (2.6, "Let's hear you play"; the level is not changed unless it is played through)
         //   --es screen chords --es game build|hear|mm [--ei level 0-2] [--es inject ...]   (a chord game, seeded)
-        //   --es lesson <course lesson id> [--ei step <0-based step>] [--es inject ...]   (2.20: any subject's, "uke-1", "chess-1")
+        //   --es lesson <course lesson id> [--ei step <0-based step>] [--es inject ...]   (2.20: any subject's, "uke-hold", "chess-board", "cook-rice")
         //   --es subject piano|uke|guitar|chess|cooking   (2.20: the profile's subject, kept, with any route; Learn shows its road)
         //   --es say "<text>"   (speaks the line 1.5 s after launch, through the mic rule)
         //   --ef lightSlow <n>   (stretches the hit-line lights n times, to catch them in a screenshot)

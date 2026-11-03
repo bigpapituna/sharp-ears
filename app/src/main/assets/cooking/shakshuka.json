@@ -1,0 +1,99 @@
+{
+  "id": "shakshuka",
+  "title": "Shakshuka",
+  "serves": 2,
+  "minutes": 35,
+  "ingredients": [
+    "1 onion",
+    "3 cloves garlic",
+    "400 g ripe tomatoes, or one tin of tomatoes",
+    "4 eggs",
+    "1 teaspoon paprika",
+    "1 teaspoon cumin",
+    "100 g feta cheese",
+    "2 tablespoons olive oil",
+    "bread, to serve",
+    "salt"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Dice the onion.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Mince the garlic.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Chop the tomatoes roughly.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the olive oil in a wide, deep pan over medium heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the onion and a pinch of salt, and cook until soft and golden at the edges, about six minutes.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Stir in the garlic, paprika and cumin and cook for one minute.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the tomatoes and simmer for ten minutes, until the sauce is thick.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Taste the sauce and add salt if it needs it.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Make four wells in the sauce with the back of a spoon.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Crack an egg into each well.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Crumble the feta over the top.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Set the pan on a board in the middle of the table and tear some bread to dip.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

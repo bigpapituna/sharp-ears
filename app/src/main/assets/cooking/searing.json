@@ -1,0 +1,80 @@
+{
+  "id": "searing",
+  "title": "Searing",
+  "serves": 0,
+  "minutes": 40,
+  "ingredients": [
+    "1 steak, about 3 centimetres thick",
+    "1 tablespoon oil with a high smoke point",
+    "salt and pepper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Take the steak out of the fridge and let it sit on the counter for twenty minutes.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Pat the steak very dry with paper towels.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Season both sides with salt and pepper.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat a heavy pan over medium-high heat for three minutes.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the oil and wait until it shimmers.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Lay the steak in the pan, away from you.",
+      "seconds": 15,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Leave the steak alone for three minutes.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Flip the steak once.",
+      "seconds": 15,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Sear the second side for three minutes, for medium rare.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Move the steak to a plate and rest it for five minutes.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Slice the steak against the grain.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

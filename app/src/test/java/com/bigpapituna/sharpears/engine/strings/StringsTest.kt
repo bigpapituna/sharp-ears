@@ -30,7 +30,7 @@ class StringsTest {
         assertEquals(listOf(5 to 0, 4 to 5, 3 to 9, 2 to 14), gtr.positions(64))
         // Every note of each range has a place, and only those down to the open low string.
         for (inst in Instrument.entries) for (m in inst.range) assertTrue("${inst.title} ${noteName(m)}", inst.positions(m).isNotEmpty())
-        assertEquals(Instrument.UKULELE, Instrument.ofLesson("uke-proof"))
+        assertEquals(Instrument.UKULELE, Instrument.ofLesson("uke-hold"))
         assertEquals(Instrument.GUITAR, Instrument.ofLesson("gtr-chords-1"))
         assertNull(Instrument.ofLesson("fingers-right"))
     }
