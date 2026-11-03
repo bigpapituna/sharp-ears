@@ -78,6 +78,7 @@ internal object CoachHost {
     fun open(context: Context, who: () -> Profile, prefs: Prefs, mic: MicInput, voice: Voice) {
         hush()
         this.context = context.applicationContext
+        VoicePacks.root = context.filesDir
         this.who = who
         this.prefs = prefs
         this.mic = mic
@@ -132,8 +133,11 @@ internal object CoachHost {
     private fun bank(): CoachBank? {
         val v = voice() ?: return null
         banks[v]?.let { return it }
+        if (!ready(v)) return null                // 2.20: a voice whose pack is not in yet has only its greetings in the APK
         val c = context ?: return null
-        return runCatching { CoachBank.parse(c.assets.open("coach/$v/lines.json").reader(Charsets.UTF_8).use { it.readText() }) }
+        // 2.20: a downloaded pack's bank first (VoicePacks), then the APK's.
+        val f = VoicePacks.path("coach/$v/lines.json")
+        return runCatching { CoachBank.parse(if (f.startsWith("/")) java.io.File(f).readText() else c.assets.open(f).reader(Charsets.UTF_8).use { it.readText() }) }
             .onFailure { Log.w(TAG, "coach: the bank of $v did not load", it) }.getOrNull()?.also { banks[v] = it }
     }
 
@@ -237,7 +241,32 @@ internal object CoachHost {
                 { n -> c.assets.open("coach/$v/course/$n").close(); true }, { Log.w(TAG, "coach: the $v listing missed $it; found on disk") })
                 .also { it.prime() }
         }
-        return CoachGate.narrationOf(key, forWho(), files)?.let { "coach/$v/course/$it" }
+        // 2.20: the downloaded pack's course first (filesDir/coach/<voice>/course, an absolute path), then the APK's.
+        return VoicePacks.narration(key, forWho(), v, files)
+    }
+
+    /**
+     * 2.20: [voice] can talk on this phone: its pack is downloaded (VoicePacks), or the APK has its course folder and bank
+     * (Liam's); else it says nothing (the normal voice narrates) and the picker offers the download. The APK's answer is read once per voice.
+     */
+    fun ready(voice: String): Boolean = VoicePacks.ready(voice) || shipped.getOrPut(voice) {
+        val c = context ?: return false
+        "course" in c.assets.list("coach/$voice").orEmpty() || c.assets.list("coach/$voice/course").orEmpty().isNotEmpty()
+    }
+    private val shipped = HashMap<String, Boolean>()
+
+    /** 2.20: the voice's pack came in: its bank and course are read again from it. */
+    fun packIn(voice: String) { banks.remove(voice); courseFiles.remove(voice) }
+
+    /** 2.20: the picker's preview of [voice], a greeting of five seconds at most from its bank (the start_* lines stay in the APK). */
+    fun preview(voice: String) {
+        val c = context ?: return
+        val player = clips ?: ClipPlayer(c).also { clips = it }
+        if (playing != null) return
+        val id = runCatching { CoachBank.parse(c.assets.open("coach/$voice/lines.json").reader(Charsets.UTF_8).use { it.readText() }) }
+            .getOrNull()?.preview()?.id ?: return
+        Log.d(TAG, "coach: preview $voice/$id")
+        player.play("coach/$voice/$id.ogg", started = {}, ended = {})
     }
 
     fun stepBegan() = brain.stepBegan()
@@ -300,7 +329,7 @@ internal object CoachHost {
         val c = context ?: return settle()
         val player = clips ?: ClipPlayer(c).also { clips = it }
         playing = p
-        player.play("coach/${p.voice}/${p.line.id}.ogg", started = { length ->
+        player.play(VoicePacks.path("coach/${p.voice}/${p.line.id}.ogg"), started = { length ->
             if (playing !== p) return@play
             val lengthMs = length ?: p.line.ms
             val deafens = CoachSound.deafens(Stage.headphones())

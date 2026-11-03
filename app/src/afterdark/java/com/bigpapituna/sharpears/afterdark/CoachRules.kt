@@ -41,12 +41,16 @@ class CoachBank(val lines: List<CoachLine>) {
     /** The lines of [moment] for a player who is [forWho] ("w" or "m"; null: not said, so only the lines for anyone). */
     fun of(moment: String, forWho: String? = null): List<CoachLine> = byMoment[moment].orEmpty().filter { it.forWho == ANY || it.forWho == forWho }
 
+    /** 2.20: the voice picker's preview: the longest greeting for anyone of [PREVIEW_MS] at most, else the shortest line. */
+    fun preview(): CoachLine? = of("start").filter { it.ms <= PREVIEW_MS }.maxByOrNull { it.ms } ?: lines.minByOrNull { it.ms }
+
     companion object {
         /** Every bank the recordings have, one or more lines each. */
         val MOMENTS = listOf("start", "run5", "run10", "run20", "run40", "run", "recovery", "halfway", "hard_passed", "steady",
             "focus5", "focus10", "focus15", "focus20", "focus30", "nudge", "step_passed", "mistake", "hard", "finish", "stars3",
             "stars2", "comeback", "streak", "goodnight")
         const val ANY = "any"
+        const val PREVIEW_MS = 5_000L
 
         fun parse(json: String): CoachBank = CoachBank((MiniJson.read(json) as List<*>).map { e ->
             val m = e as Map<*, *>

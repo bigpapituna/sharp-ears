@@ -80,6 +80,11 @@ android {
         buildConfigField("String", "DEBUG_ROUTE_KEY_SHA256", "\"$debugRouteKeySha256\"")
         // Songs marked privateOnly (engine/chords/PopSongsTemp.kt) show only when secrets.properties says PRIVATE_BUILD=true (scripts/set-private-build.ps1); public by default.
         buildConfigField("boolean", "PRIVATE_BUILD", "${secret("PRIVATE_BUILD", "false").trim().equals("true", ignoreCase = true)}")
+        // 2.20 voice packs (src/afterdark VoicePacks.kt): where <voice>.zip is downloaded from; `-Psharpears.voicepackurl=<url>` for
+        // a local server (http://127.0.0.1:8765/ with adb reverse tcp:8765 tcp:8765, debug builds only), else secrets.properties' VOICE_PACK_URL, else the GitHub release.
+        val packUrl = providers.gradleProperty("sharpears.voicepackurl").orNull
+            ?: secret("VOICE_PACK_URL", "https://github.com/bigpapituna/sharp-ears/releases/download/voices-1/")
+        buildConfigField("String", "VOICE_PACK_URL", "\"$packUrl\"")
     }
 
     buildTypes {
@@ -166,4 +171,17 @@ for (type in listOf("debug", "profile", "release")) {
         }
     }
     if (!afterdark) tasks.matching { it.name == "package$cap" }.configureEach { finalizedBy(check) }
+}
+
+// 2.20 voice packs (docs/PACKS-PLAN.md): the APK ships only Liam's course narration and bank (coach/male_us, ~60 MB); Claire's,
+// Sienna's and Rory's course folders and banks are left out of every merged asset set here (the APK keeps their voice.json,
+// lines.json and start_* greetings, the picker's previews) and zipped by scripts/voice_packs.py into
+// app/build/voicepacks/<voice>.zip, which src/afterdark VoicePacks.kt downloads. Keep the list the same as voice_packs.py's
+// PACKS. Check: `unzip -l app-debug.apk | grep -c coach/female_us/course` is 0.
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    val packs = listOf("female_us", "female_au", "male_irish")      // a local: the task must not hold the script
+    doLast {
+        for (out in outputs.files) for (v in packs) out.resolve("coach/$v").listFiles().orEmpty()
+            .filter { it.name == "course" || it.extension == "ogg" && !it.name.startsWith("start_") }.forEach { it.deleteRecursively() }
+    }
 }

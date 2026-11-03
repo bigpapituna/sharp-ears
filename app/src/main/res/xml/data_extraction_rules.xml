@@ -22,6 +22,8 @@
         <exclude domain="external" path="stalls" />
         <exclude domain="file" path="recordings" />
         <exclude domain="file" path="kokoro" />
+        <!-- 2.20: downloaded voice packs (about 60 MB each), downloaded again when wanted -->
+        <exclude domain="file" path="coach" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="reports.xml" />
