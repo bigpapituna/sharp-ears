@@ -170,4 +170,17 @@ class StageSoundTest {
         advance(StageSound.RELEASE_MS * 2)
         assertEquals(1, bank.stopped.size)
     }
+
+    /** 2.20: a string instrument's set plays the notes in its range at their own pitch; the rest, and nothing set, stay piano. */
+    @Test fun aStringSetPlaysItsRangeAndThePianoTheRest() {
+        stage.piano(mapOf(60 to 1, 96 to 2))
+        stage.strings((60..81).associateWith { 1000 + it })
+        stage.noteOn(64, 80)
+        assertEquals(Triple(1064, bank.played.last().second, 1f), bank.played.last())
+        stage.noteOn(96, 80)                                     // a chime's sparkle, above the ukulele
+        assertEquals(2, bank.played.last().first)
+        stage.strings(emptyMap())
+        stage.noteOn(64, 80)
+        assertEquals(1, bank.played.last().first)
+    }
 }

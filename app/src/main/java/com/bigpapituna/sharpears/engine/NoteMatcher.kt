@@ -68,6 +68,13 @@ data class MatcherConfig(
      * nothing is ever called a wrong key: for screens that only listen for right notes, it saves the search.
      */
     val nameWrongKeys: Boolean = true,
+    /**
+     * The [oddRatio] check for a note inside a chord of four or more ([groups]). Off ([strings]): in a strum the low string's
+     * odd partials are all shared with its chord-mates but the fundamental, which a phone hardly hears at 82 Hz, so the
+     * guitar's E2 in E7 read as its octave above every time; a strum's error is a string not sounding, which the chord slack
+     * covers, not a string an octave off. Single notes keep the check.
+     */
+    val octaveCheckInChords: Boolean = true,
 ) {
     /**
      * This config made [db] easier to trigger (a kid's lighter touch, Profile.micOffsetDb): the floor a strike must
@@ -80,6 +87,21 @@ data class MatcherConfig(
 
     companion object {
         const val MIN_ROOM_MARGIN_DB = 7.5
+
+        /**
+         * 2.20, the ukulele and the guitar ([base]'s floors kept: the sensitivity slider and the kid offset still apply). Tuned
+         * on synthetic plucks rendered from the app's own string samples (StringsMatcherTest: FluidR3's nylon and steel guitar):
+         * - [oddRatio] 0.04 -> 0.11: a plucked string's odd partials carry 14% or more of a real strike (the ukulele's B4..D#5,
+         *   the lowest; most notes 30 to 80%), while the octave above passed for its note at 4 to 9% (C#5 heard as C#4, D5 as
+         *   D4 on the ukulele, G#4..A#4 as G#3..A#3 on the guitar). 0.15 lost the ukulele's B4..D#5.
+         * - [octaveCheckInChords] off: E7's E2 (then its E4, credited from it) never counted with the check (0.4% odd).
+         * - The rest as the piano's: a softer [attackDb] (2, 1.5) and a lower [riseRatio] changed nothing for the better
+         *   (1.7 credited E2..G2 as their octaves); a riseRatio of 3 stopped G2 passing for G3 but lost re-plucked notes.
+         * ponytail: tuned on synthetic plucks; real-uke fixtures when Roy records some. Known: G2 passes for G3; a low
+         * guitar string re-plucked while it still rings loud (G2 every 500 ms) and any note under 500 Hz again within
+         * 361 ms (the bass window's refractory) go unheard.
+         */
+        fun strings(base: MatcherConfig = MatcherConfig()): MatcherConfig = base.copy(oddRatio = 0.11, octaveCheckInChords = false)
     }
 }
 
@@ -523,7 +545,7 @@ class NoteMatcher(val sampleRate: Int = 48_000, config: MatcherConfig = MatcherC
             noteFresh < cfg.decoyRatio * maxOf(riseOf(f.up), riseOf(f.down)) -> Reject.SEMITONE
             noteFresh < cfg.neighbourRatio * maxOf(nowOf(f.up), nowOf(f.down)) -> Reject.SPILL
             subRise > subRatio * noteFresh -> if (riseOf(f.sub.subList(0, f.subOctave)) >= 0.5 * subRise) Reject.LOWER_OCTAVE else Reject.LOWER_NOTE
-            fresh(f.odd) < cfg.oddRatio * noteFresh -> Reject.HIGHER_OCTAVE
+            fresh(f.odd) < cfg.oddRatio * noteFresh && (cfg.octaveCheckInChords || chord.size < 4) -> Reject.HIGHER_OCTAVE
             // A key heard through a struck key's overtones (2.1, the Playground's findings): only for expected notes, the
             // wrong-key search keeps the detector's tuning (the room-noise watchdog counts its painted keys), except with
             // strict keys (2.1.1), where a stage acts on the key it names (G#7 was named C#6, its twelfth below). The twelfth

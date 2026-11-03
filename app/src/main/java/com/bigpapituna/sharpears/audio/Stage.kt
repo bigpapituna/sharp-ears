@@ -41,6 +41,9 @@ object Stage {
     @Volatile private var pools: Pools? = null
     @Volatile private var mic: MicInput? = null
     @Volatile private var audio: AudioManager? = null
+    @Volatile private var assets: android.content.res.AssetManager? = null    // 2.20: the string sets load on first use
+    /** 2.20: the instrument the notes sound as (null: the piano); applied once its samples have loaded. */
+    @Volatile private var wanted: com.bigpapituna.sharpears.engine.strings.Instrument? = null
 
     /** "Listening again" earned: counts up per cue (0: none yet). The pill shows for StageRule.CUE_MS. */
     val listeningAgain = mutableIntStateOf(0)
@@ -73,7 +76,11 @@ object Stage {
         var longCount = 0
         val pianoWaiters = ArrayList<() -> Unit>()
         val pianoReady get() = pianoCount > 0 && pianoLoaded >= pianoCount
+        /** 2.20: the string instruments' sets (one sample per midi), loaded on first use; their ids stay out of the piano's count. */
+        val strings = HashMap<com.bigpapituna.sharpears.engine.strings.Instrument, StringSet>()
+        val stringIds = HashMap<Int, com.bigpapituna.sharpears.engine.strings.Instrument>()
     }
+    private class StringSet(val count: Int) { val ids = HashMap<Int, Int>(); var loaded = 0; val ready get() = loaded >= count }
 
     /** Loads the bank (once per process; again after [release]). The mic it rules over comes with [attach]. */
     fun init(context: Context) {
@@ -82,6 +89,7 @@ object Stage {
     }
 
     private fun load(app: Context) {
+        assets = app.assets
         audio = app.getSystemService(AudioManager::class.java)
         fun attrs(type: Int) = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(type).build()
         val p = Pools(
@@ -90,8 +98,9 @@ object Stage {
         )
         val files = app.assets.list("samples").orEmpty()
         p.pianoCount = files.size
-        p.music.setOnLoadCompleteListener { _, _, status ->
+        p.music.setOnLoadCompleteListener { _, id, status ->
             if (status != 0) return@setOnLoadCompleteListener
+            if (stringLoaded(p, id)) return@setOnLoadCompleteListener
             val n = ++p.pianoLoaded
             if (n == p.pianoCount) {
                 Log.d(TAG, "sampler: ${p.pianoCount} samples loaded")
@@ -120,6 +129,41 @@ object Stage {
         for (kit in PopPlay.Kit.entries) p.kit[kit] = synth("band-${kit.name.lowercase()}", BandSounds.samples(kit), BandSounds.RATE)
         for (res in WORLD) p.raw[res] = p.effects.load(app, res, 1) or POOL_BIT
         pools = p
+    }
+
+    /**
+     * 2.20: the notes sound as [inst] from now on (its assets/<sampleDir>, one sample per midi of its range, loaded into the
+     * piano's pool the first time), or as the piano again (null). Until a set has loaded the piano plays; a note outside the
+     * set's range always does (StageSound.strings).
+     * ponytail: the sets are Ogg Opus (the plan's 48 kb/s), which Android decodes from 10 on; on 9 (minSdk 28) a set never
+     * loads and the piano plays. Re-encode as Vorbis in scripts/gen_string_samples.py if Android 9 ever matters.
+     */
+    fun instrument(inst: com.bigpapituna.sharpears.engine.strings.Instrument?) {
+        wanted = inst
+        val p = pools ?: return
+        val am = assets ?: return
+        if (inst == null) { core.strings(emptyMap()); return }
+        val set = synchronized(p) {
+            p.strings[inst] ?: run {
+                val files = runCatching { am.list(inst.sampleDir).orEmpty() }.getOrDefault(emptyArray())
+                StringSet(files.size).also { set ->
+                    p.strings[inst] = set
+                    for (name in files) {
+                        val id = am.openFd("${inst.sampleDir}/$name").use { p.music.load(it, 1) }
+                        set.ids[name.removePrefix("p").removeSuffix(".ogg").toInt()] = id
+                        p.stringIds[id] = inst
+                    }
+                }
+            }
+        }
+        if (set.ready) { core.strings(HashMap(set.ids)); Log.d(TAG, "sampler: ${inst.title} (${set.count} samples)") }
+    }
+
+    /** A string sample finished loading: the set goes live once complete, if it is still the one wanted. */
+    private fun stringLoaded(p: Pools, id: Int): Boolean {
+        val (inst, set) = synchronized(p) { val i = p.stringIds[id] ?: return false; i to p.strings.getValue(i).also { it.loaded++ } }
+        if (set.ready && wanted == inst) { core.strings(HashMap(set.ids)); Log.d(TAG, "sampler: ${inst.title} loaded (${set.count} samples)") }
+        return true
     }
 
     /** The mic the rule is about (MainActivity's, for the activity's life). */

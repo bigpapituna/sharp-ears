@@ -1131,7 +1131,7 @@ private fun PlayerStage(args: PlayerArgs) {
             hideBefore = if (position < transport.runFromMs) transport.runFromMs else null,
             lights = lights,
             beatMs = if (start.beatLines || prefs.beatLines) metro.beatMs else null, beatsPerBar = metro.beatsPerBar,
-            wrong = wrongs,
+            wrong = wrongs, expected = remember(version) { transport.expected },
         ), Modifier.fillMaxSize().onGloballyPositioned { c ->
             if (debugDump) laneBox = Rect(c.positionInWindow(), c.size.toSize())
         })
@@ -1271,6 +1271,7 @@ private fun PlayerStage(args: PlayerArgs) {
                 }
             },
             onNoteOff = { m -> Log.d(TAG, "NoteOff ${noteName(m)} midi=$m src=touch"); touched.remove(m); sampler.noteOff(m); keyReleased(m) },
+            song = song, lights = lights,
         ), modifier)
     }
 

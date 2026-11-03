@@ -1,0 +1,13 @@
+# Art requests (2.20 subject packs)
+
+One line per image: the path the app will read it from, the pixel size, the prompt to paste (docs/PACKS-PLAN.md, "Art").
+Nothing waits on these; the app ships flat colours and glyphs until they come.
+
+## Strings (ukulele, guitar)
+
+- `app/src/main/res/drawable-nodpi/fretboard_uke.webp`, 2048 x 512: Top-down photograph of a ukulele fretboard in warm walnut wood, seen flat and straight on, no frets, no strings, no inlay dots, no nut, soft even studio light, fine natural grain running left to right, seamless at the left and right edges, dark enough for white strings drawn over it, no text, no logo.
+- `app/src/main/res/drawable-nodpi/fretboard_guitar.webp`, 2048 x 512: Top-down photograph of an acoustic guitar fretboard in dark rosewood, seen flat and straight on, no frets, no strings, no inlay dots, no nut, soft even studio light, fine grain running left to right, seamless at the left and right edges, dark enough for metal strings drawn over it, no text, no logo.
+- `app/src/main/res/drawable-nodpi/subject_ukulele.webp`, 512 x 512: A soprano ukulele in light koa wood lying at a slight angle on a warm cream background, soft shadow, gentle morning light, simple and friendly, centred with room around it, no hands, no text, square.
+- `app/src/main/res/drawable-nodpi/subject_guitar.webp`, 512 x 512: A steel-string acoustic guitar in natural spruce and mahogany lying at a slight angle on a warm cream background, soft shadow, gentle morning light, simple and friendly, centred with room around it, no hands, no text, square.
+- `app/src/main/assets/art/strings/uke_hold.webp`, 1200 x 800: An adult's hands holding a ukulele to play, seen from the front, the left hand's third finger on the A string at the third fret (a C chord), the right thumb over the soundhole ready to strum, warm cream background, soft light, no face, no text.
+- `app/src/main/assets/art/strings/guitar_hold.webp`, 1200 x 800: An adult's hands on an acoustic guitar seen from the front, the left hand's second and third fingers on the A and D strings at the second fret (E minor), the right hand with a pick over the soundhole, warm cream background, soft light, no face, no text.

@@ -175,6 +175,7 @@ private val COMPONENTS = listOf(
     Component("sherpa-onnx speech runtime, with ONNX Runtime and eSpeak NG data", "Xiaomi Corporation (k2-fsa), Microsoft, the eSpeak NG authors",
         "Apache License 2.0; MIT License; GPL 3.0 (pronunciation data)", "apache-2.0.txt"),
     Component("VSCO 2 Community Edition upright piano samples", "Simon Dalzell (Ivy Audio) and Versilian Studios", "CC0 1.0 (public domain)", null),
+    Component("Fluid R3 GM SoundFont (the ukulele and guitar notes)", "Frank Wen and Toby Smithe", "MIT License", "mit-fluidr3.txt"),
 )
 
 /** Every third-party component and song source, with its licence; tap a licence to read its full text. */

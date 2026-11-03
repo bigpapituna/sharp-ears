@@ -33,13 +33,15 @@ interface Lane {
 /**
  * What the notes area shows: [song]'s notes at [positionMs] over [range] (midi), the other hand's [dimmed], the hit line's
  * [lights] (flashes, sparks, the combo, Perform's words), names and [fingers] when shown, nothing before [hideBefore], beat lines
- * every [beatMs] (null: none), a wrong key's flash; a vertical drag scrubs ([onScrub] in song ms).
+ * every [beatMs] (null: none), a wrong key's flash; a vertical drag scrubs ([onScrub] in song ms). [expected] is what the run
+ * waits for (the fretboard's chord card names its shape; the keyboard lane does not use it).
  */
 class LaneNotes(
     val song: Song, val positionMs: Double, val range: IntRange, val dimmed: (Note) -> Boolean,
     val fingers: Map<Note, Int>, val showNames: Boolean, val showFingers: Boolean, val hideBefore: Double?,
     val lights: HitLights, val beatMs: Double?, val beatsPerBar: Int, val wrong: WrongFlash?,
     val onScrubStart: () -> Unit, val onScrub: (deltaMs: Double) -> Unit, val onScrubEnd: () -> Unit,
+    val expected: List<Note> = emptyList(),
 )
 
 /**
@@ -47,7 +49,9 @@ class LaneNotes(
  * run waits for ([expected], [pulsing] in their hand's colour), [labels] (note names, the next finger), the idle [sheen] while
  * nothing plays, the key size, a wrong key's flash; while wait mode is stuck the [hint] step (the waiting keys glow, then the
  * painted hand points at [point] with its finger from [fingers]), the ghost hand playing ahead, the octave arrow. Touches come
- * back as [onNoteOn] and [onNoteOff] with the midi number; the player grades them.
+ * back as [onNoteOn] and [onNoteOff] with the midi number; the player grades them. [song] and [lights] (the hit line's right-key
+ * lights) are for a lane that places notes itself (the fretboard: which string and fret, a ring on a right one); the keyboard
+ * lane does not use them.
  */
 class LaneSurface(
     val range: IntRange, val lit: Map<Int, Color>, val expected: List<Note>, val pulsing: Map<Int, Color>,
@@ -55,6 +59,7 @@ class LaneSurface(
     val hint: HintStep, val point: Note?, val fingers: Map<Note, Int>,
     val ghost: List<GhostNote>, val ghostVisible: Boolean, val position: () -> Double, val octave: OctaveHint.Hint?,
     val onNoteOn: (midi: Int, velocity: Int) -> Unit, val onNoteOff: (midi: Int) -> Unit,
+    val song: Song? = null, val lights: HitLights? = null,
 )
 
 /** The piano: falling notes over a keyboard of the same width and range (columns line up), as the player always drew them. */
