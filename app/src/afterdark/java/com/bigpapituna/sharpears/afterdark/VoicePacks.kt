@@ -115,31 +115,53 @@ internal object VoicePacks {
 
     /**
      * Unzips [zip] into [into] (emptied first), the marker last: the number of files. Fails (no marker) on an entry outside
-     * [into], or a zip with no course/ file (an error page, a wrong file). [progress]: the bytes read so far, as it goes.
+     * [into], a zip with no course/ file (an error page, a wrong file), or one that stops short of its end (below).
+     * [progress]: the bytes read so far, as it goes.
      */
     fun extract(zip: InputStream, into: File, progress: (Long) -> Unit = {}): Int {
         into.deleteRecursively()
         into.mkdirs()
         val top = into.canonicalPath + File.separator
+        val marker = File(into, OK).canonicalFile
         var count = 0
         var course = 0
+        var entries = 0
         val counted = object : FilterInputStream(zip) {
             var n = 0L
-            override fun read(): Int = super.read().also { if (it >= 0) progress(++n) }
-            override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) { n += it; progress(n) } }
+            /** The last bytes read: a whole zip ends with its end-of-central-directory record, 22 bytes with no comment. */
+            val tail = ByteArray(22)
+            private fun keep(b: ByteArray, off: Int, len: Int) {
+                if (len >= tail.size) System.arraycopy(b, off + len - tail.size, tail, 0, tail.size)
+                else { System.arraycopy(tail, len, tail, 0, tail.size - len); System.arraycopy(b, off, tail, tail.size - len, len) }
+            }
+            override fun read(): Int = super.read().also { if (it >= 0) { keep(byteArrayOf(it.toByte()), 0, 1); progress(++n) } }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) { keep(b, off, it); n += it; progress(n) } }
         }
-        ZipInputStream(counted.buffered()).use { z ->
+        val input = counted.buffered()
+        ZipInputStream(input).use { z ->
             while (true) {
                 val e = z.nextEntry ?: break
+                entries++
                 val out = File(into, e.name)
                 require(out.canonicalPath.startsWith(top)) { "entry ${e.name} is outside the pack" }
+                // 2.22.1 (review R-07): a pack zipped from a folder that had a marker carries one; only this unzip writes it.
+                if (out.canonicalFile == marker) continue
                 if (e.isDirectory) { out.mkdirs(); continue }
                 out.parentFile?.mkdirs()
                 out.outputStream().use { z.copyTo(it) }
                 count++
                 if (e.name.startsWith("course/")) course++
             }
+            // 2.22.1 (review R-07): ZipInputStream ends quietly at end of file between two entries, so a pack cut there (a short
+            // upload, a proxy closing at a boundary) looked whole. Read to the end: a whole zip ends with the record that counts its
+            // entries. `// ponytail: a zip comment fails this; scripts/voice_packs.py writes none.`
+            val rest = ByteArray(8192)
+            while (input.read(rest) >= 0) { /* to the end, through [counted] */ }
         }
+        val t = counted.tail
+        val ended = t[0] == 0x50.toByte() && t[1] == 0x4b.toByte() && t[2] == 5.toByte() && t[3] == 6.toByte()
+        val listed = (t[10].toInt() and 0xff) or ((t[11].toInt() and 0xff) shl 8)
+        require(ended && (listed == entries || listed == 0xffff)) { "the pack stops short ($entries entries read, the zip's end ${if (ended) "lists $listed" else "is missing"})" }
         require(course > 0) { "no course/ file in the pack" }
         File(into, OK).writeText("")
         return count
