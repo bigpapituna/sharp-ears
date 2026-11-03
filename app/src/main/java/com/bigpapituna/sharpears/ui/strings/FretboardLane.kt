@@ -182,20 +182,9 @@ class FretboardLane(val inst: Instrument) : Lane {
                     }
                 }
             }) {
-            drawRect(Wood)
             val grid = FretGrid(inst, frets, size.width, size.height)
-            val r = minOf(grid.columnW, grid.rowH) * 0.3f
-            // Inlays, then frets and the nut, then the strings (the low ones thicker), then the dots on top.
-            for (f in frets) if (f in INLAYS) {
-                val cx = grid.x(f)
-                if (f == 12) { drawCircle(Inlay, r * 0.45f, Offset(cx, size.height * 0.3f)); drawCircle(Inlay, r * 0.45f, Offset(cx, size.height * 0.7f)) }
-                else drawCircle(Inlay, r * 0.45f, Offset(cx, size.height / 2f))
-            }
-            for (f in frets) if (f < frets.last) drawLine(if (f == 0) Nut else Fret, Offset(grid.lineX(f), 0f), Offset(grid.lineX(f), size.height), strokeWidth = if (f == 0) 6.dp.toPx() else 2.dp.toPx())
-            for (s in 0 until inst.strings) {
-                val thick = if (inst == Instrument.GUITAR) (3.2f - s * 0.4f) else 2.2f
-                drawLine(StringInk, Offset(0f, grid.y(s)), Offset(size.width, grid.y(s)), strokeWidth = thick.dp.toPx())
-            }
+            // The neck (wood, inlays, frets and nut, strings), then the dots on top.
+            val r = drawFretboard(grid)
             val used = place.dots.values.flatten().toSet()
             for (s in 0 until inst.strings) for (f in frets) {
                 val at = Offset(grid.x(f), grid.y(s))
@@ -228,14 +217,8 @@ class FretboardLane(val inst: Instrument) : Lane {
         }
     }
 
-    private fun DrawScope.drawDot(grid: FretGrid, s: Int, f: Int, r: Float, c: Color, ring: Boolean) {
-        val at = Offset(grid.x(f), grid.y(s))
-        drawCircle(c, r, at)
-        if (ring) drawCircle(Color.White.copy(alpha = 0.6f * c.alpha), r * 1.3f, at, style = Stroke(2.dp.toPx()))
-    }
-
     companion object {
-        private val INLAYS = setOf(3, 5, 7, 9, 12, 15)
+        internal val INLAYS = setOf(3, 5, 7, 9, 12, 15)
         /** One colour per string, low to high (blue, green, gold, orange, violet, teal): the ukulele uses the first four. */
         private val STRING_COLOURS = listOf(Color(0xFF7FA6CF), Color(0xFF6CC08B), Color(0xFFF2B84B), Color(0xFFE38E5A), Color(0xFFB39DDB), Color(0xFF5FC4C0))
         fun stringColour(s: Int) = STRING_COLOURS[s % STRING_COLOURS.size]
@@ -243,11 +226,64 @@ class FretboardLane(val inst: Instrument) : Lane {
         private val Guide = Color(0xFF221D19)
         private val HitLine = Color(0xFFE9E2DA)
         private val LabelInk = Color(0xFF15100C)
-        private val Wood = Color(0xFF2A211B)
-        private val Inlay = Color(0xFF4A3E35)
-        private val Fret = Color(0xFF8C8279)
-        private val Nut = Color(0xFFE9E2DA)
-        private val StringInk = Color(0xFFCFC6BC)
+        internal val Wood = Color(0xFF2A211B)
+        internal val Inlay = Color(0xFF4A3E35)
+        internal val Fret = Color(0xFF8C8279)
+        internal val Nut = Color(0xFFE9E2DA)
+        internal val StringInk = Color(0xFFCFC6BC)
+    }
+}
+
+/**
+ * The neck in [grid]'s box: the wood, the inlays, the frets and the nut, the strings (the low ones thicker). Returns the dot
+ * radius. Shared by the lane's surface and the lessons' fretboard scenes (ui/theory SubjectScenes.kt).
+ */
+internal fun DrawScope.drawFretboard(grid: FretGrid): Float {
+    val inst = grid.inst
+    val frets = grid.frets
+    val w = grid.width
+    val h = grid.height
+    drawRect(FretboardLane.Wood, size = Size(w, h))
+    val r = minOf(grid.columnW, grid.rowH) * 0.3f
+    for (f in frets) if (f in FretboardLane.INLAYS) {
+        val cx = grid.x(f)
+        if (f == 12) { drawCircle(FretboardLane.Inlay, r * 0.45f, Offset(cx, h * 0.3f)); drawCircle(FretboardLane.Inlay, r * 0.45f, Offset(cx, h * 0.7f)) }
+        else drawCircle(FretboardLane.Inlay, r * 0.45f, Offset(cx, h / 2f))
+    }
+    for (f in frets) if (f < frets.last) drawLine(if (f == 0) FretboardLane.Nut else FretboardLane.Fret, Offset(grid.lineX(f), 0f), Offset(grid.lineX(f), h),
+        strokeWidth = if (f == 0) 6.dp.toPx() else 2.dp.toPx())
+    for (s in 0 until inst.strings) {
+        val thick = if (inst == Instrument.GUITAR) (3.2f - s * 0.4f) else 2.2f
+        drawLine(FretboardLane.StringInk, Offset(0f, grid.y(s)), Offset(w, grid.y(s)), strokeWidth = thick.dp.toPx())
+    }
+    return r
+}
+
+/** A lit dot on (string [s], fret [f]); [ring] adds the white ring of a note being waited on. */
+internal fun DrawScope.drawDot(grid: FretGrid, s: Int, f: Int, r: Float, c: Color, ring: Boolean) {
+    val at = Offset(grid.x(f), grid.y(s))
+    drawCircle(c, r, at)
+    if (ring) drawCircle(Color.White.copy(alpha = 0.6f * c.alpha), r * 1.3f, at, style = Stroke(2.dp.toPx()))
+}
+
+/**
+ * [shape]'s diagram filling this DrawScope's box: the strings standing (the first in Instrument.open on the left), the frets
+ * across from the nut, a dot where a finger goes; [mark] writes "o" over an open string and "x" over one not played, its
+ * top-left given, [markPx] high. Drawn by [ChordCard] and the lessons' fretboard scenes.
+ */
+internal fun DrawScope.drawChordDiagram(inst: Instrument, shape: Shape, markPx: Float, ink: Color, dim: Color, mark: DrawScope.(String, Offset) -> Unit) {
+    val rows = maxOf(4, shape.frets.max())
+    val top = markPx * 1.4f
+    val left = 8.dp.toPx()
+    val dx = (size.width - 2 * left) / (inst.strings - 1)
+    val dy = (size.height - top - 2.dp.toPx()) / rows
+    drawLine(ink, Offset(left, top), Offset(size.width - left, top), strokeWidth = 4.dp.toPx())
+    for (k in 1..rows) drawLine(dim, Offset(left, top + k * dy), Offset(size.width - left, top + k * dy), strokeWidth = 1.dp.toPx())
+    for (s in 0 until inst.strings) drawLine(dim, Offset(left + s * dx, top), Offset(left + s * dx, top + rows * dy), strokeWidth = 1.dp.toPx())
+    for ((s, f) in shape.frets.withIndex()) {
+        val x = left + s * dx
+        if (f > 0) drawCircle(FretboardLane.stringColour(s), minOf(dx, dy) * 0.34f, Offset(x, top + (f - 0.5f) * dy))
+        else mark(if (f == 0) "o" else "x", Offset(x - markPx * 0.3f, 0f))
     }
 }
 
@@ -265,22 +301,9 @@ fun ChordCard(inst: Instrument, shape: Shape, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally) {
         Text(shape.name, style = MaterialTheme.typography.titleMedium, color = Ink)
         Canvas(Modifier.size(width = (14 * (inst.strings - 1) + 16).dp, height = 74.dp)) {
-            val rows = 4
-            val top = 14.dp.toPx()
-            val left = 8.dp.toPx()
-            val dx = (size.width - 2 * left) / (inst.strings - 1)
-            val dy = (size.height - top - 2.dp.toPx()) / rows
-            drawLine(Ink, Offset(left, top), Offset(size.width - left, top), strokeWidth = 4.dp.toPx())
-            for (k in 1..rows) drawLine(InkDim, Offset(left, top + k * dy), Offset(size.width - left, top + k * dy), strokeWidth = 1.dp.toPx())
-            for (s in 0 until inst.strings) drawLine(InkDim, Offset(left + s * dx, top), Offset(left + s * dx, top + rows * dy), strokeWidth = 1.dp.toPx())
             val mark = 10.dp.toPx()
-            for ((s, f) in shape.frets.withIndex()) {
-                val x = left + s * dx
-                when {
-                    f > 0 -> drawCircle(FretboardLane.stringColour(s), minOf(dx, dy) * 0.34f, Offset(x, top + (f - 0.5f) * dy))
-                    else -> drawText(measurer.measure(if (f == 0) "o" else "x", TextStyle(color = InkDim, fontSize = (mark / density / fontScale).sp)),
-                        topLeft = Offset(x - mark * 0.3f, 0f))
-                }
+            drawChordDiagram(inst, shape, mark, Ink, InkDim) { m, at ->
+                drawText(measurer.measure(m, TextStyle(color = InkDim, fontSize = (mark / density / fontScale).sp)), topLeft = at)
             }
         }
     }

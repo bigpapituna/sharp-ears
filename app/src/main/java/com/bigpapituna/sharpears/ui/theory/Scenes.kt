@@ -68,6 +68,9 @@ internal fun SceneCanvas(visual: Visual, time: () -> Int, modifier: Modifier = M
     val ink = rememberStageInk()
     val hands = com.bigpapituna.sharpears.ui.motion.rememberHandFrames()
     val kid = com.bigpapituna.sharpears.ui.family.profile().isKid
+    // packs-visuals: the chess board is ChessBoard itself (composables, not a drawing); a photo is loaded before it is drawn.
+    if (visual is com.bigpapituna.sharpears.engine.theory.BoardVisual) return BoardScene(visual, time, modifier, description)
+    val photos = if (visual is com.bigpapituna.sharpears.engine.theory.PhotoVisual) rememberPhotos(visual) else emptyList()
     Canvas(modifier.semantics { if (description.isNotEmpty()) contentDescription = description }) {
         val t = time()
         when (visual) {
@@ -90,6 +93,9 @@ internal fun SceneCanvas(visual: Visual, time: () -> Int, modifier: Modifier = M
             is LaneVisual -> laneScene(visual, t, ink)
             is SongMapVisual -> songMapScene(visual, t, ink)
             is MidiVisual -> midiScene(visual, t, ink)
+            is com.bigpapituna.sharpears.engine.theory.FretboardVisual -> fretboardScene(visual, t, ink)
+            is com.bigpapituna.sharpears.engine.theory.PhotoVisual -> photoScene(visual, photos, t)
+            is com.bigpapituna.sharpears.engine.theory.BoardVisual -> Unit
         }
     }
 }

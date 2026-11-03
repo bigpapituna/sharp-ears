@@ -6,7 +6,7 @@ import com.bigpapituna.sharpears.engine.Step
 import com.bigpapituna.sharpears.engine.plural
 import com.bigpapituna.sharpears.engine.StepKind
 import com.bigpapituna.sharpears.engine.playground.Game
-import com.bigpapituna.sharpears.engine.theory.PopVisual
+import com.bigpapituna.sharpears.engine.theory.PhotoVisual
 import com.bigpapituna.sharpears.engine.theory.Scene
 
 /*
@@ -32,6 +32,28 @@ fun cookLesson(r: Recipe): CourseLesson = CourseLesson(COOK_PREFIX + r.id, r.tit
         // A step with a game carries no exercise: ui/Subjects.kt SubjectStage draws the session.
         Step(StepKind.PLAY, COOK_ALONG, null, game = Game.CookSession(r.id))))
 
+/**
+ * packs-visuals: the technique photos (res/drawable-nodpi technique_*) shown over each "what you need" scene of a recipe, scene by
+ * scene; a scene with none shows the recipe's own picture (ui/cooking recipeArt).
+ */
+internal val TECHNIQUE_PHOTOS: Map<String, List<List<String>>> = mapOf(
+    "knife-cuts" to listOf(listOf("technique_claw_grip", "technique_dice", "technique_julienne", "technique_mince")),
+    "pan-heat" to listOf(listOf("technique_pan_hot")),
+    "pan-sauce" to listOf(listOf("technique_fond")),
+    "stock" to listOf(listOf("technique_simmer_boil")),
+    "vinaigrette" to listOf(listOf("technique_emulsion")),
+    "rice" to listOf(listOf("technique_rice_ratio")),
+    "searing" to listOf(listOf("technique_sear_crust", "technique_resting")),
+    "garlic-tomato-spaghetti" to listOf(listOf("technique_mince"), listOf("technique_chiffonade")),
+    "shakshuka" to listOf(listOf("technique_dice"), listOf("technique_simmer_boil")),
+    "potato-onion-frittata" to listOf(listOf("technique_dice"), listOf("technique_emulsion")),
+    "salmon-lemon-rice" to listOf(listOf("technique_sear_crust"), listOf("technique_rice_ratio")),
+    "parmesan-risotto" to listOf(listOf("technique_dice")),
+    "steak-pan-sauce-greens" to listOf(listOf("technique_sear_crust"), listOf("technique_fond", "technique_resting")),
+    "lemon-chicken-potatoes" to listOf(listOf("technique_sear_crust")),
+    "beef-bolognese" to listOf(listOf("technique_dice"), listOf("technique_simmer_boil")),
+)
+
 /** What you need, a scene per five things, each said aloud ("You need: ..."); a dinner's first scene says what it makes. */
 private fun needs(r: Recipe): Step {
     val chunks = r.ingredients.chunked(5)
@@ -41,7 +63,9 @@ private fun needs(r: Recipe): Step {
             r.skill -> "You need "
             else -> "This serves ${r.serves} and takes about ${plural(r.minutes, "minute")}. You need "
         }
-        Scene(lead + items.joinToString(", ") { it.replaceFirstChar(Char::lowercase) } + ".", PopVisual(items))
+        val photos = TECHNIQUE_PHOTOS[r.id]?.getOrNull(i).orEmpty()
+        Scene(lead + items.joinToString(", ") { it.replaceFirstChar(Char::lowercase) } + ".",
+            PhotoVisual(photos, r.id, eachMs = if (photos.size > 1) 3000 else 4500))
     }
     return Step(StepKind.READ, scenes.joinToString(" ") { it.caption }, scenes = scenes)
 }
