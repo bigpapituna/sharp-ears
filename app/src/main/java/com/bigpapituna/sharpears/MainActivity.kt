@@ -148,6 +148,7 @@ import kotlinx.coroutines.withContext
 const val TAG = "SharpEars"
 /** The instance state's key for the open screen (see routeOf). */
 private const val ROUTE = "screen"
+private const val NAV = "navCount"
 /** The instance state's flag for "Who's playing today?" still waiting for an answer. */
 private const val PICKER = "picker"
 /** The saved instance state's key for the weekly brief the notification opened, while it is still open. */
@@ -494,6 +495,8 @@ class MainActivity : ComponentActivity() {
         debugToday(intent, debugRoutes)
         smallestWidthDp = resources.configuration.smallestScreenWidthDp
         restoreRoute = savedInstanceState?.getString(ROUTE)
+        // 2.22.1: the lesson's key(l.id, navCount) must match after a recreate, or its saved state (a cook session's step and timers) is dropped.
+        navCount.intValue = savedInstanceState?.getInt(NAV) ?: 0
         recreated = savedInstanceState != null
         // The weekly brief's notification (all builds): that person's brief opens over whatever shows first. After a recreate,
         // only what was still open then (the launch intent keeps its extras, and the brief may have been closed since).
@@ -2721,6 +2724,7 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         shownRoute?.let { outState.putString(ROUTE, it) }
+        outState.putInt(NAV, navCount.intValue)
         briefRequest.value?.let { (id, period) -> outState.putString(BRIEF, "$id|${period.name}") }
         if (openId == null) outState.putBoolean(PICKER, true)
     }

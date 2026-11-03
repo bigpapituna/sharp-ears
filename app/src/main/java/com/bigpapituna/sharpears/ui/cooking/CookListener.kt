@@ -48,7 +48,10 @@ class CookListener(private val context: Context, private val onCommand: (CookCom
 
     private var canFallBack = false
 
+    private var onDevice = false
+
     private fun create(onDevice: Boolean) {
+        this.onDevice = onDevice
         recognizer = runCatching { if (onDevice && Build.VERSION.SDK_INT >= 33) SpeechRecognizer.createOnDeviceSpeechRecognizer(context) else SpeechRecognizer.createSpeechRecognizer(context) }
             .onFailure { off("create failed: $it") }.getOrNull() ?: return
         recognizer?.setRecognitionListener(listener)
@@ -124,6 +127,13 @@ class CookListener(private val context: Context, private val onCommand: (CookCom
                 SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> again()
                 // A pause's cancel, or a listen asked while one was ending: try again shortly.
                 SpeechRecognizer.ERROR_CLIENT, SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> if (++retries > MAX_RETRIES) off("error $error, $retries in a row") else if (!paused) again(600)
+                // 2.22.1: the service dropped this recogniser (seen as a recreated session opens its own on a dark-mode flip):
+                // listening again on it fails every time, so a new one, a few times at most.
+                SpeechRecognizer.ERROR_SERVER_DISCONNECTED -> if (++retries > MAX_RETRIES) off("error $error, $retries in a row") else {
+                    recognizer?.let { runCatching { it.destroy() } }
+                    recognizer = null
+                    main.postDelayed({ if (state != EarState.OFF) create(onDevice) }, 600)
+                }
                 // The on-device model is missing for the language (12, 13): once, the phone's default recogniser (still asked to stay offline).
                 SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> if (canFallBack) {
                     canFallBack = false
