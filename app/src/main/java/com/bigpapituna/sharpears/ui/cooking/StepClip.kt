@@ -11,7 +11,9 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +24,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import com.bigpapituna.sharpears.ui.onScreen
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
@@ -70,6 +74,9 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
             .apply { volume = 0f; repeatMode = Player.REPEAT_MODE_ONE }
     }
     var showing by remember { mutableStateOf<String?>(null) }   // the clip whose first frame is on screen
+    // 2.20.3: the clip pauses while the app is in the background (it kept playing, muted, behind other apps).
+    val visible = onScreen()
+    LaunchedEffect(player, visible) { player?.playWhenReady = visible }
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onRenderedFirstFrame() {
@@ -89,19 +96,22 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
         player ?: return@LaunchedEffect
         showing = null
         if (url == null) player.clearMediaItems()
-        else { player.setMediaItem(MediaItem.fromUri(url)); player.prepare(); player.play(); Log.d(TAG, "cook: clip loading $url") }
+        else { player.setMediaItem(MediaItem.fromUri(url)); player.prepare(); player.playWhenReady = visible; Log.d(TAG, "cook: clip loading $url") }
         Recipes.clipUrl(base, recipeId, index + 1)?.takeIf { it != url }?.let { ClipCache.prefetch(context, it) }
     }
 
-    BoxWithConstraints(modifier.clip(RoundedCornerShape(14.dp))) {
-        if (player != null) {
-            // Cover the box at the clip's 16:9, cropped like the photo.
-            val w = maxOf(maxWidth, maxHeight * 16 / 9)
-            AndroidView({ TextureView(it).also(player::setVideoTextureView) }, Modifier.requiredSize(w, w * 9 / 16))
-        }
-        val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, tween(400), label = "photo")
-        Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, tween(600), label = "step photo") { i ->
-            (STEP_PHOTOS[recipeId]?.getOrNull(i) ?: recipeArt(recipeId))?.let { KenBurns(ImageBitmap.imageResource(it), i) }
+    // 2.20.3 (Roy: the clip was cut off): the picture keeps its own shape, 16:9 for a clip and 4:3 for a photo, fitted whole
+    // into the space and centred, instead of covering a wide, short box and losing its top and bottom.
+    Box(modifier, contentAlignment = Alignment.Center) {
+        BoxWithConstraints(Modifier.aspectRatio(if (url != null) 16f / 9f else 4f / 3f).clip(RoundedCornerShape(14.dp))) {
+            if (player != null) {
+                val w = maxOf(maxWidth, maxHeight * 16 / 9)
+                AndroidView({ TextureView(it).also(player::setVideoTextureView) }, Modifier.requiredSize(w, w * 9 / 16))
+            }
+            val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, tween(400), label = "photo")
+            Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, tween(600), label = "step photo") { i ->
+                (STEP_PHOTOS[recipeId]?.getOrNull(i) ?: recipeArt(recipeId))?.let { KenBurns(ImageBitmap.imageResource(it), i) }
+            }
         }
     }
 }
