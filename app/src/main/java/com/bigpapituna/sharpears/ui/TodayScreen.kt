@@ -119,7 +119,9 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
                 /** 2.14: "I know these chords" offered under the card (some and a lot, nothing known yet); null: not offered. */
                 knownChords: (@Composable () -> Unit)? = null,
                 /** 2.15: the one-time "Prefer a plainer look?" card (ui/Plain.kt PlainOffer), under the rest; null: none. */
-                plainOffer: (@Composable () -> Unit)? = null) {
+                plainOffer: (@Composable () -> Unit)? = null,
+                /** 2.20: the subject chips (ui/Subjects.kt SubjectChips) under the header; null with one subject (a little kid). */
+                subjects: (@Composable () -> Unit)? = null) {
     val shown = if (emptyPlan && card.state == TodayCard.State.PLAN) card.copy(state = TodayCard.State.NOTHING_DUE, rows = emptyList()) else card
     // 2.15, the Plain look: a plain text greeting (no pup, no streak, no "I'm your coach"), no Pup's quest stars in the card.
     val plain = LocalPlain.current.on
@@ -143,6 +145,7 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Header()
+            subjects?.invoke()
             // The pup in one line: what he says depends on the day so far; a tap gets a word of encouragement, and left alone
             // for half a minute he dozes off.
             Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

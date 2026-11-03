@@ -151,7 +151,12 @@ fun LessonScreen(
     // 2.17 (audit H3, engine/nav/FirstRun.kt): a grown-up who never played hears middle C and plays it first, posture second.
     val lesson = remember(lessonIn, who.level, anyKid) { FirstRun.lessonFor(lessonIn, who.level, anyKid) }
     val firstNoteStep = remember(lessonIn, who.level, anyKid) { FirstRun.firstNoteStep(lessonIn, who.level, anyKid) }
-    val path = remember(who.firstUnitId, who.reader) { com.bigpapituna.sharpears.engine.CoursePath(who.firstUnitId, bigKid = kid && who.reader) }
+    // 2.20: a subject's lesson ("uke-3") is numbered on its own subject's road; piano's is this person's path.
+    val subject = com.bigpapituna.sharpears.engine.subject.Subject.of(lessonIn.id)
+    val path = remember(who.firstUnitId, who.reader, subject) {
+        if (subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) com.bigpapituna.sharpears.engine.subject.Courses.path(subject)
+        else com.bigpapituna.sharpears.engine.CoursePath(who.firstUnitId, bigKid = kid && who.reader)
+    }
     val level = path.levelOf(lessonIn) ?: ALL.first { it.second == lessonIn }.first      // the course's own lesson (2.17: [lesson] may have the first note first)
     val world = com.bigpapituna.sharpears.ui.world.LocalWorld.current
     var reward by remember { mutableStateOf<com.bigpapituna.sharpears.engine.world.Reward?>(null) }
@@ -441,6 +446,15 @@ fun LessonScreen(
                     if (last && onSong != null) ChunkyButton(onClick = { voice.stop(); onSong() }, Modifier.padding(top = 12.dp)) {
                         Icon(painterResource(R.drawable.ic_play_arrow), contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.size(6.dp)); Text("Open the song")
+                    }
+                }
+            } else if (hasSubjectStage(step)) {
+                // 2.20: a subject's own step (a chess puzzle, a cooking session) draws itself under the pup's instruction; the
+                // runner around it (Next, the step pop, the cheers, the finish) is shared.
+                Column(Modifier.weight(1f)) {
+                    PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
+                    key(index, run) {
+                        SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) }, Modifier.weight(1f).fillMaxWidth())
                     }
                 }
             } else if (step.exercise == null) {

@@ -99,10 +99,7 @@ import com.bigpapituna.sharpears.engine.hints.HintStep
 import com.bigpapituna.sharpears.engine.hints.NoiseWatch
 import com.bigpapituna.sharpears.engine.hints.OctaveHint
 import com.bigpapituna.sharpears.engine.hints.WrongKey
-import com.bigpapituna.sharpears.ui.hints.KeyGlow
 import com.bigpapituna.sharpears.ui.hints.NoiseSheet
-import com.bigpapituna.sharpears.ui.hints.OctaveArrow
-import com.bigpapituna.sharpears.ui.hints.PointingHand
 import com.bigpapituna.sharpears.engine.skin.KeyboardSize
 import com.bigpapituna.sharpears.engine.play.Duet
 import com.bigpapituna.sharpears.engine.play.QuestEvent
@@ -225,6 +222,8 @@ fun PlayerScreen(
     band: com.bigpapituna.sharpears.engine.chords.BandBed? = null,
     /** 2.10: every right key (a note or a group done), for the lesson pup's wag. */
     onRightKey: (Int) -> Unit = {},
+    /** 2.20: what the notes fall onto and the keys are played on (ui/Lane.kt); the piano's keyboard unless a subject brings its own. */
+    lane: Lane = KeyboardLane,
 ) {
     // 2.13, cheer pops: a lesson's own (LocalCheers, drawn over its header); a song played on its own gets one per song, drawn
     // in a top corner of its notes.
@@ -232,7 +231,7 @@ fun PlayerScreen(
         sampler, mic, voice, prefs, com.bigpapituna.sharpears.ui.family.LocalProfile.current.kidSkin, key = original.id,
         profileKid = com.bigpapituna.sharpears.ui.family.LocalProfile.current.isKid) else null
     PlayerStage(PlayerArgs(original, meta, sampler, midi, mic, voice, prefs, ready, startMs, debugDump, start, onBack, onFinished, embedded,
-        modifier, chordTrack, onTimeUp, anyOfLessons, onWrongKey, letGo, onRecapClosed, band, onRightKey, cheers))
+        modifier, chordTrack, onTimeUp, anyOfLessons, onWrongKey, letGo, onRecapClosed, band, onRightKey, cheers, lane))
 }
 
 /**
@@ -246,6 +245,7 @@ private class PlayerArgs(
     val onTimeUp: () -> Unit, val anyOfLessons: Set<String>, val onWrongKey: (WrongKey) -> Unit, val letGo: Boolean, val onRecapClosed: () -> Unit,
     val band: com.bigpapituna.sharpears.engine.chords.BandBed?, val onRightKey: (Int) -> Unit,
     val cheers: com.bigpapituna.sharpears.ui.pup.CheerPops?,
+    val lane: Lane,
 )
 
 /** The player itself: [PlayerScreen]'s body, reading its arguments through `with(args)` exactly as it read the parameters. */
@@ -1119,22 +1119,22 @@ private fun PlayerStage(args: PlayerArgs) {
 
     @Composable
     fun Lane(modifier: Modifier) = androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
-        NoteLane(
-            song = song, positionMs = position, lowMidi = range.first, highMidi = range.last,
+        // 2.20: the notes are the lane's to draw (ui/Lane.kt; the keyboard lane's NoteLane for the piano).
+        lane.Notes(LaneNotes(
+            song = song, positionMs = position, range = range,
             dimmed = { mode != Mode.LISTEN && practice != Practice.BOTH && !transport.required(it) },
             onScrubStart = { wasPlayingBeforeScrub = playing; if (playing) pause() },
             onScrub = { seek(transport.positionMs + it) },
             onScrubEnd = { Log.d(TAG, "scrub to ${transport.positionMs.toLong()} ms"); if (wasPlayingBeforeScrub) play() },
-            modifier = Modifier.fillMaxSize().onGloballyPositioned { c ->
-                if (debugDump) laneBox = Rect(c.positionInWindow(), c.size.toSize())
-            },
             fingers = fingers, showNames = labels && prefs.noteNames && prefs.version.intValue >= 0, showFingers = labels && prefs.fingerNumbers,
             // Until the run reaches its start, notes before a seek point stay hidden (they will not play).
             hideBefore = if (position < transport.runFromMs) transport.runFromMs else null,
             lights = lights,
             beatMs = if (start.beatLines || prefs.beatLines) metro.beatMs else null, beatsPerBar = metro.beatsPerBar,
             wrong = wrongs,
-        )
+        ), Modifier.fillMaxSize().onGloballyPositioned { c ->
+            if (debugDump) laneBox = Rect(c.positionInWindow(), c.size.toSize())
+        })
         // Perform count-in: the beats of the bar near the hit line, the current one bright.
         if (playing && mode == Mode.PERFORM && position < transport.anchorMs)
             BeatCounter(metro.beatsPerBar, metro.beatInBar(position), Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp))
@@ -1244,44 +1244,34 @@ private fun PlayerStage(args: PlayerArgs) {
         val ghost = remember(song, fingers, practice, mode) {
             com.bigpapituna.sharpears.ui.motion.ghostNotes(song, fingers) { mode == Mode.LISTEN || transport.required(it) }
         }
-        Box(modifier) {
-            // No `flash` here: the player's feedback lives on the hit line, never on green or red keys.
-            Keyboard(
-                lowMidi = range.first, highMidi = range.last, lit = lit,
-                onNoteOn = { m, v ->
-                    Log.d(TAG, "NoteOn ${noteName(m)} midi=$m vel=$v src=touch")
-                    touched[m] = RightHandColor; if (com.bigpapituna.sharpears.audio.Stage.echo(prefs.sound, listening = micOn)) sampler.noteOn(m, v)
-                    touchRun = true
-                    when (keyStruck(m, velocity = v)) {
-                        InputResult.CORRECT, InputResult.GROUP_DONE -> haptics.tick()
-                        InputResult.WRONG -> haptics.miss()
-                        InputResult.IGNORED -> {}
-                    }
-                },
-                onNoteOff = { m -> Log.d(TAG, "NoteOff ${noteName(m)} midi=$m src=touch"); touched.remove(m); sampler.noteOff(m); keyReleased(m) },
-                modifier = Modifier.fillMaxSize(),
-                pulsing = remember(expected) { expected.associate { it.midi to handColor(it.hand) } },
-                // The key the song waits for shows its suggested finger.
-                labels = if (labels && prefs.fingerNumbers) keyLabels + expected.mapNotNull { n -> fingers[n]?.let { n.midi to "$it" } } else keyLabels,
-                sheen = !playing,
-                keySize = keySize,
-                wrong = wrongs,
-            )
-            com.bigpapituna.sharpears.ui.motion.GhostHand(ghost, { position }, range.first, range.last, Modifier.matchParentSize(),
-                visible = labels && prefs.ghostHand && prefs.version.intValue >= 0 && hintStep < HintStep.POINT)
-            // Hints while stuck: the waiting keys glow, then the painted hand points at one (right hand first).
-            if (hintStep >= HintStep.GLOW && expected.isNotEmpty())
-                KeyGlow(remember(expected) { expected.associate { it.midi to handColor(it.hand) } }, range.first, range.last, Modifier.matchParentSize())
-            if (hintStep >= HintStep.POINT) {
-                // An any-of group points at its demonstration key, not the lowest of the range.
-                val hint = remember(expected) { transport.hintKeys.toSet() }
-                val pool = expected.filter { it.midi in hint }
-                val n = pool.filter { it.hand == Hand.RIGHT }.minByOrNull { it.midi } ?: pool.minByOrNull { it.midi }
-                // The hand presses with the note's own finger (the number on the falling note), not always the index.
-                if (n != null) PointingHand(n.midi, n.hand == Hand.RIGHT, range.first, range.last, Modifier.matchParentSize(), finger = fingers[n] ?: 2)
-            }
-            octaveShown?.let { OctaveArrow(it.expected, it.playedOctaveOffset, range.first, range.last, Modifier.matchParentSize()) }
-        }
+        val pulsing = remember(expected) { expected.associate { it.midi to handColor(it.hand) } }
+        // While stuck, the painted hand points at one waiting key, right hand first; an any-of group at its demonstration key,
+        // not the lowest of the range.
+        val point = if (hintStep >= HintStep.POINT) {
+            val hint = remember(expected) { transport.hintKeys.toSet() }
+            val pool = expected.filter { it.midi in hint }
+            pool.filter { it.hand == Hand.RIGHT }.minByOrNull { it.midi } ?: pool.minByOrNull { it.midi }
+        } else null
+        // 2.20: the keys are the lane's to draw (ui/Lane.kt; the keyboard lane's Keyboard and its hints for the piano).
+        lane.Surface(LaneSurface(
+            range = range, lit = lit, expected = expected, pulsing = pulsing,
+            // The key the song waits for shows its suggested finger.
+            labels = if (labels && prefs.fingerNumbers) keyLabels + expected.mapNotNull { n -> fingers[n]?.let { n.midi to "$it" } } else keyLabels,
+            sheen = !playing, keySize = keySize, wrong = wrongs, hint = hintStep, point = point, fingers = fingers,
+            ghost = ghost, ghostVisible = labels && prefs.ghostHand && prefs.version.intValue >= 0 && hintStep < HintStep.POINT,
+            position = { position }, octave = octaveShown,
+            onNoteOn = { m, v ->
+                Log.d(TAG, "NoteOn ${noteName(m)} midi=$m vel=$v src=touch")
+                touched[m] = RightHandColor; if (com.bigpapituna.sharpears.audio.Stage.echo(prefs.sound, listening = micOn)) sampler.noteOn(m, v)
+                touchRun = true
+                when (keyStruck(m, velocity = v)) {
+                    InputResult.CORRECT, InputResult.GROUP_DONE -> haptics.tick()
+                    InputResult.WRONG -> haptics.miss()
+                    InputResult.IGNORED -> {}
+                }
+            },
+            onNoteOff = { m -> Log.d(TAG, "NoteOff ${noteName(m)} midi=$m src=touch"); touched.remove(m); sampler.noteOff(m); keyReleased(m) },
+        ), modifier)
     }
 
     // Debug: once the frozen screen settles, log each visible note's rectangle in window pixels for adb checks. Only with
