@@ -53,7 +53,7 @@ object CookPace {
 
     /**
      * The lesson's stars: 3 when no step ran over double its time, 2 when one did, 1 otherwise. 2.22.1 (QA K-08): at most 2 when
-     * the dish was [rushed] (every step tapped through in seconds still had 3 and "Every step on time.").
+     * the dish was [rushed] (every step tapped through in seconds still had 3 stars and the on-time line).
      */
     fun stars(paces: List<Pace?>): Int = when (paces.count { it == Pace.LATE }) { 0 -> 3; 1 -> 2; else -> 1 }.let { if (rushed(paces)) minOf(it, 2) else it }
 
@@ -83,9 +83,12 @@ object CookPace {
     const val REASK = 60
     const val MAX_ASKS = 3
 
-    /** The finish, said after the last step; [rushed] (2.22.1, QA K-08) is never "on time". */
+    /**
+     * The finish, said after the last step. 2.22.1 (QA K-08): a [rushed] dish is never on time; it gets one of Liam's recorded
+     * early-pace lines (a new sentence here would have no narration).
+     */
     fun finish(stars: Int, rushed: Boolean = false): String = when {
-        rushed && stars >= 2 -> "That's it, and fast. Next time, give each step its full time."
+        rushed && stars >= 2 -> PaceBag.PACE_EARLY.lines.first { it.startsWith("Quicker than planned") }
         stars == 3 -> "That's it. Every step on time."
         stars == 2 -> "That's it. One step ran long, and it's done."
         else -> "That's it. A few steps ran long, and it's done all the same."
@@ -95,7 +98,7 @@ object CookPace {
 
     /**
      * "how long" on step [index] ([step]): its own timer's time left, else the step's expected time, else the timer ending soonest
-     * ("The onion has about 6 minutes left."). 2.22.1 (review R-10): from the [timers] themselves at [now], so a timer tapped open
+     * (the onion's minutes left). 2.22.1 (review R-10): from the [timers] themselves at [now], so a timer tapped open
      * and an untimed step while another timer runs both answer right (it went by the step being cooked's own clock).
      */
     fun howLong(step: CookStep, index: Int, timers: List<KitchenTimer>, now: Long): String {
