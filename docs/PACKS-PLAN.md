@@ -103,7 +103,7 @@ when the mic is denied.
 ```kotlin
 // engine/cooking/Recipe.kt — assets/cooking/<id>.json, one per recipe
 data class Recipe(val id: String, val title: String, val serves: Int, val minutes: Int, val ingredients: List<String>,
-                  val steps: List<CookStep>)
+                  val steps: List<CookStep>, val skill: Boolean = false)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0)
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
 // checkIn: seconds of silence before the coach asks whether you're still there (0 = never).
@@ -112,6 +112,12 @@ data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean =
 // PACE_LATE, CHECK_IN, 6 lines each, grown-up and coach wording.
 ```
 
+- Two levels (Roy, 2026-11-02): **Skills** first (knife grip and the four cuts, pan heat, eggs three ways, a pan sauce, a
+  stock, a vinaigrette, rice, searing), each a short session with the same step shape and no shopping; then **Dinners**, the
+  recipes. A skill is a `Recipe` with `skill = true` and no serves. Both read as `cook-<id>` lessons.
+- "What have you got?": a picker on the Dinners level with a dozen pantry chips (chicken, eggs, pasta, rice, tomatoes...)
+  that filters the bundled recipes by their `ingredients`. `// ponytail: bundled recipes only; web search or suggestions
+  need a server and a key, add when the bundled set runs out.`
 - A recipe is a lesson (`cook-<id>`) with one READ step (ingredients, as scenes) and one `Game.CookSession(recipe)` step.
   Finishing the session passes the lesson; stars: 3 when no step ran over double its time, 2 when one did, 1 otherwise.
 - The session screen: the step text large, the timer, the mic state, Next/Repeat buttons. The coach's narration of the step
@@ -149,7 +155,7 @@ do not build; they run the one JVM test that parses their files.
 | chess | Opus, high | pk-chess | chesslib, Puzzles loader, `pick_puzzles.py` and `puzzles.json`, Board, ChessPuzzle and ChessReach step screens, grading into the lesson runner, three proving lessons. Walk on 5568 by debug route. |
 | cook | Opus, high | pk-cook | Recipe loader, CookSession screen, SpeechRecognizer driver with button fallback, pace bags, one proving recipe. Walk on 5566 with buttons; note in the report whether the emulator's recognizer works at all. |
 | content-strings | Sonnet, high | pk-content-strings | `engine/strings/CourseUkulele.kt` (20 lessons: holding, the four strings, first notes on each, C/Am/F/G, strums, first songs from the public-domain set), `CourseGuitar.kt` (24 lessons: same arc, six strings, Em/Am/D/G/C, power chords, first songs). Notation exactly as `Course.kt`; each lesson 3 to 6 steps; READ steps with scenes. Test: every exercise parses and sits in the instrument's range (ExerciseRangeTest, written by this agent). |
-| content-chess-cook | Sonnet, high | pk-content-chess-cook | `engine/chess/CourseChess.kt` (20 lessons: the board, each piece, check, mate in 1, mate in 2, fork, pin, skewer, discovered attack, back rank, openings in three rules, endgame K+Q), each with READ scenes and puzzle/reach steps named by theme and rating band. `assets/cooking/*.json`: 8 "date night" recipes, 8 to 15 steps each, realistic times, written in the clean register (the coach rewrite comes later in coach_cooking.json alongside, same key scheme as `C:\dev\tools\elevenlabs\course\coach_*.json`: `{"key","orig","coach"}`). Test: every recipe and lesson parses. |
+| content-chess-cook | Sonnet, high | pk-content-chess-cook | `engine/chess/CourseChess.kt` (20 lessons: the board, each piece, check, mate in 1, mate in 2, fork, pin, skewer, discovered attack, back rank, openings in three rules, endgame K+Q), each with READ scenes and puzzle/reach steps named by theme and rating band. `assets/cooking/*.json`: 8 skills (knife cuts, pan heat, eggs, a pan sauce, a stock, a vinaigrette, rice, searing) and 8 "date night" dinners, 6 to 15 steps each, realistic times, every dinner tagged with its `ingredients` for the pantry picker, written in the clean register (the coach rewrite comes later in coach_cooking.json alongside, same key scheme as `C:\dev\tools\elevenlabs\course\coach_*.json`: `{"key","orig","coach"}`). Test: every recipe and lesson parses. |
 | integrate | Opus, xhigh | pk-merge | After all of the above: merge in the order core, voices, strings, chess, cook, content; resolve conflicts; version 2.20.0 / versionCode 40; full tests and lint; QA walk of three lessons per subject on 5562; CLAUDE.md section; report. |
 | cleanup | Haiku | pk-merge | Lint warnings, dead stubs, naming, after integrate. |
 
