@@ -30,15 +30,19 @@ object SpokenCatalog {
     fun key(text: String): String = MessageDigest.getInstance("SHA-1").digest(normalize(text).toByteArray(Charsets.UTF_8))
         .joinToString("") { "%02x".format(it) }.take(16)
 
-    /** [library]: the bundled songs' titles (assets/songs/index.json), which Practice today names before a song part. */
-    fun all(library: List<String> = emptyList()): List<String> {
+    /**
+     * [library]: the bundled songs' titles (assets/songs/index.json), which Practice today names before a song part. [lessons]:
+     * the course lessons whose lines are listed, every subject's by default (2.20; the recording checks pass Courses.recorded()).
+     */
+    fun all(library: List<String> = emptyList(), lessons: List<com.bigpapituna.sharpears.engine.CourseLesson> =
+        com.bigpapituna.sharpears.engine.subject.Courses.lessons()): List<String> {
         val lines = linkedSetOf<String>()
         fun add(s: String) { lines += normalize(s) }
 
         // Lessons: each step as LessonScreen speaks it, the end of a lesson, and the fixed feedback lines. A reading step
         // (2.0.1) is said scene by scene, each caption as the explainer reads it; its whole text stays listed too.
         // 2.20: every subject's lessons, piano's first (engine/subject Courses), so the voice and coach scripts see them all.
-        for (lesson in com.bigpapituna.sharpears.engine.subject.Courses.lessons()) {
+        for (lesson in lessons) {
             lesson.steps.forEach { step -> add(step.text.replace("\n\n", " ")); step.scenes.forEach { add(spokenTheory(it.say)) } }
             add("Next: the lesson ${spokenNumerals(lesson.title)}")
         }

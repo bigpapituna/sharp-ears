@@ -36,3 +36,15 @@ The board draws Unicode glyph pieces until these exist (ui/chess/Board.kt, `// p
 - `app/src/main/assets/cooking/photos/eggs-three-ways.webp`, 1024x640: "Overhead food photo on a pale wooden board: three small plates side by side, soft scrambled eggs, a fried egg with lacy edges, a poached egg on toast with a runny yolk, a little salt and pepper, natural window light, shallow depth of field, no text, no hands, no logos."
 - `app/src/main/assets/cooking/photos/garlic-tomato-spaghetti.webp`, 1024x640: "Overhead food photo: a shallow bowl of spaghetti in a glossy tomato and garlic sauce, torn basil leaves and grated parmesan on top, a fork resting on the rim, linen napkin, warm evening light, no text, no hands, no logos."
 - For every other skill and dinner, one photo at `app/src/main/assets/cooking/photos/<recipe id>.webp`, 1024x640: "Overhead food photo of <the skill's result, e.g. 'an onion diced, sliced and minced in three neat piles next to a chef's knife'> on a pale wooden board, natural window light, shallow depth of field, no text, no hands, no logos."
+
+## Delivered (2026-11-02, Roy's Gemini set, 21 WebP files in res/drawable-nodpi)
+
+- `tile_{piano,ukulele,guitar,chess,cooking}.webp`, 512x512: the subject tiles. Shown in Today's subject chips and in Learn's
+  header for a subject other than piano. They satisfy the strings section's `subject_ukulele` / `subject_guitar`, the chess
+  section's `subject_chess` and the cooking section's `art/subjects/cooking.webp` requests (the file names differ).
+- `skill_{knife,pan_heat,eggs,pan_sauce,stock,vinaigrette,rice,searing}.webp` and
+  `dinner_{spaghetti,shakshuka,frittata,salmon,risotto,steak,lemon_chicken,bolognese}.webp`, 800x600: one per recipe, mapped to its
+  id in ui/cooking/PantryPicker.kt `recipeArt`. Shown on the recipe's lesson card, the pantry picker's rows and the cooking session's
+  header. They satisfy the cooking section's `cooking/photos/<recipe id>.webp` requests.
+- Still open: the fretboard woods and the hands holding the instruments (strings), the twelve chess pieces (the board keeps its
+  glyphs, as Roy chose).

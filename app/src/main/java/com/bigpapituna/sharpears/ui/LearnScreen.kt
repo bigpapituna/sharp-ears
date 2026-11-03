@@ -171,7 +171,8 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                     else if (path.lessons.isEmpty()) subject.title else "${subject.title}, ${path.progressLine(done, skipped)}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Pup(Pose.LEARNING, size = 56.dp)
+            // 2.20: another subject's road wears its picture where piano's has the pup.
+            if (subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) Pup(Pose.LEARNING, size = 56.dp) else SubjectTile(subject, 56.dp)
         }
         if (tabs.size > 1) LearnTabRow(tabs, tab, ::choose, Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp))
         androidx.compose.animation.AnimatedContent(tab, Modifier.weight(1f).fillMaxWidth(), transitionSpec = { com.bigpapituna.sharpears.ui.motion.ScreenMotion.tab(still) },
@@ -181,7 +182,12 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 LearnTabs.Tab.ROAD -> androidx.compose.runtime.key(subject) {
                     if (path.lessons.isEmpty()) SubjectSoon(subject) else Road(done, onOpen, path, grownUp, pinned, skipped, chords,
                     // Simple's "Show more" (2.7; a layout since 2.8) brings the other three tabs.
-                    more = if (kid) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }))
+                    more = if (kid) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }),
+                    // 2.20 merge: cooking's Dinners level opens "What have you got?" (ui/cooking/PantryPicker.kt) under its banner.
+                    levelExtra = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else { level ->
+                        if (level.id != com.bigpapituna.sharpears.engine.cooking.COOK_DINNERS_ID) null
+                        else ({ com.bigpapituna.sharpears.ui.cooking.PantryButton(onOpen = { id -> path.lesson(com.bigpapituna.sharpears.engine.cooking.COOK_PREFIX + id)?.let(onOpen) }) })
+                    })
                 }
                 LearnTabs.Tab.THEORY -> theory?.invoke()
                 LearnTabs.Tab.EAR -> ear?.invoke()
@@ -220,7 +226,8 @@ private fun LearnTabRow(tabs: List<LearnTabs.Tab>, selected: LearnTabs.Tab, onSe
 /** The road: the course path (with the Chords section pinned over it and Simple's "Show more" before the first unit). */
 @Composable
 private fun Road(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit, path: CoursePath, grownUp: (@Composable () -> Unit)?,
-                 pinned: CourseLesson?, skipped: (String) -> Boolean, chords: (@Composable () -> Unit)?, more: (@Composable () -> Unit)?) {
+                 pinned: CourseLesson?, skipped: (String) -> Boolean, chords: (@Composable () -> Unit)?, more: (@Composable () -> Unit)?,
+                 levelExtra: ((com.bigpapituna.sharpears.engine.CourseLevel) -> (@Composable () -> Unit)?)? = null) {
     val next = pinned ?: path.next(done)
     val who = com.bigpapituna.sharpears.ui.family.profile()
     var open by remember { mutableStateOf<String?>(null) }
@@ -278,8 +285,11 @@ private fun Road(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit, path
         items(rows, key = { r -> when (r) { is PathRow.Banner -> "b-${r.level.id}"; is PathRow.Stop -> r.lesson.id; is PathRow.Card -> "c-${r.lesson.id}"
             is PathRow.Trophy -> "t-${r.level.id}"; is PathRow.Scene -> "s-${r.level.id}" } }) { r ->
             when (r) {
-                is PathRow.Banner -> UnitBanner(r.level, r.level.lessons.count { done(it.id) && !skipped(it.id) }, r.level.lessons.count { skipped(it.id) }, current = r.level.lessons.any { it == next },
-                    number = path.levels.indexOf(r.level) + 1, extra = path.isExtra(r.level))
+                is PathRow.Banner -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    UnitBanner(r.level, r.level.lessons.count { done(it.id) && !skipped(it.id) }, r.level.lessons.count { skipped(it.id) }, current = r.level.lessons.any { it == next },
+                        number = path.levels.indexOf(r.level) + 1, extra = path.isExtra(r.level))
+                    levelExtra?.invoke(r.level)?.invoke()       // 2.20: a level's own row under its banner (cooking's pantry)
+                }
                 is PathRow.Stop -> {
                     val state = when { skipped(r.lesson.id) -> StopState.SKIPPED; done(r.lesson.id) -> StopState.DONE; r.lesson == next -> StopState.NEXT; else -> StopState.LATER }
                     StopRow(r.lesson, path.numberOf(r.lesson), WIND[r.i % WIND.size], state) {
@@ -505,6 +515,11 @@ private fun LessonCard(lesson: CourseLesson, done: Boolean, next: Boolean, onSta
     Column(Modifier.widthIn(max = 420.dp).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 8.dp)
         .background(c.surfaceContainerHigh, shape).padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 18.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // 2.20: a recipe's lesson shows its dish (none for any other lesson).
+        com.bigpapituna.sharpears.engine.cooking.recipeIdOf(lesson.id)?.let { com.bigpapituna.sharpears.ui.cooking.recipeArt(it) }?.let { art ->
+            Image(painterResource(art), contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(140.dp).clip(RoundedCornerShape(14.dp)))
+        }
         Text(lesson.title, style = MaterialTheme.typography.titleLarge)
         Text(lesson.summary, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
         // The steps in order, joined like a little trail.

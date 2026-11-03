@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.engine.Report
@@ -29,9 +31,22 @@ import com.bigpapituna.sharpears.ui.pup.Pose
 @Composable
 fun SubjectChips(shown: List<Subject>, chosen: Subject, onPick: (Subject) -> Unit, modifier: Modifier = Modifier) {
     FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        shown.forEach { s -> FilterChip(selected = s == chosen, onClick = { if (s != chosen) onPick(s) }, label = { Text(s.title) }) }
+        shown.forEach { s -> FilterChip(selected = s == chosen, onClick = { if (s != chosen) onPick(s) }, label = { Text(s.title) },
+            leadingIcon = { SubjectTile(s, 24.dp) }) }
     }
 }
+
+/** A subject's picture (res/drawable-nodpi tile_*, 2.20 art generated with Google Gemini) in a circle [size] across. */
+@Composable
+fun SubjectTile(subject: Subject, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) =
+    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(when (subject) {
+        Subject.PIANO -> com.bigpapituna.sharpears.R.drawable.tile_piano
+        Subject.UKULELE -> com.bigpapituna.sharpears.R.drawable.tile_ukulele
+        Subject.GUITAR -> com.bigpapituna.sharpears.R.drawable.tile_guitar
+        Subject.CHESS -> com.bigpapituna.sharpears.R.drawable.tile_chess
+        Subject.COOKING -> com.bigpapituna.sharpears.R.drawable.tile_cooking
+    }), contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+        modifier = modifier.size(size).clip(androidx.compose.foundation.shape.CircleShape))
 
 /** Learn's road for a subject whose course has no lessons yet (the content comes in its own branch). */
 @Composable

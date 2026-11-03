@@ -259,7 +259,8 @@ fun LessonScreen(
     // 2.17 (audit H1, engine/nav/FirstRun.kt): "Got a piano or keyboard here?" on a grown-up's first playing step (never a kid's,
     // never with a MIDI keyboard plugged in, never someone who already chose: 2.16's fourth card, or the mic button in a song).
     // "Use my piano" shows the short mic card, then Android's prompt; the answer is kept.
-    var askingInput by remember(index) { mutableStateOf(!finished && step.exercise != null &&
+    // 2.20: piano's question only ("Use my piano"); another subject keeps the mic setting as it is.
+    var askingInput by remember(index) { mutableStateOf(!finished && step.exercise != null && subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO &&
         !com.bigpapituna.sharpears.ui.playground.hasPlaygroundStage(step) &&
         FirstRun.asksInput(anyKid, deps.prefs.inputAsked || deps.prefs.micDefaultChosen, deps.midi.connected.value != null, step.kind)) }
     fun answerInput(mic: Boolean) {
@@ -433,7 +434,9 @@ fun LessonScreen(
                 // The explainer: the scene bar, the pup with the scene's caption, the stage.
                 Column(Modifier.weight(1f).semantics { contentDescription = step.text }) {
                     if (scenes.scenes.size > 1) SceneBar(scenes.scenes.size, scenes.index, scenes::fraction)
-                    PupSays(scenes.scene.mood.pose(), scenes.scene.caption, Modifier.padding(top = 12.dp, bottom = 12.dp).heightIn(min = 72.dp), size = 72.dp)
+                    // 2.20: the pup at the piano is piano's; another subject's playing scene has him ready instead.
+                    PupSays(scenes.scene.mood.pose().let { if (it == Pose.PRACTICING && subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) Pose.GET_READY else it },
+                        scenes.scene.caption, Modifier.padding(top = 12.dp, bottom = 12.dp).heightIn(min = 72.dp), size = 72.dp)
                     SceneStage(scenes, Modifier.weight(1f), roomier = true)
                     // 2.17 (audit H3): a grown-up can go straight to the next step where they play.
                     val playAt = if (kid) null else FirstRun.skipToPlaying(lesson.steps, index)
@@ -488,7 +491,9 @@ fun LessonScreen(
                 // listening step's demo he points at the keys below (a little slide and lean their way); a step passed, he
                 // jumps for joy; a wrong key tilts his head (onWrongKey) and a right one wags him (onRightKey).
                 val asks = when { step.game == com.bigpapituna.sharpears.engine.playground.Game.CLAP -> Pose.CLAPPING
-                    step.kind == StepKind.LISTEN -> Pose.GET_READY; else -> Pose.PRACTICING }
+                    step.kind == StepKind.LISTEN -> Pose.GET_READY
+                    // 2.20: a ukulele or guitar step has him listening, not at the piano.
+                    subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO -> Pose.LISTENING; else -> Pose.PRACTICING }
                 val shown = reaction ?: asks
                 LaunchedEffect(pup) { pup.pointAt = com.bigpapituna.sharpears.engine.pup.PupMotion.NEAR_POINT }
                 PupSays(shown, step.text,
@@ -644,7 +649,9 @@ fun LessonScreen(
     val grownStars: (@Composable () -> Unit)? = if (!kid && retry != null && lessonStars > 0) { {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             com.bigpapituna.sharpears.ui.skin.StarRow(lessonStars, size = 40.dp)
-            com.bigpapituna.sharpears.engine.skin.Stars.lessonLines(stepStars.toList()).forEach {
+            // 2.20: the 3-star rule is piano's (clean notes, timing); another subject shows only how this lesson did.
+            com.bigpapituna.sharpears.engine.skin.Stars.lessonLines(stepStars.toList())
+                .filter { subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO || it != com.bigpapituna.sharpears.engine.skin.Stars.LESSON_RULE }.forEach {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.widthIn(max = 420.dp))
             }

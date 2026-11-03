@@ -150,6 +150,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
 
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // 2.20 merge: the dish (or the skill) in the header.
+            recipeArt(recipe.id)?.let { RecipeThumb(it, 44); Spacer(Modifier.size(10.dp)) }
             Text("Step ${index + 1} of ${steps.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
             EarChip(ears.state)

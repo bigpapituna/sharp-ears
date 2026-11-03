@@ -88,8 +88,8 @@ class TodayActions(
     val onStart: () -> Unit,
     val onContinue: () -> Unit,
     val onMic: () -> Unit, val onMicClose: () -> Unit,
-    /** Explore: the Songs tab, the chords at the top of Learn, and a toy of the Play corner. */
-    val onSongs: () -> Unit, val onChords: () -> Unit, val onToy: (Toy) -> Unit,
+    /** Explore: the Songs tab, the chords at the top of Learn (2.20: null, no tile, while another subject is chosen), and a toy of the Play corner. */
+    val onSongs: () -> Unit, val onChords: (() -> Unit)?, val onToy: (Toy) -> Unit,
 )
 
 /** What the pup says when he is tapped on Today: one at random, never the same twice in a row. */
@@ -177,7 +177,7 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     // Each tile is a door (engine/nav NavGraph.TODAY_TILES, NavTest): never a label that goes nowhere.
                     ExploreTile(Names.SONGS, R.drawable.ic_library_music, Modifier.weight(1f), a.onSongs)
-                    ExploreTile(Names.CHORDS, R.drawable.ic_piano, Modifier.weight(1f), a.onChords)
+                    a.onChords?.let { ExploreTile(Names.CHORDS, R.drawable.ic_piano, Modifier.weight(1f), it) }
                     ExploreTile(Names.PLAY_CORNER, R.drawable.ic_play_arrow, Modifier.weight(1f)) {
                         Log.d(TAG, "today: play corner opened, was marked open: $playCorner")
                         playCorner = true

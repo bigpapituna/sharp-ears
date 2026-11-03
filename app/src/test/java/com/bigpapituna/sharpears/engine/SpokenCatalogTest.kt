@@ -152,7 +152,8 @@ class SpokenCatalogTest {
     @Test fun everyLineIsRecordedAndNoRecordingIsLeftOver() {
         val dir = File("src/main/assets/voice")
         val files = dir.listFiles { f -> f.extension == "ogg" }!!.map { it.nameWithoutExtension }.toSet()
-        val keys = SpokenCatalog.all(library()).map(SpokenCatalog::key).toSet()
+        // 2.20: the lessons recorded so far (piano's; Courses.recorded() says why and when that ends).
+        val keys = SpokenCatalog.all(library(), com.bigpapituna.sharpears.engine.subject.Courses.recorded()).map(SpokenCatalog::key).toSet()
         assertEquals("3", File(dir, "speaker.txt").readText().trim())
         assertTrue("unrecorded: ${(keys - files).take(10)}", (keys - files).isEmpty())
         assertTrue("left over: ${(files - keys).take(10)}", (files - keys).isEmpty())
@@ -167,7 +168,7 @@ class SpokenCatalogTest {
      */
     @Test fun everyGrownUpAndKidLineHasItsNaturalRecording() {
         val files = File("src/main/assets/voice").listFiles { f -> f.extension == "ogg" }!!.map { it.nameWithoutExtension }.toSet()
-        val all = SpokenCatalog.all(library())
+        val all = SpokenCatalog.all(library(), com.bigpapituna.sharpears.engine.subject.Courses.recorded())      // 2.20: Courses.recorded()
         val kid = SpokenCatalog.kidLines().map(SpokenCatalog::normalize).toSet()
         val grown = all.filter { it !in kid }
         assertTrue("both halves: ${grown.size} grown-up, ${kid.size} kid", grown.size > 2_000 && kid.size > 1_000)

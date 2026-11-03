@@ -178,6 +178,7 @@ private val COMPONENTS = listOf(
     Component("Fluid R3 GM SoundFont (the ukulele and guitar notes)", "Frank Wen and Toby Smithe", "MIT License", "mit-fluidr3.txt"),
     Component("chesslib, with Apache Commons Lang", "Ben-Hur Carlos Vieira Langoni Junior, The Apache Software Foundation", "Apache License 2.0", "apache-2.0.txt"),
     Component("Chess puzzles from the Lichess puzzle database", "lichess.org", "CC0 1.0 (public domain)", null),
+    Component("Subject and recipe pictures", "Images generated with Google Gemini for Sharp Ears", "Made for this app", null),
 )
 
 /** Every third-party component and song source, with its licence; tap a licence to read its full text. */

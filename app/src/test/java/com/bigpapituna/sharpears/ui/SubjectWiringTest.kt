@@ -62,6 +62,15 @@ class SubjectWiringTest {
         assertFalse(hasSubjectStage(clap))
     }
 
+    /** 2.20 merge: cooking's Dinners level opens the pantry picker, and every bundled recipe has its picture (a new one needs one). */
+    @Test fun theDinnersOpenThePantryAndEveryRecipeHasItsPicture() {
+        val learn = src("ui/LearnScreen.kt")
+        assertTrue("levelExtra = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else { level ->" in learn)
+        assertTrue("if (level.id != com.bigpapituna.sharpears.engine.cooking.COOK_DINNERS_ID) null" in learn)
+        assertTrue("levelExtra?.invoke(r.level)?.invoke()" in learn)
+        for (id in com.bigpapituna.sharpears.engine.cooking.Recipes.BUNDLED) assertTrue(id, com.bigpapituna.sharpears.ui.cooking.recipeArt(id) != null)
+    }
+
     @Test fun thePlayerDrawsItsLaneThroughTheInterface() {
         val player = src("ui/PlayerScreen.kt")
         assertTrue("lane: Lane = KeyboardLane," in player)

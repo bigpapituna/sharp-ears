@@ -114,7 +114,8 @@ class NavTest {
         assertEquals("every tile in TODAY_TILES is drawn, once", NavGraph.TODAY_TILES.keys.toList().sorted(), names.sorted())
         assertTrue("an Explore tile with an empty tap", Regex("""ExploreTile\([^\n]*\)\s*\{\s*\}""").find(today) == null)
         assertTrue("the Play corner tile opens its sheet", Regex("""ExploreTile\(Names\.PLAY_CORNER[^\n]*\{[^}]*playCorner = true""").containsMatchIn(today))
-        for (call in listOf("onSongs = { screen = Screen.Home(HomeTab.SONGS) }", "onChords = { screen = Screen.Home(HomeTab.LEARN) }",
+        // 2.20: the Chords tile is piano's (no tile while another subject is chosen).
+        for (call in listOf("onSongs = { screen = Screen.Home(HomeTab.SONGS) }", "else ({ screen = Screen.Home(HomeTab.LEARN) }),",
             "onToy = { t -> screen = Screen.Play(t, s) }"))
             assertTrue("MainActivity's Today actions: $call", call in activity)
         assertEquals(3, Toy.entries.size)

@@ -1138,7 +1138,7 @@ class MainActivity : ComponentActivity() {
                     var decorateWith by remember { mutableStateOf<String?>(null) }
                     // A course lesson finished: progress, today's quest, its stars on the stone, and the pup's world (a sticker from
                     // the lesson's page; the egg laid or hatched).
-                    fun lessonDone(l: CourseLesson, stars: Int): Reward {
+                    fun lessonDone(l: CourseLesson, stars: Int): Reward? {
                         prefs.markLessonDone(l.id); progress.record(ProgressEvent.LessonComplete(l.id))
                         if (com.bigpapituna.sharpears.engine.Comeback.parseLeft(prefs.openStep)?.first == l.id) prefs.openStep = null      // 2.14: finished, not left
                         kidStore.lessonPlayed(l.id)          // a lesson pinned as the next stone (the parent brief) has been played
@@ -1148,6 +1148,8 @@ class MainActivity : ComponentActivity() {
                             pendingFinale = page.id
                             Log.d(TAG, "kid: ${l.id} ends ${page.id}, its finale is next")
                         }
+                        // 2.20: the pup's world (stickers, wearables) is piano's; another subject's lesson drops nothing there.
+                        if (com.bigpapituna.sharpears.engine.subject.Subject.of(l.id) != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) return null
                         return world.lessonComplete(l.id, KidPages.dropPlace(l.id), starter = profile.kidSkin)      // 2.14: a kid's first lesson gives the starter wearable and a placed sticker
                     }
                     // The next lesson to suggest: a kid's next stone on the map, a grown-up's Learn path; a lesson a grown-up pinned
@@ -1992,7 +1994,9 @@ class MainActivity : ComponentActivity() {
                                                 onMic = { screen = Screen.MicSetup(s) },
                                                 onMicClose = { prefs.micBannerClosed = true; Log.d(TAG, "today: mic banner put away") },
                                                 onSongs = { screen = Screen.Home(HomeTab.SONGS) },
-                                                onChords = { screen = Screen.Home(HomeTab.LEARN) },
+                                                // 2.20: the Chords tile opens piano's chords on Learn; on another subject's Learn there are none.
+                                                onChords = if (com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject, com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience)) != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) null
+                                                    else ({ screen = Screen.Home(HomeTab.LEARN) }),
                                                 onToy = { t -> screen = Screen.Play(t, s) },
                                             ),
                                             // Pup's quest as a row of stars in the card: a task's tap goes where it is done.

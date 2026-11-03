@@ -268,7 +268,8 @@ class CoachRulesTest {
         val titles = Regex("\"title\": \"([^\"]+)\",\\s*\"composer\"").findAll(File("src/main/assets/songs/index.json").readText())
             .map { it.groupValues[1] }.toList()
         val kid = com.bigpapituna.sharpears.engine.SpokenCatalog.kidLines().toSet()
-        val grown = com.bigpapituna.sharpears.engine.SpokenCatalog.all(titles).filter { it !in kid }
+        // 2.20: the lessons recorded so far (piano's; Courses.recorded() says why and when that ends).
+        val grown = com.bigpapituna.sharpears.engine.SpokenCatalog.all(titles, com.bigpapituna.sharpears.engine.subject.Courses.recorded()).filter { it !in kid }
             .map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet()
         for (dir in voiceDirs) {
             val stems = File(dir, "course").listFiles { f -> f.name.endsWith(".ogg") }!!.map { it.name.removeSuffix(".ogg") }

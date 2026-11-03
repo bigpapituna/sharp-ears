@@ -68,6 +68,15 @@ object Courses {
     /** Every subject's lessons, piano's first (SpokenCatalog lists them all). */
     fun lessons(): List<CourseLesson> = Subject.entries.flatMap { of(it) }.flatMap { it.lessons }
 
+    /**
+     * The lessons whose lines are recorded (assets/voice, and Liam's course folder on the afterdark build): piano's. The other
+     * subjects' lines are in the catalog but not rendered yet, so SpokenCatalogTest and CoachRulesTest check the recordings
+     * against these lessons only; the piano and kid checks are unchanged.
+     * TODO(render job): the voice and coach renders of the new subjects' lines (docs/PACKS-PLAN.md "Not in this round") remove
+     * this exemption: then recorded() is lessons().
+     */
+    fun recorded(): List<CourseLesson> = of(Subject.PIANO).flatMap { it.lessons }
+
     /** A lesson of any subject by its id (a debug route, a screen restored after a fold); null when no course has it. */
     fun lesson(id: String): CourseLesson? = of(Subject.of(id)).flatMap { it.lessons }.firstOrNull { it.id == id }
 
