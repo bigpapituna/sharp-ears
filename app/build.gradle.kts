@@ -98,6 +98,11 @@ android {
 
     buildFeatures { compose = true; buildConfig = true }
 
+    // 2.20 (docs/PACKS-PLAN.md: the keyed APK under 200 MB): the speech library (sherpa-onnx, 24.2 MB, the APK's biggest file) is
+    // stored compressed (9.0 MB) and unpacked at install, as before Android 6. Measured on the keyed-style debug APK (assets
+    // untouched, piano and Liam unchanged): 202,605,013 bytes before. ponytail: costs ~24 MB of unpacked library on the phone.
+    packaging { jniLibs { useLegacyPackaging = true } }
+
     // The tester SDK's door (analytics/TesterSdk.kt): the real one with the SDK, the stub without it.
     sourceSets.getByName("main").kotlin.srcDir(if (withPostHog) "src/posthog/java" else "src/noposthog/java")
     // The coach voice's door (extras/Extras.kt): the real one with its code, captions and sounds, or the empty one; each side's
