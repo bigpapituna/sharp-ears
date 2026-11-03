@@ -1,23 +1,17 @@
 package com.bigpapituna.sharpears.ui
 
 import android.util.Log
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.engine.Report
@@ -54,8 +48,8 @@ fun hasSubjectStage(step: Step): Boolean = when (step.game) {
 
 /**
  * A subject's own step inside the lesson runner: the runner (scenes, Next, the step pop, cheers, the finish) is shared, the step
- * draws itself and calls [onEnded] with its run's report, as the Playground stages do. Until the chess and cooking branches land
- * each draws a plain "coming soon" card and the runner's Next goes on. Each branch replaces its own line below.
+ * draws itself and calls [onEnded] with its run's report, as the Playground stages do (a puzzle step once its puzzles are
+ * solved, a cooking session at its last step).
  */
 @Composable
 fun SubjectStage(step: Step, lessonId: String, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
@@ -66,19 +60,9 @@ fun SubjectStage(step: Step, lessonId: String, deps: LessonDeps, onEnded: (Repor
         is Game.ChessReach -> Box(modifier) { com.bigpapituna.sharpears.ui.chess.ChessReachStage(g, onEnded) }
 
         // Cooking (ui/cooking): the guided session.
-        is Game.CookSession -> ComingSoon("The cooking session", modifier)
+        is Game.CookSession -> com.bigpapituna.sharpears.ui.cooking.CookSession(g, deps, onEnded, modifier)
 
         else -> {}
     }
 }
 
-/** The placeholder a subject's step shows until its screen is built. */
-@Composable
-private fun ComingSoon(what: String, modifier: Modifier) = Box(modifier) {
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(what, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-        Text("Coming soon, in the next update.", style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}

@@ -96,9 +96,9 @@ class PuzzlesTest {
             is Game.ChessPuzzle -> {
                 val inBand = all.count { g.theme in it.themes && it.rating in g.rating }
                 assertTrue("${l.id}: ${g.theme} ${g.rating} has $inBand", inBand >= g.count * 2)
-                assertNotNull(s.exercise)                               // the runner shows a stage only for a step with one
+                assertNull(s.exercise)                                  // 2.20 merge: a step with a game carries none (ui/Subjects.kt draws it)
             }
-            is Game.ChessReach -> { assertTrue(Reach(g.piece, g.from).targets.isNotEmpty()); assertNotNull(s.exercise) }
+            is Game.ChessReach -> { assertTrue(Reach(g.piece, g.from).targets.isNotEmpty()); assertNull(s.exercise) }
             else -> {}
         }
     }

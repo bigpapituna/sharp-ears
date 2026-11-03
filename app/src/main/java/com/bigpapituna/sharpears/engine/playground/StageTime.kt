@@ -11,7 +11,7 @@ object StageTime {
     val RUN_THE_PLAYER: Set<Game> = setOf(Game.CONCERT, Game.SET_LIST)
 
     /** True when [game]'s stage should count its own time on screen as practice. */
-    fun counts(game: Game?): Boolean = game != null && game !in RUN_THE_PLAYER
+    fun counts(game: Game?): Boolean = game != null && game !in RUN_THE_PLAYER && game !is Game.CookSession   // packs: cooking is not piano practice
 
     /** How often a stage writes the time so far (the goal is checked when a step or a lesson ends), as the player does. */
     const val FLUSH_MS = 15_000L

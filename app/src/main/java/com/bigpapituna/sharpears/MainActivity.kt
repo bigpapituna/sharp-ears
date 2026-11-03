@@ -477,6 +477,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Packs (cooking): the recipes are read from assets/cooking on first use.
+        com.bigpapituna.sharpears.engine.cooking.Recipes.read = { name -> assets.open("cooking/$name").bufferedReader().use { it.readText() } }
         // Debug routes (security review 2026-10-22, finding 1): this launch's extras act only when DebugRoutes allows them
         // (a keyed build wants `--es dk <key>`); any other launch loses them here, before anything reads them.
         // 2.14 (persona walk, Theo: "profiles: switched to owner" at "One more"): a launch's extras act once. The activity's intent
@@ -904,6 +906,10 @@ class MainActivity : ComponentActivity() {
             route == "cheerpop" -> return setContent { com.bigpapituna.sharpears.ui.pup.CheerPopDebug(sampler, mic, voice, prefs) { finish() } }
             route == "brief" -> return setContent { com.bigpapituna.sharpears.ui.brief.BriefDemo(intent) { finish() } }
             route == "email" -> return setContent { com.bigpapituna.sharpears.ui.brief.email.EmailDemo(intent, profile) { finish() } }
+            // Packs (cooking): "What have you got?" on its own (ui/cooking/PantryPicker.kt); a tap only logs here.
+            route == "pantry" -> return setContent { com.bigpapituna.sharpears.ui.SharpEarsTheme { androidx.compose.material3.Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
+                com.bigpapituna.sharpears.ui.cooking.PantryPicker(com.bigpapituna.sharpears.engine.cooking.Recipes.all, onOpen = { Log.d(TAG, "cook: pantry opens ${it.id}") })
+            } } }
             route == "skin" -> return setContent { com.bigpapituna.sharpears.ui.skin.SkinDemo(intent, sampler, midi, mic, voice, prefs) { samplerReady.value } }
             routes && intent.getStringExtra("lesson") != null ->
                 com.bigpapituna.sharpears.engine.subject.Courses.lesson(intent.getStringExtra("lesson")!!)!!.let {

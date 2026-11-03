@@ -362,6 +362,8 @@ fun LessonScreen(
             else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle || s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessReach)
                 (if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle) com.bigpapituna.sharpears.engine.chess.ChessWords.puzzles(report.groups, report.wrongKeys, !last)
                 else com.bigpapituna.sharpears.engine.chess.ChessWords.reach(report.groups, report.wrongKeys, !last)).let { com.bigpapituna.sharpears.engine.Feedback(it, it) }
+            // Packs: a cooking session says its own finish (CookPace.finish); the bar shows the stars' words.
+            else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession) null
             else if (s.kind == StepKind.RAMP) com.bigpapituna.sharpears.engine.Feedback("Full speed. " + if (last) "Lesson done." else "On to the next step.",
                 "Full speed. " + if (last) "Lesson done." else "On to the next step.")
             else feedbackLine(report, perform = s.kind == StepKind.PERFORM, pass = s.exercise?.pass ?: 80, next = !last, flats = s.exercise?.flats == true)
@@ -553,7 +555,8 @@ fun LessonScreen(
             when {
                 finished -> onNext?.let { ChunkyButton(onClick = it) { Text("Next lesson") } } ?: ChunkyButton(onClick = onBack) { Text("Done") }
                 scenes != null && !scenes.last -> ChunkyButton(onClick = { scenes.go(scenes.index + 1) }) { Text("Next") }
-                last && step.exercise == null -> ChunkyButton(onClick = { complete() }) { Text("Finish") }
+                // 2.20: a subject's own last step (a puzzle, a cooking session) finishes the lesson itself, as an exercise does.
+                last && step.exercise == null && !hasSubjectStage(step) -> ChunkyButton(onClick = { complete() }) { Text("Finish") }
                 last -> {}                                            // an exercise as the last step finishes the lesson itself
                 else -> ChunkyButton(onClick = {
                     // 2.14: Next over a graded step not passed asks first ("Skip this one? It stays at one star.").

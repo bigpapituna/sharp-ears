@@ -22,9 +22,12 @@ object LessonStars {
     fun ofSkip(step: com.bigpapituna.sharpears.engine.Step): Int? =
         SKIPPED.takeIf { graded(step) }
 
-    /** A step that is judged (it has an exercise and is not a listen): the steps a skip costs a star and a replay goes to. */
+    /**
+     * A step that is judged (it has an exercise and is not a listen): the steps a skip costs a star and a replay goes to. 2.20: a
+     * subject's own step (a chess puzzle, a cooking session) carries a game and no exercise, and is judged too.
+     */
     fun graded(step: com.bigpapituna.sharpears.engine.Step): Boolean =
-        step.exercise != null && step.kind != com.bigpapituna.sharpears.engine.StepKind.LISTEN
+        (step.exercise != null || step.game != null) && step.kind != com.bigpapituna.sharpears.engine.StepKind.LISTEN
 
     /**
      * 2.14, "Try for 3 stars" and a stone's Replay: the index of the lesson's first graded step, so a replay skips the reading
