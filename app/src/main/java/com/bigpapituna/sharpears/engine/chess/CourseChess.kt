@@ -26,6 +26,9 @@ private fun read(vararg scenes: Scene) = Step(StepKind.READ, scenes.joinToString
 
 private fun reach(text: String, piece: String, from: String) = Step(StepKind.PLAY, text, null, game = Game.ChessReach(piece = piece, from = from))
 
+// 2.22.1 (QA-2.21 C-04): a puzzle belongs to one theme (Puzzles.lessonOf); steps of a theme take bands that do not meet
+// (`400 until 800`, then `800..1200`), and the five mate-in-one steps (castling, check, mate-1, mate-1b twice) split the mates by
+// rating, so no puzzle is in two steps' bands.
 private fun puzzles(text: String, theme: String, rating: IntRange, count: Int) =
     Step(StepKind.PLAY, text, null, game = Game.ChessPuzzle(theme = theme, rating = rating, count = count))
 
@@ -118,7 +121,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("The other special move is en passant, which is French for in passing.", pos("4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1", mv("d7d5"), mv("e5d6")), Mood.EXPLAIN),
                 scene("Say your pawn stands on the fifth rank, and an enemy pawn on the next file jumps two squares to land beside you. You may capture it as if it had moved just one square.", pos("4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1", show(tint = "e5"), mv("d7d5", "d7d5"), show("e5d6", "d5"), mv("e5d6")), Mood.POINT),
                 scene("You must do it right away. If you wait a move, the chance is gone.", pos("4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1", mv("d7d5"), show("e5d6", "d6"), mv("e5d6")), Mood.EXPLAIN)),
-            puzzles("A warm-up with all the pieces. Three checkmates in one move. $SLIP", "mateIn1", 400..600, 3))
+            puzzles("A warm-up with all the pieces. Three checkmates in one move. $SLIP", "mateIn1", 400 until 520, 3))
     )),
 
     CourseLevel("chess-mating", "Check and mate", "Giving check, escaping it, and ending the game.", listOf(
@@ -129,7 +132,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("You cannot block a check from a knight, because it jumps. Against a knight, you move the king or take the knight.", pos("4k3/8/3N4/8/8/8/8/4K3 b - - 0 1", show("d6e8", "e8"), mv("e8f8")), Mood.EXPLAIN),
                 scene("If two pieces give check at once, it is a double check. Only a king move helps then.", pos("4k3/8/8/8/4B3/8/8/4R1K1", mv("e4c6"), show("c6e8 e1e8", "e8"), mv("e8f7")), Mood.EXPLAIN),
                 scene("You may never make a move that leaves your own king in check, or puts him there.", pos("4k3/4r3/8/8/8/8/4B3/4K3", show(tint = "e2"), show("e7e1", "e2")), Mood.POINT)),
-            puzzles("These three all end in a check that has no answer. Find the move. $SLIP", "mateIn1", 400..500, 3)),
+            puzzles("These three all end in a check that has no answer. Find the move. $SLIP", "mateIn1", 520 until 600, 3)),
 
         lesson("mate-1", "Checkmate in one", "Check, with no way out.",
             read(
@@ -138,7 +141,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("If every answer is no, it is checkmate.", pos("4R1k1/5ppp/8/8/8/8/8/6K1 b - - 1 1", show("e8g8", "g8")), Mood.EXPLAIN),
                 scene("A common pattern: a queen next to the king, with a second piece protecting her. The king cannot take the queen, so he has nowhere to go.", pos("7k/Q7/6K1/8/8/8/8/8", mv("a7g7"), show(tint = "g6")), Mood.EXPLAIN),
                 scene("Another: two rooks on neighbouring ranks push the king to the edge, one rank at a time, until one gives mate on the last rank.", pos("8/8/8/8/4k3/8/R7/1R4K1", mv("b1b4"), mv("e4e5"), mv("a2a5"), mv("e5e6"), mv("b4b6"), mv("e6e7"), mv("a5a7"), mv("e7e8"), mv("b6b8"), ms = 900), Mood.EXPLAIN)),
-            puzzles("Five checkmates in one move. Look at every check you could give. $SLIP", "mateIn1", 400..700, 5)),
+            puzzles("Five checkmates in one move. Look at every check you could give. $SLIP", "mateIn1", 600 until 800, 5)),
 
         lesson("mate-1b", "Harder mates in one", "The checks that are easy to miss.",
             read(
@@ -147,8 +150,8 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Look for the smothered mate. Say the black king is on h8, a rook on g8 and pawns on g7 and h7. A white knight landing on f7 gives check, and his own pieces block every square.", pos("6rk/6pp/8/6N1/8/8/8/6K1", show(tint = "g8 g7 h7"), mv("g5f7")), Mood.POINT),
                 scene("Look for the queen with support. Say the black king is on h8 and a white bishop on b2 watches the long diagonal. A white queen landing on g7 is protected by the bishop, and it is mate.", pos("7k/6p1/8/8/8/8/1B6/6QK", show("b2g7", "g7"), mv("g1g7", "b2g7")), Mood.EXPLAIN),
                 scene("And watch for checks made by a piece uncovering another one. That comes up again soon.", pos("4k3/8/8/8/4N3/8/8/4R1K1", show(tint = "e4"), mv("e4c5", "e1e8")), Mood.EXPLAIN)),
-            puzzles("Five more mates in one, a little harder. $SLIP", "mateIn1", 700..1000, 5),
-            puzzles("One more set of five. Take your time over each one. $SLIP", "mateIn1", 700..1000, 5)),
+            puzzles("Five more mates in one, a little harder. $SLIP", "mateIn1", 800 until 900, 5),
+            puzzles("One more set of five. Take your time over each one. $SLIP", "mateIn1", 900..1100, 5)),
 
         lesson("mate-2", "Checkmate in two", "One forcing move, then mate whatever they do.",
             read(
@@ -157,7 +160,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is a simple one. Black has only a king, on e8. White has a rook on b2 and a rook on a1. White plays the rook from b2 to b7, which closes off the whole seventh rank.", pos("4k3/8/8/8/8/8/1R6/R5K1", show(tint = "e8 b2 a1"), mv("b2b7", tint = "a7 b7 c7 d7 e7 f7 g7 h7")), Mood.EXPLAIN),
                 scene("The black king can only shuffle along the back rank. Wherever he goes, the other rook comes to a8, and it is checkmate. This is called the ladder.", pos("4k3/1R6/8/8/8/8/8/R5K1 b - - 1 1", mv("e8f8"), mv("a1a8")), Mood.POINT),
                 scene("Sometimes the first move is quiet, with no check at all. It takes away the last escape square, and the threat of mate cannot be stopped.", pos("7k/8/5K2/8/8/8/8/R7", mv("f6g6", tint = "g7 h7"), mv("h8g8"), mv("a1a8")), Mood.EXPLAIN)),
-            puzzles("Four puzzles, mate in two. Think about their replies as well as your move. $SLIP", "mateIn2", 500..900, 4),
+            puzzles("Four puzzles, mate in two. Think about their replies as well as your move. $SLIP", "mateIn2", 500 until 900, 4),
             puzzles("Four more, a little tougher. $SLIP", "mateIn2", 900..1200, 4))
     )),
 
@@ -169,7 +172,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is an example. A white knight stands on d5. The black king is on g8 and the black queen on c8. The knight jumps to e7 and gives check while also attacking the queen.", pos("2q3k1/8/8/3N4/8/8/8/6K1", show(tint = "d5 g8 c8"), mv("d5e7"), show("e7g8 e7c8")), Mood.POINT),
                 scene("Black must answer the check, and the knight takes the queen next. Pawns, queens and even kings can fork too.", pos("2q3k1/4N3/8/8/8/8/8/6K1 b - - 1 1", mv("g8h8"), mv("e7c8")), Mood.EXPLAIN),
                 scene("To find forks, look at your opponent's king, queen and rooks. Are any of them on squares your knight could attack together?", pos("2q3k1/8/8/3N4/8/8/8/6K1", show(tint = "g8 c8"), show("d5e7", "e7")), Mood.THINK)),
-            puzzles("Five puzzles. Find the fork. $SLIP", "fork", 400..800, 5),
+            puzzles("Five puzzles. Find the fork. $SLIP", "fork", 400 until 800, 5),
             puzzles("Five more, harder to see. $SLIP", "fork", 800..1200, 5)),
 
         lesson("pin", "The pin", "A piece that cannot move without losing the piece behind it.",
@@ -179,7 +182,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is an example. A white rook stands on e1. A black knight sits on e5 and the black king on e8, with nothing else between them. The knight is pinned.", pos("4k3/8/8/4n3/8/8/8/4R1K1", show(tint = "e1 e5 e8"), show("e1e8", "e5")), Mood.EXPLAIN),
                 scene("Only bishops, rooks and queens can pin, because a pin needs a long line.", pos("4k3/8/8/8/8/8/8/R1BQK3", show(tint = "c1"), show(tint = "a1"), show(tint = "d1")), Mood.EXPLAIN),
                 scene("Once a piece is pinned, attack it again. Since it cannot run away, you often win it.", pos("4k3/8/8/4n3/8/8/3P4/4R1K1", show("e1e8", "e5"), mv("d2d4", "d4e5"), mv("e8d7"), mv("d4e5")), Mood.THINK)),
-            puzzles("Five puzzles. Find the pin, or use one. $SLIP", "pin", 400..800, 5),
+            puzzles("Five puzzles. Find the pin, or use one. $SLIP", "pin", 400 until 800, 5),
             puzzles("Five more. $SLIP", "pin", 800..1200, 5)),
 
         lesson("skewer", "The skewer", "A pin the other way round: the big piece must move first.",
@@ -189,7 +192,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is an example. A white bishop moves to b2 and gives check to a black king on f6. A black rook stands behind the king, on h8.", pos("7r/8/5k2/8/8/8/8/2B3K1", mv("c1b2"), show("b2f6 f6h8", "h8")), Mood.EXPLAIN),
                 scene("The king must step off the diagonal, and then the bishop takes the rook.", pos("7r/8/5k2/8/8/8/1B6/6K1 b - - 0 1", mv("f6g6"), mv("b2h8")), Mood.EXPLAIN),
                 scene("Skewers often come with a check, because a king has to move.", pos("8/8/8/8/q2k4/8/8/6KR", mv("h1h4", "h4a4"), mv("d4c5"), mv("h4a4")), Mood.THINK)),
-            puzzles("Five puzzles. Find the skewer. $SLIP", "skewer", 400..800, 5),
+            puzzles("Five puzzles. Find the skewer. $SLIP", "skewer", 400 until 800, 5),
             puzzles("Five more. $SLIP", "skewer", 800..1200, 5)),
 
         lesson("discovered", "Discovered attack", "Move one piece and let the one behind it attack.",
@@ -199,7 +202,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is an example. A white rook is on e1, and a white bishop stands in front of it on e4. The black queen is on e8, the black king on g8.", pos("4q1k1/8/8/8/4B3/8/8/4R1K1", show(tint = "e1 e4 e8 g8"), show("e1e4")), Mood.EXPLAIN),
                 scene("The bishop jumps to d5. It gives check along the diagonal, and it opens the e-file so the rook attacks the queen.", pos("4q1k1/8/8/8/4B3/8/8/4R1K1", mv("e4d5"), show("d5g8 e1e8", "g8 e8")), Mood.POINT),
                 scene("Black must answer the check, and White wins the queen, giving up a bishop at most.", pos("4q1k1/8/8/3B4/8/8/8/4R1K1 b - - 1 1", mv("g8h8"), mv("e1e8")), Mood.EXPLAIN)),
-            puzzles("Five puzzles. Find the discovered attack. $SLIP", "discoveredAttack", 400..800, 5),
+            puzzles("Five puzzles. Find the discovered attack. $SLIP", "discoveredAttack", 400 until 800, 5),
             puzzles("Five more. $SLIP", "discoveredAttack", 800..1200, 5)),
 
         lesson("back-rank", "Back rank mate", "The king trapped behind his own pawns.",
@@ -209,7 +212,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is an example. Black has a king on g8 and pawns on f7, g7 and h7, and no piece on the back rank. A white rook comes from e1 to e8. It is checkmate.", pos("6k1/5ppp/8/8/8/8/5PPP/4R1K1", show(tint = "g8 f7 g7 h7"), mv("e1e8")), Mood.EXPLAIN),
                 scene("Guard against it by giving your own king air. Move one pawn a step, so he has a square to escape to.", pos("4r1k1/5ppp/8/8/8/8/5PPP/6K1", mv("h2h3", tint = "h2"), mv("e8e1"), mv("g1h2")), Mood.EXPLAIN),
                 scene("In a puzzle, ask whether the enemy back rank is guarded. If no rook or queen defends it, the mate may be on.", pos("3r2k1/5ppp/8/8/8/8/5PPP/4R1K1", show("e1e8"), show("d8e8", "e8")), Mood.THINK)),
-            puzzles("Five puzzles. Find the back rank mate. $SLIP", "backRankMate", 400..800, 5),
+            puzzles("Five puzzles. Find the back rank mate. $SLIP", "backRankMate", 400 until 800, 5),
             puzzles("Five more. $SLIP", "backRankMate", 800..1200, 5)),
 
         lesson("hanging", "Hanging pieces", "Attacked and not defended: take it, or save yours.",
@@ -219,7 +222,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Every move, ask two questions. Is anything of theirs hanging? Is anything of mine?", pos("4k3/8/4b3/8/8/1N6/8/4R1K1", show("e1e6", "e6"), show("e6b3", "b3")), Mood.THINK),
                 scene("Check what the last move changed too. It may have left a piece hanging, or opened a line to one.", pos("4kn2/8/4b3/8/8/8/8/4R1K1 b - - 0 1", show("f8e6", "e6"), mv("f8g6"), show("e1e6", "e6")), Mood.EXPLAIN),
                 scene("Most games at this level are decided by pieces left hanging. Spotting them is the best habit you can learn.", pos("4k3/8/4b3/8/8/8/8/4R1K1", show(tint = "e6"), mv("e1e6")), Mood.CHEER)),
-            puzzles("Five puzzles. Find the piece that is hanging. $SLIP", "hangingPiece", 400..800, 5),
+            puzzles("Five puzzles. Find the piece that is hanging. $SLIP", "hangingPiece", 400 until 800, 5),
             puzzles("Five more. $SLIP", "hangingPiece", 800..1200, 5))
     )),
 
@@ -232,7 +235,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Rule three: castle early. It tucks the king away and brings a rook into play, usually by the fourth or fifth move.", pos("r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", mv("e1g1"), show(tint = "g1 f2 g2 h2")), Mood.EXPLAIN),
                 scene("A game that follows all three: pawn to e4, pawn to e5, then knight to f3, knight to c6, bishop to c4, bishop to c5, and White castles.", pos(START, mv("e2e4"), mv("e7e5"), mv("g1f3"), mv("b8c6"), mv("f1c4"), mv("f8c5"), mv("e1g1"), ms = 1000), Mood.POINT),
                 scene("Do not worry that your opponent will do something else. The three rules still tell you what to want.", pos(START, mv("e2e4"), mv("c7c5"), mv("g1f3"), mv("d7d6"), mv("f1c4")), Mood.EXPLAIN)),
-            puzzles("Five puzzles from the opening. $SLIP", "opening", 400..800, 5),
+            puzzles("Five puzzles from the opening. $SLIP", "opening", 400 until 800, 5),
             puzzles("Five more, with a trap or two. $SLIP", "opening", 800..1100, 5)),
 
         lesson("endgame", "King and queen against king", "The first ending to learn, and how not to stalemate.",
@@ -243,7 +246,7 @@ val COURSE_CHESS: List<CourseLevel> = listOf(
                 scene("Here is the final picture. The black king is on e8, the white king on e6, and the white queen comes from a1 to a8. It is checkmate.", pos("4k3/8/4K3/8/8/8/8/Q7", show(tint = "e8 e6"), mv("a1a8")), Mood.POINT),
                 scene("Be careful about stalemate. If the player to move has no legal move but is not in check, the game is a draw.", pos("7k/5Q2/8/8/8/8/8/K7 b - - 0 1", show(tint = "h8"), show(tint = "g8 g7 h7")), Mood.THINK),
                 scene("Here is an example. The black king is on h8, and the white queen goes to f7, with the white king far away. Black has no move and is not in check, so it is a draw. Give the king a free square instead, or give check.", pos("7k/8/8/8/8/8/8/K4Q2", mv("f1f7"), show(tint = "h8 g8 g7 h7")), Mood.EXPLAIN)),
-            puzzles("Five puzzles from the endgame. $SLIP", "endgame", 400..800, 5),
+            puzzles("Five puzzles from the endgame. $SLIP", "endgame", 400 until 800, 5),
             puzzles("Five more. Mind the stalemate. $SLIP", "endgame", 800..1100, 5))
     )),
 )

@@ -33,17 +33,41 @@ object Puzzles {
         Puzzle(m["id"] as String, m["fen"] as String, (m["moves"] as List<*>).map { it as String },
             (m["rating"] as Number).toInt(), (m["themes"] as List<*>).map { it as String })
     }
+
+    /**
+     * 2.22.1 (QA-2.21 C-04): the course's themes, the most particular first. Lichess tags a puzzle with several (a fork that
+     * mates, an opening trap that is a mate in one), and every step used to deal each puzzle with its tag, so the castling and
+     * check steps dealt the mate-in-one lesson's puzzles again. A puzzle now belongs to the first of these it has and only that
+     * theme's steps deal it; the mate lessons get the mates no tactic claims. Steps of one theme split it by rating
+     * (CourseChess), so no two steps share a puzzle in their bands (PuzzlesTest).
+     */
+    val LESSONS = listOf("backRankMate", "endgame", "fork", "pin", "skewer", "discoveredAttack", "hangingPiece", "opening", "mateIn2", "mateIn1")
+
+    /**
+     * 2.22.1 (QA-2.21 C-03): an "endgame" puzzle has this many pieces or fewer. Lichess tags middlegame-sized mates "endgame"
+     * too (75% of the old bands had 12 or more pieces); with ten or fewer they are rook endings, minor-piece endings and pawns
+     * running to queen. The bundle has no king and queen against king at all.
+     * `// ponytail: real endings, not K+Q v K; those need new puzzles (scripts/pick_puzzles.py), the owner's call.`
+     */
+    const val ENDING_PIECES = 10
+
+    /** The pieces on [p]'s board (the FEN's placement letters). */
+    fun pieces(p: Puzzle): Int = p.fen.substringBefore(' ').count { it.isLetter() }
+
+    /** The theme of [LESSONS] whose steps deal [p], or null when none does. */
+    fun lessonOf(p: Puzzle): String? = LESSONS.firstOrNull { it in p.themes && (it != "endgame" || pieces(p) <= ENDING_PIECES) }
 }
 
 /**
- * One step's puzzles: of [theme], rated in [band] first (shuffled by [seed]), then the theme's others nearest the band, so a
- * thin band never runs dry; a puzzle is never given twice in a step. Null when the theme has none left.
+ * One step's puzzles: of [theme] (those that belong to it, [Puzzles.lessonOf]), rated in [band] first (shuffled by [seed]),
+ * then the theme's others nearest the band, so a thin band never runs dry; a puzzle is never given twice in a step. Null when
+ * the theme has none left.
  */
 class PuzzlePicker(all: List<Puzzle>, theme: String, band: IntRange, seed: Long) {
     private val pool: ArrayDeque<Puzzle>
 
     init {
-        val mine = all.filter { theme in it.themes }
+        val mine = all.filter { Puzzles.lessonOf(it) == theme }
         val inBand = mine.filter { it.rating in band }.shuffled(java.util.Random(seed))
         val near = (mine - inBand.toSet()).sortedBy { if (it.rating < band.first) band.first - it.rating else it.rating - band.last }
         pool = ArrayDeque(inBand + near)
