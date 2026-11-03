@@ -26,11 +26,11 @@ object Shapes {
         s("Em", "0 4 3 2"), s("A", "2 1 0 0"), s("Dm", "2 2 1 0"), s("E7", "1 2 0 2"), s("C7", "0 0 0 1"),
     )
 
-    /** E A D G B E. F is the easy one (the top four strings, no barre). */
+    /** E A D G B E. F is the easy one (the top four strings, no barre). 2.20 merge: the course's two power chords, E5 and A5. */
     val GUITAR = listOf(
         s("Em", "0 2 2 0 0 0"), s("Am", "x 0 2 2 1 0"), s("E", "0 2 2 1 0 0"), s("A", "x 0 2 2 2 0"), s("D", "x x 0 2 3 2"),
         s("G", "3 2 0 0 0 3"), s("C", "x 3 2 0 1 0"), s("Dm", "x x 0 2 3 1"), s("F", "x x 3 2 1 1"), s("B7", "x 2 1 2 0 2"),
-        s("D7", "x x 0 2 1 2"), s("A7", "x 0 2 0 2 0"), s("E7", "0 2 0 1 0 0"),
+        s("D7", "x x 0 2 1 2"), s("A7", "x 0 2 0 2 0"), s("E7", "0 2 0 1 0 0"), s("E5", "0 2 2 x x x"), s("A5", "x 0 2 2 x x"),
     )
 
     fun of(inst: Instrument): List<Shape> = when (inst) { Instrument.UKULELE -> UKULELE; Instrument.GUITAR -> GUITAR }

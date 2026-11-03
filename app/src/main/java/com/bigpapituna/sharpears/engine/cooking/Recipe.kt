@@ -28,7 +28,8 @@ object Recipes {
 
     /** The bundled recipes, read once. */
     val all: List<Recipe> by lazy {
-        val r = checkNotNull(read) { "Recipes.read is not bound (MainActivity binds the assets)" }
+        // Unbound only in a JVM test (MainActivity binds the app's assets at launch): the tests run in app/, beside the files.
+        val r = read ?: { f -> java.io.File("src/main/assets/cooking/$f").readText() }
         BUNDLED.map { id -> "$id.json".let { f -> parse(f, r(f)) } }
     }
 

@@ -38,7 +38,7 @@ class StringsTest {
     @Test fun theShapes() {
         val uke = Instrument.UKULELE
         assertEquals(listOf("C", "G", "Am", "F", "D7", "G7", "Em", "A", "Dm", "E7", "C7"), Shapes.UKULELE.map { it.name })
-        assertEquals(listOf("Em", "Am", "E", "A", "D", "G", "C", "Dm", "F", "B7", "D7", "A7", "E7"), Shapes.GUITAR.map { it.name })
+        assertEquals(listOf("Em", "Am", "E", "A", "D", "G", "C", "Dm", "F", "B7", "D7", "A7", "E7", "E5", "A5"), Shapes.GUITAR.map { it.name })
         // The plan's example: "C4+E4+G4+C5" on the ukulele is C, 0003; G sounds G4 twice and is matched by its three notes.
         assertEquals("C", Shapes.match(uke, setOf(60, 64, 67, 72))?.name)
         assertEquals("G", Shapes.match(uke, parseTokens("D4+G4+B4:2").single().keys.toSet())?.name)
