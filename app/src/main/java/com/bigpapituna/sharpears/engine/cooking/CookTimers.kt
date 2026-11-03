@@ -3,15 +3,22 @@ package com.bigpapituna.sharpears.engine.cooking
 /**
  * 2.21: one of the session's kitchen timers. A step with a timer starts one when it opens; it keeps running after Next, so
  * the onions can soften while the garlic is minced. [said]: its "Time's up" has been spoken; [cleared]: off the bar (tapped
- * after it ended, or its step left after it ended).
+ * after it ended, or its step left after it ended). 2.22.1 (review R-01): Serializable, so the session's saved state carries the
+ * running timers through a recreate or a process death ([endsAt] is elapsedRealtime, which keeps counting).
  */
-data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false)
+data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false) : java.io.Serializable
 
 /** The timers' bookkeeping, Android-free (CookTimersTest): every function takes the list and gives the new one. */
 object CookTimers {
-    /** [step]'s timer started at [now] for [seconds]: once per step, so going back to it never starts it again. */
-    fun start(timers: List<KitchenTimer>, step: Int, seconds: Int, name: String?, now: Long): List<KitchenTimer> =
-        if (seconds <= 0 || timers.any { it.step == step }) timers else timers + KitchenTimer(step, name, now + seconds * 1000L)
+    /**
+     * [step]'s timer started at [now] for [seconds]: once per step, so going back to it never starts it again. 2.22.1 (QA K-04): a
+     * [name] already on the bar gets its step's number ("steaks, step 6"), so no two pills or "Time's up" lines read the same.
+     */
+    fun start(timers: List<KitchenTimer>, step: Int, seconds: Int, name: String?, now: Long): List<KitchenTimer> {
+        if (seconds <= 0 || timers.any { it.step == step }) return timers
+        val unique = name?.let { n -> if (timers.any { !it.cleared && it.name == n }) "$n, step ${step + 1}" else n }
+        return timers + KitchenTimer(step, unique, now + seconds * 1000L)
+    }
 
     /** The timers that have ended at [now] and not been announced yet, soonest first. */
     fun due(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { !it.said && now >= it.endsAt }.sortedBy { it.endsAt }
@@ -36,10 +43,14 @@ object CookTimers {
 
     private val STOP = setOf("and", "with", "in", "into", "on", "over", "to", "for", "until", "from", "of", "is", "are", "has", "as", "out",
         "alone", "down", "up", "under", "then", "without", "away", "one", "two", "a", "an", "rest", "sit", "cool", "covered", "steam", "dry",
-        "simmer", "cook", "back", "off", "at", "by", "about", "now")
-    /** Things a pan holds or sits on, not the food: never a timer's name. */
+        "simmer", "cook", "back", "off", "at", "by", "about", "now", "stand")
+    /**
+     * Things a pan holds or sits on, not the food: never a timer's name. 2.22.1 (QA K-04): nor a heat's setting or a part of the
+     * food ("the lowest setting", "until the skin is crisp", "the whites are set").
+     */
     private val NOT_FOOD = setOf("heat", "lid", "pan", "pot", "edges", "top", "fridge", "counter", "plate", "oven", "grill", "boil", "water",
-        "timer", "spoon", "knife", "board", "bowl", "tray", "side", "skillet", "wok")
+        "timer", "spoon", "knife", "board", "bowl", "tray", "side", "skillet", "wok",
+        "lowest", "low", "medium", "high", "setting", "skin", "flesh", "juices", "liquid", "white", "whites", "yolk", "yolks", "grains", "way")
 
     /**
      * The food a timed step is about, from its words: the first "the <food>" ("Add the onion and carrot" is "onion", "Stir

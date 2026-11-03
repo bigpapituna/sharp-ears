@@ -45,9 +45,34 @@ class CookTimersTest {
         assertEquals("steak", CookTimers.shortName("Take the steak out of the fridge and let it sit on the counter for twenty minutes."))
         assertNull(CookTimers.shortName("Turn the heat to low and simmer, partly covered, for forty minutes, stirring now and then."))
         assertNull(CookTimers.shortName("Simmer uncovered for ninety minutes."))
+        // 2.22.1 (QA K-04): a heat's setting or a part of the food is not the food.
+        assertNull(CookTimers.shortName("Cover the pot, turn the heat to the lowest setting, and cook for twelve minutes."))
+        assertNull(CookTimers.shortName("Cook without moving for four minutes, until the skin is crisp and the flesh is opaque most of the way up."))
+        assertEquals("mug", CookTimers.shortName("Let the mug stand for one minute."))
         // Every bundled timer gets a name or its step's number, never an empty or long one.
         for (r in Recipes.all) for (s in r.steps.filter { it.timer }) CookTimers.shortName(s.text)?.let { n ->
             assertTrue("${r.id}: \"$n\" from \"${s.text}\"", n.isNotBlank() && n.split(' ').size <= 3 && n.all { it.isLetter() || it == ' ' || it == '-' })
         }
+    }
+
+    /** 2.22.1 (review R-01): the running timers go into the session's saved state (a Bundle) and come back the same. */
+    @Test fun theTimersSurviveTheSavedState() {
+        var t = CookTimers.start(emptyList(), 4, 360, "onion", now = 1_000)
+        t = CookTimers.said(CookTimers.start(t, 6, 60, null, now = 2_000), listOf(KitchenTimer(6, null, 0)))
+        val bytes = java.io.ByteArrayOutputStream().also { java.io.ObjectOutputStream(it).use { o -> o.writeObject(ArrayList(t)) } }.toByteArray()
+        @Suppress("UNCHECKED_CAST")
+        val back = java.io.ObjectInputStream(bytes.inputStream()).use { it.readObject() } as List<KitchenTimer>
+        assertEquals(t, back)
+    }
+
+    /** 2.22.1 (QA K-04): the steak's three timers read "Steaks" three times; a name already on the bar gets its step. */
+    @Test fun twoTimersOnTheBarNeverShareAName() {
+        var t = CookTimers.start(emptyList(), 4, 180, "steaks", now = 0)
+        t = CookTimers.start(t, 5, 180, "steaks", now = 1_000)
+        assertEquals(listOf("Steaks", "Steaks, step 6"), t.map(CookTimers::label))
+        assertEquals("Time's up: the steaks, step 6.", CookTimers.line(t[1]))
+        // Once the first is off the bar, the name is free again.
+        t = CookTimers.start(CookTimers.clear(t, 4, 200_000).filter { it.step != 5 }, 6, 60, "steaks", now = 200_000)
+        assertEquals("Steaks", CookTimers.label(t.last()))
     }
 }

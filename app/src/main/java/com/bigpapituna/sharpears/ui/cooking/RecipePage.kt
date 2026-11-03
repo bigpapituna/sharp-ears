@@ -79,7 +79,8 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     val skills = remember(r.id) { Kitchen.skillsOf(r) }
     val learn = skills.firstOrNull { !done(COOK_PREFIX + it.recipeId) }
     // The coach as a dinner companion: a line from his bag each time a dish's page opens (grown-ups only, as cooking is).
-    val coach = remember(r.id) { if (r.skill) null else PaceBag.DINNER_START.next() }
+    // 2.22.1 (QA K-09): a dinner's page only ("Tonight's dinner, made by you" read on a bean salad).
+    val coach = remember(r.id) { if (r.category != "dinner") null else PaceBag.DINNER_START.next() }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp,
         containerColor = c.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),

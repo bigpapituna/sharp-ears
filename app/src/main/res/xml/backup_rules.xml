@@ -22,4 +22,9 @@
     <exclude domain="file" path="kokoro" />
     <!-- 2.20: downloaded voice packs (about 60 MB each), downloaded again when wanted -->
     <exclude domain="file" path="coach" />
+    <!-- 2.22.1 (review R-02): the plates' photos (camera JPEGs, often 3 to 6 MB each, data/KitchenStore.kt) and the media host's
+         mirror (ui/cooking/Media.kt, fetched again when wanted): a few plates put the backup over 25 MB. The Cookbook itself
+         (the "kitchen" preference file) still backs up; a restored entry shows the dish's own photo. -->
+    <exclude domain="file" path="cookbook" />
+    <exclude domain="file" path="media" />
 </full-backup-content>

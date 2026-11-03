@@ -39,6 +39,10 @@ class KitchenTest {
             s.forEach { assertTrue(it.recipeId, Recipes.of(it.recipeId).skill) }
         }
         assertEquals(emptyList<SkillChip>(), Kitchen.skillsOf(Recipes.of("searing")))
+        // 2.22.1 (QA K-06): the risotto pours in a bought stock; the Stock skill is making one.
+        assertTrue("stock" !in skills("parmesan-risotto"))
+        assertEquals(listOf("stock"), Kitchen.skillsOf(Recipes.of("searing").copy(id = "x", skill = false,
+            steps = listOf(CookStep("Put the bones in a large pot.", 60)))).map { it.recipeId })
     }
 
     @Test fun difficultyAndTime() {
@@ -55,7 +59,8 @@ class KitchenTest {
     }
 
     @Test fun servingsScaleTheLeadingNumberOnly() {
-        assertEquals("600 g ripe tomatoes, or one tin of tomatoes", Servings.scale("400 g ripe tomatoes, or one tin of tomatoes", 2, 3))
+        // 2.22.1 (QA K-05): the second amount scales with the first.
+        assertEquals("600 g ripe tomatoes, or 1 1/2 tins of tomatoes", Servings.scale("400 g ripe tomatoes, or one tin of tomatoes", 2, 3))
         assertEquals("4 1/2 cloves garlic", Servings.scale("3 cloves garlic", 2, 3))
         assertEquals("2 onions", Servings.scale("1 onion", 2, 4))
         assertEquals("1/2 cup white rice", Servings.scale("1 cup white rice", 2, 1))
@@ -69,7 +74,7 @@ class KitchenTest {
         assertEquals("salt", Servings.scale("salt", 2, 1))
         assertEquals("200g pasta", Servings.scale("200g pasta", 2, 4))
         assertEquals("1 lemon", Servings.scale("1 lemon", 2, 2))
-        assertEquals("1/4 teaspoon cumin", Servings.scale("1 teaspoon cumin", 12, 1))
+        assertEquals("1/8 teaspoon cumin", Servings.scale("1 teaspoon cumin", 12, 1))
         assertEquals("15 g Parmesan cheese", Servings.scale("30 g Parmesan cheese", 2, 1))
     }
 
@@ -80,7 +85,7 @@ class KitchenTest {
             listOf("2 onions", "Salt", "400 g tin of tomatoes", "a handful of parsley"),
         ))
         assertEquals(listOf("4 onions", "5 cloves garlic", "salt", "3 tablespoons olive oil", "a handful of basil", "salt and pepper",
-            "800 g tin of tomatoes", "a handful of parsley"), list)
+            "2 tins (400 g) of tomatoes", "a handful of parsley"), list)
         // One dish's list stays as it is.
         val one = Recipes.of("shakshuka").ingredients
         assertEquals(one, Servings.groceries(listOf(one)))
@@ -89,5 +94,40 @@ class KitchenTest {
         val week = Servings.groceries(five)
         assertTrue(week.size < five.sumOf { it.size })
         assertEquals(week.size, week.map { it.lowercase() }.toSet().size)
+    }
+
+    /** 2.22.1 (QA K-05): the Trending and bundled lines the QA port found wrong at 1, 3 and 8 servings. */
+    @Test fun servingsScaleWrittenAmountsSecondAmountsAndTheNoun() {
+        // A written amount leads: the risotto's wine scaled with its rice and stock.
+        assertEquals("1 cup of dry white wine", Servings.scale("half a cup of dry white wine", 2, 4))
+        assertEquals("2 tins of tomatoes", Servings.scale("one tin of tomatoes", 2, 4))
+        // The second amount, unless it is per piece or a size.
+        assertEquals("12 large yellow onions, about 2800 g", Servings.scale("3 large yellow onions, about 700 g", 2, 8))
+        assertEquals("800 g cucumbers, about 8 mini cucumbers or 2 large ones", Servings.scale("400 g cucumbers, about 4 mini cucumbers or 1 large one", 2, 4))
+        assertEquals("50 g vanilla protein powder, about 2 scoops", Servings.scale("25 g vanilla protein powder, about one scoop", 2, 4))
+        assertEquals("1/2 teaspoon chili flakes, or 1/4 teaspoon for milder", Servings.scale("1 teaspoon chili flakes, or half a teaspoon for milder", 2, 1))
+        assertEquals("1 skin-on salmon fillet, about 150 g each", Servings.scale("2 skin-on salmon fillets, about 150 g each", 2, 1))
+        // The counted word is the noun, after its adjectives.
+        assertEquals("1 skin-on fish fillet, salmon or trout", Servings.scale("2 skin-on fish fillets, salmon or trout", 2, 1))
+        assertEquals("2 small red onions", Servings.scale("1 small red onion", 4, 8))
+        assertEquals("1 medium sweet potato, about 250 g each", Servings.scale("2 medium sweet potatoes, about 250 g each", 2, 1))
+        assertEquals("4 small cloves garlic", Servings.scale("1 small clove garlic", 2, 8))
+        assertEquals("1 spring onion", Servings.scale("2 spring onions", 2, 1))
+        assertEquals("a weight leaves its noun alone", "1/2 kg potatoes", Servings.scale("1 kg potatoes", 2, 1))
+        assertEquals("1/8 teaspoon salt", Servings.scale("1/4 teaspoon salt", 2, 1))
+        // A dish's own list, merged with itself, is the dish's list doubled, its second amounts too.
+        assertEquals(listOf("800 g ripe tomatoes, or 2 tins of tomatoes"),
+            Servings.groceries(listOf(listOf("400 g ripe tomatoes, or one tin of tomatoes"), listOf("400 g ripe tomatoes, or one tin of tomatoes"))))
+    }
+
+    /** 2.22.1 (QA K-09, review R-13): Plan my week offers dinners only, and keeps a Trending dinner the feed has not read yet. */
+    @Test fun planMyWeekIsDinnersAndKeepsWhatIsStillLoading() {
+        val snack = Recipes.of("shakshuka").copy(id = "dip", category = "snack")
+        assertEquals(listOf("shakshuka"), Kitchen.dinners(listOf(Recipes.of("shakshuka"), snack, Recipes.of("searing"))).map { it.id })
+        val saved = listOf("shakshuka", "ginger-broth-salmon-rice", "gone")
+        assertEquals("the feed not in yet: all kept", saved, Kitchen.planKept(saved, setOf("shakshuka"), null))
+        assertEquals("the feed in, its recipe still loading", listOf("shakshuka", "ginger-broth-salmon-rice"),
+            Kitchen.planKept(saved, setOf("shakshuka"), setOf("ginger-broth-salmon-rice")))
+        assertEquals(listOf("shakshuka", "ginger-broth-salmon-rice"), Kitchen.planKept(saved, setOf("shakshuka", "ginger-broth-salmon-rice"), emptySet()))
     }
 }

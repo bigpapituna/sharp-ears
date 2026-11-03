@@ -37,7 +37,8 @@ object Kitchen {
         SkillChip("pan-sauce", "Pan sauce") to listOf("browned bits", "deglaze", "pan sauce"),
         SkillChip("eggs-three-ways", "Eggs") to listOf("egg"),
         SkillChip("rice", "Rice") to listOf("rice"),
-        SkillChip("stock", "Stock") to listOf("stock"),
+        // 2.22.1 (QA K-06): making stock (bones, a carcass, skimming), not pouring in a bought one ("warm vegetable stock").
+        SkillChip("stock", "Stock") to listOf("bones", "carcass", "skim the", "skim off"),
         SkillChip("vinaigrette", "Dressing") to listOf("vinaigrette", "dressing", "dress the"),
         SkillChip("knife-cuts", "Knife work") to listOf("dice", "mince", "chop", "slice", "julienne", "halve"),
         SkillChip("pan-heat", "Pan heat") to listOf("shimmer", "heat the oil", "heat the olive oil", "heavy pan"),
@@ -74,31 +75,60 @@ object Kitchen {
         return if (wait == 0 || wait >= r.minutes) t(r.minutes) else "${t(r.minutes - wait)} + ${t(wait)} wait"
     }
 
+    /** 2.22.1 (QA K-09): what Plan my week offers: the dinners, not a Trending snack, side, dessert or drink. */
+    fun dinners(recipes: List<Recipe>): List<Recipe> = recipes.filter { !it.skill && it.category == "dinner" }
+
+    /**
+     * 2.22.1 (review R-13): the saved plan as Plan my week opens: each dish it [offered], and each one the Trending feed names
+     * but has not read yet ([loading]; null while the feed itself is not in), so opening the sheet early and saving keeps the
+     * Trending dinners. A dish that left the feed goes.
+     */
+    fun planKept(saved: List<String>, offered: Set<String>, loading: Set<String>?): List<String> =
+        saved.filter { it in offered || loading == null || it in loading }
+
     /** A category as a card's label ("Dessert"). */
     fun categoryLabel(category: String): String = category.replaceFirstChar(Char::uppercase)
 }
 
 /**
  * Servings: the recipe page scales each ingredient line that starts with a number ("400 g tomatoes", "1 1/2 cups rice",
- * "3/4 teaspoon salt"); every other line ("salt", "a handful of basil") stays as written. Only the leading number changes,
- * so "2 beef steaks, about 250 g each" stays about 250 g each.
+ * "3/4 teaspoon salt"); every other line ("salt", "a handful of basil") stays as written. 2.22.1 (QA K-05, review R-08, R-09): a
+ * written amount leads too ("half a cup", "one tin"); a tin's size is not an amount ("400 g tin of tomatoes" for 4 is "2 tins
+ * (400 g) of tomatoes"); a second amount after a comma scales with the first ("or one tin", "about 700 g") unless it is per
+ * piece or a size ("about 250 g each and 3 cm thick"); the counted word is the noun, not the first word ("2 small red onions").
  */
+// ponytail: the steps' own text ("four biscuits") is never scaled; the list is the one place the servings change.
 object Servings {
-    private val LEAD = Regex("""^(\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)(?=\s|$)""")
-    /** Unit and item words that take an s past one (a scaled line says "2 cups", "3 onions"). */
+    private const val AMOUNT = """\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?|half an?|one|two|three|four"""
+    private val LEAD = Regex("""^($AMOUNT)(?=\s|$)""", RegexOption.IGNORE_CASE)
+    /** A line led by a tin's size: "400 g tin of tomatoes". */
+    private val TIN = Regex("""^(\d+(?:\.\d+)?\s*(?:g|ml))\s+(tin|can|jar)\b""")
+    /** A second amount in a line's tail: "or one tin", "about 700 g". */
+    private val ALSO = Regex("""\b(?:or|about)\s+($AMOUNT)(?=[\s,]|$)""", RegexOption.IGNORE_CASE)
+    /** A tail that says per piece or a size: its amounts never scale. */
+    private val PER_PIECE = Regex("""\b(each|thick)\b""")
+    private val WORDS = mapOf("half a" to 0.5, "half an" to 0.5, "one" to 1.0, "two" to 2.0, "three" to 3.0, "four" to 4.0)
+    /** Unit and item words that take an s past one (a scaled line says "2 cups", "3 onions", "2 glasses"). */
     private val COUNTED = setOf("cup", "tablespoon", "teaspoon", "clove", "onion", "lemon", "carrot", "egg", "fillet", "steak", "tin", "can",
-        "slice", "lime", "banana", "apple", "pear", "peach", "thigh", "breast", "shallot", "tortilla", "bun", "mug", "glass", "scoop")
+        "slice", "lime", "banana", "apple", "pear", "peach", "thigh", "breast", "shallot", "tortilla", "bun", "mug", "glass", "scoop",
+        "potato", "tomato", "cucumber", "stalk", "square", "pepper", "jar", "one")
 
-    /** [line] for [to] people instead of [from]; unchanged when it has no leading number, [from] is 0 or nothing changes. */
+    /** [line] for [to] people instead of [from]; unchanged when it has no leading amount, [from] is 0 or nothing changes. */
     fun scale(line: String, from: Int, to: Int): String {
         if (from <= 0 || to == from) return line
-        val m = LEAD.find(line) ?: return line
+        val l = tins(line)
+        val m = LEAD.find(l) ?: return line
         val n = number(m.value) ?: return line
-        return withNumber(line.substring(m.range.last + 1), n * to / from)
+        val f = to.toDouble() / from
+        return amounts(l.substring(m.range.last + 1), n * f, f)
     }
 
-    /** The leading quantity of [s] as a number ("1 1/2" is 1.5), or null. */
+    /** A line led by a tin's size as one tin of that size ("400 g tin of tomatoes" is "1 tin (400 g) of tomatoes"); else [line]. */
+    private fun tins(line: String): String = TIN.find(line)?.let { m -> "1 ${m.groupValues[2]} (${m.groupValues[1]})" + line.substring(m.range.last + 1) } ?: line
+
+    /** The leading quantity of [s] as a number ("1 1/2" is 1.5, "half a" 0.5), or null. */
     fun number(s: String): Double? {
+        WORDS[s.trim().lowercase()]?.let { return it }
         val parts = s.trim().split(Regex("\\s+"))
         return parts.sumOf { p ->
             if ('/' in p) p.split('/').let { (a, b) -> (a.toDoubleOrNull() ?: return null) / (b.toDoubleOrNull()?.takeIf { it > 0 } ?: return null) }
@@ -106,40 +136,85 @@ object Servings {
         }
     }
 
-    /** [n] as a cook writes it: whole numbers from 10 up, otherwise to the quarter ("1 1/2", "3/4"); never 0. */
+    /** [n] as a cook writes it: whole numbers from 10 up, otherwise to the quarter ("1 1/2", "3/4"), an eighth below; never 0. */
     fun format(n: Double): String {
         if (n >= 10) return Math.round(n).toString()
+        if (n < 0.1875) return "1/8"
         val q = (Math.round(n * 4).toInt()).coerceAtLeast(1)
         val whole = q / 4
         val frac = when (q % 4) { 1 -> "1/4"; 2 -> "1/2"; 3 -> "3/4"; else -> null }
         return listOfNotNull(whole.takeIf { it > 0 }?.toString(), frac).joinToString(" ")
     }
 
-    /** [rest] (the line after its number) led by [n], its first word plural past one when it is a counted word ("2 cups"). */
+    /** [rest] (the line after its amount) led by [n], and the amounts in its tail (after a comma) times [f]. */
+    private fun amounts(rest: String, n: Double, f: Double): String {
+        val comma = rest.indexOf(',')
+        return if (comma < 0) withNumber(rest, n) else withNumber(rest.substring(0, comma), n) + also(rest.substring(comma), f)
+    }
+
+    /** [tail]'s "or <amount>" and "about <amount>" times [f], each with its counted word; as written when it is per piece. */
+    private fun also(tail: String, f: Double): String {
+        if (f == 1.0 || PER_PIECE.containsMatchIn(tail)) return tail
+        val found = ALSO.findAll(tail).toList()
+        if (found.isEmpty()) return tail
+        val out = StringBuilder()
+        var from = 0
+        found.forEachIndexed { i, m ->
+            val a = m.groups[1]!!.range
+            val end = found.getOrNull(i + 1)?.groups?.get(1)?.range?.first ?: tail.length
+            out.append(tail, from, a.first).append(withNumber(tail.substring(a.last + 1, end), number(m.groupValues[1])!! * f))
+            from = end
+        }
+        return out.toString()
+    }
+
+    private fun single(w: String): String = when {
+        w.endsWith("es") && w.dropLast(2) in COUNTED -> w.dropLast(2)
+        w.endsWith("s") && w.dropLast(1) in COUNTED -> w.dropLast(1)
+        else -> w
+    }
+    private fun plural(w: String): String = if (w != "one" && listOf("s", "sh", "ch", "x", "o").any { w.endsWith(it) }) w + "es" else w + "s"
+    /** Weights and volumes: "1 kg potatoes" stays potatoes. */
+    private val METRIC = setOf("g", "kg", "ml", "l", "litre", "litres", "oz", "lb", "cm")
+
+    /**
+     * [rest] (the line after its number) led by [n], its counted word plural past one: the first of its next three words that
+     * is one ("2 cups", "2 small red onions", "1 glass"), looked for before a comma, "of", "or" or "and".
+     */
     private fun withNumber(rest: String, n: Double): String {
         val text = format(n)
-        val w = Regex("""^\s+([a-z]+)""").find(rest) ?: return text + rest
-        val v = w.groupValues[1]
-        val single = if (v.endsWith("s") && v.dropLast(1) in COUNTED) v.dropLast(1) else v
-        if (single !in COUNTED) return text + rest
-        return text + rest.replaceRange(w.groups[1]!!.range, if (number(text)!! > 1.0) single + "s" else single)
+        val many = number(text)!! > 1.0
+        for ((i, t) in Regex("""\S+""").findAll(rest).withIndex()) {
+            if (i == 3) break
+            val word = Regex("""^[A-Za-z-]+""").find(t.value) ?: continue
+            val w = word.value.lowercase()
+            if (w == "of" || w == "or" || w == "and" || (i == 0 && w in METRIC)) break
+            val one = single(w)
+            if (one in COUNTED) {
+                val at = t.range.first + word.range.first
+                return text + rest.replaceRange(at, at + word.value.length, if (many) plural(one) else one)
+            }
+            if (t.value.endsWith(',')) break
+        }
+        return text + rest
     }
 
     /**
      * One shopping list for several dishes: lines that name the same thing are merged, their leading numbers added ("1 onion"
-     * and "2 onions" are "3 onions", "salt" twice is "salt" once); every other line stays as written, in the order first seen.
+     * and "2 onions" are "3 onions", "salt" twice is "salt" once, two "400 g tin of tomatoes" are "2 tins (400 g) of tomatoes");
+     * every other line stays as written, in the order first seen.
      */
     fun groceries(lists: List<List<String>>): List<String> {
-        val merged = LinkedHashMap<String, Pair<Double?, String>>()     // what the line names -> (sum, the rest as first written)
-        for (line in lists.flatten().map { it.trim() }.filter { it.isNotEmpty() }) {
+        data class Line(val sum: Double?, val first: Double?, val rest: String)
+        val merged = LinkedHashMap<String, Line>()     // what the line names -> the sum, the first amount, the rest as first written
+        for (line in lists.flatten().map { it.trim() }.filter { it.isNotEmpty() }.map(::tins)) {
             val m = LEAD.find(line)
             val n = m?.let { number(it.value) }
             val rest = if (n == null) line else line.substring(m.range.last + 1)
-            val key = (if (n == null) "" else "#") + rest.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-                .joinToString(" ") { w -> if (w.endsWith("s") && w.dropLast(1) in COUNTED) w.dropLast(1) else w }
+            val key = (if (n == null) "" else "#") + rest.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ") { single(it) }
             val had = merged[key]
-            merged[key] = if (had == null) n to rest else (had.first?.let { it + (n ?: 0.0) }) to had.second
+            merged[key] = if (had == null) Line(n, n, rest) else had.copy(sum = had.sum?.let { it + (n ?: 0.0) })
         }
-        return merged.values.map { (n, rest) -> if (n == null) rest else withNumber(rest, n) }
+        return merged.values.map { (sum, first, rest) -> if (sum == null || first == null) rest else amounts(rest, sum, sum / first) }
     }
 }

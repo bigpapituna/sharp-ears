@@ -20,6 +20,7 @@ import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.TrendingCache
 import com.bigpapituna.sharpears.engine.cooking.TrendingManifest
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -47,7 +48,10 @@ object MediaHost {
     /** Paths the host said it does not have (404): not asked again until the next start. */
     private val missing = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
-    /** [path] read from the media host, or null (no host, no network, not there): the caller shows what it has. */
+    /** 2.22.1 (review R-12): the most one fetch reads; a photo or a recipe is far under it, anything bigger is a mistake on the host. */
+    const val MAX_BYTES = 8 * 1024 * 1024
+
+    /** [path] read from the media host, or null (no host, no network, not there, over [MAX_BYTES]): the caller shows what it has. */
     fun fetch(path: String): ByteArray? {
         val base = BuildConfig.MEDIA_BASE_URL
         if (base.isEmpty() || !Recipes.safePath(path) || path in missing) return null
@@ -58,10 +62,23 @@ object MediaHost {
             try {
                 if (c.responseCode == HttpURLConnection.HTTP_NOT_FOUND) missing += path
                 if (c.responseCode != HttpURLConnection.HTTP_OK) error("HTTP ${c.responseCode}")
-                c.inputStream.use { it.readBytes() }
+                if (c.contentLengthLong > MAX_BYTES) error("${c.contentLengthLong} bytes, over $MAX_BYTES")
+                c.inputStream.use { capped(it) }
             } finally { c.disconnect() }
         }.onSuccess { Log.d(TAG, "media: fetched $path, ${it.size} bytes") }
             .onFailure { Log.d(TAG, "media: $path not fetched (${it.message})") }.getOrNull()
+    }
+
+    /** [input] read whole, or an error past [MAX_BYTES] (a body with no length said). */
+    private fun capped(input: java.io.InputStream): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) return out.toByteArray()
+            out.write(buf, 0, n)
+            if (out.size() > MAX_BYTES) error("over $MAX_BYTES bytes")
+        }
     }
 
     /** [path] as a file in the mirror: kept from before, else fetched now (off the main thread); null when neither. */
@@ -69,13 +86,20 @@ object MediaHost {
         val dir = root ?: return@withContext null
         val cache = TrendingCache(dir, ::fetch)
         val f = cache.file(path) ?: return@withContext null
+        // ponytail: two callers of one path (the prefetch and the step's own picture) may both download it, each into its own
+        // temporary file (review R-11); a per-path Mutex here if that waste ever shows.
         if (!f.isFile) fetch(path)?.let { cache.write(path, it) }
         f.takeIf { it.isFile }
     }
 }
 
-/** Pictures already decoded, by path: a shelf scrolled back and forth decodes each once. */
-private val decoded = LruCache<String, ImageBitmap>(48)
+/**
+ * Pictures already decoded, by path: a shelf scrolled back and forth decodes each once. 2.22.1 (review R-12): sized by the
+ * bitmaps' bytes (an eighth of the app's memory), not 48 of them whatever their size (a plate decodes to about 12 MB).
+ */
+private val decoded = object : LruCache<String, ImageBitmap>((Runtime.getRuntime().maxMemory() / 8).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()) {
+    override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
+}
 
 /** [f] decoded at most about [maxPx] on its long side, turned upright when a camera wrote its turn in the EXIF. */
 // The platform's ExifInterface reads a file's orientation correctly from Android 9, the app's minimum: no androidx library for it.
@@ -93,10 +117,15 @@ internal fun decodeFile(f: File, maxPx: Int): ImageBitmap? = runCatching {
     bmp.asImageBitmap()
 }.getOrNull()
 
-/** The picture at [path] on the media host, once it is here: null while it loads and when it cannot. */
+/**
+ * The picture at [path] on the media host, once it is here: null while it loads and when it cannot. 2.22.1 (review R-05): a new
+ * [path] starts from its own picture (produceState keeps one value across keys, so the old one stayed: "Take it again" showed
+ * and shared the first plate).
+ */
 @Composable
 fun rememberMedia(path: String?, maxPx: Int = 1280): ImageBitmap? {
     val img by produceState(path?.let { decoded.get(it) }, path) {
+        value = path?.let { decoded.get(it) }
         if (path == null || value != null) return@produceState
         value = MediaHost.file(path)?.let { f -> withContext(Dispatchers.IO) { decodeFile(f, maxPx) } }?.also { decoded.put(path, it) }
     }
@@ -107,6 +136,7 @@ fun rememberMedia(path: String?, maxPx: Int = 1280): ImageBitmap? {
 @Composable
 fun rememberPhoto(file: File?, maxPx: Int = 1280): ImageBitmap? {
     val img by produceState(file?.let { decoded.get(it.path) }, file?.path) {
+        value = file?.let { decoded.get(it.path) }      // review R-05, as rememberMedia
         if (file == null || value != null) return@produceState
         value = withContext(Dispatchers.IO) { if (file.isFile) decodeFile(file, maxPx) else null }?.also { decoded.put(file.path, it) }
     }
@@ -123,7 +153,8 @@ object TrendingFeed {
     /** Each entry's recipe once read, by id (a card without one yet is not shown). */
     val recipes = mutableStateMapOf<String, Recipe>()
     private var started = false
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    // 2.22.1 (review R-04): an IO error in the feed is logged, never the app's crash (it repeated on every Tonight open).
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.d(TAG, "trending: failed ($e)") })
 
     fun start() {
         val dir = MediaHost.root ?: return
@@ -131,13 +162,14 @@ object TrendingFeed {
         started = true
         val cache = TrendingCache(dir, MediaHost::fetch)
         scope.launch {
-            fun show(m: TrendingManifest?, why: String) {
+            fun show(m: TrendingManifest?, why: String, fresh: Boolean = false) {
                 manifest.value = m
                 Log.d(TAG, "trending: $why ${m?.week ?: "none"}, ${m?.entries?.size ?: 0} recipes")
-                m?.entries?.forEach { e -> cache.recipe(e)?.let { r -> Recipes.remote[r.id] = r; recipes[r.id] = r } ?: Log.d(TAG, "trending: ${e.id} has no recipe") }
+                m?.entries?.forEach { e -> cache.recipe(e, fresh)?.let { r -> Recipes.remote[r.id] = r; recipes[r.id] = r } ?: Log.d(TAG, "trending: ${e.id} has no recipe") }
             }
             cache.load()?.let { show(it, "kept") }
-            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let { if (it != manifest.value) show(it, "fetched") }
+            // 2.22.1 (QA U-1): once the host's manifest is here, each recipe is asked again, so one corrected under its id arrives.
+            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let { if (cache.fetched) show(it, "fetched", fresh = true) else if (it != manifest.value) show(it, "kept") }
         }
     }
 }
