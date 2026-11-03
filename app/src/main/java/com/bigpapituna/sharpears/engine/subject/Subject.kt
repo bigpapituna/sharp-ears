@@ -15,7 +15,6 @@ import com.bigpapituna.sharpears.engine.family.Profile
 import com.bigpapituna.sharpears.engine.nav.LearnTabs
 import com.bigpapituna.sharpears.engine.nav.LearnTabs.Tab.EAR
 import com.bigpapituna.sharpears.engine.nav.LearnTabs.Tab.ROAD
-import com.bigpapituna.sharpears.engine.nav.LearnTabs.Tab.THEORY
 import com.bigpapituna.sharpears.engine.strings.COURSE_GUITAR
 import com.bigpapituna.sharpears.engine.strings.COURSE_UKULELE
 
@@ -27,8 +26,10 @@ import com.bigpapituna.sharpears.engine.strings.COURSE_UKULELE
  */
 enum class Subject(val id: String, val title: String, val prefix: String, val tabs: List<LearnTabs.Tab>, val mic: Boolean) {
     PIANO("piano", "Piano", "", LearnTabs.PIANO, true),
-    UKULELE("uke", "Ukulele", "uke-", listOf(ROAD, THEORY, EAR), true),
-    GUITAR("guitar", "Guitar", "gtr-", listOf(ROAD, THEORY, EAR), true),
+    // 2.22.1 (QA S-02): no Theory on the strings: the theory course is the piano's (the keyboard, the black keys), not theirs.
+    // ponytail: hidden until the strings have a theory course of their own; Ear training is shared.
+    UKULELE("uke", "Ukulele", "uke-", listOf(ROAD, EAR), true),
+    GUITAR("guitar", "Guitar", "gtr-", listOf(ROAD, EAR), true),
     CHESS("chess", "Chess", "chess-", listOf(ROAD), false),
     // 2.21: cooking is three areas (Tonight, Skills, Cookbook), not one road.
     COOKING("cooking", "Cooking", "cook-", listOf(LearnTabs.Tab.TONIGHT, LearnTabs.Tab.SKILLS, LearnTabs.Tab.COOKBOOK), false);

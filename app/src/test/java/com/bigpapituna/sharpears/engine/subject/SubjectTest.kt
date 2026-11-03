@@ -35,7 +35,7 @@ class SubjectTest {
         assertEquals(listOf("", "uke-", "gtr-", "chess-", "cook-"), Subject.entries.map { it.prefix })
         assertEquals(listOf(true, true, true, false, false), Subject.entries.map { it.mic })
         assertEquals(LearnTabs.PIANO, PIANO.tabs)
-        assertEquals(listOf(Tab.ROAD, Tab.THEORY, Tab.EAR), UKULELE.tabs)
+        assertEquals(listOf(Tab.ROAD, Tab.EAR), UKULELE.tabs)
         assertEquals(listOf(Tab.ROAD), CHESS.tabs)
         assertEquals(listOf(Tab.TONIGHT, Tab.SKILLS, Tab.COOKBOOK), COOKING.tabs)
     }
@@ -114,8 +114,11 @@ class SubjectTest {
 
     @Test fun learnShowsOnlyTheSubjectsTabs() {
         assertEquals(LearnTabs.PIANO, LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = PIANO))
-        assertEquals(listOf(Tab.ROAD, Tab.THEORY, Tab.EAR), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = UKULELE))
-        assertEquals(listOf(Tab.ROAD, Tab.THEORY, Tab.EAR), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = GUITAR))
+        // 2.22.1 (QA S-02): the theory course is the piano's (the keyboard, the black keys), so the strings have no Theory tab;
+        // one kept from the piano (or `--es tab theory`) opens their road.
+        assertEquals(listOf(Tab.ROAD, Tab.EAR), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = UKULELE))
+        assertEquals(listOf(Tab.ROAD, Tab.EAR), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = GUITAR))
+        assertEquals(Tab.ROAD, LearnTabs.pick(Tab.THEORY, LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = GUITAR)))
         assertEquals(listOf(Tab.ROAD), LearnTabs.tabs(kid = false, reader = true, layout = Layout.FULL, subject = CHESS))
         // 2.21: cooking is its three areas, in any layout (it is grown-ups only).
         assertEquals(listOf(Tab.TONIGHT, Tab.SKILLS, Tab.COOKBOOK), LearnTabs.tabs(kid = false, reader = true, layout = Layout.SIMPLE, subject = COOKING))

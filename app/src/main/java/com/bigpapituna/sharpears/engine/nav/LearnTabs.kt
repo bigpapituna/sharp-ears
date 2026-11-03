@@ -30,7 +30,7 @@ object LearnTabs {
 
     /**
      * The tabs this person has, in order: always the road; the other three for grown-ups and readers in a layout with them.
-     * 2.20: and only the [subject]'s own (Subject.tabs: the strings keep Theory and Ear training, chess the road). 2.21: a subject
+     * 2.20: and only the [subject]'s own (Subject.tabs: the strings keep Ear training (2.22.1: not piano's Theory), chess the road). 2.21: a subject
      * with no road of its own (cooking) is its tabs, in every layout: they are the subject, not extras.
      */
     fun tabs(kid: Boolean, reader: Boolean, layout: Layout, subject: Subject = Subject.PIANO): List<Tab> =
