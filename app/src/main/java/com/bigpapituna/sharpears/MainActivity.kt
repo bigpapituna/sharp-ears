@@ -917,10 +917,14 @@ class MainActivity : ComponentActivity() {
                 com.bigpapituna.sharpears.ui.cooking.PantryPicker(com.bigpapituna.sharpears.engine.cooking.Recipes.all, onOpen = { Log.d(TAG, "cook: pantry opens ${it.id}") })
             } } }
             route == "skin" -> return setContent { com.bigpapituna.sharpears.ui.skin.SkinDemo(intent, sampler, midi, mic, voice, prefs) { samplerReady.value } }
-            routes && intent.getStringExtra("lesson") != null ->
-                com.bigpapituna.sharpears.engine.subject.Courses.lesson(intent.getStringExtra("lesson")!!)!!.let {
-                    Screen.Lesson(it, Screen.Home(HomeTab.LEARN), intent.getIntExtra("step", 0), debugStart.inject, intent.getStringExtra("midi"), intent.getIntExtra("scene", 0))
-                }
+            // 2.22.1 (QA K-12): a recipe's bare id ("garlic-tomato-spaghetti") finds its "cook-" lesson; an unknown id opens Home
+            // with a line that says so, not a NullPointerException.
+            routes && intent.getStringExtra("lesson") != null -> intent.getStringExtra("lesson")!!.let { id ->
+                com.bigpapituna.sharpears.engine.subject.Courses.lesson(id) ?: com.bigpapituna.sharpears.engine.subject.Courses.lesson(com.bigpapituna.sharpears.engine.cooking.COOK_PREFIX + id)
+                    ?: error("no lesson \"$id\"")
+            }.let {
+                Screen.Lesson(it, Screen.Home(HomeTab.LEARN), intent.getIntExtra("step", 0), debugStart.inject, intent.getStringExtra("midi"), intent.getIntExtra("scene", 0))
+            }
             openSong == null -> Screen.Home()
             openSong == MIC_CHECK_ID -> Screen.Player(micCheck, null, debugStart, seekMs, Screen.Home())
             openSong.startsWith("prog:") -> openSong.split(":").let { (_, i, k) ->

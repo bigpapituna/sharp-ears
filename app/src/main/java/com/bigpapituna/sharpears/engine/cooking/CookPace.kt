@@ -51,8 +51,14 @@ object CookPace {
         return when { r < EARLY_BELOW -> Pace.EARLY; r > LATE_ABOVE -> Pace.LATE; else -> Pace.ON_TIME }
     }
 
-    /** The lesson's stars: 3 when no step ran over double its time, 2 when one did, 1 otherwise. */
-    fun stars(paces: List<Pace?>): Int = when (paces.count { it == Pace.LATE }) { 0 -> 3; 1 -> 2; else -> 1 }
+    /**
+     * The lesson's stars: 3 when no step ran over double its time, 2 when one did, 1 otherwise. 2.22.1 (QA K-08): at most 2 when
+     * the dish was [rushed] (every step tapped through in seconds still had 3 and "Every step on time.").
+     */
+    fun stars(paces: List<Pace?>): Int = when (paces.count { it == Pace.LATE }) { 0 -> 3; 1 -> 2; else -> 1 }.let { if (rushed(paces)) minOf(it, 2) else it }
+
+    /** More than half the timed steps were left before half their time. */
+    fun rushed(paces: List<Pace?>): Boolean = paces.count { it == Pace.EARLY } * 2 > paces.count { it != null }
 
     /**
      * The stars as the Report's extraScore, so LessonScreen's stars (LessonStars.ofRun: 90 and up three, 60 and up two) read
@@ -77,20 +83,30 @@ object CookPace {
     const val REASK = 60
     const val MAX_ASKS = 3
 
-    /** The finish, said after the last step. */
-    fun finish(stars: Int): String = when (stars) {
-        3 -> "That's it. Every step on time."
-        2 -> "That's it. One step ran long, and it's done."
+    /** The finish, said after the last step; [rushed] (2.22.1, QA K-08) is never "on time". */
+    fun finish(stars: Int, rushed: Boolean = false): String = when {
+        rushed && stars >= 2 -> "That's it, and fast. Next time, give each step its full time."
+        stars == 3 -> "That's it. Every step on time."
+        stars == 2 -> "That's it. One step ran long, and it's done."
         else -> "That's it. A few steps ran long, and it's done all the same."
     }
 
     const val TIMER_UP = "Time's up."
 
-    /** "how long": the timer's time left, else the step's expected time. */
-    fun howLong(step: CookStep, elapsedMs: Long): String = when {
-        step.timer -> (step.seconds * 1000L - elapsedMs).let { left -> if (left <= 0) "The timer is up." else "About ${words(left)} left on the timer." }
-        step.seconds > 0 -> "This step takes about ${words(step.seconds * 1000L)}."
-        else -> "Take as long as you need."
+    /**
+     * "how long" on step [index] ([step]): its own timer's time left, else the step's expected time, else the timer ending soonest
+     * ("The onion has about 6 minutes left."). 2.22.1 (review R-10): from the [timers] themselves at [now], so a timer tapped open
+     * and an untimed step while another timer runs both answer right (it went by the step being cooked's own clock).
+     */
+    fun howLong(step: CookStep, index: Int, timers: List<KitchenTimer>, now: Long): String {
+        val own = timers.firstOrNull { it.step == index }
+        val soonest = timers.filter { now < it.endsAt }.minByOrNull { it.endsAt }
+        return when {
+            own != null -> CookTimers.leftMs(own, now).let { left -> if (left == 0L) "The timer is up." else "About ${words(left)} left on the timer." }
+            step.seconds > 0 -> "This step takes about ${words(step.seconds * 1000L)}."
+            soonest != null -> "${soonest.name?.let { "The $it has" } ?: "Step ${soonest.step + 1}'s timer has"} about ${words(CookTimers.leftMs(soonest, now))} left."
+            else -> "Take as long as you need."
+        }
     }
 
     /** A time as the voice says it: "40 seconds", "1 minute", "3 minutes" (rounded up to the half minute past 90 s). */

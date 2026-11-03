@@ -155,10 +155,13 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         if (at == steps.lastIndex) {
             stars = CookPace.stars(paces)
             Log.d(TAG, "cook: ${recipe.id} finished, ${paces.count { it == Pace.LATE }} step(s) over double time, $stars stars")
-            doneLine.value = if (recipe.skill) CookPace.finish(stars) else PaceBag.DINNER_DONE.next()
+            val finish = CookPace.finish(stars, CookPace.rushed(paces))
+            // 2.22.1 (QA K-09): the dinner bag's lines are for a dinner; a snack, side or dessert gets the stars line, as a skill does.
+            val dinner = recipe.category == "dinner"
+            doneLine.value = if (dinner) PaceBag.DINNER_DONE.next() else finish
             if (talk != CookTalk.QUIET) {
-                say(CookPace.finish(stars), interrupt = line == null && react)   // not over CHAT_YES
-                if (!recipe.skill) say(doneLine.value)
+                say(finish, interrupt = line == null && react)   // not over CHAT_YES
+                if (dinner) say(doneLine.value)
             }
             phase = Phase.FINISH
         } else { at++; view = at }
@@ -180,7 +183,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             }
             c == CookCommand.NEXT -> next(by)
             c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true) }
-            else -> CookPace.howLong(steps[at], quietFrom - stepAt).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
+            else -> CookPace.howLong(steps[view], view, timers, SystemClock.elapsedRealtime()).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
         }
     }
     val onCommand by rememberUpdatedState(::command)

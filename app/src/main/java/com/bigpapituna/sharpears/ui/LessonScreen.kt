@@ -410,7 +410,9 @@ fun LessonScreen(
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
                     if (!kid) Text(if (level == null) "Tonight" else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
-                    Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, modifier = Modifier.semantics { heading() })
+                    // 2.22.1 (QA K-07): a long Trending title ends in an ellipsis, not cut mid-word.
+                    Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() })
                 }
             }
             StepDots(lesson.steps.size, index, finished, Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
@@ -721,8 +723,12 @@ fun LessonScreen(
             // A big kid (grown-up skin) still gets the pup's card for the brief after the button (levels-ages: cardStep).
             Celebration(
                 if (neutral) com.bigpapituna.sharpears.engine.kid.LessonStars.NEUTRAL_TITLE else "Lesson complete!", lesson.summary,
-                listOf(Stat("${lesson.steps.size}", "Steps"), Stat("%d:%02d".format(java.util.Locale.ROOT, tookSecs / 60, tookSecs % 60), "Time"),
-                    Stat("$retries", if (retries == 1) "Retry" else "Retries")),
+                // 2.22.1 (QA K-10): a dish counts its recipe's steps and has no Retries ("2 Steps, 0 Retries" after an 8-step mug cake).
+                (lesson.steps.firstNotNullOfOrNull { it.game as? com.bigpapituna.sharpears.engine.playground.Game.CookSession }
+                    ?.let { com.bigpapituna.sharpears.engine.cooking.Recipes.find(it.recipeId)?.steps?.size }).let { cooked ->
+                    listOf(Stat("${cooked ?: lesson.steps.size}", "Steps"), Stat("%d:%02d".format(java.util.Locale.ROOT, tookSecs / 60, tookSecs % 60), "Time")) +
+                        if (cooked != null) emptyList() else listOf(Stat("$retries", if (retries == 1) "Retry" else "Retries"))
+                },
                 // A big kid who reached the goal with bedtime on: the goodnight, as a little kid's finish has it.
                 primary = if (bedtimeNow) "Done for today" else if (onNext != null) "Next lesson" else "Done",
                 onPrimary = cardStep.then(if (bedtimeNow) "Done for today" else if (onNext != null) "Next lesson" else "Done") {

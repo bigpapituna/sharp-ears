@@ -51,4 +51,15 @@ class KitchenFixWiringTest {
         // K-11: the unpicked stars are visible.
         assertTrue("MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline," in finish)
     }
+
+    @Test fun aDishSpeaksCookingNotPiano() {
+        val lesson = src("ui/LessonScreen.kt")
+        // K-07: a long title ends in an ellipsis; K-10: a dish's card counts its recipe's steps, no Retries.
+        assertTrue("maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis" in lesson)
+        assertTrue("if (cooked != null) emptyList() else listOf(Stat(\"\$retries\"" in lesson)
+        // K-09: the dinner line and Plan my week are for dinners only.
+        assertTrue("if (r.category != \"dinner\") null else PaceBag.DINNER_START.next()" in src("ui/cooking/RecipePage.kt"))
+        assertTrue("PlanSheet(Kitchen.dinners(dinners), kitchen, week" in src("ui/cooking/Tonight.kt"))
+        assertTrue("doneLine.value = if (dinner) PaceBag.DINNER_DONE.next() else finish" in src("ui/cooking/CookSession.kt"))
+    }
 }

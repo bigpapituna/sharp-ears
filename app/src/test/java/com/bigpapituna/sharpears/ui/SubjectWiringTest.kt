@@ -45,7 +45,9 @@ class SubjectWiringTest {
 
     @Test fun anySubjectsLessonOpensAndRestores() {
         // The debug route and a screen restored after a fold find any subject's lesson; its "Next lesson" is on its own road.
-        assertTrue("com.bigpapituna.sharpears.engine.subject.Courses.lesson(intent.getStringExtra(\"lesson\")!!)!!" in activity)
+        // 2.22.1 (QA K-12): a recipe's bare id finds its "cook-" lesson; an unknown one opens Home, no NullPointerException.
+        assertTrue("com.bigpapituna.sharpears.engine.subject.Courses.lesson(id) ?: com.bigpapituna.sharpears.engine.subject.Courses.lesson(com.bigpapituna.sharpears.engine.cooking.COOK_PREFIX + id)\n" +
+            "                    ?: error(\"no lesson \\\"\$id\\\"\")" in activity)
         assertTrue("\"lesson\" -> arg.substringAfter(\":\").let { id -> com.bigpapituna.sharpears.engine.subject.Courses.lesson(id) }" in activity)
         assertTrue("com.bigpapituna.sharpears.engine.subject.Courses.path(sub)\n                                }.after(l) { prefs.lessonDone(it) }" in activity)
         assertTrue("com.bigpapituna.sharpears.engine.subject.Courses.path(subject)" in src("ui/LessonScreen.kt"))
