@@ -36,6 +36,14 @@ class RecipeTest {
         }
     }
 
+    /** 2.22.1: a dish's steps say "half the butter", "the water", never an amount: only the ingredients scale with the servings. */
+    @Test fun aDishsStepsNameNoAmount() {
+        val amount = Regex("""\b(\d+|a|one|two|three|half a|one and a half)\s+(cups?|tablespoons?|teaspoons?|g|ml|litres?|tins?)\b""",RegexOption.IGNORE_CASE)
+        for (r in Recipes.all.filter { !it.skill }) r.steps.forEachIndexed { i, s ->
+            assertTrue("${r.id} step ${i + 1}: \"${s.text}\" names an amount the servings can't scale", amount.find(s.text) == null)
+        }
+    }
+
     @Test fun theCourseIsSkillsThenDinnersEachTwoSteps() {
         val course = cookingCourse(Recipes.all)
         assertEquals(listOf(COOK_SKILLS_ID, COOK_DINNERS_ID), course.map { it.id })

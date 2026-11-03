@@ -65,6 +65,9 @@ class KitchenTest {
         assertEquals("2 onions", Servings.scale("1 onion", 2, 4))
         assertEquals("1/2 cup white rice", Servings.scale("1 cup white rice", 2, 1))
         assertEquals("1 1/2 cups risotto rice", Servings.scale("1 cup risotto rice", 2, 3))
+        // 2.22.1: the water the steps now leave to the ingredients.
+        assertEquals("4 1/2 cups water", Servings.scale("1 1/2 cups water", 2, 6))
+        assertEquals("1 1/2 cups of water", Servings.scale("half a cup of water", 2, 6))
         assertEquals("1 tablespoon olive oil", Servings.scale("2 tablespoons olive oil", 2, 1))
         assertEquals("3 beef steaks, about 250 g each and 3 cm thick", Servings.scale("2 beef steaks, about 250 g each and 3 cm thick", 2, 3))
         assertEquals("3/4 teaspoon salt", Servings.scale("1/2 teaspoon salt", 2, 3))

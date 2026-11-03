@@ -658,9 +658,9 @@ cook-potato-onion-frittata step 0 READ scenes 2 text 613bfb2729d4100e
 cook-potato-onion-frittata step 0 scene 0 af908f18ba34df65 af908f18ba34df65 EXPLAIN
 cook-potato-onion-frittata step 0 scene 1 272a2eb321435aab 272a2eb321435aab EXPLAIN
 cook-potato-onion-frittata step 1 PLAY scenes 0 text 234902c346e49ede
-cook-salmon-lemon-rice step 0 READ scenes 2 text fff434552e3a823a
-cook-salmon-lemon-rice step 0 scene 0 f09691b927c20beb f09691b927c20beb EXPLAIN
-cook-salmon-lemon-rice step 0 scene 1 5ed96b66f021d67f 5ed96b66f021d67f EXPLAIN
+cook-salmon-lemon-rice step 0 READ scenes 2 text bbd267a76c6a4642
+cook-salmon-lemon-rice step 0 scene 0 fab36c8d6362e5d2 fab36c8d6362e5d2 EXPLAIN
+cook-salmon-lemon-rice step 0 scene 1 7698ff14d305c865 7698ff14d305c865 EXPLAIN
 cook-salmon-lemon-rice step 1 PLAY scenes 0 text 234902c346e49ede
 cook-parmesan-risotto step 0 READ scenes 2 text 506ab67b5aebd908
 cook-parmesan-risotto step 0 scene 0 6c6b14c48c5b8834 6c6b14c48c5b8834 EXPLAIN
@@ -674,8 +674,8 @@ cook-lemon-chicken-potatoes step 0 READ scenes 2 text 01abbe70f1bc4733
 cook-lemon-chicken-potatoes step 0 scene 0 eb390db3223d1431 eb390db3223d1431 EXPLAIN
 cook-lemon-chicken-potatoes step 0 scene 1 428e79ffd1420981 428e79ffd1420981 EXPLAIN
 cook-lemon-chicken-potatoes step 1 PLAY scenes 0 text 234902c346e49ede
-cook-beef-bolognese step 0 READ scenes 2 text 5639b9f9af9dd609
-cook-beef-bolognese step 0 scene 0 7bc41e6fc3b4d6f1 7bc41e6fc3b4d6f1 EXPLAIN
+cook-beef-bolognese step 0 READ scenes 2 text 6e249964d4c98d02
+cook-beef-bolognese step 0 scene 0 d8001881dce2132f d8001881dce2132f EXPLAIN
 cook-beef-bolognese step 0 scene 1 8809c795716a8df3 8809c795716a8df3 EXPLAIN
 cook-beef-bolognese step 1 PLAY scenes 0 text 234902c346e49ede
 0004210628a9a165
@@ -2104,7 +2104,6 @@ cook-beef-bolognese step 1 PLAY scenes 0 text 234902c346e49ede
 55f3db03440ff901
 561eb50ff360b56a
 562e8a339ed16bc6
-5639b9f9af9dd609
 56433ce496b802d2
 5644141dbe9bdc39
 5664a335ba5f8c3a
@@ -2248,7 +2247,6 @@ cook-beef-bolognese step 1 PLAY scenes 0 text 234902c346e49ede
 5eaa848428d50d70
 5eb353ececddd041
 5eb8ff562c2617fd
-5ed96b66f021d67f
 5ef47130152983c7
 5f02532890d67d8d
 5f09e656bea9566b
@@ -2469,6 +2467,7 @@ cook-beef-bolognese step 1 PLAY scenes 0 text 234902c346e49ede
 6dfd540aa4c61116
 6e072fadbe6c0cb7
 6e144517c18d927a
+6e249964d4c98d02
 6e43699f32ca737e
 6e5c47de3a5d9a65
 6e609352ef0effac
@@ -2701,7 +2700,6 @@ cook-beef-bolognese step 1 PLAY scenes 0 text 234902c346e49ede
 7ba62a82ca4c2815
 7baa35771e4bcc26
 7bc3cc16c29b4fa9
-7bc41e6fc3b4d6f1
 7bcfb125b3ccf86e
 7bd5e683dea1b3f8
 7bdffdb854756c18
@@ -3687,6 +3685,7 @@ bb7efbab61135b9e
 bb9233421a06d12f
 bb97e572afd32f0f
 bbc23afe9e417ce1
+bbd267a76c6a4642
 bbd5944f86939e93
 bbdf4e107c327c80
 bbe945bebcf3cdb9
@@ -4104,6 +4103,7 @@ d7ea04ee417ee8d4
 d7ec0c6241df73b2
 d7f867b467f74511
 d7fa49c65f5c04ef
+d8001881dce2132f
 d808741a0f51e439
 d8531c36b2805839
 d8730d491ae50d74
@@ -4539,7 +4539,6 @@ f078bc3252370a5c
 f08b039989edac5b
 f090750773db0a3d
 f094dcb1daef4f7e
-f09691b927c20beb
 f0a3b748713beabd
 f0c3152e48d8f4a9
 f0d2a35a9857f353
@@ -4699,6 +4698,7 @@ fa6de6fd35eec180
 fa744b37fe23d984
 fa75b1a211f3b05d
 fa8c55b0737780a2
+fab36c8d6362e5d2
 fab818675c7901ae
 fad12ab0923253e1
 fae008e02be1f09b
@@ -4784,4 +4784,3 @@ ffb3d05ff3d98d7a
 ffbf0d1c585961d7
 ffc15a6e6fef6aa0
 fff401db79bf6d36
-fff434552e3a823a

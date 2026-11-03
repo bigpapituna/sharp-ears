@@ -12,7 +12,7 @@
     "1 onion",
     "1 carrot",
     "2 cloves garlic",
-    "400 g tin of tomatoes",
+    "400 g tin of tomatoes, and half a cup of water",
     "2 tablespoons tomato paste",
     "200 g dried pasta, such as tagliatelle or spaghetti",
     "30 g Parmesan cheese",
@@ -89,7 +89,7 @@
       "ask": "Has the paste turned a shade darker, like brick?"
     },
     {
-      "text": "Add the tomatoes and half a cup of water, and scrape up the bottom of the pot.",
+      "text": "Add the tomatoes and the water, and scrape up the bottom of the pot.",
       "seconds": 60,
       "timer": false,
       "checkIn": 0,

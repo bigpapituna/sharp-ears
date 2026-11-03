@@ -11,6 +11,7 @@
   "ingredients": [
     "2 skin-on fish fillets, salmon or trout",
     "1 cup white rice",
+    "one and a half cups of water",
     "1 lemon",
     "a big handful of greens, such as spinach",
     "2 tablespoons butter",
@@ -28,7 +29,7 @@
       "ask": "Does the water look almost clear now?"
     },
     {
-      "text": "Put the rice, one and a half cups of water and a pinch of salt in a pot.",
+      "text": "Put the rice, the water and a pinch of salt in a pot.",
       "seconds": 45,
       "timer": false,
       "checkIn": 0,
