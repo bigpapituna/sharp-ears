@@ -2837,7 +2837,7 @@ merged. The audit is docs/QA-2026-11-02-courses.md; its harness scripts/qa-audit
 2026-11-02, branch `packs-merge` (main + packs-core, -voices, -strings, -chess, -cook, -content-strings, -content-chess-cook, merged
 in that order), versionCode 40, not pushed, tagged or released. The plan is docs/PACKS-PLAN.md, the wave-1 reports docs/PACKS-NOTES.md.
 - What exists: five subjects (engine/subject/Subject.kt: piano, ukulele `uke-`, guitar `gtr-`, chess `chess-`, cooking `cook-`),
-  kept per profile (`Prefs.subject`), chosen by the chips on Today (grown-ups all five, big kids piano and chess, little kids none).
+  kept per profile (`Prefs.subject`), chosen in the subject gallery (2.20.1: the badge atop the rail opens it; the chips are gone) (grown-ups all five, big kids piano and chess, little kids none).
   Learn shows the subject's road and only its tabs, with its picture where piano has the pup. Courses: `Courses.of(subject)`
   (piano COURSE; engine/strings CourseUkulele.kt 20 lessons and CourseGuitar.kt 24; engine/chess/CourseChess.kt 20;
   engine/cooking/CourseCooking.kt from the 16 recipes in assets/cooking, Recipes.BUNDLED, 8 skills then 8 dinners). Any lookup by
@@ -2885,3 +2885,7 @@ in that order), versionCode 40, not pushed, tagged or released. The plan is docs
   repeats under 500 Hz); Android 9 plays the piano samples; Oh Susanna and Amazing Grace want an ear check. Today (plan, Continue,
   comeback) and the road's last line ("Keep going with songs") stay piano's. The stock skill is 125 min, bolognese 90. AVD
   Fold_PK_Core (4.5 GB) can be deleted.
+
+## 2.20.1 subject picker and lesson pictures
+- Picker (Roy chose "badge + photo gallery"): engine/subject/SubjectPicker.kt (who gets the gallery, done/next per subject via CoursePath.next); ui/Subjects.kt badge atop the rail (slim row on phone and cover), photo-card gallery sheet ("What do you want to learn?", `--es screen subjects`, opens once after the update via Prefs.subjectGalleryShown); Today on a non-piano subject shows that subject's Continue card and hides piano rows; Songs/Practice headers say "Piano" off piano.
+- Lesson pictures (Roy: "why are the new lessons just words"): engine/theory/SubjectVisuals.kt FretboardVisual (drawn with FretboardLane's shared drawFretboard/drawChordDiagram; strings via Neck "string:fret" counted from the floor), BoardVisual (read-only ChessBoard with tints and arrows; SubjectVisualsTest checks every FEN, move and promised mate/check/pin), PhotoVisual (12 technique_* photos from Roy's Gemini plan, falls back to recipeArt). Every READ scene has one except 7 posture scenes. PacksSpokenLinesTest + test/resources/packs-spoken-keys.txt freeze the spoken lines (the subjects coach render is keyed on them): change a caption only together with a re-render.
