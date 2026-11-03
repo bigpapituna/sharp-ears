@@ -1,0 +1,147 @@
+package com.bigpapituna.sharpears.afterdark
+
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.compose.runtime.mutableStateMapOf
+import com.bigpapituna.sharpears.BuildConfig
+import com.bigpapituna.sharpears.TAG
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FilterInputStream
+import java.io.InputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.zip.ZipInputStream
+
+/**
+ * 2.20 voice packs (docs/PACKS-PLAN.md "Voice packs"): the APK carries only Liam's course narration (app/build.gradle.kts
+ * leaves the other course folders out); Claire's, Sienna's and Rory's come as `<voice>.zip` (scripts/voice_packs.py: the
+ * voice's course/ folder and its bank) from [BuildConfig.VOICE_PACK_URL], unzipped into `filesDir/coach/<voice>/` with a
+ * [OK] marker written last. Every coach lookup asks the pack first ([file], [narration]), then the APK's assets.
+ * The download is the app's, not a screen's: it goes on after Settings is left.
+ */
+internal object VoicePacks {
+    /** The marker a complete pack has; a pack without it is ignored and downloaded again. */
+    const val OK = ".ok"
+    /** What the picker says for a voice with no pack and no course in the APK (the three packs are 53 to 63 MB). */
+    const val SIZE = "60 MB"
+
+    sealed interface State {
+        /** Downloading: [fraction] 0..1, or null while the size is not known. */
+        data class Loading(val fraction: Float?) : State
+        data object Failed : State
+    }
+
+    /** The downloads under way or failed, by voice (the picker draws them); a voice absent here is idle. */
+    val states = mutableStateMapOf<String, State>()
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val main by lazy { Handler(Looper.getMainLooper()) }
+    private val courses = java.util.concurrent.ConcurrentHashMap<String, Set<String>>()
+
+    /** The app's files dir (CoachHost.open sets it). */
+    @Volatile var root: File? = null
+
+    fun ready(voice: String): Boolean = root?.let { ready(it, voice) } == true
+
+    /** [path] ("coach/<voice>/...") as the downloaded file's absolute path when the voice's pack is complete and has it, else as it was (an asset). */
+    fun path(path: String): String = root?.let { file(it, path) }?.path ?: path
+
+    /** The narration of [key] in [voice] (CoachGate.narrationOf): the pack's course first, then the APK's ([assets]), as a path ClipPlayer plays. */
+    fun narration(key: String, forWho: String?, voice: String, assets: Set<String>): String? =
+        narration(root, key, forWho, voice, assets, courses)
+
+    /**
+     * Downloads [voice]'s pack ([BuildConfig.VOICE_PACK_URL] + "<voice>.zip") into the files dir, then [done] on the main
+     * thread. One at a time per voice; a failure leaves [State.Failed] (the picker's retry) and no marker.
+     * `// ponytail: no range requests (a broken download starts again) and no WorkManager (the app's own coroutine): packs are ~60 MB.`
+     */
+    fun download(voice: String, done: () -> Unit) {
+        val into = root?.let { File(it, "coach/$voice") } ?: return
+        if (states[voice] is State.Loading) return
+        states[voice] = State.Loading(null)
+        val url = BuildConfig.VOICE_PACK_URL.trimEnd('/') + "/$voice.zip"
+        Log.d(TAG, "coach: pack $voice downloading from $url")
+        scope.launch {
+            val ok = runCatching {
+                val c = URL(url).openConnection() as HttpURLConnection
+                c.connectTimeout = 15_000
+                c.readTimeout = 30_000
+                try {
+                    if (c.responseCode != HttpURLConnection.HTTP_OK) error("HTTP ${c.responseCode}")
+                    val total = c.contentLengthLong
+                    var last = -1
+                    val files = extract(c.inputStream, into) { read ->
+                        val pct = if (total > 0) (read * 100 / total).toInt() else -1
+                        if (pct != last) { last = pct; states[voice] = State.Loading(if (pct >= 0) pct / 100f else null) }
+                    }
+                    Log.d(TAG, "coach: pack $voice in, $files files, ${into.walkTopDown().sumOf { it.length() } / 1_000_000} MB")
+                } finally { c.disconnect() }
+            }.onFailure { Log.w(TAG, "coach: pack $voice did not download: $it") }.isSuccess
+            courses.remove(voice)
+            main.post {
+                if (ok) { states.remove(voice); done() } else states[voice] = State.Failed
+            }
+        }
+    }
+
+    /** A complete pack of [voice] under [root] (the files dir). */
+    fun ready(root: File, voice: String): Boolean = File(root, "coach/$voice/$OK").isFile
+
+    /** [path] ("coach/<voice>/...") under [root] when the voice's pack is complete and has that file, else null (the APK's asset). */
+    fun file(root: File, path: String): File? {
+        val voice = path.split('/').getOrNull(1) ?: return null
+        if (!path.startsWith("coach/") || !ready(root, voice)) return null
+        return File(root, path).takeIf { it.isFile }
+    }
+
+    /**
+     * The lookup order, JVM-tested: the player's variant then the plain line in the complete pack's course folder (listed once
+     * into [cache]), then the same in the APK's [assets] (the course files there, as CoachGate.narrationOf takes them).
+     */
+    fun narration(root: File?, key: String, forWho: String?, voice: String, assets: Set<String>,
+                  cache: MutableMap<String, Set<String>> = HashMap()): String? {
+        if (root != null && ready(root, voice)) {
+            val dir = File(root, "coach/$voice/course")
+            val files = cache.getOrPut(voice) { dir.list().orEmpty().toSet() }
+            CoachGate.narrationOf(key, forWho, files)?.let { return File(dir, it).path }
+        }
+        return CoachGate.narrationOf(key, forWho, assets)?.let { "coach/$voice/course/$it" }
+    }
+
+    /**
+     * Unzips [zip] into [into] (emptied first), the marker last: the number of files. Fails (no marker) on an entry outside
+     * [into], or a zip with no course/ file (an error page, a wrong file). [progress]: the bytes read so far, as it goes.
+     */
+    fun extract(zip: InputStream, into: File, progress: (Long) -> Unit = {}): Int {
+        into.deleteRecursively()
+        into.mkdirs()
+        val top = into.canonicalPath + File.separator
+        var count = 0
+        var course = 0
+        val counted = object : FilterInputStream(zip) {
+            var n = 0L
+            override fun read(): Int = super.read().also { if (it >= 0) progress(++n) }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) { n += it; progress(n) } }
+        }
+        ZipInputStream(counted.buffered()).use { z ->
+            while (true) {
+                val e = z.nextEntry ?: break
+                val out = File(into, e.name)
+                require(out.canonicalPath.startsWith(top)) { "entry ${e.name} is outside the pack" }
+                if (e.isDirectory) { out.mkdirs(); continue }
+                out.parentFile?.mkdirs()
+                out.outputStream().use { z.copyTo(it) }
+                count++
+                if (e.name.startsWith("course/")) course++
+            }
+        }
+        require(course > 0) { "no course/ file in the pack" }
+        File(into, OK).writeText("")
+        return count
+    }
+}

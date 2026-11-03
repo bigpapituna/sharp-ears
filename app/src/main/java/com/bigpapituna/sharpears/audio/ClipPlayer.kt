@@ -9,7 +9,8 @@ import android.util.Log
 import com.bigpapituna.sharpears.TAG
 
 /**
- * 2.18: one recorded clip at a time from the APK's assets (MediaPlayer), on the main thread: the voice's recorded and narrated
+ * 2.18: one recorded clip at a time from the APK's assets (2.20: or a downloaded file, an absolute path) (MediaPlayer), on the
+ * main thread: the voice's recorded and narrated
  * lines (audio/Voice.kt) and the coach's lines (src/afterdark CoachHost) share it, so both end their lines the same way.
  * [play]'s ended comes exactly once: finished (true), failed or stopped (false); a clip whose end is never reported ends just
  * after its length. [report]: the analytics error name for a clip that fails (null: none).
@@ -35,7 +36,7 @@ class ClipPlayer(context: Context, private val report: String? = null) {
         this.ended = ended
         val asked = android.os.SystemClock.uptimeMillis()
         try {
-            app.assets.openFd(asset).use { m.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            source(m, asset)
             m.setAudioAttributes(attrs)
             m.setOnPreparedListener {
                 if (mp !== m) return@setOnPreparedListener
@@ -64,13 +65,18 @@ class ClipPlayer(context: Context, private val report: String? = null) {
     fun warmUp(asset: String) {
         val m = MediaPlayer()
         runCatching {
-            app.assets.openFd(asset).use { m.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            source(m, asset)
             m.setAudioAttributes(attrs)
             m.setOnPreparedListener { it.release() }
             m.setOnErrorListener { p, _, _ -> p.release(); true }
             m.prepareAsync()
         }.onFailure { m.release() }
     }
+
+    /** An asset path, or an absolute path to a file the app downloaded (2.20: the build's extra's downloaded clips). */
+    private fun source(m: MediaPlayer, path: String) =
+        if (path.startsWith("/")) java.io.FileInputStream(path).use { m.setDataSource(it.fd) }
+        else app.assets.openFd(path).use { m.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
 
     /** Cuts off the clip playing (its ended comes now, false). */
     fun stop() { mp?.let { finish(it, false) } }

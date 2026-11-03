@@ -66,6 +66,11 @@ internal object CoachCopy {
     /** 2.17 (audit M4): neither: the lines for anyone. */
     const val BY_NAME = "Just use my name"
     /** 2.17 (audit M3): the mic hears again after a line. */
+    /** 2.20 voice packs: a voice whose course is not on the phone yet, its download, a failed one, the preview. */
+    const val DOWNLOAD = "Download, ${VoicePacks.SIZE}"
+    const val DOWNLOADING = "Downloading"
+    const val FAILED = "Download failed. Tap to try again."
+    const val LISTEN = "Listen"
 }
 
 /**
@@ -99,13 +104,22 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
         CoachHost.on()
         Log.d(TAG, "coach: voice ${voice ?: "off"} for ${me.id}")
     }
+    /**
+     * 2.20: on with [voice] once its course is on the phone; else its pack downloads first and the voice in use stays until it
+     * is in (VoicePacks: the app's download, it goes on after Settings is left), then switches, unless the choice changed meanwhile.
+     */
+    fun fetch(voice: String, switch: Boolean) {
+        val before = prefs.extraString(CoachGate.KEY)
+        VoicePacks.download(voice) { CoachHost.packIn(voice); if (switch && prefs.extraString(CoachGate.KEY) == before) set(voice) }
+    }
+    fun turnOn(voice: String) = if (CoachHost.ready(voice)) set(voice) else fetch(voice, switch = true)
     fun setFor(w: String) { prefs.setExtraString(CoachGate.FOR_KEY, w); CoachHost.on(); Log.d(TAG, "coach: talks to ${me.id} as $w") }
     /** After the gate: the notice once, the question once, then on. */
     fun proceed(voice: String) {
         when {
             prefs.extraFlag(CoachGate.NOTICE_KEY) != true -> { turningOn = voice; notice = true; Log.d(TAG, "coach: the notice") }
             !CoachGate.answered(prefs.extraString(CoachGate.FOR_KEY)) -> { turningOn = voice; notice = false; Log.d(TAG, "coach: asks how to talk") }
-            else -> { turningOn = null; set(voice) }
+            else -> { turningOn = null; turnOn(voice) }
         }
     }
     sub(CoachCopy.TITLE)
@@ -113,11 +127,21 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
     Text(CoachCopy.LINE, style = MaterialTheme.typography.bodySmall, color = dim)
     Column(Modifier.selectableGroup().padding(top = 4.dp)) {
         ChoiceRow(CoachCopy.OFF, chosen == null) { if (chosen != null) set(null) }
-        for (voice in voices) ChoiceRow(voice.name, chosen == voice.id) {
-            when {
-                chosen == voice.id -> {}
-                chosen != null -> set(voice.id)                        // on already: another voice, no gate
-                else -> gate.guard { proceed(voice.id) }
+        for (voice in voices) {
+            val pack = VoicePacks.states[voice.id]
+            val detail = when (pack) {
+                is VoicePacks.State.Loading -> CoachCopy.DOWNLOADING + (pack.fraction?.let { ", ${(it * 100).toInt()}%" } ?: "")
+                VoicePacks.State.Failed -> CoachCopy.FAILED
+                null -> CoachCopy.DOWNLOAD.takeUnless { CoachHost.ready(voice.id) }
+            }
+            // The preview is in the APK for every voice; from Off it asks the gate first, like turning the coach on.
+            val listen = { if (chosen == null) gate.guard { CoachHost.preview(voice.id) } else CoachHost.preview(voice.id) }
+            ChoiceRow(voice.name, chosen == voice.id, detail, listen) {
+                when {
+                    chosen == voice.id -> if (!CoachHost.ready(voice.id)) fetch(voice.id, switch = false)
+                    chosen != null -> turnOn(voice.id)                     // on already: another voice, no gate
+                    else -> gate.guard { proceed(voice.id) }
+                }
             }
         }
     }
@@ -143,19 +167,26 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
         text = {
             Column {
                 for ((w, label) in listOf("w" to CoachCopy.AS_WOMAN, "m" to CoachCopy.AS_MAN, CoachGate.NAME to CoachCopy.BY_NAME))
-                    TextButton(onClick = { setFor(w); turningOn = null; set(waiting) }, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                    TextButton(onClick = { setFor(w); turningOn = null; turnOn(waiting) }, modifier = Modifier.fillMaxWidth()) { Text(label) }
             }
         },
         confirmButton = {})
 }
 
-/** One choice of a list: the whole row selects it, TalkBack reads it as a radio button. */
+/**
+ * One choice of a list: the whole row selects it, TalkBack reads it as a radio button. 2.20: a voice's row may have a [detail]
+ * line under its name (its download) and a Listen button ([listen], its preview).
+ */
 @Composable
-private fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit) {
+private fun ChoiceRow(label: String, selected: Boolean, detail: String? = null, listen: (() -> Unit)? = null, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, onClick = onClick, role = Role.RadioButton),
         verticalAlignment = Alignment.CenterVertically) {
         RadioButton(selected, onClick = null)
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 12.dp))
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(label, style = MaterialTheme.typography.bodyLarge)
+            if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (listen != null) TextButton(onClick = listen) { Text(CoachCopy.LISTEN) }
     }
 }
 
