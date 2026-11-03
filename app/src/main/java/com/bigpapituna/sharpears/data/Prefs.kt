@@ -256,10 +256,15 @@ class Prefs(context: Context, val profileId: String) {
         get() = com.bigpapituna.sharpears.engine.nav.LearnTabs.parse(p.getString("learnTab", null))
         set(v) = edit { if (v == null) remove("learnTab") else putString("learnTab", v.wire) }
 
-    /** 2.20: the subject this person learns (engine/subject/Subject.kt, its id), chosen on Home; piano until one is chosen. */
+    /** 2.20: the subject this person learns (engine/subject/Subject.kt, its id), chosen in the gallery; piano until one is chosen. */
     var subject: com.bigpapituna.sharpears.engine.subject.Subject
         get() = com.bigpapituna.sharpears.engine.subject.Subject.parse(p.getString("subject", null)) ?: com.bigpapituna.sharpears.engine.subject.Subject.PIANO
         set(v) = edit { putString("subject", v.id) }
+
+    /** 2.20 picker: the subject gallery opened by itself once for this grown-up (the first launch with the badge). */
+    var subjectGalleryShown: Boolean
+        get() = p.getBoolean("subjectGalleryShown", false)
+        set(v) = edit { putBoolean("subjectGalleryShown", v) }
 
     /** The 2.7 tour (engine/nav/Welcome.kt) was walked or skipped by this profile: it never shows again. */
     var tourDone: Boolean

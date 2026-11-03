@@ -171,8 +171,9 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                     else if (path.lessons.isEmpty()) subject.title else "${subject.title}, ${path.progressLine(done, skipped)}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            // 2.20: another subject's road wears its picture where piano's has the pup.
-            if (subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) Pup(Pose.LEARNING, size = 56.dp) else SubjectTile(subject, 56.dp)
+            // 2.20: another subject's road wears its picture where piano's has the pup, in the badge's rounded square (the picker
+            // is the badge on the rail or over the tab: this one only says which road this is).
+            if (subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) Pup(Pose.LEARNING, size = 56.dp) else SubjectTile(subject, 56.dp, shape = RoundedCornerShape(14.dp))
         }
         if (tabs.size > 1) LearnTabRow(tabs, tab, ::choose, Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp))
         androidx.compose.animation.AnimatedContent(tab, Modifier.weight(1f).fillMaxWidth(), transitionSpec = { com.bigpapituna.sharpears.ui.motion.ScreenMotion.tab(still) },

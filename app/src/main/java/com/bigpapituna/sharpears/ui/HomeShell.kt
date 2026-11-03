@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.only
@@ -41,10 +42,13 @@ enum class HomeTab(val nav: NavTab, val icon: Int) {
 
 /**
  * The five home destinations: a bottom bar on the phone, a side rail on the unfolded screen. Settings is not a tab:
- * it opens from the gear on You. [content] gets the tab to draw, so the old and new tab can cross-fade.
+ * it opens from the gear on You. [content] gets the tab to draw, so the old and new tab can cross-fade. 2.20 picker: [subject]
+ * is the subject badge (ui/Subjects.kt SubjectBadge, told whether it sits in the rail), at the top of the rail or in a slim row
+ * over the tab; null (one subject) shows none.
  */
 @Composable
-fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> = emptyMap(), content: @Composable (HomeTab) -> Unit) {
+fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> = emptyMap(), subject: (@Composable (rail: Boolean) -> Unit)? = null,
+              content: @Composable (HomeTab) -> Unit) {
     val wide = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp
     val still = reducedMotion()
     @Composable fun body(m: Modifier) = AnimatedContent(tab, m, transitionSpec = { ScreenMotion.tab(still) }, label = "tab") { t ->
@@ -56,7 +60,7 @@ fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> =
     }
     if (wide) {
         Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            NavigationRail(containerColor = androidx.compose.ui.graphics.Color.Transparent) {
+            NavigationRail(containerColor = androidx.compose.ui.graphics.Color.Transparent, header = subject?.let { { it(true) } }) {
                 HomeTab.entries.forEach { t ->
                     NavigationRailItem(t == tab, { onTab(t) }, icon = { icon(t) }, label = { Text(t.label) })
                 }
@@ -65,6 +69,7 @@ fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> =
         }
     } else {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+            subject?.let { androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, top = 6.dp)) { it(false) } }
             body(Modifier.weight(1f))
             NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                 HomeTab.entries.forEach { t ->

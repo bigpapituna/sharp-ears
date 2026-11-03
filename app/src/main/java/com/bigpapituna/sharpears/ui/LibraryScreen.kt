@@ -112,7 +112,9 @@ fun LibraryScreen(entries: List<LibraryEntry>, played: Boolean, a: LibraryAction
                    */
                   audience: com.bigpapituna.sharpears.engine.family.Audience = com.bigpapituna.sharpears.engine.family.Audience.GROWN_UP,
                   /** 2.14 (engine/nav/DayOne.kt easySongDefault): "Start here" with an easy song only for a beginner. */
-                  startHere: Boolean = true) {
+                  startHere: Boolean = true,
+                  /** 2.20 picker: another subject is being learned: a small "Piano" label by the title (Songs stays piano's). */
+                  pianoTag: Boolean = false) {
     val first = if (played || !startHere) null else entries.firstOrNull { it.available && it.meta.difficulty == "easy" }
     // Tile art and lengths, read off the main thread and filled in as they arrive.
     val arts = rememberSongArts(remember(entries) { entries.map { it.meta } })
@@ -134,7 +136,11 @@ fun LibraryScreen(entries: List<LibraryEntry>, played: Boolean, a: LibraryAction
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item(key = "head") {
-            Text(com.bigpapituna.sharpears.engine.nav.Names.SONGS, style = MaterialTheme.typography.headlineSmall,
+            if (pianoTag) androidx.compose.foundation.layout.Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(com.bigpapituna.sharpears.engine.nav.Names.SONGS, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                PianoTag()
+            } else Text(com.bigpapituna.sharpears.engine.nav.Names.SONGS, style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp).semantics { heading() })
         }
         play?.let { p -> item(key = "play") { Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) { p() } } }

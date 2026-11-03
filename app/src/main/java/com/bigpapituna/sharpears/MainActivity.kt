@@ -393,6 +393,9 @@ class MainActivity : ComponentActivity() {
     /** 2.18.3: the Learn tab a debug route asked for (`--es screen learn --es tab ear`), saved as the profile's tab on the way in. */
     private var learnTabStart: com.bigpapituna.sharpears.engine.nav.LearnTabs.Tab? = null
 
+    /** 2.20 picker: the subject gallery is open (the badge's tap, the one-time opening, `--es screen subjects`). */
+    private val subjectsOpen = androidx.compose.runtime.mutableStateOf(false)
+
     /**
      * The parent brief's doors into the app (ui/brief/AppEffects.kt, step 3 of the brief): Replay, Practise together and the
      * duet's song pick open screens for the child the brief is about, switching to them first when someone else is open,
@@ -866,6 +869,8 @@ class MainActivity : ComponentActivity() {
             route == "micsetup" -> Screen.MicSetup(Screen.Settings(Screen.Home(HomeTab.YOU)), debugStart.inject)
             route == "privacy" -> Screen.Privacy(Screen.Settings(Screen.Home(HomeTab.YOU)))
             route == "today" -> Screen.Home(HomeTab.TODAY)
+            // 2.20 picker: --es screen subjects opens the gallery over Today.
+            route == "subjects" -> Screen.Home(HomeTab.TODAY).also { subjectsOpen.value = true }
             route == "songs" -> Screen.Home(HomeTab.SONGS, songs = if (intent.getStringExtra("section") == "chords") com.bigpapituna.sharpears.ui.SongsSection.BY_CHORDS
                 else com.bigpapituna.sharpears.ui.SongsSection.LIBRARY)
             route == "learn" -> Screen.Home(HomeTab.LEARN)
@@ -1935,7 +1940,16 @@ class MainActivity : ComponentActivity() {
                             }
                             // 2.17 (audit L2): no chord count on Learn until the plan has chords (a beginner's, after two lessons).
                             val chordsOpen = current.isKid || com.bigpapituna.sharpears.engine.nav.DayOne.chordsOpen(current.level, path.counted.count { prefs.lessonPlayed(it.id) })
-                            HomeShell(s.tab, { screen = s.copy(tab = it) }, badge = mapOf(HomeTab.LEARN to if (chordsOpen) due else 0)) { tab ->
+                            // 2.20 picker: the subject badge on every tab for someone with more than one subject; its gallery picks.
+                            val pickable = remember(current.id, current.audience) { com.bigpapituna.sharpears.engine.subject.SubjectPicker.shown(current.audience) }
+                            val shellPv = prefs.version.intValue
+                            val chosen = remember(shellPv, current.id) { com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject,
+                                com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience)) }
+                            val otherSubject = chosen != com.bigpapituna.sharpears.engine.subject.Subject.PIANO
+                            HomeShell(s.tab, { screen = s.copy(tab = it) }, badge = mapOf(HomeTab.LEARN to if (chordsOpen && !otherSubject) due else 0),
+                                subject = if (pickable.isEmpty()) null else { rail ->
+                                    com.bigpapituna.sharpears.ui.SubjectBadge(chosen, rail, onClick = { subjectsOpen.value = true; Log.d(TAG, "subjects: badge tapped on ${s.tab}") })
+                                }) { tab ->
                                 when (tab) {
                                     // 2.7: Today, the grown-ups' home. One main action: the plan and its Start.
                                     HomeTab.TODAY -> {
@@ -2091,11 +2105,12 @@ class MainActivity : ComponentActivity() {
                                                 com.bigpapituna.sharpears.ui.PlainOffer(prefs, current.audience, com.bigpapituna.sharpears.engine.family.PlainLook.Moment.APP_OPENED,
                                                     daysPlayed = { progress.practiceLog().count { it.value > 0 } })
                                             },
-                                            // 2.20: what this person learns (engine/subject): a chip each, the choice kept per profile; Learn follows it.
-                                            subjects = com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience).takeIf { it.size > 1 }?.let { shown -> {
-                                                com.bigpapituna.sharpears.ui.SubjectChips(shown, com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject, shown), onPick = {
-                                                    prefs.subject = it; Log.d(TAG, "subject: ${it.id} chosen on Today")
-                                                })
+                                            // 2.20 picker: another subject's card in place of piano's plan (its next lesson on its own road).
+                                            subjectCard = if (!otherSubject) null else { {
+                                                val card = remember(pv, chosen) { com.bigpapituna.sharpears.engine.subject.SubjectPicker.card(chosen, path, { prefs.lessonDone(it) }) }
+                                                com.bigpapituna.sharpears.ui.SubjectTodayCard(card,
+                                                    onStart = { card.next?.let { l -> Log.d(TAG, "today: ${chosen.id} starts ${l.id}"); screen = Screen.Lesson(l, s) } },
+                                                    onLearn = { screen = Screen.Home(HomeTab.LEARN) })
                                             } })
                                     }
                                     // 2.7: everything playable. The Play corner, then the library or songs by chords.
@@ -2131,7 +2146,7 @@ class MainActivity : ComponentActivity() {
                                             // 2.14: a big kid's Songs opens on the songs by chords, every one of them (engine/family/Ages.kt).
                                             section = s.songs ?: if (com.bigpapituna.sharpears.engine.family.Ages.songsOpenOnChords(current.audience)) com.bigpapituna.sharpears.ui.SongsSection.BY_CHORDS
                                                 else com.bigpapituna.sharpears.ui.SongsSection.LIBRARY,
-                                            onSection = { screen = s.copy(songs = it) }, audience = current.audience, startHere = easyFirstSong())
+                                            onSection = { screen = s.copy(songs = it) }, audience = current.audience, startHere = easyFirstSong(), pianoTag = otherSubject)
                                     }
                                     HomeTab.LEARN -> {
                                         val pv = prefs.version.intValue
@@ -2195,6 +2210,7 @@ class MainActivity : ComponentActivity() {
                                             })
                                         },
                                         onEvent = { e -> progress.record(ProgressEvent.FeatureUsed(if (e.kind == PracticeKind.WARMUP) "warmups" else "scales")) },
+                                        pianoTag = otherSubject,
                                         onTab = { t ->
                                             screen = s.copy(practiceTab = t)
                                             // The metronome and tuner have no "start" of their own: opening them is using them.
@@ -2252,7 +2268,23 @@ class MainActivity : ComponentActivity() {
                                         profiles.parentsTour = com.bigpapituna.sharpears.engine.nav.Welcome.PARENTS_DONE; parentsTourOpen = false
                                         Log.d(TAG, "welcome: for grown-ups ${if (skipped) "skipped" else "done"}")
                                     })
-                                com.bigpapituna.sharpears.engine.nav.Welcome.Show.NOTHING -> {}
+                                // 2.20 picker: once, after What's new and the tour, a grown-up with more than one subject meets the gallery.
+                                com.bigpapituna.sharpears.engine.nav.Welcome.Show.NOTHING -> if (current.audience == com.bigpapituna.sharpears.engine.family.Audience.GROWN_UP &&
+                                    pickable.isNotEmpty() && !prefs.subjectGalleryShown) LaunchedEffect(current.id) {
+                                    prefs.subjectGalleryShown = true; subjectsOpen.value = true; Log.d(TAG, "subjects: gallery opened once for ${current.id}")
+                                }
+                            }
+                            if (subjectsOpen.value && pickable.isNotEmpty()) {
+                                val cards = remember(shellPv, pickable) { pickable.map { sub ->
+                                    com.bigpapituna.sharpears.engine.subject.SubjectPicker.card(sub, path, { prefs.lessonDone(it) }, { prefs.lessonSkipped(it) }) } }
+                                com.bigpapituna.sharpears.ui.SubjectGallery(cards, chosen,
+                                    wide = with(androidx.compose.ui.platform.LocalDensity.current) { androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp,
+                                    onPick = { sub ->
+                                        subjectsOpen.value = false
+                                        prefs.subject = sub; Log.d(TAG, "subject: ${sub.id} chosen in the gallery")
+                                        screen = Screen.Home(HomeTab.LEARN)
+                                    },
+                                    onDismiss = { subjectsOpen.value = false; Log.d(TAG, "subjects: gallery closed unchanged") })
                             }
                         }
                         // 2.7, the top of Learn: Learn chords, Games and Progressions (the Chords tab's places before).

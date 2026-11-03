@@ -22,14 +22,25 @@ class SubjectWiringTest {
     private val activity = src("MainActivity.kt")
 
     @Test fun homeChoosesTheSubjectAndLearnShowsItsRoad() {
-        assertTrue("SubjectChips(shown, com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject, shown), onPick = {" in activity)
-        assertTrue("prefs.subject = it; Log.d(TAG, \"subject: \${it.id} chosen on Today\")" in activity)
+        // 2.20 picker: the badge on every tab (HomeShell's subject slot) opens the gallery, whose pick lands on Learn.
+        assertTrue("com.bigpapituna.sharpears.ui.SubjectBadge(chosen, rail, onClick = { subjectsOpen.value = true;" in activity)
+        assertTrue("prefs.subject = sub; Log.d(TAG, \"subject: \${sub.id} chosen in the gallery\")\n" +
+            "                                        screen = Screen.Home(HomeTab.LEARN)" in activity)
+        assertTrue("route == \"subjects\" -> Screen.Home(HomeTab.TODAY).also { subjectsOpen.value = true }" in activity)
+        assertTrue("!prefs.subjectGalleryShown" in activity && "prefs.subjectGalleryShown = true; subjectsOpen.value = true" in activity)
+        assertTrue("SubjectChips" !in activity && "SubjectChips" !in src("ui/Subjects.kt"))
+        val shell = src("ui/HomeShell.kt")
+        assertTrue("header = subject?.let { { it(true) } }" in shell && "it(false) } }" in shell)
         assertTrue("path = learnPath, subject = subject," in activity)
         assertTrue("chords = if (current.mapHome || !piano) null else ({" in activity)
         val learn = src("ui/LearnScreen.kt")
         assertTrue("LearnTabs.tabs(kid, reader, com.bigpapituna.sharpears.engine.nav.Simple.shown(layout, more), subject)" in learn)
         assertTrue("if (path.lessons.isEmpty()) SubjectSoon(subject) else Road(" in learn)
-        assertTrue("subjects?.invoke()" in src("ui/TodayScreen.kt"))
+        // Today on another subject: its card in place of piano's plan, piano's rows hidden; piano's Today as before.
+        val today = src("ui/TodayScreen.kt")
+        assertTrue("if (subjectCard != null) subjectCard() else TodayCardView(shown, goal, a, quest, showStart = welcomeBack == null)" in today)
+        assertTrue("if (micBanner && !other)" in today && "if (!other) knownChords?.invoke()" in today && "if (!other) when (cont) {" in today)
+        assertTrue("subjectCard = if (!otherSubject) null else { {" in activity)
     }
 
     @Test fun anySubjectsLessonOpensAndRestores() {

@@ -120,8 +120,12 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
                 knownChords: (@Composable () -> Unit)? = null,
                 /** 2.15: the one-time "Prefer a plainer look?" card (ui/Plain.kt PlainOffer), under the rest; null: none. */
                 plainOffer: (@Composable () -> Unit)? = null,
-                /** 2.20: the subject chips (ui/Subjects.kt SubjectChips) under the header; null with one subject (a little kid). */
-                subjects: (@Composable () -> Unit)? = null) {
+                /**
+                 * 2.20 picker: while a subject other than piano is learned, its card (ui/Subjects.kt SubjectTodayCard) in place of
+                 * piano's plan, and the piano-only rows (the comeback card, the mic banner, the chord prompt, Continue, Explore) are not
+                 * shown; null: piano.
+                 */
+                subjectCard: (@Composable () -> Unit)? = null) {
     val shown = if (emptyPlan && card.state == TodayCard.State.PLAN) card.copy(state = TodayCard.State.NOTHING_DUE, rows = emptyList()) else card
     // 2.15, the Plain look: a plain text greeting (no pup, no streak, no "I'm your coach"), no Pup's quest stars in the card.
     val plain = LocalPlain.current.on
@@ -129,7 +133,9 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
     var tapLine by remember { mutableStateOf<String?>(null) }
     // 2.14: a big kid's words are plain: no woofs from the pup on their Today.
     val big = com.bigpapituna.sharpears.ui.family.LocalProfile.current.bigKid
-    val taps = remember(big) { if (big) PUP_TAPS.filter { "Woof" !in it } else PUP_TAPS }
+    val other = subjectCard != null
+    val taps = remember(big, other) { (if (big) PUP_TAPS.filter { "Woof" !in it } else PUP_TAPS)
+        .let { if (other) it.filter { t -> listOf("keys", "song", "music").none { w -> w in t } } else it } }
     var playCorner by remember { mutableStateOf(false) }
     val dressed = com.bigpapituna.sharpears.ui.world.LocalPupOutfit.current != com.bigpapituna.sharpears.engine.world.Outfit.NONE
     val pose = when {
@@ -145,7 +151,6 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Header()
-            subjects?.invoke()
             // The pup in one line: what he says depends on the day so far; a tap gets a word of encouragement, and left alone
             // for half a minute he dozes off.
             Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -153,26 +158,26 @@ fun TodayScreen(card: TodayCard, goal: GoalState?, cont: ContinueTile?, micBanne
                 Pup(pose, PupMood.IDLE, size = 48.dp, onTap = { tapLine = (taps - tapLine).random() }, sleepyAfterMs = 30_000, idle = false,
                     bounce = com.bigpapituna.sharpears.ui.motion.BounceSize.NONE)
                 val challenge = shown.rows.any { it.kind == TodayRow.Kind.CHALLENGE }
-                Text(tapLine ?: remember(shown.state, goal, welcomeBack != null, name, freshChart, challenge, plain) {
+                Text(tapLine ?: if (other) remember(name) { subjectGreeting(name) } else remember(shown.state, goal, welcomeBack != null, name, freshChart, challenge, plain) {
                     greeting(shown.state, goal, fresh, back = welcomeBack != null, name = name, easy = !freshChart, challenge = challenge, plain = plain) },
                     style = if (plain) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.weight(1f))
             }
-            welcomeBack?.invoke()
-            if (micBanner) MicBanner(a.onMic, a.onMicClose)
-            TodayCardView(shown, goal, a, quest, showStart = welcomeBack == null)
+            if (!other) welcomeBack?.invoke()
+            if (micBanner && !other) MicBanner(a.onMic, a.onMicClose)
+            if (subjectCard != null) subjectCard() else TodayCardView(shown, goal, a, quest, showStart = welcomeBack == null)
             // 2.15: right under the card, where it is seen (it is marked offered as it shows).
             plainOffer?.invoke()
             family?.invoke()
-            knownChords?.invoke()
-            when (cont) {
+            if (!other) knownChords?.invoke()
+            if (!other) when (cont) {
                 null -> {}
                 else -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     QuietLabel(if (fresh) "Start here" else "Continue")
                     ContinueRow(cont, arts, a.onContinue)
                 }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!other) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 QuietLabel("Explore")
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     // Each tile is a door (engine/nav NavGraph.TODAY_TILES, NavTest): never a label that goes nowhere.
@@ -384,6 +389,10 @@ internal fun greeting(state: TodayCard.State, goal: GoalState?, fresh: Boolean, 
     goal != null && goal.streak >= 2 -> "${goal.streak} days in a row. Let's keep it going."
     else -> timeOfDay(hour, name)
 }
+
+/** 2.20 picker: the pup's line on Today while another subject is learned: the time of day, no keys or songs. */
+private fun subjectGreeting(name: String?, hour: Int = java.time.LocalTime.now().hour): String =
+    "${Greeting.timeOfDay(if (hour < 12) "Good morning" else if (hour < 18) "Good afternoon" else "Good evening", name)} Ready when you are."
 
 /** The time of day's greeting on Today ("Good evening, Dana. A short session before the day ends?"). */
 private fun timeOfDay(hour: Int, name: String?): String = when {

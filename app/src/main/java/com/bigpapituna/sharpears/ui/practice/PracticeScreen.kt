@@ -129,6 +129,8 @@ fun PracticeScreen(
     sound: () -> Boolean = { true },
     /** 2.15: a one-time tip under the title (ui/TipCard.kt), or none. */
     tip: (@Composable () -> Unit)? = null,
+    /** 2.20 picker: another subject is being learned: a small "Piano" label by the title (Practice stays piano's). */
+    pianoTag: Boolean = false,
 ) {
     val first = remember { startTab ?: store.lastTool() }
     var tab by rememberSaveable { mutableStateOf(first) }
@@ -152,7 +154,11 @@ fun PracticeScreen(
     val shownTab = if (simple && (tab.section == PracticeSection.TOOLS || tab == PracticeTab.ARPEGGIOS)) PracticeTab.SCALES else tab
     val foot: @Composable () -> Unit = { com.bigpapituna.sharpears.ui.LayoutMore(Simple.Place.PRACTICE, more, { more = true }) }
     Column(modifier.fillMaxSize().wrapContentWidth().widthIn(max = 720.dp)) {
-        Text("Practice", style = MaterialTheme.typography.headlineSmall,
+        if (pianoTag) Row(Modifier.padding(start = 20.dp, top = 16.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Practice", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            com.bigpapituna.sharpears.ui.PianoTag()
+        } else Text("Practice", style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 2.dp).semantics { heading() })
         tip?.let { Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 4.dp)) { it() } }
         PrimaryTabRow(selectedTabIndex = sections.indexOf(shownTab.section).coerceAtLeast(0), containerColor = Color.Transparent, divider = {}) {
