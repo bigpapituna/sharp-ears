@@ -23,9 +23,9 @@ class ExerciseRangeTest {
 
     private fun chord(vararg names: String) = names.map(::noteNumber).toSet()
 
-    private val uke = Spec("ukulele", "uke-", COURSE_UKULELE, noteNumber("C4")..noteNumber("A5"), 20, listOf(3, 5, 4, 4, 4), setOf(
+    private val uke = Spec("ukulele", "uke-", COURSE_UKULELE, noteNumber("C4")..noteNumber("A5"), 26, listOf(3, 5, 4, 4, 4, 6), setOf(
         chord("G4", "C4", "E4", "C5"), chord("A4", "C4", "E4"), chord("A4", "C4", "F4"), chord("G4", "D4", "B4")))
-    private val guitar = Spec("guitar", "gtr-", COURSE_GUITAR, noteNumber("E2")..noteNumber("G5"), 24, listOf(3, 6, 6, 5, 4), setOf(
+    private val guitar = Spec("guitar", "gtr-", COURSE_GUITAR, noteNumber("E2")..noteNumber("G5"), 32, listOf(3, 6, 6, 5, 4, 8), setOf(
         chord("E2", "B2", "E3", "G3", "B3", "E4"), chord("A2", "E3", "A3", "C4", "E4"), chord("D3", "A3", "D4", "F#4"),
         chord("G2", "B2", "D3", "G3", "B3", "G4"), chord("C3", "E3", "G3", "C4", "E4"), chord("E2", "B2", "E3"), chord("A2", "E3", "A3")))
     private val specs = listOf(uke, guitar)
@@ -37,7 +37,7 @@ class ExerciseRangeTest {
             val lessons = s.course.flatMap { it.lessons }
             assertEquals("${s.name} lessons", s.lessons, lessons.size)
             assertEquals("${s.name} levels", s.levelSizes, s.course.map { it.lessons.size })
-            assertEquals("${s.name} level titles", listOf("Holding it", "First notes", "First chords", "Strums", "First songs"), s.course.map { it.title })
+            assertEquals("${s.name} level titles", listOf("Holding it", "First notes", "First chords", "Strums", "First songs", "Riffs"), s.course.map { it.title })
             lessons.forEach { assertTrue("${it.id} starts with ${s.prefix}", it.id.startsWith(s.prefix)) }
             s.course.forEach { assertTrue("${it.id} starts with ${s.prefix}", it.id.startsWith(s.prefix)) }
         }
@@ -64,7 +64,7 @@ class ExerciseRangeTest {
                 t.keys.forEach { assertTrue("$where: ${t.text} has $it, outside ${s.range} for ${s.name}", it in s.range) }
                 if (t.keys.size > 1) assertTrue("$where: ${t.text} is not one of the course's chord voicings", t.keys.toSet() in s.chords)
             }
-            assertTrue("$where: bpm ${ex.bpm}", ex.bpm in 60.0..90.0)
+            assertTrue("$where: bpm ${ex.bpm}", ex.bpm in 60.0..100.0)
             assertEquals("$where: pass mark", 80, ex.pass)
             assertTrue("$where: beats per bar", ex.beats in 3..4)
             val song = ex.toSong(lesson.id, lesson.title)
@@ -119,7 +119,7 @@ class ExerciseRangeTest {
 
     @Test fun theSongsAreTheFourPublicDomainOnes() {
         for (s in specs) {
-            val songs = s.course.last().lessons
+            val songs = s.course.first { it.title == "First songs" }.lessons
             assertEquals(listOf("twinkle", "birthday", "susanna", "grace"), songs.map { it.id.removePrefix(s.prefix + "song-") })
             // Whole bars: three beats to a bar for the two waltzes, four for the others.
             for (l in songs) for (step in l.steps.mapNotNull { it.exercise }) {
