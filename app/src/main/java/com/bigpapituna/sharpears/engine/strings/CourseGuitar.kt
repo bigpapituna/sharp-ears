@@ -354,5 +354,210 @@ private val SONGS = CourseLevel("gtr-songs", "First songs", "Four songs everyone
     },
 ))
 
-/** The guitar course: 24 lessons. The integrator registers it in Courses.of. */
-val COURSE_GUITAR: List<CourseLevel> = listOf(HOLDING, NOTES, CHORDS, STRUMS, SONGS)
+// ---- Riffs (packs-riffs): one memorable pattern a lesson, built the way the piano course builds a song -------------------------
+// Read it, hear all of it, play the first half, play the second half, play it whole, then perform it in time. The riffs are
+// either our own, written in a plain style, or an old public domain tune. Every note sits in the first four frets, no note
+// repeats within 400 ms at the lesson's tempo (the microphone misses a low note struck again that fast), nothing leans on
+// G2 against G3, and the lane puts a note on its lowest fret, so the pictures name exactly the places the lane lights.
+
+/** A riff's exercise: [flats] spells the black keys as flats (the lick's blue note). */
+private fun rex(right: String, bpm: Double, beats: Int = 4, lines: Boolean = false, flats: Boolean = false) =
+    Exercise(right = right, bpm = bpm, practice = Practice.RIGHT, beats = beats, beatLines = lines, flats = flats)
+
+/** A riff lesson: read, hear it whole, play each half, play it whole, perform [performance] (usually twice through). */
+private fun riff(id: String, title: String, summary: String, read: Step, first: String, second: String, performance: String, bpm: Double,
+                 hear: String, playFirst: String, playSecond: String, playWhole: String, performText: String,
+                 beats: Int = 4, flats: Boolean = false) =
+    lesson(id, title, summary, read,
+        listen(hear, rex("$first $second", bpm, beats, true, flats)),
+        play(playFirst, rex(first, bpm, beats, false, flats)),
+        play(playSecond, rex(second, bpm, beats, false, flats)),
+        play(playWhole, rex("$first $second", bpm, beats, false, flats)),
+        perform(performText, rex(performance, bpm, beats, true, flats)))
+
+/** One bar of the fingerpicked pattern: bass, high, bass, high, twice. */
+private fun travis(bass: String, high: String, bass2: String, high2: String) =
+    "$bass:0.5 $high:0.5 $bass2:0.5 $high2:0.5 $bass:0.5 $high:0.5 $bass2:0.5 $high2:0.5"
+
+/** One bar of the minor roll in three beats: the bass, up through three strings, and back down two. */
+private fun roll(bass: String, a: String, b: String, c: String) = "$bass:0.5 $a:0.5 $b:0.5 $c:0.5 $b:0.5 $a:0.5"
+
+private val RIFFS = CourseLevel("gtr-riffs", "Riffs", "Eight patterns and tunes to play for the joy of it: a rock riff, a boogie, a lick, a hook, a pick, a walk, an old tune and a roll.", listOf(
+    run {
+        val first = "$E5:1.5 $E5:1.5 $A5:1 $A5:1.5 $E5:1.5 B2:0.5 A2:0.5"
+        val second = "$E5:1.5 $E5:1.5 $A5:1 $A5:1.5 $E5:2.5"
+        riff("gtr-riff-power", "A power chord riff", "A tough rock riff on E5 and A5, with a long, long, short beat.",
+            read(
+                scene("Power chords use just three strings, so they sound thick and tough. This riff needs only two of them: E5 and A5.",
+                    neck(ch("E5", "E5"), ch("A5", "A5"), ms = 1300), Mood.CHEER),
+                scene("For E5, strum the open sixth string and the second fret of the fifth and fourth strings. A5 is the same shape one string over: open fifth, then the second fret of the fourth and third strings.",
+                    neck(at("6:0 5:2 4:2", "E5", D), at("5:0 4:2 3:2", "A5", D), ms = 1500), Mood.POINT),
+                scene("Count in eighths and group them three, three, two. Hit E5 on one, E5 on four, and A5 on seven. That gives the riff its push.",
+                    neck(ch("E5", "1", D), at("", "2"), at("", "3"), ch("E5", "4", D), at("", "5"), at("", "6"), ch("A5", "7", D), at("", "8"), ms = 420), Mood.LISTEN),
+                scene("Two small notes fill bar two: B, the second fret of the fifth string, then the open A. If you like, rest the edge of your picking hand on the strings by the bridge to keep the hits tight.",
+                    neck(at("5:2", "B: fifth string, second fret"), at("5:0", "A: open fifth string"), ms = 1200), Mood.THINK)),
+            first, second, "$first $second $first $second", 80.0,
+            hear = "Listen to the whole riff, four bars, and feel the long, long, short beat.",
+            playFirst = "The first half, bars one and two. The chords wait for you, so find the shapes first.",
+            playSecond = "The second half, bars three and four. Slide the shape over one string for A5.",
+            playWhole = "Both halves together. The chords still wait for you.",
+            performText = "Twice through, in time. Count one and two and three and four and, and hit firmly on the beats you play. $PASS")
+    },
+    run {
+        val e = "E2:0.5 B2:0.5 C#3:0.5 B2:0.5 E2:0.5 B2:0.5 C#3:0.5 B2:0.5"
+        val a = "A2:0.5 E3:0.5 F#3:0.5 E3:0.5 A2:0.5 E3:0.5 F#3:0.5 E3:0.5"
+        val first = "$e $a"
+        val second = "E2:0.5 B2:0.5 C#3:0.5 B2:0.5 E2:0.5 B2:0.5 C#3:1 B2:1 A2:1 E2:2"
+        riff("gtr-riff-boogie", "Blues boogie in E", "A bouncing bass line on the sixth and fifth strings.",
+            read(
+                scene("A boogie bass bounces up and back like a small hill. On E it is the open sixth string, then the fifth string at the second fret, then at the fourth fret, then back to the second.",
+                    neck(at("6:0", "E"), at("5:2", "B"), at("5:4", "C sharp"), at("5:2", "B"), ms = 700), Mood.POINT),
+                scene("For A it is the same hill, one string over: the open fifth string, then the fourth string at the second fret, then at the fourth fret, then back to the second.",
+                    neck(at("5:0", "A"), at("4:2", "E"), at("4:4", "F sharp"), at("4:2", "E"), ms = 700), Mood.EXPLAIN),
+                scene("Play eight even notes in every bar. Count one and two and three and four and, with a pluck on each count.",
+                    neck(at("6:0", "One"), at("5:2", "and"), at("5:4", "Two"), at("5:2", "and"), at("6:0", "Three"), at("5:2", "and"), at("5:4", "Four"), at("5:2", "and"), ms = 420), Mood.LISTEN),
+                scene("The riff goes E, A, E, then a turn: B, A and home to low E. Those are the fifth string at the second fret, the open fifth string, and the open sixth string.",
+                    neck(at("5:2", "B"), at("5:0", "A"), at("6:0", "E, home"), ms = 1000), Mood.CHEER)),
+            first, second, "$first $second $first $second", 72.0,
+            hear = "Listen to the whole riff, four bars, and hear how it rolls.",
+            playFirst = "The first half, E and A. Each bar is the same hill played twice.",
+            playSecond = "The second half, E again, then the turn down to low E. Hold the last C sharp of the E bar for a whole beat.",
+            playWhole = "Both halves together. Keep the hill smooth and even.",
+            performText = "Twice through, in time. Let the low notes ring and keep your plucks even. $PASS")
+    },
+    run {
+        val first = "E4:0.5 G4:0.5 E4:1 D4:0.5 B3:0.5 D4:1 B3:0.5 A3:0.5 G3:1 A3:0.5 Bb3:0.5 B3:1"
+        val second = "E4:0.5 G4:0.5 E4:0.5 D4:0.5 B3:2 A3:0.5 Bb3:0.5 B3:0.5 G3:0.5 E3:2"
+        riff("gtr-riff-lick", "A pentatonic lick in E minor", "A bluesy call and answer on the thin strings.",
+            read(
+                scene("A pentatonic scale has only five notes, so it is hard to play a wrong one. In E minor they are E, G, A, B and D. This lick adds one blue note, B flat.",
+                    neck(at("1:0", "E"), at("1:3", "G"), at("3:2", "A"), at("2:0", "B"), at("2:3", "D"), at("3:3", "B flat: the blue note"), ms = 700), Mood.POINT),
+                scene("Bar one plays the open first string, then its third fret, then the open string again. Then it dips to the second string: third fret, open, third fret.",
+                    neck(at("1:0", "E"), at("1:3", "G"), at("1:0", "E"), at("2:3", "D"), at("2:0", "B"), at("2:3", "D"), ms = 520), Mood.LISTEN),
+                scene("Bar two starts on the open second string and walks down the third string, second fret then open. Then it climbs back: second fret, the blue note at the third fret, and the open second string.",
+                    neck(at("2:0", "B"), at("3:2", "A"), at("3:0", "G"), at("3:2", "A"), at("3:3", "B flat"), at("2:0", "B"), ms = 520), Mood.EXPLAIN),
+                scene("Bar three is the start of bar one with a long B. Bar four climbs A, B flat, B, drops to the open third string, and lands on the fourth string at the second fret: E.",
+                    neck(at("3:2", "A"), at("3:3", "B flat"), at("2:0", "B"), at("3:0", "G"), at("4:2", "E: home"), ms = 520), Mood.CHEER)),
+            first, second, "$first $second $first $second", 80.0, flats = true,
+            hear = "Listen to the whole lick, four bars, like a question and an answer.",
+            playFirst = "The first half, the question. The notes wait for you.",
+            playSecond = "The second half, the answer, ending low on E.",
+            playWhole = "Both halves together. Let the long notes be long.",
+            performText = "Twice through, in time. Make it sing, with the long notes long and the short ones light. $PASS")
+    },
+    run {
+        val b1 = "E2:1 D3:0.5 E3:0.5 G3:1 B3:1"
+        val b2 = "C3:1 D3:0.5 E3:0.5 G3:1 C4:1"
+        val b3 = "B2:1 G3:0.5 A3:0.5 B3:1 D4:1"
+        val first = "$b1 $b2"
+        val second = "$b3 $b1 $EMIN:4"
+        riff("gtr-riff-hook", "A campfire hook", "Open strings and hammer-ons that sound like a singalong.",
+            read(
+                scene("A hammer-on is a note you do not pluck. Pluck the open fourth string, then press its second fret hard with a finger. For now, pluck both notes, so the app can hear each one.",
+                    neck(at("4:0", "D: pluck the open string"), at("4:2", "E: press the second fret"), ms = 1400), Mood.POINT),
+                scene("Each bar is a low note, the hammer-on pair, then two high notes. In the E minor bar: the open sixth string, the pair, the open third string, the open second string.",
+                    neck(at("6:0", "E"), at("4:0", "D"), at("4:2", "E"), at("3:0", "G"), at("2:0", "B"), ms = 700), Mood.EXPLAIN),
+                scene("In the C bar the low note is the fifth string at the third fret, and the pair is the same. The high notes are the open third string, then the second string at the first fret.",
+                    neck(at("5:3", "C"), at("4:0", "D"), at("4:2", "E"), at("3:0", "G"), at("2:1", "C"), ms = 700), Mood.POINT),
+                scene("The G bar starts on the fifth string at the second fret, and its pair moves to the third string. Bar four repeats bar one, and one big E minor strum ends the riff.",
+                    neck(at("5:2", "B"), at("3:0", "G"), at("3:2", "A"), at("2:0", "B"), at("2:3", "D"), ch("Em", "Big E minor strum"), ms = 700), Mood.THINK)),
+            first, second, "$first $b3 $b1 $first $second", 76.0,
+            hear = "Listen to the whole hook, four bars and a big closing strum.",
+            playFirst = "The first half, the E minor bar and the C bar. Pluck both notes of each pair.",
+            playSecond = "The second half, the G bar, the E minor bar again, then one big strum of E minor.",
+            playWhole = "Both halves together. Make the second note of every pair a little softer.",
+            performText = "Twice through, in time. Let the pairs lean into each other. $PASS")
+    },
+    run {
+        val c = travis("C3", "E4", "E3", "C4")
+        val am = travis("A2", "E4", "E3", "C4")
+        val d = travis("D3", "F#4", "A3", "D4")
+        val g = travis("B2", "G4", "D3", "B3")
+        val first = "$c $am"
+        val second = "$d $g G3:4"
+        riff("gtr-riff-travis", "Thumb and fingers", "Alternating bass notes with a tune above, the heart of fingerpicking.",
+            read(
+                scene("Travis-style picking keeps a steady thumb on the low strings while the fingers play above. The thumb alternates between two strings.",
+                    neck(at("5:3", "Thumb"), at("4:2", "Thumb"), at("1:0", "Fingers"), at("2:1", "Fingers"), ms = 800), Mood.POINT),
+                scene("Hold C. Thumb on the fifth string, third fret. Finger on the open first string. Thumb on the fourth string, second fret. Finger on the second string, first fret.",
+                    neck(at("5:3", "Thumb"), at("1:0", "Finger"), at("4:2", "Thumb"), at("2:1", "Finger"), ms = 700), Mood.LISTEN),
+                scene("A minor changes only the first note. The thumb plays the open fifth string, and everything else stays the same.",
+                    neck(at("5:0", "Thumb: open fifth"), at("1:0", "Finger"), at("4:2", "Thumb"), at("2:1", "Finger"), ms = 700), Mood.EXPLAIN),
+                scene("D and G follow the same idea. In D the thumb takes the open fourth string and the third string, second fret. In G it takes the fifth string, second fret, and the open fourth. End on the open third.",
+                    neck(at("4:0", "Thumb"), at("1:2", "Finger"), at("3:2", "Thumb"), at("2:3", "Finger"), at("5:2", "Thumb"), at("1:3", "Finger"), at("4:0", "Thumb"), at("2:0", "Finger"), at("3:0", "Last note: open third string"), ms = 560), Mood.THINK)),
+            first, second, "$first $d $g $first $second", 66.0,
+            hear = "Listen to the whole pattern, four bars and a last low note.",
+            playFirst = "The first half, C and A minor. Each bar is the pair of pairs twice, and the notes wait for you.",
+            playSecond = "The second half, D and G, then one long G on the open third string.",
+            playWhole = "Both halves together. Keep the thumb steady and let the notes ring.",
+            performText = "Twice through, ending on the long G. Keep your thumb as steady as a clock. $PASS")
+    },
+    run {
+        val b1 = "E2:1 G#2:1 B2:1 C#3:1"
+        val b2 = "D3:1 C#3:1 B2:1 G#2:1"
+        val b3 = "A2:1 C#3:1 E3:1 F#3:1"
+        val b4 = "B2:1 A2:1 G#2:1 B2:1"
+        val first = "$b1 $b2"
+        val second = "$b3 $b4 E2:4"
+        riff("gtr-riff-walk", "A walking bass line", "One steady note on every beat, climbing and falling on the low strings.",
+            read(
+                scene("A walking bass plays one note on every beat. Bar one climbs: the open sixth string, the sixth string at the fourth fret, then the fifth string at the second and fourth frets.",
+                    neck(at("6:0", "E"), at("6:4", "G sharp"), at("5:2", "B"), at("5:4", "C sharp"), ms = 800), Mood.POINT),
+                scene("Bar two walks back down: the open fourth string, the fifth string at the fourth fret and then the second fret, and the sixth string at the fourth fret.",
+                    neck(at("4:0", "D"), at("5:4", "C sharp"), at("5:2", "B"), at("6:4", "G sharp"), ms = 800), Mood.EXPLAIN),
+                scene("Bar three moves up to A: the open fifth string, the fifth string at the fourth fret, then the fourth string at the second fret and the fourth fret.",
+                    neck(at("5:0", "A"), at("5:4", "C sharp"), at("4:2", "E"), at("4:4", "F sharp"), ms = 800), Mood.LISTEN),
+                scene("Bar four is a turn: B on the fifth string at the second fret, open A, G sharp on the sixth string at the fourth fret, then B again. Then home to the open low E.",
+                    neck(at("5:2", "B"), at("5:0", "A"), at("6:4", "G sharp"), at("5:2", "B"), at("6:0", "E, home"), ms = 800), Mood.CHEER)),
+            first, second, "$first $b3 $b4 $first $second", 76.0,
+            hear = "Listen to the whole line, four bars and a long low E, and hear it stride along.",
+            playFirst = "The first half, the climb and the walk back down. The notes wait for you.",
+            playSecond = "The second half, up to A, the turn, and the long low E.",
+            playWhole = "Both halves together. Make every note the same length, with no gaps.",
+            performText = "Twice through, in time. Tap your foot and let each note land on the beat. $PASS")
+    },
+    run {
+        val first = "r:2 E3:1 G3:2 A3:1 B3:1.5 C4:0.5 B3:1 A3:2 F#3:1 D3:1.5 E3:0.5 F#3:1"
+        val second = "G3:2 E3:1 E3:1.5 D#3:0.5 E3:1 F#3:2 D#3:1 B2:3"
+        riff("gtr-riff-greensleeves", "Greensleeves", "An old English tune in E minor, played on the middle strings.",
+            read(
+                scene("Greensleeves is an old English tune in E minor, with three beats to a bar. All its notes sit on the second to fifth strings, within four frets.",
+                    neck(ch("Em", "E minor"), ms = 1600), Mood.CHEER),
+                scene("It starts with a pickup, E on the fourth string at the second fret. Then it climbs: the open third string for G, the second fret for A, the open second string for B, and the first fret for C.",
+                    neck(at("4:2", "E: pickup"), at("3:0", "G"), at("3:2", "A"), at("2:0", "B"), at("2:1", "C"), ms = 800), Mood.POINT),
+                scene("Then it falls back through B and A to F sharp, the fourth string at the fourth fret, and the open D. It climbs again: E, F sharp, and G.",
+                    neck(at("2:0", "B"), at("3:2", "A"), at("4:4", "F sharp"), at("4:0", "D"), at("4:2", "E"), at("4:4", "F sharp"), at("3:0", "G"), ms = 700), Mood.EXPLAIN),
+                scene("The second half has the same shape, and the D sharp is the fourth string at the first fret. It ends on B, the fifth string at the second fret, held for three beats.",
+                    neck(at("3:0", "G"), at("4:2", "E"), at("4:1", "D sharp"), at("4:2", "E"), at("4:4", "F sharp"), at("4:1", "D sharp"), at("5:2", "B: hold it"), ms = 700), Mood.THINK)),
+            first, second, "$first $second $first $second", 72.0, beats = 3,
+            hear = "Listen to the whole tune, nine bars, with three beats in every bar.",
+            playFirst = "The first half. Wait for two beats, then the pickup, then the tune climbs.",
+            playSecond = "The second half, the same shape again, ending on a long low B.",
+            playWhole = "Both halves together. Let the first beat of each bar lean a little.",
+            performText = "Twice through, slowly and in time. Let the long notes sing. $PASS")
+    },
+    run {
+        val first = "${roll("A2", "A3", "C4", "E4")} ${roll("C3", "G3", "C4", "E4")}"
+        val second = "${roll("D3", "A3", "D4", "F#4")} ${roll("F3", "A3", "C4", "F4")} A2:3"
+        riff("gtr-riff-roll", "A minor roll", "A six note roll under A minor, C, D and F.",
+            read(
+                scene("Each bar rolls six notes: a low one, up through three strings, and back down two. In A minor: open fifth string, third string at the second fret, second string at the first fret, open first string.",
+                    neck(at("5:0", "A"), at("3:2", "A"), at("2:1", "C"), at("1:0", "E"), at("2:1", "C"), at("3:2", "A"), ms = 520), Mood.POINT),
+                scene("Count one and two and three and, so each bar has three beats and six notes. The roll turns once in every bar.",
+                    neck(at("5:0", "One"), at("3:2", "and"), at("2:1", "Two"), at("1:0", "and"), at("2:1", "Three"), at("3:2", "and"), ms = 520), Mood.LISTEN),
+                scene("C is the same roll with a new bass: the fifth string at the third fret, the open third string, the second string at the first fret, the open first string, and back.",
+                    neck(at("5:3", "C"), at("3:0", "G"), at("2:1", "C"), at("1:0", "E"), at("2:1", "C"), at("3:0", "G"), ms = 520), Mood.EXPLAIN),
+                scene("D rolls from the open fourth string up to the first string at the second fret. F rolls from the fourth string at the third fret up to the first string at the first fret.",
+                    neck(at("4:0", "D"), at("3:2", "A"), at("2:3", "D"), at("1:2", "F sharp"), at("2:3", "D"), at("3:2", "A"),
+                        at("4:3", "F"), at("3:2", "A"), at("2:1", "C"), at("1:1", "F"), at("2:1", "C"), at("3:2", "A"), ms = 420), Mood.THINK)),
+            first, second, "$first ${roll("D3", "A3", "D4", "F#4")} ${roll("F3", "A3", "C4", "F4")} $first $second", 66.0, beats = 3,
+            hear = "Listen to the whole roll, four bars and a low A, and hear the old folk sound.",
+            playFirst = "The first half, A minor and C. Six notes a bar, and the notes wait for you.",
+            playSecond = "The second half, D and F, then a long low A to finish.",
+            playWhole = "Both halves together. Keep the notes flowing, like a slow river.",
+            performText = "Twice through, ending on the low A. Count one and two and three and, and keep the roll even. $PASS")
+    },
+))
+
+/** The guitar course: 32 lessons (2.20.2 added the Riffs level). The integrator registers it in Courses.of. */
+val COURSE_GUITAR: List<CourseLevel> = listOf(HOLDING, NOTES, CHORDS, STRUMS, SONGS, RIFFS)

@@ -308,5 +308,161 @@ private val SONGS = CourseLevel("uke-songs", "First songs", "Four songs everyone
     },
 ))
 
-/** The ukulele course: 20 lessons. The integrator registers it in Courses.of. */
-val COURSE_UKULELE: List<CourseLevel> = listOf(HOLDING, NOTES, CHORDS, STRUMS, SONGS)
+// ---- Riffs (packs-riffs): one memorable pattern a lesson, built the way the piano course builds a song -------------------------
+// Read it, hear all of it, play the first half, play the second half, play it whole, then perform it in time. The riffs are
+// either our own, written in a plain style, or old public domain tunes. Every note sits in the first three frets, no note
+// repeats within 400 ms at the lesson's tempo (the microphone misses a low note struck again that fast), and the lane puts a
+// note on its lowest fret, so the pictures name exactly the places the lane lights.
+
+/** A riff's exercise: [flats] spells the black keys as flats (the blues lick). */
+private fun rex(right: String, bpm: Double, beats: Int = 4, lines: Boolean = false, flats: Boolean = false) =
+    Exercise(right = right, bpm = bpm, practice = Practice.RIGHT, beats = beats, beatLines = lines, flats = flats)
+
+/** A riff lesson: read, hear it whole, play each half, play it whole, perform [performance] (usually twice through). */
+private fun riff(id: String, title: String, summary: String, read: Step, first: String, second: String, performance: String, bpm: Double,
+                 hear: String, playFirst: String, playSecond: String, playWhole: String, performText: String,
+                 beats: Int = 4, flats: Boolean = false) =
+    lesson(id, title, summary, read,
+        listen(hear, rex("$first $second", bpm, beats, true, flats)),
+        play(playFirst, rex(first, bpm, beats, false, flats)),
+        play(playSecond, rex(second, bpm, beats, false, flats)),
+        play(playWhole, rex("$first $second", bpm, beats, false, flats)),
+        perform(performText, rex(performance, bpm, beats, true, flats)))
+
+/** One bar of the reggae chop: a short chord on each and. */
+private fun chop(c: String) = "r:0.5 $c:0.5 r:0.5 $c:0.5 r:0.5 $c:0.5 r:0.5 $c:0.5"
+
+/** One bar of the island strum: beats 1, 2, the and of 2, the and of 3, 4 and the and of 4. */
+private fun island(c: String) = "$c:1 $c:0.5 $c:1 $c:0.5 $c:0.5 $c:0.5"
+
+/** Half a bar of the rolling pick: thumb, index, middle, index. */
+private fun roll(thumb: String, index: String, middle: String) = "$thumb:0.5 $index:0.5 $middle:0.5 $index:0.5"
+
+/** A bar of the rolling pick: the roll twice. */
+private fun rollBar(thumb: String, index: String, middle: String) = "${roll(thumb, index, middle)} ${roll(thumb, index, middle)}"
+
+/** The Saints' cell: three quick notes and a long one. */
+private fun cell(a: String, b: String, c: String, d: String) = "$a:0.5 $b:0.5 $c:0.5 $d:2.5"
+
+private val RIFFS = CourseLevel("uke-riffs", "Riffs", "Six short patterns worth knowing by heart: a chop, a strum, a fingerpick, a tune, a hook and a lick.", listOf(
+    run {
+        val first = "${chop(CMAJ)} ${chop(FMAJ)}"
+        val second = "${chop(CMAJ)} ${chop(GMAJ)}"
+        riff("uke-riff-chop", "The off-beat chop", "A reggae strum that skips the beat and hits the and.",
+            read(
+                scene("Reggae leaves the beat empty and plays on the and. Count one and two and three and four and, and strum only on the ands.",
+                    neck(at("", "One"), ch("C", "and"), at("", "Two"), ch("C", "and"), at("", "Three"), ch("C", "and"), at("", "Four"), ch("C", "and"), ms = 520), Mood.LISTEN),
+                scene("Hold C with your ring finger on the third fret of the first string. Strum down quickly, then ease off the pressure at once, so the chord stops short.",
+                    neck(at("1:3", "Ring finger: first string, third fret"), ch("C", "Strum, then ease off"), ms = 1500), Mood.POINT),
+                scene("The riff is four bars of four chops each: C, then F, then C, then G.", neck(*chords("C", "F", "C", "G"), ms = 1000), Mood.POINT),
+                scene("Beat one of every bar is empty, and that is your time to change chord. Lift, move, and land ready for the first chop.",
+                    neck(ch("C", "Last chop"), at("", "Empty beat: change"), ch("F", "First chop"), ms = 1100), Mood.THINK)),
+            first, second, "$first $second $first $second r:1 $CMAJ:3", 72.0,
+            hear = "Listen to the whole riff, four bars, and hear how the empty beats make it bounce.",
+            playFirst = "The first half, C then F. The chords wait for you, so find the chop slowly.",
+            playSecond = "The second half, C then G. Use the empty beat to change your fingers.",
+            playWhole = "Both halves together, four bars. Keep every chop short and light.",
+            performText = "Twice through, ending on one full C strum that rings. Count one and two and three and four and out loud. $PASS")
+    },
+    run {
+        val first = "${island(CMAJ)} ${island(AMIN)}"
+        val second = "${island(FMAJ)} ${island(GMAJ)} $CMAJ:4"
+        riff("uke-riff-island", "The island strum", "A bouncy calypso strum with a gap on the third beat.",
+            read(
+                scene("Count one and two and three and four and. You strum on one, on two, on the and after two, on the and after three, on four, and on the and after four.",
+                    neck(ch("C", "One", D), at("", "and"), ch("C", "Two", D), ch("C", "and", U), at("", "Three"), ch("C", "and", U), ch("C", "Four", D), ch("C", "and", U), ms = 480), Mood.LISTEN),
+                scene("Keep your arm swinging down and up the whole time, like a pendulum. It touches the strings only where the pattern says, and swings past them on the rest.",
+                    neck(ch("C", "Down", D), at("", "Up, miss"), ch("C", "Down", D), ch("C", "Up", U), at("", "Down, miss"), ch("C", "Up", U), ch("C", "Down", D), ch("C", "Up", U), ms = 480), Mood.POINT),
+                scene("The riff plays this strum on C, then A minor, F and G, and finishes with one long C.", neck(*chords("C", "Am", "F", "G", "C"), ms = 1000), Mood.CHEER)),
+            first, second, "$first ${island(FMAJ)} ${island(GMAJ)} $first $second", 72.0,
+            hear = "Listen to the whole riff, five bars, and hear the gap on every third beat.",
+            playFirst = "The first half, C then A minor. The strums wait for you, so take it slowly.",
+            playSecond = "The second half, F, G and the closing C. Land on the one of each bar.",
+            playWhole = "Both halves together. Keep the arm swinging, even in the gap.",
+            performText = "Twice through, ending on a long C. Keep your arm swinging through every gap. $PASS")
+    },
+    run {
+        val first = "${rollBar("C4", "E4", "C5")} ${rollBar("C4", "E4", "A4")}"
+        val second = "${rollBar("C4", "F4", "A4")} ${rollBar("D4", "G4", "B4")} $CMAJ:4"
+        riff("uke-riff-roll", "A rolling fingerpick", "Thumb, index, middle, index: a pattern that rolls under four chords.",
+            read(
+                scene("Fingerpicking plays the strings one at a time. Rest your thumb on the third string, your index finger on the second string and your middle finger on the first string.",
+                    neck(at("3:0", "Thumb: third string"), at("2:0", "Index: second string"), at("1:0", "Middle: first string"), ms = 1000), Mood.POINT),
+                scene("The pattern is thumb, index, middle, index. On a C chord that is the open third string, the open second string, the first string at the third fret, and the open second string again.",
+                    neck(at("3:0", "Thumb"), at("2:0", "Index"), at("1:3", "Middle: third fret"), at("2:0", "Index"), ms = 650), Mood.LISTEN),
+                scene("Play the pattern twice in every bar. Then only your left hand changes: A minor, F and G, and one strum of C to finish.",
+                    neck(*chords("C", "Am", "F", "G", "C"), ms = 900), Mood.EXPLAIN),
+                scene("The G bar is a little different. Pluck the third string at the second fret, then the open fourth string, then the first string at the second fret, then the open fourth string again.",
+                    neck(at("3:2", "Thumb: third string, second fret"), at("4:0", "Thumb: open fourth string"), at("1:2", "Middle: first string, second fret"), at("4:0", "Thumb again"), ms = 800), Mood.THINK)),
+            first, second, "$first ${rollBar("C4", "F4", "A4")} ${rollBar("D4", "G4", "B4")} $first $second", 66.0,
+            hear = "Listen to the whole pattern, four bars of rolling notes and a final strum.",
+            playFirst = "The first half, C and A minor. Each bar is the pattern twice, and the notes wait for you.",
+            playSecond = "The second half, F and G, then one strum of C. Take the change between bars slowly.",
+            playWhole = "Both halves together. Let every note ring into the next.",
+            performText = "Twice through, then the closing strum. Keep the notes even, like drops of water. $PASS")
+    },
+    run {
+        val first = "${cell("C4", "E4", "F4", "G4")} ${cell("C4", "E4", "F4", "G4")} ${cell("C4", "E4", "F4", "G4")} ${cell("E4", "C4", "E4", "D4")}"
+        val second = "${cell("C4", "E4", "F4", "G4")} ${cell("E4", "C4", "D4", "C4")}"
+        riff("uke-riff-saints", "When the Saints", "A marching tune everyone knows, played on five notes.",
+            read(
+                scene("This tune needs only five notes. The open third string is C, the second fret of the third string is D, and the open second string is E.",
+                    neck(at("3:0", "C"), at("3:2", "D"), at("2:0", "E"), ms = 1000), Mood.POINT),
+                scene("The first fret of the second string is F, and the open fourth string is G. That is every note you need.",
+                    neck(at("2:1", "F"), at("4:0", "G"), ms = 1200), Mood.EXPLAIN),
+                scene("The tune begins with three quick notes and a long one: C, E, F, then a long G. You will play that shape again and again.",
+                    neck(at("3:0", "C"), at("2:0", "E"), at("2:1", "F"), at("4:0", "G, hold it"), ms = 800), Mood.LISTEN),
+                scene("The last line comes home: E, C, D and a long C. D is the second fret of the third string, and C is the open third string.",
+                    neck(at("2:0", "E"), at("3:0", "C"), at("3:2", "D"), at("3:0", "C, hold it"), ms = 800), Mood.CHEER)),
+            first, second, "$first $second $first $second", 80.0,
+            hear = "Listen to the whole tune, six bars, and sing along in your head.",
+            playFirst = "The first half, four bars. Three quick notes and a long one, again and again, with a small change in bar four.",
+            playSecond = "The second half, two bars. The same opening, then the way home.",
+            playWhole = "The whole tune, with both halves joined. The notes wait for you.",
+            performText = "Twice through, in time. Keep the three quick notes light and let each long note ring. $PASS")
+    },
+    run {
+        val first = "C4:0.5 D4:0.5 E4:1 A4:0.5 C5:0.5 A4:1 C4:0.5 D4:0.5 E4:1 A4:0.5 B4:0.5 A4:1"
+        val body = "E4:0.5 F4:0.5 A4:1 C5:0.5 A4:0.5 F4:1 C4:0.5 D4:0.5 G4:1 B4:0.5 A4:0.5 G4:1"
+        val second = "$body $CMAJ:4"
+        riff("uke-riff-hook", "A campfire hook", "A hammer-on figure that comes round again on every chord.",
+            read(
+                scene("A hammer-on is a note you do not pluck. Pluck the open third string, then press its second fret hard with a finger. For now, pluck both notes, so the app can hear each one.",
+                    neck(at("3:0", "C: pluck the open string"), at("3:2", "D: press the second fret"), ms = 1400), Mood.POINT),
+                scene("The hook starts with that move and lands on the open second string: C, D, E. Bars one, two and four all open with the C and D.",
+                    neck(at("3:0", "C"), at("3:2", "D"), at("2:0", "E"), ms = 800), Mood.EXPLAIN),
+                scene("Then the first string answers. Open for A, the third fret for C, and back to open. In the A minor bar the second fret gives B instead of C.",
+                    neck(at("1:0", "A"), at("1:3", "C: third fret"), at("1:0", "A"), at("1:2", "B: second fret"), ms = 800), Mood.LISTEN),
+                scene("The F bar starts on the second string, open then the first fret, E and F. The G bar steps down to finish: B, A, then the open fourth string, G.",
+                    neck(at("2:0", "E"), at("2:1", "F: first fret"), at("1:2", "B: first string, second fret"), at("1:0", "A: open"), at("4:0", "G: open fourth string"), ms = 800), Mood.THINK)),
+            first, second, "$first $body $first $second", 72.0,
+            hear = "Listen to the whole hook, four bars and a closing strum.",
+            playFirst = "The first half, the C bar and the A minor bar. The notes wait for you.",
+            playSecond = "The second half, the F bar and the G bar, then one strum of C.",
+            playWhole = "Both halves together. Make the second note of every pair a little softer.",
+            performText = "Twice through, in time. Let the pairs lean into each other. $PASS")
+    },
+    run {
+        val first = "G4:0.5 Bb4:0.5 C5:1 Bb4:0.5 G4:0.5 F4:1 C4:1 Eb4:0.5 F4:0.5 Gb4:0.5 G4:1.5"
+        val second = "C5:1 Bb4:0.5 G4:0.5 F4:0.5 Eb4:0.5 C4:1 Eb4:0.5 F4:0.5 Gb4:0.5 F4:0.5 C4:2"
+        riff("uke-riff-blues", "A blues lick in C", "A bluesy call and answer from the blues scale, all in the first three frets.",
+            read(
+                scene("The blues scale gives this lick its sound. C is the open third string, E flat is the third fret of the third string, F is the first fret of the second string, and G flat the second fret.",
+                    neck(at("3:0", "C"), at("3:3", "E flat: third fret"), at("2:1", "F: first fret"), at("2:2", "G flat: second fret"), ms = 900), Mood.POINT),
+                scene("G is the open fourth string. B flat is the first fret of the first string, and the high C is the third fret of the first string.",
+                    neck(at("4:0", "G"), at("1:1", "B flat: first fret"), at("1:3", "High C: third fret"), ms = 1000), Mood.EXPLAIN),
+                scene("Bar one climbs G, B flat, C, then falls to F. Bar two starts on C and walks up step by step: E flat, F, G flat, G. The G flat is the blue note.",
+                    neck(at("4:0", "G"), at("1:1", "B flat"), at("1:3", "C"), at("1:1", "B flat"), at("4:0", "G"), at("2:1", "F"), at("3:0", "C"), at("3:3", "E flat"), at("2:1", "F"), at("2:2", "G flat: the blue note"), at("4:0", "G"), ms = 450), Mood.LISTEN),
+                scene("Bar three comes back down from the high C to the low C. Bar four climbs E flat, F, G flat, drops to F, and settles on a long low C.",
+                    neck(at("1:3", "C"), at("1:1", "B flat"), at("4:0", "G"), at("2:1", "F"), at("3:3", "E flat"), at("3:0", "C"), at("3:3", "E flat"), at("2:1", "F"), at("2:2", "G flat"), at("2:1", "F"), at("3:0", "C: hold it"), ms = 450), Mood.CHEER)),
+            first, second, "$first $second $first $second", 76.0, flats = true,
+            hear = "Listen to the whole lick, four bars, and hear the blue note in bars two and four.",
+            playFirst = "The first half, bars one and two. The notes wait for you.",
+            playSecond = "The second half, bars three and four, down to the long low C.",
+            playWhole = "Both halves together. Lean on the G flat a little.",
+            performText = "Twice through, in time. Play it with a little swagger, and lean on the blue note. $PASS")
+    },
+))
+
+/** The ukulele course: 26 lessons (2.20.2 added the Riffs level). The integrator registers it in Courses.of. */
+val COURSE_UKULELE: List<CourseLevel> = listOf(HOLDING, NOTES, CHORDS, STRUMS, SONGS, RIFFS)
