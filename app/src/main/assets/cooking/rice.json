@@ -1,0 +1,69 @@
+{
+  "id": "rice",
+  "title": "Rice",
+  "serves": 0,
+  "minutes": 35,
+  "ingredients": [
+    "1 cup long-grain white rice",
+    "1 and a half cups water",
+    "a pinch of salt",
+    "a pot with a tight lid"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Measure the rice into a bowl or sieve.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Rinse the rice under cold water, swirling with your hand, until the water runs almost clear.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Drain the rice well.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Put the rice, one and a half cups of water and a pinch of salt in the pot.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Bring the pot to a boil over high heat, uncovered.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Put on the lid and turn the heat to the lowest setting.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cook for twelve minutes without lifting the lid.",
+      "seconds": 720,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Turn off the heat and leave the rice covered for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Fluff the rice with a fork.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

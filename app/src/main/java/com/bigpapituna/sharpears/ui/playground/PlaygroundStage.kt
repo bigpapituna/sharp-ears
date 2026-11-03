@@ -74,6 +74,8 @@ fun PlaygroundStage(step: Step, lessonId: String, deps: LessonDeps, inject: Stri
                 Game.TEMPO -> TempoStage(forStage(step), step, lessonId, deps, inject, onEnded)
                 Game.SKY_CHORD -> SkyChordStage(step, lessonId, deps, inject, onEnded)
                 Game.JAM -> StarJamStage(forStage(step), step, lessonId, deps, inject, onEnded)
+                // Stub (packs content-chess-cook): the chess agent's screens draw these; until then the step shows nothing.
+                is Game.ChessPuzzle, is Game.ChessReach -> {}
                 null -> {}
             }
             }

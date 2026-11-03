@@ -1,0 +1,109 @@
+{
+  "id": "steak-pan-sauce-greens",
+  "title": "Seared steak with a pan sauce and garlic greens",
+  "serves": 2,
+  "minutes": 50,
+  "ingredients": [
+    "2 beef steaks, about 250 g each and 3 cm thick",
+    "1 small onion",
+    "2 cloves garlic",
+    "a big handful of greens, such as spinach or kale",
+    "100 ml red wine or stock",
+    "2 tablespoons butter",
+    "1 tablespoon oil",
+    "salt and pepper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Take the steaks out of the fridge and let them sit on the counter for twenty minutes.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Pat the steaks very dry and season both sides with salt and pepper.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Chop the onion finely.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the oil in a heavy pan over medium-high heat until it shimmers.",
+      "seconds": 150,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Lay the steaks in the pan, away from you, and leave them alone for three minutes.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Flip the steaks and cook for three more minutes, for medium rare.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Move the steaks to a plate and cover them loosely with foil.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour off all but a spoonful of fat from the pan.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the onion and cook until soft, about two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour in the wine and scrape up the browned bits as it simmers down by half, about four minutes.",
+      "seconds": 270,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Take the pan off the heat and swirl in one tablespoon of the butter.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Slice the garlic thinly.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Melt the rest of the butter in a small pan and cook the garlic for 30 seconds.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the greens and toss until just wilted, about two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Spoon the sauce over the steaks and serve them beside the greens.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

@@ -1,0 +1,952 @@
+[
+  {
+    "key": "b3d84be6d35a9105",
+    "orig": "Lay a damp cloth under your cutting board so it cannot slide.",
+    "coach": "[warmly] Lay a damp cloth under your cutting board so it cannot slide. Steady surface, steady hands."
+  },
+  {
+    "key": "bbbe4d04dc197a8d",
+    "orig": "Hold the knife with a pinch grip: thumb and first finger pinch the blade just above the handle, and the other fingers wrap the handle.",
+    "coach": "[low voice] Come here, let me show you how to hold it. Hold the knife with a pinch grip: thumb and first finger pinch the blade just above the handle, and the other fingers wrap the handle. Firm... but not tight."
+  },
+  {
+    "key": "4988aa3fd4d813ba",
+    "orig": "Curl your other hand into a claw, with the fingertips tucked back and the knuckles facing the blade.",
+    "coach": "[seductive] Curl your other hand into a claw, with the fingertips tucked back and the knuckles facing the blade. Keep those fingertips safe for me."
+  },
+  {
+    "key": "8480109aef6eab3d",
+    "orig": "Slice the carrot into coins about as thick as a pencil, rocking the knife with your knuckles guiding the blade.",
+    "coach": "[warmly] Slice the carrot into coins about as thick as a pencil, rocking the knife with your knuckles guiding the blade. Slow and even... I like watching you work."
+  },
+  {
+    "key": "4a08c3108b7e460f",
+    "orig": "Julienne the coins: stack a few and cut them into thin matchsticks.",
+    "coach": "[chuckles softly] Now it gets precise. Julienne the coins: stack a few and cut them into thin matchsticks. Patience looks good on you."
+  },
+  {
+    "key": "2cc9d2ab3e1de2a2",
+    "orig": "Dice the matchsticks: gather them and cut across to make small, even cubes.",
+    "coach": "[warmly] Dice the matchsticks: gather them and cut across to make small, even cubes. Little cubes, all the same size."
+  },
+  {
+    "key": "a289ba93cceb9cb3",
+    "orig": "Halve the onion from tip to root, leaving the root on, and peel it.",
+    "coach": "[low voice] Halve the onion from tip to root, leaving the root on, and peel it. The root holds everything together."
+  },
+  {
+    "key": "e7e1def761e321f6",
+    "orig": "Dice the onion: make two horizontal cuts towards the root, then vertical cuts tip to root, then slice across.",
+    "coach": "[seductive] Dice the onion: make two horizontal cuts towards the root, then vertical cuts tip to root, then slice across. Don't rush... let the knife do the work."
+  },
+  {
+    "key": "28f0e256f9a095b6",
+    "orig": "Mince the garlic: crush the clove under the flat of the blade, peel it, and rock the knife over it until it is as fine as sand.",
+    "coach": "[low voice] Mince the garlic: crush the clove under the flat of the blade, peel it, and rock the knife over it until it is as fine as sand. Mm, smell that."
+  },
+  {
+    "key": "1828520f8f9dde71",
+    "orig": "Wash the knife by hand, wiping away from the edge, and dry it.",
+    "coach": "[warmly] Wash the knife by hand, wiping away from the edge, and dry it. Take care of the tools and they take care of you."
+  },
+  {
+    "key": "238e02517108ff7a",
+    "orig": "Set the dry pan on the burner and turn the heat to medium.",
+    "coach": "[warmly] Set the dry pan on the burner and turn the heat to medium. Nothing in it yet... just warmth."
+  },
+  {
+    "key": "9de19f0e70f983cd",
+    "orig": "Wait two minutes and let the pan heat up.",
+    "coach": "[low voice] Wait two minutes and let the pan heat up. Good things are worth waiting for."
+  },
+  {
+    "key": "5839527d56e0c01a",
+    "orig": "Flick a few drops of water into the pan. If they sizzle and vanish, the pan is at medium heat.",
+    "coach": "[seductive] Flick a few drops of water into the pan. If they sizzle and vanish, the pan is at medium heat. Listen to that little hiss."
+  },
+  {
+    "key": "2de0438ed4d34eb4",
+    "orig": "Wait one more minute, then flick a few more drops.",
+    "coach": "[chuckles softly] Wait one more minute, then flick a few more drops. Patience... I'm not going anywhere."
+  },
+  {
+    "key": "1401fefc39aecdc9",
+    "orig": "If the drops gather into beads that skate across the pan, it is hot, the heat you want for searing.",
+    "coach": "[low voice] If the drops gather into beads that skate across the pan, it is hot, the heat you want for searing. Now we're getting somewhere."
+  },
+  {
+    "key": "f71dffd733b46229",
+    "orig": "Add a teaspoon of oil and tilt the pan. It should shimmer and run like water.",
+    "coach": "[seductive] Add a teaspoon of oil and tilt the pan. It should shimmer and run like water. Watch it ripple... lovely."
+  },
+  {
+    "key": "69b85c4ea6bee2ca",
+    "orig": "If the oil smokes, lift the pan off the burner for 30 seconds, then set it back on a lower setting.",
+    "coach": "[warmly] If the oil smokes, lift the pan off the burner for 30 seconds, then set it back on a lower setting. Too hot too fast. Easy now."
+  },
+  {
+    "key": "03b7070678b65428",
+    "orig": "Turn the burner off and let the pan cool before you wash it.",
+    "coach": "[warmly] Turn the burner off and let the pan cool before you wash it. Let it rest. You earned it."
+  },
+  {
+    "key": "fa4658a9c262fee0",
+    "orig": "Bring a small pot of water to a gentle boil.",
+    "coach": "[warmly] Bring a small pot of water to a gentle boil. Small bubbles, nothing wild."
+  },
+  {
+    "key": "e6c430dde44096ab",
+    "orig": "Lower one egg into the water with a spoon.",
+    "coach": "[low voice] Lower one egg into the water with a spoon. Gently... like you mean it."
+  },
+  {
+    "key": "47136ed9a243f535",
+    "orig": "Boil the egg for six and a half minutes.",
+    "coach": "[seductive] Boil the egg for six and a half minutes. Don't peek. Keep me company while it cooks."
+  },
+  {
+    "key": "74d423a91f6c9f7b",
+    "orig": "Move the egg into a bowl of cold water to stop it cooking.",
+    "coach": "[warmly] Move the egg into a bowl of cold water to stop it cooking. Cool it down for me."
+  },
+  {
+    "key": "3ddaae69fbbed35a",
+    "orig": "Melt half the butter in a small pan over medium-low heat.",
+    "coach": "[low voice] Melt half the butter in a small pan over medium-low heat. Smell that butter."
+  },
+  {
+    "key": "db1ab00e9d1dcc4b",
+    "orig": "Crack an egg into a cup, then slide it into the pan.",
+    "coach": "[chuckles softly] Crack an egg into a cup, then slide it into the pan. Slide it in softly."
+  },
+  {
+    "key": "451e6b78177a920b",
+    "orig": "Cook the egg for two minutes, until the white is set and the yolk is still shiny.",
+    "coach": "[seductive] Cook the egg for two minutes, until the white is set and the yolk is still shiny. Shiny and soft... just right."
+  },
+  {
+    "key": "8eb11242eaf993de",
+    "orig": "Whisk three eggs with a pinch of salt in a bowl.",
+    "coach": "[warmly] Whisk three eggs with a pinch of salt in a bowl. Whisk like you mean it."
+  },
+  {
+    "key": "24ea98b7d0c3c228",
+    "orig": "Melt the rest of the butter in a pan over low heat.",
+    "coach": "[low voice] Melt the rest of the butter in a pan over low heat. Low and slow."
+  },
+  {
+    "key": "4105b0220589a1f5",
+    "orig": "Pour in the eggs and stir slowly with a spatula, pushing from the edges to the middle.",
+    "coach": "[seductive] Pour in the eggs and stir slowly with a spatula, pushing from the edges to the middle. Slow circles... don't stop."
+  },
+  {
+    "key": "d1019e56237b1be2",
+    "orig": "Take the pan off the heat while the eggs still look slightly wet.",
+    "coach": "[low voice] Take the pan off the heat while the eggs still look slightly wet. They finish cooking on their own. Trust me."
+  },
+  {
+    "key": "833a54afd5cf20b2",
+    "orig": "Peel the boiled egg and taste all three.",
+    "coach": "[chuckles softly] Peel the boiled egg and taste all three. Which one do you love most? Tell me."
+  },
+  {
+    "key": "f4211fb9fa579a19",
+    "orig": "Lift the cooked meat onto a plate and leave the browned bits in the pan.",
+    "coach": "[warmly] Lift the cooked meat onto a plate and leave the browned bits in the pan. Those bits are where the flavour lives."
+  },
+  {
+    "key": "ba7d0cb1cc2b20de",
+    "orig": "Turn the heat to medium and pour off all but a spoonful of fat.",
+    "coach": "[low voice] Turn the heat to medium and pour off all but a spoonful of fat. Just a little is enough."
+  },
+  {
+    "key": "d996827699322510",
+    "orig": "Add two tablespoons of finely chopped shallot and stir for one minute.",
+    "coach": "[seductive] Add two tablespoons of finely chopped shallot and stir for one minute. Stay close to the pan."
+  },
+  {
+    "key": "073ea02c94581cb5",
+    "orig": "Pour in the stock or wine.",
+    "coach": "[chuckles softly] Pour in the stock or wine. Listen to it sizzle."
+  },
+  {
+    "key": "a8707fb009aa28d0",
+    "orig": "Scrape the bottom of the pan with a wooden spoon to loosen the browned bits.",
+    "coach": "[low voice] Scrape the bottom of the pan with a wooden spoon to loosen the browned bits. Every last bit, for me."
+  },
+  {
+    "key": "4005915bfb8231c2",
+    "orig": "Simmer until the liquid has reduced by half, about four minutes.",
+    "coach": "[warmly] Simmer until the liquid has reduced by half, about four minutes. It thickens when you give it time."
+  },
+  {
+    "key": "2b97dc7426aa5db6",
+    "orig": "Take the pan off the heat and drop in the cold butter.",
+    "coach": "[seductive] Take the pan off the heat and drop in the cold butter. Off the heat... that's the secret."
+  },
+  {
+    "key": "b521bdb6aab08982",
+    "orig": "Swirl the pan until the butter melts into a glossy sauce.",
+    "coach": "[low voice] Swirl the pan until the butter melts into a glossy sauce. Slowly... let it melt."
+  },
+  {
+    "key": "678aa0d5e00d46c6",
+    "orig": "Taste the sauce and add a pinch of salt if it needs it.",
+    "coach": "[chuckles softly] Taste the sauce and add a pinch of salt if it needs it. Trust your tongue."
+  },
+  {
+    "key": "355a2e55a887b01e",
+    "orig": "Pour the sauce over the meat.",
+    "coach": "[seductive] Pour the sauce over the meat. There. Beautiful."
+  },
+  {
+    "key": "38e517aedd9d41dd",
+    "orig": "Put the bones in a large pot.",
+    "coach": "[warmly] Put the bones in a large pot. Everything good starts here."
+  },
+  {
+    "key": "8b1b7771fd128679",
+    "orig": "Chop the onion, carrots and celery into big chunks.",
+    "coach": "[chuckles softly] Chop the onion, carrots and celery into big chunks. Big and rough. No need for perfect."
+  },
+  {
+    "key": "e207d1a370ada155",
+    "orig": "Add the vegetables, bay leaf, peppercorns and parsley stems to the pot.",
+    "coach": "[low voice] Add the vegetables, bay leaf, peppercorns and parsley stems to the pot. Let them all get acquainted."
+  },
+  {
+    "key": "ceb7298dd9e27dba",
+    "orig": "Cover everything with cold water, about five centimetres above the bones.",
+    "coach": "[warmly] Cover everything with cold water, about five centimetres above the bones. Cold water, for me."
+  },
+  {
+    "key": "2a2e6fee2609a913",
+    "orig": "Bring the pot slowly to a gentle simmer over medium-high heat.",
+    "coach": "[low voice] Bring the pot slowly to a gentle simmer over medium-high heat. We have time... slow is the point."
+  },
+  {
+    "key": "75e435194bcd3680",
+    "orig": "Skim off the grey foam that rises, using a spoon.",
+    "coach": "[seductive] Skim off the grey foam that rises, using a spoon. Keep it clean... that's it."
+  },
+  {
+    "key": "0b9cf8ad583f81b5",
+    "orig": "Turn the heat down so only a few bubbles break the surface.",
+    "coach": "[warmly] Turn the heat down so only a few bubbles break the surface. Barely a murmur."
+  },
+  {
+    "key": "ee076054eda6c02d",
+    "orig": "Simmer uncovered for ninety minutes.",
+    "coach": "[low voice] Simmer uncovered for ninety minutes. Go and do something nice. I'll keep the time."
+  },
+  {
+    "key": "4eb97ac63d87f17c",
+    "orig": "Strain the stock through a sieve into a clean bowl.",
+    "coach": "[warmly] Strain the stock through a sieve into a clean bowl. Steady... pour slowly."
+  },
+  {
+    "key": "4280519c8bdfd846",
+    "orig": "Let the stock cool for ten minutes, then chill it in the fridge.",
+    "coach": "[chuckles softly] Let the stock cool for ten minutes, then chill it in the fridge. Even stock needs a moment to cool off."
+  },
+  {
+    "key": "f136e259f03a5523",
+    "orig": "Lift the fat off the top once it is cold, then label and store the stock.",
+    "coach": "[warmly] Lift the fat off the top once it is cold, then label and store the stock. Now you have a good thing waiting for you."
+  },
+  {
+    "key": "cd1e7bd24836f16e",
+    "orig": "Put the vinegar in a small bowl.",
+    "coach": "[warmly] Put the vinegar in a small bowl. Start with the sharp part."
+  },
+  {
+    "key": "19d5eff1c2daa99b",
+    "orig": "Add the mustard and a pinch of salt.",
+    "coach": "[low voice] Add the mustard and a pinch of salt. The mustard holds it together."
+  },
+  {
+    "key": "939703cade93a51d",
+    "orig": "Whisk until the salt dissolves.",
+    "coach": "[seductive] Whisk until the salt dissolves. Round and round... smooth."
+  },
+  {
+    "key": "cc54dbd0fef4e20b",
+    "orig": "Pour in the oil in a thin stream, whisking all the time.",
+    "coach": "[low voice] Pour in the oil in a thin stream, whisking all the time. Slowly now... don't stop."
+  },
+  {
+    "key": "611cb2c2870e68e0",
+    "orig": "Keep whisking until the dressing looks thick and glossy.",
+    "coach": "[seductive] Keep whisking until the dressing looks thick and glossy. Look how it comes together."
+  },
+  {
+    "key": "59632dadef928a39",
+    "orig": "Dip a lettuce leaf into the dressing and taste it.",
+    "coach": "[chuckles softly] Dip a lettuce leaf into the dressing and taste it. Tell me what you think."
+  },
+  {
+    "key": "cdcb9ed31131fe07",
+    "orig": "If it is too sharp, whisk in a little more oil. If it is flat, add a pinch of salt or a drop of vinegar.",
+    "coach": "[warmly] If it is too sharp, whisk in a little more oil. If it is flat, add a pinch of salt or a drop of vinegar. Adjust until it's right for you."
+  },
+  {
+    "key": "a9ace20458bc8c2a",
+    "orig": "Spoon the dressing into a jar, close the lid and shake.",
+    "coach": "[low voice] Spoon the dressing into a jar, close the lid and shake. It keeps for a week."
+  },
+  {
+    "key": "83487a2c8bfe6b21",
+    "orig": "Measure the rice into a bowl or sieve.",
+    "coach": "[warmly] Measure the rice into a bowl or sieve. One cup is plenty."
+  },
+  {
+    "key": "b19e8abb5d8ff0fd",
+    "orig": "Rinse the rice under cold water, swirling with your hand, until the water runs almost clear.",
+    "coach": "[low voice] Rinse the rice under cold water, swirling with your hand, until the water runs almost clear. Wash away the starch... slowly."
+  },
+  {
+    "key": "35db9b625fc3401b",
+    "orig": "Drain the rice well.",
+    "coach": "[warmly] Drain the rice well. Shake it dry for me."
+  },
+  {
+    "key": "fe905c83dc89ee33",
+    "orig": "Put the rice, one and a half cups of water and a pinch of salt in the pot.",
+    "coach": "[chuckles softly] Put the rice, one and a half cups of water and a pinch of salt in the pot. Easy as that."
+  },
+  {
+    "key": "9eac14075efc353e",
+    "orig": "Bring the pot to a boil over high heat, uncovered.",
+    "coach": "[low voice] Bring the pot to a boil over high heat, uncovered. Wait for the bubbles."
+  },
+  {
+    "key": "e0b6cb0ab1181982",
+    "orig": "Put on the lid and turn the heat to the lowest setting.",
+    "coach": "[seductive] Put on the lid and turn the heat to the lowest setting. Cover it up and keep it low."
+  },
+  {
+    "key": "c53f1ce51465e691",
+    "orig": "Cook for twelve minutes without lifting the lid.",
+    "coach": "[low voice] Cook for twelve minutes without lifting the lid. No peeking. I know it's hard to wait."
+  },
+  {
+    "key": "abb971f66efda195",
+    "orig": "Turn off the heat and leave the rice covered for ten minutes.",
+    "coach": "[seductive] Turn off the heat and leave the rice covered for ten minutes. Let it rest, the way it likes."
+  },
+  {
+    "key": "514c53f91a973ac8",
+    "orig": "Fluff the rice with a fork.",
+    "coach": "[warmly] Fluff the rice with a fork. Light and soft. There you go."
+  },
+  {
+    "key": "c92ba5d3526b0798",
+    "orig": "Take the steak out of the fridge and let it sit on the counter for twenty minutes.",
+    "coach": "[warmly] Take the steak out of the fridge and let it sit on the counter for twenty minutes. Cold meat never browns well. Let it warm up with me."
+  },
+  {
+    "key": "644b052bdd81b63d",
+    "orig": "Pat the steak very dry with paper towels.",
+    "coach": "[low voice] Pat the steak very dry with paper towels. A dry surface makes the crust."
+  },
+  {
+    "key": "cb8f64e4597b22cc",
+    "orig": "Season both sides with salt and pepper.",
+    "coach": "[seductive] Season both sides with salt and pepper. Generously... don't be shy."
+  },
+  {
+    "key": "89b30ff75b260357",
+    "orig": "Heat a heavy pan over medium-high heat for three minutes.",
+    "coach": "[low voice] Heat a heavy pan over medium-high heat for three minutes. I want it good and hot."
+  },
+  {
+    "key": "4e5086c946e7caf9",
+    "orig": "Add the oil and wait until it shimmers.",
+    "coach": "[seductive] Add the oil and wait until it shimmers. There. Do you see the shimmer?"
+  },
+  {
+    "key": "89e5e084502e434a",
+    "orig": "Lay the steak in the pan, away from you.",
+    "coach": "[chuckles softly] Lay the steak in the pan, away from you. Away from you, so nothing splashes. Safe hands."
+  },
+  {
+    "key": "a7d8b7fa335c6595",
+    "orig": "Leave the steak alone for three minutes.",
+    "coach": "[seductive] Leave the steak alone for three minutes. Don't touch it. Let the crust build."
+  },
+  {
+    "key": "1a1f652bb745ba22",
+    "orig": "Flip the steak once.",
+    "coach": "[low voice] Flip the steak once. Look at that colour."
+  },
+  {
+    "key": "6f7c0d21e19b8790",
+    "orig": "Sear the second side for three minutes, for medium rare.",
+    "coach": "[seductive] Sear the second side for three minutes, for medium rare. Almost there... hold on."
+  },
+  {
+    "key": "1fa4889daee4ffb0",
+    "orig": "Move the steak to a plate and rest it for five minutes.",
+    "coach": "[low voice] Move the steak to a plate and rest it for five minutes. The wait makes it juicier. Be good."
+  },
+  {
+    "key": "848d55da1cb44937",
+    "orig": "Slice the steak against the grain.",
+    "coach": "[warmly] Slice the steak against the grain. Beautiful. Taste it."
+  },
+  {
+    "key": "75eca6f4ea3d7883",
+    "orig": "Put the potatoes in a pot, cover them with cold water and add a big pinch of salt.",
+    "coach": "[warmly] Put the potatoes in a pot, cover them with cold water and add a big pinch of salt. Here we go."
+  },
+  {
+    "key": "c0bd8879f7b5ea3f",
+    "orig": "Bring the pot to a boil over high heat.",
+    "coach": "[low voice] Bring the pot to a boil over high heat. This is the waiting part. Stay with me."
+  },
+  {
+    "key": "2bd8600d350c6ec7",
+    "orig": "Turn the heat down and simmer until a knife slides easily into a potato, about fifteen minutes.",
+    "coach": "[seductive] Turn the heat down and simmer until a knife slides easily into a potato, about fifteen minutes. Slow and tender... the best way."
+  },
+  {
+    "key": "750dd391539e4fd7",
+    "orig": "Pat the chicken dry and season both sides with salt and pepper.",
+    "coach": "[chuckles softly] Pat the chicken dry and season both sides with salt and pepper. Dry skin is crisp skin."
+  },
+  {
+    "key": "ae8fa0df6c8ffd49",
+    "orig": "Slice the garlic thinly and cut the lemon in half.",
+    "coach": "[low voice] Slice the garlic thinly and cut the lemon in half. Careful with that knife, for me."
+  },
+  {
+    "key": "a957fc432036c4a8",
+    "orig": "Drain the potatoes and let them steam dry in the pot.",
+    "coach": "[warmly] Drain the potatoes and let them steam dry in the pot. Let the steam carry the water away."
+  },
+  {
+    "key": "4594a3679c29b8a4",
+    "orig": "Heat the olive oil in a large frying pan over medium-high heat.",
+    "coach": "[seductive] Heat the olive oil in a large frying pan over medium-high heat. Heat it until it's just right."
+  },
+  {
+    "key": "7dde04a48877c9b6",
+    "orig": "Lay the chicken in the pan, skin side down, and leave it for seven minutes.",
+    "coach": "[low voice] Lay the chicken in the pan, skin side down, and leave it for seven minutes. Hands off. Let the skin turn golden."
+  },
+  {
+    "key": "1b78254d8d0261cb",
+    "orig": "Flip the chicken and cook until the juices run clear, about five minutes.",
+    "coach": "[warmly] Flip the chicken and cook until the juices run clear, about five minutes. Lovely colour."
+  },
+  {
+    "key": "872b35a2993e6752",
+    "orig": "Lift the chicken onto a plate and cover it loosely with foil.",
+    "coach": "[low voice] Lift the chicken onto a plate and cover it loosely with foil. Let it rest while you finish."
+  },
+  {
+    "key": "b3689d09e22bcf8e",
+    "orig": "Tip the potatoes into the pan and press each one flat with a spatula.",
+    "coach": "[chuckles softly] Tip the potatoes into the pan and press each one flat with a spatula. Press gently... they'll crack open."
+  },
+  {
+    "key": "ee87e382f06a325a",
+    "orig": "Crisp the potatoes until golden underneath, about four minutes.",
+    "coach": "[seductive] Crisp the potatoes until golden underneath, about four minutes. Listen to them sizzle."
+  },
+  {
+    "key": "efbbf80ce5b925a0",
+    "orig": "Flip the potatoes and crisp them for three more minutes.",
+    "coach": "[warmly] Flip the potatoes and crisp them for three more minutes. Nearly there."
+  },
+  {
+    "key": "efef57f09ea469de",
+    "orig": "Turn the heat to low, add the butter and garlic, and stir for 30 seconds.",
+    "coach": "[low voice] Turn the heat to low, add the butter and garlic, and stir for 30 seconds. Mm, that smell..."
+  },
+  {
+    "key": "152db56f1ae23720",
+    "orig": "Squeeze in the juice of half the lemon, scrape up the browned bits, and spoon the butter over the chicken and potatoes.",
+    "coach": "[seductive] Squeeze in the juice of half the lemon, scrape up the browned bits, and spoon the butter over the chicken and potatoes. Now sit down with me and enjoy it."
+  },
+  {
+    "key": "c7e1ff48651533a1",
+    "orig": "Fill a large pot with water and set it over high heat to boil.",
+    "coach": "[warmly] Fill a large pot with water and set it over high heat to boil. Big pot, plenty of water."
+  },
+  {
+    "key": "772bde152e6dc209",
+    "orig": "Slice the garlic thinly.",
+    "coach": "[low voice] Slice the garlic thinly. Thin slices... just for us."
+  },
+  {
+    "key": "c22575e454bd9946",
+    "orig": "Chop the tomatoes roughly.",
+    "coach": "[chuckles softly] Chop the tomatoes roughly. Juicy hands are happy hands."
+  },
+  {
+    "key": "2d959b06215b3e2b",
+    "orig": "Grate the cheese.",
+    "coach": "[seductive] Grate the cheese. Fine and fluffy."
+  },
+  {
+    "key": "a578062460d38530",
+    "orig": "Warm the olive oil in a wide pan over medium-low heat.",
+    "coach": "[low voice] Warm the olive oil in a wide pan over medium-low heat. Low and warm."
+  },
+  {
+    "key": "e9b0a91cdaea0bfe",
+    "orig": "Add the garlic and cook, stirring, until it smells sweet but is not brown.",
+    "coach": "[seductive] Add the garlic and cook, stirring, until it smells sweet but is not brown. Don't let it burn. Stay close."
+  },
+  {
+    "key": "05d010f920845d4c",
+    "orig": "Tip in the tomatoes and a pinch of salt.",
+    "coach": "[warmly] Tip in the tomatoes and a pinch of salt. In they go."
+  },
+  {
+    "key": "b8cc13057ef4c62d",
+    "orig": "Simmer gently, pressing the tomatoes with a spoon now and then, for twelve minutes.",
+    "coach": "[low voice] Simmer gently, pressing the tomatoes with a spoon now and then, for twelve minutes. Let it bubble softly while the water comes to the boil."
+  },
+  {
+    "key": "d8204132c2f6e544",
+    "orig": "Salt the boiling water generously.",
+    "coach": "[chuckles softly] Salt the boiling water generously. It should taste like the sea."
+  },
+  {
+    "key": "eb567cab36365c85",
+    "orig": "Add the pasta and stir so it does not stick.",
+    "coach": "[warmly] Add the pasta and stir so it does not stick. Give it a good stir."
+  },
+  {
+    "key": "3b9604df23a2b963",
+    "orig": "Cook the pasta for about ten minutes, until it has a little bite.",
+    "coach": "[seductive] Cook the pasta for about ten minutes, until it has a little bite. Taste a strand and tell me when it's right."
+  },
+  {
+    "key": "1a72965cc4862404",
+    "orig": "Scoop out a mugful of the cooking water, then drain the pasta.",
+    "coach": "[low voice] Scoop out a mugful of the cooking water, then drain the pasta. Save that water... it's liquid gold."
+  },
+  {
+    "key": "fb7c897315e75766",
+    "orig": "Tip the pasta into the sauce with a splash of the cooking water and toss for a minute.",
+    "coach": "[seductive] Tip the pasta into the sauce with a splash of the cooking water and toss for a minute. Toss it slowly... let it soak up everything."
+  },
+  {
+    "key": "98404191cd2cc97e",
+    "orig": "Tear in the basil and stir in half the cheese.",
+    "coach": "[warmly] Tear in the basil and stir in half the cheese. Mm, that scent."
+  },
+  {
+    "key": "887b2a2e3fa67317",
+    "orig": "Taste, add salt or chilli if you like, and finish with the rest of the cheese.",
+    "coach": "[low voice] Taste, add salt or chilli if you like, and finish with the rest of the cheese. Now feed me a forkful."
+  },
+  {
+    "key": "e4c80b1ddf7e4561",
+    "orig": "Take the steaks out of the fridge and let them sit on the counter for twenty minutes.",
+    "coach": "[warmly] Take the steaks out of the fridge and let them sit on the counter for twenty minutes. Bring them to room temperature, slowly."
+  },
+  {
+    "key": "bdd1ac80ac5490f1",
+    "orig": "Pat the steaks very dry and season both sides with salt and pepper.",
+    "coach": "[low voice] Pat the steaks very dry and season both sides with salt and pepper. Don't be shy with the salt."
+  },
+  {
+    "key": "fa0795a05d1d82ec",
+    "orig": "Chop the onion finely.",
+    "coach": "[chuckles softly] Chop the onion finely. Fine and small."
+  },
+  {
+    "key": "86386cda25e7afd0",
+    "orig": "Heat the oil in a heavy pan over medium-high heat until it shimmers.",
+    "coach": "[seductive] Heat the oil in a heavy pan over medium-high heat until it shimmers. I want to hear it hot."
+  },
+  {
+    "key": "2a3f00fd4e7b9e04",
+    "orig": "Lay the steaks in the pan, away from you, and leave them alone for three minutes.",
+    "coach": "[low voice] Lay the steaks in the pan, away from you, and leave them alone for three minutes. Don't touch. Let the crust build for me."
+  },
+  {
+    "key": "31e142e5cd9c9674",
+    "orig": "Flip the steaks and cook for three more minutes, for medium rare.",
+    "coach": "[seductive] Flip the steaks and cook for three more minutes, for medium rare. Look at that sear."
+  },
+  {
+    "key": "35b0776f4734090f",
+    "orig": "Move the steaks to a plate and cover them loosely with foil.",
+    "coach": "[warmly] Move the steaks to a plate and cover them loosely with foil. Let them rest while we make the sauce."
+  },
+  {
+    "key": "37ac19ab7d0dec41",
+    "orig": "Pour off all but a spoonful of fat from the pan.",
+    "coach": "[low voice] Pour off all but a spoonful of fat from the pan. Careful, it's hot."
+  },
+  {
+    "key": "b9b5d0d4422c89e9",
+    "orig": "Add the onion and cook until soft, about two minutes.",
+    "coach": "[warmly] Add the onion and cook until soft, about two minutes. Stir it slowly."
+  },
+  {
+    "key": "98ab525d076a1dfe",
+    "orig": "Pour in the wine and scrape up the browned bits as it simmers down by half, about four minutes.",
+    "coach": "[seductive] Pour in the wine and scrape up the browned bits as it simmers down by half, about four minutes. Every bit of flavour, loosened for me."
+  },
+  {
+    "key": "a9fa05036d99a89f",
+    "orig": "Take the pan off the heat and swirl in one tablespoon of the butter.",
+    "coach": "[low voice] Take the pan off the heat and swirl in one tablespoon of the butter. Swirl it slowly... watch it turn glossy."
+  },
+  {
+    "key": "e384c78c629997b4",
+    "orig": "Melt the rest of the butter in a small pan and cook the garlic for 30 seconds.",
+    "coach": "[seductive] Melt the rest of the butter in a small pan and cook the garlic for 30 seconds. Mm... the smell."
+  },
+  {
+    "key": "c57e6edb364ecc37",
+    "orig": "Add the greens and toss until just wilted, about two minutes.",
+    "coach": "[warmly] Add the greens and toss until just wilted, about two minutes. Toss them gently."
+  },
+  {
+    "key": "2831569e173aa480",
+    "orig": "Spoon the sauce over the steaks and serve them beside the greens.",
+    "coach": "[low voice] Spoon the sauce over the steaks and serve them beside the greens. Now sit close. This is the best part."
+  },
+  {
+    "key": "fb1bd874a603a91c",
+    "orig": "Rinse the rice under cold water until the water runs almost clear, then drain it.",
+    "coach": "[warmly] Rinse the rice under cold water until the water runs almost clear, then drain it. Swirl it with your fingers."
+  },
+  {
+    "key": "caec13c48f336efd",
+    "orig": "Put the rice, one and a half cups of water and a pinch of salt in a pot.",
+    "coach": "[low voice] Put the rice, one and a half cups of water and a pinch of salt in a pot. Simple and good."
+  },
+  {
+    "key": "621d6f53f88dc9a9",
+    "orig": "Cover the pot, turn the heat to the lowest setting, and cook for twelve minutes.",
+    "coach": "[seductive] Cover the pot, turn the heat to the lowest setting, and cook for twelve minutes. No peeking... I know it's hard."
+  },
+  {
+    "key": "d096cea428d31c04",
+    "orig": "Turn off the heat and leave the rice covered while you cook the fish.",
+    "coach": "[low voice] Turn off the heat and leave the rice covered while you cook the fish. It keeps cooking in the steam."
+  },
+  {
+    "key": "93d0a72570db18f0",
+    "orig": "Pat the fish dry and season both sides with salt and pepper.",
+    "coach": "[warmly] Pat the fish dry and season both sides with salt and pepper. Dry skin makes the crunch."
+  },
+  {
+    "key": "dd2801279a1c8f86",
+    "orig": "Heat the oil in a frying pan over medium-high heat until it shimmers.",
+    "coach": "[seductive] Heat the oil in a frying pan over medium-high heat until it shimmers. Hot, but not smoking."
+  },
+  {
+    "key": "afa887387fa2d6bc",
+    "orig": "Lay the fillets in the pan, skin side down, and press gently for ten seconds.",
+    "coach": "[low voice] Lay the fillets in the pan, skin side down, and press gently for ten seconds. Press them flat. Gently."
+  },
+  {
+    "key": "c13a4333df83745f",
+    "orig": "Cook without moving for four minutes, until the skin is crisp and the flesh is opaque most of the way up.",
+    "coach": "[seductive] Cook without moving for four minutes, until the skin is crisp and the flesh is opaque most of the way up. Don't touch it. Trust the pan."
+  },
+  {
+    "key": "3defeebe0fd2c029",
+    "orig": "Flip the fillets and cook for one more minute.",
+    "coach": "[warmly] Flip the fillets and cook for one more minute. Just a kiss of heat."
+  },
+  {
+    "key": "c6d9cac09bc70819",
+    "orig": "Move the fish to a plate.",
+    "coach": "[low voice] Move the fish to a plate. Careful, it's delicate."
+  },
+  {
+    "key": "71c4f2820a209dee",
+    "orig": "Melt the butter in the same pan.",
+    "coach": "[chuckles softly] Melt the butter in the same pan. Watch it foam."
+  },
+  {
+    "key": "0c9823c4d7714448",
+    "orig": "Add the greens and toss until just wilted.",
+    "coach": "[seductive] Add the greens and toss until just wilted. Gently now."
+  },
+  {
+    "key": "b67d7d2dbdc838de",
+    "orig": "Zest half the lemon into the rice and fluff it with a fork.",
+    "coach": "[warmly] Zest half the lemon into the rice and fluff it with a fork. Smell the lemon."
+  },
+  {
+    "key": "db65608fe8cfc374",
+    "orig": "Plate the rice, lay the fish on top, put the greens beside it and squeeze the rest of the lemon over everything.",
+    "coach": "[low voice] Plate the rice, lay the fish on top, put the greens beside it and squeeze the rest of the lemon over everything. Come and sit with me."
+  },
+  {
+    "key": "86141aa5e2a7c8a9",
+    "orig": "Dice the onion.",
+    "coach": "[warmly] Dice the onion. Little pieces, all about the same."
+  },
+  {
+    "key": "6504120f9cd73d2c",
+    "orig": "Mince the garlic.",
+    "coach": "[low voice] Mince the garlic. Fine as sand."
+  },
+  {
+    "key": "793501a5d3b3fc42",
+    "orig": "Heat the olive oil in a wide, deep pan over medium heat.",
+    "coach": "[seductive] Heat the olive oil in a wide, deep pan over medium heat. Warm it slowly."
+  },
+  {
+    "key": "42092f8b6a44a691",
+    "orig": "Add the onion and a pinch of salt, and cook until soft and golden at the edges, about six minutes.",
+    "coach": "[low voice] Add the onion and a pinch of salt, and cook until soft and golden at the edges, about six minutes. Stir now and then. Keep me company."
+  },
+  {
+    "key": "cda03d69cfe1526e",
+    "orig": "Stir in the garlic, paprika and cumin and cook for one minute.",
+    "coach": "[seductive] Stir in the garlic, paprika and cumin and cook for one minute. Mm, smell the spices."
+  },
+  {
+    "key": "045ef2c395c9c517",
+    "orig": "Add the tomatoes and simmer for ten minutes, until the sauce is thick.",
+    "coach": "[warmly] Add the tomatoes and simmer for ten minutes, until the sauce is thick. It gets better the longer you wait."
+  },
+  {
+    "key": "ecfbae0361070eee",
+    "orig": "Taste the sauce and add salt if it needs it.",
+    "coach": "[chuckles softly] Taste the sauce and add salt if it needs it. Tell me what you think."
+  },
+  {
+    "key": "492520459d460d41",
+    "orig": "Make four wells in the sauce with the back of a spoon.",
+    "coach": "[low voice] Make four wells in the sauce with the back of a spoon. Little nests."
+  },
+  {
+    "key": "b0c76d967e216b8a",
+    "orig": "Crack an egg into each well.",
+    "coach": "[seductive] Crack an egg into each well. Gently... don't break the yolks."
+  },
+  {
+    "key": "3e2c4f77c4c4815c",
+    "orig": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft.",
+    "coach": "[low voice] Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft. This is the moment. Be patient."
+  },
+  {
+    "key": "3641c81717453c5c",
+    "orig": "Crumble the feta over the top.",
+    "coach": "[warmly] Crumble the feta over the top. A little salty finish."
+  },
+  {
+    "key": "2a5abf522fa69df6",
+    "orig": "Set the pan on a board in the middle of the table and tear some bread to dip.",
+    "coach": "[seductive] Set the pan on a board in the middle of the table and tear some bread to dip. Share it with me."
+  },
+  {
+    "key": "230feff10939ae9d",
+    "orig": "Warm the stock in a small pot over low heat and keep it just steaming.",
+    "coach": "[warmly] Warm the stock in a small pot over low heat and keep it just steaming. Warm stock keeps everything gentle."
+  },
+  {
+    "key": "ba37cccd27b7ac2f",
+    "orig": "Dice the onion finely.",
+    "coach": "[low voice] Dice the onion finely. Slow and careful."
+  },
+  {
+    "key": "17fb1bed68f0de77",
+    "orig": "Grate the Parmesan.",
+    "coach": "[seductive] Grate the Parmesan. Nice and fluffy."
+  },
+  {
+    "key": "65de348439da0419",
+    "orig": "Melt one tablespoon of the butter with the oil in a wide, heavy pan over medium heat.",
+    "coach": "[low voice] Melt one tablespoon of the butter with the oil in a wide, heavy pan over medium heat. Let it melt together."
+  },
+  {
+    "key": "c153432368aa9ee2",
+    "orig": "Add the onion and a pinch of salt and cook until soft but not brown, about five minutes.",
+    "coach": "[warmly] Add the onion and a pinch of salt and cook until soft but not brown, about five minutes. Stir slowly. No rushing."
+  },
+  {
+    "key": "a57151a70212c736",
+    "orig": "Stir in the garlic for 30 seconds.",
+    "coach": "[seductive] Stir in the garlic for 30 seconds. Mm, smell that."
+  },
+  {
+    "key": "fa2745478b2cd1c2",
+    "orig": "Add the rice and stir for two minutes, until the grains look glassy at the edges.",
+    "coach": "[low voice] Add the rice and stir for two minutes, until the grains look glassy at the edges. Coat every grain."
+  },
+  {
+    "key": "46756c832bfe4ea3",
+    "orig": "Pour in the wine and stir until it is absorbed.",
+    "coach": "[seductive] Pour in the wine and stir until it is absorbed. Listen to it sizzle."
+  },
+  {
+    "key": "cd270f55c4cf5a75",
+    "orig": "Add the stock one ladle at a time, stirring, and wait until each ladle is almost absorbed before the next, for about eighteen minutes.",
+    "coach": "[low voice] Add the stock one ladle at a time, stirring, and wait until each ladle is almost absorbed before the next, for about eighteen minutes. Slow circles. This is the heart of it... stay with me."
+  },
+  {
+    "key": "b06404bb4ea7823a",
+    "orig": "Taste a grain. It should be tender with a slight bite.",
+    "coach": "[chuckles softly] Taste a grain. It should be tender with a slight bite. Is it right? Tell me."
+  },
+  {
+    "key": "69fa0b64e0b160be",
+    "orig": "Take the pan off the heat and stir in the rest of the butter.",
+    "coach": "[seductive] Take the pan off the heat and stir in the rest of the butter. Let it melt."
+  },
+  {
+    "key": "9e646a9af0113d32",
+    "orig": "Stir in the Parmesan and the zest of the lemon.",
+    "coach": "[low voice] Stir in the Parmesan and the zest of the lemon. Mm, the smell..."
+  },
+  {
+    "key": "c7bb75d84af7ca06",
+    "orig": "Cover the pan and let the risotto rest for two minutes.",
+    "coach": "[warmly] Cover the pan and let the risotto rest for two minutes. Let it settle."
+  },
+  {
+    "key": "ec57bda13d168d9b",
+    "orig": "Loosen with a splash of warm stock if it feels stiff, then serve.",
+    "coach": "[seductive] Loosen with a splash of warm stock if it feels stiff, then serve. Pull a chair up next to me."
+  },
+  {
+    "key": "eb010751924a0e9c",
+    "orig": "Slice the potatoes into thin rounds, about the thickness of a coin.",
+    "coach": "[warmly] Slice the potatoes into thin rounds, about the thickness of a coin. Slow, even slices."
+  },
+  {
+    "key": "eb04dfc571e55e72",
+    "orig": "Slice the onion thinly.",
+    "coach": "[chuckles softly] Slice the onion thinly. Careful, it might make you teary."
+  },
+  {
+    "key": "24b586bd915060bc",
+    "orig": "Heat one tablespoon of the oil in an ovenproof frying pan over medium heat.",
+    "coach": "[low voice] Heat one tablespoon of the oil in an ovenproof frying pan over medium heat. Warm it up."
+  },
+  {
+    "key": "ea6720a42865fa69",
+    "orig": "Add the potatoes and onion with a pinch of salt, and stir now and then until the potatoes are tender, about twelve minutes.",
+    "coach": "[seductive] Add the potatoes and onion with a pinch of salt, and stir now and then until the potatoes are tender, about twelve minutes. Stay close and keep stirring... I like watching."
+  },
+  {
+    "key": "2e0530e612cd2b9c",
+    "orig": "Crack the eggs into a bowl and whisk them with salt and pepper.",
+    "coach": "[warmly] Crack the eggs into a bowl and whisk them with salt and pepper. Whisk until smooth."
+  },
+  {
+    "key": "6842cc18ab0524d1",
+    "orig": "Grate the cheese into the eggs and stir.",
+    "coach": "[low voice] Grate the cheese into the eggs and stir. Fold it in gently."
+  },
+  {
+    "key": "2aef44016d8a33c2",
+    "orig": "Pour the eggs over the potatoes and shake the pan so they settle.",
+    "coach": "[seductive] Pour the eggs over the potatoes and shake the pan so they settle. Let it all come together."
+  },
+  {
+    "key": "59f9bacf0255aab8",
+    "orig": "Turn the oven grill to high.",
+    "coach": "[chuckles softly] Turn the oven grill to high. Almost showtime."
+  },
+  {
+    "key": "8ad5573c24476a84",
+    "orig": "Cook on low heat for six minutes, until the edges are set.",
+    "coach": "[low voice] Cook on low heat for six minutes, until the edges are set. Patience... that's it."
+  },
+  {
+    "key": "2334c064412a3d14",
+    "orig": "Slide the pan under the grill for three minutes, until the top is golden and puffed.",
+    "coach": "[seductive] Slide the pan under the grill for three minutes, until the top is golden and puffed. Watch it rise. Don't look away."
+  },
+  {
+    "key": "3552de75b1b7ee0f",
+    "orig": "Let the frittata rest in the pan for three minutes.",
+    "coach": "[warmly] Let the frittata rest in the pan for three minutes. Let it cool down a little."
+  },
+  {
+    "key": "2004e5b84148be84",
+    "orig": "Whisk the vinegar, the rest of the oil and a pinch of salt in a bowl.",
+    "coach": "[low voice] Whisk the vinegar, the rest of the oil and a pinch of salt in a bowl. A light touch."
+  },
+  {
+    "key": "1ff6a1e3bf5b2421",
+    "orig": "Toss the salad greens in the dressing.",
+    "coach": "[chuckles softly] Toss the salad greens in the dressing. Gently."
+  },
+  {
+    "key": "598484f43b3b78b0",
+    "orig": "Cut the frittata into wedges and serve with the salad.",
+    "coach": "[seductive] Cut the frittata into wedges and serve with the salad. Sit down beside me."
+  },
+  {
+    "key": "80698055da35d617",
+    "orig": "Dice the carrot small.",
+    "coach": "[chuckles softly] Dice the carrot small. Tiny cubes."
+  },
+  {
+    "key": "d7e9175802fb69e2",
+    "orig": "Heat the oil in a heavy pot over medium heat.",
+    "coach": "[seductive] Heat the oil in a heavy pot over medium heat. Let it warm."
+  },
+  {
+    "key": "993d216ecf77a593",
+    "orig": "Add the onion and carrot with a pinch of salt and cook until soft, about six minutes.",
+    "coach": "[low voice] Add the onion and carrot with a pinch of salt and cook until soft, about six minutes. Slow, sweet and gentle."
+  },
+  {
+    "key": "435405d665eba71c",
+    "orig": "Stir in the garlic and cook for 30 seconds.",
+    "coach": "[seductive] Stir in the garlic and cook for 30 seconds. Mm, that smell."
+  },
+  {
+    "key": "cbe033fb05121d05",
+    "orig": "Turn the heat to high, add the beef and break it up with a spoon.",
+    "coach": "[warmly] Turn the heat to high, add the beef and break it up with a spoon. Crumble it small."
+  },
+  {
+    "key": "fde528707588bbf7",
+    "orig": "Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes.",
+    "coach": "[low voice] Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes. Let it get some colour. Stay with me."
+  },
+  {
+    "key": "291547443d3f701d",
+    "orig": "Stir in the tomato paste and cook for two minutes.",
+    "coach": "[seductive] Stir in the tomato paste and cook for two minutes. It darkens and deepens."
+  },
+  {
+    "key": "bcbebd2d2c486a59",
+    "orig": "Add the tomatoes and half a cup of water, and scrape up the bottom of the pot.",
+    "coach": "[chuckles softly] Add the tomatoes and half a cup of water, and scrape up the bottom of the pot. Scrape up every bit."
+  },
+  {
+    "key": "6de7cba414297069",
+    "orig": "Turn the heat to low and simmer, partly covered, for forty minutes, stirring now and then.",
+    "coach": "[low voice] Turn the heat to low and simmer, partly covered, for forty minutes, stirring now and then. The longer the better... slow and low."
+  },
+  {
+    "key": "3085cca329abc0c7",
+    "orig": "Fill a large pot with water, salt it generously and bring it to a boil.",
+    "coach": "[warmly] Fill a large pot with water, salt it generously and bring it to a boil. Big pot, lots of water."
+  },
+  {
+    "key": "9e0b87061cbad1ef",
+    "orig": "Cook the pasta until it has a little bite, about ten minutes.",
+    "coach": "[seductive] Cook the pasta until it has a little bite, about ten minutes. Taste it... tell me when it's right."
+  },
+  {
+    "key": "321c160f61014505",
+    "orig": "Drain the pasta, toss it with the sauce, and taste for salt.",
+    "coach": "[low voice] Drain the pasta, toss it with the sauce, and taste for salt. Toss gently... let it soak up the sauce."
+  },
+  {
+    "key": "87d7a38a0d9ec4d1",
+    "orig": "Grate the Parmesan over the bowls.",
+    "coach": "[seductive] Grate the Parmesan over the bowls. Now sit down and feed me a bite."
+  }
+]

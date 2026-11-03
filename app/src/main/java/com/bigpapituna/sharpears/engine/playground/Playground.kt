@@ -45,83 +45,92 @@ const val PLAYGROUND_ID = "playground"
  * A Playground step that draws its own stage (ui/playground's registry) instead of the embedded player. Each still has
  * an ordinary [Step.kind] and exercise, so a screen that does not know the game can play it in the player.
  */
-enum class Game {
+sealed class Game {
+    // ponytail: stand-in for the pack branches. Game was an enum; the chess steps carry parameters, so it is a
+    // sealed class with the old entries as objects plus the two chess data classes at the end. packs core owns the real
+    // conversion: take core's Game and drop this one (CourseChess.kt only needs Game.ChessPuzzle and Game.ChessReach).
+    val name: String get() = this::class.simpleName.orEmpty()
+    companion object { val entries: List<Game> by lazy { listOf(HIGH_LOW, KEY_HUNT, CLAP, SOFT_LOUD, CONCERT, ECHO, CHORD, SOFT_LOUD_TUNE, SET_LIST, PICK, HAND, PEDAL, BALLOONS, CAROUSEL, STRONGMAN, PHOTO, COPY, TAP, BEAT, HIGHER_LOWER, LOUD_QUIET, TEMPO, SKY_CHORD, JAM) } }
     /** The pup flies up on high keys and lands on low ones: any-of groups over half the piano, heard by the note matcher (StageKeys). */
-    HIGH_LOW,
+    object HIGH_LOW : Game()
     /** A big keyboard: the dog houses (two black keys), the fences (three) or the Cs light up as they are found. */
-    KEY_HUNT,
+    object KEY_HUNT : Game()
     /** Clap with the pup's drum ([ClapCounter]); the exercise's beats and tempo set the drum. */
-    CLAP,
+    object CLAP : Game()
     /** Keep the pup asleep with soft notes, wake him with loud ones ([SoftLoudGame]); a toy, it never fails. */
-    SOFT_LOUD,
+    object SOFT_LOUD : Game()
     /**
      * Play a song for everyone, in time; passes at [CONCERT_PASS]. The lesson's [concertPlan] says which: pick one of
      * three (the garden's [CONCERT_SONGS], the pond's), the next of the kid's recital songs (the concert hall), or the
      * page's own song for the step (2.3: the workshop's Mary, the treehouse's and the night sky's two each).
      */
-    CONCERT,
+    object CONCERT : Game()
     /**
      * 2.2, copy the pup: each round is a little tune (the notes between two rests of the exercise) that the pup plays,
      * with frogs on lily pads at the pond and lights on the stage in the concert hall, then hears back note by note.
      */
-    ECHO,
+    object ECHO : Game()
     /** 2.2, the pond's first chord: three keys at once (the exercise's chords), and the pup settles on them. */
-    CHORD,
+    object CHORD : Game()
     /**
      * 2.2, soft and loud for real: a tune (the exercise's phrases) the usual way, then softly, then loudly, each graded
      * as a whole ([TuneLoudness]); the pup naps or wakes. A toy, it never fails.
      */
-    SOFT_LOUD_TUNE,
+    object SOFT_LOUD_TUNE : Game()
     /**
      * 2.2, pick your three: choose three songs from the shelf ([SHELF]) for the recital and play the start of each once
      * (wait mode). The exercise is the default set's first bite, for a screen that does not know the game.
      */
-    SET_LIST,
+    object SET_LIST : Game()
     /**
      * 2.3, the workshop: tap the picture that is right ([pickRounds]: how to sit, a level wrist, a short or long note, the
      * pedal down or up). No microphone; three tries and the round goes by. The exercise is a middle C, for a screen that
      * does not know the game.
      */
-    PICK,
+    object PICK : Game()
     /**
      * 2.3, the workshop: the painted hand over big keys, a finger on each key of its home; each round the hand presses
      * a finger and the kid plays the key under it ([handLook]: a bubble under the palm, the finger numbers called).
      */
-    HAND,
+    object HAND : Game()
     /** 2.3, the workshop: play a little tune, and the pup plays it back with the sustain pedal down (the soft foot presses it). */
-    PEDAL,
+    object PEDAL : Game()
     /** 2.3, the fair: the pup calls a balloon by its colour (a letter for readers); its key pops it. A round is a bunch of balloons. */
-    BALLOONS,
+    object BALLOONS : Game()
     /** 2.3, the fair: C D E F G and back, a run a round; every smooth run spins the carousel faster. */
-    CAROUSEL,
+    object CAROUSEL : Game()
     /** 2.3, the fair: a heavy note sends the puck up the strongman's pole, the biggest rings the bell. Every height is cheered. */
-    STRONGMAN,
+    object STRONGMAN : Game()
     /** 2.3, the fair: pick a song from the shelf, play its start three times (three photos), hear it back, send the photo card. */
-    PHOTO,
+    object PHOTO : Game()
     /**
      * 2.3, the treehouse (and once under the stars): copy the pup a phrase at a time. In the treehouse the painted hand
      * plays each note with its finger and the pup calls the fingers; by ear, after the first round only the sound is
      * left ([StageGame.Copy]); under the stars the stars sing the tune.
      */
-    COPY,
+    object COPY : Game()
     /**
      * 2.3: the app plays, the kid taps the answer ([StageGame.Tap], [TapQuiz]): which finger the painted hand pressed (then
      * the key), up or down, same or different, which was louder, fast or slow, long or short, happy or sad. The exercise
      * is the sounds it plays, for a screen that does not know the game.
      */
-    TAP,
+    object TAP : Game()
     /** 2.3, the night sky: middle C on every beat of the pup's drum or the metronome, a star a beat ([StageGame.Beat], [BeatStars]). */
-    BEAT,
+    object BEAT : Game()
     /** 2.3, the night sky: a note higher or lower than the pup's ([StageGame.HigherLower], [HigherLowerJudge]); any key that way counts. */
-    HIGHER_LOWER,
+    object HIGHER_LOWER : Game()
     /** 2.3, the night sky: middle C your usual way, then loud and quiet, each note graded ([StageGame.LoudQuiet], [TuneLoudness]). */
-    LOUD_QUIET,
+    object LOUD_QUIET : Game()
     /** 2.3, the night sky: C to G your usual way, then fast and slow ([StageGame.Tempo], [TempoTune]): the rabbit and the turtle. */
-    TEMPO,
+    object TEMPO : Game()
     /** 2.3, the night sky: the happy chord, C E G together, three times ([ChordJudge]); the rain cloud turns into the sun. */
-    SKY_CHORD,
+    object SKY_CHORD : Game()
     /** 2.3, the night sky: any black keys with the band ([StageGame.Jam], [StarJam]), every note a star; a toy, it never fails. */
-    JAM,
+    object JAM : Game()
+    /** Stub (packs content-chess-cook): `count` puzzles of `theme` in the `rating` band, graded against the known solution. */
+    data class ChessPuzzle(val theme: String, val rating: IntRange, val count: Int) : Game()
+    /** Stub (packs content-chess-cook): move `piece` (K Q R B N P) standing on `from` to every square it can reach. */
+    data class ChessReach(val piece: String, val from: String) : Game()
 }
 
 /**

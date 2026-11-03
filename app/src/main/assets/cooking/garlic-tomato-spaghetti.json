@@ -1,0 +1,109 @@
+{
+  "id": "garlic-tomato-spaghetti",
+  "title": "Garlic and tomato spaghetti",
+  "serves": 2,
+  "minutes": 40,
+  "ingredients": [
+    "200 g dried pasta, spaghetti or linguine",
+    "4 cloves garlic",
+    "400 g ripe tomatoes, or one tin of tomatoes",
+    "3 tablespoons olive oil",
+    "50 g Parmesan cheese",
+    "a handful of basil",
+    "a pinch of chilli flakes",
+    "salt"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Fill a large pot with water and set it over high heat to boil.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Slice the garlic thinly.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Chop the tomatoes roughly.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Grate the cheese.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Warm the olive oil in a wide pan over medium-low heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the garlic and cook, stirring, until it smells sweet but is not brown.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Tip in the tomatoes and a pinch of salt.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Simmer gently, pressing the tomatoes with a spoon now and then, for twelve minutes.",
+      "seconds": 720,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Salt the boiling water generously.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the pasta and stir so it does not stick.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cook the pasta for about ten minutes, until it has a little bite.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Scoop out a mugful of the cooking water, then drain the pasta.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Tip the pasta into the sauce with a splash of the cooking water and toss for a minute.",
+      "seconds": 75,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Tear in the basil and stir in half the cheese.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Taste, add salt or chilli if you like, and finish with the rest of the cheese.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "salmon-lemon-rice",
+  "title": "Crisp-skin salmon with lemon rice and greens",
+  "serves": 2,
+  "minutes": 35,
+  "ingredients": [
+    "2 skin-on fish fillets, salmon or trout",
+    "1 cup white rice",
+    "1 lemon",
+    "a big handful of greens, such as spinach",
+    "2 tablespoons butter",
+    "1 tablespoon oil",
+    "salt and pepper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Rinse the rice under cold water until the water runs almost clear, then drain it.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Put the rice, one and a half cups of water and a pinch of salt in a pot.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Bring the pot to a boil over high heat.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cover the pot, turn the heat to the lowest setting, and cook for twelve minutes.",
+      "seconds": 720,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Turn off the heat and leave the rice covered while you cook the fish.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pat the fish dry and season both sides with salt and pepper.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the oil in a frying pan over medium-high heat until it shimmers.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Lay the fillets in the pan, skin side down, and press gently for ten seconds.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cook without moving for four minutes, until the skin is crisp and the flesh is opaque most of the way up.",
+      "seconds": 240,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Flip the fillets and cook for one more minute.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Move the fish to a plate.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Melt the butter in the same pan.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the greens and toss until just wilted.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Zest half the lemon into the rice and fluff it with a fork.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Plate the rice, lay the fish on top, put the greens beside it and squeeze the rest of the lemon over everything.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

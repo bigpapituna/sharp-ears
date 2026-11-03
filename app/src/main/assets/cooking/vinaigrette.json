@@ -1,0 +1,64 @@
+{
+  "id": "vinaigrette",
+  "title": "A vinaigrette",
+  "serves": 0,
+  "minutes": 5,
+  "ingredients": [
+    "1 tablespoon vinegar or lemon juice",
+    "3 tablespoons olive oil",
+    "1 teaspoon Dijon mustard",
+    "a pinch of salt",
+    "a leaf of lettuce to taste with"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Put the vinegar in a small bowl.",
+      "seconds": 15,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the mustard and a pinch of salt.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Whisk until the salt dissolves.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour in the oil in a thin stream, whisking all the time.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Keep whisking until the dressing looks thick and glossy.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Dip a lettuce leaf into the dressing and taste it.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "If it is too sharp, whisk in a little more oil. If it is flat, add a pinch of salt or a drop of vinegar.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Spoon the dressing into a jar, close the lid and shake.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "potato-onion-frittata",
+  "title": "Potato, onion and cheese frittata with salad",
+  "serves": 2,
+  "minutes": 40,
+  "ingredients": [
+    "300 g waxy potatoes",
+    "1 onion",
+    "6 eggs",
+    "80 g cheese, cheddar or gruyere",
+    "a handful of salad greens",
+    "2 tablespoons olive oil",
+    "1 teaspoon vinegar",
+    "salt and pepper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Slice the potatoes into thin rounds, about the thickness of a coin.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Slice the onion thinly.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat one tablespoon of the oil in an ovenproof frying pan over medium heat.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the potatoes and onion with a pinch of salt, and stir now and then until the potatoes are tender, about twelve minutes.",
+      "seconds": 720,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Crack the eggs into a bowl and whisk them with salt and pepper.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Grate the cheese into the eggs and stir.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour the eggs over the potatoes and shake the pan so they settle.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Turn the oven grill to high.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cook on low heat for six minutes, until the edges are set.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Slide the pan under the grill for three minutes, until the top is golden and puffed.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Let the frittata rest in the pan for three minutes.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Whisk the vinegar, the rest of the oil and a pinch of salt in a bowl.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Toss the salad greens in the dressing.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cut the frittata into wedges and serve with the salad.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

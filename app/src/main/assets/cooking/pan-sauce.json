@@ -1,0 +1,76 @@
+{
+  "id": "pan-sauce",
+  "title": "A pan sauce",
+  "serves": 0,
+  "minutes": 10,
+  "ingredients": [
+    "the pan you just cooked a steak or chicken in",
+    "1 shallot or small onion",
+    "120 ml stock or dry white wine",
+    "1 tablespoon cold butter",
+    "a pinch of salt"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Lift the cooked meat onto a plate and leave the browned bits in the pan.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Turn the heat to medium and pour off all but a spoonful of fat.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add two tablespoons of finely chopped shallot and stir for one minute.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour in the stock or wine.",
+      "seconds": 15,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Scrape the bottom of the pan with a wooden spoon to loosen the browned bits.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Simmer until the liquid has reduced by half, about four minutes.",
+      "seconds": 240,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Take the pan off the heat and drop in the cold butter.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Swirl the pan until the butter melts into a glossy sauce.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Taste the sauce and add a pinch of salt if it needs it.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour the sauce over the meat.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

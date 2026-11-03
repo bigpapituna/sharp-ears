@@ -1,0 +1,110 @@
+{
+  "id": "parmesan-risotto",
+  "title": "Parmesan risotto with lemon",
+  "serves": 2,
+  "minutes": 45,
+  "ingredients": [
+    "1 cup risotto rice, such as arborio",
+    "1 onion",
+    "2 cloves garlic",
+    "4 cups warm vegetable stock",
+    "half a cup of dry white wine",
+    "2 tablespoons butter",
+    "50 g Parmesan cheese",
+    "1 lemon",
+    "1 tablespoon olive oil"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Warm the stock in a small pot over low heat and keep it just steaming.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Dice the onion finely.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Mince the garlic.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Grate the Parmesan.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Melt one tablespoon of the butter with the oil in a wide, heavy pan over medium heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the onion and a pinch of salt and cook until soft but not brown, about five minutes.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Stir in the garlic for 30 seconds.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the rice and stir for two minutes, until the grains look glassy at the edges.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour in the wine and stir until it is absorbed.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the stock one ladle at a time, stirring, and wait until each ladle is almost absorbed before the next, for about eighteen minutes.",
+      "seconds": 1080,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Taste a grain. It should be tender with a slight bite.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Take the pan off the heat and stir in the rest of the butter.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Stir in the Parmesan and the zest of the lemon.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cover the pan and let the risotto rest for two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Loosen with a splash of warm stock if it feels stiff, then serve.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

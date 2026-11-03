@@ -1,0 +1,87 @@
+{
+  "id": "eggs-three-ways",
+  "title": "Eggs three ways",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "6 eggs",
+    "1 tablespoon butter",
+    "a pinch of salt",
+    "a small pot of water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Bring a small pot of water to a gentle boil.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Lower one egg into the water with a spoon.",
+      "seconds": 15,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Boil the egg for six and a half minutes.",
+      "seconds": 390,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Move the egg into a bowl of cold water to stop it cooking.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Melt half the butter in a small pan over medium-low heat.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Crack an egg into a cup, then slide it into the pan.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cook the egg for two minutes, until the white is set and the yolk is still shiny.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Whisk three eggs with a pinch of salt in a bowl.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Melt the rest of the butter in a pan over low heat.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pour in the eggs and stir slowly with a spatula, pushing from the edges to the middle.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0
+    },
+    {
+      "text": "Take the pan off the heat while the eggs still look slightly wet.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Peel the boiled egg and taste all three.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

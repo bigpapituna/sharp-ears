@@ -1,0 +1,85 @@
+{
+  "id": "stock",
+  "title": "A stock",
+  "serves": 0,
+  "minutes": 125,
+  "ingredients": [
+    "500 g chicken bones, or one carcass",
+    "1 onion",
+    "2 carrots",
+    "2 celery stalks",
+    "1 bay leaf",
+    "5 peppercorns",
+    "a few parsley stems",
+    "about 2 litres cold water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Put the bones in a large pot.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Chop the onion, carrots and celery into big chunks.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the vegetables, bay leaf, peppercorns and parsley stems to the pot.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Cover everything with cold water, about five centimetres above the bones.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Bring the pot slowly to a gentle simmer over medium-high heat.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120
+    },
+    {
+      "text": "Skim off the grey foam that rises, using a spoon.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Turn the heat down so only a few bubbles break the surface.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Simmer uncovered for ninety minutes.",
+      "seconds": 5400,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Strain the stock through a sieve into a clean bowl.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Let the stock cool for ten minutes, then chill it in the fridge.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120
+    },
+    {
+      "text": "Lift the fat off the top once it is cold, then label and store the stock.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    }
+  ]
+}

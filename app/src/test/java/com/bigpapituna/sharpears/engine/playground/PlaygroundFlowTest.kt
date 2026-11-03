@@ -96,6 +96,8 @@ class PlaygroundFlowTest {
             Game.TAP -> tap(StageGames.forStage(step), kid, w)
             Game.BEAT -> beat(ex, kid, w)
             Game.JAM -> jam(StageGames.forStage(step), ex, kid, w)
+            // Stub (packs content-chess-cook): the Playground courses hold none of the chess games.
+            is Game.ChessPuzzle, is Game.ChessReach -> error("${lessonId}: a chess game in the Playground")
             null -> when (step.kind) {
                 StepKind.PERFORM -> perform(ex, kid, w)
                 StepKind.LISTEN -> listen(step, w)
