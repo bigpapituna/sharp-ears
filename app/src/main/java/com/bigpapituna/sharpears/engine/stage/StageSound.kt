@@ -141,13 +141,22 @@ class StageSound(
     /** The piano's samples by the note each was recorded at (the host loaded them). */
     @Synchronized fun piano(samples: Map<Int, Int>) { piano = samples }
 
+    private var strings: Map<Int, Int> = emptyMap()     // 2.20: a string instrument's sample per midi; empty: the piano
+
+    /**
+     * 2.20: the notes sound as a string instrument: [samples] holds one per midi of its range (audio/Stage.instrument loads
+     * them); a note outside it (a chime's high sparkle) stays the piano's. Empty: the piano for every note again.
+     */
+    @Synchronized fun strings(samples: Map<Int, Int>) { strings = samples }
+
     /** A piano note: the nearest sample at the right rate, louder with [velocity], ducked while a line asks for it. */
     @Synchronized fun noteOn(midi: Int, velocity: Int) {
-        if (piano.isEmpty()) return
-        val (sample, rate) = sampleFor(midi, piano.keys)
+        val set = if (midi in strings) strings else piano
+        if (set.isEmpty()) return
+        val (sample, rate) = sampleFor(midi, set.keys)
         val volume = 0.3f + 0.7f * velocity / 127f
         streams.remove(midi)?.let { release(it, Ducking.volume(struck[midi] ?: 1f, ducked)) }
-        val stream = bank.play(piano.getValue(sample), Ducking.volume(volume, ducked), rate, 1)
+        val stream = bank.play(set.getValue(sample), Ducking.volume(volume, ducked), rate, 1)
         if (stream == 0) { log("piano: $midi did not sound (no stream)"); return }
         streams[midi] = stream
         struck[midi] = volume

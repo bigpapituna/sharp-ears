@@ -903,7 +903,8 @@ class MainActivity : ComponentActivity() {
             route == "email" -> return setContent { com.bigpapituna.sharpears.ui.brief.email.EmailDemo(intent, profile) { finish() } }
             route == "skin" -> return setContent { com.bigpapituna.sharpears.ui.skin.SkinDemo(intent, sampler, midi, mic, voice, prefs) { samplerReady.value } }
             routes && intent.getStringExtra("lesson") != null ->
-                COURSE.flatMap { it.lessons }.first { it.id == intent.getStringExtra("lesson") }.let {
+                // 2.20: a ukulele or guitar lesson too (engine/strings/Courses: the id's prefix names its course).
+                com.bigpapituna.sharpears.engine.strings.Courses.lesson(intent.getStringExtra("lesson")!!)!!.let {
                     Screen.Lesson(it, Screen.Home(HomeTab.LEARN), intent.getIntExtra("step", 0), debugStart.inject, intent.getStringExtra("midi"), intent.getIntExtra("scene", 0))
                 }
             openSong == null -> Screen.Home()

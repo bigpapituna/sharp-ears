@@ -225,6 +225,8 @@ fun PlayerScreen(
     band: com.bigpapituna.sharpears.engine.chords.BandBed? = null,
     /** 2.10: every right key (a note or a group done), for the lesson pup's wag. */
     onRightKey: (Int) -> Unit = {},
+    /** 2.20: the falling notes and what they land on (a fretboard, ui/strings); null: the piano's lane and keyboard. */
+    lane: Lane? = null,
 ) {
     // 2.13, cheer pops: a lesson's own (LocalCheers, drawn over its header); a song played on its own gets one per song, drawn
     // in a top corner of its notes.
@@ -232,7 +234,7 @@ fun PlayerScreen(
         sampler, mic, voice, prefs, com.bigpapituna.sharpears.ui.family.LocalProfile.current.kidSkin, key = original.id,
         profileKid = com.bigpapituna.sharpears.ui.family.LocalProfile.current.isKid) else null
     PlayerStage(PlayerArgs(original, meta, sampler, midi, mic, voice, prefs, ready, startMs, debugDump, start, onBack, onFinished, embedded,
-        modifier, chordTrack, onTimeUp, anyOfLessons, onWrongKey, letGo, onRecapClosed, band, onRightKey, cheers))
+        modifier, chordTrack, onTimeUp, anyOfLessons, onWrongKey, letGo, onRecapClosed, band, onRightKey, cheers, lane))
 }
 
 /**
@@ -246,6 +248,7 @@ private class PlayerArgs(
     val onTimeUp: () -> Unit, val anyOfLessons: Set<String>, val onWrongKey: (WrongKey) -> Unit, val letGo: Boolean, val onRecapClosed: () -> Unit,
     val band: com.bigpapituna.sharpears.engine.chords.BandBed?, val onRightKey: (Int) -> Unit,
     val cheers: com.bigpapituna.sharpears.ui.pup.CheerPops?,
+    val lane: Lane?,
 )
 
 /** The player itself: [PlayerScreen]'s body, reading its arguments through `with(args)` exactly as it read the parameters. */
@@ -1117,9 +1120,34 @@ private fun PlayerStage(args: PlayerArgs) {
         else { mic.reporter.saveText(name, com.bigpapituna.sharpears.engine.StallWatch.tagProfile(report, mic.profileKind)); mic.reporter.flush() }
     }
 
+    // 2.20: a [lane] (the fretboard) sees the run as the keys do, and a press on it goes where a key's does (the keyboard's
+    // own handlers below are left as they were).
+    fun laneOn(m: Int, v: Int) {
+        Log.d(TAG, "NoteOn ${noteName(m)} midi=$m vel=$v src=touch")
+        touched[m] = RightHandColor; if (com.bigpapituna.sharpears.audio.Stage.echo(prefs.sound, listening = micOn)) sampler.noteOn(m, v)
+        touchRun = true
+        when (keyStruck(m, velocity = v)) {
+            InputResult.CORRECT, InputResult.GROUP_DONE -> haptics.tick()
+            InputResult.WRONG -> haptics.miss()
+            InputResult.IGNORED -> {}
+        }
+    }
+    fun laneOff(m: Int) { Log.d(TAG, "NoteOff ${noteName(m)} midi=$m src=touch"); touched.remove(m); sampler.noteOff(m); keyReleased(m) }
+    @Composable
+    fun laneFrame(): LaneFrame {
+        val expected = remember(version) { transport.expected }
+        val sounding = remember(version) { transport.sounding.toList() }
+        return LaneFrame(song, position, playing, expected,
+            lit = buildMap { sounding.forEach { put(it.midi, handColor(it.hand)) }; putAll(touched); putAll(held); putAll(flashes) },
+            labels = labels, dimmed = { mode != Mode.LISTEN && practice != Practice.BOTH && !transport.required(it) },
+            hideBefore = if (position < transport.runFromMs) transport.runFromMs else null, lights = lights, wrong = wrongs,
+            onNoteOn = { m, vel -> laneOn(m, vel) }, onNoteOff = { m -> laneOff(m) })
+    }
+
     @Composable
     fun Lane(modifier: Modifier) = androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
-        NoteLane(
+        if (lane != null) lane.Notes(laneFrame(), Modifier.fillMaxSize())
+        else NoteLane(
             song = song, positionMs = position, lowMidi = range.first, highMidi = range.last,
             dimmed = { mode != Mode.LISTEN && practice != Practice.BOTH && !transport.required(it) },
             onScrubStart = { wasPlayingBeforeScrub = playing; if (playing) pause() },
@@ -1230,6 +1258,7 @@ private fun PlayerStage(args: PlayerArgs) {
 
     @Composable
     fun Keys(modifier: Modifier) {
+        if (lane != null) { lane.Target(laneFrame(), modifier); return }
         val expected = remember(version) { transport.expected }
         val sounding = remember(version) { transport.sounding.toList() }
         val lit: Map<Int, Color> = buildMap {

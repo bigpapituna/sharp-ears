@@ -17,6 +17,9 @@ class Sampler(context: Context, onReady: () -> Unit = {}) {
 
     fun noteOff(midi: Int) = Stage.noteOff(midi)
 
+    /** 2.20: the notes sound as [inst] (a ukulele or guitar lesson), or as the piano again (null). See [Stage.instrument]. */
+    fun instrument(inst: com.bigpapituna.sharpears.engine.strings.Instrument?) = Stage.instrument(inst)
+
     /** The activity's end: the Stage lets go of its pools (the next activity loads them again). */
     fun release() = Stage.release()
 }

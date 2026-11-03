@@ -152,7 +152,8 @@ fun LessonScreen(
     val lesson = remember(lessonIn, who.level, anyKid) { FirstRun.lessonFor(lessonIn, who.level, anyKid) }
     val firstNoteStep = remember(lessonIn, who.level, anyKid) { FirstRun.firstNoteStep(lessonIn, who.level, anyKid) }
     val path = remember(who.firstUnitId, who.reader) { com.bigpapituna.sharpears.engine.CoursePath(who.firstUnitId, bigKid = kid && who.reader) }
-    val level = path.levelOf(lessonIn) ?: ALL.first { it.second == lessonIn }.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+    val level = path.levelOf(lessonIn) ?: ALL.firstOrNull { it.second == lessonIn }?.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+        ?: com.bigpapituna.sharpears.engine.strings.Courses.levelOf(lessonIn)                     // 2.20: a ukulele or guitar lesson's
     val world = com.bigpapituna.sharpears.ui.world.LocalWorld.current
     var reward by remember { mutableStateOf<com.bigpapituna.sharpears.engine.world.Reward?>(null) }
     var index by remember { mutableIntStateOf(startStep.coerceIn(0, lesson.steps.lastIndex)) }
@@ -228,6 +229,8 @@ fun LessonScreen(
     val cheerPops = com.bigpapituna.sharpears.ui.pup.rememberCheerPops(deps.sampler, deps.mic, deps.voice, deps.prefs, kid, key = lesson.id,
         tonic = remember(lesson.id) { StepPopRules.tonicOf(lesson.steps.mapNotNull { it.exercise }) }, profileKid = anyKid)
     cheerPops.chiming = { pops.chiming }
+    // 2.20: a ukulele or guitar lesson plays on a fretboard, sounds as its instrument and listens with the strings' preset.
+    val stringsLane = com.bigpapituna.sharpears.ui.strings.rememberStringsLane(lesson.id, deps.sampler, deps.mic)
     // The header (the title row and the step dots): the cheer pop sits over its end, above the instruction.
     val headerBox = remember { mutableStateOf<Rect?>(null) }
     // The pup's beat when a step passes: the pop's hop (none with animations off), or the jump as before.
@@ -391,7 +394,7 @@ fun LessonScreen(
                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = arrowLabel ?: if (kid) "Back to the map" else "Back to lessons")
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    if (!kid) Text("${level.title}, lesson ${path.numberOf(lessonIn)}", style = MaterialTheme.typography.labelLarge,
+                    if (!kid) Text("${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
                     Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, modifier = Modifier.semantics { heading() })
                 }
@@ -510,6 +513,7 @@ fun LessonScreen(
                                 onWrongKey = { pupNow.react(PupReaction.HEAD_TILT) },
                                 onRightKey = { pupNow.play(PupMood.WAG) },
                                 letGo = com.bigpapituna.sharpears.engine.playground.StepRetry.isPlayground(lesson.id),
+                                lane = stringsLane,
                             )
                         }
                     }
