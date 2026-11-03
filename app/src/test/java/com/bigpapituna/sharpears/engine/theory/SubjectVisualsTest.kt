@@ -96,6 +96,9 @@ class SubjectVisualsTest {
             val shown = v.positions()
             assertEquals(v.steps.size + 1, shown.size)
             assertEquals("${sc.caption}: positions()", b.fen, shown.last())
+            // 2.22.1 (QA-2.21 C-01): BoardScene asks every position it draws for a king in check; a kingless one used to crash it.
+            for (fen in shown) runCatching { com.bigpapituna.sharpears.ui.chess.checkedKing(Board().apply { loadFromFen(fen) }) }
+                .onFailure { throw AssertionError("${sc.caption}: checkedKing on $fen", it) }
             val promise = promises.entries.firstOrNull { sc.caption.startsWith(it.key) }?.value ?: continue
             kept += sc.caption
             val start = Board().apply { loadFromFen(v.fen) }
