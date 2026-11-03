@@ -5,6 +5,8 @@ import kotlin.math.roundToInt
 
 const val GOOD_MS = 150.0
 const val OK_MS = 300.0
+/** 2.22.1: a strum's spread, its first string to its last and some (Transport.strumMs on a strings lane; QA S-01). */
+const val STRUM_MS = 150.0
 
 enum class Grade { GOOD, OK, MISS }
 
@@ -78,7 +80,9 @@ class PerformScore(groups: List<OnsetGroup>, required: (Note) -> Boolean, fromMs
                    /** Called with a group's start time and the key's offset from it (ms, negative early) when it is played in time. */
                    private val onHit: (Long, Double) -> Unit = { _, _ -> },
                    /** Called with a group's start time when it is graded a miss. */
-                   private val onMiss: (Long) -> Unit = {}) {
+                   private val onMiss: (Long) -> Unit = {},
+                   /** 2.22.1: how long after a group's graded key its other keys still belong to it (a strum); 0 for the piano. */
+                   private val strumMs: Double = 0.0) {
     private class Target(val startMs: Long, val keys: Set<Int>) { var grade: Grade? = null; var offset: Double? = null }
     private val targets = groups.filter { it.startMs >= fromMs }
         .map { g -> Target(g.startMs, g.notes.filter(required).map { it.midi }.toSet()) }
@@ -130,10 +134,12 @@ class PerformScore(groups: List<OnsetGroup>, required: (Note) -> Boolean, fromMs
      * True when [midi] at [atMs] belongs to a group its first key already graded, inside that group's ok window: a chord's
      * other notes, or the second hand landing a few ms after the first (QA 2026-11-02 B-01: these were counted as wrong
      * keys, so a perfect two-hand run said "You missed F twice"). Such a key earns nothing more, and costs nothing.
+     * 2.22.1 (QA S-01): on strings a strum's later strings also count up to [strumMs] after the graded key, past the ok window's
+     * edge: a strum landing 240 ms late was one OK chord with its last strings flashed WRONG.
      */
     fun covers(midi: Int, atMs: Double): Boolean {
         for (i in firstOpen - 1 downTo 0) {        // graded and passed by advance(), but maybe still inside their window
-            if (targets[i].startMs + OK_MS < atMs) break
+            if (targets[i].startMs + OK_MS + strumMs < atMs) break
             if (hit(targets[i], midi, atMs)) return true
         }
         for (i in firstOpen until targets.size) {
@@ -145,7 +151,8 @@ class PerformScore(groups: List<OnsetGroup>, required: (Note) -> Boolean, fromMs
     }
 
     private fun hit(t: Target, midi: Int, atMs: Double) =
-        (t.grade == Grade.GOOD || t.grade == Grade.OK) && midi in t.keys && abs(t.startMs - atMs) <= OK_MS
+        (t.grade == Grade.GOOD || t.grade == Grade.OK) && midi in t.keys &&
+            (abs(t.startMs - atMs) <= OK_MS || atMs - (t.startMs + (t.offset ?: 0.0)) in 0.0..strumMs)
 
     /** Song time moved to [nowMs]: groups whose ok window has closed without a key are misses. Returns how many. */
     fun advance(nowMs: Double): Int {

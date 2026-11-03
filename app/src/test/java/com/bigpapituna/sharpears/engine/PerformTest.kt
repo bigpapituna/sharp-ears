@@ -50,6 +50,34 @@ class PerformTest {
         assertTrue("no wrong keys: ${t.report()}", t.report().missed.isEmpty())
     }
 
+    // 2.22.1, QA S-01: a guitar strum (six strings 14 ms apart) landing 250 ms late is one OK chord: its strings past the ok
+    // window's edge belong to it on a strings lane (Transport.strumMs), and stay wrong on the piano (strumMs 0, as before).
+    @Test fun aLateStrumsLaterStringsAreNotWrongOnStrings() {
+        val em = listOf(40, 47, 52, 55, 59, 64)
+        val strums = listOf(0L, 1000L, 2000L).flatMap { at -> em.map { Note(it, at, 500, Hand.RIGHT, 80) } }
+        val s = Song("em", "em", 60.0, 4 to 4, strums, groupOnsets(strums), emptyList(), 3000)
+        fun run(strumMs: Double): Pair<List<InputResult>, Transport> {
+            val t = Transport(s).apply { this.strumMs = strumMs; mode = Mode.PERFORM; play() }
+            val results = listOf(0.0, 1000.0, 2000.0).flatMap { at ->
+                em.mapIndexed { k, m -> t.runTo(at + 250.0 + 14 * k); t.noteInput(m) }
+            }
+            t.runTo(3000.0)
+            return results to t
+        }
+        val (strings, t) = run(STRUM_MS)
+        assertTrue("every string of a late strum counts: $strings", strings.all { it == InputResult.CORRECT })
+        assertEquals(Recap(good = 0, ok = 3, miss = 0, biasMs = 250, longestStreak = 3), t.score!!.recap())
+        assertEquals(0, t.report().wrongKeys)
+        // Past the strum (the graded key + STRUM_MS), or a string not in the chord, is still wrong.
+        val late = Transport(s).apply { strumMs = STRUM_MS; mode = Mode.PERFORM; play() }
+        late.runTo(100.0); assertEquals(InputResult.CORRECT, late.noteInput(40))
+        late.runTo(420.0); assertEquals(InputResult.WRONG, late.noteInput(64))
+        late.runTo(1250.0); assertEquals(InputResult.CORRECT, late.noteInput(40))
+        late.runTo(1310.0); assertEquals(InputResult.WRONG, late.noteInput(41))
+        val (piano, _) = run(0.0)
+        assertEquals("the piano's window is unchanged", 6, piano.count { it == InputResult.WRONG })   // each strum's last two strings, 306 and 320 ms out
+    }
+
     @Test fun neverWaitsAndDoesNotPlayRequiredNotes() {
         val t = Transport(song).apply { mode = Mode.PERFORM; play() }
         val events = mutableListOf<NoteEvent>()

@@ -67,6 +67,9 @@ class Transport(val song: Song, val playable: IntRange = 0..127) {
      */
     var chordSlack = 0
 
+    /** 2.22.1: a strings lane's strum, ms after a chord's graded key that its later strings still belong to it (PerformScore). */
+    var strumMs = 0.0
+
     /** Perform-mode scoring for the run that started at [scoreFromMs]; a seek or a mode change starts a new run. */
     var score: PerformScore? = null
         private set
@@ -329,6 +332,7 @@ class Transport(val song: Song, val playable: IntRange = 0..127) {
         score = if (mode == Mode.PERFORM) PerformScore(song.groups, ::required, from,
             onHit = { start, off -> groupAt(start)?.let { g -> tally.performHit(g.notes.filter(::required), g.anyOf, off) } },
             onMiss = { start -> troubles.missedAt += start; groupAt(start)?.let { g -> tally.performMiss(g.notes.filter(::required), g.anyOf) } },
+            strumMs = strumMs,
         ) else null
         groupIndex = nextRequiredGroup(firstGroupAtOrAfter(song.groups, from))
     }
