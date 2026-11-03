@@ -4,6 +4,8 @@ import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -135,15 +137,10 @@ fun ChessPuzzleStage(game: Game.ChessPuzzle, onEnded: (Report) -> Unit) {
 
     // The board's taps always reach this composition's tap (its line and state), never one the board kept from an earlier puzzle.
     val tapNow by androidx.compose.runtime.rememberUpdatedState<(Square) -> Unit>(::tap)
-    Column(Modifier.fillMaxSize().padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Puzzle ${minOf(solved + 1, game.count)} of ${game.count}. You play ${if (l.player == Side.WHITE) "white" else "black"}.",
-            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-        BoardBox(Modifier.weight(1f)) { side ->
-            val dots = picked?.let { p -> l.board.legalMoves().filter { it.from == p }.map { it.to }.toSet() } ?: emptySet()
-            ChessBoard({ l.board.getPiece(it) }, BoardLook(version, flipped = l.player == Side.BLACK, picked = picked, dots = dots,
-                last = l.last.let { it.from to it.to }, wrongAt = wrongAt, slide = slide, check = checkedKing(l.board)), { tapNow(it) }, Modifier.width(side))
-        }
-        Text(note ?: " ", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    BoardStage("Puzzle ${minOf(solved + 1, game.count)} of ${game.count}. You play ${if (l.player == Side.WHITE) "white" else "black"}.", note) { side ->
+        val dots = picked?.let { p -> l.board.legalMoves().filter { it.from == p }.map { it.to }.toSet() } ?: emptySet()
+        ChessBoard({ l.board.getPiece(it) }, BoardLook(version, flipped = l.player == Side.BLACK, picked = picked, dots = dots,
+            last = l.last.let { it.from to it.to }, wrongAt = wrongAt, slide = slide, check = checkedKing(l.board)), { tapNow(it) }, Modifier.width(side))
     }
 }
 
@@ -171,7 +168,8 @@ fun ChessReachStage(game: Game.ChessReach, onEnded: (Report) -> Unit) {
                 slide = BoardSlide(piece, reach.square, sq, back = true, (slide?.seq ?: 0) + 1)
                 cheers?.right(round, null, CheerSituation())
                 Log.d(TAG, "chess: right ${squareName(sq)}, ${reach.visited.size} of ${reach.targets.size}")
-                note = "${reach.visited.size} of ${reach.targets.size}."
+                // 2.22.1 (QA-2.21 C-06): the count is the line over the board; the note under it only clears a "cannot go there".
+                note = null
                 if (reach.done) {
                     ended = true
                     scope.launch {
@@ -193,15 +191,11 @@ fun ChessReachStage(game: Game.ChessReach, onEnded: (Report) -> Unit) {
     }
 
     val tapNow by androidx.compose.runtime.rememberUpdatedState<(Square) -> Unit>(::tap)
-    Column(Modifier.fillMaxSize().padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Found ${reach.visited.size} of ${reach.targets.size}.", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-        BoardBox(Modifier.weight(1f)) { side ->
-            // ponytail: no dots until the second wrong square; a hint ladder if lessons need one.
-            val dots = if (reach.wrong >= 2) reach.targets - reach.visited else emptySet()
-            ChessBoard({ reach.board.getPiece(it) }, BoardLook(version, picked = reach.square, dots = dots, marks = reach.visited.toSet(),
-                wrongAt = wrongAt, slide = slide), { tapNow(it) }, Modifier.width(side))
-        }
-        Text(note ?: " ", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    BoardStage("Found ${reach.visited.size} of ${reach.targets.size}.", note) { side ->
+        // ponytail: no dots until the second wrong square; a hint ladder if lessons need one.
+        val dots = if (reach.wrong >= 2) reach.targets - reach.visited else emptySet()
+        ChessBoard({ reach.board.getPiece(it) }, BoardLook(version, picked = reach.square, dots = dots, marks = reach.visited.toSet(),
+            wrongAt = wrongAt, slide = slide), { tapNow(it) }, Modifier.width(side))
     }
 }
 
@@ -213,4 +207,33 @@ private fun said(l: PuzzleLine, uci: String): String =
 @Composable
 private fun BoardBox(modifier: Modifier, content: @Composable (side: androidx.compose.ui.unit.Dp) -> Unit) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) { content(minOf(maxWidth, maxHeight)) }
+}
+
+/**
+ * 2.22.1 (QA-2.21 C-02): a stage (or the lesson's step area) [width] wide and [height] tall puts the words beside the board, not
+ * over and under it: a phone in landscape, where the lesson's header leaves about 210 dp and the stacked board got 38.
+ */
+fun wordsBeside(width: androidx.compose.ui.unit.Dp, height: androidx.compose.ui.unit.Dp): Boolean = width > height * 1.5f
+
+/**
+ * A chess step's stage: [title] over the board and [note] under it; on a wide, short stage ([wordsBeside]) both to the right
+ * of a board as tall as the stage. The board keeps its place in the tree either way, so turning the phone does not replay it.
+ */
+@Composable
+private fun BoardStage(title: String, note: String?, board: @Composable (side: androidx.compose.ui.unit.Dp) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(10.dp)) {
+        val beside = wordsBeside(maxWidth, maxHeight)
+        val tall = maxHeight
+        val over: @Composable (String) -> Unit = { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface) }
+        val under: @Composable (String?) -> Unit = { Text(it ?: " ", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface) }
+        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(if (beside) Modifier.width(tall).fillMaxHeight() else Modifier.weight(1f).fillMaxHeight(),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!beside) over(title)
+                BoardBox(Modifier.weight(1f)) { board(it) }
+                if (!beside) under(note)
+            }
+            if (beside) Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { over(title); under(note) }
+        }
+    }
 }

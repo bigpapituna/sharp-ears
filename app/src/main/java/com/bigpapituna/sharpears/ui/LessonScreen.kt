@@ -468,13 +468,22 @@ fun LessonScreen(
             } else if (hasSubjectStage(step)) {
                 // 2.20: a subject's own step (a chess puzzle, a cooking session) draws itself under the pup's instruction; the
                 // runner around it (Next, the step pop, the cheers, the finish) is shared.
-                Column(Modifier.weight(1f)) {
-                    PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
-                    // The cheers (a right move or a wrong one, as a key) and the step pop's area, as the player's steps have them.
-                    key(index, run) { androidx.compose.runtime.CompositionLocalProvider(com.bigpapituna.sharpears.ui.pup.LocalCheers provides cheerPops) {
-                        SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) },
-                            Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { stepArea.value = it.boundsInRoot() })
-                    } }
+                // 2.22.1 (QA-2.21 C-02): a chess board in a wide, short step area (a phone in landscape) gets the height the pup's
+                // bubble took: he talks beside it. The stage keeps its place in the tree, so turning the phone keeps the puzzle.
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                val beside = (step.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle || step.game is com.bigpapituna.sharpears.engine.playground.Game.ChessReach) &&
+                    com.bigpapituna.sharpears.ui.chess.wordsBeside(maxWidth, maxHeight)
+                Row(Modifier.fillMaxSize()) {
+                    if (beside) PupSays(Pose.LEARNING, step.text, Modifier.weight(0.6f).padding(horizontal = 4.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
+                    Column(Modifier.weight(1f)) {
+                        if (!beside) PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
+                        // The cheers (a right move or a wrong one, as a key) and the step pop's area, as the player's steps have them.
+                        key(index, run) { androidx.compose.runtime.CompositionLocalProvider(com.bigpapituna.sharpears.ui.pup.LocalCheers provides cheerPops) {
+                            SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) },
+                                Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { stepArea.value = it.boundsInRoot() })
+                        } }
+                    }
+                }
                 }
             } else if (step.exercise == null) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

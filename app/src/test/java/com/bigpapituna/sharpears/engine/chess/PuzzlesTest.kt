@@ -65,11 +65,11 @@ class PuzzlesTest {
     @Test fun thePickerNeverRepeatsAndStartsInTheBand() {
         val pick = PuzzlePicker(all, "fork", 400..800, seed = 7)
         val firsts = List(5) { pick.next()!! }
-        assertTrue(firsts.all { it.rating in 400..800 && "fork" in it.themes })
+        assertTrue(firsts.all { it.rating in 400..800 && Puzzles.lessonOf(it) == "fork" })
         val rest = generateSequence { pick.next() }.toList()
         val seen = firsts + rest
         assertEquals(seen.size, seen.map { it.id }.toSet().size)
-        assertEquals(all.count { "fork" in it.themes }, seen.size)
+        assertEquals(all.count { Puzzles.lessonOf(it) == "fork" }, seen.size)
         assertNull(pick.next())
         // The same seed gives the same step; another seed another order.
         assertEquals(firsts, List(5) { PuzzlePicker(all, "fork", 400..800, 7).let { p -> repeat(it) { p.next() }; p.next()!! } })
@@ -94,13 +94,34 @@ class PuzzlesTest {
         assertTrue(lessons.isNotEmpty() && lessons.all { it.id.startsWith("chess-") })
         for (l in lessons) for (s in l.steps) when (val g = s.game) {
             is Game.ChessPuzzle -> {
-                val inBand = all.count { g.theme in it.themes && it.rating in g.rating }
+                val inBand = all.count { Puzzles.lessonOf(it) == g.theme && it.rating in g.rating }
                 assertTrue("${l.id}: ${g.theme} ${g.rating} has $inBand", inBand >= g.count * 2)
                 assertNull(s.exercise)                                  // 2.20 merge: a step with a game carries none (ui/Subjects.kt draws it)
             }
             is Game.ChessReach -> { assertTrue(Reach(g.piece, g.from).targets.isNotEmpty()); assertNull(s.exercise) }
             else -> {}
         }
+    }
+
+    /** 2.22.1 (QA-2.21 C-04): castling's and check's pools sat inside mate-in-one's, and the two mate-1b steps drew one band. */
+    @Test fun noTwoStepsShareAPuzzle() {
+        val steps = COURSE_CHESS.flatMap { it.lessons }.flatMap { l -> l.steps.mapNotNull { s -> (s.game as? Game.ChessPuzzle)?.let { l.id to it } } }
+        val dealtBy = HashMap<String, String>()
+        for ((id, g) in steps) for (p in all.filter { Puzzles.lessonOf(it) == g.theme && it.rating in g.rating }) {
+            val before = dealtBy.put(p.id, "$id ${g.rating}")
+            assertNull("${p.id} is in $before and $id ${g.rating}", before)
+        }
+        // A puzzle tagged mate in one and opening belongs to the opening, and one with a fork and a mate to the fork.
+        assertEquals("opening", Puzzles.lessonOf(Puzzle("t", "8/8/8/8/8/8/8/8 w - - 0 1", listOf(), 600, listOf("mateIn1", "opening"))))
+        assertEquals("fork", Puzzles.lessonOf(Puzzle("t", "8/8/8/8/8/8/8/8 w - - 0 1", listOf(), 600, listOf("mateIn2", "fork"))))
+    }
+
+    /** 2.22.1 (QA-2.21 C-03): the endgame steps dealt middlegame-sized mates (12 or more pieces in 75% of them). */
+    @Test fun theEndgameStepsDealEndings() {
+        val pick = PuzzlePicker(all, "endgame", 400 until 800, seed = 3)
+        val dealt = generateSequence { pick.next() }.toList()
+        assertTrue(dealt.size >= 20)
+        for (p in dealt) assertTrue("${p.id}: ${Puzzles.pieces(p)} pieces", Puzzles.pieces(p) <= Puzzles.ENDING_PIECES && "endgame" in p.themes)
     }
 
     @Test fun theWordsCount() {
