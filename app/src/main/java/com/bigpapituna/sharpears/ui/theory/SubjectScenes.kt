@@ -50,12 +50,27 @@ import com.github.bhlangonijr.chesslib.Board
 
 // ---- Fretboard ---------------------------------------------------------------------------------------------------
 
+/**
+ * 2.22.1 (QA S-04): the columns beside the neck, in px, wide enough for their words at any font size: the string names' [gutter]
+ * left of the nut ([nameW] the widest name), the strum arrow's column ([wordW] its "Down"/"Up"), and how far that word's
+ * centre sits past the arrow's end ([wordGap], [wordH] its height). At font scale 2.0 the names sat on the wood and "Down" on
+ * the board's corner and the arrow; at 1.0 they are the old 22, 40 and 12 dp.
+ */
+internal class SceneColumns(dp: Float, nameW: Float, strum: Boolean, wordW: Float, wordH: Float) {
+    val gutter = maxOf(22 * dp, nameW + 8 * dp)
+    val strumW = if (strum) maxOf(40 * dp, wordW + 6 * dp) else 0f
+    val wordGap = maxOf(12 * dp, wordH / 2 + 4 * dp)
+}
+
 /** The neck with the frame's dots lighting in turn, the string names by the nut, the fret numbers under it, the chord diagram above. */
 internal fun DrawScope.fretboardScene(v: FretboardVisual, t: Int, ink: StageInk) {
     val inst = v.instrument
     val pad = 12.dp.toPx()
-    val gutter = 22.dp.toPx()
-    val strumW = if (v.frames.any { it.strum != Strum.NONE }) 40.dp.toPx() else 0f
+    val word = ink.layout("Down", TextKind.LABEL, 12.sp).size
+    val cols = SceneColumns(1.dp.toPx(), (0 until inst.strings).maxOf { textWidth(ink, inst.stringName(it), TextKind.LABEL, 13.sp) },
+        v.frames.any { it.strum != Strum.NONE }, word.width.toFloat(), word.height.toFloat())
+    val gutter = cols.gutter
+    val strumW = cols.strumW
     val hasChord = v.frames.any { it.chord != null }
     val boardW = size.width - 2 * pad - gutter - strumW
     val boardH = minOf(inst.strings * 28.dp.toPx(), size.height * if (hasChord) 0.48f else 0.6f)
@@ -151,7 +166,7 @@ internal fun DrawScope.fretboardScene(v: FretboardVisual, t: Int, ink: StageInk)
         drawPath(Path().apply {
             moveTo(x, tip + dir * head * 0.6f); lineTo(x - head * 0.8f, tip - dir * head * 0.6f); lineTo(x + head * 0.8f, tip - dir * head * 0.6f); close()
         }, col)
-        text(ink, if (down) "Down" else "Up", Offset(x, if (down) y0 - 12.dp.toPx() else y1 + 12.dp.toPx()), TextKind.LABEL, 12.sp, col)
+        text(ink, if (down) "Down" else "Up", Offset(x, if (down) y0 - cols.wordGap else y1 + cols.wordGap), TextKind.LABEL, 12.sp, col)
     }
 }
 
