@@ -37,7 +37,8 @@ object SpokenCatalog {
 
         // Lessons: each step as LessonScreen speaks it, the end of a lesson, and the fixed feedback lines. A reading step
         // (2.0.1) is said scene by scene, each caption as the explainer reads it; its whole text stays listed too.
-        for (lesson in COURSE.flatMap { it.lessons }) {
+        // 2.20: every subject's lessons, piano's first (engine/subject Courses), so the voice and coach scripts see them all.
+        for (lesson in com.bigpapituna.sharpears.engine.subject.Courses.lessons()) {
             lesson.steps.forEach { step -> add(step.text.replace("\n\n", " ")); step.scenes.forEach { add(spokenTheory(it.say)) } }
             add("Next: the lesson ${spokenNumerals(lesson.title)}")
         }

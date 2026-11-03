@@ -770,7 +770,8 @@ class MainActivity : ComponentActivity() {
         //   --es screen onboarding   (the first-run flow, whatever was answered before)
         //   --es screen placement [--es said A_LITTLE|SOME|A_LOT] [--ei task n] [--es inject ...]   (2.6, "Let's hear you play"; the level is not changed unless it is played through)
         //   --es screen chords --es game build|hear|mm [--ei level 0-2] [--es inject ...]   (a chord game, seeded)
-        //   --es lesson <course lesson id> [--ei step <0-based step>] [--es inject ...]
+        //   --es lesson <course lesson id> [--ei step <0-based step>] [--es inject ...]   (2.20: any subject's, "uke-1", "chess-1")
+        //   --es subject piano|uke|guitar|chess|cooking   (2.20: the profile's subject, kept, with any route; Learn shows its road)
         //   --es say "<text>"   (speaks the line 1.5 s after launch, through the mic rule)
         //   --ef lightSlow <n>   (stretches the hit-line lights n times, to catch them in a screenshot)
         //   --ef fxSlow <n>      (2.1.1: the same for the Playground stages' rings and call-outs and the Jam's captions)
@@ -814,6 +815,8 @@ class MainActivity : ComponentActivity() {
         settingsTabStart = if (route == "settings") com.bigpapituna.sharpears.engine.nav.SettingsTabs.parse(intent.getStringExtra("tab")) else null
         // 2.18.3: --es screen learn [--es tab road|theory|ear|sight]
         learnTabStart = if (route == "learn") com.bigpapituna.sharpears.engine.nav.LearnTabs.parse(intent.getStringExtra("tab")) else null
+        // 2.20: --es subject <id> keeps that subject for the profile (Home's chips, Learn's road).
+        if (routes) com.bigpapituna.sharpears.engine.subject.Subject.parse(intent.getStringExtra("subject"))?.let { prefs.subject = it; Log.d(TAG, "subject: ${it.id} (debug route)") }
         // A debug route with a bad value (an unknown lesson or song, "prog:x") opens home instead of crashing the launch.
         val first: Screen = runCatching { when {
             // 2.7: the Chords tab's places now sit at the top of Learn; the old tab names still open them.
@@ -903,7 +906,7 @@ class MainActivity : ComponentActivity() {
             route == "email" -> return setContent { com.bigpapituna.sharpears.ui.brief.email.EmailDemo(intent, profile) { finish() } }
             route == "skin" -> return setContent { com.bigpapituna.sharpears.ui.skin.SkinDemo(intent, sampler, midi, mic, voice, prefs) { samplerReady.value } }
             routes && intent.getStringExtra("lesson") != null ->
-                COURSE.flatMap { it.lessons }.first { it.id == intent.getStringExtra("lesson") }.let {
+                com.bigpapituna.sharpears.engine.subject.Courses.lesson(intent.getStringExtra("lesson")!!)!!.let {
                     Screen.Lesson(it, Screen.Home(HomeTab.LEARN), intent.getIntExtra("step", 0), debugStart.inject, intent.getStringExtra("midi"), intent.getIntExtra("scene", 0))
                 }
             openSong == null -> Screen.Home()
@@ -1380,7 +1383,10 @@ class MainActivity : ComponentActivity() {
                             val finaleAhead = profile.mapHome && remember(l.id) { Finale.trigger(l.id, kidStore.finales()) != null }
                             val next = if (finaleAhead) null else if (profile.mapHome) KidMap.next(path, { it == l.id || prefs.lessonDone(it) }, kidStore.finales(),
                                 pace = kidStore.pace().let { if (it.pin == l.id) it.copy(pin = null) else it }, stars = kidStore::stars)
-                                else path.after(l) { prefs.lessonDone(it) }
+                                // 2.20: another subject's lesson leads on along its own road.
+                                else com.bigpapituna.sharpears.engine.subject.Subject.of(l.id).let { sub ->
+                                    if (sub == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) path else com.bigpapituna.sharpears.engine.subject.Courses.path(sub)
+                                }.after(l) { prefs.lessonDone(it) }
                             val leave = {
                                 val f = pendingFinale
                                 if (f != null) { pendingFinale = null; voice.stop(); screen = Screen.Finale(f) } else screen = s.back
@@ -2074,7 +2080,13 @@ class MainActivity : ComponentActivity() {
                                             plainOffer = {
                                                 com.bigpapituna.sharpears.ui.PlainOffer(prefs, current.audience, com.bigpapituna.sharpears.engine.family.PlainLook.Moment.APP_OPENED,
                                                     daysPlayed = { progress.practiceLog().count { it.value > 0 } })
-                                            })
+                                            },
+                                            // 2.20: what this person learns (engine/subject): a chip each, the choice kept per profile; Learn follows it.
+                                            subjects = com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience).takeIf { it.size > 1 }?.let { shown -> {
+                                                com.bigpapituna.sharpears.ui.SubjectChips(shown, com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject, shown), onPick = {
+                                                    prefs.subject = it; Log.d(TAG, "subject: ${it.id} chosen on Today")
+                                                })
+                                            } })
                                     }
                                     // 2.7: everything playable. The Play corner, then the library or songs by chords.
                                     HomeTab.SONGS -> {
@@ -2116,9 +2128,14 @@ class MainActivity : ComponentActivity() {
                                         val kv = kidStore.version.intValue
                                         // 2.18.3: a debug route's tab (--es tab) becomes this profile's tab once.
                                         learnTabStart?.let { prefs.learnTab = it; learnTabStart = null }
+                                        // 2.20: the subject chosen on Home (Subject.forProfile: a little kid has piano alone): its road and tabs.
+                                        val subject = remember(pv, current.id) { com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject,
+                                            com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience)) }
+                                        val piano = subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO
+                                        val learnPath = remember(subject) { if (piano) path else com.bigpapituna.sharpears.engine.subject.Courses.path(subject) }
                                         LearnScreen(done = { pv >= 0 && prefs.lessonDone(it) }, skipped = { pv >= 0 && prefs.lessonSkipped(it) },
                                             onOpen = { screen = Screen.Lesson(it, s) },
-                                            pinned = remember(pv, kv) { kidStore.pace().pin?.let(path::lesson) },
+                                            pinned = remember(pv, kv, piano) { if (piano) kidStore.pace().pin?.let(path::lesson) else null },
                                             // 2.18.3: Learn's tabs (engine/nav/LearnTabs.kt), the last one kept per profile; each tab's lesson,
                                             // game or level opens as its own screen with Back to this tab.
                                             startTab = remember(current.id) { prefs.learnTab }, onTab = { prefs.learnTab = it },
@@ -2130,13 +2147,13 @@ class MainActivity : ComponentActivity() {
                                                 com.bigpapituna.sharpears.ui.SightHome(open, best = { lv -> if (pv < 0) null else if (lv.staff) prefs.sightDrillBest(lv.n)?.label else prefs.sightBest(lv.n)?.label },
                                                     onOpen = { n -> screen = Screen.SightRead(s, n) })
                                             },
-                                            path = path,
-                                            // 2.7: the Chords tab's places, at the top of Learn (a kid's chords are on their own Songs).
-                                            chords = if (current.mapHome) null else ({
+                                            path = learnPath, subject = subject,
+                                            // 2.7: the Chords tab's places, at the top of Learn (a kid's chords are on their own Songs; piano's only).
+                                            chords = if (current.mapHome || !piano) null else ({
                                                 com.bigpapituna.sharpears.ui.ChordsSection(if (chordsOpen) due else 0, onLearnChords = { screen = Screen.LearnChords(s) },
                                                     onGames = { screen = Screen.ChordGames(s) }, onProgressions = { screen = Screen.Progressions(s) })
                                             }),
-                                            grownUp = if (!CoursePath.offerGrownUp(current.isKid, grownUpOffered, { pv >= 0 && prefs.lessonDone(it) })) null else { {
+                                            grownUp = if (!piano || !CoursePath.offerGrownUp(current.isKid, grownUpOffered, { pv >= 0 && prefs.lessonDone(it) })) null else { {
                                                 fun answered() { bedtime.grownUpOffered = true; grownUpOffered = true }
                                                 com.bigpapituna.sharpears.ui.family.GrownUpOffer(current.name,
                                                     onSwitch = { gate.guard {
@@ -2666,8 +2683,8 @@ class MainActivity : ComponentActivity() {
                 Screen.Player(repo.load(m), m, PlayerStart(Mode.WAIT, mic = prefs.micDefault && mic.hasPermission()),
                     if (p.completed) 0.0 else p.lastPositionMs.toDouble(), back)
             }
-            "lesson" -> arg.substringAfter(":").let { id -> COURSE.flatMap { it.lessons }.first { it.id == id } }
-                .let { Screen.Lesson(it, back, arg.substringBefore(":").toInt().coerceIn(0, it.steps.lastIndex)) }
+            "lesson" -> arg.substringAfter(":").let { id -> com.bigpapituna.sharpears.engine.subject.Courses.lesson(id) }
+                ?.let { Screen.Lesson(it, back, arg.substringBefore(":").toInt().coerceIn(0, it.steps.lastIndex)) } ?: back
             "micsetup" -> if (kid) back else Screen.MicSetup(back)
             "sight" -> Screen.SightRead(back, arg.toInt())
             "privacy" -> if (kid) back else Screen.Privacy(back)

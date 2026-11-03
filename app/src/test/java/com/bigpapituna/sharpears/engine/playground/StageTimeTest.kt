@@ -39,6 +39,9 @@ class StageTimeTest {
         assertFalse(StageTime.counts(null))
         assertFalse(StageTime.counts(Game.CONCERT))
         assertFalse(StageTime.counts(Game.SET_LIST))
-        Game.entries.filter { it !in StageTime.RUN_THE_PLAYER }.forEach { assertTrue("$it", StageTime.counts(it)) }
+        // 2.20: Game is a sealed type (it had entries as an enum): every Playground game a step plays.
+        val games = PLAYGROUND_LEVELS.flatMap { it.lessons }.flatMap { it.steps }.mapNotNull { it.game }.distinct()
+        assertTrue("${games.size} games", games.size == 24)
+        games.filter { it !in StageTime.RUN_THE_PLAYER }.forEach { assertTrue("$it", StageTime.counts(it)) }
     }
 }

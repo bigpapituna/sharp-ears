@@ -22,7 +22,7 @@ import com.bigpapituna.sharpears.ui.Stage
  */
 
 /** True when the Playground draws [step] itself; otherwise the embedded player runs it. */
-fun hasPlaygroundStage(step: Step): Boolean = step.game != null && step.exercise != null
+fun hasPlaygroundStage(step: Step): Boolean = step.game != null && step.exercise != null && !com.bigpapituna.sharpears.ui.hasSubjectStage(step)
 
 /**
  * What a stage keeps across the lesson's "Try again" (each try makes the stage anew): the concert's song, so a kid who
@@ -74,7 +74,8 @@ fun PlaygroundStage(step: Step, lessonId: String, deps: LessonDeps, inject: Stri
                 Game.TEMPO -> TempoStage(forStage(step), step, lessonId, deps, inject, onEnded)
                 Game.SKY_CHORD -> SkyChordStage(step, lessonId, deps, inject, onEnded)
                 Game.JAM -> StarJamStage(forStage(step), step, lessonId, deps, inject, onEnded)
-                null -> {}
+                // 2.20: the other subjects' steps are drawn by ui/Subjects.kt SubjectStage, never here (they carry no exercise).
+                is Game.ChessPuzzle, is Game.ChessReach, is Game.CookSession, null -> {}
             }
             }
             hearing.cause?.let { cause ->

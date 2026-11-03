@@ -1,5 +1,7 @@
 package com.bigpapituna.sharpears.engine.nav
 
+import com.bigpapituna.sharpears.engine.subject.Subject
+
 /**
  * 2.18.3, Learn in tabs (Roy: "easier tabs where you could press different learning modes, such as theory, ear training, sight
  * read, and also the current main learning road"). Four tabs across the top of Learn: Road (the course path, the default),
@@ -20,9 +22,12 @@ object LearnTabs {
         val wire: String get() = when (this) { ROAD -> "road"; THEORY -> "theory"; EAR -> "ear"; SIGHT -> "sight" }
     }
 
-    /** The tabs this person has, in order: always the road; the other three for grown-ups and readers in a layout with them. */
-    fun tabs(kid: Boolean, reader: Boolean, layout: Layout): List<Tab> =
-        if ((!kid || reader) && Simple.learnSideRows(layout)) Tab.entries else listOf(Tab.ROAD)
+    /**
+     * The tabs this person has, in order: always the road; the other three for grown-ups and readers in a layout with them.
+     * 2.20: and only the [subject]'s own (Subject.tabs: the strings keep Theory and Ear training, chess and cooking the road).
+     */
+    fun tabs(kid: Boolean, reader: Boolean, layout: Layout, subject: Subject = Subject.PIANO): List<Tab> =
+        (if ((!kid || reader) && Simple.learnSideRows(layout)) Tab.entries else listOf(Tab.ROAD)).filter { it in subject.tabs }
 
     /** The tab to open: the one asked for (the last one used, or the debug route's) when this person has it, else the road. */
     fun pick(wanted: Tab?, shown: List<Tab>): Tab = wanted?.takeIf { it in shown } ?: Tab.ROAD

@@ -139,18 +139,21 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 /** Lessons placement skipped (2.6): done for the path, but not played: a quiet band over the unit, grey stops, no tick, no trophy. */
                 skipped: (String) -> Boolean = { false },
                 /** The Chords section (2.7, [ChordsSection]) pinned at the top of the road; null for a kid. */
-                chords: (@Composable () -> Unit)? = null) {
+                chords: (@Composable () -> Unit)? = null,
+                /** 2.20: the subject chosen on Home: [path] is its course, and only its tabs show (Subject.tabs). */
+                subject: com.bigpapituna.sharpears.engine.subject.Subject = com.bigpapituna.sharpears.engine.subject.Subject.PIANO) {
     val kid = com.bigpapituna.sharpears.ui.family.isKid()
     val reader = com.bigpapituna.sharpears.ui.family.reader()
     val layout = LocalLayout.current.layout
     var more by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // The tabs this person has (the side rows' rule before 2.18.3: Simple.learnSideRows, readers only), less any not wired.
-    val tabs = LearnTabs.tabs(kid, reader, com.bigpapituna.sharpears.engine.nav.Simple.shown(layout, more)).filter {
+    val tabs = LearnTabs.tabs(kid, reader, com.bigpapituna.sharpears.engine.nav.Simple.shown(layout, more), subject).filter {
         when (it) { LearnTabs.Tab.ROAD -> true; LearnTabs.Tab.THEORY -> theory != null; LearnTabs.Tab.EAR -> ear != null; LearnTabs.Tab.SIGHT -> sight != null }
     }
     var wanted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(startTab) }
     val tab = LearnTabs.pick(wanted, tabs)
-    LaunchedEffect(Unit) { android.util.Log.d(com.bigpapituna.sharpears.TAG, "learn: open on tab ${tab.wire} (${tabs.joinToString(",") { it.wire }})") }
+    LaunchedEffect(subject) { android.util.Log.d(com.bigpapituna.sharpears.TAG, "learn: open on tab ${tab.wire} (${tabs.joinToString(",") { it.wire }})" +
+        if (subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) ", ${subject.id}, ${path.lessons.size} lessons" else "") }
     fun choose(t: LearnTabs.Tab) {
         if (t == tab) return
         wanted = t; onTab(t)
@@ -163,7 +166,9 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 Text("Learn", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 // A kid's path has no count to keep up with (the map and its ticks say it). The road's count only; the line stays
                 // (empty) on the other tabs so the tab row does not jump.
-                if (!kid) Text(if (tab != LearnTabs.Tab.ROAD) "" else path.progressLine(done, skipped),
+                // 2.20: another subject's road names it ("Ukulele, 0 of 20 lessons"; "Ukulele" before it has any).
+                if (!kid) Text(if (tab != LearnTabs.Tab.ROAD) "" else if (subject == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) path.progressLine(done, skipped)
+                    else if (path.lessons.isEmpty()) subject.title else "${subject.title}, ${path.progressLine(done, skipped)}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Pup(Pose.LEARNING, size = 56.dp)
@@ -172,9 +177,12 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
         androidx.compose.animation.AnimatedContent(tab, Modifier.weight(1f).fillMaxWidth(), transitionSpec = { com.bigpapituna.sharpears.ui.motion.ScreenMotion.tab(still) },
             label = "learnTab") { t ->
             when (t) {
-                LearnTabs.Tab.ROAD -> Road(done, onOpen, path, grownUp, pinned, skipped, chords,
+                // 2.20: each subject's road is its own (scrolled to its own next lesson); one with no lessons yet says so.
+                LearnTabs.Tab.ROAD -> androidx.compose.runtime.key(subject) {
+                    if (path.lessons.isEmpty()) SubjectSoon(subject) else Road(done, onOpen, path, grownUp, pinned, skipped, chords,
                     // Simple's "Show more" (2.7; a layout since 2.8) brings the other three tabs.
                     more = if (kid) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }))
+                }
                 LearnTabs.Tab.THEORY -> theory?.invoke()
                 LearnTabs.Tab.EAR -> ear?.invoke()
                 LearnTabs.Tab.SIGHT -> sight?.invoke()
