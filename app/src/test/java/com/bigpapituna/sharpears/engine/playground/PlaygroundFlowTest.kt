@@ -96,6 +96,7 @@ class PlaygroundFlowTest {
             Game.TAP -> tap(StageGames.forStage(step), kid, w)
             Game.BEAT -> beat(ex, kid, w)
             Game.JAM -> jam(StageGames.forStage(step), ex, kid, w)
+            is Game.CookSession -> error("no cooking in the Playground")
             null -> when (step.kind) {
                 StepKind.PERFORM -> perform(ex, kid, w)
                 StepKind.LISTEN -> listen(step, w)

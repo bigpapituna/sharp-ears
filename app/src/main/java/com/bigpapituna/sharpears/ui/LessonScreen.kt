@@ -152,7 +152,9 @@ fun LessonScreen(
     val lesson = remember(lessonIn, who.level, anyKid) { FirstRun.lessonFor(lessonIn, who.level, anyKid) }
     val firstNoteStep = remember(lessonIn, who.level, anyKid) { FirstRun.firstNoteStep(lessonIn, who.level, anyKid) }
     val path = remember(who.firstUnitId, who.reader) { com.bigpapituna.sharpears.engine.CoursePath(who.firstUnitId, bigKid = kid && who.reader) }
-    val level = path.levelOf(lessonIn) ?: ALL.first { it.second == lessonIn }.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+    val level = path.levelOf(lessonIn) ?: ALL.firstOrNull { it.second == lessonIn }?.first      // the course's own lesson (2.17: [lesson] may have the first note first)
+        // packs (cook): a cooking lesson is on no piano path; Courses.of(Subject.of(id)) replaces this after the merge.
+        ?: com.bigpapituna.sharpears.engine.cooking.COURSE_COOKING.first { lv -> lv.lessons.any { it.id == lessonIn.id } }
     val world = com.bigpapituna.sharpears.ui.world.LocalWorld.current
     var reward by remember { mutableStateOf<com.bigpapituna.sharpears.engine.world.Reward?>(null) }
     var index by remember { mutableIntStateOf(startStep.coerceIn(0, lesson.steps.lastIndex)) }
@@ -351,6 +353,8 @@ fun LessonScreen(
                 val text = "$what: $score percent. " + if (passed) (if (last) "Passed." else "Passed. On to the next step.") else "You need ${s.exercise?.pass ?: 80}. Play it again."
                 com.bigpapituna.sharpears.engine.Feedback(text, text)
             }
+            // Packs: a cooking session says its own finish (CookPace.finish); the bar shows the stars' words.
+            else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession) null
             else if (s.kind == StepKind.RAMP) com.bigpapituna.sharpears.engine.Feedback("Full speed. " + if (last) "Lesson done." else "On to the next step.",
                 "Full speed. " + if (last) "Lesson done." else "On to the next step.")
             else feedbackLine(report, perform = s.kind == StepKind.PERFORM, pass = s.exercise?.pass ?: 80, next = !last, flats = s.exercise?.flats == true)
@@ -391,7 +395,7 @@ fun LessonScreen(
                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = arrowLabel ?: if (kid) "Back to the map" else "Back to lessons")
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    if (!kid) Text("${level.title}, lesson ${path.numberOf(lessonIn)}", style = MaterialTheme.typography.labelLarge,
+                    if (!kid) Text("${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOfFirst { it.id == lessonIn.id } + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
                     Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, modifier = Modifier.semantics { heading() })
                 }

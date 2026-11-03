@@ -1,0 +1,70 @@
+package com.bigpapituna.sharpears.engine.cooking
+
+import com.bigpapituna.sharpears.engine.StepKind
+import com.bigpapituna.sharpears.engine.playground.Game
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.BeforeClass
+import org.junit.Test
+import java.io.File
+
+/** Every bundled recipe parses, is listed, and becomes a two-step `cook-<id>` lesson; a bad file names its file and field. */
+class RecipeTest {
+    companion object {
+        val DIR = File("src/main/assets/cooking")
+        @BeforeClass @JvmStatic fun bind() { Recipes.read = { File(DIR, it).readText() } }
+    }
+
+    @Test fun everyFileIsListedAndEveryIdHasAFile() {
+        val files = DIR.listFiles { f -> f.extension == "json" && !f.name.startsWith("coach_") }!!.map { it.nameWithoutExtension }.toSet()
+        assertEquals("assets/cooking files vs Recipes.BUNDLED", files, Recipes.BUNDLED.toSet())
+        assertEquals("ids listed once", Recipes.BUNDLED.size, Recipes.BUNDLED.toSet().size)
+    }
+
+    @Test fun everyRecipeParsesWithSaneTimes() {
+        for (r in Recipes.all) {
+            assertTrue("${r.id}: steps", r.steps.isNotEmpty())
+            r.steps.forEachIndexed { i, s ->
+                assertTrue("${r.id} step ${i + 1}: a check-in comes before the step is twice over", s.checkIn == 0 || s.seconds == 0 || s.checkIn <= 2 * s.seconds)
+            }
+            if (!r.skill) assertTrue("${r.id}: a dinner serves someone", r.serves >= 1)
+        }
+    }
+
+    @Test fun theCourseIsSkillsThenDinnersEachTwoSteps() {
+        val course = cookingCourse(Recipes.all)
+        assertEquals(listOf(COOK_SKILLS_ID, COOK_DINNERS_ID), course.map { it.id })
+        assertTrue(course[0].lessons.any { it.id == "cook-proof-eggs" })
+        for (lv in course) for (l in lv.lessons) {
+            assertTrue(l.id.startsWith(COOK_PREFIX))
+            assertEquals(2, l.steps.size)
+            assertEquals(StepKind.READ, l.steps[0].kind)
+            assertTrue("${l.id}: ingredients as scenes", l.steps[0].scenes.isNotEmpty())
+            assertEquals(Game.CookSession(recipeIdOf(l.id)!!), l.steps[1].game)
+            assertTrue("a game step carries an exercise, so LessonScreen draws its stage", l.steps[1].exercise != null)
+        }
+        // Every ingredient is said in some scene.
+        val eggs = course[0].lessons.first { it.id == "cook-proof-eggs" }
+        Recipes.of("proof-eggs").ingredients.forEach { ing -> assertTrue(ing, eggs.steps[0].text.contains(ing.replaceFirstChar(Char::lowercase))) }
+    }
+
+    private fun bad(json: String, file: String = "x.json"): String =
+        try { Recipes.parse(file, json); fail("parsed: $json"); "" } catch (e: IllegalArgumentException) { e.message!! }
+
+    @Test fun strictErrorsNameTheFileAndTheField() {
+        val ok = """{"id":"x","title":"T","serves":2,"minutes":10,"ingredients":["a"],"steps":[{"text":"s","seconds":5}]}"""
+        assertEquals("x", Recipes.parse("x.json", ok).id)
+        assertEquals("cooking/y.json: id: \"x\" is not the file's name", bad(ok, "y.json"))
+        fun starts(prefix: String, msg: String) = assertTrue(msg, msg.startsWith(prefix))
+        starts("cooking/x.json: serves: missing", bad(ok.replace("\"serves\":2,", "")))
+        starts("cooking/x.json: steps[0].seconds: expected a whole number", bad(ok.replace("\"seconds\":5", "\"seconds\":\"5\"")))
+        starts("cooking/x.json: steps[0].secs: unknown field", bad(ok.replace("\"seconds\":5", "\"secs\":5")))
+        starts("cooking/x.json: steps[0].timer: a timer needs seconds", bad(ok.replace("\"seconds\":5", "\"timer\":true")))
+        starts("cooking/x.json: serve: unknown field", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"serve\":1")))
+        starts("cooking/x.json: ingredients: empty", bad(ok.replace("[\"a\"]", "[]")))
+        starts("cooking/x.json: (file): not JSON", bad("{oops"))
+        // A skill needs no serves.
+        assertEquals(0, Recipes.parse("x.json", ok.replace("\"serves\":2,", "\"skill\":true,")).serves)
+    }
+}

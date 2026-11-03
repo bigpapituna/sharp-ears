@@ -74,6 +74,8 @@ fun PlaygroundStage(step: Step, lessonId: String, deps: LessonDeps, inject: Stri
                 Game.TEMPO -> TempoStage(forStage(step), step, lessonId, deps, inject, onEnded)
                 Game.SKY_CHORD -> SkyChordStage(step, lessonId, deps, inject, onEnded)
                 Game.JAM -> StarJamStage(forStage(step), step, lessonId, deps, inject, onEnded)
+                // Packs: a guided cooking session (ui/cooking), no piano mic.
+                is Game.CookSession -> com.bigpapituna.sharpears.ui.cooking.CookSession(step.game as Game.CookSession, deps, onEnded)
                 null -> {}
             }
             }

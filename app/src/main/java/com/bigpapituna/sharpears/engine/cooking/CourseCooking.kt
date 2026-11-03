@@ -1,0 +1,96 @@
+package com.bigpapituna.sharpears.engine.cooking
+
+import com.bigpapituna.sharpears.engine.CourseLesson
+import com.bigpapituna.sharpears.engine.CourseLevel
+import com.bigpapituna.sharpears.engine.Exercise
+import com.bigpapituna.sharpears.engine.Step
+import com.bigpapituna.sharpears.engine.plural
+import com.bigpapituna.sharpears.engine.StepKind
+import com.bigpapituna.sharpears.engine.playground.Game
+import com.bigpapituna.sharpears.engine.theory.PopVisual
+import com.bigpapituna.sharpears.engine.theory.Scene
+
+/*
+ * The cooking course (packs, docs/PACKS-PLAN.md "Cooking"): Skills first (recipes with skill = true), then Dinners. Each
+ * recipe is a `cook-<id>` lesson: one READ step (what you need, as scenes) and one Game.CookSession step, drawn by
+ * ui/cooking/CookSession. Grown-ups only in v1 (Subject.forProfile, the core branch).
+ */
+
+const val COOK_PREFIX = "cook-"
+const val COOK_SKILLS_ID = "cook-skills"
+const val COOK_DINNERS_ID = "cook-dinners"
+
+/** The step the session runs under: said as the session opens, before the recipe's first step. */
+const val COOK_ALONG = "Cook along with me. Say next, or tap it, when a step is done."
+
+/** The cooking course from the bundled recipes (Recipes.read must be bound: MainActivity does it at launch). */
+val COURSE_COOKING: List<CourseLevel> by lazy { cookingCourse(Recipes.all) }
+
+/** The lesson for [r]: `cook-<id>`, what you need, then the session. */
+fun cookLesson(r: Recipe): CourseLesson = CourseLesson(COOK_PREFIX + r.id, r.title,
+    if (r.skill) "A skill, about ${plural(r.minutes, "minute")}." else "Serves ${r.serves}, about ${plural(r.minutes, "minute")}.",
+    listOf(needs(r),
+        // The exercise is a placeholder for a screen that does not know the game (the Playground precedent); never played.
+        Step(StepKind.PLAY, COOK_ALONG, Exercise(right = "C4:1"), game = Game.CookSession(r.id))))
+
+/** What you need, a scene per five things, each said aloud ("You need: ..."); a dinner's first scene says what it makes. */
+private fun needs(r: Recipe): Step {
+    val chunks = r.ingredients.chunked(5)
+    val scenes = chunks.mapIndexed { i, items ->
+        val lead = when {
+            i > 0 -> "And "
+            r.skill -> "You need "
+            else -> "This serves ${r.serves} and takes about ${plural(r.minutes, "minute")}. You need "
+        }
+        Scene(lead + items.joinToString(", ") { it.replaceFirstChar(Char::lowercase) } + ".", PopVisual(items))
+    }
+    return Step(StepKind.READ, scenes.joinToString(" ") { it.caption }, scenes = scenes)
+}
+
+fun cookingCourse(recipes: List<Recipe>): List<CourseLevel> = listOf(
+    CourseLevel(COOK_SKILLS_ID, "Skills", "The moves every dinner is made of. No shopping.", recipes.filter { it.skill }.map(::cookLesson)),
+    CourseLevel(COOK_DINNERS_ID, "Dinners", "Whole meals, a step at a time.", recipes.filter { !it.skill }.map(::cookLesson)),
+)
+
+/** The recipe behind a cooking lesson id, or null for any other lesson. */
+fun recipeIdOf(lessonId: String): String? = lessonId.takeIf { it.startsWith(COOK_PREFIX) }?.removePrefix(COOK_PREFIX)
+
+// ---- "What have you got?" ---------------------------------------------------------------------------------------------
+
+/** A pantry chip: its [label] and the words in an ingredient line that count as it ("2 large eggs" has "eggs"). */
+data class PantryChip(val label: String, val words: Set<String>)
+
+object Pantry {
+    /** The Dinners level's dozen chips. */
+    val CHIPS: List<PantryChip> = listOf(
+        PantryChip("Chicken", setOf("chicken")),
+        PantryChip("Beef", setOf("beef", "steak", "steaks", "mince", "sirloin", "ribeye")),
+        PantryChip("Fish", setOf("fish", "salmon", "cod", "halibut", "tuna", "trout", "haddock", "shrimp", "prawns")),
+        PantryChip("Eggs", setOf("egg", "eggs")),
+        PantryChip("Pasta", setOf("pasta", "spaghetti", "penne", "linguine", "fettuccine", "rigatoni", "tagliatelle", "orzo")),
+        PantryChip("Rice", setOf("rice", "arborio", "basmati", "jasmine")),
+        PantryChip("Potatoes", setOf("potato", "potatoes")),
+        PantryChip("Tomatoes", setOf("tomato", "tomatoes")),
+        PantryChip("Onions", setOf("onion", "onions", "shallot", "shallots")),
+        PantryChip("Mushrooms", setOf("mushroom", "mushrooms")),
+        PantryChip("Cheese", setOf("cheese", "parmesan", "cheddar", "mozzarella", "feta", "gruyere", "pecorino", "burrata", "ricotta")),
+        PantryChip("Lemon", setOf("lemon", "lemons")),
+    )
+
+    private fun words(line: String) = line.lowercase().split(Regex("[^a-z]+")).filter { it.isNotEmpty() }.toSet()
+
+    /** The chips [r] uses. */
+    fun chipsOf(r: Recipe): Set<PantryChip> = r.ingredients.flatMap(::words).toSet().let { w -> CHIPS.filter { c -> c.words.any { it in w } }.toSet() }
+
+    /**
+     * The dinners to show for what you have ([have], chip labels): with nothing picked, every dinner; otherwise the ones that
+     * use at least one picked chip, those using the most first, then by title. Skills are never in it (no shopping).
+     */
+    // ponytail: bundled recipes only; web search or suggestions need a server and a key, add when the bundled set runs out.
+    fun filter(recipes: List<Recipe>, have: Set<String>): List<Recipe> {
+        val dinners = recipes.filter { !it.skill }
+        if (have.isEmpty()) return dinners
+        return dinners.map { r -> r to chipsOf(r).count { it.label in have } }.filter { it.second > 0 }
+            .sortedWith(compareByDescending<Pair<Recipe, Int>> { it.second }.thenBy { it.first.title }).map { it.first }
+    }
+}

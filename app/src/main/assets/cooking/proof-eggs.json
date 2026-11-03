@@ -1,0 +1,19 @@
+{
+  "id": "proof-eggs",
+  "title": "Eggs three ways",
+  "skill": true,
+  "minutes": 25,
+  "ingredients": ["5 eggs", "Butter", "Salt and pepper", "A splash of white vinegar", "Toast, if you like"],
+  "steps": [
+    {"text": "Set out a non-stick pan, a small saucepan, a spatula and a slotted spoon. Fill the saucepan with water and put it on a low heat for later.", "seconds": 60},
+    {"text": "Scrambled first. Crack two eggs into a bowl with a pinch of salt and beat them until no streaks of white are left.", "seconds": 45},
+    {"text": "Melt a knob of butter in the non-stick pan over a low heat, then pour in the eggs.", "seconds": 60},
+    {"text": "Stir slowly, pushing the curds from the edge to the middle. Take the pan off the heat while they still look a little wet: they finish on the plate.", "seconds": 180, "checkIn": 150},
+    {"text": "Now fried. Wipe the pan, add a little butter over a medium heat, and crack in one egg.", "seconds": 45},
+    {"text": "Leave it alone until the white is set and the edges are lacy. Spoon hot butter over the yolk if you like it firmer.", "seconds": 180, "timer": true, "checkIn": 150},
+    {"text": "Poached last. Turn the saucepan up to a gentle simmer, small bubbles only, and add a splash of vinegar.", "seconds": 120, "checkIn": 120},
+    {"text": "Crack an egg into a cup. Stir the water into a slow whirlpool and tip the egg into the middle.", "seconds": 30},
+    {"text": "Poach it for three minutes for a runny yolk.", "seconds": 180, "timer": true},
+    {"text": "Lift it out with the slotted spoon and let it drain. Season all three and taste the difference.", "seconds": 60}
+  ]
+}
