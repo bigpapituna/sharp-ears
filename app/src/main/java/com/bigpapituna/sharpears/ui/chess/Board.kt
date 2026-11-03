@@ -131,8 +131,10 @@ private fun rowCol(sq: Square, flipped: Boolean): Pair<Int, Int> {
     return if (flipped) rank to 7 - file else 7 - rank to file
 }
 
-/** The king of the side to move when it is attacked, else null. */
-fun checkedKing(board: Board): Square? = if (board.isKingAttacked) board.getKingSquare(board.sideToMove) else null
+/** The king of the side to move when it is attacked, else null (also null with no king: a lesson's lone-piece picture,
+ *  where chesslib's isKingAttacked would index Square.NONE and throw). */
+fun checkedKing(board: Board): Square? =
+    board.getKingSquare(board.sideToMove).takeIf { it != Square.NONE && board.isKingAttacked }
 
 /** A piece's vector drawing (res/drawable/chess_w_k.xml and its eleven siblings). */
 @DrawableRes
