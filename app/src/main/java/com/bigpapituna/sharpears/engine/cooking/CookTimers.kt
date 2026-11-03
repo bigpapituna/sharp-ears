@@ -3,9 +3,10 @@ package com.bigpapituna.sharpears.engine.cooking
 /**
  * 2.21: one of the session's kitchen timers. A step with a timer starts one when it opens; it keeps running after Next, so
  * the onions can soften while the garlic is minced. [said]: its "Time's up" has been spoken; [cleared]: off the bar (tapped
- * after it ended, or its step left after it ended).
+ * after it ended, or its step left after it ended). 2.22.1 (review R-01): Serializable, so the session's saved state carries the
+ * running timers through a recreate or a process death ([endsAt] is elapsedRealtime, which keeps counting).
  */
-data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false)
+data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false) : java.io.Serializable
 
 /** The timers' bookkeeping, Android-free (CookTimersTest): every function takes the list and gives the new one. */
 object CookTimers {

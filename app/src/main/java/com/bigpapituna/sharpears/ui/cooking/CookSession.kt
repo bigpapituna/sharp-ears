@@ -36,7 +36,10 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -104,21 +107,25 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val context = LocalContext.current
     val kitchen = remember(deps.prefs.profileId) { KitchenStore(context, deps.prefs.profileId) }
     val needs = remember(recipe.id) { recipe.ingredients.map { Servings.scale(it, recipe.serves, kitchen.book.servings(recipe.id) ?: recipe.serves) } }
-    var phase by remember { mutableStateOf(if (recipe.ingredients.size < PREP_MIN) Phase.COOK else Phase.PREP) }
-    val ticked = remember { mutableStateListOf<Int>() }
-    var at by remember { mutableIntStateOf(0) }          // the step being cooked
-    var view by remember { mutableIntStateOf(0) }        // the step shown (a timer's, when tapped)
-    var stepAt by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    var quietFrom by remember { mutableLongStateOf(stepAt) }
+    // 2.22.1 (review R-01): the session's place, its clocks and its timers are saved state, so a dark-mode flip, a locale change,
+    // the camera trip and a process death bring it back where it was. The clocks are elapsedRealtime, which keeps counting while
+    // the process is gone (only a reboot resets it, and a reboot drops the saved state too), so a timer's end stays right.
+    var phase by rememberSaveable { mutableStateOf(if (recipe.ingredients.size < PREP_MIN) Phase.COOK else Phase.PREP) }
+    val ticked = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
+    var at by rememberSaveable { mutableIntStateOf(0) }          // the step being cooked
+    var view by rememberSaveable { mutableIntStateOf(0) }        // the step shown (a timer's, when tapped)
+    var opened by rememberSaveable { mutableIntStateOf(-1) }     // the step whose opening (said, clock, timer) is done
+    var stepAt by rememberSaveable { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    var quietFrom by rememberSaveable { mutableLongStateOf(stepAt) }
     var now by remember { mutableLongStateOf(stepAt) }
-    var checkedIn by remember { mutableStateOf(false) }
-    var timers by remember { mutableStateOf(emptyList<KitchenTimer>()) }
-    var report by remember { mutableStateOf<Report?>(null) }
-    val doneLine = remember { mutableStateOf("") }
-    val paces = remember { mutableListOf<Pace?>() }
+    var checkedIn by rememberSaveable { mutableStateOf(false) }
+    var timers by rememberSaveable { mutableStateOf(emptyList<KitchenTimer>()) }
+    var stars by rememberSaveable { mutableIntStateOf(0) }       // the finish's stars, once the last step is done
+    val doneLine = rememberSaveable { mutableStateOf("") }
+    val paces = rememberSaveable { mutableListOf<Pace?>() }
     val talk = remember { kitchen.talk }
-    var asking by remember { mutableStateOf(false) }     // CHATTY: a question waits for yes / not yet
-    var asks by remember { mutableIntStateOf(0) }        // questions asked on this step
+    var asking by rememberSaveable { mutableStateOf(false) }     // CHATTY: a question waits for yes / not yet
+    var asks by rememberSaveable { mutableIntStateOf(0) }        // questions asked on this step
 
     fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
 
@@ -146,14 +153,13 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         line?.let { say(it, interrupt = true) }
         timers = CookTimers.clear(timers, at, t)
         if (at == steps.lastIndex) {
-            val stars = CookPace.stars(paces)
+            stars = CookPace.stars(paces)
             Log.d(TAG, "cook: ${recipe.id} finished, ${paces.count { it == Pace.LATE }} step(s) over double time, $stars stars")
             doneLine.value = if (recipe.skill) CookPace.finish(stars) else PaceBag.DINNER_DONE.next()
             if (talk != CookTalk.QUIET) {
                 say(CookPace.finish(stars), interrupt = line == null && react)   // not over CHAT_YES
                 if (!recipe.skill) say(doneLine.value)
             }
-            report = Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)
             phase = Phase.FINISH
         } else { at++; view = at }
     }
@@ -199,6 +205,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     LaunchedEffect(at, phase == Phase.COOK) {
         if (phase != Phase.COOK) return@LaunchedEffect
         val t = SystemClock.elapsedRealtime()
+        if (opened == at) return@LaunchedEffect        // 2.22.1: back after a recreate, the step already open: nothing again
+        opened = at
         val step = steps[at]
         stepAt = t; quietFrom = t; checkedIn = false; asking = false; asks = 0
         if (step.timer) timers = CookTimers.start(timers, at, step.seconds, CookTimers.shortName(step.text), t)
@@ -246,7 +254,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), onReady = { start("button") }, onSkip = { start("skip") })
             Phase.FINISH -> {
                 if (timers.any { !it.said }) TimerBar(CookTimers.shown(timers).filter { !it.said }, now, -1) {}
-                CookFinish(recipe, kitchen, doneLine.value, onDone = { report?.let(onEnded) }, Modifier.weight(1f))
+                CookFinish(recipe, kitchen, doneLine.value, onDone = { onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)) }, Modifier.weight(1f))
             }
             Phase.COOK -> {
                 val step = steps[view]

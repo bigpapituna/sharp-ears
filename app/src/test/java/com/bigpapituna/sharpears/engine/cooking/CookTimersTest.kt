@@ -50,4 +50,14 @@ class CookTimersTest {
             assertTrue("${r.id}: \"$n\" from \"${s.text}\"", n.isNotBlank() && n.split(' ').size <= 3 && n.all { it.isLetter() || it == ' ' || it == '-' })
         }
     }
+
+    /** 2.22.1 (review R-01): the running timers go into the session's saved state (a Bundle) and come back the same. */
+    @Test fun theTimersSurviveTheSavedState() {
+        var t = CookTimers.start(emptyList(), 4, 360, "onion", now = 1_000)
+        t = CookTimers.said(CookTimers.start(t, 6, 60, null, now = 2_000), listOf(KitchenTimer(6, null, 0)))
+        val bytes = java.io.ByteArrayOutputStream().also { java.io.ObjectOutputStream(it).use { o -> o.writeObject(ArrayList(t)) } }.toByteArray()
+        @Suppress("UNCHECKED_CAST")
+        val back = java.io.ObjectInputStream(bytes.inputStream()).use { it.readObject() } as List<KitchenTimer>
+        assertEquals(t, back)
+    }
 }
