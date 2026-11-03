@@ -38,4 +38,17 @@ class KitchenFixWiringTest {
         assertTrue("CoroutineExceptionHandler { _, e -> Log.d(TAG, \"trending: failed (\$e)\") }" in media)
         assertTrue("c.inputStream.use { capped(it) }" in media && "override fun sizeOf(key: String, value: ImageBitmap)" in media)
     }
+
+    @Test fun theFinishFitsTakesNoStrayTapAndLeavesNoPhoto() {
+        val finish = src("ui/cooking/CookFinish.kt")
+        // K-03: the photo is a third of the height at most, and nothing on the finish takes a tap in its first moment (the
+        // last step's Finish sat where "Snap your plate" opens, and a second tap opened the camera by itself).
+        assertTrue("Box(Modifier.widthIn(max = 520.dp).heightIn(max = photoMax).aspectRatio(4f / 3f)" in finish)
+        assertTrue("LaunchedEffect(Unit) { delay(FINISH_ARM_MS); armed = true }" in finish)
+        assertTrue("fun snap() {\n        if (!armed) return" in finish && "if (!armed) return@ChunkyButton" in finish && "TextButton(onClick = { if (armed) {" in finish)
+        // R-14: a photo left without Save or Not now is deleted, except across a recreate (the finish comes back with it).
+        assertTrue("if (!saved && !recreating) listOfNotNull(photo, pending)" in finish)
+        // K-11: the unpicked stars are visible.
+        assertTrue("MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline," in finish)
+    }
 }

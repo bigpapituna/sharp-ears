@@ -1,5 +1,6 @@
 package com.bigpapituna.sharpears.ui.cooking
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.graphics.Bitmap
 import android.net.Uri
@@ -11,12 +12,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -30,6 +33,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +58,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.AppClock
@@ -62,6 +69,7 @@ import com.bigpapituna.sharpears.engine.cooking.CookbookEntry
 import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.ui.ChunkyButton
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -83,6 +91,19 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
     var notes by rememberSaveable { mutableStateOf("") }
     var saved by rememberSaveable { mutableStateOf(false) }
     var noCamera by remember { mutableStateOf(false) }
+    // 2.22.1 (QA K-03): the finish takes no tap for a moment, so a second tap on the last step's Finish (or Next) never opens
+    // the camera or saves by itself.
+    var armed by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(FINISH_ARM_MS); armed = true }
+    // 2.22.1 (review R-14): a plate photo left without Save or Not now (Back, the system back) is deleted, not orphaned; a
+    // recreate keeps it, as the finish comes back with it (the session is saved state, R-01).
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(Unit) {
+        onDispose {
+            val recreating = lifecycle.currentState == Lifecycle.State.DESTROYED && (context as? Activity)?.isFinishing != true
+            if (!saved && !recreating) listOfNotNull(photo, pending).forEach { if (File(kitchen.photos, it).delete()) Log.d(TAG, "cook: plate photo $it left unsaved, deleted") }
+        }
+    }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val f = pending?.let { File(kitchen.photos, it) }
         if (ok && f != null && f.length() > 0) { photo?.let { File(kitchen.photos, it).delete() }; photo = f.name; Log.d(TAG, "cook: plate photo ${f.name}, ${f.length() / 1024} KB") }
@@ -90,6 +111,7 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
         pending = null
     }
     fun snap() {
+        if (!armed) return
         val f = kitchen.newPhoto()
         pending = f.name
         val uri: Uri = FileProvider.getUriForFile(context, context.packageName + ".files", f)
@@ -97,11 +119,15 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
     }
     val plate = rememberPhoto(photo?.let { File(kitchen.photos, it) }, 1280)
 
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp),
+    // 2.22.1 (QA K-03): the photo is at most about a third of the height, so on the unfolded Fold the stars, the note and Save
+    // are on screen without a scroll (the 4:3 photo at 520 dp wide took the whole of it).
+    BoxWithConstraints(modifier.fillMaxSize()) {
+    val photoMax = (maxHeight * 0.36f).coerceAtLeast(160.dp)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (!saved) {
             CoachLine(line, Modifier.fillMaxWidth())
-            Box(Modifier.widthIn(max = 520.dp).fillMaxWidth().aspectRatio(4f / 3f).clip(MaterialTheme.shapes.large)
+            Box(Modifier.widthIn(max = 520.dp).heightIn(max = photoMax).aspectRatio(4f / 3f).clip(MaterialTheme.shapes.large)
                 .clickable(role = Role.Button, onClickLabel = "Snap your plate") { snap() }, contentAlignment = Alignment.Center) {
                 if (plate != null) Image(plate, contentDescription = "Your plate", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                 else RecipeImage(r.id, Modifier.fillMaxSize())
@@ -116,15 +142,17 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
             Text("How was it?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (n in 1..5) Icon(painterResource(R.drawable.ic_star), contentDescription = null,
-                    tint = if (n <= rating) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                    // 2.22.1 (QA K-11): an unpicked star in outline, not outlineVariant (faint beige on cream, grey on black).
+                    tint = if (n <= rating) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                     modifier = Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.RadioButton, onClickLabel = "$n of 5") { rating = n }
                         .semantics { contentDescription = "$n of 5 stars" }.padding(6.dp))
             }
             OutlinedTextField(notes, { notes = it.take(280) }, Modifier.widthIn(max = 520.dp).fillMaxWidth(), label = { Text("A note for next time") }, maxLines = 3)
             Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { photo?.let { File(kitchen.photos, it).delete() }; Log.d(TAG, "cook: ${r.id} not saved to the cookbook"); onDone() }) { Text("Not now") }
+                TextButton(onClick = { if (armed) { photo?.let { File(kitchen.photos, it).delete() }; Log.d(TAG, "cook: ${r.id} not saved to the cookbook"); onDone() } }) { Text("Not now") }
                 Spacer(Modifier.weight(1f))
                 ChunkyButton(onClick = {
+                    if (!armed) return@ChunkyButton
                     kitchen.book.add(CookbookEntry(System.currentTimeMillis(), r.id, r.title, r.category, AppClock.today(), rating, notes.trim(), photo))
                     saved = true
                     Log.d(TAG, "cook: ${r.id} saved to the cookbook, $rating stars, photo ${photo ?: "none"}")
@@ -132,7 +160,11 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
             }
         } else ShareStep(r, plate, onDone)
     }
+    }
 }
+
+/** How long the finish waits before it takes a tap (QA K-03). */
+internal const val FINISH_ARM_MS = 700L
 
 /** After saving: the card as it will be shared, Share (the image, to the share sheet) and Done. */
 @Composable
