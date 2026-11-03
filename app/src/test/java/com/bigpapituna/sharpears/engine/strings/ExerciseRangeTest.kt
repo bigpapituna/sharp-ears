@@ -106,7 +106,7 @@ class ExerciseRangeTest {
                 }
                 assertTrue("${lesson.id}: short enough for the bubble: \"${sc.caption}\"", sc.caption.length <= 200)
                 val v = sc.visual
-                assertTrue("${lesson.id}: ${v::class.simpleName} is a picture that makes sense without a keyboard", v is PopVisual || v is RhythmVisual)
+                assertTrue("${lesson.id}: ${v::class.simpleName} is a picture that makes sense without a keyboard", v is PopVisual || v is RhythmVisual || v is com.bigpapituna.sharpears.engine.theory.FretboardVisual)
                 assertTrue("${lesson.id}: ${v::class.simpleName} has time", v.durationMs > 0)
                 v.cues.forEach { c ->
                     assertTrue("${lesson.id}: cue at ${c.atMs} past ${v.durationMs}", c.atMs in 0..v.durationMs)

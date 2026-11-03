@@ -32,6 +32,6 @@ class PacksSpokenLinesTest {
             snapshot.parentFile.mkdirs(); snapshot.writeText(now)
             throw AssertionError("snapshot written to $snapshot: commit it")
         }
-        assertEquals(snapshot.readText(), now)
+        assertEquals(snapshot.readText().replace("\r\n", "\n"), now)
     }
 }

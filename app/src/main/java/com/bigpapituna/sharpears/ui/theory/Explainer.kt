@@ -277,6 +277,9 @@ internal fun stageRatio(v: Visual): Float = when (v) {
     is com.bigpapituna.sharpears.engine.theory.SongMapVisual -> 0.62f
     is com.bigpapituna.sharpears.engine.theory.FingerNumbersVisual, is com.bigpapituna.sharpears.engine.theory.HandShapeVisual -> 0.85f
     is com.bigpapituna.sharpears.engine.theory.PostureVisual -> 0.86f
+    is com.bigpapituna.sharpears.engine.theory.BoardVisual -> 1.0f
+    is com.bigpapituna.sharpears.engine.theory.FretboardVisual -> 0.85f
+    is com.bigpapituna.sharpears.engine.theory.PhotoVisual -> 0.75f
     else -> 0.9f
 }
 

@@ -54,6 +54,8 @@ private val PICKED = Color(0x8014551E)
 private val DOT = Color(0x6614551E)
 private val WRONG = Color(0x88D9453B)
 private val VISITED = Color(0xFF3E8E41)
+private val TINT = Color(0x7A2E86DE)
+private val ARROW = Color(0xCCE8833A)
 
 /** A piece moving on the board: forward ([back] false, the board already shows it on [to]) or there and back again (a wrong move). */
 @Immutable
@@ -71,6 +73,9 @@ data class BoardLook(
     val marks: Set<Square> = emptySet(),
     val wrongAt: Square? = null,
     val slide: BoardSlide? = null,
+    /** packs-visuals: squares tinted by a lesson's picture, and arrows (from, to) drawn over the board. */
+    val tints: Set<Square> = emptySet(),
+    val arrows: List<Pair<Square, Square>> = emptyList(),
 )
 
 /** The square in [row] (0 at the top) and [col] (0 at the left) as the player sees the board. */
@@ -106,10 +111,10 @@ private fun PieceGlyph(p: Piece, cell: Dp, modifier: Modifier = Modifier) {
 
 /**
  * The board. [pieceAt] reads the position (a chesslib Board's getPiece); [onTap] gets every square tapped. The caller keeps the
- * selection and decides what a tap means.
+ * selection and decides what a tap means. A null [onTap] is a picture (a lesson's scene): no square takes a tap.
  */
 @Composable
-fun ChessBoard(pieceAt: (Square) -> Piece, look: BoardLook, onTap: (Square) -> Unit, modifier: Modifier = Modifier) {
+fun ChessBoard(pieceAt: (Square) -> Piece, look: BoardLook, onTap: ((Square) -> Unit)?, modifier: Modifier = Modifier) {
     val slide = look.slide
     val t = remember { Animatable(1f) }
     LaunchedEffect(slide?.seq) {
@@ -130,13 +135,14 @@ fun ChessBoard(pieceAt: (Square) -> Piece, look: BoardLook, onTap: (Square) -> U
                     val dot = sq in look.dots
                     val desc = squareName(sq) + (if (piece != Piece.NONE) ", " + pieceName(piece) else "") +
                         (if (dot) ", can move here" else "") + (if (sq in look.marks) ", found" else "")
-                    Box(Modifier.size(cell).background(if (light) LIGHT else DARK)
-                        .semantics { contentDescription = desc; role = Role.Button }
-                        .clickable { onTap(sq) }, contentAlignment = Alignment.Center) {
+                    val square = Modifier.size(cell).background(if (light) LIGHT else DARK)
+                    Box(if (onTap == null) square else square.semantics { contentDescription = desc; role = Role.Button }.clickable { onTap(sq) },
+                        contentAlignment = Alignment.Center) {
                         val last = look.last
                         if (last != null && (sq == last.first || sq == last.second)) Box(Modifier.fillMaxSize().background(LAST))
                         if (sq == look.picked) Box(Modifier.fillMaxSize().background(PICKED))
                         if (sq == look.wrongAt) Box(Modifier.fillMaxSize().background(WRONG))
+                        if (sq in look.tints) Box(Modifier.fillMaxSize().background(TINT))
                         // The coordinates: ranks down the left edge, files along the bottom, in the other square colour.
                         val ink = if (light) DARK else LIGHT
                         if (col == 0) Text(sq.rank.notation, Modifier.align(Alignment.TopStart).padding(start = 2.dp).clearAndSetSemantics {},
@@ -155,6 +161,34 @@ fun ChessBoard(pieceAt: (Square) -> Piece, look: BoardLook, onTap: (Square) -> U
                             else drawCircle(DOT, radius = size.minDimension * 0.44f, style = Stroke(size.minDimension * 0.08f))
                         }
                     }
+                }
+            }
+        }
+        if (look.arrows.isNotEmpty()) {
+            // Arrows grow from their square when they appear.
+            val grow = remember { Animatable(0f) }
+            LaunchedEffect(look.arrows) { grow.snapTo(0f); grow.animateTo(1f, tween(450)) }
+            Canvas(Modifier.fillMaxSize()) {
+                val c = size.width / 8
+                fun centre(sq: Square) = rowCol(sq, look.flipped).let { (r, col) -> Offset((col + 0.5f) * c, (r + 0.5f) * c) }
+                for ((from, to) in look.arrows) {
+                    val a = centre(from)
+                    val b0 = centre(to)
+                    val b = a + (b0 - a) * grow.value
+                    val d = b0 - a
+                    val len = d.getDistance().takeIf { it > 0f } ?: continue
+                    val u = d / len
+                    val head = c * 0.34f
+                    val shaft = b - u * head * 0.8f
+                    drawLine(ARROW, a, shaft, strokeWidth = c * 0.16f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                    val n = Offset(-u.y, u.x)
+                    val path = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(b.x, b.y)
+                        lineTo(b.x - u.x * head + n.x * head * 0.6f, b.y - u.y * head + n.y * head * 0.6f)
+                        lineTo(b.x - u.x * head - n.x * head * 0.6f, b.y - u.y * head - n.y * head * 0.6f)
+                        close()
+                    }
+                    drawPath(path, ARROW)
                 }
             }
         }
