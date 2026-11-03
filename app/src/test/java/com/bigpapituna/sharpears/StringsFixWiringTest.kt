@@ -35,4 +35,11 @@ class StringsFixWiringTest {
         val stage = read("audio/Stage.kt")
         assertTrue(stage.indexOf("if (stringLoaded(p, id, status == 0))") in 0 until stage.indexOf("if (status != 0) return@setOnLoadCompleteListener"))
     }
+
+    /** S-07: the wait cue sits on its own pill: a falling strum's bar and its name printed through it. */
+    @Test fun theWaitCueHasABackdrop() {
+        val player = read("ui/PlayerScreen.kt")
+        val cue = player.substring(player.indexOf("FirstRun.EARLY_HINT else com.bigpapituna.sharpears.engine.nav.FirstRun.WAIT_CUE")).substringBefore("noiseOffer?.let")
+        assertTrue(cue, ".background(" in cue)
+    }
 }

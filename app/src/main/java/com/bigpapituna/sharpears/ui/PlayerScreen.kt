@@ -1150,10 +1150,12 @@ private fun PlayerStage(args: PlayerArgs) {
             Text("Press play", style = MaterialTheme.typography.titleMedium, color = InkDim,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp))
         // 2.17 (audit H3): in a lesson, while the run's first note falls toward the line: wait for it; a key too early says so.
+        // 2.22.1 (QA S-07): on a dark pill of its own, so a note falling under it (a strum's wide bar) never prints through it.
         if (embedded != null && (earlyHint || com.bigpapituna.sharpears.engine.nav.FirstRun.waitCue(mode == Mode.WAIT, playing, rightThisRun, transport.waiting)))
             Text(if (earlyHint) com.bigpapituna.sharpears.engine.nav.FirstRun.EARLY_HINT else com.bigpapituna.sharpears.engine.nav.FirstRun.WAIT_CUE,
                 style = MaterialTheme.typography.titleMedium, color = if (earlyHint) Color.White else InkDim,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp, start = 16.dp, end = 16.dp))
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp, start = 16.dp, end = 16.dp)
+                    .background(Color.Black.copy(alpha = 0.72f), androidx.compose.foundation.shape.RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 4.dp))
         noiseOffer?.let { offer ->
             NoiseSheet(
                 onKeep = { noiseOffer = null; Log.d(TAG, "noise watch: keep showing wrong keys") },
