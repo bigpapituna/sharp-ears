@@ -276,7 +276,8 @@ class CoachRulesTest {
             // and its pace lines, sentences written into CookPace.kt (ponytail: read from the source; a CookPace.lines() if they grow).
             Regex("\"([A-Z][^\"$]*[.?!])\"").findAll(File("src/main/java/com/bigpapituna/sharpears/engine/cooking/CookPace.kt").readText())
                 .map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it.groupValues[1]) } +
-            com.bigpapituna.sharpears.engine.praise.PaceBag.entries.flatMap { b -> b.lines.map(com.bigpapituna.sharpears.engine.SpokenCatalog::key) }
+            com.bigpapituna.sharpears.engine.praise.PaceBag.entries.flatMap { b -> b.lines.map(com.bigpapituna.sharpears.engine.SpokenCatalog::key) } +
+            com.bigpapituna.sharpears.engine.SpokenCatalog.key(com.bigpapituna.sharpears.ui.cooking.PREP_LINE)
         for (dir in voiceDirs) {
             val stems = File(dir, "course").listFiles { f -> f.name.endsWith(".ogg") }!!.map { it.name.removeSuffix(".ogg") }
             val byKey = stems.groupBy { it.substringBefore('_') }
