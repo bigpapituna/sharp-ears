@@ -141,7 +141,7 @@ fun ChessPuzzleStage(game: Game.ChessPuzzle, onEnded: (Report) -> Unit) {
         BoardBox(Modifier.weight(1f)) { side ->
             val dots = picked?.let { p -> l.board.legalMoves().filter { it.from == p }.map { it.to }.toSet() } ?: emptySet()
             ChessBoard({ l.board.getPiece(it) }, BoardLook(version, flipped = l.player == Side.BLACK, picked = picked, dots = dots,
-                last = l.last.let { it.from to it.to }, wrongAt = wrongAt, slide = slide), { tapNow(it) }, Modifier.width(side))
+                last = l.last.let { it.from to it.to }, wrongAt = wrongAt, slide = slide, check = checkedKing(l.board)), { tapNow(it) }, Modifier.width(side))
         }
         Text(note ?: " ", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     }

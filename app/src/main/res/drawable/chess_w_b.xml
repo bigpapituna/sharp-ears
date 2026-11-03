@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colin M.L. Burnett's chess piece set (Wikimedia Commons), 3-clause BSD licence; see the Licences screen. Converted by scripts/chess_pieces_to_vector.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="45dp" android:height="45dp" android:viewportWidth="45" android:viewportHeight="45">
+    <path android:pathData="M9,36.6C12.39,35.63 19.11,37.03 22.5,34.6C25.89,37.03 32.61,35.63 36,36.6C36,36.6 37.65,37.14 39,38.6C38.32,39.57 37.35,39.59 36,39.1C32.61,38.13 25.89,39.56 22.5,38.1C19.11,39.56 12.39,38.13 9,39.1C7.65,39.59 6.68,39.57 6,38.6C7.35,37.14 9,36.6 9,36.6Z"
+          android:fillColor="#F8F0DF"
+          android:fillType="evenOdd"
+          android:strokeColor="#000000"
+          android:strokeWidth="1.5"
+          android:strokeLineCap="butt"
+          android:strokeLineJoin="round"
+          android:strokeMiterLimit="4" />
+    <path android:pathData="M15,32.6C17.5,35.1 27.5,35.1 30,32.6C30.5,31.1 30,30.6 30,30.6C30,28.1 27.5,26.6 27.5,26.6C33,25.1 33.5,15.1 22.5,11.1C11.5,15.1 12,25.1 17.5,26.6C17.5,26.6 15,28.1 15,30.6C15,30.6 14.5,31.1 15,32.6Z"
+          android:fillColor="#F8F0DF"
+          android:fillType="evenOdd"
+          android:strokeColor="#000000"
+          android:strokeWidth="1.5"
+          android:strokeLineCap="butt"
+          android:strokeLineJoin="round"
+          android:strokeMiterLimit="4" />
+    <path android:pathData="M25,8.6C25,9.039 24.884,9.47 24.665,9.85C24.446,10.23 24.13,10.546 23.75,10.765C23.37,10.984 22.939,11.1 22.5,11.1C22.061,11.1 21.63,10.984 21.25,10.765C20.87,10.546 20.554,10.23 20.335,9.85C20.116,9.47 20,9.039 20,8.6C20,8.161 20.116,7.73 20.335,7.35C20.554,6.97 20.87,6.654 21.25,6.435C21.63,6.216 22.061,6.1 22.5,6.1C22.939,6.1 23.37,6.216 23.75,6.435C24.13,6.654 24.446,6.97 24.665,7.35C24.884,7.73 25,8.161 25,8.6Z"
+          android:fillColor="#F8F0DF"
+          android:fillType="evenOdd"
+          android:strokeColor="#000000"
+          android:strokeWidth="1.5"
+          android:strokeLineCap="butt"
+          android:strokeLineJoin="round"
+          android:strokeMiterLimit="4" />
+    <path android:pathData="M17.5,26.6L27.5,26.6M15,30.6L30,30.6M22.5,16.1L22.5,21.1M20,18.6L25,18.6"
+          android:strokeColor="#000000"
+          android:strokeWidth="1.5"
+          android:strokeLineCap="round"
+          android:strokeLineJoin="miter"
+          android:strokeMiterLimit="4" />
+</vector>
