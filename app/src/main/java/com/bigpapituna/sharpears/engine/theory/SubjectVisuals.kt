@@ -68,7 +68,8 @@ data class BoardVisual(val fen: String, val steps: List<BoardStep>, val stepMs: 
     fun current(t: Int) = if (t < leadMs) -1 else minOf(steps.lastIndex, (t - leadMs) / stepMs)
     /** The position before any step, then after each step (a step with no move repeats the one before). */
     fun positions(): List<String> {
-        val b = Board().apply { loadFromFen(fen) }
+        val b = Board()
+        b.loadFromFen(fen)   // not inside apply {}: there `fen` is the Board's own
         val out = mutableListOf(b.fen)
         for (s in steps) {
             s.move?.let { b.doMove(Move(it, b.sideToMove)) }

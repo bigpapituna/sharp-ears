@@ -92,6 +92,10 @@ class SubjectVisualsTest {
                 (st.arrows.flatMap { listOf(it.substring(0, 2), it.substring(2)) } + st.highlights).forEach { BoardVisual.square(it) }
                 assertTrue("${sc.caption}: step $i arrows", st.arrows.all { it.length == 4 })
             }
+            // What the board scene draws: a position per step, the last one where the moves above ended.
+            val shown = v.positions()
+            assertEquals(v.steps.size + 1, shown.size)
+            assertEquals("${sc.caption}: positions()", b.fen, shown.last())
             val promise = promises.entries.firstOrNull { sc.caption.startsWith(it.key) }?.value ?: continue
             kept += sc.caption
             val start = Board().apply { loadFromFen(v.fen) }

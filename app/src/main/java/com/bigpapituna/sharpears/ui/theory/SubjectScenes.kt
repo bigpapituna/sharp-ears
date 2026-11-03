@@ -1,7 +1,7 @@
 package com.bigpapituna.sharpears.ui.theory
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -80,9 +80,11 @@ internal fun DrawScope.fretboardScene(v: FretboardVisual, t: Int, ink: StageInk)
     // The chord: its name and its diagram, between the label and the neck.
     val shape = frame?.chord?.let(v::shape)
     if (shape != null) {
-        val top = pad + 34.dp.toPx()
-        val h = boardTop - top - 10.dp.toPx()
-        val w = minOf(h * 0.8f, (16 * (inst.strings - 1) + 18).dp.toPx())
+        // A song sheet's proportions: about as tall as wide and a half, centred in the room above the neck.
+        val room = boardTop - pad - 34.dp.toPx() - 10.dp.toPx()
+        val w = minOf(room / 1.5f, (22 * (inst.strings - 1) + 18).dp.toPx())
+        val h = minOf(room, w * 1.5f)
+        val top = pad + 34.dp.toPx() + (room - h) / 2
         val nameW = textWidth(ink, shape.name, TextKind.TITLE, 30.sp)
         val left = (size.width - w - nameW - 16.dp.toPx()) / 2
         text(ink, shape.name, Offset(left + nameW / 2, top + h / 2), TextKind.TITLE, 30.sp, ink.accent, alpha = on)
@@ -168,8 +170,10 @@ internal fun BoardScene(v: BoardVisual, time: () -> Int, modifier: Modifier, des
     }
     val look = BoardLook(version = step + 1, flipped = v.flip, last = slide?.let { it.from to it.to }, slide = slide,
         tints = st?.highlights.orEmpty().map(BoardVisual::square).toSet(), arrows = st?.arrows.orEmpty().map(BoardVisual::arrow))
-    Box(modifier.semantics { if (description.isNotEmpty()) contentDescription = description }, contentAlignment = Alignment.Center) {
-        ChessBoard({ board.getPiece(it) }, look, onTap = null, modifier = Modifier.fillMaxSize())
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.semantics { if (description.isNotEmpty()) contentDescription = description },
+        contentAlignment = Alignment.Center) {
+        // Square, as big as the stage's shorter side allows (a wide stage cut off ranks 1 and 8).
+        ChessBoard({ board.getPiece(it) }, look, onTap = null, modifier = Modifier.size(minOf(maxWidth, maxHeight)))
     }
 }
 
