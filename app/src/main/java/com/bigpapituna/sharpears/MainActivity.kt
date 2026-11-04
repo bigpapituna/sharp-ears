@@ -997,6 +997,8 @@ class MainActivity : ComponentActivity() {
             val plainMode = remember(prefs.version.intValue, current.audience) {
                 com.bigpapituna.sharpears.ui.PlainMode(com.bigpapituna.sharpears.engine.family.PlainLook.on(current.audience, prefs.plainLook), prefs.plainStepSound)
             }
+            // 2.24, the Candlelight look (ui/Candle.kt): a grown-up with the coach voice on (the build's extra; never without it).
+            val candle = remember(prefs.version.intValue, current) { com.bigpapituna.sharpears.extras.Extras.candle(current, prefs) }
             val layoutMode = remember(layout) {
                 com.bigpapituna.sharpears.ui.LayoutMode(layout) { l ->
                     prefs.layout = l
@@ -1014,7 +1016,8 @@ class MainActivity : ComponentActivity() {
                 com.bigpapituna.sharpears.ui.pup.LocalPupVoice provides pupVoice,
                 LocalProfiles provides profiles, LocalParentGate provides gate, LocalWorld provides world, LocalPupOutfit provides world.state.outfit,
                 com.bigpapituna.sharpears.ui.brief.LocalBriefNav provides briefNav, com.bigpapituna.sharpears.ui.LocalLayout provides layoutMode,
-                com.bigpapituna.sharpears.ui.LocalMic provides mic, com.bigpapituna.sharpears.ui.LocalPlain provides plainMode) {
+                com.bigpapituna.sharpears.ui.LocalMic provides mic, com.bigpapituna.sharpears.ui.LocalPlain provides plainMode,
+                com.bigpapituna.sharpears.ui.LocalCandle provides candle) {
             SharpEarsTheme(dark = playerShown(screen) || isSystemInDarkTheme()) {
                 // Every touch anywhere wakes the pups (their idle clock restarts); it takes nothing from the screens.
                 Surface(Modifier.fillMaxSize().paper().wakesPup(), color = androidx.compose.ui.graphics.Color.Transparent,

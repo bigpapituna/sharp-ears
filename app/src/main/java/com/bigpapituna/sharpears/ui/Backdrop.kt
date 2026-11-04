@@ -37,8 +37,8 @@ fun Modifier.paper(): Modifier {
     val ink = MaterialTheme.colorScheme.onBackground
     val dark = bg.luminance() < 0.5f
     val grain = remember { ShaderBrush(ImageShader(Grain, TileMode.Repeated, TileMode.Repeated)) }
-    // 2.15, the Plain look: the paper and its light, no paw prints.
-    val paws = !LocalPlain.current.on
+    // 2.15, the Plain look: the paper and its light, no paw prints; 2.24: nor in the Candlelight look.
+    val paws = !LocalPlain.current.on && !LocalCandle.current
     return drawWithCache {
         val glow = Brush.radialGradient(listOf(PupGold.copy(alpha = if (dark) 0.07f else 0.16f), Color.Transparent),
             center = Offset(size.width * 0.5f, -size.width * 0.15f), radius = size.width * 1.1f)

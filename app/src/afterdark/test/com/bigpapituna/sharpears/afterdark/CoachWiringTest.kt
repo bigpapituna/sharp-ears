@@ -61,7 +61,7 @@ class CoachWiringTest {
         assertTrue("narration != null && !kid -> Source.NARRATION to narration" in policy)
         assertTrue(policy.indexOf("Source.NARRATION to narration") < policy.indexOf("Source.RECORDING to recording"))
         val host = mine("afterdark/CoachHost.kt")
-        assertTrue("if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook))) return null" in host)
+        assertTrue("if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || speakerHushed(pr)) return null" in host)
     }
 
     @Test fun theSettingIsAGrownUpsBehindTheGateWithTheNotice() {

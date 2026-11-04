@@ -723,6 +723,8 @@ fun LessonScreen(
                 com.bigpapituna.sharpears.engine.world.RewardQueue.line(items, (xpAtEnd - xpAtOpen).takeIf { it > 0 }, xpAtEnd),
                 items, say = { line -> deps.voice.speak(line) }, onLeave = { progress?.consumeLevelUp() },
                 below = {
+                    // 2.24: the coach's voice note (the build's extra; nothing without it or after a skip).
+                    if (!neutral) com.bigpapituna.sharpears.extras.Extras.VoiceNote(Modifier.widthIn(max = 420.dp).padding(bottom = 4.dp))
                     com.bigpapituna.sharpears.ui.TomorrowSlot(lessonId = lessonIn.id, nextLesson = next?.title)     // 2.22.1: its own road's
                     // 2.17 (audit H2): the owner's first finished lesson offers tomorrow's nudge; only Yes asks Android.
                     val nudge = remember { FirstRun.asksNudge(who.isOwner, anyKid, deps.prefs.nudgeAsked, deps.prefs.reminderOn) }

@@ -93,6 +93,22 @@ private val lightColors = lightColorScheme(
     error = Color(0xFFB3261E),
 )
 
+// 2.24, the Candlelight look (ui/Candle.kt): always dark, amber on near-black, wine-dark bubbles; no pup gold.
+private val candleColors = darkColorScheme(
+    primary = Color(0xFFE8A25A), onPrimary = Color(0xFF1A0F0B),
+    primaryContainer = Color(0xFF2A1A18), onPrimaryContainer = Color(0xFFF3E9E1),
+    secondary = Color(0xFFCBB8AC), onSecondary = Color(0xFF1A1312),
+    secondaryContainer = Color(0xFF3A2622), onSecondaryContainer = Color(0xFFF3E9E1),
+    tertiary = Good,
+    background = Color(0xFF0E0A09), onBackground = Color(0xFFF3E9E1),
+    surface = Color(0xFF0E0A09), onSurface = Color(0xFFF3E9E1),
+    surfaceVariant = Color(0xFF1A1312), onSurfaceVariant = Color(0xFFA8968A),
+    surfaceContainerLowest = Color(0xFF0A0706), surfaceContainerLow = Color(0xFF141010),
+    surfaceContainer = Color(0xFF1A1312), surfaceContainerHigh = Color(0xFF221816), surfaceContainerHighest = Color(0xFF2C201D),
+    outline = Color(0xFF4A3A35), outlineVariant = Color(0xFF2E2320),
+    error = Bad,
+)
+
 private val type = Typography().let { t ->
     fun TextStyle.g(w: Int, track: Double = 0.0) = copy(fontFamily = Geist, fontWeight = FontWeight(w), letterSpacing = track.em)
     fun TextStyle.n(w: Int, track: Double = 0.0) = copy(fontFamily = Nunito, fontWeight = FontWeight(w), letterSpacing = track.em)
@@ -105,15 +121,24 @@ private val type = Typography().let { t ->
     )
 }
 
+/** 2.24: the Candlelight look's headlines in the phone's serif instead of the pup's rounded Nunito. */
+private val candleType = type.let { t ->
+    fun TextStyle.s() = copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight(600))
+    t.copy(displayLarge = t.displayLarge.s(), displayMedium = t.displayMedium.s(), displaySmall = t.displaySmall.s(),
+        headlineLarge = t.headlineLarge.s(), headlineMedium = t.headlineMedium.s(), headlineSmall = t.headlineSmall.s(), titleLarge = t.titleLarge.s())
+}
+
 private val shapes = Shapes(
     extraSmall = RoundedCornerShape(12.dp), small = RoundedCornerShape(12.dp),
     medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(20.dp), extraLarge = RoundedCornerShape(20.dp),
 )
 
-/** Light or dark from the system, unless [dark] forces it (the player is always dark, like a video). */
+/** Light or dark from the system, unless [dark] forces it (the player is always dark, like a video); the Candlelight look's own in it. */
 @Composable
-fun SharpEarsTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
-    MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = type, shapes = shapes, content = content)
+fun SharpEarsTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) = LocalCandle.current.let { candle ->
+    MaterialTheme(colorScheme = if (candle) candleColors else if (dark) darkColors else lightColors, typography = if (candle) candleType else type,
+        shapes = shapes, content = content)
+}
 
 /** The system's "remove animations" setting; entry animations are skipped when it is on. */
 @Composable

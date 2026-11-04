@@ -131,7 +131,8 @@ fun ChunkyButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Bo
 @Composable
 fun Confetti(key: Any, modifier: Modifier = Modifier) {
     // 2.15: none in the Plain look either (PlainLook.party).
-    if (reducedMotion() || LocalPlain.current.on) return
+    // 2.24: none in the Candlelight look (ui/Candle.kt).
+    if (reducedMotion() || LocalPlain.current.on || LocalCandle.current) return
     val t = remember(key) { Animatable(0f) }
     LaunchedEffect(key) { t.animateTo(1f, tween(2400, easing = LinearEasing)) }
     // Each bit: sideways speed, upward speed, spin, size; colours in turn.

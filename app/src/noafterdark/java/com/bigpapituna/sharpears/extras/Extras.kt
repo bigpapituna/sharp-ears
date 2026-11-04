@@ -24,6 +24,9 @@ object Extras {
     /** MainActivity opened a profile: [who] is read live at every moment. */
     fun open(context: Context, who: () -> Profile, prefs: Prefs, mic: MicInput, voice: Voice) {}
 
+    /** 2.24: the Candlelight look for [who]: never without the extra. */
+    fun candle(who: Profile, prefs: Prefs): Boolean = false
+
     /** The profile closed or the app left the screen. */
     fun close() {}
 
@@ -58,5 +61,8 @@ object Extras {
     @Composable fun SettingsPart(prefs: Prefs, sub: @Composable (String) -> Unit) {}
 
     /** Its words over every screen: nothing. */
+    /** 2.24: its part of a grown-up's lesson finish: nothing. */
+    @Composable fun VoiceNote(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {}
+
     @Composable fun Overlay() {}
 }

@@ -119,7 +119,7 @@ internal object CoachHost {
         val p = who?.invoke()
         val pr = prefs
         val v = voice()
-        val on = p != null && pr != null && PlainLook.on(p.audience, pr.plainLook).let { plain ->
+        val on = p != null && pr != null && !speakerHushed(pr) && PlainLook.on(p.audience, pr.plainLook).let { plain ->
             CoachGate.on(p, v, PlainLook.cheerFrequency(plain, pr.cheerFrequency), plain)
         }
         Tester.extra(PROPERTY, on)
@@ -127,6 +127,45 @@ internal object CoachHost {
         Tester.extra(FOR_PROPERTY, CoachGate.forProperty(prefs?.extraString(CoachGate.FOR_KEY)))
         return on
     }
+
+    /** 2.24: "Only with headphones" is on and none are in: the coach says nothing (the normal voice narrates). */
+    private fun speakerHushed(pr: Prefs): Boolean = pr.extraFlag(VoiceNotes.PHONES_KEY) == true && !Stage.headphones()
+
+    /** 2.24: a voice note the coach left, its [caption] and the file to play. */
+    data class Note(val caption: String, val path: String, val voiceName: String)
+    private var notes: List<Pair<String, String>>? = null
+
+    /** The note a finish would give now (VoiceNotes.index), or null: no voice, the Plain look, or the voice has not recorded it. */
+    fun peekNote(): Note? {
+        val pr = prefs ?: return null
+        val v = voice() ?: return null
+        val c = context ?: return null
+        val list = notes ?: runCatching {
+            (com.bigpapituna.sharpears.engine.MiniJson.read(c.assets.open("coach/notes.json").reader(Charsets.UTF_8).use { it.readText() }) as List<*>)
+                .map { e -> (e as Map<*, *>).let { it["key"] as String to it["caption"] as String } }
+        }.getOrDefault(emptyList()).also { notes = it }
+        val i = VoiceNotes.index(pr.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0, list.size) ?: return null
+        val path = narration(list[i].first) ?: return null
+        return Note(list[i].second, path, voices().firstOrNull { it.id == v }?.name ?: v)
+    }
+
+    /** The note shown was given: the next finish gives the next one. */
+    fun noteGiven() { prefs?.let { it.setExtraString(VoiceNotes.GIVEN_KEY, ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1).toString()) } }
+
+    /** Plays [n] now, asked by a tap: whatever the coach or the voice says stops first. */
+    fun playNote(n: Note, started: () -> Unit, ended: () -> Unit) {
+        val c = context ?: return
+        hush()
+        voice?.stop()
+        val player = clips ?: ClipPlayer(c).also { clips = it }
+        Log.d(TAG, "coach: voice note ${n.path}")
+        player.play(n.path, started = { com.bigpapituna.sharpears.ui.CandleState.speaking.value = true; started() },
+            ended = { com.bigpapituna.sharpears.ui.CandleState.speaking.value = false; ended() })
+    }
+
+    /** 2.24: the Candlelight look for [p] (MainActivity's LocalCandle): a voice chosen for a grown-up, the Plain look off. */
+    fun candle(p: Profile, pr: Prefs): Boolean =
+        CoachGate.narrates(p, CoachGate.voiceOf(pr.extraString(CoachGate.KEY), voices().map { it.id }), PlainLook.on(p.audience, pr.plainLook))
 
     private val busy get() = pending != null || playing != null
 
@@ -233,7 +272,7 @@ internal object CoachHost {
         val p = who?.invoke() ?: return null
         val pr = prefs ?: return null
         val v = voice() ?: return null
-        if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook))) return null
+        if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || speakerHushed(pr)) return null
         val c = context ?: return null
         // 2.19.0 (B-02): a short listing is checked file by file (AssetIndex), never a line in the pup's voice by mistake.
         val files = courseFiles.getOrPut(v) {
@@ -336,6 +375,7 @@ internal object CoachHost {
             // 2.18: the Stage holds the mic deaf from now until exactly the line's end plus the room's ring, ducks the notes under
             // it (2.17) and shows "Listening again" after it (2.17), by its one rule (audio/Stage.kt).
             Stage.lineStarts(p, lengthMs, duck = true, cue = true)
+            com.bigpapituna.sharpears.ui.CandleState.speaking.value = true
             if (p.overlay) caption.value = Caption(++seq, p.line.caption, CoachSound.showMs(lengthMs))
             Log.d(TAG, "coach: ${p.moment.name.lowercase()} ${p.voice}/${p.line.id} \"${p.line.caption}\" $lengthMs ms, sounds ${now() - p.askedAt} ms after it was asked, mic deaf " +
                 if (deafens) "${CoachSound.deafMs(lengthMs, headphones = false)} ms" else "no (headphones)")
@@ -346,6 +386,7 @@ internal object CoachHost {
     private fun done(p: Pending, finished: Boolean) {
         if (playing === p) {
             playing = null
+            com.bigpapituna.sharpears.ui.CandleState.speaking.value = false
             if (!finished && !Stage.linePlaying(p)) Log.d(TAG, "coach: ${p.line.id} did not play")
             // The room's ring after the speaker stops, then "Listening again" when the mic listens (the Stage's, 2.18).
             Stage.lineEnds(p, StepPopRules.ROOM_TAIL_MS.toLong(), finished)

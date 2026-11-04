@@ -307,3 +307,24 @@ class CoachHold<T : Any>(private val staleMs: Long = STALE_MS, private val quiet
         }
     }
 }
+
+/**
+ * 2.24 voice notes: after a finished lesson the coach leaves one (assets/coach/notes.json, in order, recorded as course lines in
+ * the voice's course folder). The first [size] go in order, one a finish; after the last, the ones not tied to a count come back
+ * in turn ([COUNTED]: the first, the 10th, the 20th, the 30th say how many lessons).
+ */
+object VoiceNotes {
+    /** How many notes the profile was given so far (Prefs.extraString). */
+    const val GIVEN_KEY = "coachNotesGiven"
+    /** 2.24: the coach plays only through headphones (Prefs.extraFlag), the phone's speaker stays quiet. */
+    const val PHONES_KEY = "coachPhonesOnly"
+    val COUNTED = setOf(0, 9, 19, 29)
+
+    /** The note to give after [given] were given, out of [size]; null when there are none. */
+    fun index(given: Int, size: Int): Int? {
+        if (size <= 0) return null
+        if (given < size) return maxOf(0, given)
+        val again = (0 until size).filter { it !in COUNTED }.ifEmpty { (0 until size).toList() }
+        return again[(given - size) % again.size]
+    }
+}

@@ -36,8 +36,8 @@ class CoachRulesTest {
         assertEquals("Liam (American)", voices.first { it.id == "male_us" }.name)
         assertEquals("Sienna (Australian)", voices.first { it.id == "female_au" }.name)
         assertEquals(voices.size, voices.map { it.name }.toSet().size)
-        // No file but the voice folders at the top (the first flat layout is gone).
-        assertTrue(root.listFiles { f -> f.isFile }!!.isEmpty())
+        // No file but the voice folders at the top (the first flat layout is gone), and 2.24's voice notes, shared by the voices.
+        assertEquals(listOf("notes.json"), root.listFiles { f -> f.isFile }!!.map { it.name })
         // Data-driven: an unknown folder sorts last by name.
         assertEquals(listOf("a", "b", "z"), CoachVoice.sorted(listOf(CoachVoice("z", "Zed", 99), CoachVoice("b", "B", 1), CoachVoice("a", "A", 0))).map { it.id })
     }
@@ -278,17 +278,21 @@ class CoachRulesTest {
                 .map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it.groupValues[1]) } +
             com.bigpapituna.sharpears.engine.praise.PaceBag.entries.flatMap { b -> b.lines.map(com.bigpapituna.sharpears.engine.SpokenCatalog::key) } +
             com.bigpapituna.sharpears.engine.SpokenCatalog.key(com.bigpapituna.sharpears.ui.cooking.PREP_LINE)
+        // 2.24: the voice notes (assets/coach/notes.json) are recorded in the course folder too, by their own keys.
+        val notes = Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File(root, "notes.json").readText()).map { it.groupValues[1] }.toSet()
+        assertEquals(30, notes.size)
         for (dir in voiceDirs) {
             val stems = File(dir, "course").listFiles { f -> f.name.endsWith(".ogg") }!!.map { it.name.removeSuffix(".ogg") }
             val byKey = stems.groupBy { it.substringBefore('_') }
             for ((key, variants) in byKey) {
-                assertTrue("${dir.name}: $key is a grown-up line in the catalog", key in grown)
+                assertTrue("${dir.name}: $key is a grown-up line in the catalog or a voice note", key in grown || key in notes)
                 assertTrue("${dir.name}: $key has $variants", variants == listOf(key) || variants.sorted() == listOf("${key}_m", "${key}_w"))
             }
             // 2.18, bug 2: Liam narrates every grown-up line (a gap would switch to the pup's recording mid-lesson): re-run
             // coach_bank.py and record the missing ones before a copy change ships. Kid lines never have his narration.
             if (dir.name == "male_us") assertTrue("Liam narrates every grown-up line; missing: ${(grown - byKey.keys).take(10)} of ${(grown - byKey.keys).size}",
                 (grown - byKey.keys).isEmpty())
+            if (dir.name == "male_us") assertTrue("Liam recorded every voice note", (notes - byKey.keys).isEmpty())
         }
     }
 
@@ -382,5 +386,16 @@ class CoachRulesTest {
         assertNull("a run says less than the failed try's mistake line", hold.claim(CoachHold.rank(Moment.MISTAKE), 32_500))
         hold.offer("mistake", CoachHold.rank(Moment.MISTAKE), 40_000)
         assertNull("stale by the step's end", hold.claim(CoachHold.rank(Moment.STEP_PASSED), 48_500))
+    }
+
+    /** 2.24: the voice notes go in order, then the ones that name no count come back in turn; none without notes. */
+    @Test fun voiceNotesInOrderThenTheUncountedAgain() {
+        assertEquals((0 until 30).toList(), (0 until 30).map { VoiceNotes.index(it, 30) })
+        val again = (30 until 56).map { VoiceNotes.index(it, 30)!! }
+        assertTrue(again.none { it in VoiceNotes.COUNTED })
+        assertEquals(26, again.toSet().size)
+        assertEquals(VoiceNotes.index(30, 30), VoiceNotes.index(56, 30))
+        assertNull(VoiceNotes.index(0, 0))
+        assertEquals("four notes: the first names a count", 1, VoiceNotes.index(4, 4))
     }
 }

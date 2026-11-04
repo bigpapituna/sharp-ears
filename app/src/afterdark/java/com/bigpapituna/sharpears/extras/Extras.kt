@@ -32,10 +32,17 @@ object Extras {
         "2.18.0" to listOf("Finish a lesson with two or three stars and your coach now has the last word, after the lesson's own."),
         // 2.19.0: a reaction mid-try waits for a pause instead of being dropped; no greeting stacked before the first step.
         "2.19.0" to listOf("Your coach reacts to what you just played at the next pause, and gets out of the way when a lesson starts."),
+        // 2.24.0: the Candlelight look, voice notes, only with headphones.
+        "2.24.0" to listOf("With the coach voice on, the pup steps aside: a warm candlelit look, and your coach is the glow.",
+            "Finish a lesson and Liam leaves you a voice note. A new one every time.",
+            "New in Settings: Only with headphones keeps the coach quiet on the phone's speaker."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */
     fun open(context: Context, who: () -> Profile, prefs: Prefs, mic: MicInput, voice: Voice) = CoachHost.open(context, who, prefs, mic, voice)
+
+    /** 2.24: the Candlelight look for [who]: a grown-up with a voice chosen, the Plain look off (CoachGate.narrates). */
+    fun candle(who: Profile, prefs: Prefs): Boolean = CoachHost.candle(who, prefs)
 
     /** The profile closed or the app left the screen: any line stops. */
     fun close() = CoachHost.close()
@@ -82,5 +89,8 @@ object Extras {
     @Composable fun SettingsPart(prefs: Prefs, sub: @Composable (String) -> Unit) = CoachSettings(prefs, sub)
 
     /** The words of a line with no bubble of its own, over every screen. */
+    /** 2.24: a grown-up's lesson finish: the coach's voice note, when there is one. */
+    @Composable fun VoiceNote(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) = com.bigpapituna.sharpears.afterdark.VoiceNoteCard(modifier)
+
     @Composable fun Overlay() = CoachOverlay()
 }

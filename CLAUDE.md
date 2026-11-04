@@ -3011,3 +3011,26 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   R2 cooking/steps/; art/steps/steps-map.json gained the four (shared steps reuse old photos), StepPhotos.kt regenerated.
 - Liam: 89 new lines (C:\dev\tools\elevenlabs\course\coach_light.json, render chain tts-bakeoff/voices/liam_light.sh). Claire, Sienna
   and Rory don't have them yet.
+
+## 2.24.0 Candlelight look, voice notes, only with headphones (2026-11-04)
+
+- Why: Roy, "the dog mascot doesn't really match" the coach; mockups at https://claude.ai/artifact/3Qrqb4pd6NiYXuv3d2auVS (A Candlelight chosen;
+  B Velvet's voice notes kept). Dipsea's tasteful no-face look and Replika's voice-retention data were the reasons given.
+- Candlelight (ui/Candle.kt): ONE switch, `LocalCandle`, provided by MainActivity from `Extras.candle(profile, prefs)` (afterdark:
+  CoachHost.candle = CoachGate.narrates, a grown-up with a voice chosen and the Plain look off; noafterdark: false). Pup, PupClip
+  (and so PupBow) draw `CandleGlow` in the pup's place (a clip flares); Confetti and the paper's paw prints stay off; SharpEarsTheme
+  reads LocalCandle: `candleColors` (always dark, amber E8A25A on 0E0A09, wine-dark containers) and `candleType` (headlines in
+  FontFamily.Serif). `CandleState.speaking` (set by CoachHost while a line or note plays) makes the glow breathe faster.
+  The picker (no profile yet) and kids keep the pup.
+- Voice notes: assets/coach/notes.json (src/afterdark: 30 {key, caption}, written by C:\dev\tools\elevenlabs\course\coach_notes.json),
+  recorded by Liam into male_us/course/<key>.ogg (liam_notes.sh, 30 of 30). `Extras.VoiceNote()` in the grown-up calm finish's
+  `below` (not after a skip): CoachUi.VoiceNoteCard, "<voice> left you a voice note", play/stop, the words once it plays.
+  VoiceNotes.index: in order, then the 26 that name no count (COUNTED 0, 9, 19, 29) in turn; given count in
+  Prefs.extraString(coachNotesGiven). Other voices show no card until they record the notes.
+- Only with headphones (Settings > Playing > Coach voice, Prefs.extraFlag coachPhonesOnly): CoachHost.on() and narration() say
+  nothing while Stage.headphones() is false (the pup's voice narrates instead). Notifications were already neutral ("Sharp Ears" +
+  what is waiting); no PIN added (turning the coach on already asks the parent gate).
+- Tone (Roy, 2026-11-04): Liam's four refs are all soft (low voice 31%, warmly 29%, seductive 26%, chuckles 14%); he wants no
+  re-record, NEW lines in other tones mixed in (playful, upbeat, proud) and the thin moments filled out (stars2 3, focus 2 each, hard 4).
+- Checks: keyed 2,248 JVM tests, 0 failed (2 skipped); keyless `checkNoAfterdarkDebug` passed (155 captions). Emulator Fold_QA_GU
+  read-only on 5560: Today, What's new and Settings in Candlelight; the finish's voice note card was not walked on screen.

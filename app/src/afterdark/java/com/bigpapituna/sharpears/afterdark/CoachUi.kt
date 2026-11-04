@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
 import androidx.compose.material3.RadioButton
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +37,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontStyle
+import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.Prefs
 import com.bigpapituna.sharpears.engine.family.PlainLook
@@ -49,7 +61,7 @@ import kotlinx.coroutines.delay
 /** The words of Settings > Playing > Coach voice, its one-time notice and its question (2.16). */
 internal object CoachCopy {
     const val TITLE = "Coach voice"
-    const val LINE = "A low, flirty grown-up voice cheers you on while you play, its words in the pup's bubble. For adults only. " +
+    const val LINE = "A low, flirty grown-up voice cheers you on while you play, its words on screen. For adults only. " +
         "It follows Encouragement: as often, and quiet when that is Off."
     const val OFF = "Off"
     const val PLAIN = "Off in Plain look."
@@ -71,6 +83,14 @@ internal object CoachCopy {
     const val DOWNLOADING = "Downloading"
     const val FAILED = "Download failed. Tap to try again."
     const val LISTEN = "Listen"
+    /** 2.24: the coach stays quiet on the phone's speaker. */
+    const val PHONES = "Only with headphones"
+    const val PHONES_LINE = "The coach stays quiet unless headphones are in."
+    /** 2.24 voice notes, on a lesson's finish. */
+    fun noteTitle(voice: String) = "$voice left you a voice note"
+    const val NOTE_TAP = "Tap to listen"
+    const val NOTE_PLAY = "Play voice note"
+    const val NOTE_STOP = "Stop voice note"
 }
 
 /**
@@ -155,6 +175,17 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
         }
         if (PlainLook.cheerFrequency(false, prefs.cheerFrequency) == CheerFrequency.OFF)
             Text(CoachCopy.QUIET, style = MaterialTheme.typography.bodySmall, color = dim)
+        // 2.24: only through headphones (CoachHost.speakerHushed).
+        val phones = prefs.extraFlag(VoiceNotes.PHONES_KEY) == true
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 4.dp)
+            .toggleable(phones, role = Role.Switch) { prefs.setExtraFlag(VoiceNotes.PHONES_KEY, it); CoachHost.hush(); CoachHost.on() },
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(CoachCopy.PHONES, style = MaterialTheme.typography.bodyLarge)
+                Text(CoachCopy.PHONES_LINE, style = MaterialTheme.typography.bodySmall, color = dim)
+            }
+            Switch(phones, onCheckedChange = null)
+        }
     }
     val waiting = turningOn
     if (waiting != null && notice) AlertDialog(onDismissRequest = { turningOn = null; notice = false },
@@ -216,5 +247,33 @@ internal fun CoachOverlay() {
         }
         // 2.17 (audit M3): "Listening again" as the mic hears again after a line (the Stage's since 2.18).
         com.bigpapituna.sharpears.ui.ListeningAgain(hidden = visible)
+    }
+}
+
+/**
+ * 2.24 voice notes: on a grown-up's lesson finish, "Liam left you a voice note" with a play button (CoachHost.peekNote: the
+ * next one, given as it shows; none when the voice has not recorded it). The words show once it plays. Nothing for a kid.
+ */
+@Composable
+internal fun VoiceNoteCard(modifier: Modifier) {
+    if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return
+    val note = remember { CoachHost.peekNote() } ?: return
+    LaunchedEffect(note) { CoachHost.noteGiven() }
+    var playing by remember { mutableStateOf(false) }
+    var heard by remember { mutableStateOf(false) }
+    val c = MaterialTheme.colorScheme
+    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.primaryContainer).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FilledIconButton(onClick = {
+            if (playing) { CoachHost.hush(); playing = false }
+            else CoachHost.playNote(note, started = { playing = true; heard = true }, ended = { playing = false })
+        }, modifier = Modifier.size(48.dp)) {
+            Icon(painterResource(if (playing) R.drawable.ic_stop else R.drawable.ic_play_arrow), contentDescription = if (playing) CoachCopy.NOTE_STOP else CoachCopy.NOTE_PLAY)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(CoachCopy.noteTitle(note.voiceName), style = MaterialTheme.typography.titleSmall, color = c.onPrimaryContainer)
+            Text(if (heard) note.caption else CoachCopy.NOTE_TAP, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                color = c.onPrimaryContainer.copy(alpha = 0.8f))
+        }
     }
 }
