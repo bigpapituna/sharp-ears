@@ -1097,5 +1097,1034 @@
   "for": "any",
   "caption": "That's it for tonight. Dream about that last song.",
   "ms": 3760
+ },
+ {
+  "id": "stars2_t01",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Two stars! Not bad at all. Go again and grab that third one.",
+  "ms": 5560
+ },
+ {
+  "id": "stars2_t03",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Ooh, two stars! So close. Round two, and I want that third.",
+  "ms": 6870
+ },
+ {
+  "id": "stars2_t05",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Two stars? I think you're holding out on me. Show me three.",
+  "ms": 5230
+ },
+ {
+  "id": "stars2_t07",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Two stars! Almost. Don't look at me like that, you've got this.",
+  "ms": 5800
+ },
+ {
+  "id": "stars3_t02",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars! Okay, now you're just spoiling me.",
+  "ms": 5200
+ },
+ {
+  "id": "stars3_t04",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars? Ha! Leave some for everyone else, why don't you.",
+  "ms": 4830
+ },
+ {
+  "id": "stars3_t06",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars! Somebody's been practising, and I like it a lot.",
+  "ms": 5800
+ },
+ {
+  "id": "focus5_t01",
+  "moment": "focus5",
+  "for": "any",
+  "caption": "Five minutes in! Warming up nicely, aren't we?",
+  "ms": 4290
+ },
+ {
+  "id": "focus5_t03",
+  "moment": "focus5",
+  "for": "any",
+  "caption": "Five minutes and you haven't run away yet? I'm flattered!",
+  "ms": 4780
+ },
+ {
+  "id": "focus10_t01",
+  "moment": "focus10",
+  "for": "any",
+  "caption": "Ten minutes straight? Somebody's committed!",
+  "ms": 3670
+ },
+ {
+  "id": "focus10_t03",
+  "moment": "focus10",
+  "for": "any",
+  "caption": "Ten minutes, no break. Trying to impress me?",
+  "ms": 4500
+ },
+ {
+  "id": "focus15_t01",
+  "moment": "focus15",
+  "for": "any",
+  "caption": "Fifteen minutes! I'm starting to think you like me.",
+  "ms": 4090
+ },
+ {
+  "id": "focus15_t03",
+  "moment": "focus15",
+  "for": "any",
+  "caption": "Fifteen minutes and still going? Okay, I see you!",
+  "ms": 4510
+ },
+ {
+  "id": "focus20_t01",
+  "moment": "focus20",
+  "for": "any",
+  "caption": "Twenty minutes! Do you ever get tired?",
+  "ms": 3670
+ },
+ {
+  "id": "focus20_t03",
+  "moment": "focus20",
+  "for": "any",
+  "caption": "Twenty minutes in. You're making everyone else look lazy!",
+  "ms": 4840
+ },
+ {
+  "id": "focus30_t01",
+  "moment": "focus30",
+  "for": "any",
+  "caption": "Half an hour! Okay, now I'm a little bit in awe.",
+  "ms": 5000
+ },
+ {
+  "id": "focus30_t03",
+  "moment": "focus30",
+  "for": "any",
+  "caption": "Half an hour, non-stop? Take a break, you've earned it!",
+  "ms": 4690
+ },
+ {
+  "id": "run5_t01",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Five straight! Look at you getting cocky.",
+  "ms": 4500
+ },
+ {
+  "id": "run5_t03",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Five in a row, show-off! Keep it coming.",
+  "ms": 3680
+ },
+ {
+  "id": "run10_t01",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten in a row! Okay, I'm officially watching you now.",
+  "ms": 5000
+ },
+ {
+  "id": "run10_t03",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten straight? Don't mind me, I'm just admiring.",
+  "ms": 4580
+ },
+ {
+  "id": "run20_t01",
+  "moment": "run20",
+  "for": "any",
+  "caption": "Twenty in a row! Are you even human?",
+  "ms": 3840
+ },
+ {
+  "id": "run20_t03",
+  "moment": "run20",
+  "for": "any",
+  "caption": "Twenty! Stop it, you're making this look easy.",
+  "ms": 4390
+ },
+ {
+  "id": "run40_t01",
+  "moment": "run40",
+  "for": "any",
+  "caption": "Forty in a row?! Now you're just being rude, keep going!",
+  "ms": 4810
+ },
+ {
+  "id": "run40_t03",
+  "moment": "run40",
+  "for": "any",
+  "caption": "Forty! Somebody check the metronome, keep playing!",
+  "ms": 4340
+ },
+ {
+  "id": "streak_t01",
+  "moment": "streak",
+  "for": "any",
+  "caption": "Another day, another visit. You can't stay away from me, can you?",
+  "ms": 5680
+ },
+ {
+  "id": "streak_t03",
+  "moment": "streak",
+  "for": "any",
+  "caption": "Look at that streak! You're getting harder and harder to resist.",
+  "ms": 5900
+ },
+ {
+  "id": "streak_t05",
+  "moment": "streak",
+  "for": "any",
+  "caption": "Back again, and the streak lives on! I'm starting to think this is love.",
+  "ms": 5890
+ },
+ {
+  "id": "streak_t07",
+  "moment": "streak",
+  "for": "any",
+  "caption": "You again! And the streak grows. I'm not complaining, not one bit.",
+  "ms": 6510
+ },
+ {
+  "id": "nudge_t01",
+  "moment": "nudge",
+  "for": "any",
+  "caption": "Hello? I'm waiting! No pressure. Okay, a little pressure.",
+  "ms": 5600
+ },
+ {
+  "id": "nudge_t03",
+  "moment": "nudge",
+  "for": "any",
+  "caption": "Are we daydreaming? Come on, let's keep going!",
+  "ms": 4000
+ },
+ {
+  "id": "nudge_t05",
+  "moment": "nudge",
+  "for": "any",
+  "caption": "Don't leave me hanging! What happens next?",
+  "ms": 3900
+ },
+ {
+  "id": "comeback_t01",
+  "moment": "comeback",
+  "for": "any",
+  "caption": "Well, well, look who remembered me! I was starting to take it personally.",
+  "ms": 5680
+ },
+ {
+  "id": "comeback_t03",
+  "moment": "comeback",
+  "for": "any",
+  "caption": "Days away, and you just strolled back in? Bold. I like it!",
+  "ms": 5800
+ },
+ {
+  "id": "comeback_t05",
+  "moment": "comeback",
+  "for": "any",
+  "caption": "There you are! Missed me? Don't lie, I can tell.",
+  "ms": 5300
+ },
+ {
+  "id": "goodnight_t01",
+  "moment": "goodnight",
+  "for": "any",
+  "caption": "That's a wrap for today! Go rest. I'll be here, looking forward to tomorrow.",
+  "ms": 6350
+ },
+ {
+  "id": "goodnight_t03",
+  "moment": "goodnight",
+  "for": "any",
+  "caption": "Off you go! Dream of me tonight. Or don't, I'll cope.",
+  "ms": 5800
+ },
+ {
+  "id": "goodnight_t05",
+  "moment": "goodnight",
+  "for": "any",
+  "caption": "That's enough for today. Go be smug about it. You deserve to be!",
+  "ms": 5400
+ },
+ {
+  "id": "start_t01",
+  "moment": "start",
+  "for": "any",
+  "caption": "Ready? Let's go! Try to keep up with me.",
+  "ms": 3920
+ },
+ {
+  "id": "start_t03",
+  "moment": "start",
+  "for": "any",
+  "caption": "Oh good, you're here. I was getting bored! Shall we?",
+  "ms": 5000
+ },
+ {
+  "id": "start_t05",
+  "moment": "start",
+  "for": "any",
+  "caption": "Come on then, impress me. I dare you!",
+  "ms": 4400
+ },
+ {
+  "id": "step_passed_t01",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Boom! Next one, try to keep up.",
+  "ms": 4000
+ },
+ {
+  "id": "step_passed_t03",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Ha! Easy for you, wasn't it?",
+  "ms": 3250
+ },
+ {
+  "id": "step_passed_t05",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Smooth! Do you practise this in secret?",
+  "ms": 3690
+ },
+ {
+  "id": "step_passed_t07",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Another one down. You're on a roll, huh?",
+  "ms": 3550
+ },
+ {
+  "id": "run_t01",
+  "moment": "run",
+  "for": "any",
+  "caption": "Ooh, a streak! Keep it coming.",
+  "ms": 3720
+ },
+ {
+  "id": "run_t03",
+  "moment": "run",
+  "for": "any",
+  "caption": "Okay, someone's in the zone! Don't blink.",
+  "ms": 4500
+ },
+ {
+  "id": "run_t05",
+  "moment": "run",
+  "for": "any",
+  "caption": "No mistakes yet? I'm getting suspicious!",
+  "ms": 3800
+ },
+ {
+  "id": "mistake_t01",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Oops! Happens to the best, go again.",
+  "ms": 3880
+ },
+ {
+  "id": "mistake_t02",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Ha, sneaky one! Shake it off and try again.",
+  "ms": 4600
+ },
+ {
+  "id": "mistake_t04",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Whoops! I'll pretend I didn't hear that, again.",
+  "ms": 4700
+ },
+ {
+  "id": "mistake_t06",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Almost! Dust yourself off and have another go.",
+  "ms": 4900
+ },
+ {
+  "id": "recovery_t01",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "Ha, nice recovery! I barely noticed the stumble.",
+  "ms": 5100
+ },
+ {
+  "id": "recovery_t03",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "Oh, a comeback! I love a plot twist.",
+  "ms": 4700
+ },
+ {
+  "id": "recovery_t05",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "Stumbled, recovered, no fuss. Very cool.",
+  "ms": 5300
+ },
+ {
+  "id": "halfway_t01",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "Halfway! No slacking now, I'm watching.",
+  "ms": 4400
+ },
+ {
+  "id": "halfway_t03",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "Halfway there. Don't get cocky yet!",
+  "ms": 3400
+ },
+ {
+  "id": "halfway_t05",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "Half down, half to go. Race you to the end!",
+  "ms": 4500
+ },
+ {
+  "id": "hard_passed_t01",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "And that's how you tame a tricky part! Show-off.",
+  "ms": 4700
+ },
+ {
+  "id": "hard_passed_t03",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "What hard part? You just crushed it!",
+  "ms": 4300
+ },
+ {
+  "id": "hard_passed_t05_w",
+  "moment": "hard_passed",
+  "for": "w",
+  "caption": "Told you so! Good girl, you cracked it.",
+  "ms": 4200
+ },
+ {
+  "id": "hard_passed_t05_m",
+  "moment": "hard_passed",
+  "for": "m",
+  "caption": "Told you so! Good boy, you cracked it.",
+  "ms": 4500
+ },
+ {
+  "id": "steady_t01",
+  "moment": "steady",
+  "for": "any",
+  "caption": "Smooth and steady! Are you a metronome?",
+  "ms": 4030
+ },
+ {
+  "id": "steady_t03",
+  "moment": "steady",
+  "for": "any",
+  "caption": "That timing! Somebody's been practising.",
+  "ms": 3990
+ },
+ {
+  "id": "steady_t05",
+  "moment": "steady",
+  "for": "any",
+  "caption": "Right on the beat. Naturally.",
+  "ms": 3060
+ },
+ {
+  "id": "finish_t01",
+  "moment": "finish",
+  "for": "any",
+  "caption": "And we're done! That was fun. Same time tomorrow, or are you playing hard to get?",
+  "ms": 7090
+ },
+ {
+  "id": "finish_t03",
+  "moment": "finish",
+  "for": "any",
+  "caption": "All done! Told you that you could do it. Go on, take a bow.",
+  "ms": 5400
+ },
+ {
+  "id": "finish_t05",
+  "moment": "finish",
+  "for": "any",
+  "caption": "Done already? Time flies when you're with me, doesn't it?",
+  "ms": 4300
+ },
+ {
+  "id": "finish_t07",
+  "moment": "finish",
+  "for": "any",
+  "caption": "That's a wrap! You make this look good. Don't let it go to your head.",
+  "ms": 5680
+ },
+ {
+  "id": "stars2_t02",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Two stars, and that was strong! The third is right there.",
+  "ms": 4670
+ },
+ {
+  "id": "stars2_t04",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Two stars! I'm proud of that. One more go and it's three.",
+  "ms": 4630
+ },
+ {
+  "id": "stars2_t06",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "That's a solid two stars! You're closer than you think.",
+  "ms": 3930
+ },
+ {
+  "id": "stars2_t08",
+  "moment": "stars2",
+  "for": "any",
+  "caption": "Two stars, and look how far you've come! Let's chase the third.",
+  "ms": 4800
+ },
+ {
+  "id": "stars3_t01",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars! Look at that. I am so proud right now.",
+  "ms": 4650
+ },
+ {
+  "id": "stars3_t03_w",
+  "moment": "stars3",
+  "for": "w",
+  "caption": "Three stars, every one earned! There she is.",
+  "ms": 3910
+ },
+ {
+  "id": "stars3_t03_m",
+  "moment": "stars3",
+  "for": "m",
+  "caption": "Three stars, every one earned! There he is.",
+  "ms": 3840
+ },
+ {
+  "id": "stars3_t05_w",
+  "moment": "stars3",
+  "for": "w",
+  "caption": "Three stars! That's my girl. I knew it, I just knew it.",
+  "ms": 5240
+ },
+ {
+  "id": "stars3_t05_m",
+  "moment": "stars3",
+  "for": "m",
+  "caption": "Three stars! That's my boy. I knew it, I just knew it.",
+  "ms": 5280
+ },
+ {
+  "id": "hard_t01",
+  "moment": "hard",
+  "for": "any",
+  "caption": "Stay with it! I can hear it coming together.",
+  "ms": 2900
+ },
+ {
+  "id": "hard_t02",
+  "moment": "hard",
+  "for": "any",
+  "caption": "That's the spirit! Keep pushing, I believe in you.",
+  "ms": 3630
+ },
+ {
+  "id": "hard_t03",
+  "moment": "hard",
+  "for": "any",
+  "caption": "Don't back down now! You've got more in you.",
+  "ms": 3030
+ },
+ {
+  "id": "hard_t04",
+  "moment": "hard",
+  "for": "any",
+  "caption": "Yes, keep going! Hard parts are where you shine.",
+  "ms": 3750
+ },
+ {
+  "id": "hard_t05",
+  "moment": "hard",
+  "for": "any",
+  "caption": "I see you fighting for it. I love that!",
+  "ms": 2950
+ },
+ {
+  "id": "hard_t06",
+  "moment": "hard",
+  "for": "any",
+  "caption": "That's real grit! Slow it down and go again.",
+  "ms": 3790
+ },
+ {
+  "id": "hard_t07",
+  "moment": "hard",
+  "for": "any",
+  "caption": "Nice work staying calm! Take it once more.",
+  "ms": 3030
+ },
+ {
+  "id": "hard_t08",
+  "moment": "hard",
+  "for": "any",
+  "caption": "You don't scare easy, do you? Keep going!",
+  "ms": 2860
+ },
+ {
+  "id": "focus5_t02",
+  "moment": "focus5",
+  "for": "any",
+  "caption": "Five solid minutes! Great start, keep it rolling.",
+  "ms": 3850
+ },
+ {
+  "id": "focus5_t04",
+  "moment": "focus5",
+  "for": "any",
+  "caption": "Five minutes of real effort! I love this energy.",
+  "ms": 4010
+ },
+ {
+  "id": "focus10_t02",
+  "moment": "focus10",
+  "for": "any",
+  "caption": "Ten minutes! You're really in the zone now.",
+  "ms": 3100
+ },
+ {
+  "id": "focus10_t04",
+  "moment": "focus10",
+  "for": "any",
+  "caption": "Ten minutes of pure focus! I'm proud of you.",
+  "ms": 3380
+ },
+ {
+  "id": "focus15_t02",
+  "moment": "focus15",
+  "for": "any",
+  "caption": "Fifteen minutes straight! Your focus is superb.",
+  "ms": 3830
+ },
+ {
+  "id": "focus15_t04",
+  "moment": "focus15",
+  "for": "any",
+  "caption": "Fifteen minutes! That's real commitment, and I love it.",
+  "ms": 4640
+ },
+ {
+  "id": "focus20_t02",
+  "moment": "focus20",
+  "for": "any",
+  "caption": "Twenty minutes straight! You're on fire today.",
+  "ms": 3500
+ },
+ {
+  "id": "focus20_t04",
+  "moment": "focus20",
+  "for": "any",
+  "caption": "Twenty minutes! That dedication is something else.",
+  "ms": 3470
+ },
+ {
+  "id": "focus30_t02",
+  "moment": "focus30",
+  "for": "any",
+  "caption": "Half an hour of pure focus! You should be so proud.",
+  "ms": 4040
+ },
+ {
+  "id": "focus30_t04",
+  "moment": "focus30",
+  "for": "any",
+  "caption": "Half an hour! Be proud of that, it's incredible.",
+  "ms": 3590
+ },
+ {
+  "id": "run5_t02",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Five correct notes in a row! What a start.",
+  "ms": 3380
+ },
+ {
+  "id": "run5_t04",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Yes, five without a miss! That's the way.",
+  "ms": 3500
+ },
+ {
+  "id": "run10_t02",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten notes, all correct! You're flying!",
+  "ms": 2970
+ },
+ {
+  "id": "run10_t04",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten in a row! I'm so proud of you.",
+  "ms": 3240
+ },
+ {
+  "id": "run20_t02",
+  "moment": "run20",
+  "for": "any",
+  "caption": "Twenty notes, no slip! That's incredible!",
+  "ms": 3620
+ },
+ {
+  "id": "run20_t04",
+  "moment": "run20",
+  "for": "any",
+  "caption": "Twenty in a row! Now that's what I call focus.",
+  "ms": 3790
+ },
+ {
+  "id": "run40_t02",
+  "moment": "run40",
+  "for": "any",
+  "caption": "Forty notes without a miss! I'm blown away.",
+  "ms": 3430
+ },
+ {
+  "id": "run40_t04",
+  "moment": "run40",
+  "for": "any",
+  "caption": "Forty in a row! You are on another level.",
+  "ms": 3410
+ },
+ {
+  "id": "streak_t02",
+  "moment": "streak",
+  "for": "any",
+  "caption": "Day after day, you show up! That kind of commitment is seriously attractive.",
+  "ms": 5280
+ },
+ {
+  "id": "streak_t04",
+  "moment": "streak",
+  "for": "any",
+  "caption": "Your streak is still going! I'm so proud of you, truly.",
+  "ms": 4350
+ },
+ {
+  "id": "streak_t06_w",
+  "moment": "streak",
+  "for": "w",
+  "caption": "Days in a row, and you're not slowing down! That's my girl.",
+  "ms": 4470
+ },
+ {
+  "id": "streak_t06_m",
+  "moment": "streak",
+  "for": "m",
+  "caption": "Days in a row, and you're not slowing down! That's my boy.",
+  "ms": 4550
+ },
+ {
+  "id": "streak_t08",
+  "moment": "streak",
+  "for": "any",
+  "caption": "Showing up every single day! That's how champions are made.",
+  "ms": 4240
+ },
+ {
+  "id": "nudge_t02",
+  "moment": "nudge",
+  "for": "any",
+  "caption": "You can do the next one! I believe in you.",
+  "ms": 2830
+ },
+ {
+  "id": "nudge_t04",
+  "moment": "nudge",
+  "for": "any",
+  "caption": "Come on, you've got this! One more step.",
+  "ms": 3190
+ },
+ {
+  "id": "nudge_t06",
+  "moment": "nudge",
+  "for": "any",
+  "caption": "Take a breath, then dive back in. You're doing great!",
+  "ms": 4100
+ },
+ {
+  "id": "comeback_t02",
+  "moment": "comeback",
+  "for": "any",
+  "caption": "You're back! I'm so glad to see you. Let's pick it up!",
+  "ms": 3750
+ },
+ {
+  "id": "comeback_t04",
+  "moment": "comeback",
+  "for": "any",
+  "caption": "Welcome back! It's wonderful to see you again. Ready to go?",
+  "ms": 4210
+ },
+ {
+  "id": "comeback_t06_w",
+  "moment": "comeback",
+  "for": "w",
+  "caption": "There she is! You came back, and I'm so proud of you.",
+  "ms": 4250
+ },
+ {
+  "id": "comeback_t06_m",
+  "moment": "comeback",
+  "for": "m",
+  "caption": "There he is! You came back, and I'm so proud of you.",
+  "ms": 4320
+ },
+ {
+  "id": "goodnight_t02",
+  "moment": "goodnight",
+  "for": "any",
+  "caption": "Great work today! Sleep well, you earned it.",
+  "ms": 3340
+ },
+ {
+  "id": "goodnight_t04",
+  "moment": "goodnight",
+  "for": "any",
+  "caption": "Good night! You did something real today, and I'm proud of you.",
+  "ms": 4059
+ },
+ {
+  "id": "goodnight_t06",
+  "moment": "goodnight",
+  "for": "any",
+  "caption": "Wonderful session! Rest up, and come see me tomorrow.",
+  "ms": 3710
+ },
+ {
+  "id": "start_t02",
+  "moment": "start",
+  "for": "any",
+  "caption": "Let's do this! I'm excited to start with you.",
+  "ms": 3300
+ },
+ {
+  "id": "start_t04",
+  "moment": "start",
+  "for": "any",
+  "caption": "Alright, let's make today count! I've got a good feeling.",
+  "ms": 4100
+ },
+ {
+  "id": "start_t06",
+  "moment": "start",
+  "for": "any",
+  "caption": "Great to see you! Let's make something good together.",
+  "ms": 3180
+ },
+ {
+  "id": "step_passed_t02",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Yes, that's one down! Nicely done.",
+  "ms": 3260
+ },
+ {
+  "id": "step_passed_t04",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Beautiful! You nailed that step.",
+  "ms": 2780
+ },
+ {
+  "id": "step_passed_t06_w",
+  "moment": "step_passed",
+  "for": "w",
+  "caption": "There she is! Step done, keep rolling.",
+  "ms": 3490
+ },
+ {
+  "id": "step_passed_t06_m",
+  "moment": "step_passed",
+  "for": "m",
+  "caption": "There he is! Step done, keep rolling.",
+  "ms": 3220
+ },
+ {
+  "id": "step_passed_t08",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Fantastic! On to the next, you're doing great.",
+  "ms": 4000
+ },
+ {
+  "id": "run_t02",
+  "moment": "run",
+  "for": "any",
+  "caption": "Yes, keep it flowing! You sound great!",
+  "ms": 3400
+ },
+ {
+  "id": "run_t04",
+  "moment": "run",
+  "for": "any",
+  "caption": "Clean, clean, clean! Keep it going!",
+  "ms": 2960
+ },
+ {
+  "id": "run_t06",
+  "moment": "run",
+  "for": "any",
+  "caption": "That's it! You're on a roll.",
+  "ms": 2210
+ },
+ {
+  "id": "mistake_t03",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "No worries! Reset and go again, you've got this.",
+  "ms": 3960
+ },
+ {
+  "id": "mistake_t05",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "That's okay! Every miss gets you closer.",
+  "ms": 3360
+ },
+ {
+  "id": "recovery_t02",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "That's the way! You bounced right back.",
+  "ms": 2950
+ },
+ {
+  "id": "recovery_t04",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "Yes! Shake it off and keep going.",
+  "ms": 2930
+ },
+ {
+  "id": "recovery_t06",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "You didn't let it rattle you. I'm proud of that!",
+  "ms": 3010
+ },
+ {
+  "id": "halfway_t02",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "Half done and flying! Keep that energy going.",
+  "ms": 3220
+ },
+ {
+  "id": "halfway_t04",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "You're past the middle! I'm so proud, keep pushing.",
+  "ms": 3750
+ },
+ {
+  "id": "hard_passed_t02",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "You cracked it! I knew you could do it!",
+  "ms": 2850
+ },
+ {
+  "id": "hard_passed_t04",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "That was tough and you stuck with it! I'm so proud.",
+  "ms": 3820
+ },
+ {
+  "id": "hard_passed_t06",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "Yes, all that effort paid off! Amazing.",
+  "ms": 4200
+ },
+ {
+  "id": "steady_t02",
+  "moment": "steady",
+  "for": "any",
+  "caption": "Beautiful timing! Every note right on the beat.",
+  "ms": 3700
+ },
+ {
+  "id": "steady_t04",
+  "moment": "steady",
+  "for": "any",
+  "caption": "Rock solid rhythm! I love hearing that.",
+  "ms": 3170
+ },
+ {
+  "id": "finish_t02",
+  "moment": "finish",
+  "for": "any",
+  "caption": "Finished! That was fantastic, and you should be really proud of yourself.",
+  "ms": 4900
+ },
+ {
+  "id": "finish_t04",
+  "moment": "finish",
+  "for": "any",
+  "caption": "You finished it! I'm so proud of you. Great work today.",
+  "ms": 4350
+ },
+ {
+  "id": "finish_t06",
+  "moment": "finish",
+  "for": "any",
+  "caption": "Wonderful! You gave it everything, and it showed. Take a moment and enjoy that.",
+  "ms": 6140
+ },
+ {
+  "id": "finish_t08_w",
+  "moment": "finish",
+  "for": "w",
+  "caption": "Complete! That's my girl. I'm really proud of you.",
+  "ms": 3900
+ },
+ {
+  "id": "finish_t08_m",
+  "moment": "finish",
+  "for": "m",
+  "caption": "Complete! That's my boy. I'm really proud of you.",
+  "ms": 4080
  }
 ]

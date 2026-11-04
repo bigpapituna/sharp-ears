@@ -46,18 +46,19 @@ class CoachRulesTest {
         var bytes = 0L
         for (dir in voiceDirs) {
             val b = CoachBank.parse(File(dir, "lines.json").readText())
-            assertEquals(dir.name, 157, b.lines.size)
+            val n = if (dir.name == "male_us") 304 else 157      // 2.25: Liam has 147 more, in livelier tones (scripts/coach_tones.py)
+            assertEquals(dir.name, n, b.lines.size)
             for (m in CoachBank.MOMENTS) for (w in listOf("w", "m")) assertTrue("${dir.name} $m $w", b.of(m, w).isNotEmpty())
             assertEquals(setOf("any", "w", "m"), b.lines.map { it.forWho }.toSet())
             bytes += dir.listFiles { f -> f.name.endsWith(".ogg") }!!.sumOf { it.length() }
-            assertEquals(157, dir.listFiles { f -> f.name.endsWith(".ogg") }!!.size)
+            assertEquals(n, dir.listFiles { f -> f.name.endsWith(".ogg") }!!.size)
         }
-        // Small: Opus at 24 kb/s, under 2.2 MB a voice.
-        assertTrue("$bytes bytes", bytes < 2_200_000L * voiceDirs.size)
+        // Small: Opus at 24 kb/s, under 2.2 MB a voice, plus Liam's 2.25 lines in livelier tones (1.9 MB).
+        assertTrue("$bytes bytes", bytes < 2_200_000L * voiceDirs.size + 2_000_000L)
     }
 
     @Test fun theBankHasEveryMomentWithCleanCaptionsAndItsSounds() {
-        assertEquals(157, bank.lines.size)
+        assertEquals(304, bank.lines.size)
         for (m in CoachBank.MOMENTS) assertTrue(m, bank.of(m).isNotEmpty())
         assertEquals(CoachBank.MOMENTS.toSet(), bank.lines.map { it.moment }.toSet())
         assertEquals("ids are unique", bank.lines.size, bank.lines.map { it.id }.toSet().size)
@@ -211,9 +212,10 @@ class CoachRulesTest {
 
     @Test fun neverOneOfTheLastFewWhileTheBankHasAnother() {
         val b = CoachBrain(7)
+        val starts = bank.of("start", "w").size
         val got = (0 until 40).map { b.pick(Moment.START, null, it * 1_000L, CheerFrequency.OFTEN, bank, "w")!!.id }
-        for (i in got.indices) for (j in maxOf(0, i - com.bigpapituna.sharpears.engine.praise.PraiseBags.carry(10)) until i) assertNotEquals("$i and $j", got[i], got[j])
-        assertEquals("all ten heard", 10, got.toSet().size)
+        for (i in got.indices) for (j in maxOf(0, i - com.bigpapituna.sharpears.engine.praise.PraiseBags.carry(starts)) until i) assertNotEquals("$i and $j", got[i], got[j])
+        assertEquals("every greeting heard", starts, got.toSet().size)
         // A bank of two plays its lines in turn.
         val f = CoachBrain(8)
         val focus = (0 until 6).map { f.pick(Moment.FOCUS, 5, it * 100_000L, CheerFrequency.OFTEN, bank)!!.id }

@@ -36,6 +36,8 @@ object Extras {
         "2.24.0" to listOf("With the coach voice on, the pup steps aside: a warm candlelit look, and your coach is the glow.",
             "Finish a lesson and Liam leaves you a voice note. A new one every time.",
             "New in Settings: Only with headphones keeps the coach quiet on the phone's speaker."),
+        // 2.25.0: Liam's lines in two livelier tones, mixed in with the soft ones.
+        "2.25.0" to listOf("Liam has 140 new lines, playful and proud ones, mixed in with his soft voice."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */

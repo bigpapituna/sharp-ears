@@ -3042,3 +3042,14 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   behind guardForKids); chess keeps Today, Learn, You; the instruments all five.
 - Open: the Trending recipes (remote) are not in Liam's voice: coach_trending_2026W45.json (102 rows) was written, never rendered,
   and the app has no way to fetch coach audio for a remote recipe (narration reads the APK's or the pack's course folder only).
+
+## 2.25.0 Liam's livelier tones
+
+- Roy picked tone samples 2 (playful: `[chuckles softly]`, EX 0.6 CF 0.3) and 4 (proud: `[warmly]`, EX 0.55 CF 0.3) of
+  tts-bakeoff/voices/liam_tones.sh. 140 new moment lines (Sonnet; C:\dev\tools\elevenlabs\course\coach_tones.json, {key
+  <moment>_tNN, moment, tone, orig, coach}; 68 playful, 72 proud; 7 gendered -> _w/_m), rendered by voices/liam_moments.sh
+  (D:/tts-voices/liam/moments_<tone>, 147 files, all clean; stars3_t03 marked clean by hand: the ASR wrote "everyone" for
+  "every one"). scripts/coach_tones.py encodes them like coach_bank.py's male_us (-20 LUFS, ceiling) and appends them to
+  male_us/lines.json (157 -> 304); rerun it after coach_bank.py, which rewrites lines.json without them. No code change: the
+  bags (PraiseBags) draw every line of a moment before a repeat, so the soft and the lively ones take turns. Thin moments now
+  11-12 (stars2, hard, streak, nudge, comeback, goodnight), focus and runN 6-7. Liam only; the other voices keep 157.
