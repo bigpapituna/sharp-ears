@@ -27,6 +27,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.engine.nav.NavTab
+import com.bigpapituna.sharpears.engine.subject.Subject
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.Alignment
 import com.bigpapituna.sharpears.ui.motion.ScreenMotion
 
 /** The grown-ups' five tabs (2.7, engine/nav/Nav.kt): Today, Songs, Learn, Practice, You, each with its icon. */
@@ -41,11 +46,15 @@ enum class HomeTab(val nav: NavTab, val icon: Int) {
 }
 
 /**
- * 2.24 (Roy): Songs and Practice are an instrument's (a song library, practice routines); a subject that plays no notes
- * (cooking, chess: Subject.mic false) has Today, Learn and You only.
+ * 2.24 (Roy): the tabs are the piano's, so a subject has only the ones that are its own. Songs and Practice are an
+ * instrument's (a song library, practice routines): chess has Today, Learn and You. Cooking has no tabs at all (2.24.2,
+ * "piano is just taking over every other skill"): its own Tonight, Skills and Cookbook, Settings from the gear by its badge.
  */
-fun homeTabs(instrument: Boolean): List<HomeTab> =
-    if (instrument) HomeTab.entries else listOf(HomeTab.TODAY, HomeTab.LEARN, HomeTab.YOU)
+fun homeTabs(subject: Subject): List<HomeTab> = when {
+    subject == Subject.COOKING -> listOf(HomeTab.LEARN)
+    !subject.mic -> listOf(HomeTab.TODAY, HomeTab.LEARN, HomeTab.YOU)
+    else -> HomeTab.entries
+}
 
 /**
  * The five home destinations ([tabs]: the subject's, homeTabs): a bottom bar on the phone, a side rail on the unfolded screen. Settings is not a tab:
@@ -54,7 +63,9 @@ fun homeTabs(instrument: Boolean): List<HomeTab> =
  * over the tab; null (one subject) shows none.
  */
 @Composable
-fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, tabs: List<HomeTab> = HomeTab.entries, badge: Map<HomeTab, Int> = emptyMap(), subject: (@Composable (rail: Boolean) -> Unit)? = null,
+fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, tabs: List<HomeTab> = HomeTab.entries,
+              /** 2.24.2: with one tab there is no bar: the gear by the subject badge opens Settings. */
+              onSettings: (() -> Unit)? = null, badge: Map<HomeTab, Int> = emptyMap(), subject: (@Composable (rail: Boolean) -> Unit)? = null,
               content: @Composable (HomeTab) -> Unit) {
     val wide = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp
     val still = reducedMotion()
@@ -65,7 +76,16 @@ fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, tabs: List<HomeTab> = Home
     @Composable fun icon(t: HomeTab) = BadgedBox(badge = { badge[t]?.takeIf { it > 0 }?.let { Badge(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary) { Text("$it") } } }) {
         Icon(painterResource(t.icon), contentDescription = null)
     }
-    if (wide) {
+    if (tabs.size == 1) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                subject?.invoke(false)
+                Spacer(Modifier.weight(1f))
+                if (onSettings != null) IconButton(onClick = onSettings) { Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings") }
+            }
+            body(Modifier.weight(1f))
+        }
+    } else if (wide) {
         Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             NavigationRail(containerColor = androidx.compose.ui.graphics.Color.Transparent, header = subject?.let { { it(true) } }) {
                 tabs.forEach { t ->

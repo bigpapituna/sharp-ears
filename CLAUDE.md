@@ -3037,3 +3037,8 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - 2.24.1 (Roy: Songs and Practice "better suited for learning instruments"): ui/HomeShell.kt `homeTabs(instrument)`, a subject with
   Subject.mic false (cooking, chess) has Today, Learn and You only; MainActivity shows Today for a link to a tab it lacks.
   HomeTabsTest; NavTest reads the new HomeShell call. Seen on the emulator: Cooking's rail with three tabs.
+- 2.24.2 (Roy: "Remove the whole tab for cooking ... piano is just taking over every other skill"): `homeTabs(subject)`: cooking
+  has one tab (LEARN) and HomeShell draws no bar or rail for one tab, only the subject badge and a gear (onSettings: openSettings
+  behind guardForKids); chess keeps Today, Learn, You; the instruments all five.
+- Open: the Trending recipes (remote) are not in Liam's voice: coach_trending_2026W45.json (102 rows) was written, never rendered,
+  and the app has no way to fetch coach audio for a remote recipe (narration reads the APK's or the pack's course folder only).

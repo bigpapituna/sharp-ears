@@ -4,11 +4,11 @@ import com.bigpapituna.sharpears.engine.subject.Subject
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** 2.24: Songs and Practice only for a subject with an instrument. */
+/** 2.24: each subject has only its own tabs: cooking none (its Learn alone), chess no Songs or Practice, instruments all five. */
 class HomeTabsTest {
-    @Test fun cookingAndChessHaveNoSongsOrPractice() {
-        for (s in Subject.entries) assertEquals(s.title,
-            if (s.mic) HomeTab.entries else listOf(HomeTab.TODAY, HomeTab.LEARN, HomeTab.YOU), homeTabs(s.mic))
-        assertEquals(listOf(Subject.CHESS, Subject.COOKING), Subject.entries.filter { !it.mic })
+    @Test fun eachSubjectHasItsOwnTabs() {
+        assertEquals(listOf(HomeTab.LEARN), homeTabs(Subject.COOKING))
+        assertEquals(listOf(HomeTab.TODAY, HomeTab.LEARN, HomeTab.YOU), homeTabs(Subject.CHESS))
+        for (s in listOf(Subject.PIANO, Subject.UKULELE, Subject.GUITAR)) assertEquals(s.title, HomeTab.entries, homeTabs(s))
     }
 }
