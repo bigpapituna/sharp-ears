@@ -3006,6 +3006,7 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Four new dinners, each under 500: lemon-garlic-chicken-beans (310), cod-tomato-olive-beans (390), chickpea-spinach-curry (340),
   turkey-lettuce-cups (370). The eight old ones are 630 to 940 (estimates from their ingredient lists). Chicken and turkey also fill
   "Under 30 minutes". Steps reuse old step texts where they say the same thing (same key, same audio).
+- Images are made in Gemini (Roy's Google plan, through Claude in Chrome) by default; fal only when Roy asks (2026-11-03).
 - Art: 29 fal nano-banana pictures in the old moody style (art/light-sheet.jpg): four dinner_* drawables, 25 step photos uploaded to
   R2 cooking/steps/; art/steps/steps-map.json gained the four (shared steps reuse old photos), StepPhotos.kt regenerated.
 - Liam: 89 new lines (C:\dev\tools\elevenlabs\course\coach_light.json, render chain tts-bakeoff/voices/liam_light.sh). Claire, Sienna
