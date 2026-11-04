@@ -132,7 +132,7 @@ class NavTest {
         val kidHome = activity.indexOf("is Screen.Home -> if (current.mapHome) {")
         // 2.17 (audit M2): a beginner is asked only after two lessons (FirstRun.asksLayout, Simple.asks inside it).
         val chooser = activity.indexOf("} else if (com.bigpapituna.sharpears.engine.nav.FirstRun.asksLayout(current.isKid, chosenLayout, current.level,")
-        val tabs = activity.indexOf("HomeShell(s.tab,")
+        val tabs = activity.indexOf("HomeShell(if (s.tab in homeTabs)")
         val welcome = activity.indexOf("Welcome.next(current.isKid")
         assertTrue("$kidHome $chooser $tabs $welcome", kidHome in 1 until chooser && chooser < tabs && tabs < welcome)
         val here = activity.substring(chooser, tabs)

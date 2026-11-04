@@ -3034,3 +3034,6 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   re-record, NEW lines in other tones mixed in (playful, upbeat, proud) and the thin moments filled out (stars2 3, focus 2 each, hard 4).
 - Checks: keyed 2,248 JVM tests, 0 failed (2 skipped); keyless `checkNoAfterdarkDebug` passed (155 captions). Emulator Fold_QA_GU
   read-only on 5560: Today, What's new and Settings in Candlelight; the finish's voice note card was not walked on screen.
+- 2.24.1 (Roy: Songs and Practice "better suited for learning instruments"): ui/HomeShell.kt `homeTabs(instrument)`, a subject with
+  Subject.mic false (cooking, chess) has Today, Learn and You only; MainActivity shows Today for a link to a tab it lacks.
+  HomeTabsTest; NavTest reads the new HomeShell call. Seen on the emulator: Cooking's rail with three tabs.

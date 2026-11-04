@@ -1957,7 +1957,9 @@ class MainActivity : ComponentActivity() {
                             val chosen = remember(shellPv, current.id) { com.bigpapituna.sharpears.engine.subject.Subject.pick(prefs.subject,
                                 com.bigpapituna.sharpears.engine.subject.Subject.forProfile(current.audience)) }
                             val otherSubject = chosen != com.bigpapituna.sharpears.engine.subject.Subject.PIANO
-                            HomeShell(s.tab, { screen = s.copy(tab = it) }, badge = mapOf(HomeTab.LEARN to if (chordsOpen && !otherSubject) due else 0),
+                            // 2.24: no Songs or Practice for a subject without an instrument (homeTabs); a link there opens Today.
+                            val homeTabs = com.bigpapituna.sharpears.ui.homeTabs(chosen.mic)
+                            HomeShell(if (s.tab in homeTabs) s.tab else HomeTab.TODAY, { screen = s.copy(tab = it) }, homeTabs, badge = mapOf(HomeTab.LEARN to if (chordsOpen && !otherSubject) due else 0),
                                 subject = if (pickable.isEmpty()) null else { rail ->
                                     com.bigpapituna.sharpears.ui.SubjectBadge(chosen, rail, onClick = { subjectsOpen.value = true; Log.d(TAG, "subjects: badge tapped on ${s.tab}") })
                                 }) { tab ->

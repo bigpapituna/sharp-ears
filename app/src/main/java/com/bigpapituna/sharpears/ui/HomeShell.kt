@@ -41,13 +41,20 @@ enum class HomeTab(val nav: NavTab, val icon: Int) {
 }
 
 /**
- * The five home destinations: a bottom bar on the phone, a side rail on the unfolded screen. Settings is not a tab:
+ * 2.24 (Roy): Songs and Practice are an instrument's (a song library, practice routines); a subject that plays no notes
+ * (cooking, chess: Subject.mic false) has Today, Learn and You only.
+ */
+fun homeTabs(instrument: Boolean): List<HomeTab> =
+    if (instrument) HomeTab.entries else listOf(HomeTab.TODAY, HomeTab.LEARN, HomeTab.YOU)
+
+/**
+ * The five home destinations ([tabs]: the subject's, homeTabs): a bottom bar on the phone, a side rail on the unfolded screen. Settings is not a tab:
  * it opens from the gear on You. [content] gets the tab to draw, so the old and new tab can cross-fade. 2.20 picker: [subject]
  * is the subject badge (ui/Subjects.kt SubjectBadge, told whether it sits in the rail), at the top of the rail or in a slim row
  * over the tab; null (one subject) shows none.
  */
 @Composable
-fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> = emptyMap(), subject: (@Composable (rail: Boolean) -> Unit)? = null,
+fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, tabs: List<HomeTab> = HomeTab.entries, badge: Map<HomeTab, Int> = emptyMap(), subject: (@Composable (rail: Boolean) -> Unit)? = null,
               content: @Composable (HomeTab) -> Unit) {
     val wide = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp
     val still = reducedMotion()
@@ -61,7 +68,7 @@ fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> =
     if (wide) {
         Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             NavigationRail(containerColor = androidx.compose.ui.graphics.Color.Transparent, header = subject?.let { { it(true) } }) {
-                HomeTab.entries.forEach { t ->
+                tabs.forEach { t ->
                     NavigationRailItem(t == tab, { onTab(t) }, icon = { icon(t) }, label = { Text(t.label) })
                 }
             }
@@ -72,7 +79,7 @@ fun HomeShell(tab: HomeTab, onTab: (HomeTab) -> Unit, badge: Map<HomeTab, Int> =
             subject?.let { androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, top = 6.dp)) { it(false) } }
             body(Modifier.weight(1f))
             NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                HomeTab.entries.forEach { t ->
+                tabs.forEach { t ->
                     NavigationBarItem(t == tab, { onTab(t) }, icon = { icon(t) }, label = { Text(t.label) })
                 }
             }
