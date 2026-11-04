@@ -1,0 +1,103 @@
+{
+  "id": "lemon-garlic-chicken-beans",
+  "title": "Lemon garlic chicken with green beans",
+  "serves": 2,
+  "minutes": 30,
+  "calories": 310,
+  "shelves": [
+    "impress"
+  ],
+  "pairing": "A crisp Sauvignon Blanc, something light with an acoustic guitar",
+  "ingredients": [
+    "2 small boneless, skinless chicken breasts, about 150 g each",
+    "250 g green beans",
+    "200 g cherry tomatoes",
+    "2 cloves garlic",
+    "1 lemon",
+    "1 tablespoon olive oil",
+    "a handful of parsley",
+    "salt and pepper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Trim the stalk ends off the green beans.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Line them up on the board and cut a whole bunch at once. It saves a lot of fiddling."
+    },
+    {
+      "text": "Slice the garlic thinly and halve the tomatoes.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Pat the chicken dry and season both sides with salt and pepper.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the olive oil in a large frying pan over medium-high heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lean chicken needs a hot pan, so it colours before it dries out.",
+      "ask": "Is the oil shimmering and sliding easily across the pan?"
+    },
+    {
+      "text": "Lay the chicken in the pan and sear it without moving for six minutes.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Don't poke it. It lets go of the pan by itself once it's golden.",
+      "ask": "Is the underside deep golden, and does it lift easily?"
+    },
+    {
+      "text": "Flip the chicken and cook until the juices run clear, about six minutes.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Breast meat goes from juicy to dry quickly, so check the thickest part as the timer runs down.",
+      "ask": "Do the juices run clear when you press the thickest part?"
+    },
+    {
+      "text": "Lift the chicken onto a plate and cover it loosely with foil.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It keeps cooking a little as it rests, and the juices settle back in."
+    },
+    {
+      "text": "Add the green beans and a splash of water, cover, and steam for four minutes.",
+      "seconds": 240,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "The water turns to steam under the lid and cooks the beans through.",
+      "ask": "Are the beans bright green and just tender?"
+    },
+    {
+      "text": "Take off the lid, add the garlic and tomatoes, and cook for two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Let the water cook off so the garlic can sizzle. The tomatoes only need to soften.",
+      "ask": "Have the tomatoes started to soften and split?"
+    },
+    {
+      "text": "Squeeze in the juice of half the lemon and season with salt.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Slice the chicken and serve it on the beans, with parsley scattered over.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pour any juices from the plate over the top. That's free flavour."
+    }
+  ]
+}

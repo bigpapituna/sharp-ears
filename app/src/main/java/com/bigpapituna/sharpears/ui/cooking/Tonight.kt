@@ -118,7 +118,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                     }
                 }))
         }
-        for (s in listOf(Shelf.QUICK, Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) {
+        for (s in listOf(Shelf.QUICK, Shelf.LIGHT, Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) {
             val on = Kitchen.shelf(dinners, s)
             if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
         }
@@ -179,6 +179,7 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = c.onSurfaceVariant)
                 Text(Kitchen.difficulty(r), style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+                if (r.calories > 0) Text("${r.calories} cal", style = Numeric.merge(MaterialTheme.typography.labelLarge), color = c.onSurfaceVariant)
             }
             val skills = Kitchen.skillsOf(r)
             if (skills.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

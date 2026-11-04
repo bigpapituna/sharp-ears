@@ -1,0 +1,101 @@
+{
+  "id": "cod-tomato-olive-beans",
+  "title": "Baked cod with tomatoes, olives and white beans",
+  "serves": 2,
+  "minutes": 35,
+  "calories": 390,
+  "shelves": [
+    "date-night"
+  ],
+  "pairing": "A chilled Vermentino, something breezy with a little bossa nova",
+  "ingredients": [
+    "2 white fish fillets, such as cod or haddock, about 150 g each",
+    "300 g cherry tomatoes",
+    "400 g tin of white beans",
+    "1 red onion",
+    "2 cloves garlic",
+    "a handful of black olives",
+    "1 lemon",
+    "1 tablespoon olive oil",
+    "a handful of basil",
+    "salt and pepper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Heat the oven to 200 degrees Celsius, or 400 Fahrenheit.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "While it heats, there's time for all the chopping."
+    },
+    {
+      "text": "Slice the red onion into thin wedges.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Halve the tomatoes and slice the garlic thinly.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Drain and rinse the beans.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Rinsing washes off the starchy liquid from the tin, so the sauce stays bright."
+    },
+    {
+      "text": "Toss the tomatoes, onion, garlic and beans in a baking dish with the olive oil and a pinch of salt.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Spread everything out in one layer, so it roasts instead of stewing."
+    },
+    {
+      "text": "Roast for ten minutes, until the tomatoes start to burst.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "This is your break. Pour something cold and wipe the board down.",
+      "ask": "Are the tomatoes starting to burst and collapse?"
+    },
+    {
+      "text": "Pat the fish dry and season it with salt and pepper.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Nestle the fish into the vegetables and lay a few slices of lemon on top.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tuck the fillets in so they sit snug in the juices. They stay moist that way."
+    },
+    {
+      "text": "Bake for twelve minutes, until the fish flakes apart when pressed.",
+      "seconds": 720,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "White fish goes from glossy to opaque as it cooks. Opaque all the way through means it's ready.",
+      "ask": "Does the fish flake apart when you press it with a fork?"
+    },
+    {
+      "text": "Scatter the olives and torn basil over the top.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Squeeze over the rest of the lemon and bring the dish to the table.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Serve it straight from the dish. The beans soak up all the juices at the bottom."
+    }
+  ]
+}

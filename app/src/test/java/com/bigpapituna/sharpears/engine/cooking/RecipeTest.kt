@@ -47,8 +47,8 @@ class RecipeTest {
     @Test fun theCourseIsSkillsThenDinnersEachTwoSteps() {
         val course = cookingCourse(Recipes.all)
         assertEquals(listOf(COOK_SKILLS_ID, COOK_DINNERS_ID), course.map { it.id })
-        // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone).
-        assertEquals(listOf(8, 8), course.map { it.lessons.size })
+        // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone); 2.23: four light dinners.
+        assertEquals(listOf(8, 12), course.map { it.lessons.size })
         assertTrue(course[0].lessons.any { it.id == "cook-eggs-three-ways" })
         for (lv in course) for (l in lv.lessons) {
             assertTrue(l.id.startsWith(COOK_PREFIX))
@@ -89,6 +89,7 @@ class RecipeTest {
         starts("cooking/x.json: shelves: \"trending\" is not a shelf", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"shelves\":[\"trending\"]")))
         starts("cooking/x.json: category: \"lunch\" is not one of", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"category\":\"lunch\"")))
         starts("cooking/x.json: category: a skill's category is skill", bad(ok.replace("\"serves\":2,", "\"skill\":true,\"category\":\"snack\",")))
+        assertEquals(390, Recipes.parse("x.json", ok.replace("\"minutes\":10", "\"minutes\":10,\"calories\":390")).calories)
         starts("cooking/x.json: photos: unknown field", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"photos\":{}")))
         // A remote recipe drops the shelves it does not know and may not point a photo outside its folder.
         assertEquals(emptyList<String>(), Recipes.parse("r", ok.replace("\"minutes\":10", "\"minutes\":10,\"shelves\":[\"trending\"]"), remote = true, id = "x").shelves)

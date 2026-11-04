@@ -3,6 +3,10 @@
   "0": "dice-onion.mp4",
   "2": "mince-garlic.mp4"
  },
+ "chickpea-spinach-curry": {
+  "0": "dice-onion.mp4",
+  "1": "mince-garlic.mp4"
+ },
  "knife-cuts": {
   "5": "dice-onion.mp4",
   "8": "mince-garlic.mp4"
@@ -37,5 +41,8 @@
   "12": "steak-pan-sauce-greens-12.mp4",
   "13": "steak-pan-sauce-greens-13.mp4",
   "14": "steak-pan-sauce-greens-14.mp4"
+ },
+ "turkey-lettuce-cups": {
+  "2": "mince-garlic.mp4"
  }
 }

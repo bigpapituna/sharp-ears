@@ -32,7 +32,7 @@ class CourseContentTest {
     }
 
     @Test fun recipesHaveTheirFields() {
-        assertEquals("8 skills and 8 dinners", 8 to 8, recipes.count { it.skill } to recipes.count { !it.skill })
+        assertEquals("8 skills and 12 dinners (2.23: four light ones)", 8 to 12, recipes.count { it.skill } to recipes.count { !it.skill })
         for (r in recipes) {
             for (k in listOf("id", "title", "serves", "minutes", "ingredients", "skill", "steps")) assertTrue("${r.file} lacks $k", k in r.map)
             assertEquals("id is the file name", r.file.removeSuffix(".json"), r.id)

@@ -22,10 +22,15 @@ class KitchenTest {
         for (r in Recipes.all.filter { it.skill }) assertEquals("skill", r.category)
         for (s in listOf(Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) assertTrue(s.title, Kitchen.shelf(Recipes.all, s).size >= 3)
         assertTrue("skills are never on Tonight", Shelf.entries.none { s -> Kitchen.shelf(Recipes.all, s).any { it.skill } })
-        // "Under 30 minutes" is the dish's whole time, never a tag: none of the bundled dinners is that quick.
-        assertEquals(emptyList<Recipe>(), Kitchen.shelf(Recipes.all, Shelf.QUICK))
+        // "Under 30 minutes" is the dish's whole time, never a tag.
+        assertEquals(listOf("lemon-garlic-chicken-beans", "turkey-lettuce-cups"), Kitchen.shelf(Recipes.all, Shelf.QUICK).map { it.id })
         val quick = dinners[0].copy(id = "q", minutes = 25)
         assertEquals(listOf("q"), Kitchen.shelf(listOf(quick), Shelf.QUICK).map { it.id })
+        // 2.23: "Under 500 calories" is a serving's calories, never a tag; every bundled dinner says how many, and a dish that doesn't is never on it.
+        for (r in dinners) assertTrue("${r.id}: its calories", r.calories in 100..1500)
+        assertEquals(4, Kitchen.shelf(Recipes.all, Shelf.LIGHT).size)
+        assertEquals(emptyList<Recipe>(), Kitchen.shelf(listOf(quick.copy(calories = 0)), Shelf.LIGHT))
+        assertEquals(listOf("q"), Kitchen.shelf(listOf(quick.copy(calories = 500)), Shelf.LIGHT).map { it.id })
     }
 
     @Test fun skillsComeFromTheStepsWords() {

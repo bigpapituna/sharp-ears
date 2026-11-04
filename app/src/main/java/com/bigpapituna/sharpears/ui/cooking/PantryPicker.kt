@@ -87,5 +87,9 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "steak-pan-sauce-greens" -> R.drawable.dinner_steak
     "lemon-chicken-potatoes" -> R.drawable.dinner_lemon_chicken
     "beef-bolognese" -> R.drawable.dinner_bolognese
+    "lemon-garlic-chicken-beans" -> R.drawable.dinner_lemon_garlic_chicken
+    "cod-tomato-olive-beans" -> R.drawable.dinner_cod
+    "chickpea-spinach-curry" -> R.drawable.dinner_curry
+    "turkey-lettuce-cups" -> R.drawable.dinner_turkey_cups
     else -> null
 }

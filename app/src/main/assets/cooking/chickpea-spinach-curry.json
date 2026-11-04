@@ -1,0 +1,102 @@
+{
+  "id": "chickpea-spinach-curry",
+  "title": "Chickpea and spinach curry",
+  "serves": 2,
+  "minutes": 35,
+  "calories": 340,
+  "shelves": [
+    "comfort"
+  ],
+  "pairing": "A cold lager or a mango lassi, something warm with a slow, steady beat",
+  "ingredients": [
+    "1 onion",
+    "2 cloves garlic",
+    "a thumb of ginger",
+    "1 tablespoon curry powder",
+    "400 g tin of chickpeas",
+    "400 g tin of tomatoes",
+    "2 big handfuls of spinach",
+    "1 tablespoon oil",
+    "4 tablespoons plain yogurt, to serve",
+    "salt"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Dice the onion.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Mince the garlic.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Peel the ginger with the edge of a spoon and grate it.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A spoon scrapes the skin off and leaves the ginger behind. Much easier than a knife."
+    },
+    {
+      "text": "Drain and rinse the chickpeas.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Heat the oil in a wide pan over medium heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Add the onion and a pinch of salt, and cook until soft and golden at the edges, about six minutes.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Salt softens the onion and keeps it sweet. Stir now and then and let the edges colour.",
+      "ask": "Is the onion soft, with golden edges?"
+    },
+    {
+      "text": "Stir in the garlic, ginger and curry powder and cook for one minute.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Spices wake up in hot oil. Stir constantly, so they bloom and don't scorch.",
+      "ask": "Can you smell the spices warming up?"
+    },
+    {
+      "text": "Add the tomatoes and chickpeas and simmer for ten minutes, until thick.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Crush a few chickpeas against the side of the pan as it bubbles. They thicken the sauce.",
+      "ask": "Is the sauce thick enough that a spoon leaves a trail?"
+    },
+    {
+      "text": "Stir in the spinach a handful at a time until it wilts.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It looks like far too much, then it collapses into almost nothing.",
+      "ask": "Has all the spinach wilted into the sauce?"
+    },
+    {
+      "text": "Taste the sauce and add salt if it needs it.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0
+    },
+    {
+      "text": "Spoon the curry into bowls and top each with a spoonful of yogurt.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The cool yogurt against the warm spices is the best part. Swirl it in as you eat."
+    }
+  ]
+}

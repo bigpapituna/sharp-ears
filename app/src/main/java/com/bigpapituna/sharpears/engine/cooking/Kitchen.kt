@@ -8,7 +8,7 @@ package com.bigpapituna.sharpears.engine.cooking
 
 /** Tonight's shelves, in the order they show. Trending is the media host's (Trending.kt); the pantry is "What have you got?". */
 enum class Shelf(val title: String, val tag: String? = null) {
-    TRENDING("Trending this week"), QUICK("Under 30 minutes"), DATE_NIGHT("Date night", "date-night"),
+    TRENDING("Trending this week"), QUICK("Under 30 minutes"), LIGHT("Under 500 calories"), DATE_NIGHT("Date night", "date-night"),
     COMFORT("Comfort food", "comfort"), IMPRESS("Impress someone", "impress"), PANTRY("What have you got?");
 }
 
@@ -18,11 +18,14 @@ data class SkillChip(val recipeId: String, val label: String)
 object Kitchen {
     /** "Under 30 minutes" is the recipe's own total time, never a tag (no dinner on it that takes longer). */
     const val QUICK_MINUTES = 30
+    /** 2.23: "Under 500 calories" is a serving's own calories; a dish that doesn't say is never on it. */
+    const val LIGHT_CALORIES = 500
 
     /** The dishes on [shelf] (skills are never on Tonight); Trending and the pantry are filled by their own rules. */
     fun shelf(recipes: List<Recipe>, shelf: Shelf): List<Recipe> = recipes.filter { !it.skill }.filter { r ->
         when (shelf) {
             Shelf.QUICK -> r.minutes <= QUICK_MINUTES
+            Shelf.LIGHT -> r.calories in 1..LIGHT_CALORIES
             Shelf.TRENDING, Shelf.PANTRY -> true
             else -> shelf.tag in r.shelves
         }

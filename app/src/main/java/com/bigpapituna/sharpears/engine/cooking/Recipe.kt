@@ -24,7 +24,9 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                   /** 2.21: what it contains for the allergic ("milk", "may contain nuts"), shown on the recipe page. */
                   val allergens: List<String> = emptyList(),
                   /** 2.21, Trending: the trend it comes from ("the viral yogurt tiramisu trend"). */
-                  val inspiredBy: String? = null)
+                  val inspiredBy: String? = null,
+                  /** 2.23: about how many calories a serving has (0 = not known); "Under 500 calories" is worked out from it. */
+                  val calories: Int = 0)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,
                     val chat: String = "", val ask: String = "")
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
@@ -43,6 +45,8 @@ object Recipes {
         // Dinners, the quick and familiar first, the long simmer last.
         "garlic-tomato-spaghetti", "shakshuka", "potato-onion-frittata", "salmon-lemon-rice", "parmesan-risotto",
         "steak-pan-sauce-greens", "lemon-chicken-potatoes", "beef-bolognese",
+        // 2.23: the light ones, each under 500 calories a serving.
+        "lemon-garlic-chicken-beans", "cod-tomato-olive-beans", "chickpea-spinach-curry", "turkey-lettuce-cups",
     )
 
     /** Where the files come from: MainActivity binds the app's assets ("cooking/<id>.json" -> its text); a test binds the folder. */
@@ -96,7 +100,7 @@ object Recipes {
     /** A path on the media host read from a remote file: relative, plain characters, no way out of the folder it is kept in. */
     fun safePath(p: String): Boolean = Regex("[a-z0-9][a-z0-9/_.-]*").matches(p) && ".." !in p && "//" !in p
 
-    private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill", "shelves", "pairing", "category", "allergens", "inspiredBy")
+    private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill", "shelves", "pairing", "category", "allergens", "inspiredBy", "calories")
     private val REMOTE = setOf("photos", "clips")
     private val STEP = setOf("text", "seconds", "timer", "checkIn", "chat", "ask")
 
@@ -161,6 +165,7 @@ object Recipes {
                 n to ((p as? String)?.takeIf(::safePath) ?: fail("$k.$i", "expected a plain relative path"))
             }
         return Recipe(rid, str(root, "title", "title"), serves, int(root, "minutes", "minutes", null), ingredients, steps, skill,
-            shelves, opt("pairing"), category, paths("photos"), paths("clips"), texts("allergens"), opt("inspiredBy"))
+            shelves, opt("pairing"), category, paths("photos"), paths("clips"), texts("allergens"), opt("inspiredBy"),
+            int(root, "calories", "calories", 0))
     }
 }

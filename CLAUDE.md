@@ -2998,3 +2998,15 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   the plates' photos stay when a profile is deleted (named after it, not removed); the new lines (PREP_LINE, timer lines, dinner bags)
   are not rendered (the phone's voice); "Under 30 minutes" is empty without a quick Trending dish; LessonScreen's Back button shows under
   the finish screen (it steps back to "what you need").
+
+## 2.23.0 light dinners (versionCode 50)
+- Recipes carry `calories` (about how many a serving has, 0 = not known; a Trending recipe.json may carry it too). Tonight's new
+  `Shelf.LIGHT` "Under 500 calories" sits after "Under 30 minutes" and, like it, is worked out (`Kitchen.LIGHT_CALORIES`), never a tag.
+  The card shows "390 cal", the recipe page "About 390 calories a serving" (per serving, so the servings stepper leaves it alone).
+- Four new dinners, each under 500: lemon-garlic-chicken-beans (310), cod-tomato-olive-beans (390), chickpea-spinach-curry (340),
+  turkey-lettuce-cups (370). The eight old ones are 630 to 940 (estimates from their ingredient lists). Chicken and turkey also fill
+  "Under 30 minutes". Steps reuse old step texts where they say the same thing (same key, same audio).
+- Art: 29 fal nano-banana pictures in the old moody style (art/light-sheet.jpg): four dinner_* drawables, 25 step photos uploaded to
+  R2 cooking/steps/; art/steps/steps-map.json gained the four (shared steps reuse old photos), StepPhotos.kt regenerated.
+- Liam: 89 new lines (C:\dev\tools\elevenlabs\course\coach_light.json, render chain tts-bakeoff/voices/liam_light.sh). Claire, Sienna
+  and Rory don't have them yet.

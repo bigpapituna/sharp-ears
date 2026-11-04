@@ -92,6 +92,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
                     Text(Kitchen.difficulty(r), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                    if (r.calories > 0) Text("About ${r.calories} calories a serving", style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
                 }
                 r.inspiredBy?.let { Text("Inspired by $it", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant) }
             }
