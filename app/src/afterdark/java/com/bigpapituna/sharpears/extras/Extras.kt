@@ -38,6 +38,8 @@ object Extras {
             "New in Settings: Only with headphones keeps the coach quiet on the phone's speaker."),
         // 2.25.0: Liam's lines in two livelier tones, mixed in with the soft ones.
         "2.25.0" to listOf("Liam has 140 new lines, playful and proud ones, mixed in with his soft voice."),
+        // 2.25.1: Liam's 717 low voice / seductive lines re-recorded with Roy's whisper pick (stock vocoder, EX .5 CF .5).
+        "2.25.1" to listOf("Liam sounds more natural when he talks low: his whispered lines are re-recorded."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */

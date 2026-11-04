@@ -3053,3 +3053,10 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   male_us/lines.json (157 -> 304); rerun it after coach_bank.py, which rewrites lines.json without them. No code change: the
   bags (PraiseBags) draw every line of a moment before a repeat, so the soft and the lively ones take turns. Thin moments now
   11-12 (stars2, hard, streak, nudge, comeback, goodnight), focus and runN 6-7. Liam only; the other voices keep 157.
+- 2.25.1 (Roy: "robotic" when Liam talks low, then lifts): tts-bakeoff/voices/whisper_lab.py + whisper_lab2.py + whisper_score.py.
+  Real ElevenLabs Liam through every vocoder stays smooth, so the rasp is in the generated whisper, not the vocoder. Roy picked
+  file 4 by ear (stock Chatterbox vocoder, EX .5 CF .5, no watermark). course_render.py `LOWFIX=1` applies it to low voice /
+  seductive lines only (other tags keep r3 vocoder, EX .35 CF .15, watermark). voices/liam_lowfix.sh re-recorded Liam's 717
+  such lines in D:/tts-voices/liam/subjects (old takes/finals/oggs kept in *_r3/, asr_r3.json, lines_r3.json) and copied the
+  oggs into male_us/course (711; 6 are retired lines the app no longer ships). 80-line check (take 1): UTMOS 3.59 -> 3.95 (ElevenLabs Liam 3.57), rough 0.49 -> 0.47; 10 of the
+  717 have no clean take (as before). The other voices are untested with it (they already use the pool vocoder).
