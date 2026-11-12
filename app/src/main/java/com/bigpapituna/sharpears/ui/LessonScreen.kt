@@ -404,9 +404,8 @@ fun LessonScreen(
 
     Box(Modifier.fillMaxSize().onGloballyPositioned { screenBox.value = it.boundsInRoot() }) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        // cook-video layout test E: a cook session's column is 1200 dp wide at most, not 720 (a landscape tablet's clip).
-        val cookWide = step.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession &&
-            com.bigpapituna.sharpears.ui.cooking.CookLayout.debug == com.bigpapituna.sharpears.ui.cooking.CookLayout.E
+        // 2.26.1: a cook session's column (and the Back row under it) is 1200 dp wide at most, not 720 (a landscape tablet's clip).
+        val cookWide = step.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession
         Column(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().weight(1f).padding(horizontal = 16.dp)) {
             Column(Modifier.fillMaxWidth().onGloballyPositioned { headerBox.value = it.boundsInRoot() }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -481,10 +480,8 @@ fun LessonScreen(
                 Row(Modifier.fillMaxSize()) {
                     if (beside) PupSays(Pose.LEARNING, step.text, Modifier.weight(0.6f).padding(horizontal = 4.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
                     Column(Modifier.weight(1f)) {
-                        // cook-video layout test E: no bubble over the cook session (ui/cooking/CookLayout.kt).
-                        val noBubble = step.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession &&
-                            com.bigpapituna.sharpears.ui.cooking.CookLayout.debug == com.bigpapituna.sharpears.ui.cooking.CookLayout.E
-                        if (!beside && !noBubble) PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
+                        // 2.26.1: no bubble over a cook session (the ear chip and the voice say it; ui/cooking/CookLayout.kt).
+                        if (!beside && !cookWide) PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
                         // The cheers (a right move or a wrong one, as a key) and the step pop's area, as the player's steps have them.
                         key(index, run) { androidx.compose.runtime.CompositionLocalProvider(com.bigpapituna.sharpears.ui.pup.LocalCheers provides cheerPops) {
                             SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) },
@@ -570,7 +567,7 @@ fun LessonScreen(
                 }
             }
         }
-        Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 28.dp, vertical = 12.dp),
+        Row(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().padding(horizontal = 28.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (finished && onNext != null && !kid) OutlinedButton(onClick = onBack) { Text("All lessons") }
             // Back steps through the scenes of a reading step first, then to the step before. A kid gets one button only.

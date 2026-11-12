@@ -269,9 +269,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                     view = t.step
                     timers = CookTimers.clear(timers, t.step, now)
                 }
-                // 2.20.2: the step's photo, or its streamed clip (StepClip.kt); cook-video: arranged by CookLayout.kt.
-                val layout = CookLayout.debug ?: CookLayout.A
-                CookStepLayout(layout, stepAspect(recipe.id, view), Modifier.weight(1f),
+                // 2.20.2: the step's photo, or its streamed clip (StepClip.kt); 2.26.1: arranged by CookLayout.kt.
+                CookStepLayout(stepAspect(recipe.id, view), Modifier.weight(1f),
                     picture = { StepPicture(recipe.id, view, it) },
                     text = { m, small -> Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
                         color = MaterialTheme.colorScheme.onSurface,
@@ -292,7 +291,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
 
 /**
  * The step's own timer, big (its time left, or "Time's up"), else "About ..." for a step with seconds, else nothing.
- * [slim]: the timer as one row, its time and its word side by side (CookLayout D and E under a stacked picture).
+ * [slim]: the timer as one row, its time and its word side by side (CookStepLayout under a stacked picture).
  */
 @Composable
 private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Boolean = false) {

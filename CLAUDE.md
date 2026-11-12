@@ -3088,3 +3088,9 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   SHARP_EARS_MEDIA set, every staged recipe.json parses and every photo and clip it names is staged).
 - Open: upload D:\ai\sharp-ears-media to the host; the stand-in photos; batch 4's clips and Liam's batch 4 lines; the chat and
   ask lines in Liam's voice; the category shelves are new on Tonight (Roy may prefer chips on one shelf).
+- 2.26.1 (versionCode 57; Roy: the step clip was about 40% of the unfolded Fold's width): layout E of the cook-video test (five
+  layouts, screens and sheets in D:\ai\sharp-ears-layout-test) is the only one. ui/cooking/CookLayout.kt `CookStepLayout`: two
+  panes (the picture at its shape, up to 60% of the width) when that gives the picture over 1.15x a stack's area and the words
+  a pane of 260 dp, else the picture stacked full width as tall as it can be with 250 dp left under it (about three lines, the
+  slim one-row timer, the buttons); words 22 sp in a pane under 360 dp. LessonScreen: no pup's bubble over a Game.CookSession
+  step, and its column and Back row are 1200 dp wide at most (720 elsewhere). The debug switch (`--es cooklayout`) is gone.

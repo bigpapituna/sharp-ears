@@ -43,6 +43,8 @@ object Extras {
         // 2.26.0: the recipe library (recipes/library.json on the media host), Liam's lines for batches 1 to 3.
         "2.26.0" to listOf("A hundred new recipes in the kitchen, breakfasts and desserts too, each kind on its own shelf in Tonight.",
             "Liam talks you through the steps of 75 of them."),
+        // 2.26.1: the cook step screen adapts (ui/cooking/CookLayout.kt): two panes on a wide window, else the picture full width.
+        "2.26.1" to listOf("Cooking steps use the whole screen on a folded-open phone or a tablet, with a bigger video."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */
