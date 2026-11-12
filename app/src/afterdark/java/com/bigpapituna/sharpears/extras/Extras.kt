@@ -45,6 +45,8 @@ object Extras {
             "Liam talks you through the steps of 75 of them."),
         // 2.26.1: the cook step screen adapts (ui/cooking/CookLayout.kt): two panes on a wide window, else the picture full width.
         "2.26.1" to listOf("Cooking steps use the whole screen on a folded-open phone or a tablet, with a bigger video."),
+        // 2.27.0: "What should I eat?" on Tonight (engine/cooking/Picker.kt, ui/cooking/WhatToEat.kt).
+        "2.27.0" to listOf("Not sure what to cook? Tap What should I eat? in the kitchen, answer a few quick questions and get three ideas."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */

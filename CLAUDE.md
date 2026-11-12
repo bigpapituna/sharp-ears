@@ -3094,3 +3094,22 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   a pane of 260 dp, else the picture stacked full width as tall as it can be with 250 dp left under it (about three lines, the
   slim one-row timer, the buttons); words 22 sp in a pane under 360 dp. LessonScreen: no pup's bubble over a Game.CookSession
   step, and its column and Back row are 1200 dp wide at most (720 elsewhere). The debug switch (`--es cooklayout`) is gone.
+
+## 2.27.0 What should I eat? (2026-11-12, branch `cook-video`, versionCode 58)
+- Roy: a button that asks a few simple questions so nobody is "lost searching through hundreds of recipes". Tonight has a
+  ChunkyButton "What should I eat?" under the header; it opens ui/cooking/WhatToEat.kt, a full-screen Dialog (column 1200 dp at
+  most like the cook step, choices 520 dp), one question per screen, one tap answers; Back (button or system) undoes the last
+  answer, the cross closes. Up to four questions (engine/cooking/Picker.kt, Ask): What are you after? (the kinds there are, Surprise
+  me), How much time do you have? (About 15 minutes = 20 or less, Up to 30 minutes, Up to an hour, No rush), What sounds good?
+  (Chicken incl. turkey, Beef, pork or lamb, Fish or seafood, Vegetarian, Anything; never for dessert or drink), What mood?
+  (Something light = 1..500 cal, Comfort food, Date night, Impress someone, Anything). `Picker.next` shows only choices that leave
+  at least one dish and narrow something; a question with none is skipped (counts as Anything), so the flow cannot dead-end.
+- Result: up to three picks (`Picker.picks`, shuffled by a seed per opening, "Show me others" is the next page, wrapping), cards
+  like the shelves when the window is 600 dp or wider, else photo rows; one line of what it matched ("Dinner, up to 30 minutes,
+  chicken: 8 dishes"); a tap opens the recipe page (logged "tonight: <id> opened from picker"). Dishes: bundled + Trending + library.
+- Protein (`Picker.protein`, ponytail): the first ingredient line naming poultry, fish or meat words (stock, broth, fish sauce,
+  Worcestershire left out, but they make a dish not vegetarian). Kitchen of 112 (bundled + library): dinners chicken 15, meat 14,
+  fish 10, vegetarian 23.
+- Tests: PickerTest (answers combine, a dead choice hidden, protein on real lists, every path through the bundled dishes ends on a
+  dish; with SHARP_EARS_MEDIA the staged library too: 225 paths, none empty). No coach lines.
+- Emulator Fold_API37 on 5556 (real media host): phone, Fold and a landscape tablet check; D:\ai\sharp-ears-picker-test.

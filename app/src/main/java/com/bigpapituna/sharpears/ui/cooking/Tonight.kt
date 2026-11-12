@@ -95,6 +95,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     var open by remember { mutableStateOf<Recipe?>(null) }
     var planning by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
+    var choosing by remember { mutableStateOf(false) }          // 2.27: "What should I eat?"
     var have by remember { mutableStateOf(emptySet<String>()) }
     var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
     val week = Cookbook.week(AppClock.today())
@@ -107,6 +108,15 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                 Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, "dinner")} planned",
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).clickable(enabled = planned.isNotEmpty()) { planning = true })
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
+            }
+        }
+        // 2.27: a few questions, then three dishes (WhatToEat.kt), for when the shelves are too many to choose from.
+        item(key = "picker") {
+            Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
+                Text("A few quick taps, then three ideas", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
             }
         }
         if (trending.isNotEmpty()) item(key = "trending") {
@@ -139,6 +149,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null },
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
+    if (choosing) WhatToEat(dinners, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
     if (planning) PlanSheet(Kitchen.dinners(dinners), kitchen, week, onDismiss = { planning = false })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         PantryChips(have, { have = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
