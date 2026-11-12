@@ -40,6 +40,9 @@ object Extras {
         "2.25.0" to listOf("Liam has 140 new lines, playful and proud ones, mixed in with his soft voice."),
         // 2.25.1: Liam's 717 low voice / seductive lines re-recorded with Roy's whisper pick (stock vocoder, EX .5 CF .5).
         "2.25.1" to listOf("Liam sounds more natural when he talks low: his whispered lines are re-recorded."),
+        // 2.26.0: the recipe library (recipes/library.json on the media host), Liam's lines for batches 1 to 3.
+        "2.26.0" to listOf("A hundred new recipes in the kitchen, breakfasts and desserts too, each kind on its own shelf in Tonight.",
+            "Liam talks you through the steps of 75 of them."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */

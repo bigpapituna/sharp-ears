@@ -3060,3 +3060,31 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   such lines in D:/tts-voices/liam/subjects (old takes/finals/oggs kept in *_r3/, asr_r3.json, lines_r3.json) and copied the
   oggs into male_us/course (711; 6 are retired lines the app no longer ships). 80-line check (take 1): UTMOS 3.59 -> 3.95 (ElevenLabs Liam 3.57), rough 0.49 -> 0.47; 10 of the
   717 have no clean take (as before). The other voices are untested with it (they already use the pool vocoder).
+
+## 2.26.0 recipe library (2026-11-11, branch `cook-library`, versionCode 56)
+
+- Roy (2026-11-11): the 100 recipes of `Claude Code\recipes\batches.json` (all four batches) go into the app. Delivered like
+  Trending, from the media host, but on Tonight's ordinary shelves: `recipes/library.json` (`TrendingManifest.LIBRARY`, the
+  Trending shape with "version" for "week") read by the same TrendingCache (now given its manifest path; it prunes only that
+  manifest's folder) through `LibraryFeed` (ui/cooking/Media.kt: `RemoteFeed`, which TrendingFeed now also is). The library asks
+  its 100 recipe.json again only when the host's manifest differs from the kept one (`TrendingCache.changed`; the version is a
+  hash of everything staged); Trending still asks every start. Offline: the kept copy, as Trending.
+- Tonight: the library's dishes join `dinners` (Under 30 minutes, Under 500 calories, the tagged shelves, the pantry, Plan my week
+  for the dinners) and a new shelf per kind after the tagged ones (`Kitchen.byCategory`, "Dinners", "Breakfast", "Sides",
+  "Snacks", "Desserts", "Drinks"; bundled and Trending dishes are on them too). Never on "Trending this week". Recipes.find,
+  the Cookbook, "Cook again", clips (`clipUrl`) and the card photo (`trendingPhoto` reads both manifests) work as for Trending.
+- Staging: `python scripts/stage_library.py` writes `D:\ai\sharp-ears-media` at the host's paths (library.json,
+  recipes/<id>/recipe.json with "clips" for each step with a pick in `D:\ai\sharp-ears-steps\picks`, cover.webp, step-<n>.webp,
+  clip-<i>.mp4 encoded like encode_clips.py but 24 fps kept and cropped to 16:9) and UPLOAD.md (counts, paths, the stand-ins).
+  A step photo not made yet points at the latest earlier one there, else the cover; re-run the script as files arrive.
+  2026-11-11: 741 files, 117.0 MB; 248 clips; 413 stand-in steps in 44 recipes (batch 3's last 19, all of batch 4).
+- Coach: the script appends every library coach.json row to assets/cooking/coach_cooking.json (1,054 new, 1,280 rows) and copies
+  Liam's renders (D:\tts-voices\liam\recipes_b1..3\app_opus) into male_us/course (811 files). Narration finds them by
+  SpokenCatalog.key like any step. Batch 4 (243 lines) has no render: those steps, and every library chat and ask line (the
+  coach.json rows cover step texts only), fall back through RecordingChoice: no narration, no assets/voice recording, so the
+  Kokoro model if installed, else the phone's voice, reading the plain text. CoachRulesTest accepts a course file whose key is
+  a coach_cooking.json row; the library is not in "Liam narrates every grown-up line" (bundled only).
+- Tests: LibraryTest (the staged manifest and miso-salmon-greens with clips, in test/resources/library, through the mirror; with
+  SHARP_EARS_MEDIA set, every staged recipe.json parses and every photo and clip it names is staged).
+- Open: upload D:\ai\sharp-ears-media to the host; the stand-in photos; batch 4's clips and Liam's batch 4 lines; the chat and
+  ask lines in Liam's voice; the category shelves are new on Tonight (Roy may prefer chips on one shelf).

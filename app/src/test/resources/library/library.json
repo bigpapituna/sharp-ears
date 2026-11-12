@@ -1,0 +1,958 @@
+{
+ "version": "2026-11-11-60556c39",
+ "recipes": [
+  {
+   "id": "crispy-chicken-thighs",
+   "title": "Crispy chicken thighs with garlic and thyme",
+   "photo": "recipes/crispy-chicken-thighs/cover.webp",
+   "json": "recipes/crispy-chicken-thighs/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-fajitas-sheet-pan",
+   "title": "Sheet-pan chicken fajitas",
+   "photo": "recipes/chicken-fajitas-sheet-pan/cover.webp",
+   "json": "recipes/chicken-fajitas-sheet-pan/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-broccoli-stir-fry",
+   "title": "Chicken and broccoli stir-fry",
+   "photo": "recipes/chicken-broccoli-stir-fry/cover.webp",
+   "json": "recipes/chicken-broccoli-stir-fry/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "butter-chicken",
+   "title": "Butter chicken",
+   "photo": "recipes/butter-chicken/cover.webp",
+   "json": "recipes/butter-chicken/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-parmesan",
+   "title": "Chicken parmesan",
+   "photo": "recipes/chicken-parmesan/cover.webp",
+   "json": "recipes/chicken-parmesan/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "roast-chicken-lemon",
+   "title": "Whole roast chicken with lemon and herbs",
+   "photo": "recipes/roast-chicken-lemon/cover.webp",
+   "json": "recipes/roast-chicken-lemon/recipe.json",
+   "shelves": [
+    "impress",
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-noodle-soup",
+   "title": "Chicken noodle soup",
+   "photo": "recipes/chicken-noodle-soup/cover.webp",
+   "json": "recipes/chicken-noodle-soup/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "honey-garlic-chicken-rice",
+   "title": "Honey garlic chicken with rice",
+   "photo": "recipes/honey-garlic-chicken-rice/cover.webp",
+   "json": "recipes/honey-garlic-chicken-rice/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "greek-chicken-bowls",
+   "title": "Greek chicken bowls with tzatziki",
+   "photo": "recipes/greek-chicken-bowls/cover.webp",
+   "json": "recipes/greek-chicken-bowls/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-piccata",
+   "title": "Chicken piccata",
+   "photo": "recipes/chicken-piccata/cover.webp",
+   "json": "recipes/chicken-piccata/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-fried-rice",
+   "title": "Chicken fried rice",
+   "photo": "recipes/chicken-fried-rice/cover.webp",
+   "json": "recipes/chicken-fried-rice/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "chicken-caesar-salad",
+   "title": "Chicken Caesar salad",
+   "photo": "recipes/chicken-caesar-salad/cover.webp",
+   "json": "recipes/chicken-caesar-salad/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "smash-burgers",
+   "title": "Smash burgers",
+   "photo": "recipes/smash-burgers/cover.webp",
+   "json": "recipes/smash-burgers/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "fluffy-pancakes",
+   "title": "Fluffy pancakes",
+   "photo": "recipes/fluffy-pancakes/cover.webp",
+   "json": "recipes/fluffy-pancakes/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast"
+  },
+  {
+   "id": "french-toast",
+   "title": "French toast",
+   "photo": "recipes/french-toast/cover.webp",
+   "json": "recipes/french-toast/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast"
+  },
+  {
+   "id": "breakfast-burrito",
+   "title": "Breakfast burrito",
+   "photo": "recipes/breakfast-burrito/cover.webp",
+   "json": "recipes/breakfast-burrito/recipe.json",
+   "shelves": [],
+   "category": "breakfast"
+  },
+  {
+   "id": "crispy-roast-potatoes",
+   "title": "Crispy roast potatoes",
+   "photo": "recipes/crispy-roast-potatoes/cover.webp",
+   "json": "recipes/crispy-roast-potatoes/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side"
+  },
+  {
+   "id": "creamy-mashed-potatoes",
+   "title": "Creamy mashed potatoes",
+   "photo": "recipes/creamy-mashed-potatoes/cover.webp",
+   "json": "recipes/creamy-mashed-potatoes/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side"
+  },
+  {
+   "id": "roasted-broccoli-parmesan",
+   "title": "Roasted broccoli with parmesan and lemon",
+   "photo": "recipes/roasted-broccoli-parmesan/cover.webp",
+   "json": "recipes/roasted-broccoli-parmesan/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "chocolate-chip-cookies",
+   "title": "Chocolate chip cookies",
+   "photo": "recipes/chocolate-chip-cookies/cover.webp",
+   "json": "recipes/chocolate-chip-cookies/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "fudgy-brownies",
+   "title": "Fudgy brownies",
+   "photo": "recipes/fudgy-brownies/cover.webp",
+   "json": "recipes/fudgy-brownies/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "banana-bread",
+   "title": "Banana bread",
+   "photo": "recipes/banana-bread/cover.webp",
+   "json": "recipes/banana-bread/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "classic-hummus",
+   "title": "Classic hummus",
+   "photo": "recipes/classic-hummus/cover.webp",
+   "json": "recipes/classic-hummus/recipe.json",
+   "shelves": [],
+   "category": "snack"
+  },
+  {
+   "id": "guacamole",
+   "title": "Guacamole",
+   "photo": "recipes/guacamole/cover.webp",
+   "json": "recipes/guacamole/recipe.json",
+   "shelves": [],
+   "category": "snack"
+  },
+  {
+   "id": "tomato-bruschetta",
+   "title": "Tomato bruschetta",
+   "photo": "recipes/tomato-bruschetta/cover.webp",
+   "json": "recipes/tomato-bruschetta/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "snack"
+  },
+  {
+   "id": "beef-tacos",
+   "title": "Beef tacos",
+   "photo": "recipes/beef-tacos/cover.webp",
+   "json": "recipes/beef-tacos/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "beef-broccoli-stir-fry",
+   "title": "Beef and broccoli stir-fry",
+   "photo": "recipes/beef-broccoli-stir-fry/cover.webp",
+   "json": "recipes/beef-broccoli-stir-fry/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "chili-con-carne",
+   "title": "Chili con carne",
+   "photo": "recipes/chili-con-carne/cover.webp",
+   "json": "recipes/chili-con-carne/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "meatballs-tomato-sauce",
+   "title": "Meatballs in tomato sauce",
+   "photo": "recipes/meatballs-tomato-sauce/cover.webp",
+   "json": "recipes/meatballs-tomato-sauce/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "pork-chops-mustard-sauce",
+   "title": "Pork chops with a mustard pan sauce",
+   "photo": "recipes/pork-chops-mustard-sauce/cover.webp",
+   "json": "recipes/pork-chops-mustard-sauce/recipe.json",
+   "shelves": [
+    "impress",
+    "date-night"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "sausage-peppers-sheet-pan",
+   "title": "Sheet-pan sausages with peppers and onions",
+   "photo": "recipes/sausage-peppers-sheet-pan/cover.webp",
+   "json": "recipes/sausage-peppers-sheet-pan/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "spaghetti-carbonara",
+   "title": "Spaghetti carbonara",
+   "photo": "recipes/spaghetti-carbonara/cover.webp",
+   "json": "recipes/spaghetti-carbonara/recipe.json",
+   "shelves": [
+    "date-night",
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "korean-beef-rice-bowls",
+   "title": "Korean-style beef rice bowls",
+   "photo": "recipes/korean-beef-rice-bowls/cover.webp",
+   "json": "recipes/korean-beef-rice-bowls/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "cottage-pie",
+   "title": "Cottage pie",
+   "photo": "recipes/cottage-pie/cover.webp",
+   "json": "recipes/cottage-pie/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "lamb-chops-mint-yogurt",
+   "title": "Lamb chops with mint yogurt",
+   "photo": "recipes/lamb-chops-mint-yogurt/cover.webp",
+   "json": "recipes/lamb-chops-mint-yogurt/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "beef-stew",
+   "title": "Slow beef stew",
+   "photo": "recipes/beef-stew/cover.webp",
+   "json": "recipes/beef-stew/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "garlic-shrimp-linguine",
+   "title": "Garlic shrimp linguine",
+   "photo": "recipes/garlic-shrimp-linguine/cover.webp",
+   "json": "recipes/garlic-shrimp-linguine/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "fish-tacos-slaw",
+   "title": "Fish tacos with lime slaw",
+   "photo": "recipes/fish-tacos-slaw/cover.webp",
+   "json": "recipes/fish-tacos-slaw/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "avocado-toast-poached-egg",
+   "title": "Avocado toast with a poached egg",
+   "photo": "recipes/avocado-toast-poached-egg/cover.webp",
+   "json": "recipes/avocado-toast-poached-egg/recipe.json",
+   "shelves": [],
+   "category": "breakfast"
+  },
+  {
+   "id": "overnight-oats",
+   "title": "Overnight oats",
+   "photo": "recipes/overnight-oats/cover.webp",
+   "json": "recipes/overnight-oats/recipe.json",
+   "shelves": [],
+   "category": "breakfast"
+  },
+  {
+   "id": "greek-salad",
+   "title": "Greek salad",
+   "photo": "recipes/greek-salad/cover.webp",
+   "json": "recipes/greek-salad/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "creamy-coleslaw",
+   "title": "Creamy coleslaw",
+   "photo": "recipes/creamy-coleslaw/cover.webp",
+   "json": "recipes/creamy-coleslaw/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "garlic-bread",
+   "title": "Garlic bread",
+   "photo": "recipes/garlic-bread/cover.webp",
+   "json": "recipes/garlic-bread/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side"
+  },
+  {
+   "id": "chocolate-mousse",
+   "title": "Chocolate mousse, no raw egg",
+   "photo": "recipes/chocolate-mousse/cover.webp",
+   "json": "recipes/chocolate-mousse/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "apple-crumble",
+   "title": "Apple crumble",
+   "photo": "recipes/apple-crumble/cover.webp",
+   "json": "recipes/apple-crumble/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "vanilla-panna-cotta",
+   "title": "Vanilla panna cotta with berries",
+   "photo": "recipes/vanilla-panna-cotta/cover.webp",
+   "json": "recipes/vanilla-panna-cotta/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "lemon-posset",
+   "title": "Lemon posset",
+   "photo": "recipes/lemon-posset/cover.webp",
+   "json": "recipes/lemon-posset/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "peanut-butter-energy-bites",
+   "title": "Peanut butter oat energy bites",
+   "photo": "recipes/peanut-butter-energy-bites/cover.webp",
+   "json": "recipes/peanut-butter-energy-bites/recipe.json",
+   "shelves": [],
+   "category": "snack"
+  },
+  {
+   "id": "crispy-roasted-chickpeas",
+   "title": "Crispy roasted chickpeas",
+   "photo": "recipes/crispy-roasted-chickpeas/cover.webp",
+   "json": "recipes/crispy-roasted-chickpeas/recipe.json",
+   "shelves": [],
+   "category": "snack"
+  },
+  {
+   "id": "cheese-quesadillas",
+   "title": "Cheese quesadillas",
+   "photo": "recipes/cheese-quesadillas/cover.webp",
+   "json": "recipes/cheese-quesadillas/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "snack"
+  },
+  {
+   "id": "miso-salmon-greens",
+   "title": "Miso-glazed salmon with sesame greens",
+   "photo": "recipes/miso-salmon-greens/cover.webp",
+   "json": "recipes/miso-salmon-greens/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "tuna-nicoise-salad",
+   "title": "Tuna niçoise salad",
+   "photo": "recipes/tuna-nicoise-salad/cover.webp",
+   "json": "recipes/tuna-nicoise-salad/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "lemon-shrimp-orzo",
+   "title": "Lemon shrimp orzo",
+   "photo": "recipes/lemon-shrimp-orzo/cover.webp",
+   "json": "recipes/lemon-shrimp-orzo/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "fish-brown-butter-capers",
+   "title": "White fish with brown butter and capers",
+   "photo": "recipes/fish-brown-butter-capers/cover.webp",
+   "json": "recipes/fish-brown-butter-capers/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "mussels-white-wine",
+   "title": "Mussels in white wine and garlic",
+   "photo": "recipes/mussels-white-wine/cover.webp",
+   "json": "recipes/mussels-white-wine/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "spicy-salmon-rice-bowls",
+   "title": "Spicy salmon rice bowls",
+   "photo": "recipes/spicy-salmon-rice-bowls/cover.webp",
+   "json": "recipes/spicy-salmon-rice-bowls/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "mushroom-stroganoff",
+   "title": "Mushroom stroganoff",
+   "photo": "recipes/mushroom-stroganoff/cover.webp",
+   "json": "recipes/mushroom-stroganoff/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "crispy-tofu-stir-fry",
+   "title": "Crispy tofu and vegetable stir-fry",
+   "photo": "recipes/crispy-tofu-stir-fry/cover.webp",
+   "json": "recipes/crispy-tofu-stir-fry/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "black-bean-burrito-bowls",
+   "title": "Black bean burrito bowls",
+   "photo": "recipes/black-bean-burrito-bowls/cover.webp",
+   "json": "recipes/black-bean-burrito-bowls/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "roasted-cauliflower-tahini",
+   "title": "Roasted cauliflower and chickpeas with tahini",
+   "photo": "recipes/roasted-cauliflower-tahini/cover.webp",
+   "json": "recipes/roasted-cauliflower-tahini/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "pesto-pasta-green-beans",
+   "title": "Pesto pasta with green beans and potatoes",
+   "photo": "recipes/pesto-pasta-green-beans/cover.webp",
+   "json": "recipes/pesto-pasta-green-beans/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "stovetop-mac-cheese",
+   "title": "Stovetop mac and cheese",
+   "photo": "recipes/stovetop-mac-cheese/cover.webp",
+   "json": "recipes/stovetop-mac-cheese/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "cottage-cheese-egg-bites",
+   "title": "Cottage cheese egg bites",
+   "photo": "recipes/cottage-cheese-egg-bites/cover.webp",
+   "json": "recipes/cottage-cheese-egg-bites/recipe.json",
+   "shelves": [],
+   "category": "breakfast"
+  },
+  {
+   "id": "banana-oat-pancakes",
+   "title": "Banana oat protein pancakes",
+   "photo": "recipes/banana-oat-pancakes/cover.webp",
+   "json": "recipes/banana-oat-pancakes/recipe.json",
+   "shelves": [],
+   "category": "breakfast"
+  },
+  {
+   "id": "granola-yogurt-bowls",
+   "title": "Stovetop granola with yogurt and fruit",
+   "photo": "recipes/granola-yogurt-bowls/cover.webp",
+   "json": "recipes/granola-yogurt-bowls/recipe.json",
+   "shelves": [],
+   "category": "breakfast"
+  },
+  {
+   "id": "honey-roasted-carrots",
+   "title": "Honey roasted carrots",
+   "photo": "recipes/honey-roasted-carrots/cover.webp",
+   "json": "recipes/honey-roasted-carrots/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "herby-couscous-salad",
+   "title": "Herby couscous salad",
+   "photo": "recipes/herby-couscous-salad/cover.webp",
+   "json": "recipes/herby-couscous-salad/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "garlic-green-beans",
+   "title": "Garlic green beans",
+   "photo": "recipes/garlic-green-beans/cover.webp",
+   "json": "recipes/garlic-green-beans/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "no-bake-cheesecake-cups",
+   "title": "No-bake cheesecake cups",
+   "photo": "recipes/no-bake-cheesecake-cups/cover.webp",
+   "json": "recipes/no-bake-cheesecake-cups/recipe.json",
+   "shelves": [],
+   "category": "dessert"
+  },
+  {
+   "id": "molten-chocolate-cakes",
+   "title": "Molten chocolate cakes",
+   "photo": "recipes/molten-chocolate-cakes/cover.webp",
+   "json": "recipes/molten-chocolate-cakes/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "chocolate-dipped-strawberries",
+   "title": "Chocolate-dipped strawberries",
+   "photo": "recipes/chocolate-dipped-strawberries/cover.webp",
+   "json": "recipes/chocolate-dipped-strawberries/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "rice-pudding",
+   "title": "Creamy rice pudding",
+   "photo": "recipes/rice-pudding/cover.webp",
+   "json": "recipes/rice-pudding/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "tzatziki-pita-chips",
+   "title": "Tzatziki with baked pita chips",
+   "photo": "recipes/tzatziki-pita-chips/cover.webp",
+   "json": "recipes/tzatziki-pita-chips/recipe.json",
+   "shelves": [],
+   "category": "snack"
+  },
+  {
+   "id": "stovetop-popcorn",
+   "title": "Stovetop popcorn, sweet or salty",
+   "photo": "recipes/stovetop-popcorn/cover.webp",
+   "json": "recipes/stovetop-popcorn/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "snack"
+  },
+  {
+   "id": "deviled-eggs",
+   "title": "Deviled eggs",
+   "photo": "recipes/deviled-eggs/cover.webp",
+   "json": "recipes/deviled-eggs/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "snack"
+  },
+  {
+   "id": "egg-vegetable-fried-rice",
+   "title": "Egg and vegetable fried rice",
+   "photo": "recipes/egg-vegetable-fried-rice/cover.webp",
+   "json": "recipes/egg-vegetable-fried-rice/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "red-lentil-dal",
+   "title": "Red lentil dal with rice",
+   "photo": "recipes/red-lentil-dal/cover.webp",
+   "json": "recipes/red-lentil-dal/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "minestrone",
+   "title": "Minestrone",
+   "photo": "recipes/minestrone/cover.webp",
+   "json": "recipes/minestrone/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "tomato-soup-grilled-cheese",
+   "title": "Tomato soup with grilled cheese",
+   "photo": "recipes/tomato-soup-grilled-cheese/cover.webp",
+   "json": "recipes/tomato-soup-grilled-cheese/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "gnocchi-brown-butter-sage",
+   "title": "Gnocchi with brown butter and sage",
+   "photo": "recipes/gnocchi-brown-butter-sage/cover.webp",
+   "json": "recipes/gnocchi-brown-butter-sage/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "halloumi-veg-traybake",
+   "title": "Halloumi and roasted vegetable traybake",
+   "photo": "recipes/halloumi-veg-traybake/cover.webp",
+   "json": "recipes/halloumi-veg-traybake/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "cacio-e-pepe",
+   "title": "Cacio e pepe",
+   "photo": "recipes/cacio-e-pepe/cover.webp",
+   "json": "recipes/cacio-e-pepe/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "thai-green-vegetable-curry",
+   "title": "Thai green vegetable curry",
+   "photo": "recipes/thai-green-vegetable-curry/cover.webp",
+   "json": "recipes/thai-green-vegetable-curry/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "peanut-noodles",
+   "title": "Cold peanut noodles with crunchy vegetables",
+   "photo": "recipes/peanut-noodles/cover.webp",
+   "json": "recipes/peanut-noodles/recipe.json",
+   "shelves": [],
+   "category": "dinner"
+  },
+  {
+   "id": "sweet-potato-black-bean-chili",
+   "title": "Sweet potato and black bean chili",
+   "photo": "recipes/sweet-potato-black-bean-chili/cover.webp",
+   "json": "recipes/sweet-potato-black-bean-chili/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "creamy-tomato-rigatoni",
+   "title": "Rigatoni in a creamy tomato sauce",
+   "photo": "recipes/creamy-tomato-rigatoni/cover.webp",
+   "json": "recipes/creamy-tomato-rigatoni/recipe.json",
+   "shelves": [
+    "comfort",
+    "date-night"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "stuffed-peppers",
+   "title": "Rice and bean stuffed peppers",
+   "photo": "recipes/stuffed-peppers/cover.webp",
+   "json": "recipes/stuffed-peppers/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner"
+  },
+  {
+   "id": "egg-cheese-breakfast-sandwich",
+   "title": "Egg and cheese breakfast sandwich",
+   "photo": "recipes/egg-cheese-breakfast-sandwich/cover.webp",
+   "json": "recipes/egg-cheese-breakfast-sandwich/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast"
+  },
+  {
+   "id": "baked-oatmeal-berries",
+   "title": "Baked oatmeal with berries",
+   "photo": "recipes/baked-oatmeal-berries/cover.webp",
+   "json": "recipes/baked-oatmeal-berries/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast"
+  },
+  {
+   "id": "huevos-rancheros",
+   "title": "Huevos rancheros",
+   "photo": "recipes/huevos-rancheros/cover.webp",
+   "json": "recipes/huevos-rancheros/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "breakfast"
+  },
+  {
+   "id": "garlic-butter-mushrooms",
+   "title": "Garlic butter mushrooms",
+   "photo": "recipes/garlic-butter-mushrooms/cover.webp",
+   "json": "recipes/garlic-butter-mushrooms/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "side"
+  },
+  {
+   "id": "sweet-potato-wedges",
+   "title": "Roasted sweet potato wedges",
+   "photo": "recipes/sweet-potato-wedges/cover.webp",
+   "json": "recipes/sweet-potato-wedges/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side"
+  },
+  {
+   "id": "skillet-street-corn",
+   "title": "Skillet street corn",
+   "photo": "recipes/skillet-street-corn/cover.webp",
+   "json": "recipes/skillet-street-corn/recipe.json",
+   "shelves": [],
+   "category": "side"
+  },
+  {
+   "id": "potato-salad",
+   "title": "Potato salad",
+   "photo": "recipes/potato-salad/cover.webp",
+   "json": "recipes/potato-salad/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side"
+  },
+  {
+   "id": "eton-mess",
+   "title": "Eton mess",
+   "photo": "recipes/eton-mess/cover.webp",
+   "json": "recipes/eton-mess/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "lemon-drizzle-loaf",
+   "title": "Lemon drizzle loaf",
+   "photo": "recipes/lemon-drizzle-loaf/cover.webp",
+   "json": "recipes/lemon-drizzle-loaf/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "honey-roasted-pears",
+   "title": "Honey roasted pears with yogurt",
+   "photo": "recipes/honey-roasted-pears/cover.webp",
+   "json": "recipes/honey-roasted-pears/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dessert"
+  },
+  {
+   "id": "spinach-artichoke-dip",
+   "title": "Warm spinach and artichoke dip",
+   "photo": "recipes/spinach-artichoke-dip/cover.webp",
+   "json": "recipes/spinach-artichoke-dip/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "snack"
+  },
+  {
+   "id": "fresh-tomato-salsa",
+   "title": "Fresh tomato salsa with tortilla chips",
+   "photo": "recipes/fresh-tomato-salsa/cover.webp",
+   "json": "recipes/fresh-tomato-salsa/recipe.json",
+   "shelves": [],
+   "category": "snack"
+  },
+  {
+   "id": "stuffed-dates",
+   "title": "Dates stuffed with goat cheese and walnuts",
+   "photo": "recipes/stuffed-dates/cover.webp",
+   "json": "recipes/stuffed-dates/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "snack"
+  }
+ ]
+}

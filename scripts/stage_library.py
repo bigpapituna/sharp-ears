@@ -1,0 +1,182 @@
+"""2.26: the recipe library, staged for the media host, and its coach lines in the app.
+
+Reads the recipe folders (<recipes>/<id>/recipe.json, cover.webp, step-<n>.webp, coach.json), <recipes>/batches.json (every
+batch) and <recipes>/recipes.json (the manifest entries), the approved step clips (<picks>/<id>-<i>.mp4) and Liam's renders
+(<voices>/recipes_b<n>/app_opus/<key>.ogg). Nothing it reads is changed.
+
+Writes, under <out> at exactly the media host's paths (upload <out> as it is to BuildConfig.MEDIA_BASE_URL):
+  recipes/library.json           {"version", "recipes": [{id, title, photo, json, shelves, category}]}, batch order; the version
+                                 changes with any recipe.json, so phones ask the recipes again (TrendingCache.changed)
+  recipes/<id>/recipe.json       the recipe with "clips" {i: recipes/<id>/clip-<i>.mp4} for every step with a pick; a "photos"
+                                 value whose file is not made yet points at the latest earlier step photo there, else the cover
+  recipes/<id>/cover.webp, step-<n>.webp (copied), clip-<i>.mp4 (encoded as scripts/encode_clips.py does: 960x540 H.264 High,
+                                 CRF 26 capped near 1.5 Mbps, no audio, +faststart, the first 8 s; 24 fps kept, the 1280x704
+                                 source cropped to 16:9, not stretched; CPU libx264). An output newer than its source is kept.
+  UPLOAD.md                      file count, total size, every path, and per recipe the stand-in photos to re-stage later
+and in the app: the library's coach rows appended to app/src/main/assets/cooking/coach_cooking.json (a key already there is
+kept) and Liam's recordings copied into app/src/afterdark/assets/coach/male_us/course/<key>.ogg (a batch with no render: its
+lines fall back to the normal voice). Re-run it as photos, clips and renders arrive; it only adds and refreshes.
+
+    python scripts/stage_library.py [recipes] [out] [picks] [voices]
+"""
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from pathlib import Path
+
+RECIPES = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\recipes")
+OUT = Path(sys.argv[2] if len(sys.argv) > 2 else r"D:\ai\sharp-ears-media")
+PICKS = Path(sys.argv[3] if len(sys.argv) > 3 else r"D:\ai\sharp-ears-steps\picks")
+VOICES = Path(sys.argv[4] if len(sys.argv) > 4 else r"D:\tts-voices\liam")
+APP = Path(__file__).resolve().parent.parent / "app" / "src"
+COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
+COURSE = APP / "afterdark" / "assets" / "coach" / "male_us" / "course"
+
+
+def key(text: str) -> str:          # SpokenCatalog.key
+    return hashlib.sha1(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()[:16]
+
+
+def newer(dst: Path, src: Path) -> bool:
+    return dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
+
+
+def copy(src: Path, dst: Path):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if not newer(dst, src) or dst.stat().st_size != src.stat().st_size:
+        shutil.copy2(src, dst)
+
+
+def encode(src: Path, dst: Path):
+    if newer(dst, src):
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(".part.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-t", "8", "-an",
+                    "-vf", "scale=960:540:force_original_aspect_ratio=increase:flags=lanczos,crop=960:540,setsar=1",
+                    "-c:v", "libx264", "-threads", "4", "-profile:v", "high", "-preset", "slow", "-crf", "26", "-maxrate", "1500k",
+                    "-bufsize", "3000k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(dst)
+
+
+batches = json.loads((RECIPES / "batches.json").read_text(encoding="utf-8"))["batches"]
+entries = {e["id"]: e for e in json.loads((RECIPES / "recipes.json").read_text(encoding="utf-8"))["recipes"]}
+stand_ins, clip_count, manifest, staged_json, encodes = {}, {}, [], [], []
+
+for ids in batches:
+    for rid in ids:
+        src = RECIPES / rid
+        r = json.loads((src / "recipe.json").read_text(encoding="utf-8"))
+        assert r["id"] == rid and "clips" not in r, rid
+        cover = f"recipes/{rid}/cover.webp"
+        assert (src / "cover.webp").is_file(), f"{rid}: no cover"
+        photos, last, missing = {}, cover, []
+        for i in range(len(r["steps"])):
+            want = r["photos"].get(str(i), cover)
+            if want != cover and (src / Path(want).name).is_file():
+                last = want
+            elif want != cover:
+                missing.append((i, Path(want).name, last))
+                want = last
+            photos[str(i)] = want
+        clips = {}
+        for i in range(len(r["steps"])):
+            pick = PICKS / f"{rid}-{i}.mp4"
+            if pick.is_file():
+                clips[str(i)] = f"recipes/{rid}/clip-{i}.mp4"
+                encodes.append((pick, OUT / clips[str(i)]))
+        out = {k: v for k, v in r.items() if k != "photos"}
+        out["photos"] = photos
+        if clips:
+            out["clips"] = clips
+        text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+        dst = OUT / "recipes" / rid / "recipe.json"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if not dst.is_file() or dst.read_text(encoding="utf-8") != text:
+            dst.write_text(text, encoding="utf-8", newline="\n")
+        staged_json.append(text)
+        for f in {cover} | set(photos.values()):
+            copy(src / Path(f).name, OUT / f)
+        e = entries[rid]
+        assert e["photo"] == cover and e["json"] == f"recipes/{rid}/recipe.json", rid
+        manifest.append({k: e[k] for k in ("id", "title", "photo", "json", "shelves", "category")})
+        stand_ins[rid], clip_count[rid] = missing, len(clips)
+
+# CPU only (libx264), four at a time with four threads each.
+with ThreadPoolExecutor(max_workers=4) as pool:
+    list(pool.map(lambda j: encode(*j), encodes))
+
+# The version is the day plus a hash of everything staged: it changes only when a recipe or the list does.
+digest = hashlib.sha1(("".join(staged_json) + json.dumps(manifest)).encode("utf-8")).hexdigest()[:8]
+lib = OUT / "recipes" / "library.json"
+old = json.loads(lib.read_text(encoding="utf-8")) if lib.is_file() else None
+version = old["version"] if old and old["version"].endswith("-" + digest) else date.today().isoformat() + "-" + digest
+lib.write_text(json.dumps({"version": version, "recipes": manifest}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+# Coach rows (every batch) and Liam's recordings (the batches he has rendered).
+rows = json.loads(COACH.read_text(encoding="utf-8"))
+have = {r["key"] for r in rows}
+added, copied, unvoiced = 0, 0, []
+for n, ids in enumerate(batches, 1):
+    opus = VOICES / f"recipes_b{n}" / "app_opus"
+    for rid in ids:
+        for row in json.loads((RECIPES / rid / "coach.json").read_text(encoding="utf-8")):
+            assert row["key"] == key(row["orig"]), (rid, row["key"])
+            if row["key"] not in have:
+                rows.append({"key": row["key"], "orig": row["orig"], "coach": row["coach"]})
+                have.add(row["key"])
+                added += 1
+            ogg = opus / f"{row['key']}.ogg"
+            if ogg.is_file():
+                if not (COURSE / ogg.name).is_file():
+                    shutil.copy2(ogg, COURSE / ogg.name)
+                    copied += 1
+            elif not (COURSE / ogg.name).is_file():
+                unvoiced.append(row["key"])
+COACH.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+unvoiced = sorted(set(unvoiced))
+
+# UPLOAD.md
+files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.name != "UPLOAD.md" and ".part" not in p.name)
+total = sum(p.stat().st_size for p in files)
+kinds = {}
+for p in files:
+    kinds[p.suffix] = kinds.get(p.suffix, 0) + 1
+lines = [f"# Media host upload: recipe library {version}", "",
+         "Upload this folder as it is to the media host's root (BuildConfig.MEDIA_BASE_URL): each file's path here is its path there.",
+         "Written by scripts/stage_library.py (Sharp Ears repo, 2.26); re-run it as photos and clips arrive, then upload what changed.", "",
+         f"- Files: {len(files)} ({', '.join(f'{v} {k}' for k, v in sorted(kinds.items()))})",
+         f"- Total size: {total:,} bytes ({total / 1e6:.1f} MB)",
+         f"- Recipes: {len(manifest)} (batches {', '.join(f'{i}: {len(b)}' for i, b in enumerate(batches, 1))})",
+         f"- Step clips: {sum(clip_count.values())}; stand-in photo steps: {sum(len(v) for v in stand_ins.values())}"
+         f" in {sum(1 for v in stand_ins.values() if v)} recipes", "",
+         "## Stand-ins to re-stage", "",
+         "Each line is a step whose own photo is not made yet: its recipe.json shows another photo there. When the real file lands",
+         "in the recipe folder, re-run the script: recipe.json then names the real path (a new path, so phones fetch it), the manifest's",
+         "version changes, and the new step photo, recipe.json and recipes/library.json are the files to upload. No clip is a stand-in:",
+         "a step without an approved pick has no \"clips\" key and shows its photo.", ""]
+for n, ids in enumerate(batches, 1):
+    lines.append(f"### Batch {n}")
+    lines.append("")
+    for rid in ids:
+        miss = stand_ins[rid]
+        if not miss:
+            lines.append(f"- {rid}: none ({clip_count[rid]} clips)")
+            continue
+        waits = {}
+        for i, f, shown in miss:
+            waits.setdefault(f, []).append((i, shown))
+        parts = [f"recipes/{rid}/{f} (steps {', '.join(str(i) for i, _ in v)}, showing {Path(v[0][1]).name})" for f, v in waits.items()]
+        lines.append(f"- {rid} ({clip_count[rid]} clips): " + "; ".join(parts))
+    lines.append("")
+lines += ["## Every path", "", "```"] + [p.relative_to(OUT).as_posix() for p in files] + ["```", ""]
+(OUT / "UPLOAD.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+print(f"{len(manifest)} recipes, {sum(clip_count.values())} clips, {sum(len(v) for v in stand_ins.values())} stand-in steps;"
+      f" {len(files)} files, {total / 1e6:.1f} MB in {OUT}; version {version}")
+print(f"coach: {added} rows added ({len(rows)} in all), {copied} recordings copied, {len(unvoiced)} lines with no recording")

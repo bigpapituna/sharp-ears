@@ -87,8 +87,11 @@ import com.bigpapituna.sharpears.ui.Numeric
 @Composable
 fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (CourseLesson) -> Unit, onLesson: (CourseLesson) -> Unit) {
     LaunchedEffect(Unit) { TrendingFeed.start() }
-    val trending = TrendingFeed.manifest.value?.entries.orEmpty().mapNotNull { TrendingFeed.recipes[it.id] }
-    val dinners = remember(trending) { Recipes.all.filter { !it.skill } + trending }
+    LaunchedEffect(Unit) { LibraryFeed.start() }
+    val trending = TrendingFeed.shown()
+    // 2.26: the library's recipes (recipes/library.json) are on the shelves below like a bundled dish, never on Trending's.
+    val library = LibraryFeed.shown()
+    val dinners = remember(trending, library) { (Recipes.all.filter { !it.skill } + trending + library).distinctBy { it.id } }
     var open by remember { mutableStateOf<Recipe?>(null) }
     var planning by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
@@ -122,6 +125,8 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
             val on = Kitchen.shelf(dinners, s)
             if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
         }
+        // 2.26: one shelf per kind of dish (Dinners, Breakfast, ...), so every dish has a place whatever its time or tags.
+        for ((kind, on) in Kitchen.byCategory(dinners)) item(key = "kind-$kind") { Shelf(Kitchen.shelfTitle(kind), on, onOpen = { show(it, kind) }) }
         item(key = "pantry") {
             val shown = Pantry.filter(dinners, have)
             Shelf(Shelf.PANTRY.title, shown, onOpen = { show(it, "pantry") },
@@ -231,7 +236,9 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
     val context = LocalContext.current
     val picked = remember { mutableStateListOf<String>().apply {
         addAll(Kitchen.planKept(kitchen.book.plan(week), dinners.map { it.id }.toSet(),
-            TrendingFeed.manifest.value?.entries?.filter { it.category == "dinner" }?.map { it.id }?.toSet()))
+            // 2.26: a feed not in yet keeps every saved pick (as Trending alone did).
+            listOf(TrendingFeed, LibraryFeed).map { f -> f.manifest.value?.entries?.filter { it.category == "dinner" }?.map { it.id } }
+                .let { ids -> if (null in ids) null else ids.flatMap { it.orEmpty() }.toSet() }))
     } }
     var listing by remember { mutableStateOf(picked.isNotEmpty()) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp) {

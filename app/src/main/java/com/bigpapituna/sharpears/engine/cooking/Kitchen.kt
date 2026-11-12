@@ -91,6 +91,16 @@ object Kitchen {
 
     /** A category as a card's label ("Dessert"). */
     fun categoryLabel(category: String): String = category.replaceFirstChar(Char::uppercase)
+
+    /** 2.26: Tonight's shelf per kind of dish, in [Recipes.CATEGORIES] order, only the kinds there are (skills never). */
+    fun byCategory(recipes: List<Recipe>): List<Pair<String, List<Recipe>>> = Recipes.CATEGORIES
+        .map { c -> c to recipes.filter { !it.skill && it.category == c } }.filter { it.second.isNotEmpty() }
+
+    /** 2.26: a kind's shelf title ("Dinners", "Breakfast", "Desserts"). */
+    fun shelfTitle(category: String): String = when (category) {
+        "breakfast" -> "Breakfast"
+        else -> categoryLabel(category) + "s"
+    }
 }
 
 /**

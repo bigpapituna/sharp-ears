@@ -35,7 +35,7 @@ class KitchenFixWiringTest {
         assertTrue("value = path?.let { decoded.get(it) }\n        if (path == null || value != null) return@produceState" in media)
         assertTrue("value = file?.let { decoded.get(it.path) }" in media)
         // R-04: the feed's IO errors are logged, not thrown out of its scope; R-12: a fetch has a size cap.
-        assertTrue("CoroutineExceptionHandler { _, e -> Log.d(TAG, \"trending: failed (\$e)\") }" in media)
+        assertTrue("CoroutineExceptionHandler { _, e -> Log.d(TAG, \"\$name: failed (\$e)\") }" in media)
         assertTrue("c.inputStream.use { capped(it) }" in media && "override fun sizeOf(key: String, value: ImageBitmap)" in media)
     }
 

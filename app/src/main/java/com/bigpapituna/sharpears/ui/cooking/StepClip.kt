@@ -142,12 +142,13 @@ internal fun heroBitmap(recipeId: String): ImageBitmap? {
 /**
  * A Trending recipe's card photo on the media host, or null. 2.22.1 (QA K-01): it starts the feed (once per app start) wherever a
  * Trending dish is drawn: the Cookbook, "Cook again", a session or its finish could open before Tonight ever had, and showed
- * the cooking tile, since the manifest that names the photo was only read by Tonight.
+ * the cooking tile, since the manifest that names the photo was only read by Tonight. 2.26: a library recipe's cover too.
  */
 @Composable
 internal fun trendingPhoto(recipeId: String): String? {
     LaunchedEffect(Unit) { TrendingFeed.start() }
-    return TrendingFeed.manifest.value?.entries?.firstOrNull { it.id == recipeId }?.photo
+    LaunchedEffect(Unit) { LibraryFeed.start() }
+    return listOf(TrendingFeed, LibraryFeed).firstNotNullOfOrNull { f -> f.manifest.value?.entries?.firstOrNull { it.id == recipeId }?.photo }
 }
 
 /** One photo, zooming and drifting slowly over 20 s (SubjectScenes' kenBurns, as the lesson's photo scenes do). */

@@ -42,7 +42,7 @@ object MediaHost {
 
     fun bind(context: Context) {
         root = File(context.filesDir, "media")
-        Recipes.remoteRead = { id -> root?.let { TrendingCache(it, ::fetch).cached(id) } }
+        Recipes.remoteRead = { id -> root?.let { TrendingCache(it, ::fetch).cached(id) ?: TrendingCache(it, TrendingManifest.LIBRARY, ::fetch).cached(id) } }
     }
 
     /** Paths the host said it does not have (404): not asked again until the next start. */
@@ -144,32 +144,45 @@ fun rememberPhoto(file: File?, maxPx: Int = 1280): ImageBitmap? {
 }
 
 /**
- * The week's Trending recipes for Tonight: the manifest kept from last time at once, then the host's (one fetch per app start,
+ * A feed of remote recipes for Tonight: the manifest kept from last time at once, then the host's (one fetch per app start,
  * the first time Tonight opens), then each recipe.json as it arrives. A failure shows what was kept, or nothing.
+ * [everyStart]: each recipe is asked again whenever the host's manifest comes (Trending, a handful); else only when the
+ * manifest changed (2.26, the library, a hundred: its "version" changes with any recipe).
  */
-object TrendingFeed {
-    /** The manifest shown (null: no Trending shelf). */
+open class RemoteFeed(private val path: String, private val name: String, private val everyStart: Boolean) {
+    /** The manifest shown (null: none; for Trending, no shelf). */
     val manifest = mutableStateOf<TrendingManifest?>(null)
     /** Each entry's recipe once read, by id (a card without one yet is not shown). */
     val recipes = mutableStateMapOf<String, Recipe>()
     private var started = false
     // 2.22.1 (review R-04): an IO error in the feed is logged, never the app's crash (it repeated on every Tonight open).
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.d(TAG, "trending: failed ($e)") })
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.d(TAG, "$name: failed ($e)") })
+
+    /** The recipes read so far, in the manifest's order. */
+    fun shown(): List<Recipe> = manifest.value?.entries.orEmpty().mapNotNull { recipes[it.id] }
 
     fun start() {
         val dir = MediaHost.root ?: return
         if (started) return
         started = true
-        val cache = TrendingCache(dir, MediaHost::fetch)
+        val cache = TrendingCache(dir, path, MediaHost::fetch)
         scope.launch {
             fun show(m: TrendingManifest?, why: String, fresh: Boolean = false) {
                 manifest.value = m
-                Log.d(TAG, "trending: $why ${m?.week ?: "none"}, ${m?.entries?.size ?: 0} recipes")
-                m?.entries?.forEach { e -> cache.recipe(e, fresh)?.let { r -> Recipes.remote[r.id] = r; recipes[r.id] = r } ?: Log.d(TAG, "trending: ${e.id} has no recipe") }
+                Log.d(TAG, "$name: $why ${m?.week ?: "none"}, ${m?.entries?.size ?: 0} recipes")
+                m?.entries?.forEach { e -> cache.recipe(e, fresh)?.let { r -> Recipes.remote[r.id] = r; recipes[r.id] = r } ?: Log.d(TAG, "$name: ${e.id} has no recipe") }
             }
             cache.load()?.let { show(it, "kept") }
             // 2.22.1 (QA U-1): once the host's manifest is here, each recipe is asked again, so one corrected under its id arrives.
-            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let { if (cache.fetched) show(it, "fetched", fresh = true) else if (it != manifest.value) show(it, "kept") }
+            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let {
+                if (cache.fetched && (everyStart || cache.changed)) show(it, "fetched", fresh = true) else if (it != manifest.value) show(it, "kept")
+            }
         }
     }
 }
+
+/** The week's Trending recipes ("Trending this week"). */
+object TrendingFeed : RemoteFeed(TrendingManifest.PATH, "trending", everyStart = true)
+
+/** 2.26: the recipe library (recipes/library.json): on Tonight's shelves by category and tags, like a bundled dish. */
+object LibraryFeed : RemoteFeed(TrendingManifest.LIBRARY, "library", everyStart = false)

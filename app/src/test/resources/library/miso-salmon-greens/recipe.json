@@ -1,0 +1,151 @@
+{
+  "id": "miso-salmon-greens",
+  "title": "Miso-glazed salmon with sesame greens",
+  "serves": 2,
+  "minutes": 27,
+  "calories": 420,
+  "category": "dinner",
+  "shelves": [
+    "date-night"
+  ],
+  "pairing": "A glass of dry Riesling or iced green tea, a soft late-night piano record turned low",
+  "allergens": [
+    "fish",
+    "soy",
+    "gluten",
+    "wheat",
+    "sesame"
+  ],
+  "ingredients": [
+    "2 skin-on salmon fillets, about 140 g each",
+    "1 tablespoon white miso paste",
+    "2 teaspoons honey",
+    "1 teaspoon soy sauce",
+    "1 teaspoon neutral oil",
+    "300 g bok choy",
+    "1 clove garlic",
+    "a thumb of fresh ginger",
+    "1 teaspoon toasted sesame oil",
+    "1 teaspoon sesame seeds",
+    "half a lime"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and line a baking tray with baking paper.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Paper stops the sticky glaze welding itself to the tray, which saves you scrubbing later."
+    },
+    {
+      "text": "Rinse the bok choy and halve it lengthwise, then mince the garlic and grate the ginger.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dirt hides at the base of the stems. Shake the halves dry so they brown in the pan instead of spitting."
+    },
+    {
+      "text": "Stir the miso, honey, soy sauce and half the ginger into a smooth glaze in a small bowl.",
+      "seconds": 75,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stir until no lumps of miso remain. It should be like thick paint."
+    },
+    {
+      "text": "Pat the salmon dry and set the fillets skin side down on the lined tray.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dry fish takes the glaze better and roasts instead of steaming."
+    },
+    {
+      "text": "Spread the miso glaze over the top of each fillet.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A thick layer on top only. The sides can stay bare."
+    },
+    {
+      "text": "Wash your hands and any board or knife the raw salmon touched with hot, soapy water.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raw fish juices travel, so scrub before you touch the rest of the food."
+    },
+    {
+      "text": "When the oven is hot, roast the salmon until it turns opaque and flakes easily with a fork, about eight minutes.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The glaze should bubble and brown a little at the edges. Pull the tray out if it darkens too fast.",
+      "ask": "Is the salmon opaque and the glaze bubbling?"
+    },
+    {
+      "text": "Take the tray out and leave the salmon to rest while you cook the greens.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Resting lets the fish finish gently and the glaze settle on top."
+    },
+    {
+      "text": "Heat the neutral oil in a large frying pan over medium-high heat until it shimmers.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "You only need a thin film of oil. The bok choy browns best in a hot pan.",
+      "ask": "Is the oil shimmering?"
+    },
+    {
+      "text": "Lay the bok choy in the pan, cut side down, and cook without moving until browned, about two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Leave it alone so the cut sides take colour. It tastes sweet and nutty once browned.",
+      "ask": "Are the cut sides browned?"
+    },
+    {
+      "text": "Add the garlic, the rest of the ginger and a splash of water, then cover and steam for one minute.",
+      "seconds": 75,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The steam softens the stems while the garlic and ginger perfume the pan."
+    },
+    {
+      "text": "Take the pan off the heat and stir in the sesame oil, a squeeze of lime and the sesame seeds.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sesame oil goes in at the end. Heat would burn away its toasty smell."
+    },
+    {
+      "text": "Plate the greens, lay the salmon alongside, and spoon over any glaze left on the tray.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Those sticky bits on the tray are the best part, so scrape them up."
+    }
+  ],
+  "photos": {
+    "0": "recipes/miso-salmon-greens/step-0.webp",
+    "1": "recipes/miso-salmon-greens/step-0.webp",
+    "2": "recipes/miso-salmon-greens/step-0.webp",
+    "3": "recipes/miso-salmon-greens/step-0.webp",
+    "4": "recipes/miso-salmon-greens/step-4.webp",
+    "5": "recipes/miso-salmon-greens/step-4.webp",
+    "6": "recipes/miso-salmon-greens/step-4.webp",
+    "7": "recipes/miso-salmon-greens/step-7.webp",
+    "8": "recipes/miso-salmon-greens/step-7.webp",
+    "9": "recipes/miso-salmon-greens/step-9.webp",
+    "10": "recipes/miso-salmon-greens/step-9.webp",
+    "11": "recipes/miso-salmon-greens/step-11.webp",
+    "12": "recipes/miso-salmon-greens/cover.webp"
+  },
+  "clips": {
+    "0": "recipes/miso-salmon-greens/clip-0.mp4",
+    "4": "recipes/miso-salmon-greens/clip-4.mp4",
+    "7": "recipes/miso-salmon-greens/clip-7.mp4",
+    "9": "recipes/miso-salmon-greens/clip-9.mp4",
+    "11": "recipes/miso-salmon-greens/clip-11.mp4"
+  }
+}

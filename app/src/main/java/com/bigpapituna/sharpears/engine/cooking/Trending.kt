@@ -12,11 +12,20 @@ import java.io.File
  *
  * [TrendingCache] keeps a mirror of what it fetched under one folder (the same paths), so the last good copy is there on the
  * next start and offline.
+ *
+ * 2.26: the recipe library is a second manifest of the same shape, read by the same code ([TrendingManifest.LIBRARY]):
+ *
+ *     recipes/library.json              {"version":"2026-11-11-<hash>","recipes":[{"id","title","photo","json","shelves","category"}]}
+ *     recipes/<id>/recipe.json          as above; cover.webp the card's photo, step-<n>.webp and clip-<i>.mp4 as it names them
+ *
+ * Its recipes sit on Tonight's shelves by their category and tags like a bundled one, not on "Trending this week".
  */
 data class TrendingEntry(val id: String, val title: String, val photo: String, val json: String, val shelves: List<String>, val category: String)
 data class TrendingManifest(val week: String, val entries: List<TrendingEntry>) {
     companion object {
         const val PATH = "trending/trending.json"
+        /** 2.26: the recipe library's manifest; "version" in place of "week" (scripts/stage_library.py changes it with any recipe). */
+        const val LIBRARY = "recipes/library.json"
 
         /**
          * The manifest, or null when it is not one (the last good copy stays). An entry with a bad field, an unknown category, a
@@ -24,7 +33,7 @@ data class TrendingManifest(val week: String, val entries: List<TrendingEntry>) 
          */
         fun parse(json: String, bundled: Collection<String> = Recipes.BUNDLED): TrendingManifest? = runCatching {
             val root = MiniJson.read(json) as Map<*, *>
-            val week = (root["week"] as String).trim().ifEmpty { return null }
+            val week = ((root["week"] ?: root["version"]) as String).trim().ifEmpty { return null }
             val entries = (root["recipes"] as List<*>).mapNotNull { v ->
                 runCatching {
                     val m = v as Map<*, *>
@@ -47,12 +56,18 @@ data class TrendingManifest(val week: String, val entries: List<TrendingEntry>) 
  * The mirror (TrendingTest): [dir] holds the media host's paths as files. [fetch] reads a path from the host (null on any
  * failure); it is asked for the manifest by [refresh] and for a recipe the first time [recipe] wants it.
  */
-class TrendingCache(private val dir: File, private val fetch: (String) -> ByteArray?) {
+class TrendingCache(private val dir: File, private val manifest: String, private val fetch: (String) -> ByteArray?) {
+    /** The Trending feed's mirror (2.26: [manifest] names the library's instead). */
+    constructor(dir: File, fetch: (String) -> ByteArray?) : this(dir, TrendingManifest.PATH, fetch)
+
     /** The manifest kept from the last good fetch, or null. */
-    fun load(): TrendingManifest? = file(TrendingManifest.PATH)?.let(::read)?.let { TrendingManifest.parse(it) }
+    fun load(): TrendingManifest? = file(manifest)?.let(::read)?.let { TrendingManifest.parse(it) }
 
     /** 2.22.1: the last [refresh] got a good manifest from the host (not the kept copy). */
     var fetched = false
+        private set
+    /** 2.26: the last [refresh]'s manifest differs from the kept one (or none was kept): the library asks its recipes again only then. */
+    var changed = false
         private set
 
     /**
@@ -60,12 +75,14 @@ class TrendingCache(private val dir: File, private val fetch: (String) -> ByteAr
      * are deleted; a failed or bad fetch leaves the last good copy, which is returned (null when there is none).
      */
     fun refresh(): TrendingManifest? {
-        val bytes = fetch(TrendingManifest.PATH)
-        val fresh = bytes?.let { TrendingManifest.parse(String(it, Charsets.UTF_8)) } ?: return load().also { fetched = false }
+        val bytes = fetch(manifest)
+        val fresh = bytes?.let { TrendingManifest.parse(String(it, Charsets.UTF_8)) } ?: return load().also { fetched = false; changed = false }
         fetched = true
-        write(TrendingManifest.PATH, bytes)
+        changed = file(manifest)?.let { runCatching { it.readBytes() }.getOrNull() }?.contentEquals(bytes) != true
+        write(manifest, bytes)
         val keep = fresh.entries.map { it.id }.toSet()
-        File(dir, "trending").listFiles { f -> f.isDirectory && f.name !in keep }?.forEach { it.deleteRecursively() }
+        // The recipes' folders sit beside their manifest (trending/<id>, recipes/<id>): only that folder is pruned.
+        File(dir, manifest.substringBeforeLast('/')).listFiles { f -> f.isDirectory && f.name !in keep }?.forEach { it.deleteRecursively() }
         return fresh
     }
 
