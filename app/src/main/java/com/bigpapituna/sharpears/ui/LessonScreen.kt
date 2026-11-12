@@ -404,7 +404,10 @@ fun LessonScreen(
 
     Box(Modifier.fillMaxSize().onGloballyPositioned { screenBox.value = it.boundsInRoot() }) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().weight(1f).padding(horizontal = 16.dp)) {
+        // cook-video layout test E: a cook session's column is 1200 dp wide at most, not 720 (a landscape tablet's clip).
+        val cookWide = step.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession &&
+            com.bigpapituna.sharpears.ui.cooking.CookLayout.debug == com.bigpapituna.sharpears.ui.cooking.CookLayout.E
+        Column(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().weight(1f).padding(horizontal = 16.dp)) {
             Column(Modifier.fillMaxWidth().onGloballyPositioned { headerBox.value = it.boundsInRoot() }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { voice.stop(); (onArrow ?: onBack)() }) {
@@ -478,7 +481,10 @@ fun LessonScreen(
                 Row(Modifier.fillMaxSize()) {
                     if (beside) PupSays(Pose.LEARNING, step.text, Modifier.weight(0.6f).padding(horizontal = 4.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
                     Column(Modifier.weight(1f)) {
-                        if (!beside) PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
+                        // cook-video layout test E: no bubble over the cook session (ui/cooking/CookLayout.kt).
+                        val noBubble = step.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession &&
+                            com.bigpapituna.sharpears.ui.cooking.CookLayout.debug == com.bigpapituna.sharpears.ui.cooking.CookLayout.E
+                        if (!beside && !noBubble) PupSays(Pose.LEARNING, step.text, Modifier.padding(horizontal = 4.dp).padding(bottom = 10.dp), size = 56.dp, style = MaterialTheme.typography.bodyLarge)
                         // The cheers (a right move or a wrong one, as a key) and the step pop's area, as the player's steps have them.
                         key(index, run) { androidx.compose.runtime.CompositionLocalProvider(com.bigpapituna.sharpears.ui.pup.LocalCheers provides cheerPops) {
                             SubjectStage(step, lesson.id, deps, onEnded = { exerciseEnded(step, it) },

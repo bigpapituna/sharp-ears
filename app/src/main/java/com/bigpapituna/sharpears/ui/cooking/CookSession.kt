@@ -61,6 +61,7 @@ import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.Report
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import com.bigpapituna.sharpears.engine.cooking.CookPace
+import com.bigpapituna.sharpears.engine.cooking.CookStep
 import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.CookTimers
 import com.bigpapituna.sharpears.engine.cooking.KitchenTimer
@@ -268,31 +269,52 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                     view = t.step
                     timers = CookTimers.clear(timers, t.step, now)
                 }
-                // 2.20.2: the step's photo, or its streamed clip (StepClip.kt).
-                StepPicture(recipe.id, view, Modifier.fillMaxWidth().weight(1f))
-                Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 34.sp),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })
-                val mine = timers.firstOrNull { it.step == view }
-                if (step.timer && mine != null) {
-                    val left = CookTimers.leftMs(mine, now)
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(CookPace.clock(left), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
-                            color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
-                        Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                } else if (step.seconds > 0) {
-                    Text("About ${CookPace.words(step.seconds * 1000L)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }) { Text("Repeat") }
-                    ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, Modifier.weight(1f)) {
-                        Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
-                    }
-                }
+                // 2.20.2: the step's photo, or its streamed clip (StepClip.kt); cook-video: arranged by CookLayout.kt.
+                val layout = CookLayout.debug ?: CookLayout.A
+                CookStepLayout(layout, stepAspect(recipe.id, view), Modifier.weight(1f),
+                    picture = { StepPicture(recipe.id, view, it) },
+                    text = { m, small -> Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = m.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite }) },
+                    clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) },
+                    buttons = {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }) { Text("Repeat") }
+                            ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, Modifier.weight(1f)) {
+                                Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
+                            }
+                        }
+                    })
             }
         }
+    }
+}
+
+/**
+ * The step's own timer, big (its time left, or "Time's up"), else "About ..." for a step with seconds, else nothing.
+ * [slim]: the timer as one row, its time and its word side by side (CookLayout D and E under a stacked picture).
+ */
+@Composable
+private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Boolean = false) {
+    if (step.timer && mine != null && slim) {
+        val left = CookTimers.leftMs(mine, now)
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(CookPace.clock(left), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
+                color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.size(12.dp))
+            Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    } else if (step.timer && mine != null) {
+        val left = CookTimers.leftMs(mine, now)
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(CookPace.clock(left), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
+                color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
+            Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    } else if (step.seconds > 0) {
+        Text("About ${CookPace.words(step.seconds * 1000L)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

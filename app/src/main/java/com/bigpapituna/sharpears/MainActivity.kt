@@ -818,6 +818,8 @@ class MainActivity : ComponentActivity() {
             midiScript = intent.getStringExtra("midi")?.takeIf { routes },
         )
         com.bigpapituna.sharpears.ui.playground.FxSlow.factor = if (routes) intent.getFloatExtra("fxSlow", 1f).coerceIn(1f, 20f) else 1f
+        // cook-video layout test: --es cooklayout a|b|c|d|e picks the cook session's step arrangement (ui/cooking/CookLayout.kt).
+        com.bigpapituna.sharpears.ui.cooking.CookLayout.debug = if (routes && BuildConfig.DEBUG) com.bigpapituna.sharpears.ui.cooking.CookLayout.parse(intent.getStringExtra("cooklayout")) else null
         val seekMs = intent.getLongExtra("seek", 0L).toDouble()
         val dump = routes && intent.getBooleanExtra("dump", false)
         val route = intent.getStringExtra("screen")?.takeIf { routes }

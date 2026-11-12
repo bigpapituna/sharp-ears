@@ -103,7 +103,7 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
     // 2.20.3 (Roy: the clip was cut off): the picture keeps its own shape, 16:9 for a clip and 4:3 for a photo, fitted whole
     // into the space and centred, instead of covering a wide, short box and losing its top and bottom.
     Box(modifier, contentAlignment = Alignment.Center) {
-        BoxWithConstraints(Modifier.aspectRatio(if (url != null) 16f / 9f else 4f / 3f).clip(RoundedCornerShape(14.dp))) {
+        BoxWithConstraints(Modifier.aspectRatio(stepAspect(recipeId, index)).clip(RoundedCornerShape(14.dp))) {
             if (player != null) {
                 val w = maxOf(maxWidth, maxHeight * 16 / 9)
                 AndroidView({ TextureView(it).also(player::setVideoTextureView) }, Modifier.requiredSize(w, w * 9 / 16))
@@ -121,6 +121,10 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
     // The next step's photo is fetched while this one shows, so Next never waits on it.
     LaunchedEffect(recipeId, index) { stepPhoto(recipeId, index + 1)?.path?.let { MediaHost.file(it) } }
 }
+
+/** The shape StepPicture draws step [index] in (width / height): 16:9 for a step with a clip, 4:3 for a photo. */
+internal fun stepAspect(recipeId: String, index: Int): Float =
+    if (Recipes.clipUrl(BuildConfig.MEDIA_BASE_URL, recipeId, index) != null) 16f / 9f else 4f / 3f
 
 /** 2.21: a step's photo, a drawable in the APK ([res]) or a file on the media host ([path]). */
 internal class StepPhoto(val res: Int = 0, val path: String? = null)
