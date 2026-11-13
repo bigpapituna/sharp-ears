@@ -3136,3 +3136,7 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   copies step lines only); until then those lines are shown, not said, with Liam on.
 - Tests: CookingVoiceTest, VoicePolicyTest (the coach-only rule), CookPaceTest (the 43 times); 2,259 JVM tests, 0 failed (2 skipped).
   Not walked on an emulator or a phone; not pushed.
+
+## 2.27.3 Liam voices every cooking line (2026-11-13, branch `cook-video`, versionCode 61)
+- The 1,775 lines 2.27.2 left silent are recorded (scripts/liam_cooking_gap.sh, D:\tts-voices\liam\cooking_gap, about 3.5 h on the 5080) and copied into app/src/afterdark/assets/coach/male_us/course/ (33 MB).
+- cooking_gap.py now reports 3,410 cooking lines, 3,410 voiced, 0 missing; scripts/liam_cooking_gap.json is empty. CookingVoiceTest passes; 2,259 tests, 0 failed. Debug APK 292 MB.
