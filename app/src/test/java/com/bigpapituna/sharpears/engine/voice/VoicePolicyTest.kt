@@ -42,6 +42,7 @@ class VoicePolicyTest {
         override fun narration(key: String) = narrated[key]
         override fun recording(key: String) = if (key in recorded) "voice/$key.ogg" else null
         override var modelReady = false
+        override var narratedOnly = false
         val deaf = ArrayList<String>()
         override fun lineStarts(owner: Any, lengthMs: Long?) { deaf += "start ${(owner as Utterance).text}" }
         override fun lineLength(owner: Any, lengthMs: Long) { deaf += "length ${(owner as Utterance).text} $lengthMs" }
@@ -65,6 +66,25 @@ class VoicePolicyTest {
         assertEquals(listOf("clip:Clean.", "system:Something nobody recorded."), order)
         system.finish()
         assertFalse(policy.speaking); assertFalse(world.speakingNow)
+    }
+
+    /** 2.27.2 (Roy: "make sure that Liam's voice is the only one playing"): in the kitchen with the coach on, only his lines are said. */
+    @Test fun aCookingLessonWithTheCoachOnSaysOnlyHisLines() {
+        world.narratedOnly = true; world.modelReady = true
+        world.narrated[SpokenCatalog.key("Dice the onion.")] = "coach/male_us/course/onion.ogg"
+        record("Time's up on step 3.")
+        policy.speak("Dice the onion."); policy.speak("Time's up on step 3."); policy.speak("About 7 minutes left on the timer.")
+        clip.finish()
+        assertEquals("no pup recording, no model, no phone voice", listOf("clip:Dice the onion."), order)
+        assertFalse(policy.speaking); assertFalse(world.speakingNow)
+        policy.speak("Something nobody recorded.", interrupt = true)
+        assertTrue(order.size == 1 && !policy.speaking)
+        // A kid, or anywhere else (narratedOnly false): as before.
+        world.kid = true; policy.speak("Time's up on step 3.")
+        assertEquals("clip:Time's up on step 3.", order.last())
+        clip.finish(); world.kid = false; world.narratedOnly = false
+        policy.speak("About 7 minutes left on the timer.")
+        assertEquals("model:About 7 minutes left on the timer.", order.last())
     }
 
     @Test fun anInterruptCutsOffWhatIsSaidAndWhatWaits() {

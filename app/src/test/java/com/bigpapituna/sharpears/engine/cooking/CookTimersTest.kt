@@ -26,7 +26,7 @@ class CookTimersTest {
         t = CookTimers.said(t, first)
         assertEquals("said once", emptyList<KitchenTimer>(), CookTimers.due(t, 500_000))
         assertEquals(listOf(6), CookTimers.due(t, 700_000).map { it.step })
-        assertEquals("Time's up: the onion.", CookTimers.line(t[0]))
+        assertEquals("2.27.2: by the step, a fixed set Liam records", "Time's up on step 5.", CookTimers.line(t[0]))
         assertEquals("Time's up on step 8.", CookTimers.line(KitchenTimer(7, null, 0)))
         assertEquals("Onion", CookTimers.label(t[0]))
         // Cleared from the bar only once it has ended; the running one stays.
@@ -70,7 +70,7 @@ class CookTimersTest {
         var t = CookTimers.start(emptyList(), 4, 180, "steaks", now = 0)
         t = CookTimers.start(t, 5, 180, "steaks", now = 1_000)
         assertEquals(listOf("Steaks", "Steaks, step 6"), t.map(CookTimers::label))
-        assertEquals("Time's up: the steaks, step 6.", CookTimers.line(t[1]))
+        assertEquals("Time's up on step 6.", CookTimers.line(t[1]))
         // Once the first is off the bar, the name is free again.
         t = CookTimers.start(CookTimers.clear(t, 4, 200_000).filter { it.step != 5 }, 6, 60, "steaks", now = 200_000)
         assertEquals("Steaks", CookTimers.label(t.last()))

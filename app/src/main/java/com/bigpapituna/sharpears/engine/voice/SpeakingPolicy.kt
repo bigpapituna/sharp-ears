@@ -62,6 +62,7 @@ object RecordingChoice {
  * - one line at a time, in order, whichever speaker says it (the natural voice and the phone's voice no longer overlap);
  * - the recording to use ([RecordingChoice]: the coach's narration for a grown-up, the recording, the model, the phone);
  * - the pup-only rule ([sayInPupVoice]: a kid hears the pup or reads, never the phone's voice);
+ * - the coach-only rule (2.27.2, [World.narratedOnly]: in the kitchen a grown-up with the coach on hears him or reads);
  * - [speaking] and [holdsMic] for screens that wait for the voice.
  * Everything on one thread (the main one on Android).
  */
@@ -97,6 +98,11 @@ class SpeakingPolicy(
         fun recording(key: String): String?
         /** The Kokoro model is installed and did not fail to load. */
         val modelReady: Boolean
+        /**
+         * 2.27.2 (Roy: "make sure that Liam's voice is the only one playing"): a cooking lesson is open and the coach narrates for
+         * this grown-up: a line with no narration of his is shown, never said in the pup's voice, the model's or the phone's.
+         */
+        val narratedOnly: Boolean get() = false
         /** The Stage's line window: deaf from now until [lineEnds] (audio/Stage.lineStarts). */
         fun lineStarts(owner: Any, lengthMs: Long?)
         fun lineLength(owner: Any, lengthMs: Long)
@@ -214,6 +220,7 @@ class SpeakingPolicy(
 
     private fun enqueue(text: String, overMic: Boolean, askedAt: Long = clock()) {
         val (source, asset) = choose(text)
+        if (source != Source.NARRATION && world.natural && !world.kid && world.narratedOnly) { log("voice: shown, not said (no coach narration): $text"); return }
         toSay.addLast(Utterance(nextId++, text, source, asset, world.speed, overMic, askedAt))
         world.changed(true)
     }

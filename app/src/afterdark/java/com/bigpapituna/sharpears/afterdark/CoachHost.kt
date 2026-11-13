@@ -285,6 +285,13 @@ internal object CoachHost {
     }
 
     /**
+     * 2.27.2: the coach narrates the kitchen for the profile open now: [narration]'s checks, and his voice has the cooking lesson's
+     * own line recorded (Liam's; a voice whose pack holds piano's only, or is not downloaded yet, leaves it to the normal voice).
+     */
+    fun narratesCooking(): Boolean =
+        narration(com.bigpapituna.sharpears.engine.SpokenCatalog.key(com.bigpapituna.sharpears.engine.cooking.COOK_ALONG)) != null
+
+    /**
      * 2.20: [voice] can talk on this phone: its pack is downloaded (VoicePacks), or the APK has its course folder and bank
      * (Liam's); else it says nothing (the normal voice narrates) and the picker offers the download. The APK's answer is read once per voice.
      */

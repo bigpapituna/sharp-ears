@@ -39,6 +39,9 @@ object Extras {
     /** A spoken line's own narration (an asset path) for the profile open: none here. */
     fun narration(key: String): String? = null
 
+    /** 2.27.2: the extra narrates the kitchen for the profile open: never here. */
+    fun narratesCooking(): Boolean = false
+
     /** A step, a try or a run began. */
     fun stepBegan() {}
 

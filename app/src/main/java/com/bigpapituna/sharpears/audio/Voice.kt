@@ -40,6 +40,11 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     /** 2.18: the profile's own isKid or bigKid (MainActivity; never the skin's): a kid never hears the coach's narration. */
     @Volatile var kid: () -> Boolean = { false }
     val enabled get() = com.bigpapituna.sharpears.engine.family.PlainLook.voiceOn(plain(), prefs.voice, prefs.plainVoice)
+    /**
+     * 2.27.2: a cooking lesson is open (LessonScreen sets it): with the coach narrating the kitchen for a grown-up (Extras.narratesCooking), a line
+     * he has not recorded is shown, never said in another voice (SpeakingPolicy.World.narratedOnly).
+     */
+    @Volatile var narratedOnly = false
 
     /**
      * How fast lines made on the phone are spoken: 1 for grown-ups, 0.85 for kids (KIDS-PLAN 3.8, "big and slow";
@@ -82,6 +87,7 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
         override fun narration(key: String) = com.bigpapituna.sharpears.extras.Extras.narration(key)
         override fun recording(key: String) = "voice/$key.ogg".takeIf { "$key.ogg" in recorded }
         override val modelReady get() = model.usable
+        override val narratedOnly get() = this@Voice.narratedOnly && com.bigpapituna.sharpears.extras.Extras.narratesCooking()
         override fun lineStarts(owner: Any, lengthMs: Long?) = Stage.lineStarts(owner, lengthMs)
         override fun lineLength(owner: Any, lengthMs: Long) = Stage.lineLength(owner, lengthMs)
         override fun lineEnds(owner: Any, tailMs: Long) = Stage.lineEnds(owner, tailMs)

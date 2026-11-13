@@ -70,10 +70,20 @@ class CookPaceTest {
         assertEquals("About 3 minutes left on the timer.", CookPace.howLong(timed, 2, onion, 0))
         assertEquals("About 30 seconds left on the timer.", CookPace.howLong(timed, 2, onion, 150_000))
         assertEquals("The timer is up.", CookPace.howLong(timed, 2, onion, 181_000))
-        assertEquals("This step takes about 45 seconds.", CookPace.howLong(CookStep("t", 45), 3, onion, 10_000))
-        assertEquals("an untimed step while the onion's runs", "The onion has about 2 minutes left.", CookPace.howLong(CookStep("t"), 3, onion, 60_000))
+        assertEquals("This step takes about 50 seconds.", CookPace.howLong(CookStep("t", 45), 3, onion, 10_000))
+        assertEquals("an untimed step while the onion's runs", "Another timer is up in about 2 minutes.", CookPace.howLong(CookStep("t"), 3, onion, 60_000))
         assertEquals("Take as long as you need.", CookPace.howLong(CookStep("t"), 3, onion, 181_000))
         assertEquals("Take as long as you need.", CookPace.howLong(CookStep("t"), 0, emptyList(), 10_000))
         assertEquals("4:05", CookPace.clock(245_000)); assertEquals("0:01", CookPace.clock(1))
+    }
+
+    /** 2.27.2: the times the voice says are a fixed set (Liam records each one), the nearest of them to the time. */
+    @Test fun spokenTimesAreAFixedSet() {
+        assertEquals("10 seconds", CookPace.words(1)); assertEquals("50 seconds", CookPace.words(45_000)); assertEquals("1 minute", CookPace.words(51_000))
+        assertEquals("1 minute", CookPace.words(89_000)); assertEquals("2 minutes", CookPace.words(91_000)); assertEquals("20 minutes", CookPace.words(1_200_000))
+        assertEquals("25 minutes", CookPace.words(1_500_000)); assertEquals("55 minutes", CookPace.words(3_400_000)); assertEquals("1 hour", CookPace.words(3_600_000))
+        assertEquals("an hour and a half", CookPace.words(5_400_000)); assertEquals("4 hours", CookPace.words(14_400_000))
+        assertEquals("2 and a half hours", CookPace.words(9_000_000)); assertEquals("6 hours", CookPace.words(86_400_000))
+        assertEquals(43, (1..7 * 3600).map { CookPace.words(it * 1000L) }.distinct().size)
     }
 }

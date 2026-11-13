@@ -47,6 +47,8 @@ object Extras {
         "2.26.1" to listOf("Cooking steps use the whole screen on a folded-open phone or a tablet, with a bigger video."),
         // 2.27.0: "What should I eat?" on Tonight (engine/cooking/Picker.kt, ui/cooking/WhatToEat.kt).
         "2.27.0" to listOf("Not sure what to cook? Tap What should I eat? in the kitchen, answer a few quick questions and get three ideas."),
+        // 2.27.2: a cooking lesson says only Liam's recorded lines (SpeakingPolicy.World.narratedOnly), the rest is shown.
+        "2.27.2" to listOf("With the coach on, only Liam talks you through a recipe. A line he has not recorded yet stays on the screen."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */
@@ -74,6 +76,9 @@ object Extras {
      * the voice's worker thread.
      */
     fun narration(key: String): String? = CoachHost.narration(key)
+
+    /** 2.27.2: the coach narrates the kitchen for the profile open now (Liam, not hushed): a cooking lesson then says only his lines. */
+    fun narratesCooking(): Boolean = CoachHost.narratesCooking()
 
     /** A step, a try or a run began (a wrong key and a hint may have their line again). */
     fun stepBegan() = CoachHost.stepBegan()

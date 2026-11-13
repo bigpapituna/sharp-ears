@@ -3113,3 +3113,26 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Tests: PickerTest (answers combine, a dead choice hidden, protein on real lists, every path through the bundled dishes ends on a
   dish; with SHARP_EARS_MEDIA the staged library too: 225 paths, none empty). No coach lines.
 - Emulator Fold_API37 on 5556 (real media host): phone, Fold and a landscape tablet check; D:\ai\sharp-ears-picker-test.
+
+## 2.27.2 Only Liam in the kitchen (2026-11-13, branch `cook-video`, versionCode 60)
+- Roy: "make sure that Liam's voice is the only one playing. I don't want the robotic voice." LessonScreen sets
+  `Voice.narratedOnly` while a `cook-` lesson is open; `SpeakingPolicy.enqueue` then drops (logs "voice: shown, not said (no
+  coach narration)") any line whose source is not NARRATION when `World.narratedOnly` (that flag and
+  `Extras.narratesCooking()`: CoachHost.narration finds the coach's recording of COOK_ALONG, so a grown-up, a voice chosen with
+  the kitchen recorded (Liam; the other packs hold piano's only), the Plain look off, not hushed by Only with headphones),
+  Natural voice on and not a kid. No pup recording, no Kokoro, no phone voice. Kids, other subjects, other voices, Natural
+  voice off: as before. An interrupting line that is dropped still cuts off what was playing.
+- Finite lines: `CookPace.words` is a fixed set of 43 times (10 to 50 seconds by tens, 1 to 20 minutes, 25 to 55 by fives,
+  1 to 6 hours by halves; the screen's "About ..." uses it too); `howLong` says "Another timer is up in about X." (not the
+  food's name); `CookTimers.line` is "Time's up on step N." (the bar keeps the name). engine/cooking/CookLines.kt lists every
+  line: `fixed()` (lesson lines, PaceBag, finishes, 131 how-long lines, the timer lines for steps 1 to 20) and `of(recipe)`
+  (what you need as scenes, each step's text, chat, ask, timer line). Not voiced on purpose: the reward sheet's lines.
+- Gap: scripts/cooking_gap.py (from CookingVoiceTest.exportTheLines with COOK_LINES_OUT and COOK_RECIPES) wrote
+  scripts/liam_cooking_gap.json, 1,775 rows (129 how long, 20 timer, 1,031 library chat, 265 library ask, 234 what you
+  need (library 210, Trending W45 24), 96 Trending W45 steps), and appended them to coach_cooking.json. Render with
+  `bash scripts/liam_cooking_gap.sh` (GPU, D:\tts-voices\liam\cooking_gap), copy its app_opus/*.ogg into male_us/course, re-run
+  the export and cooking_gap.py. CookingVoiceTest fails on a cooking line with no recording that is not in the gap list.
+- Open: new library batches and Trending weeks need their chat, ask and what-you-need lines rendered too (stage_library.py
+  copies step lines only); until then those lines are shown, not said, with Liam on.
+- Tests: CookingVoiceTest, VoicePolicyTest (the coach-only rule), CookPaceTest (the 43 times); 2,259 JVM tests, 0 failed (2 skipped).
+  Not walked on an emulator or a phone; not pushed.

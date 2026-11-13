@@ -100,6 +100,7 @@ object CookPace {
      * "how long" on step [index] ([step]): its own timer's time left, else the step's expected time, else the timer ending soonest
      * (the onion's minutes left). 2.22.1 (review R-10): from the [timers] themselves at [now], so a timer tapped open
      * and an untimed step while another timer runs both answer right (it went by the step being cooked's own clock).
+     * 2.27.2: a fixed set of sentences ([words]'s times, "another timer", not the food's name), so Liam records every one (CookLines).
      */
     fun howLong(step: CookStep, index: Int, timers: List<KitchenTimer>, now: Long): String {
         val own = timers.firstOrNull { it.step == index }
@@ -107,17 +108,23 @@ object CookPace {
         return when {
             own != null -> CookTimers.leftMs(own, now).let { left -> if (left == 0L) "The timer is up." else "About ${words(left)} left on the timer." }
             step.seconds > 0 -> "This step takes about ${words(step.seconds * 1000L)}."
-            soonest != null -> "${soonest.name?.let { "The $it has" } ?: "Step ${soonest.step + 1}'s timer has"} about ${words(CookTimers.leftMs(soonest, now))} left."
+            soonest != null -> "Another timer is up in about ${words(CookTimers.leftMs(soonest, now))}."
             else -> "Take as long as you need."
         }
     }
 
-    /** A time as the voice says it: "40 seconds", "1 minute", "3 minutes" (rounded up to the half minute past 90 s). */
+    /**
+     * A time as the voice says it. 2.27.2: from a fixed set, so every line with a time in it can be recorded (CookLines): up to
+     * the next ten seconds to "50 seconds", then the nearest minute to "20 minutes", the nearest 5 to "55 minutes", the nearest
+     * half hour from "1 hour" to "6 hours".
+     */
     fun words(ms: Long): String {
         val s = ((ms + 999) / 1000).coerceAtLeast(1)
-        if (s < 90) return if (s == 1L) "1 second" else "$s seconds"
-        val m = (s + 29) / 60
-        return if (m == 1L) "1 minute" else "$m minutes"
+        if (s <= 50) return "${(s + 9) / 10 * 10} seconds"
+        val m = ((s + 29) / 60).let { if (it in 21L..57L) (it + 2) / 5 * 5 else it }
+        if (m < 58) return if (m == 1L) "1 minute" else "$m minutes"
+        val halves = ((m + 15) / 30).coerceAtMost(12)
+        return when { halves == 2L -> "1 hour"; halves == 3L -> "an hour and a half"; halves % 2 == 0L -> "${halves / 2} hours"; else -> "${halves / 2} and a half hours" }
     }
 
     /** The timer as shown: "4:05". */

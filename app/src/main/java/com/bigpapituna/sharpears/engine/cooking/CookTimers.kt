@@ -35,8 +35,11 @@ object CookTimers {
 
     fun leftMs(t: KitchenTimer, now: Long): Long = (t.endsAt - now).coerceAtLeast(0)
 
-    /** The spoken line: "Time's up: the onion." with the step's short name, else "Time's up on step 5." */
-    fun line(t: KitchenTimer): String = t.name?.let { "${CookPace.TIMER_UP.removeSuffix(".")}: the $it." } ?: "${CookPace.TIMER_UP.removeSuffix(".")} on step ${t.step + 1}."
+    /**
+     * The spoken line: "Time's up on step 5." 2.27.2: by the step's number, not its food ("Time's up: the onion."), so the lines
+     * are a fixed set Liam records once for every recipe (CookLines); the bar still shows the name ([label]).
+     */
+    fun line(t: KitchenTimer): String = "${CookPace.TIMER_UP.removeSuffix(".")} on step ${t.step + 1}."
 
     /** The bar's label: "Onion", else "Step 5". */
     fun label(t: KitchenTimer): String = t.name?.replaceFirstChar(Char::uppercase) ?: "Step ${t.step + 1}"

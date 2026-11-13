@@ -287,6 +287,13 @@ fun LessonScreen(
         com.bigpapituna.sharpears.extras.Extras.hold(coachHeld || FirstRun.holdsExtra(firstLesson, 0))
         onDispose { com.bigpapituna.sharpears.extras.Extras.hold(false) }
     }
+    // 2.27.2 (Roy: "make sure that Liam's voice is the only one playing"): a dish says only the coach's recorded lines when he is
+    // on (audio/Voice.narratedOnly), the rest is shown. Every other lesson, and a kid, as before.
+    val cooking = com.bigpapituna.sharpears.engine.cooking.recipeIdOf(lesson.id) != null
+    DisposableEffect(cooking) {
+        voice.narratedOnly = cooking
+        onDispose { voice.narratedOnly = false }
+    }
     // Read each exercise step out as it opens. After an automatic advance the feedback line is already queued, so no interrupt.
     LaunchedEffect(index) {
         Log.d(TAG, "lesson ${lesson.id} step ${index + 1}/${lesson.steps.size} ${step.kind}" +
