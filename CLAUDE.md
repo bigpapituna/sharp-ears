@@ -3168,3 +3168,8 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   PopPrivateTest fails (no secrets.properties). Afterdark (`-Psharpears.afterdark=true`): CookingVoiceTest (537 cooking lines
   without Liam: 90 bag, 447 bundled talk) and CoachRulesTest's "Liam narrates every grown-up line" (the 90 bag lines) fail until
   the export, scripts/cooking_gap.py and a render; until then those lines are shown, not said, with Liam on (2.27.2).
+
+## 2.28.0 Liam varies what he says while you cook (2026-11-15, branch `cook-video`, versionCode 62)
+- cook-talk (64939690): each step's tips and readiness questions rotate through its talk file (2 more tips, 1 more question per step; bundled in assets/cooking/talk/, library recipes' talk.json staged beside recipe.json), and the pace bags hold 15 lines, not 6. The rotation is kept per profile, so a step said in an earlier cook gets a different tip next time.
+- The 2,972 new lines are recorded (scripts/liam_cooking_gap.sh, about 4.5 h on the 5080) and copied into app/src/afterdark/assets/coach/male_us/course/. cooking_gap.py: 6,382 cooking lines, 6,382 voiced, 0 missing.
+- Tests: 2,269 JVM tests, 0 failed (2 skipped). Debug APK 334 MB. Not walked on an emulator or a phone; not pushed.
