@@ -68,6 +68,8 @@ import com.bigpapituna.sharpears.engine.cooking.KitchenTimer
 import com.bigpapituna.sharpears.engine.cooking.Pace
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.Servings
+import com.bigpapituna.sharpears.engine.cooking.TalkTurns
+import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.engine.playground.Game
 import com.bigpapituna.sharpears.engine.praise.PaceBag
 import com.bigpapituna.sharpears.ui.ChunkyButton
@@ -99,6 +101,9 @@ internal const val PREP_MIN = 3
  * line as the first step opens, each step's chat after its text, and a question on whether the step is ready (its ask, else
  * CHAT_ASK) after CookPace.askAfter of quiet or as its timer ends, in place of the check-in: "yes" moves on (CHAT_YES, no
  * pace line), "not yet" waits (CHAT_NOT_YET) and asks again CookPace.REASK later, up to MAX_ASKS times a step.
+ * cook-talk: a step's chat and ask are the first of its tips and questions; its recipe's talk file (engine/cooking/Talk.kt)
+ * adds more, and they take turns (TalkTurns, kept per profile): each opening says the next tip not yet heard this cook, none
+ * once all have been; each question is the next of the step's, and the bag's only when the step has none.
  */
 @Composable
 fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
@@ -127,6 +132,11 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val talk = remember { kitchen.talk }
     var asking by rememberSaveable { mutableStateOf(false) }     // CHATTY: a question waits for yes / not yet
     var asks by rememberSaveable { mutableIntStateOf(0) }        // questions asked on this step
+    // cook-talk: the recipe's talk file (engine/cooking/Talk.kt; none or a bad one: the steps' own lines), whose turn it is
+    // (kept per profile beside the praise bags) and the tips and questions this cook has heard (saved state like the rest).
+    val talkLines = remember(recipe.id) { Talks.of(recipe) { Log.d(TAG, "cook: $it") } }
+    val turns = remember(deps.prefs.profileId) { TalkTurns(deps.prefs.praiseStore) }
+    val heard = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<String>() }
 
     fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
 
@@ -137,8 +147,10 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
     fun ask(why: String) {
         asking = true; asks++
-        val line = steps[at].ask.ifBlank { PaceBag.CHAT_ASK.next() }
-        Log.d(TAG, "cook: step ${at + 1} asks ($why, ${asks}/${CookPace.MAX_ASKS}): \"$line\"")
+        // cook-talk: the step's questions take turns (its ask, then its talk file's); a step with none asks from the bag.
+        val own = turns.ask(recipe, at, talkLines, heard)?.also { heard += it }
+        val line = own ?: PaceBag.CHAT_ASK.next()
+        Log.d(TAG, "cook: step ${at + 1} asks ($why, ${asks}/${CookPace.MAX_ASKS}${if (own != null) ", ${talkLines.asks(recipe, at).indexOf(own) + 1} of ${talkLines.asks(recipe, at).size}" else ", bag"}): \"$line\"")
         say(line)
     }
     fun next(by: String, react: Boolean = talk != CookTalk.QUIET) {
@@ -217,7 +229,12 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""})")
         if (talk == CookTalk.CHATTY && at == 0) say(PaceBag.CHAT_START.next())
         say(step.text)
-        if (talk == CookTalk.CHATTY && step.chat.isNotBlank()) say(step.chat)
+        // cook-talk: the step's next tip in turn (its chat, then its talk file's), never one this cook has heard; none once all are.
+        if (talk == CookTalk.CHATTY) turns.tip(recipe, at, talkLines, heard)?.let { tip ->
+            heard += tip
+            Log.d(TAG, "cook: step ${at + 1} tip ${talkLines.tips(recipe, at).indexOf(tip) + 1} of ${talkLines.tips(recipe, at).size}")
+            say(tip)
+        }
     }
     // The clock: every timer's end (on the steps and at the finish) and the step's check-in.
     LaunchedEffect(Unit) {

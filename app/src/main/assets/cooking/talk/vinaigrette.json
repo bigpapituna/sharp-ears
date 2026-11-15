@@ -1,0 +1,43 @@
+{
+ "steps": {
+  "1": {
+   "chat": [
+    "Mustard holds the vinegar and oil together, like glue. Mix it in before the oil goes in.",
+    "A small amount is enough. It adds a gentle tang, not heat."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stir until you cannot feel any grains on the whisk. It takes less than a minute.",
+    "Rub a drop between your fingers. If it feels gritty, it needs a little longer."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Set a damp cloth under the bowl so it does not slide while you whisk with one hand and pour with the other.",
+    "Begin with just a few drops. Once it thickens, you can pour a little faster."
+   ],
+   "ask": [
+    "Does the dressing look creamy and pale rather than separated?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Use the same kind of leaf you will serve. Different leaves carry the dressing differently.",
+    "Tap off the extra dressing before tasting. A thin coat is all you need."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Change one thing at a time and taste after each. It is easy to overdo a fix.",
+    "If it is too sour, oil softens it. If it is dull, salt wakes it up."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use a small jar with a tight lid. Leave a little space so the dressing has room to move.",
+    "Shake hard for a few seconds. The dressing becomes pale and creamy."
+   ]
+  }
+ }
+}

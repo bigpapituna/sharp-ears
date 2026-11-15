@@ -1,0 +1,112 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Take your time. Small, steady cuts mean the onion melts into the sauce and nobody finds a chunk.",
+    "Cut the onion in half through the root first. A flat side on the board keeps the knife steady."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Peel it, then cut it into thin sticks before dicing. Even pieces soften at the same pace.",
+    "If a piece is much bigger than the onion, trim it down. Large chunks stay firm while the rest melts."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Medium heat is plenty. A pot that is too hot will brown the onion before it softens.",
+    "Tilt the pot a little and the oil spreads thin across the base, ready for the vegetables."
+   ],
+   "ask": [
+    "Does the oil move easily when you tilt the pot?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Keep the heat gentle. If the pieces start to brown, turn it down so they stay sweet.",
+    "The kitchen should smell sweet and mellow, not sharp. That tells you the onion is cooking properly."
+   ],
+   "ask": [
+    "Can you squash a piece of onion easily with the spoon?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Garlic needs very little time. The moment it smells fragrant, it has had enough.",
+    "If it starts to colour, it turns bitter. Pale and fragrant is exactly what you want."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Press the meat into the pot first, then break it up. Big clumps cook slowly on the inside.",
+    "Spread the meat out across the base. Piled thick it steams, but a thin layer sizzles and browns."
+   ],
+   "ask": [
+    "Is the meat turning from red to grey as you stir?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Listen for the sound. A lively sizzle means browning, while a quiet bubble means it is stewing in its own juices.",
+    "Break any lumps down small with the spoon. Fine crumbs brown better and make a smoother sauce."
+   ],
+   "ask": [
+    "Do you see any raw pink left in the meat?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Spread the paste across the bottom of the pot, so more of it touches the hot metal.",
+    "Stir often here. Paste catches easily, so keep it moving and the colour deepens without burning."
+   ],
+   "ask": [
+    "Does the paste smell rich and sweet rather than raw?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Pour slowly and scrape in long strokes along the bottom. Anything stuck there is flavour you want in the sauce.",
+    "Break up any big tomato pieces against the side of the pot. The sauce will be smoother for it."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Peek under the lid now and then. If it is bubbling hard, turn the heat lower so it does not catch.",
+    "The sauce will darken and thicken as it goes. A wooden spoon dragged across the bottom should leave a clear trail."
+   ],
+   "ask": [
+    "Is it only a bubble or two at a time?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Wait for big bubbles that keep coming even when you stir. A few small ones at the edge are not enough.",
+    "Cover the pot while it heats and it boils faster. Just keep an eye on it so it does not spill."
+   ],
+   "ask": [
+    "Is the salted water churning hard, ready for the pasta?"
+   ]
+  },
+  "12": {
+   "chat": [
+    "Fish out one strand and bite it. It should feel firm and springy, with no hard white centre.",
+    "Give the pasta a stir in the first minute, then now and then, so the strands do not stick."
+   ],
+   "ask": [
+    "Is there still a little firmness in the middle of a strand?"
+   ]
+  },
+  "13": {
+   "chat": [
+    "Keep a splash of the cooking water if the sauce looks tight. The starch loosens it and helps it cling.",
+    "Use tongs or two forks and lift the pasta through the sauce, so every strand gets coated."
+   ]
+  },
+  "14": {
+   "chat": [
+    "Add the cheese while everything is still hot. It softens into the sauce and tastes much richer.",
+    "A fine grater gives a fluffy snow that melts on contact. Coarse shreds can stay stringy."
+   ]
+  }
+ }
+}

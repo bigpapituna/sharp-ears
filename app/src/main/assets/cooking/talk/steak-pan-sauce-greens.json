@@ -1,0 +1,88 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Take them out of the fridge before you start anything else, so this wait covers your prep.",
+    "Leave them on a plate, uncovered. The surface dries a little, and that helps the crust."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use plenty of paper towels and press, do not rub. Replace the towel when it gets damp.",
+    "Season from a little height so the salt lands evenly, including on the edges."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Tilt the pan and watch the oil flow. It should run thin and quick, like water.",
+    "If you see a wisp of smoke, take the pan off the heat for a moment."
+   ],
+   "ask": [
+    "Is the oil rippling, ready for the steaks?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Listen to the sound. A loud, steady sizzle means the pan is hot enough and the crust is forming.",
+    "Keep the steaks apart, with space between them. Crowded steaks steam rather than brown."
+   ],
+   "ask": [
+    "Is the sizzle steady and loud as you hold off from moving them?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Lift an edge with tongs to peek. A deep brown crust means the first side worked well.",
+    "Press the middle with a fingertip. For medium rare it should spring back gently."
+   ],
+   "ask": [
+    "Does the first side look deep golden brown when you lift an edge?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Tilt the pan carefully away from you and pour the fat into a heatproof bowl.",
+    "Keep every brown bit in the pan. The bits are what you want."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Stir as it sizzles. The onion picks up flavour from the brown bits and softens fast.",
+    "If it starts to darken too quickly, lower the heat slightly."
+   ],
+   "ask": [
+    "Is the onion soft and see-through?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Pour in carefully and stand back a little. The wine will bubble up and steam.",
+    "Look for a syrupy sauce as it reduces. The bubbles slow down and get glossier."
+   ],
+   "ask": [
+    "Has the wine bubbled down to roughly half what you poured?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Cut the butter into cubes first so it melts quickly in the residual heat.",
+    "Swirl the pan in circles. The sauce goes from thin and watery to silky."
+   ]
+  },
+  "12": {
+   "chat": [
+    "Keep the heat low so the garlic turns golden slowly, not suddenly.",
+    "Stir all the time. Garlic should smell sweet, and when it smells sharp, it is going too far."
+   ]
+  },
+  "13": {
+   "chat": [
+    "Toss with tongs so every leaf gets coated in the garlic butter.",
+    "The leaves shrink fast. Take the pan off the heat when most have wilted and a few are still bright."
+   ],
+   "ask": [
+    "Are the leaves coated in butter, and still vivid green?"
+   ]
+  }
+ }
+}

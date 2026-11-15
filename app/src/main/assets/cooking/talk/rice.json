@@ -1,0 +1,49 @@
+{
+ "steps": {
+  "1": {
+   "chat": [
+    "Use your fingers to swirl the grains. The water turns cloudy first, then thins out as the starch washes off.",
+    "Pour the cloudy water away through a sieve and refill. Three or four rinses is usually plenty."
+   ],
+   "ask": [
+    "Can you see the grains clearly through the water?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Measure the water with the same cup as the rice. Matching cups keeps the ratio exact.",
+    "A pot with a snug lid works best. Gaps let steam escape and the rice cooks unevenly."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Keep the lid off until the water bubbles, so you can watch it. Rolling bubbles tell you it is time for the lid.",
+    "Stay close. A pot of rice can bubble over quickly once it boils."
+   ],
+   "ask": [
+    "Are bubbles breaking across the whole surface of the water?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "The lid traps steam, which is what cooks the grains. Keep it shut and the heat stays even.",
+    "Resist stirring. Stirring breaks the grains and makes the rice sticky."
+   ],
+   "ask": [
+    "Is the pot very quiet, with only a faint steamy hiss?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "The rice is still cooking in the trapped steam. Keep the lid shut for the whole rest.",
+    "Wipe the lid dry with a towel afterwards, so drips do not fall on the rice."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Run the fork gently through the rice in lifting strokes. Turn it over from the bottom.",
+    "Cooked rice should look dry and separate, each grain soft and distinct."
+   ]
+  }
+ }
+}

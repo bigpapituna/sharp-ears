@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Cut one flat side first so the potato sits steady on the board. It makes slicing safer.",
+    "Slices that are too thick stay hard in the middle, so aim for thin, even rounds."
+   ]
+  },
+  "2": {
+   "chat": [
+    "The pan must go under the grill later, so use one with a metal handle.",
+    "Tilt the pan so the oil coats the base. Add a piece of potato; if it sizzles, you are ready."
+   ],
+   "ask": [
+    "Does a piece of potato sizzle gently when it touches the oil?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Stir gently so the slices stay whole. They should soften without turning to mush.",
+    "The onion will turn sweet and soft along with the potato. If anything browns too quickly, lower the heat."
+   ],
+   "ask": [
+    "Do the potatoes feel soft when you press them with the spoon?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Crack each egg into a small cup first. It is easier to catch shell that way.",
+    "Whisk with a fork in a wide bowl. A wide bowl lets you work more air into the egg."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Use the large holes on the grater. Bigger shreds melt more evenly.",
+    "Stir gently so the cheese spreads through the egg and does not clump at the bottom."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pour the eggs slowly, working from one side to the other. The egg fills the gaps between the potatoes.",
+    "Use the back of a spoon to nudge the potatoes flat if they stick up. The top will cook evenly."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Look at the edge. It turns from shiny to matt and pulls slightly from the pan when it is set.",
+    "Do not stir now. Leave the egg alone so it sets into a solid base."
+   ],
+   "ask": [
+    "Does the edge look matt, with the middle still wobbling slightly?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Check after the first two minutes. Grills vary a lot, and the top can colour fast.",
+    "Put the pan on a heatproof surface when it comes out, and leave the oven glove on the handle as a reminder."
+   ],
+   "ask": [
+    "Is the top golden, with a slight puff in the middle?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Slide a spatula around the edge to loosen it. A gentle wiggle shows if it has set.",
+    "Cutting too early makes the middle spill. Resting lets the heat finish the job."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Whisk in a steady circle until it looks thick and unified. Taste a drop on your finger.",
+    "If it tastes too sharp, a pinch more salt rounds it out."
+   ]
+  },
+  "12": {
+   "chat": [
+    "Put the leaves in a large bowl so you can toss without them flying out.",
+    "Use your fingertips or tongs and lift the leaves up through the dressing. Every leaf gets a thin coat."
+   ]
+  }
+ }
+}

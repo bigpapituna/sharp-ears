@@ -1,0 +1,76 @@
+{
+ "steps": {
+  "1": {
+   "chat": [
+    "Mince the garlic fine, then pinch a little salt over it and rub with the flat of the knife.",
+    "The salt works like a tiny abrasive and the garlic turns to a smooth paste."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Cut out the hard core first. It stays tough even after cooking.",
+    "A serrated knife glides through a soft tomato without squashing it."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Heat is easy to judge by the oil. Tilt the pan, and it should move easily across the base.",
+    "Medium heat is enough. The sauce should simmer, not spit."
+   ]
+  },
+  "4": {
+   "chat": [
+    "A wide pan helps the onion cook evenly. Stir now and then and the edges go golden.",
+    "If it browns too quickly, lower the heat. You want sweet and soft, not crispy."
+   ],
+   "ask": [
+    "Does the onion look soft, with golden edges?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "You will smell the spices warm up almost at once. That is your cue.",
+    "Keep stirring so the paprika does not scorch. Burnt paprika tastes bitter."
+   ],
+   "ask": [
+    "Does the pan smell warm and toasty, not sharp?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "The tomatoes will release their juice first, then thicken as it cooks off. Stir now and then.",
+    "Press any large pieces against the side of the pan. The sauce turns smoother."
+   ],
+   "ask": [
+    "Is the sauce thick, with little watery liquid left?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Use the back of a large spoon and press down firmly. Each well should reach the base of the sauce.",
+    "Space the wells so each egg has room. They should not touch."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Hold the cup close to the sauce and tip the egg in gently so the yolk stays whole.",
+    "Check each egg is sitting in its well. If one slides, nudge it back with the spoon."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Keep the heat at a gentle simmer. A hard boil would toughen the whites.",
+    "Lift the lid and look. The whites turn from clear to opaque, and the yolks should still jiggle."
+   ],
+   "ask": [
+    "Are the whites solid white, with the yolks still soft?"
+   ]
+  },
+  "12": {
+   "chat": [
+    "Set the pan on a board or trivet so the table is safe from the heat.",
+    "Tear the bread into big pieces. The edges soak up the sauce well."
+   ]
+  }
+ }
+}

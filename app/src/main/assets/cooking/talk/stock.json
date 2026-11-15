@@ -1,0 +1,70 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Choose a pot tall enough that the bones sit snug, with room for water above them.",
+    "Bones with a bit of meat and joints add extra body. They give the broth its richness."
+   ]
+  },
+  "1": {
+   "chat": [
+    "You do not need to peel the carrots for stock. A scrub is plenty, and the skin adds colour.",
+    "Leave the onion skin on if it is clean. It gives the stock a deeper colour."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Check the level once the water is in. Everything should be fully under the surface.",
+    "Use cold tap water. Hot water would shock the bones and make the stock cloudy."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Watch the surface. First you see tiny bubbles on the bottom, then they gather and rise to the top.",
+    "Keep the heat moderate. If it runs hard, turn it down before it reaches a rolling boil."
+   ],
+   "ask": [
+    "Are tiny bubbles gathering along the sides of the pot?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Use a wide, shallow spoon and skim in one slow sweep. Take only the foam and leave the stock.",
+    "Rinse the spoon in a cup of hot water between sweeps, so the foam does not go back."
+   ]
+  },
+  "6": {
+   "chat": [
+    "A gentle shimmer is all you need. The surface should barely move.",
+    "Check the heat after a few minutes. It can creep up while you are not looking."
+   ]
+  },
+  "7": {
+   "chat": [
+    "The liquid will slowly reduce and darken. That is the flavour concentrating.",
+    "Stir only if you must. Stirring muddies the stock, and a still pot stays clear."
+   ],
+   "ask": [
+    "Are just a few lazy bubbles rising to the surface?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Set the sieve over a bowl first, so it is steady before you pour.",
+    "Pour slowly and stop before the last bits of sediment. The cloudy dregs can stay in the pot."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Divide it between shallow containers. Smaller, shallower portions cool much faster than one deep pot.",
+    "Cover it only once it is cool. Trapped steam keeps the stock warm for longer."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Use a spoon to lift off the fat in sheets, then blot the rest with a paper towel.",
+    "Label with the date, so you know its age. Use it within a few days or freeze it."
+   ]
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Swirl the rice with your hand under the water. The first water runs milky, and later water runs clearer.",
+    "Tip the rice into a sieve and shake out the extra water. A damp but not soaking grain cooks best."
+   ],
+   "ask": [
+    "Can you see the grains through the water?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use the same cup for the rice and the water, so the ratio comes out exactly right.",
+    "Level the rice with your finger before you put the lid on, so it cooks evenly."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Keep the pot uncovered at first so you can see it boil. Then the lid goes on.",
+    "Stay nearby. Starchy water foams up and spills over quickly."
+   ],
+   "ask": [
+    "Are bubbles breaking over the whole surface?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Resist the urge to look. Each peek lets out steam that the rice needs to cook.",
+    "A quiet pot is a good sign. You should hear only a faint, steady simmer."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Pat both sides, and the skin especially, with paper towels. Press, do not rub.",
+    "Season the skin well. Salt draws out the last bit of moisture and crisps it."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Tilt the pan so the oil moves across it. It should run thin and fast.",
+    "A hot, thin film of oil is what releases the skin from the pan later."
+   ],
+   "ask": [
+    "Is the oil gliding thin across the pan, ready for the salmon skin?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Lay each fillet down away from you, so any splash goes away from your hands.",
+    "Use a fish slice or spatula to press, not your fingers. The pan is very hot."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Watch the side of the fillet. The pale, cooked colour creeping up from the pan shows how far along it is.",
+    "The skin should sound crisp when you tap it with the fish slice. If it sticks, give it a bit longer."
+   ],
+   "ask": [
+    "Is the skin crisp and releasing easily from the pan?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Slide the fish slice right under the fillet and turn it in one smooth move.",
+    "The flesh should flake at the thickest part when pressed and look opaque, not glossy and raw."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Keep the heat at medium. Butter foams and browns quickly in a hot pan.",
+    "Scrape the pan gently. The bits from the fish melt into the butter and give it flavour."
+   ]
+  },
+  "12": {
+   "chat": [
+    "Add the leaves in two handfuls if the pan is crowded. They shrink as soon as they touch the butter.",
+    "Turn them over with tongs so they cook evenly. A glossy dark leaf means they are ready."
+   ],
+   "ask": [
+    "Are the leaves glossy and dark but still green?"
+   ]
+  },
+  "14": {
+   "chat": [
+    "Serve while it is warm. Squeeze the lemon over the fish first, then the rice and greens.",
+    "Spoon any butter from the pan over the greens. It carries the flavour of the whole dish."
+   ]
+  }
+ }
+}

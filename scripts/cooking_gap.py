@@ -2,9 +2,10 @@
 playing"; with the coach on, a cooking lesson says only his recorded lines and shows the rest).
 
 Reads the export of every cooking line (CookingVoiceTest.exportTheLines: the fixed lines, the bundled recipes', the library's and
-a Trending week's, each [{key, text, kind, recipe}]), Liam's course folder (app/src/afterdark/assets/coach/male_us/course) and the
-coach rows already written (coach_cooking.json, each library recipe's coach.json, C:/dev/tools/elevenlabs/course/coach_*.json),
-whose "coach" text is kept for a line that has one. Writes:
+a Trending week's, each [{key, text, kind, recipe}]; cook-talk: a recipe's tips and questions include its talk file's,
+assets/cooking/talk/<id>.json or the talk.json beside a COOK_RECIPES folder's recipe.json, as kinds chat and ask), Liam's
+course folder (app/src/afterdark/assets/coach/male_us/course) and the coach rows already written (coach_cooking.json, each
+library recipe's coach.json, C:/dev/tools/elevenlabs/course/coach_*.json), whose "coach" text is kept for a line that has one. Writes:
   scripts/liam_cooking_gap.json   {key, orig, coach} rows of every line with no recording, the render's COACH_JSON input
                                   (a line with no row yet gets one: a delivery tag and its words as they are, the clean register)
   app/src/main/assets/cooking/coach_cooking.json   the same rows appended (a key already there is kept), so CoachRulesTest

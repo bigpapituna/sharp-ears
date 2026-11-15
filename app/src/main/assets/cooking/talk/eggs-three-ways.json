@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Wait for steady small bubbles rising from the bottom. A hard, rolling boil would knock the egg around.",
+    "If the bubbles are fierce, turn the heat down a touch before the egg goes in."
+   ],
+   "ask": [
+    "Do you see small bubbles rising steadily from the base?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Hold the egg in the spoon and let it settle into the water. Never drop it from above.",
+    "Lower it right to the surface, then let it slide off the spoon."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Keep the water at a gentle bubble the whole time. A calm pot treats the egg kindly.",
+    "The timer matters here. A minute either way changes how runny the yolk is."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Cold water also cools the outside fast, so you can handle the egg without burning your fingers.",
+    "Tap the shell all over once it is cool. It cracks into a net and peels more easily."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Watch for the foam to settle. When the butter goes quiet and clear, the pan is ready for the egg.",
+    "Keep the butter pale. If it starts to brown, lift the pan off the heat for a moment."
+   ],
+   "ask": [
+    "Is the butter clear and quiet, with no foam left?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Slide the egg in close to the pan, not from a height. The white then stays in one neat piece.",
+    "Break the shell on a flat surface, not the edge of the cup. You get fewer little pieces of shell."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Watch the white around the yolk. It turns from clear to solid white, and that tells you it is set.",
+    "Tilt the pan slightly so the butter pools, then spoon it over the white without covering the yolk."
+   ],
+   "ask": [
+    "Is the white solid white, with the yolk still glossy?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Keep this one gentle. The butter should melt slowly, without a hard sizzle.",
+    "Swirl the pan to spread the butter over the base. It keeps the eggs from sticking."
+   ],
+   "ask": [
+    "Is the butter melted and barely bubbling?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Keep the spatula flat against the base. Sweep from the edges so the eggs cook in soft folds.",
+    "If the pan feels too hot, lift it off the heat for a moment. Eggs turn from soft to dry quickly."
+   ],
+   "ask": [
+    "Do you see soft folds of egg with some runny parts?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "The glossy, slightly wet look is what you want. Eggs that look dry in the pan will be dry on the plate.",
+    "Slide them onto a plate right away. The hot pan keeps cooking them if they stay put."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Cut the boiled egg in half and look at the yolk. It should be soft and a little jammy in the centre.",
+    "Take a small bite of each, with a pinch of salt. The texture changes as much as the flavour."
+   ]
+  }
+ }
+}

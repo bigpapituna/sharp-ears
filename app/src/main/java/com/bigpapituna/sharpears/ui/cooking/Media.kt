@@ -18,6 +18,7 @@ import com.bigpapituna.sharpears.BuildConfig
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.engine.cooking.TrendingCache
 import com.bigpapituna.sharpears.engine.cooking.TrendingManifest
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -43,6 +44,8 @@ object MediaHost {
     fun bind(context: Context) {
         root = File(context.filesDir, "media")
         Recipes.remoteRead = { id -> root?.let { TrendingCache(it, ::fetch).cached(id) ?: TrendingCache(it, TrendingManifest.LIBRARY, ::fetch).cached(id) } }
+        // cook-talk: a restored lesson's talk file, from the mirror only (the feed fetches it with the recipe).
+        Talks.remoteRead = { r -> root?.let { TrendingCache(it, ::fetch).cachedTalk(r) ?: TrendingCache(it, TrendingManifest.LIBRARY, ::fetch).cachedTalk(r) } }
     }
 
     /** Paths the host said it does not have (404): not asked again until the next start. */
@@ -170,7 +173,14 @@ open class RemoteFeed(private val path: String, private val name: String, privat
             fun show(m: TrendingManifest?, why: String, fresh: Boolean = false) {
                 manifest.value = m
                 Log.d(TAG, "$name: $why ${m?.week ?: "none"}, ${m?.entries?.size ?: 0} recipes")
-                m?.entries?.forEach { e -> cache.recipe(e, fresh)?.let { r -> Recipes.remote[r.id] = r; recipes[r.id] = r } ?: Log.d(TAG, "$name: ${e.id} has no recipe") }
+                m?.entries?.forEach { e ->
+                    cache.recipe(e, fresh)?.let { r ->
+                        // cook-talk: its talk file before the recipe shows, so a session opened from the card has it.
+                        val talk = cache.talk(e, r, fresh) { Log.d(TAG, "$name: $it") }
+                        if (talk != null) Talks.remote[r.id] = talk else Talks.remote.remove(r.id)
+                        Recipes.remote[r.id] = r; recipes[r.id] = r
+                    } ?: Log.d(TAG, "$name: ${e.id} has no recipe")
+                }
             }
             cache.load()?.let { show(it, "kept") }
             // 2.22.1 (QA U-1): once the host's manifest is here, each recipe is asked again, so one corrected under its id arrives.

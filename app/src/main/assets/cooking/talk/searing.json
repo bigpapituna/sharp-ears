@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Leave it on a plate, loosely covered. It warms through and the surface dries a little.",
+    "Set a timer so you do not forget. Cold steak straight from the fridge cooks unevenly."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Press firmly on both sides and the edges too. The drier the surface, the better the crust.",
+    "Replace the towel when it gets wet. Pat until the steak feels tacky, not slick."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Season from a little height so the salt lands evenly. Do not forget the edges.",
+    "Be generous. A lot of the seasoning stays on the plate or in the pan."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Hold your hand a few centimetres above the pan. You should feel strong heat rising.",
+    "Do not add oil yet. The pan should be properly hot first."
+   ],
+   "ask": [
+    "Can you feel strong heat when you hold your hand above it?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Tilt the pan and watch the oil. It should move fast, like water, with faint ripples.",
+    "Use just enough oil to coat the base. Too much would splash and smoke."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Lay the steak down in one smooth movement, not dropped. The sizzle should be immediate and loud.",
+    "Use tongs to hold it by the edge. Keep your fingers well away from the pan."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Listen to the sizzle. A steady crackle means the crust is forming, while silence means the pan is too cool.",
+    "Leave the lid off and the heat steady. Smoke is normal, so turn on the fan."
+   ],
+   "ask": [
+    "Is the sizzle still steady, and the steak not moving?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "The second side needs the same patience. A steady sizzle means it is working.",
+    "Press the middle with a fingertip. For medium rare it should feel springy, like the base of your thumb."
+   ],
+   "ask": [
+    "Does the underside look dark golden when you lift an edge?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Cover loosely with foil to keep it warm. Tight foil would make the crust soft.",
+    "Cutting too soon sends the juices running across the board. Waiting keeps them in the meat."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Look for the fine lines running through the meat, and cut across them in thin slices.",
+    "Use a long, smooth stroke with a sharp knife. Sawing tears the meat."
+   ]
+  }
+ }
+}

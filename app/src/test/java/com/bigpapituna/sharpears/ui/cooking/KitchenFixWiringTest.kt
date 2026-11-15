@@ -16,7 +16,7 @@ class KitchenFixWiringTest {
         val s = src("ui/cooking/CookSession.kt")
         for (v in listOf("phase", "at", "view", "opened", "stepAt", "quietFrom", "checkedIn", "timers", "stars", "asking", "asks"))
             assertTrue("$v is saved", Regex("""var $v by rememberSaveable[ ({]""").containsMatchIn(s))
-        for (v in listOf("ticked", "doneLine", "paces")) assertTrue("$v is saved", Regex("""val $v = rememberSaveable[ ({]""").containsMatchIn(s))
+        for (v in listOf("ticked", "doneLine", "paces", "heard")) assertTrue("$v is saved", Regex("""val $v = rememberSaveable[ ({]""").containsMatchIn(s))
         assertTrue("only the clock and the talk setting are plain", Regex("""by remember \{""").findAll(s).count() == 1 && "var now by remember {" in s)
         // A step opened before the recreate is not opened again (said, its clock reset, its check-in rearmed).
         assertTrue("if (opened == at) return@LaunchedEffect" in s)

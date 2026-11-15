@@ -17,10 +17,14 @@ import java.io.File
  *
  *     recipes/library.json              {"version":"2026-11-11-<hash>","recipes":[{"id","title","photo","json","shelves","category"}]}
  *     recipes/<id>/recipe.json          as above; cover.webp the card's photo, step-<n>.webp and clip-<i>.mp4 as it names them
+ *     recipes/<id>/talk.json            cook-talk: more tips and questions for its steps (engine/cooking/Talk.kt), named by the
+ *                                       entry's "talk"; older versions read no "talk" and never ask for the file
  *
  * Its recipes sit on Tonight's shelves by their category and tags like a bundled one, not on "Trending this week".
  */
-data class TrendingEntry(val id: String, val title: String, val photo: String, val json: String, val shelves: List<String>, val category: String)
+data class TrendingEntry(val id: String, val title: String, val photo: String, val json: String, val shelves: List<String>, val category: String,
+                         /** cook-talk: the recipe's talk file on the host, or null for none (a bad path drops the talk, not the entry). */
+                         val talk: String? = null)
 data class TrendingManifest(val week: String, val entries: List<TrendingEntry>) {
     companion object {
         const val PATH = "trending/trending.json"
@@ -44,7 +48,8 @@ data class TrendingManifest(val week: String, val entries: List<TrendingEntry>) 
                     require(Regex("[a-z0-9][a-z0-9-]*").matches(id) && id !in bundled && category in Recipes.CATEGORIES)
                     require(Recipes.safePath(photo) && Recipes.safePath(path))
                     TrendingEntry(id, (m["title"] as String).trim().ifEmpty { null }!!, photo, path,
-                        (m["shelves"] as? List<*>).orEmpty().filterIsInstance<String>(), category)
+                        (m["shelves"] as? List<*>).orEmpty().filterIsInstance<String>(), category,
+                        (m["talk"] as? String)?.takeIf(Recipes::safePath))
                 }.getOrNull()
             }.distinctBy { it.id }
             TrendingManifest(week, entries)
@@ -104,6 +109,26 @@ class TrendingCache(private val dir: File, private val manifest: String, private
 
     private fun parse(e: TrendingEntry, text: String): Recipe? = runCatching { Recipes.parse(e.json, text, remote = true, id = e.id) }.getOrNull()
         ?.let { r -> r.copy(category = e.category, shelves = (r.shelves + e.shelves.filter { it in Recipes.SHELVES }).distinct()) }
+
+    /**
+     * cook-talk: [e]'s talk file for its recipe [r], kept as [recipe] keeps the recipe (from the mirror, else fetched; [fresh]
+     * asks the host again; only a file that parses against [r] is kept, and a kept one that no longer does is deleted). Null
+     * when the entry names none or neither copy is good: the steps then say their own lines. [log] hears why a file was not used.
+     */
+    fun talk(e: TrendingEntry, r: Recipe, fresh: Boolean = false, log: (String) -> Unit = {}): RecipeTalk? {
+        val path = e.talk ?: return null
+        val f = file(path) ?: return null
+        fun parsed(text: String): RecipeTalk? = runCatching { Talks.parse(path, text, r) }.onFailure { log("talk: ${it.message}") }.getOrNull()
+        fun fetched() = fetch(path)?.let { bytes -> parsed(String(bytes, Charsets.UTF_8))?.also { write(path, bytes) } }
+        if (fresh || !f.isFile) fetched()?.let { return it }
+        val kept = read(f) ?: return null
+        return parsed(kept) ?: run { f.delete(); if (fresh) null else fetched() }
+    }
+
+    /** cook-talk: [r]'s talk file kept from an earlier start (a lesson restored before the feed loaded); never fetched here. */
+    fun cachedTalk(r: Recipe): RecipeTalk? = load()?.entries?.firstOrNull { it.id == r.id }?.talk?.let { path ->
+        file(path)?.let(::read)?.let { runCatching { Talks.parse(path, it, r) }.getOrNull() }
+    }
 
     /** A recipe kept from an earlier start by its id (a lesson restored before the feed loaded). */
     fun cached(id: String): Recipe? = load()?.entries?.firstOrNull { it.id == id }?.let { e -> file(e.json)?.takeIf { it.isFile }?.let { recipe(e) } }

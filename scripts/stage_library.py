@@ -1,14 +1,19 @@
 """2.26: the recipe library, staged for the media host, and its coach lines in the app.
 
-Reads the recipe folders (<recipes>/<id>/recipe.json, cover.webp, step-<n>.webp, coach.json), <recipes>/batches.json (every
+Reads the recipe folders (<recipes>/<id>/recipe.json, cover.webp, step-<n>.webp, coach.json, talk.json), <recipes>/batches.json (every
 batch) and <recipes>/recipes.json (the manifest entries), the approved step clips (<picks>/<id>-<i>.mp4) and Liam's renders
 (<voices>/recipes_b<n>/app_opus/<key>.ogg). Nothing it reads is changed.
 
 Writes, under <out> at exactly the media host's paths (upload <out> as it is to BuildConfig.MEDIA_BASE_URL):
-  recipes/library.json           {"version", "recipes": [{id, title, photo, json, shelves, category}]}, batch order; the version
-                                 changes with any recipe.json, so phones ask the recipes again (TrendingCache.changed)
+  recipes/library.json           {"version", "recipes": [{id, title, photo, json, shelves, category, talk?}]}, batch order; the
+                                 version changes with any recipe.json or talk.json, so phones ask the recipes again
+                                 (TrendingCache.changed)
   recipes/<id>/recipe.json       the recipe with "clips" {i: recipes/<id>/clip-<i>.mp4} for every step with a pick; a "photos"
                                  value whose file is not made yet points at the latest earlier step photo there, else the cover
+  recipes/<id>/talk.json         cook-talk: the recipe's talk file as it is (more tips and questions, engine/cooking/Talk.kt),
+                                 checked first like the app reads it; its entry's "talk" names it. A recipe without one, or with
+                                 one that does not check (printed, the staged copy removed), has no "talk": recipe.json never
+                                 changes for it, since older versions read recipe.json strictly and never ask for talk.json
   recipes/<id>/cover.webp, step-<n>.webp (copied), clip-<i>.mp4 (encoded as scripts/encode_clips.py does: 960x540 H.264 High,
                                  CRF 26 capped near 1.5 Mbps, no audio, +faststart, the first 8 s; 24 fps kept, the 1280x704
                                  source cropped to 16:9, not stretched; CPU libx264). An output newer than its source is kept.
@@ -64,9 +69,35 @@ def encode(src: Path, dst: Path):
     tmp.replace(dst)
 
 
+def talk_problem(t, steps: int) -> str | None:
+    """Why talk.json [t] would not be read by Talks.parse (engine/cooking/Talk.kt) for a recipe of [steps] steps, or None."""
+    if not isinstance(t, dict):
+        return "expected an object"
+    if set(t) - {"steps"}:
+        return f"unknown field {sorted(set(t) - {'steps'})[0]}"
+    if not isinstance(t.get("steps"), dict):
+        return "steps: expected an object"
+    for k, v in t["steps"].items():
+        if not (k.isdigit() and int(k) < steps):
+            return f"steps.{k}: not a step (0 to {steps - 1})"
+        if not isinstance(v, dict):
+            return f"steps.{k}: expected an object"
+        if set(v) - {"chat", "ask"}:
+            return f"steps.{k}.{sorted(set(v) - {'chat', 'ask'})[0]}: unknown field"
+        for f in ("chat", "ask"):
+            lines = v.get(f, [])
+            if not isinstance(lines, list):
+                return f"steps.{k}.{f}: expected a list"
+            for n, line in enumerate(lines):
+                if not isinstance(line, str) or not line.strip():
+                    return f"steps.{k}.{f}[{n}]: expected text"
+    return None
+
+
 batches = json.loads((RECIPES / "batches.json").read_text(encoding="utf-8"))["batches"]
 entries = {e["id"]: e for e in json.loads((RECIPES / "recipes.json").read_text(encoding="utf-8"))["recipes"]}
 stand_ins, clip_count, manifest, staged_json, encodes = {}, {}, [], [], []
+talks, talk_skipped = 0, []
 
 for ids in batches:
     for rid in ids:
@@ -104,7 +135,26 @@ for ids in batches:
             copy(src / Path(f).name, OUT / f)
         e = entries[rid]
         assert e["photo"] == cover and e["json"] == f"recipes/{rid}/recipe.json", rid
-        manifest.append({k: e[k] for k in ("id", "title", "photo", "json", "shelves", "category")})
+        item = {k: e[k] for k in ("id", "title", "photo", "json", "shelves", "category")}
+        # cook-talk: the talk file beside recipe.json, staged as it is when it checks; the manifest entry names it.
+        talk_dst = OUT / "recipes" / rid / "talk.json"
+        if (src / "talk.json").is_file():
+            try:
+                talk_text = (src / "talk.json").read_text(encoding="utf-8")
+                why = talk_problem(json.loads(talk_text), len(r["steps"]))
+            except (ValueError, UnicodeDecodeError) as ex:
+                why = f"not JSON ({ex})"
+            if why is None:
+                if not talk_dst.is_file() or talk_dst.read_text(encoding="utf-8") != talk_text:
+                    talk_dst.write_text(talk_text, encoding="utf-8", newline="\n")
+                item["talk"] = f"recipes/{rid}/talk.json"
+                staged_json.append(talk_text)
+                talks += 1
+            else:
+                talk_skipped.append(f"{rid}: {why}")
+        if "talk" not in item and talk_dst.is_file():
+            talk_dst.unlink()
+        manifest.append(item)
         stand_ins[rid], clip_count[rid] = missing, len(clips)
 
 # CPU only (libx264), four at a time with four threads each.
@@ -154,7 +204,8 @@ lines = [f"# Media host upload: recipe library {version}", "",
          f"- Total size: {total:,} bytes ({total / 1e6:.1f} MB)",
          f"- Recipes: {len(manifest)} (batches {', '.join(f'{i}: {len(b)}' for i, b in enumerate(batches, 1))})",
          f"- Step clips: {sum(clip_count.values())}; stand-in photo steps: {sum(len(v) for v in stand_ins.values())}"
-         f" in {sum(1 for v in stand_ins.values() if v)} recipes", "",
+         f" in {sum(1 for v in stand_ins.values() if v)} recipes",
+         f"- Talk files: {talks}" + (f"; skipped (not staged): {'; '.join(talk_skipped)}" if talk_skipped else ""), "",
          "## Stand-ins to re-stage", "",
          "Each line is a step whose own photo is not made yet: its recipe.json shows another photo there. When the real file lands",
          "in the recipe folder, re-run the script: recipe.json then names the real path (a new path, so phones fetch it), the manifest's",
@@ -179,4 +230,5 @@ lines += ["## Every path", "", "```"] + [p.relative_to(OUT).as_posix() for p in 
 
 print(f"{len(manifest)} recipes, {sum(clip_count.values())} clips, {sum(len(v) for v in stand_ins.values())} stand-in steps;"
       f" {len(files)} files, {total / 1e6:.1f} MB in {OUT}; version {version}")
+print(f"talk: {talks} talk files staged, {len(talk_skipped)} skipped" + "".join(f"\n  skipped {t}" for t in talk_skipped))
 print(f"coach: {added} rows added ({len(rows)} in all), {copied} recordings copied, {len(unvoiced)} lines with no recording")

@@ -3140,3 +3140,31 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 ## 2.27.3 Liam voices every cooking line (2026-11-13, branch `cook-video`, versionCode 61)
 - The 1,775 lines 2.27.2 left silent are recorded (scripts/liam_cooking_gap.sh, D:\tts-voices\liam\cooking_gap, about 3.5 h on the 5080) and copied into app/src/afterdark/assets/coach/male_us/course/ (33 MB).
 - cooking_gap.py now reports 3,410 cooking lines, 3,410 voiced, 0 missing; scripts/liam_cooking_gap.json is empty. CookingVoiceTest passes; 2,259 tests, 0 failed. Debug APK 292 MB.
+
+## cook-talk: Liam's talk variants (2026-11-15, branch `cook-talk` from cook-video 2.27.3; version not bumped)
+- Roy: Liam should stop repeating the same words. A recipe may have a talk file, {"steps": {"<step index>": {"chat": [tips],
+  "ask": [questions]}}} (both optional): engine/cooking/Talk.kt `Talks.parse` reads it strictly against its recipe (an unknown
+  key, a step it lacks, an empty line: "cooking/<file>: <field>: ..."), but `Talks.of(recipe)` never throws: missing or bad, it
+  logs ("cook: talk: ...") and gives `RecipeTalk.NONE`, so the steps say their own chat and ask as before.
+- Where they come from: bundled, app/src/main/assets/cooking/talk/<id>.json (20, copied from Claude Code\talk-work\bundled;
+  read through Recipes.read as "talk/<id>.json"). Library: recipes/<id>/talk.json on the media host, named by the library.json
+  entry's new "talk" (TrendingEntry.talk; a bad path drops the talk, not the entry). recipe.json never changes for it: installed
+  older versions read recipe.json strictly and ignore an entry field they do not know, so they never ask for talk.json.
+  `TrendingCache.talk` keeps it in the mirror like the recipe (fresh asks again; only one that parses against the recipe is
+  kept; a kept one that no longer parses is deleted); RemoteFeed puts it in `Talks.remote`, `cachedTalk` serves a restored lesson.
+- Staging: scripts/stage_library.py checks each <recipes>/<id>/talk.json as the app reads it, stages it beside recipe.json,
+  names it in the entry and hashes it into the version (so phones ask again); one that does not check is skipped and printed
+  (UPLOAD.md "Talk files"). 2026-11-15, staged into a scratch copy: 100 of 100, all read by LibraryTest with SHARP_EARS_MEDIA.
+- Turns (`TalkTurns`, Prefs.praiseStore "praise.talk.<recipe id>" = "<step>c=<n>,<step>a=<n>"): a step's tips are its chat then
+  the talk file's, its questions its ask then the talk file's. CHATTY: each opening says the next tip in turn not heard this cook
+  (CookSession `heard`, saved state), none once every one has been; each question is the next of the step's, still one when all
+  are heard, CHAT_ASK only for a step with none. The place is kept unwrapped, so a tip added later comes up next. A recreate
+  says nothing again (2.22.1, `opened == at`). The session only moves forward, so "back on a step" is TalkTurns' rule for now.
+- CookLines.of(recipe, talk = Talks.of(recipe)) lists every tip and question; CookingVoiceTest.exportTheLines reads each
+  COOK_RECIPES folder's <id>/talk.json beside recipe.json (one that does not parse is skipped and printed, as staging does).
+- PaceBag: nine more lines each (Claude Code\talk-work\bags-more.json), 15 a bag, 150 in all (PaceBagsTest).
+- Tests: TalkTest (parse, fallbacks, bundled files, turns across sessions, back on a step, all heard, a tip added later, CookLines,
+  the manifest and mirror), PaceBagsTest, KitchenFixWiringTest (`heard` saved), LibraryTest. Keyless: 2,227 tests, only
+  PopPrivateTest fails (no secrets.properties). Afterdark (`-Psharpears.afterdark=true`): CookingVoiceTest (537 cooking lines
+  without Liam: 90 bag, 447 bundled talk) and CoachRulesTest's "Liam narrates every grown-up line" (the 90 bag lines) fail until
+  the export, scripts/cooking_gap.py and a render; until then those lines are shown, not said, with Liam on (2.27.2).

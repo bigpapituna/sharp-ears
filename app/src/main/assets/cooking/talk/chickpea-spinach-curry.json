@@ -1,0 +1,52 @@
+{
+ "steps": {
+  "2": {
+   "chat": [
+    "Hold the ginger firmly and scrape away from yourself. The skin comes off in thin strips.",
+    "Grate it on the fine side so nobody bites into a stringy piece later."
+   ]
+  },
+  "5": {
+   "chat": [
+    "A wide pan helps here. The onion spreads out and softens evenly instead of piling up.",
+    "Gentle heat is best. If the onion browns too fast, turn the heat down a little."
+   ],
+   "ask": [
+    "Does the onion look soft and slightly see-through?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "You should smell the spices quickly. A warm, toasty smell tells you they are waking up.",
+    "Keep everything moving through the oil. If it looks dry or starts to stick, turn the heat down."
+   ],
+   "ask": [
+    "Does the pan smell toasty rather than sharp?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Mash a few chickpeas with the back of your spoon. They thicken the sauce and keep it creamy.",
+    "The sauce should reduce and darken. Stir now and then so the bottom does not catch."
+   ],
+   "ask": [
+    "Is the sauce thicker, with less watery liquid at the edge?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Stir after each handful. The heat in the sauce wilts the leaves in seconds.",
+    "The spinach turns dark and glossy as it cooks. Once it relaxes, the pan will look full of sauce, not leaves."
+   ],
+   "ask": [
+    "Are the leaves dark, soft and mixed into the sauce?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Spoon the yogurt into the middle, not all over the top. It makes a cool pool you can break into.",
+    "Warm bowls keep the curry hot. A quick rinse in hot water before spooning does the job."
+   ]
+  }
+ }
+}

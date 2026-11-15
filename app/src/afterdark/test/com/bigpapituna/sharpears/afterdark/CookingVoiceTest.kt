@@ -4,7 +4,9 @@ import com.bigpapituna.sharpears.engine.MiniJson
 import com.bigpapituna.sharpears.engine.SpokenCatalog
 import com.bigpapituna.sharpears.engine.cooking.CookLines
 import com.bigpapituna.sharpears.engine.cooking.Recipe
+import com.bigpapituna.sharpears.engine.cooking.RecipeTalk
 import com.bigpapituna.sharpears.engine.cooking.Recipes
+import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.ui.cooking.PREP_LINE
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -40,12 +42,20 @@ class CookingVoiceTest {
     /**
      * scripts/cooking_gap.py's export: with COOK_LINES_OUT set (a file) and COOK_RECIPES (folders of <id>/recipe.json, split by
      * ';': the library's, a Trending week's), every cooking line as [{key, text, kind, recipe}]. Without them, nothing.
+     * cook-talk: a recipe's tips and questions include its talk file's (a bundled one's from assets/cooking/talk, a folder's
+     * <id>/talk.json beside its recipe.json); a talk.json that does not parse is skipped with a line printed, as
+     * scripts/stage_library.py skips it, so what is exported is what the app can say.
      */
     @Test fun exportTheLines() {
         val out = System.getenv("COOK_LINES_OUT")?.takeIf { it.isNotBlank() } ?: return
         val more = System.getenv("COOK_RECIPES").orEmpty().split(';').filter { it.isNotBlank() }.flatMap { dir ->
-            File(dir).listFiles { f -> File(f, "recipe.json").isFile }.orEmpty().sortedBy { it.name }
-                .map { Recipes.parse("${it.name}.json", File(it, "recipe.json").readText(), remote = true, id = it.name) }
+            File(dir).listFiles { f -> File(f, "recipe.json").isFile }.orEmpty().sortedBy { it.name }.map {
+                val r = Recipes.parse("${it.name}.json", File(it, "recipe.json").readText(), remote = true, id = it.name)
+                val talk = File(it, "talk.json").takeIf(File::isFile)?.let { f ->
+                    runCatching { Talks.parse("${it.name}/talk.json", f.readText(), r) }.onFailure { e -> println("cooking: skipped ${e.message}") }.getOrNull()
+                }
+                r to (talk ?: RecipeTalk.NONE)
+            }
         }
         val rows = LinkedHashMap<String, Map<String, String>>()
         fun add(text: String, kind: String, recipe: String) { val k = SpokenCatalog.key(text); rows.putIfAbsent(k, mapOf("key" to k, "text" to text, "kind" to kind, "recipe" to recipe)) }
@@ -55,10 +65,12 @@ class CookingVoiceTest {
             l.startsWith("About ") || l.startsWith("This step takes") || l.startsWith("Another timer") || l == "The timer is up." || l == "Take as long as you need." -> "how long"
             else -> "fixed"
         }, "")
-        fun kinds(r: Recipe) = r.steps.flatMap { listOf(it.text to "step", it.chat to "chat", it.ask to "ask") }.toMap()
-        for (r in Recipes.all + more) {
-            val of = kinds(r).mapKeys { SpokenCatalog.normalize(it.key) }
-            for (l in CookLines.of(r)) add(l, of[l] ?: if (l.startsWith("Time's up on step")) "timer" else "needs", r.id)
+        fun kinds(r: Recipe, t: RecipeTalk) = r.steps.indices.flatMap { i ->
+            listOf(r.steps[i].text to "step") + t.tips(r, i).map { it to "chat" } + t.asks(r, i).map { it to "ask" }
+        }.toMap()
+        for ((r, t) in Recipes.all.map { it to Talks.of(it) { m -> println("cooking: $m") } } + more) {
+            val of = kinds(r, t).mapKeys { SpokenCatalog.normalize(it.key) }
+            for (l in CookLines.of(r, t)) add(l, of[l] ?: if (l.startsWith("Time's up on step")) "timer" else "needs", r.id)
         }
         File(out).writeText(MiniJson.write(rows.values.toList()))
         println("cooking: ${rows.size} lines exported to $out")

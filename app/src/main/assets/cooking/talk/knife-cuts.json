@@ -1,0 +1,58 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Wring the cloth out well. Damp, not dripping, grips the board and the counter.",
+    "Check by pushing the board sideways. If it shifts at all, adjust the cloth before you pick up the knife."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Your thumb and finger sit on the blade itself, not the handle. It feels odd at first, then natural.",
+    "A sharp knife needs less force than a dull one, so a firm grip is safer than a tight squeeze."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Your knuckles act as a guide wall. The blade touches them lightly, and your fingertips stay hidden behind.",
+    "Keep the claw loose and relaxed. A tense hand tires quickly and slips more easily."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Slice the carrot with a steady rocking motion. If it rolls, cut a thin strip off one side to make a flat base.",
+    "Move your claw hand back a little after each slice. The knuckles guide, and the fingertips stay out of range."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Line the sticks up with their ends even, so each cut makes the same size cube.",
+    "Cut slowly and keep your knuckles against the blade. Speed comes from practice, not from rushing."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Cut straight down through the root so each half holds together. Then lay it flat and peel off the papery skin.",
+    "Trim only the very tip of the stem end, not the root. The root is your handle."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Keep the horizontal cuts level and the knife parallel to the board. Your free hand pushes down gently on top.",
+    "Fine pieces need closer cuts. For the finish, slice across at the same spacing and the dice fall away."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Press down on the flat of the blade with your palm. The skin splits and the clove loosens.",
+    "Gather the pieces back into a pile now and then and keep rocking. A fine mince takes a few passes."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Wipe along the blade, spine side facing your thumb, from the back towards the edge. Your fingers stay on the safe side.",
+    "Dry it straight away with a towel. Water left on the blade can dull and spot it."
+   ]
+  }
+ }
+}

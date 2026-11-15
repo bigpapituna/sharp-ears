@@ -1,0 +1,55 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Dry the leaves well. Wet lettuce makes the filling slide and the cups soggy.",
+    "Keep them whole and stack them on a plate, so they are ready to fill."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Stir until the honey fully dissolves into the soy sauce. You should see no thick strands.",
+    "Add a squeeze of lime at a time, and taste. Brightness is what balances the salt."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Wait until the oil moves easily when you tilt the pan, and the surface ripples.",
+    "A pan that is hot from the start keeps the meat sizzling as soon as it lands."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Press the meat flat into the pan. More of it touches the metal and so more of it browns.",
+    "Listen for the sizzle. A steady crackle means it is browning, while a quiet hiss means steaming."
+   ],
+   "ask": [
+    "Can you see a golden crust under the turkey?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Cut into a larger piece to check. It should be white all through, with no pink, and the juices clear.",
+    "Turkey must be fully cooked, so take your time and check the biggest pieces."
+   ],
+   "ask": [
+    "Are all the pieces white throughout, with no pink?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "The sauce bubbles quickly at first, then slows as it thickens. Stir so it coats the meat evenly.",
+    "It is ready when you can drag a spoon through it and see the base of the pan for a moment."
+   ],
+   "ask": [
+    "Does the sauce coat the turkey in a glossy glaze?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Use the biggest, sturdiest leaves for the heaviest fillings. A small spoonful is easier to eat.",
+    "A squeeze of lime at the table brightens everything. Add it just before the first bite."
+   ]
+  }
+ }
+}

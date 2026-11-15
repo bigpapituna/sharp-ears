@@ -1,0 +1,132 @@
+{
+  "id": "sausage-peppers-sheet-pan",
+  "title": "Sheet-pan sausages with peppers and onions",
+  "serves": 2,
+  "minutes": 40,
+  "calories": 660,
+  "category": "dinner",
+  "shelves": [
+    "comfort"
+  ],
+  "pairing": "A cold amber lager or a glass of Montepulciano, a warm soul record turned low",
+  "allergens": [
+    "sulphites",
+    "may contain gluten",
+    "may contain wheat"
+  ],
+  "ingredients": [
+    "4 pork sausages, about 80 g each",
+    "2 red or yellow bell peppers",
+    "1 large red onion",
+    "3 cloves garlic",
+    "2 tablespoons olive oil",
+    "1 teaspoon dried oregano",
+    "1 tablespoon balsamic vinegar",
+    "a small handful of basil",
+    "salt and black pepper"
+  ],
+  "skill": false,
+  "steps": [
+    {
+      "text": "Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and put a shelf in the middle.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Ovens take ten minutes or more to get properly hot, so do this first."
+    },
+    {
+      "text": "Cut the peppers into wide strips, discarding the seeds and the stalks.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wide strips shrink as they roast, so cut them bigger than you think you need."
+    },
+    {
+      "text": "Cut the onion into thick wedges and smash the garlic cloves with the flat of the knife.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Leave the root end on each wedge and the layers hold together."
+    },
+    {
+      "text": "Tip the peppers, onion and garlic onto a large baking tray, drizzle with the oil, add the oregano, salt and pepper, and toss.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Use your hands. Every piece should shine with oil."
+    },
+    {
+      "text": "Push the vegetables to the sides, lay the sausages in the middle, and slide the tray into the hot oven.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Check the oven has reached its temperature first. If it is still heating, wait.",
+      "ask": "Has the oven reached its temperature?"
+    },
+    {
+      "text": "Wash your hands and the board with hot, soapy water after touching the raw sausages.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raw meat juices travel, so a quick scrub keeps the kitchen safe."
+    },
+    {
+      "text": "Roast for fifteen minutes, until the vegetables are softening and the sausages are starting to brown.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Leave the oven door shut. Every peek lets the heat out."
+    },
+    {
+      "text": "Take the tray out, turn the sausages over, stir the vegetables, and put it back in the oven.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Turning gives every side a turn at the hot tray, so they brown evenly."
+    },
+    {
+      "text": "Roast for about ten minutes more, until the sausages are deep brown and the pepper edges are charred.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Dark edges on the peppers are flavour, not burning. Black and bitter is the line.",
+      "ask": "Are the sausages deep brown?"
+    },
+    {
+      "text": "Cut the thickest sausage open: it should be brown all through, with no pink, and read 71 degrees Celsius, or 160 Fahrenheit.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "If there is any pink, give the tray five more minutes, then cut one open once more.",
+      "ask": "Is the thickest one brown all through?"
+    },
+    {
+      "text": "Sprinkle the vinegar over the hot vegetables and toss them in the tray juices.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The vinegar sizzles and cuts through the richness of the sausage fat."
+    },
+    {
+      "text": "Tear the basil over the tray and bring it to the table.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Serve it straight from the tray. It keeps everything hot."
+    }
+  ],
+  "photos": {
+    "0": "recipes/sausage-peppers-sheet-pan/step-0.webp",
+    "1": "recipes/sausage-peppers-sheet-pan/step-1.webp",
+    "2": "recipes/sausage-peppers-sheet-pan/step-2.webp",
+    "3": "recipes/sausage-peppers-sheet-pan/step-3.webp",
+    "4": "recipes/sausage-peppers-sheet-pan/step-4.webp",
+    "5": "recipes/sausage-peppers-sheet-pan/step-5.webp",
+    "6": "recipes/sausage-peppers-sheet-pan/step-6.webp",
+    "7": "recipes/sausage-peppers-sheet-pan/step-7.webp",
+    "8": "recipes/sausage-peppers-sheet-pan/step-8.webp",
+    "9": "recipes/sausage-peppers-sheet-pan/step-9.webp",
+    "10": "recipes/sausage-peppers-sheet-pan/step-10.webp",
+    "11": "recipes/sausage-peppers-sheet-pan/cover.webp"
+  }
+}

@@ -1,0 +1,88 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a pot with a lid. It comes to the boil faster, then the lid comes off for the pasta.",
+    "Fill it about two thirds full. Pasta needs room to move around and not clump."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use a sharp knife and a light touch. A dull knife crushes garlic instead of slicing it.",
+    "Peel the cloves first by pressing them with the flat of the knife. The skin slips right off."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Keep the juices and seeds on the board and tip them into the pan. They are part of the sauce.",
+    "Cut out the tough core at the stem end. It can stay chewy even after cooking."
+   ]
+  },
+  "4": {
+   "chat": [
+    "The oil should only warm. If you hear a hard sizzle when the garlic goes in, the pan is too hot.",
+    "A wide pan gives the tomatoes space to cook down quickly later."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Slices cook in under a minute. The smell is your clue, so lean in and breathe.",
+    "If the garlic starts to turn golden, take the pan off the heat for a moment. Brown garlic tastes bitter."
+   ],
+   "ask": [
+    "Are the slices pale and fragrant, without any brown edges?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "The tomatoes will hiss as they meet the warm oil. That is how the juices begin to run.",
+    "Stir once so the garlic and tomatoes mix. Then let the heat do its work."
+   ]
+  },
+  "7": {
+   "chat": [
+    "The sauce is ready when it looks thick and glossy, not watery. A wooden spoon should leave a trail.",
+    "Keep the heat low so it simmers softly. Hard bubbles spit sauce all over the hob."
+   ],
+   "ask": [
+    "Is the sauce thick, with only a little loose juice?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Salt goes in once the water is bubbling, not before. It dissolves quickly in hot water.",
+    "The water should taste like the sea. That sounds like a lot, but most of it goes down the sink."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Push the strands down as they soften, so they are all under the water.",
+    "Give it a second stir after a minute. After that, the pasta can bubble away by itself."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Pull out a single strand and bite through it. A tiny pale dot of firmness in the middle is perfect.",
+    "Remember to scoop out the cooking water before you drain. It is easy to forget once the colander is in the sink."
+   ],
+   "ask": [
+    "Is there a little firmness left in the middle of a strand?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "A heatproof mug works best. Dip it in just before you tip the pot into the colander.",
+    "Keep the water close by. It thins the sauce if it turns too thick."
+   ]
+  },
+  "12": {
+   "chat": [
+    "Add the water a little at a time. You can always pour in more, but you cannot take it out.",
+    "Shake the pan as you toss. The motion helps the sauce and starch blend into one glossy coat."
+   ],
+   "ask": [
+    "Does the sauce look silky, with no watery pool in the pan?"
+   ]
+  }
+ }
+}

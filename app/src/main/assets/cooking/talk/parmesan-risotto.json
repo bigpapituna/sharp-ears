@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Keep the stock close to the pan so the ladle is a short trip.",
+    "It only needs to be hot enough to steam. A rolling boil would reduce it and make it salty."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Cut it into small, even pieces. Big pieces would stay noticeable in a smooth, creamy dish.",
+    "Chop slowly. A steady hand matters more here than speed."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Wait for the butter to melt and foam gently. It should not brown.",
+    "A wide pan gives the rice room to cook evenly, with plenty of surface for the stock to cook off."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Stir now and then, and lower the heat if the onion starts to colour.",
+    "The onion is the base of the whole dish, so a little patience here pays off at the table."
+   ],
+   "ask": [
+    "Is the onion soft enough to squash easily with the spoon?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Do not rinse the rice. The starch on the outside is what makes the risotto creamy.",
+    "Stir steadily so every grain gets a coat of fat. The edges turn clear while the centre stays white."
+   ],
+   "ask": [
+    "Do the edges look clear while the centre is still white?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "The wine should sizzle loudly when it hits the pan. That quick hiss means the pan is hot enough.",
+    "Stir until you can smell the wine mellow. The sharp alcohol smell fades and a softer, fruity one remains."
+   ],
+   "ask": [
+    "Is the pan nearly dry, with the rice sticking to the spoon?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Keep the heat at a gentle bubble. If it spits, turn it down and add a ladle a little sooner.",
+    "Draw a spoon across the base. If the trail stays open for a second, it is time for another ladle."
+   ],
+   "ask": [
+    "Does a spoon leave a trail across the pan for a moment?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Pick out a grain and bite it. The outside should be soft, with a tiny firm point in the centre.",
+    "If it is still chalky, add a small ladle of stock and cook a few minutes more, then taste a grain."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Take the pan fully off the heat. Cold butter folds in and makes it glossy.",
+    "Stir gently in a figure of eight to melt the butter into every grain."
+   ]
+  },
+  "12": {
+   "chat": [
+    "Add the Parmesan a little at a time, so it melts smoothly and does not clump.",
+    "Zest the lemon straight over the pan. The oils spray out and scent the whole dish."
+   ]
+  },
+  "13": {
+   "chat": [
+    "The lid keeps the steam in and the rice finishes softly. Resist peeking.",
+    "The risotto thickens as it sits, so do not worry if it looks loose now."
+   ]
+  }
+ }
+}

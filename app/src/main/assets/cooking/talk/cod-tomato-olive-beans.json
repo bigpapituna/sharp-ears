@@ -1,0 +1,52 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Hot ovens take time. Set the dial first and the chopping will fill the wait.",
+    "Check that the rack sits in the middle, so the dish roasts evenly top and bottom."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Shake the beans in the sieve so the water drains off. Wet beans would water down the roast.",
+    "A good rinse also washes away a lot of the salt from the tin."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Use your hands to toss it. You can feel when every piece has a thin shine of oil.",
+    "Choose a dish big enough. If things pile up they steam, and the tomatoes will not blister."
+   ]
+  },
+  "5": {
+   "chat": [
+    "The kitchen will smell sweet and tangy as the tomatoes roast. That is exactly what you want.",
+    "If one side of the dish is browning faster, give it a gentle stir. Otherwise leave it alone."
+   ],
+   "ask": [
+    "Do the tomato skins look wrinkled and split open?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Press the fish down just a little into the beans so the sides touch the juices.",
+    "Lay the lemon slices flat on top. They flavour the fish as they warm."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Look at the side of the fish. The colour change climbing up from the bottom shows how far it has cooked.",
+    "Press the tip of a knife into the thickest part. It should be opaque, parting in flakes."
+   ],
+   "ask": [
+    "Is the fish opaque in the middle, parting into flakes?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Use oven gloves and set the hot dish on a board or trivet. The base stays hot for a while.",
+    "Spoon some juices over each portion. The bottom of the dish is where the flavour collects."
+   ]
+  }
+ }
+}

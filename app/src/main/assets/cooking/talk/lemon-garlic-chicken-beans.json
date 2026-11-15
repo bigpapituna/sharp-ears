@@ -1,0 +1,67 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Hold the bunch by the ends and slice them all in one go. Snip only the stalk end.",
+    "Beans with their stalks left on are tough and stringy, so a clean cut is worth the effort."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Heat the pan before the oil goes in, so it spreads thin and evenly right away.",
+    "Wait for shimmering ripples. If the oil starts to smoke, lower the heat for a moment."
+   ],
+   "ask": [
+    "Do you see shimmering ripples across the surface of the oil?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Listen for the sizzle as it lands. A loud, steady crackle means the pan is hot enough.",
+    "Resist the urge to nudge it. A gentle lift at one corner will tell you if it has a crust."
+   ],
+   "ask": [
+    "Is the crust golden brown at the edge of the chicken?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Press the thickest part with a spoon. Firm and springy with clear juices means the chicken is cooked.",
+    "If the outside is dark but the middle is still pale, turn the heat down and give it a little longer."
+   ],
+   "ask": [
+    "Does the breast feel springy, with clear juice when pressed?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Tent the foil loosely, so the crisp surface does not turn soft and steamy.",
+    "Leave it undisturbed. Slicing too early lets all the juices run out onto the plate."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Keep the lid on tight to hold the steam. Lifting it too often lets the heat escape.",
+    "The beans should still have a little snap. They finish cooking from their own heat later."
+   ],
+   "ask": [
+    "Do the beans taste tender but still have a slight snap?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Stir often so the garlic does not catch. It only needs a short time and should smell sweet.",
+    "Cut tomatoes soften quickly in a hot pan, so keep them moving until their skins begin to wrinkle."
+   ],
+   "ask": [
+    "Do the tomato skins look wrinkled and the garlic smell sweet?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Slice across the grain in thick pieces. Lean chicken is more tender cut this way.",
+    "Fan the slices over the beans. Scatter the parsley last, so it stays bright and green."
+   ]
+  }
+ }
+}

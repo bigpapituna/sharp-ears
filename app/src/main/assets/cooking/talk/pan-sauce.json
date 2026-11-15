@@ -1,0 +1,58 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use tongs or a fork and let the meat slide gently. Do not wipe the pan with a towel.",
+    "Tent the plate loosely with foil, so the meat stays warm while the sauce comes together."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Tilt the pan carefully and tip the extra fat into a heatproof bowl, not the sink.",
+    "Take your time. Hot fat can burn, so keep the pan low and your hand steady."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Chop the shallot very fine so it softens quickly. Large pieces would stay crunchy.",
+    "Stir as the shallot cooks. It should sizzle softly and smell sweet, not brown."
+   ],
+   "ask": [
+    "Does the shallot look see-through and smell sweet?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Use the edge of the spoon and scrape in long strokes across the whole base.",
+    "The liquid should turn a deeper colour as the bits dissolve. That is the flavour you want."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Keep the heat steady and let it bubble. Stirring only helps the bits dissolve, so it is not needed all the time.",
+    "Watch the level on the side of the pan. When the liquid is half the height it was, it has reduced enough."
+   ],
+   "ask": [
+    "Is the liquid about half its starting height?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Cut the butter into small cubes so they melt quickly and evenly.",
+    "The pan should be hot, but not bubbling. Too much heat splits the butter into grease."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Swirl rather than stir. The motion folds the butter into the liquid and makes it glossy.",
+    "If the sauce looks oily, add a splash of water or stock and keep swirling."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Spoon the sauce over the meat in a thin ribbon. A little goes a long way.",
+    "Warm plates keep the sauce loose and glossy while you eat."
+   ]
+  }
+ }
+}

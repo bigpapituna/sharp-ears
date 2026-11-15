@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "A middle shelf gives the heat room to circle round the tray, so everything cooks evenly.",
+    "Give the oven a full ten minutes, because a tray going into a cool oven steams rather than roasts."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Cut the strips about as wide as your thumb, so they stay juicy inside while the edges colour.",
+    "Keep every strip a similar width, so they all soften at the same pace."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Smashing the garlic with its skin on helps it roast sweet without burning on the hot tray.",
+    "Aim for wedges about as thick as your thumb, so the onion softens without falling apart."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Salt now, not later, because it draws out a little moisture that helps the edges caramelise.",
+    "Spread the pieces out a little as you toss, so the tray is not crowded."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Leave gaps between the pieces, because crowded vegetables steam and turn soft instead of roasting.",
+    "Setting the sausages in the middle keeps their fat close to the vegetables, which seasons them as it renders."
+   ],
+   "ask": [
+    "Is the oven up to temperature, with its light off or its beep sounded?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Hot, soapy water works best, and a quick rinse alone will not do the job.",
+    "Wipe the tap and the knife handle too, since they were touched along the way."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Listen for a gentle sizzle and look for the first browning on the tray's edges.",
+    "A hot oven does the work for you, so you can step away and tidy the kitchen."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use tongs rather than a fork, because piercing the skin lets the juices run out.",
+    "Scrape up any browned bits from the tray as you stir, since they carry plenty of flavour."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Smell for sweet, roasted peppers. A sharp, acrid smell means they have gone too far.",
+    "Wiggle a sausage. If the skin is taut and glossy brown on every side, it is close."
+   ],
+   "ask": [
+    "Are the sausage skins glossy and dark, and the pepper edges a little charred?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Use a thermometer in the thickest part if you have one, and keep it away from the tray.",
+    "The juices should run clear, not pink or cloudy, when you cut into the thickest sausage."
+   ],
+   "ask": [
+    "Do the juices run clear, with no pink anywhere in the middle?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Use a light hand, because balsamic is strong and a little goes a long way.",
+    "Scrape the tray with a spoon as you toss, so the browned bits and fat coat the vegetables."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Tearing keeps the leaves from bruising and turning dark, the way a knife can.",
+    "Add the basil at the very end, because the heat of the tray will release its scent."
+   ]
+  }
+ }
+}

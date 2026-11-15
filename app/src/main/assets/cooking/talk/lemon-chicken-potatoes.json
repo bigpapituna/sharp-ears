@@ -1,0 +1,103 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Cut the potatoes into similar sizes so they finish at the same time. A mix of big and small cooks unevenly.",
+    "Salt in the water seasons the inside of the potatoes. Be generous, as most of it drains away."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Cover the pot to bring it to the boil faster, then lift the lid slightly once it bubbles so it does not spill.",
+    "Watch for big bubbles rolling across the whole surface, not just a few at the edge."
+   ],
+   "ask": [
+    "Are big bubbles rolling across the surface of the water?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Use the tip of a knife and test the biggest potato. If it slides in with no push, they are tender.",
+    "If the pot is bubbling hard, lower the heat. Rough boiling breaks the edges before the middle is cooked."
+   ],
+   "ask": [
+    "Does the tip of a knife go in with hardly any push?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Keep the paper towels handy and press firmly. A dry skin is the difference between golden and pale.",
+    "Season from a little height so the salt falls evenly. Be generous, as the chicken is thick."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Shake the colander and then return the potatoes to the hot pot. The leftover heat drives off the moisture.",
+    "Leave the lid off. Escaping steam is what dries the surface, and a dry surface fries crisp."
+   ],
+   "ask": [
+    "Have the potatoes stopped steaming and look chalky on the outside?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Tilt the pan so the oil runs from side to side. Thin and runny oil means the pan is ready.",
+    "If you see wisps of smoke, take the pan off the heat for a moment. That is too hot."
+   ],
+   "ask": [
+    "Is the oil moving easily, with no smoke, ready for the chicken?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Listen for a steady sizzle. If it goes silent, the pan is too cool, and if it spits wildly, turn it down.",
+    "Resist the urge to nudge it. Peek at an edge to see the colour, but keep the chicken in place."
+   ],
+   "ask": [
+    "Does the edge of the skin look deep golden brown?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Press the thickest part with a fork or spoon. The meat should feel firm, and the juices should look clear, not pink.",
+    "Keep the heat at medium so the outside does not burn before the inside is cooked."
+   ],
+   "ask": [
+    "Does the thickest part feel firm, with clear juices?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Foil should sit loosely on top, like a tent. A tight seal traps steam and softens the crisp skin.",
+    "Keep the plate near the pan so the chicken stays warm while you finish the potatoes."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Smash gently at first. If the potatoes crumble, they are still hot and fragile, so use a lighter touch.",
+    "Leave a little space between them. Potatoes that are touching steam and crisp more slowly."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Look at the edges first. When they turn deep gold, the underside is usually ready.",
+    "If any pieces are paler, slide them to the hottest part of the pan. The potatoes crisp as they sit."
+   ],
+   "ask": [
+    "Can you see a golden crust at the edges?"
+   ]
+  },
+  "13": {
+   "chat": [
+    "Add the butter in a single piece so it melts slowly. Garlic goes in as it starts to foam.",
+    "Stir in a circle so the garlic does not sit still. It should smell sweet, never sharp or burnt."
+   ]
+  },
+  "14": {
+   "chat": [
+    "Squeeze the lemon over a bowl or your hand to catch the seeds. A stray seed turns bitter.",
+    "Spoon the butter over the potatoes as well as the chicken. Everything should come out glossy and fragrant."
+   ]
+  }
+ }
+}
