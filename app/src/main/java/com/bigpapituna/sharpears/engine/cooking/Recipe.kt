@@ -72,24 +72,20 @@ object Recipes {
     fun find(id: String): Recipe? = all.firstOrNull { it.id == id } ?: remote[id] ?: remoteRead?.invoke(id)?.also { remote[id] = it }
 
     /**
-     * 2.20.2: assets/cooking/clips.json ({recipeId: {stepIndex: "<file>.mp4"}}, written by scripts/encode_clips.py), the steps
-     * whose photo gives way to a streamed clip. Not a recipe: RecipeTest skips it like coach_*.json.
+     * cook-hosted: the built-in recipes' step clips, {recipeId: {stepIndex: path on the media host}}, from the host's
+     * cooking/clips.json (engine/cooking/HostedClips.kt; ui/cooking/Media.kt ClipFeed sets it). Empty until it is read, and
+     * for good with no media host or no kept copy offline: every step then shows its photo.
      */
-    val clips: Map<String, Map<Int, String>> by lazy {
-        val r = read ?: { f -> java.io.File("src/main/assets/cooking/$f").readText() }
-        (MiniJson.read(r("clips.json")) as Map<*, *>).entries.associate { (id, steps) ->
-            id as String to (steps as Map<*, *>).entries.associate { (i, f) -> (i as String).toInt() to f as String }
-        }
-    }
+    @Volatile var clips: Map<String, Map<Int, String>> = emptyMap()
 
     /**
      * Where [recipeId]'s step [index] clip streams from: null without a clip or without a media host ([base] empty). A Trending
-     * recipe names its own clip paths (2.21); a bundled one's are in clips.json, under cooking/.
+     * or library recipe names its own clip paths (2.21); a built-in one's are in [clips].
      */
     fun clipUrl(base: String, recipeId: String, index: Int): String? {
         if (base.isEmpty()) return null
         remote[recipeId]?.let { r -> return r.clips[index]?.let { base + it } }
-        return clips[recipeId]?.get(index)?.let { "${base}cooking/$it" }
+        return clips[recipeId]?.get(index)?.let { base + it }
     }
 
     /** 2.21: Tonight's tagged shelves (engine/cooking/Kitchen.kt Shelf); a Trending recipe's unknown ones are dropped. */

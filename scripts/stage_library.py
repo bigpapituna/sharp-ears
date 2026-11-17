@@ -14,30 +14,36 @@ Writes, under <out> at exactly the media host's paths (upload <out> as it is to 
                                  checked first like the app reads it; its entry's "talk" names it. A recipe without one, or with
                                  one that does not check (printed, the staged copy removed), has no "talk": recipe.json never
                                  changes for it, since older versions read recipe.json strictly and never ask for talk.json
-  recipes/<id>/cover.webp, step-<n>.webp (copied), clip-<i>.mp4 (encoded as scripts/encode_clips.py does: 960x540 H.264 High,
-                                 CRF 26 capped near 1.5 Mbps, no audio, +faststart, the first 8 s; 24 fps kept, the 1280x704
-                                 source cropped to 16:9, not stretched; CPU libx264). An output newer than its source is kept.
+  recipes/<id>/cover.webp, step-<n>.webp (copied), clip-<i>.mp4 (stage_builtin_clips.encode: 960x540 H.264 High, CRF 26
+                                 capped near 1.5 Mbps, no audio, +faststart, the first 8 s; 24 fps kept, the 1280x704 source
+                                 cropped to 16:9, not stretched; CPU libx264). An output newer than its source is kept.
+  cooking/clips.json, cooking/clips/<id>/clip-<i>-<h>.mp4
+                                 cook-hosted: the built-in recipes' clips (assets/cooking) from the same picks and the clips
+                                 2.29 played (<art>/video), and their map: scripts/stage_builtin_clips.py
   UPLOAD.md                      file count, total size, every path, and per recipe the stand-in photos to re-stage later
 and in the app: the library's coach rows appended to app/src/main/assets/cooking/coach_cooking.json (a key already there is
 kept) and Liam's recordings copied into app/src/afterdark/assets/coach/male_us/course/<key>.ogg (a batch with no render: its
 lines fall back to the normal voice). Re-run it as photos, clips and renders arrive; it only adds and refreshes.
 
-    python scripts/stage_library.py [recipes] [out] [picks] [voices]
+    python scripts/stage_library.py [recipes] [out] [picks] [voices] [art]
 """
 import hashlib
 import json
 import re
 import shutil
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
+import stage_builtin_clips as builtin
+from stage_builtin_clips import encode, newer
+
 RECIPES = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\recipes")
 OUT = Path(sys.argv[2] if len(sys.argv) > 2 else r"D:\ai\sharp-ears-media")
 PICKS = Path(sys.argv[3] if len(sys.argv) > 3 else r"D:\ai\sharp-ears-steps\picks")
 VOICES = Path(sys.argv[4] if len(sys.argv) > 4 else r"D:\tts-voices\liam")
+ART = Path(sys.argv[5] if len(sys.argv) > 5 else r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\art")
 APP = Path(__file__).resolve().parent.parent / "app" / "src"
 COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
 COURSE = APP / "afterdark" / "assets" / "coach" / "male_us" / "course"
@@ -47,26 +53,10 @@ def key(text: str) -> str:          # SpokenCatalog.key
     return hashlib.sha1(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()[:16]
 
 
-def newer(dst: Path, src: Path) -> bool:
-    return dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
-
-
 def copy(src: Path, dst: Path):
     dst.parent.mkdir(parents=True, exist_ok=True)
     if not newer(dst, src) or dst.stat().st_size != src.stat().st_size:
         shutil.copy2(src, dst)
-
-
-def encode(src: Path, dst: Path):
-    if newer(dst, src):
-        return
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dst.with_suffix(".part.mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-t", "8", "-an",
-                    "-vf", "scale=960:540:force_original_aspect_ratio=increase:flags=lanczos,crop=960:540,setsar=1",
-                    "-c:v", "libx264", "-threads", "4", "-profile:v", "high", "-preset", "slow", "-crf", "26", "-maxrate", "1500k",
-                    "-bufsize", "3000k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp)], check=True)
-    tmp.replace(dst)
 
 
 def talk_problem(t, steps: int) -> str | None:
@@ -157,9 +147,14 @@ for ids in batches:
         manifest.append(item)
         stand_ins[rid], clip_count[rid] = missing, len(clips)
 
+# cook-hosted: the built-in recipes' clips and their map (scripts/stage_builtin_clips.py), encoded with the library's.
+builtin_jobs, builtin_clips, builtin_report = builtin.plan(OUT, PICKS, ART)
+encodes += builtin_jobs
+
 # CPU only (libx264), four at a time with four threads each.
 with ThreadPoolExecutor(max_workers=4) as pool:
     list(pool.map(lambda j: encode(*j), encodes))
+builtin_version = builtin.write_map(OUT, builtin_clips)
 
 # The version is the day plus a hash of everything staged: it changes only when a recipe or the list does.
 digest = hashlib.sha1(("".join(staged_json) + json.dumps(manifest)).encode("utf-8")).hexdigest()[:8]
@@ -205,7 +200,10 @@ lines = [f"# Media host upload: recipe library {version}", "",
          f"- Recipes: {len(manifest)} (batches {', '.join(f'{i}: {len(b)}' for i, b in enumerate(batches, 1))})",
          f"- Step clips: {sum(clip_count.values())}; stand-in photo steps: {sum(len(v) for v in stand_ins.values())}"
          f" in {sum(1 for v in stand_ins.values() if v)} recipes",
-         f"- Talk files: {talks}" + (f"; skipped (not staged): {'; '.join(talk_skipped)}" if talk_skipped else ""), "",
+         f"- Talk files: {talks}" + (f"; skipped (not staged): {'; '.join(talk_skipped)}" if talk_skipped else ""),
+         f"- Built-in recipes' clips ({builtin.MAP}, version {builtin_version}): {sum(len(v) for v in builtin_clips.values())}"
+         f" steps in {len(builtin_clips)} recipes ({builtin_report['picks']} picks, {builtin_report['old']} that 2.29 played),"
+         f" under cooking/clips/<id>/" + (f"; skipped: {'; '.join(builtin_report['skipped'])}" if builtin_report["skipped"] else ""), "",
          "## Stand-ins to re-stage", "",
          "Each line is a step whose own photo is not made yet: its recipe.json shows another photo there. When the real file lands",
          "in the recipe folder, re-run the script: recipe.json then names the real path (a new path, so phones fetch it), the manifest's",
@@ -230,5 +228,6 @@ lines += ["## Every path", "", "```"] + [p.relative_to(OUT).as_posix() for p in 
 
 print(f"{len(manifest)} recipes, {sum(clip_count.values())} clips, {sum(len(v) for v in stand_ins.values())} stand-in steps;"
       f" {len(files)} files, {total / 1e6:.1f} MB in {OUT}; version {version}")
+print(builtin.summary(builtin_clips, builtin_report, builtin_version) + "".join(f"\n  skipped {w}" for w in builtin_report["skipped"]))
 print(f"talk: {talks} talk files staged, {len(talk_skipped)} skipped" + "".join(f"\n  skipped {t}" for t in talk_skipped))
 print(f"coach: {added} rows added ({len(rows)} in all), {copied} recordings copied, {len(unvoiced)} lines with no recording")

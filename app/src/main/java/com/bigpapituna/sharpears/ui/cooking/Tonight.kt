@@ -88,6 +88,7 @@ import com.bigpapituna.sharpears.ui.Numeric
 fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (CourseLesson) -> Unit, onLesson: (CourseLesson) -> Unit) {
     LaunchedEffect(Unit) { TrendingFeed.start() }
     LaunchedEffect(Unit) { LibraryFeed.start() }
+    LaunchedEffect(Unit) { ClipFeed.start() }       // cook-hosted: the built-in recipes' clip map, ready before a cook opens
     val trending = TrendingFeed.shown()
     // 2.26: the library's recipes (recipes/library.json) are on the shelves below like a bundled dish, never on Trending's.
     val library = LibraryFeed.shown()
