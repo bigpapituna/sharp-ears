@@ -55,7 +55,7 @@ class KitchenFixWiringTest {
     @Test fun aDishSpeaksCookingNotPiano() {
         val lesson = src("ui/LessonScreen.kt")
         // K-07: a long title ends in an ellipsis; K-10: a dish's card counts its recipe's steps, no Retries.
-        assertTrue("maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis" in lesson)
+        assertTrue("maxLines = if (cookWide) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis" in lesson)
         assertTrue("if (cooked != null) emptyList() else listOf(Stat(\"\$retries\"" in lesson)
         // K-09: the dinner line and Plan my week are for dinners only.
         assertTrue("if (r.category != \"dinner\") null else Heated.next(PaceBag.DINNER_START)" in src("ui/cooking/RecipePage.kt"))

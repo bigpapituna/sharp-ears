@@ -150,6 +150,12 @@ class SpeakingPolicy(
     }
 
     /**
+     * 2.32.0 walk fix: [text] would make no sound (the kitchen with the coach on, a line he has not recorded: [World.narratedOnly]),
+     * so the screen must show it. It never makes the voice [speaking], so a listener does not pause for it.
+     */
+    fun silent(text: String): Boolean = world.enabled && world.natural && !world.kid && world.narratedOnly && choose(plainText(text)).first != Source.NARRATION
+
+    /**
      * Says [text]. [interrupt] cuts off whatever is being said or waiting. [deferrable] false drops the line (instead of
      * holding it) while the mic listens, for lines that are stale a moment later.
      */

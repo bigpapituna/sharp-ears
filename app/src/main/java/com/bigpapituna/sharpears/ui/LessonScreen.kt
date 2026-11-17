@@ -422,8 +422,9 @@ fun LessonScreen(
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
                     if (!kid) Text(if (level == null) "Tonight" else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
-                    // 2.22.1 (QA K-07): a long Trending title ends in an ellipsis, not cut mid-word.
-                    Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    // 2.22.1 (QA K-07): a long Trending title ends in an ellipsis, not cut mid-word. 2.32.0 walk fix: a cook session's
+                    // title wraps to a second line first ("Lemon garlic chicken with ..." on a phone).
+                    Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = if (cookWide) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                         modifier = Modifier.semantics { heading() })
                 }
             }
@@ -574,11 +575,13 @@ fun LessonScreen(
                 }
             }
         }
-        Row(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().padding(horizontal = 28.dp, vertical = 12.dp),
+        // 2.32.0: a cook session's row would be empty (no Back, the session finishes itself): none, its height is the step's.
+        if (!cookWide || finished) Row(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().padding(horizontal = 28.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (finished && onNext != null && !kid) OutlinedButton(onClick = onBack) { Text("All lessons") }
             // Back steps through the scenes of a reading step first, then to the step before. A kid gets one button only.
-            if (!kid && !finished && (index > 0 || (scenes?.index ?: 0) > 0)) OutlinedButton(onClick = {
+            // 2.32.0 walk fix (open since 2.21): not under a cook session, which has the top arrow, Repeat and its own steps.
+            if (!kid && !finished && !cookWide && (index > 0 || (scenes?.index ?: 0) > 0)) OutlinedButton(onClick = {
                 val sc = scenes
                 if (sc != null && sc.index > 0) sc.go(sc.index - 1) else { go(index - 1); run++ }
             }) { Text("Back") }

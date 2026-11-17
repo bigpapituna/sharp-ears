@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,12 +61,13 @@ internal fun playCardRoom(card: PlayCard?): Dp = if (card != null && card.kind =
  * card's four; answered, the line said for it in their place.
  */
 @Composable
-internal fun PlayCardView(card: PlayCard, play: PlayContent, onPick: (Int) -> Unit) {
+internal fun PlayCardView(card: PlayCard, play: PlayContent, modifier: Modifier = Modifier, onPick: (Int) -> Unit) {
     val question = when (card.kind) { CardKind.TASTE -> CookPlay.TASTE_ASK; else -> play.wait(card.id)?.say ?: return }
     val answers = when (card.kind) { CardKind.TASTE -> Taste.entries.map { it.label }; else -> play.wait(card.id)?.answers ?: return }
-    PlayBox {
+    PlayBox(modifier) {
+        // 2.32.0 walk fix: the whole question (it was cut at three lines on the Fold with room to spare); short of room, it scrolls.
         Text(if (card.picked < 0) question else card.reply, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })
         if (card.picked < 0) answers.chunked(2).forEachIndexed { row, pair ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pair.forEachIndexed { i, label ->
@@ -78,21 +80,35 @@ internal fun PlayCardView(card: PlayCard, play: PlayContent, onPick: (Int) -> Un
 
 /** "What's next": the following step's words ([number] is its number; null: none, the last step), with a close. */
 @Composable
-internal fun PeekCard(number: Int?, text: String, onClose: () -> Unit) {
-    PlayBox {
+internal fun PeekCard(number: Int?, text: String, modifier: Modifier = Modifier, onClose: () -> Unit) {
+    PlayBox(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (number != null) "Coming up: step $number" else "Coming up", style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
             IconButton(onClick = onClose, Modifier.size(32.dp)) { Icon(painterResource(R.drawable.ic_close), contentDescription = "Close", modifier = Modifier.size(18.dp)) }
         }
-        Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })
+    }
+}
+
+/**
+ * 2.32.0 walk fix: what the voice could not say (the coach on and the line not recorded yet: a handoff, a tip, a pace line, the
+ * pair's start), newest last, each for its reading time (CookPlay.readMs). Before, the log said "shown, not said" and nothing showed.
+ */
+@Composable
+internal fun ShownCard(lines: List<String>, modifier: Modifier = Modifier) {
+    PlayBox(modifier) {
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite },
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface) }
+        }
     }
 }
 
 @Composable
-private fun PlayBox(content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 10.dp),
+private fun PlayBox(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
 

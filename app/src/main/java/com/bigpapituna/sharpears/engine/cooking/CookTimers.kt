@@ -12,12 +12,16 @@ data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val 
 object CookTimers {
     /**
      * [step]'s timer started at [now] for [seconds]: once per step, so going back to it never starts it again. 2.22.1 (QA K-04): a
-     * [name] already on the bar gets its step's number ("steaks, step 6"), so no two pills or "Time's up" lines read the same.
+     * [name] already on the bar gets its step's number ("steaks, step 6"), so no two pills or "Time's up" lines read the same;
+     * 2.32.0: and the one already there gets its own ("steaks, step 5").
      */
     fun start(timers: List<KitchenTimer>, step: Int, seconds: Int, name: String?, now: Long): List<KitchenTimer> {
         if (seconds <= 0 || timers.any { it.step == step }) return timers
-        val unique = name?.let { n -> if (timers.any { !it.cleared && it.name == n }) "$n, step ${step + 1}" else n }
-        return timers + KitchenTimer(step, unique, now + seconds * 1000L)
+        // 2.32.0 walk fix: "Chicken" and "Chicken, step 6" read as the same timer; now both say their step ("Chicken, step 5").
+        fun same(t: KitchenTimer) = name != null && !t.cleared && (t.name == name || t.name == "$name, step ${t.step + 1}")
+        if (timers.none(::same)) return timers + KitchenTimer(step, name, now + seconds * 1000L)
+        return timers.map { if (same(it)) it.copy(name = "$name, step ${it.step + 1}") else it } +
+            KitchenTimer(step, "$name, step ${step + 1}", now + seconds * 1000L)
     }
 
     /** The timers that have ended at [now] and not been announced yet, soonest first. */

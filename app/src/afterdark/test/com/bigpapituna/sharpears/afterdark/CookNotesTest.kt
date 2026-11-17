@@ -184,14 +184,41 @@ class CookNotesTest {
         assertEquals(listOf("first-dessert", "first-date-night"), k.notes.due())
         assertTrue(k.notes.next(all, everything))
         assertEquals("m-first-dessert", k.cook(all, day.plusDays(8)))
-        // The third cook, a skill, meets cook-3 and first-skill: they wait behind the one already due, in MILESTONES order.
+        // The third cook, a skill, meets first-skill (2.32.0: a skill counts toward no count): it waits behind the one already due.
         assertEquals("m-first-date-night", k.cook(all, day.plusDays(16), category = "skill"))
-        assertEquals(listOf("cook-3", "first-skill"), k.notes.due())
-        assertEquals("m-cook-3", k.cook(all, day.plusDays(24)))
-        assertEquals("m-first-skill", k.cook(all, day.plusDays(32)))
-        assertEquals("the fifth cook met cook-5, after first-skill", "m-cook-5", k.cook(all, day.plusDays(40)))
+        assertEquals(listOf("first-skill"), k.notes.due())
+        // The third dish meets cook-3, which waits behind first-skill.
+        assertEquals("m-first-skill", k.cook(all, day.plusDays(24)))
+        assertEquals("m-cook-3", k.cook(all, day.plusDays(32)))
+        assertEquals("the fifth dish met cook-5", "m-cook-5", k.cook(all, day.plusDays(40)))
         assertEquals("then the sequence", "s1", k.cook(all, day.plusDays(48)))
         assertEquals(emptyList<String>(), k.notes.due())
+    }
+
+    /**
+     * 2.32.0 walk fix: after a braise lesson the note was "Your first dinner with me". A skill counts toward no count, and a note
+     * that speaks of dinner waits for a dish; the skill hears first-skill, or the next note of the sequence that does not.
+     */
+    @Test fun aSkillLessonNeverHearsOfDinner() {
+        val first = CookNote("first", "first-cook", mapOf("any" to "Your first dinner with me."))
+        val skill = CookNote("skill", "first-skill", mapOf("any" to "You learned something today."))
+        val three = CookNote("three", "cook-3", mapOf("any" to "Three dinners together now."))
+        val dinnerSeq = CookNote("d1", CookNotes.SEQ, mapOf("w" to "Dinner looked gorgeous, girl.", "m" to "Dinner looked gorgeous, boy."))
+        val plainSeq = CookNote("p1", CookNotes.SEQ, mapOf("any" to "Leave the dishes for later."))
+        val notes = listOf(first, skill, three, dinnerSeq, plainSeq)
+        val k = Kitchen()
+        assertEquals("a skill first: first-skill, not first-cook", "skill", k.cook(notes, day, category = "skill"))
+        assertEquals("then a skill hears the sequence, past the note about dinner", "p1", k.cook(notes, day.plusDays(8), category = "skill"))
+        assertNull("nothing left that fits a skill", k.cook(notes, day.plusDays(16), category = "skill"))
+        assertEquals(emptyList<String>(), k.notes.due())
+        assertEquals("the first dish is the first cook", "first", k.cook(notes, day.plusDays(24)))
+        assertEquals("d1", k.cook(notes, day.plusDays(32)))
+        assertEquals("the third dish, whatever the skills between", "three", k.cook(notes, day.plusDays(40)))
+        // Against the real file: every note a skill can hear says no "dinner"; the dinner ones are there for the dishes.
+        val real = CookNotes.parse(file.readText())
+        val forSkills = real.filter { !CookNotes.aboutDinner(it) }
+        assertTrue(forSkills.any { it.trigger == "first-skill" } && forSkills.count { it.trigger == CookNotes.SEQ } >= 10)
+        assertTrue(real.filter { it.trigger in listOf("first-cook", "cook-3", "cook-5", "cook-10", "cook-20", "three-in-a-week") }.all(CookNotes::aboutDinner))
     }
 
     @Test fun eachMilestoneIsMetAsItSays() {

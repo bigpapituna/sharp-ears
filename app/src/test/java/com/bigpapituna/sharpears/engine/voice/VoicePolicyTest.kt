@@ -87,6 +87,28 @@ class VoicePolicyTest {
         assertEquals("model:About 7 minutes left on the timer.", order.last())
     }
 
+    /**
+     * 2.32.0 walk fix: the log said "shown, not said" and nothing showed. [SpeakingPolicy.silent] tells the cook session which
+     * lines to show, and a silent line never makes the voice speak, so the listener does not pause for it.
+     */
+    @Test fun aLineTheCoachHasNotRecordedIsSilentAndNeverHoldsTheMic() {
+        world.narratedOnly = true
+        world.narrated[SpokenCatalog.key("Dice the onion.")] = "coach/male_us/course/onion.ogg"
+        val handoff = "Hand the spoon over. It's your date's turn."
+        assertTrue(policy.silent(handoff))
+        assertFalse(policy.silent("Dice the onion."))
+        val changes = ArrayList<Boolean>()
+        val watched = object : SpeakingPolicy.World by world { override fun changed(speaking: Boolean) { changes += speaking } }
+        val p = SpeakingPolicy(watched, { clip }, { now })
+        p.speak(handoff)
+        assertFalse(p.speaking); assertFalse(p.holdsMic)
+        assertTrue("never told it speaks", true !in changes)
+        assertTrue(order.isEmpty())
+        // Off the kitchen, or for a kid, nothing is silent this way (they hear the pup or the phone's voice).
+        world.narratedOnly = false; assertFalse(policy.silent(handoff))
+        world.narratedOnly = true; world.kid = true; assertFalse(policy.silent(handoff))
+    }
+
     @Test fun anInterruptCutsOffWhatIsSaidAndWhatWaits() {
         policy.speak("One."); policy.speak("Two.")
         policy.speak("Three.", interrupt = true)

@@ -21,7 +21,7 @@ class CookTwoWiringTest {
         // The handoff is in the step's opening, after the recreate guard and before the step's own line.
         val opening = s.indexOf("if (opened == at) return@LaunchedEffect")
         val handoff = s.indexOf("CookTwo.handoffAt(at, swapped, handed, talk)?.let { handOff(it) }")
-        assertTrue(opening in 1 until handoff && handoff < s.indexOf("say(step.text)", opening))
+        assertTrue(opening in 1 until handoff && handoff < s.indexOf("say(step.text, onScreen = true)", opening))
         // Once a step: handOff marks it; the greeting once a cook, never QUIET.
         assertTrue("handed += at" in s && "if (!together || greeted || talk == CookTalk.QUIET || play.two.start.isEmpty()) return" in s)
         assertTrue("if (talk != CookTalk.QUIET) { greetTwo(); say(PREP_LINE) }" in s && "if (at == 0) greetTwo()" in s)

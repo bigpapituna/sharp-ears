@@ -492,20 +492,23 @@ object CookNotes {
         val now = cooks.firstOrNull() ?: return emptyList()
         val before = cooks.drop(1)
         val week = Cookbook.week(now.day)
+        // 2.32.0 walk fix: the counts are of dishes, not skill lessons ("Your first dinner with me" came after a braise lesson):
+        // a skill counts toward none of them, and the first dish after skills is the first cook.
+        val dishes = if (now.category == SKILL) emptyList() else cooks.filter { it.category != SKILL }
         fun first(of: (Cooked) -> Boolean) = of(now) && before.none(of)
         return MILESTONES.filter { t ->
             when (t) {
                 // cook-two: the first dinner cooked with Cooking together on; first in MILESTONES, so it goes ahead of any met with it.
                 "first-dinner-together" -> first { it.together && it.category == "dinner" }
-                "first-cook" -> cooks.size == 1
-                "cook-3" -> cooks.size == 3
-                "cook-5" -> cooks.size == 5
-                "cook-10" -> cooks.size == 10
-                "cook-20" -> cooks.size == 20
+                "first-cook" -> dishes.size == 1
+                "cook-3" -> dishes.size == 3
+                "cook-5" -> dishes.size == 5
+                "cook-10" -> dishes.size == 10
+                "cook-20" -> dishes.size == 20
                 "first-dessert" -> first { it.category == "dessert" }
                 "first-date-night" -> first { "date-night" in it.shelves }
-                "first-skill" -> first { it.category == "skill" }
-                "three-in-a-week" -> cooks.count { Cookbook.week(it.day) == week } >= 3
+                "first-skill" -> first { it.category == SKILL }
+                "three-in-a-week" -> dishes.count { Cookbook.week(it.day) == week } >= 3
                 "cooked-again" -> before.any { it.recipeId == now.recipeId }
                 "five-stars" -> before.firstOrNull()?.rating == 5
                 else -> false
@@ -521,14 +524,22 @@ object CookNotes {
      * (CookNoteBook.earn drops it from the due ones). A note's heat ([heatOf]): its own, else [heats]' (heat.json), else 2.
      */
     fun pick(notes: List<CookNote>, earned: Set<String>, due: List<String>, recorded: (String) -> Boolean,
-             dial: Int? = null, heats: Map<String, Int> = emptyMap()): CookNote? {
-        fun open(n: CookNote) = n.key !in earned && recorded(n.key)
+             dial: Int? = null, heats: Map<String, Int> = emptyMap(), skill: Boolean = false): CookNote? {
+        // 2.32.0 walk fix: after a skill lesson, a note that speaks of dinner is passed over (it stays for a dish; a milestone due
+        // stays due). ponytail: a word test on the captions, as the taste card's; a field in cook_notes.json if words mislead it.
+        fun open(n: CookNote) = n.key !in earned && recorded(n.key) && !(skill && aboutDinner(n))
         due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) && fits(it, dial, heats) } }?.let { return it }
         val seq = notes.filter { it.trigger == SEQ && open(it) }
         if (dial == null) return seq.firstOrNull()
         val levels = Heat.levels(dial, seq.map { heatOf(it, heats) }.toSet())
         return seq.firstOrNull { heatOf(it, heats) in levels }
     }
+
+    /** The category of a skill lesson's cook (Cooked.category). */
+    const val SKILL = "skill"
+    private val DINNER = Regex("\\bdinners?\\b", RegexOption.IGNORE_CASE)
+    /** [n] speaks of dinner in any of its versions: not a note for a skill lesson (2.32.0). */
+    fun aboutDinner(n: CookNote): Boolean = n.captions.values.any { DINNER.containsMatchIn(it) }
 
     /** A note's heat: its own, else [heats]' (heat.json), else 2. */
     fun heatOf(n: CookNote, heats: Map<String, Int>): Int = n.heat ?: heats[n.key] ?: Heat.DEFAULT
@@ -582,7 +593,7 @@ class CookNoteBook(private val book: Cookbook) {
         // 2.31.0 gate: a milestone whose note is hotter than the dial passes unheard, as one met with the coach off would.
         val due = (due() + CookNotes.met(history)).distinct()
             .filter { t -> t !in given && notes.any { it.trigger == t && it.key !in keys && recorded(it.key) && CookNotes.fits(it, dial, heats) } }
-        val note = CookNotes.pick(notes, keys, due, recorded, dial, heats)
+        val note = CookNotes.pick(notes, keys, due, recorded, dial, heats, skill = history.first().category == CookNotes.SKILL)
         book.setExtra(HEARD, at.toString())
         book.setExtra(DUE, due.filter { it != note?.trigger }.joinToString(",").ifEmpty { null })
         if (note != null) book.setExtra(EARNED, MiniJson.write((listOf(EarnedNote(note.key, at, history.first().day)) + earned).map {

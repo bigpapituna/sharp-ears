@@ -7,15 +7,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -176,8 +178,20 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val swapped = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
     val handed = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
     var greeted by rememberSaveable { mutableStateOf(false) }
+    // 2.32.0 walk fix: the lines the voice cannot say (the coach on, a line he has not recorded: Voice.silent) and that are not
+    // on screen already, each with when it leaves (CookPlay.readMs); shown on a card under the step (ShownCard). Not saved: a
+    // recreate says nothing again, so it has nothing new to show.
+    val shownLines = remember { mutableStateListOf<Pair<String, Long>>() }
 
-    fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
+    /** Says [line]; one the voice cannot say is shown on a card for its reading time, unless [onScreen] (the step's words, a card's). */
+    fun say(line: String, interrupt: Boolean = false, onScreen: Boolean = false) {
+        if (!onScreen && voice.silent(line)) {
+            shownLines += line to SystemClock.elapsedRealtime() + CookPlay.readMs(line)
+            while (shownLines.size > SHOWN_AT_ONCE) shownLines.removeAt(0)     // ponytail: the newest two; quick taps skip the oldest
+            Log.d(TAG, "cook: shown on a card (not said): \"$line\"")
+        }
+        voice.speak(line, interrupt = interrupt)
+    }
     fun dropCard(why: String) { card?.let { Log.d(TAG, "cook: step ${it.step + 1} ${it.kind.name.lowercase()} card ${it.id} left ($why)"); card = null } }
 
     /** cook-two: the pair's line as the session opens, once (not QUIET). */
@@ -241,8 +255,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             doneLine.value = if (!dinner) finish else if (together && play.two.finish.isNotEmpty()) Heated.next(CookTwo.FINISH_BAG, play.two.finish)
                 else Heated.next(PaceBag.DINNER_DONE)
             if (talk != CookTalk.QUIET) {
-                say(finish, interrupt = line == null && react)   // not over CHAT_YES
-                if (dinner) say(doneLine.value)
+                say(finish, interrupt = line == null && react, onScreen = !dinner)   // not over CHAT_YES; a skill shows it as its finish line
+                if (dinner) say(doneLine.value, onScreen = true)
             }
             phase = Phase.FINISH
         } else { at++; view = at }
@@ -254,7 +268,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         waits++; waitedOn += at
         card = PlayCard(CardKind.valueOf(m.kind.name), m.id, at, t)
         Log.d(TAG, "cook: step ${at + 1} wait moment ${m.id} ($waits of ${CookPlay.PER_COOK}): \"${m.say}\"")
-        say(m.say)
+        say(m.say, onScreen = true)
     }
     /** cook-play: the card's answer [i] (a button or its words): the line for it said and shown, a skipped dare just leaves. */
     fun answer(i: Int, by: String) {
@@ -268,7 +282,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         Log.d(TAG, "cook: step ${c.step + 1} ${c.kind.name.lowercase()} card ${c.id} answered ${i + 1} by $by$right${if (line.isBlank()) ", nothing said" else ": \"$line\""}")
         if (line.isBlank()) { card = null; return }
         card = c.copy(picked = i, reply = line, since = SystemClock.elapsedRealtime())
-        say(line, interrupt = true)
+        say(line, interrupt = true, onScreen = true)
     }
     fun command(c: CookCommand, by: String) {
         quietFrom = SystemClock.elapsedRealtime()
@@ -296,7 +310,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 peek = at + 1; peekAt = SystemClock.elapsedRealtime()
                 val line = steps.getOrNull(peek)?.text ?: CookPlay.LAST_STEP
                 Log.d(TAG, "cook: what's next on step ${at + 1} by $by: \"$line\"")
-                say(line, interrupt = true)
+                say(line, interrupt = true, onScreen = true)
             }
             c == CookCommand.HELP -> if (play.rescue.isNotEmpty()) { Log.d(TAG, "cook: help opened by $by"); rescueOpen = true; rescueId = null }
             c == CookCommand.YES || c == CookCommand.NOT_YET -> if (asking) {
@@ -307,7 +321,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             }
             c == CookCommand.SWAP -> swap(by)
             c == CookCommand.NEXT -> next(by)
-            c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true) }
+            c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true, onScreen = true) }
             else -> CookPace.howLong(steps[view], view, timers, SystemClock.elapsedRealtime()).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
         }
     }
@@ -347,7 +361,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             CookTwo.handoffAt(at, swapped, handed, talk)?.let { handOff(it) }
         }
         if (talk == CookTalk.CHATTY && at == 0) say(Heated.next(PaceBag.CHAT_START))
-        say(step.text)
+        say(step.text, onScreen = true)
         // cook-talk: the step's next tip in turn (its chat, then its talk file's), never one this cook has heard; none once all are.
         if (talk == CookTalk.CHATTY) turns.tip(recipe, at, talkLines, heard)?.let { tip ->
             heard += tip
@@ -359,7 +373,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             tasted += at
             card = PlayCard(CardKind.TASTE, "taste", at, t)
             Log.d(TAG, "cook: step ${at + 1} taste card")
-            say(CookPlay.TASTE_ASK)
+            say(CookPlay.TASTE_ASK, onScreen = true)
         }
     }
     // The clock: every timer's end (on the steps and at the finish) and the step's check-in.
@@ -370,7 +384,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             now = SystemClock.elapsedRealtime()
             val talkingNow = voice.speaking.value || voice.extraTalking.value
             if (talkingNow) voiceAt = now
-            if (phase != Phase.PREP) {
+            // 2.32.0 walk fix: only while cooking; a finished cook shows no timers and says no "Time's up".
+            if (phase == Phase.COOK) {
                 val due = CookTimers.due(timers, now)
                 // 2.30.0: the build's extra talking through the speaker (Voice.extraTalking: a coach line, or the voice note on
                 // the finish screen, Extras.CookNote) is not talked over: a timer's line waits for its end, then is said.
@@ -395,6 +410,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 if (!talkingNow && CookPlay.cardOver(c, now, voiceAt)) dropCard(if (c.picked < 0) "no answer" else "its reply shown")
                 else if (c.kind != CardKind.TASTE && c.picked < 0 && CookPlay.timerClosing(timers, now)) dropCard("a timer nears its end")
             }
+            shownLines.removeAll { it.second <= now }
             if (peek >= 0 && !talkingNow && now - maxOf(peekAt, voiceAt) >= CookPlay.PEEK_MS) peek = -1
             if (phase == Phase.COOK && CookTwo.waits(play, together).isNotEmpty() && CookPlay.waitDue(talk, steps[at], at, view == at, timers, now,
                     quietMs = now - maxOf(voiceAt, quietFrom, stepAt), busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn))
@@ -404,20 +420,22 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
 
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // 2.32.0 walk fix: a skill's finish has no status row (it said "Ready" beside nothing that listens); a dinner's says it is ready.
+        if (phase != Phase.FINISH || recipe.category == "dinner") Row(verticalAlignment = Alignment.CenterVertically) {
             // 2.20 merge: the dish (or the skill) in the header; 2.21: a Trending dish's own photo too.
             RecipeImage(recipe.id, Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)))
             Spacer(Modifier.size(10.dp))
-            Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> if (recipe.category == "dinner") "Dinner's ready" else "Ready"
+            Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> "Dinner's ready"
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (asking) "Say yes or not yet"
                 else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null)
         }
+        // 2.32.0: on the checklist and the finish, what the voice could not say shows over them (the pair's start, the dinner's stars line).
+        if (phase != Phase.COOK && shownLines.isNotEmpty()) ShownCard(shownLines.map { it.first }, Modifier.heightIn(max = 160.dp))
         when (phase) {
             Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), together, onReady = { start("button") }, onSkip = { start("skip") })
             Phase.FINISH -> {
-                if (timers.any { !it.said }) TimerBar(CookTimers.shown(timers).filter { !it.said }, now, -1) {}
                 CookFinish(recipe, kitchen, doneLine.value, together, onDone = { onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)) }, Modifier.weight(1f))
             }
             Phase.COOK -> {
@@ -437,15 +455,21 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = m.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite }) },
                     clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) },
-                    buttons = {
+                    extras = {
                         // cook-two: whose step it is; a tap gives the step being cooked to the other cook (a timer's step shown: just whose).
                         if (together) TurnChip(CookTwo.whose(view, swapped), view == at) { command(CookCommand.SWAP, "button") }
+                        // 2.32.0: what the voice could not say (a handoff, a tip, a pace line...), for its reading time. Weighted, so
+                        // it gives way to the card below (measured first) and scrolls when the room is short.
+                        if (shownLines.isNotEmpty()) ShownCard(shownLines.map { it.first }, Modifier.weight(1f, fill = false))
                         // cook-play: the card under the step (a wait moment's or the taste card), else "what's next"'s peek.
                         if (shown != null) PlayCardView(shown, play) { i -> command(CookCommand.entries[CookCommand.PICK_1.ordinal + i], "button") }
                         else if (peek >= 0) PeekCard(if (peek < steps.size) peek + 1 else null, steps.getOrNull(peek)?.text ?: CookPlay.LAST_STEP) { peek = -1 }
+                    },
+                    buttons = {
+                        // 2.32.0 walk fix: Help is an outlined button like Repeat (it was plain text between two buttons).
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }) { Text("Repeat") }
-                            if (play.rescue.isNotEmpty()) TextButton(onClick = { command(CookCommand.HELP, "button") }) { Text("Help") }
+                            OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }, contentPadding = SMALL_BUTTON) { Text("Repeat") }
+                            if (play.rescue.isNotEmpty()) OutlinedButton(onClick = { command(CookCommand.HELP, "button") }, contentPadding = SMALL_BUTTON) { Text("Help") }
                             ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, Modifier.weight(1f)) {
                                 Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
                             }
@@ -456,7 +480,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                         quietFrom = SystemClock.elapsedRealtime()
                         rescueId = r.id; rescueFix = CookPlay.turn(deps.prefs.praiseStore, "fix.${r.id}", r.fixes)
                         Log.d(TAG, "cook: help, ${r.id}: \"$rescueFix\"")
-                        say(rescueFix, interrupt = true)
+                        say(rescueFix, interrupt = true, onScreen = true)
                     },
                     onBack = { rescueId = null }, onDismiss = { rescueOpen = false; rescueId = null })
             }
@@ -524,6 +548,12 @@ private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifi
     }
 }
 
+/** 2.32.0: the lines the card shows at once (a step's handoff and tip, say). */
+private const val SHOWN_AT_ONCE = 2
+
+/** 2.32.0: Repeat and Help, a little narrower than an OutlinedButton's own padding, so Next keeps its width on a phone. */
+private val SMALL_BUTTON = PaddingValues(horizontal = 18.dp, vertical = 8.dp)
+
 /** cook-two: the room [TurnChip] takes above the step's buttons (CookStepLayout's extra). */
 private val TURN_ROOM = 44.dp
 
@@ -543,11 +573,13 @@ private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
 }
 
 /** The running timers, slim: each one's name and time left (ended ones in the accent), the one on screen marked; a tap shows its step. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap: (KitchenTimer) -> Unit) {
     val c = MaterialTheme.colorScheme
-    LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(timers, key = { it.step }) { t ->
+    // 2.32.0 walk fix: the chips wrap onto a second row (a LazyRow clipped the first and last of three on a phone).
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        timers.forEach { t -> key(t.step) {
             val left = CookTimers.leftMs(t, now)
             val up = left == 0L
             val bg = when { up -> c.primary; t.step == showing -> c.secondaryContainer; else -> c.surfaceContainerHigh }
@@ -560,7 +592,7 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
                 Spacer(Modifier.size(8.dp))
                 Text(if (up) "Up" else CookPace.clock(left), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = ink)
             }
-        }
+        } }
     }
 }
 

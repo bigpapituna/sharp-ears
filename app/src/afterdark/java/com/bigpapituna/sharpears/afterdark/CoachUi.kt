@@ -111,13 +111,14 @@ internal object CoachCopy {
  * recipe page chips and the chosen one's line, as its talk level does. Only where the coach is offered and a voice chosen.
  */
 @Composable
-private fun HeatChoice(prefs: Prefs, rows: Boolean, modifier: Modifier = Modifier) {
+private fun HeatChoice(prefs: Prefs, rows: Boolean, modifier: Modifier = Modifier, heading: (@Composable (String) -> Unit)? = null) {
     val me = LocalProfile.current
     var heat by remember(prefs) { mutableStateOf(CoachGate.heatOf(prefs.extraString(CoachGate.HEAT_KEY))) }
     fun set(h: Int) { heat = h; prefs.setExtraString(CoachGate.HEAT_KEY, CoachGate.heatWord(h)); Log.d(TAG, "coach: heat ${CoachGate.heatWord(h)} for ${me.id}") }
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
     if (rows) Column(modifier) {
-        Text(CoachCopy.HEAT, style = MaterialTheme.typography.bodySmall, color = dim, modifier = Modifier.padding(top = 8.dp))
+        // 2.32.0 walk fix: Settings' own heading, as Coach voice above it (it was the small grey line of a question).
+        if (heading != null) heading(CoachCopy.HEAT) else Text(CoachCopy.HEAT, style = MaterialTheme.typography.bodySmall, color = dim, modifier = Modifier.padding(top = 8.dp))
         Column(Modifier.selectableGroup().padding(top = 4.dp)) {
             for (h in com.bigpapituna.sharpears.engine.praise.Heat.RANGE) ChoiceRow(CoachCopy.HEAT_NAMES[h - 1], heat == h, CoachCopy.HEAT_LINES[h - 1]) { set(h) }
         }
@@ -223,7 +224,7 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
             ChoiceRow(CoachCopy.BY_NAME, forStored == CoachGate.NAME) { setFor(CoachGate.NAME) }
         }
         // heat-dial: how forward the coach is, beside the voice and how it talks to you.
-        HeatChoice(prefs, rows = true)
+        HeatChoice(prefs, rows = true, heading = sub)
         if (PlainLook.cheerFrequency(false, prefs.cheerFrequency) == CheerFrequency.OFF)
             Text(CoachCopy.QUIET, style = MaterialTheme.typography.bodySmall, color = dim)
         // 2.24: only through headphones (CoachHost.speakerHushed).

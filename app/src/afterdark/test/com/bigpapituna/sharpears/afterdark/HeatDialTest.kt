@@ -207,7 +207,7 @@ class HeatDialTest {
         val ui = src("afterdark/CoachUi.kt")
         // Settings: under the woman or man question, so only with a voice chosen (and after the Plain look's return).
         val chosen = ui.indexOf("if (chosen != null) {")
-        assertTrue(ui.indexOf("if (plain) { Text(CoachCopy.PLAIN") in 0 until chosen && ui.indexOf("HeatChoice(prefs, rows = true)") > chosen)
+        assertTrue(ui.indexOf("if (plain) { Text(CoachCopy.PLAIN") in 0 until chosen && ui.indexOf("HeatChoice(prefs, rows = true, heading = sub)") > chosen)
         // The recipe page: a grown-up, the Plain look off, a voice chosen.
         val part = ui.substring(ui.indexOf("internal fun CoachHeatPart()"))
         assertTrue("if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return" in part)

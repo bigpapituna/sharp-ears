@@ -18,12 +18,12 @@ class CookPlayWiringTest {
         for (v in listOf("waitedOn", "tasted")) assertTrue("$v is saved", Regex("""val $v = rememberSaveable[ ({]""").containsMatchIn(s))
         // The taste card is offered in the step's opening, after the recreate guard: a recreate shows the saved card, says nothing.
         val opening = s.indexOf("if (opened == at) return@LaunchedEffect")
-        assertTrue(opening > 0 && s.indexOf("say(CookPlay.TASTE_ASK)") > opening)
+        assertTrue(opening > 0 && s.indexOf("say(CookPlay.TASTE_ASK, onScreen = true)") > opening)
         assertTrue("at !in tasted && CookPlay.asksToTaste(step)" in s && "talk != CookTalk.QUIET && play.taste.isNotEmpty()" in s)
         // A wait moment is offered from the clock only, through CookPlay.waitDue, with everything else that may be on as busy.
         assertTrue("busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn" in s)
         assertTrue("quietMs = now - maxOf(voiceAt, quietFrom, stepAt)" in s)
-        assertTrue("say(m.say)" in s && "waits++; waitedOn += at" in s)
+        assertTrue("say(m.say, onScreen = true)" in s && "waits++; waitedOn += at" in s)
     }
 
     @Test fun cardsLeaveAndNeverSpeakOverAnother() {
@@ -46,7 +46,7 @@ class CookPlayWiringTest {
         assertTrue("praise != null -> { asking = false; say(praise, interrupt = true); next(by, react = false) }" in s)
         assertTrue("CookCommand.NEXT, CookCommand.YES, CookCommand.YES_CHEF -> start(by)" in s)
         assertTrue("val line = steps.getOrNull(peek)?.text ?: CookPlay.LAST_STEP" in s)
-        assertTrue("if (play.rescue.isNotEmpty()) TextButton(onClick = { command(CookCommand.HELP, \"button\") }) { Text(\"Help\") }" in s)
+        assertTrue("if (play.rescue.isNotEmpty()) OutlinedButton(onClick = { command(CookCommand.HELP, \"button\") }, contentPadding = SMALL_BUTTON) { Text(\"Help\") }" in s)
         assertTrue("rescueFix = CookPlay.turn(deps.prefs.praiseStore, \"fix.\${r.id}\", r.fixes)" in s)
         // A woman's or a man's take the player has no voice for is passed over (the coach on, nothing recorded: the line is shown).
         // heat-dial: the yes chef praise is a bag now, drawn at the coach's dial among the lines voiced for this player.

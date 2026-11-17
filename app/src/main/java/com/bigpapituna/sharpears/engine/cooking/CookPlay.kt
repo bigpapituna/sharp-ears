@@ -55,7 +55,7 @@ data class WaitMoment(val id: String, val kind: WaitKind, val say: String, val a
 data class Rescue(val id: String, val problem: String, val fixes: List<String>)
 
 /** The taste card's four answers, in the card's order; [key] is the field in play.json. */
-enum class Taste(val label: String, val key: String) { SALT("Salt", "salt"), SHARP("Something sharp", "sharp"), HEAT("Heat", "heat"), NOTHING("Nothing", "nothing") }
+enum class Taste(val label: String, val key: String) { SALT("Salt", "salt"), SHARP("Sharp", "sharp"), HEAT("Heat", "heat"), NOTHING("Nothing", "nothing") }
 
 /**
  * cook-two: the lines of Cooking together (play.json "two"): the handoffs as the turn changes ([toYou], [toDate]), the wait
@@ -134,6 +134,14 @@ object CookPlay {
     const val CARD_MS = 25_000L
     /** An answered card shows its reply this long after the voice last talked. */
     const val REPLY_MS = 6_000L
+    /**
+     * 2.32.0 walk fix: a line the coach has not recorded is shown, not said (SpeakingPolicy.silent), so the session shows it on a
+     * card this long: a reader's pace (a breath and [READ_MS_PER_WORD] a word), at least [SHOWN_MIN_MS], at most [SHOWN_MAX_MS].
+     */
+    fun readMs(line: String): Long = (1_500L + READ_MS_PER_WORD * line.split(' ').count { it.isNotBlank() }).coerceIn(SHOWN_MIN_MS, SHOWN_MAX_MS)
+    const val READ_MS_PER_WORD = 400L
+    const val SHOWN_MIN_MS = 5_000L
+    const val SHOWN_MAX_MS = 15_000L
     /** "What's next"'s peek stays this long after the voice last talked (or until closed). */
     const val PEEK_MS = 12_000L
     /** The voice quiet this long before a wait moment is offered (the step's line and tip said, a breath after). */
@@ -305,8 +313,9 @@ object CookPlay {
     /** A wait card leaves now: some timer is running in its last [LAST_MS]. */
     fun timerClosing(timers: List<KitchenTimer>, now: Long): Boolean = timers.any { now < it.endsAt && it.endsAt - now <= LAST_MS }
 
-    /** The card's time is up: unanswered [CARD_MS], answered [REPLY_MS], after the later of its offer and the voice's last word ([voiceAt]). */
-    fun cardOver(card: PlayCard, now: Long, voiceAt: Long): Boolean = now - maxOf(card.since, voiceAt) >= if (card.picked < 0) CARD_MS else REPLY_MS
+    /** The card's time is up: unanswered [CARD_MS], answered [REPLY_MS] or its reply's [readMs], after the later of its offer and the voice's last word ([voiceAt]). */
+    fun cardOver(card: PlayCard, now: Long, voiceAt: Long): Boolean =
+        now - maxOf(card.since, voiceAt) >= if (card.picked < 0) CARD_MS else maxOf(REPLY_MS, readMs(card.reply))     // 2.32.0: long enough to read
 
     private val TASTE = Regex("\\btast(e|ing)\\b", RegexOption.IGNORE_CASE)
     private val SEASON = Regex("\\bseason(ing)?\\b", RegexOption.IGNORE_CASE)

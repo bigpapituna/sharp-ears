@@ -69,7 +69,11 @@ class CookTimersTest {
     @Test fun twoTimersOnTheBarNeverShareAName() {
         var t = CookTimers.start(emptyList(), 4, 180, "steaks", now = 0)
         t = CookTimers.start(t, 5, 180, "steaks", now = 1_000)
-        assertEquals(listOf("Steaks", "Steaks, step 6"), t.map(CookTimers::label))
+        // 2.32.0 walk fix: "Chicken" beside "Chicken, step 6" read the same; both name their step now.
+        assertEquals(listOf("Steaks, step 5", "Steaks, step 6"), t.map(CookTimers::label))
+        assertEquals("a third joins them by its step", listOf("Steaks, step 5", "Steaks, step 6", "Steaks, step 7"),
+            CookTimers.start(t, 6, 60, "steaks", now = 2_000).map(CookTimers::label))
+        assertEquals("another food keeps its plain name", "Onion", CookTimers.label(CookTimers.start(t, 6, 60, "onion", now = 2_000).last()))
         assertEquals("Time's up on step 6.", CookTimers.line(t[1]))
         // Once the first is off the bar, the name is free again.
         t = CookTimers.start(CookTimers.clear(t, 4, 200_000).filter { it.step != 5 }, 6, 60, "steaks", now = 200_000)

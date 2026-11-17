@@ -3771,3 +3771,37 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   besides 2.31's 5,216 + 69; the covers and step photos (docs/ART-REQUESTS.md "cook-basics2"; some borrowed step photos are
   only near); clips for the 32 basics; Roy's read of the 273 step takes (the reviewer's pass is the only one); never run on an
   emulator or a phone (seven banners on the Skills road, the new chips on a narrow card); not pushed.
+- Walk fixes (2026-11-17, a screen walk of 2.32.0 on Pixel7_API37 and Fold_QA_GU, D:\ai\sharp-ears-walk-232; after-fix screens in
+  its fixed\ folder; version unchanged). Each rule with a JVM test (StepRoomTest, CookTimersTest, VoicePolicyTest, CookNotesTest,
+  WalkFixWiringTest), each seen on an emulator (software GPU) before and after:
+  - The step's words cut mid-sentence under the timer bar, the turn chip and a card (phone), the card's line ellipsized (Fold):
+    CookStepLayout's column is a multi-content Layout shared by engine/cooking/StepRoom.kt: the words first (their whole height,
+    or 40% of the column against a card when longer; past that they scroll), then the extras (turn chip, cards; a card's own
+    words scroll inside it, no more maxLines = 3), the picture last (it shrinks, and goes under 96 dp). The extras moved out of
+    `buttons` into an `extras` ColumnScope slot (the shown lines' card weighted, so a play card is measured first).
+  - Shown, not said: Voice.silent / SpeakingPolicy.silent (the kitchen with the coach on, a line without his narration). The
+    session's `say(line, onScreen)` puts such a line on ShownCard (PlayCards.kt) for CookPlay.readMs (1.5 s + 0.4 s a word, 5 to
+    15 s), the newest two, under the step (or over the checklist and the finish): handoffs, tips, pace lines, the pair's start,
+    check-ins, questions, timer lines. Lines already on screen pass onScreen (the step, a card's question and reply, the taste ask,
+    a fix, the peek, a skill's stars line). An answered card stays max(REPLY_MS, readMs(reply)). A silent line never makes the
+    voice speak (VoicePolicyTest), so the listener does not pause for it; the walk's "Paused while I talk" was Liam saying the
+    recorded lines around it (logcat).
+  - Timers: the bar is a FlowRow (it wraps; the LazyRow clipped the first and last of three). Two timers of one food both name
+    their step ("Chicken, step 5", "Chicken, step 6"; the first is renamed when the second starts). A finished cook shows no
+    timer bar and says no "Time's up" (only COOK announces).
+  - A skill's finish: no status row ("Ready" read as the mic's state; a dinner keeps "Dinner's ready"); the recogniser is
+    released there as before (the green pill in the walk was Android's own mic indicator fading). Voice notes: first-cook,
+    cook-3/5/10/20 and three-in-a-week count dishes, not skills (CookNotes.met), and after a skill a note whose caption says
+    dinner(s) is passed over (CookNotes.pick skill = true, aboutDinner, a word test; it stays for a dish, a due milestone stays
+    due). No line reworded, nothing to re-record.
+  - LessonScreen: no Back under a cook session (open since 2.21) and no empty row there; a cook session's title wraps to two lines.
+  - Help is an OutlinedButton beside Repeat (both 18 dp side padding); the taste card's "Something sharp" is "Sharp" (the voice
+    words were already "sharp", "lemon"...); Settings' Heat is a heading like Coach voice (HeatChoice's `heading` = Settings'
+    Sub); the recipe page's Heat already matched "While you cook" and "Cooking together" (labelLarge, the same grey).
+  - Not a bug: Kai's grey Go. After "Can they read yet? Yes", "Has Kai had piano lessons?" (No / A few / Lots) comes under the
+    fold and Go waits for it (the 2.14 rule); the pup's bubble asks it too.
+  - Tests: afterdark 2,374, 2 failed, both allowed (PopPrivateTest; CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines, the
+    same 769 unrecorded, all listed); keyless 2,299, only PopPrivateTest (2,361 and 2,287 before). New: StepRoomTest (6),
+    WalkFixWiringTest (5), VoicePolicyTest 1, CookNotesTest 1; CookTimersTest, CookNotesTest's several-milestones case (a skill
+    counts toward no count), HeatDialTest, CookPlayWiringTest, CookTwoWiringTest and KitchenFixWiringTest changed to the new code.
+  - Not verified: voice commands (no recogniser model on the emulators); a real phone's GPU; the line card's timing by ear.

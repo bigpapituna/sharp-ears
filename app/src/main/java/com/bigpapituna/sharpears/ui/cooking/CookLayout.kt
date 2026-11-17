@@ -3,42 +3,51 @@ package com.bigpapituna.sharpears.ui.cooking
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
+import com.bigpapituna.sharpears.engine.cooking.StepRoom
 
 /*
  * 2.26.1 (Roy, 2026-11-12: the step's clip was about 40% of the unfolded Fold's width; layout E of the cook-video test, picked
  * from five): the cook session's step screen adapts to its box. Two panes (the picture on the left, at its own shape, up to 60%
  * of the width) when that gives the picture clearly more area than a stack and leaves the words a pane of [TEXT_PANE_MIN]; else
- * a stack with the picture first, full width at its own shape, as tall as it can be while about three lines of words, the clock
- * and the buttons still fit under it ([UNDER_PICTURE]; the rest of the words scroll). Stacked, the step's timer is one slim row
- * (5:57 Timer) instead of the tall box, so a timed step keeps its words. In a narrow pane the words drop from 26 to 22 sp.
+ * a stack with the picture first, full width at its own shape. Stacked, the step's timer is one slim row (5:57 Timer) instead of
+ * the tall box, so a timed step keeps its words. In a narrow pane the words drop from 26 to 22 sp.
  * LessonScreen gives a cook session no pup's bubble and a column up to 1200 dp wide (720 elsewhere).
+ * 2.32.0 walk fix (the words cut off mid-sentence under a timer bar, the turn chip and a card on the phone): the column shares
+ * its height by engine/cooking/StepRoom.kt, the words first, then the card, the picture last (it shrinks, or goes under
+ * [PICTURE_MIN]); words that still do not fit scroll, and a card's own words scroll inside it.
  */
 
-/** Under a stacked picture: about three lines of 26 sp words (102 dp), the slim clock row, the buttons, the gaps. */
+/** Under a stacked picture: about three lines of words, the slim clock row, the buttons, the gaps (used to choose a stack or two panes). */
 private val UNDER_PICTURE = 250.dp
 /** Two panes: the words' pane at its narrowest, and below this width the words are set smaller. */
 private val TEXT_PANE_MIN = 260.dp
 private val TEXT_PANE_SMALL = 360.dp
 private val GAP = 16.dp
+/** A stacked picture smaller than this goes, so the words keep the room. */
+private val PICTURE_MIN = 96.dp
 
 /**
  * The step screen's body under the header and the timer bar: [picture] (StepPicture, which fits its 16:9 or 4:3 shape into the
  * modifier's box), [text] (the step's words, scrolling in the modifier's box; small = set them smaller), [clock] (the timer or
- * "About ..."; slim = the one-row timer), [buttons]. [aspect] is the picture's shape (width / height). cook-play: [extra] is the
- * room a card under the step takes in [buttons] (playCardRoom while one shows), so a stacked picture gives it up.
+ * "About ..."; slim = the one-row timer), [extras] (cook-two's turn chip, the shown lines' card, cook-play's card or peek, in
+ * a Column bounded by StepRoom: unweighted ones are measured first, a weight(1f, fill = false) one gives way), [buttons] (the row). [aspect] is the picture's shape (width / height);
+ * [extra] the room the extras take, for the choice between a stack and two panes only.
  */
 @Composable
 internal fun CookStepLayout(
@@ -47,6 +56,7 @@ internal fun CookStepLayout(
     picture: @Composable (Modifier) -> Unit,
     text: @Composable (Modifier, Boolean) -> Unit,
     clock: @Composable (Boolean) -> Unit,
+    extras: @Composable ColumnScope.() -> Unit,
     buttons: @Composable () -> Unit,
     extra: Dp = 0.dp,
 ) {
@@ -61,19 +71,51 @@ internal fun CookStepLayout(
         if (twoPane) {
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(GAP), verticalAlignment = Alignment.CenterVertically) {
                 picture(Modifier.width(paneW).fillMaxHeight())
-                Column(Modifier.weight(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    text(Modifier.weight(1f), w - GAP - paneW < TEXT_PANE_SMALL)
-                    clock(false)
-                    buttons()
-                }
+                val small = w - GAP - paneW < TEXT_PANE_SMALL
+                StepColumn(Modifier.weight(0.4f).fillMaxHeight(), 0f, null, { text(it, small) }, { clock(false) }, extras, buttons)
             }
         } else {
-            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                picture(Modifier.fillMaxWidth().height(stackedH))
-                text(Modifier.weight(1f), false)
-                clock(true)
-                buttons()
+            StepColumn(Modifier.fillMaxSize(), aspect, picture, { text(it, false) }, { clock(true) }, extras, buttons)
+        }
+    }
+}
+
+/** One column: [picture] (null in two panes) over the words, the clock, the extras and the buttons, its height shared by [StepRoom]. */
+@Composable
+private fun StepColumn(modifier: Modifier, aspect: Float, picture: (@Composable (Modifier) -> Unit)?, text: @Composable (Modifier) -> Unit,
+                       clock: @Composable () -> Unit, extras: @Composable ColumnScope.() -> Unit, buttons: @Composable () -> Unit) {
+    Layout(contents = listOf(
+        { picture?.invoke(Modifier.fillMaxSize()) },
+        { text(Modifier) },
+        { clock() },
+        { Column(verticalArrangement = Arrangement.spacedBy(12.dp), content = extras) },
+        { buttons() },
+    ), modifier) { (pics, texts, clocks, extraSlot, rows), c ->
+        val w = c.maxWidth
+        val h = if (c.hasBoundedHeight) c.maxHeight else 0
+        val gap = 12.dp.roundToPx()
+        val loose = Constraints(maxWidth = w)
+        val clockP = clocks.map { it.measure(loose) }
+        val rowP = rows.map { it.measure(loose) }
+        val room = StepRoom.of(h, if (picture == null || aspect <= 0f) 0 else (w / aspect).toInt(),
+            texts.sumOf { it.maxIntrinsicHeight(w) }, clockP.sumOf { it.height }, extraSlot.sumOf { it.maxIntrinsicHeight(w) },
+            rowP.sumOf { it.height }, gap, PICTURE_MIN.roundToPx())
+        // The picture is measured even when it goes (a slot's content is measured once a pass), at no height.
+        val picP = pics.map { it.measure(Constraints.fixed(w, room.picture)) }
+        val textP = texts.map { it.measure(Constraints(minWidth = w, maxWidth = w, maxHeight = room.words)) }
+        val extraP = extraSlot.map { it.measure(Constraints(maxWidth = w, maxHeight = room.extras)) }
+        layout(w, h) {
+            var y = 0
+            fun put(ps: List<Placeable>, slot: Int) {
+                if (slot <= 0) return
+                ps.forEach { it.placeRelative(0, y) }
+                y += slot + gap
             }
+            put(picP, room.picture)
+            put(textP, room.words)
+            put(clockP, clockP.sumOf { it.height })
+            put(extraP, room.extras)
+            rowP.forEach { it.placeRelative(0, h - it.height) }
         }
     }
 }
