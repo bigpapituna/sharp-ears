@@ -24,7 +24,9 @@ The file in the repo is written: 30 `seq` notes (3 with `w` and `m` versions) an
 
 The finish screen opens before the plate is rated, so a milestone is about the cook that just finished, never about the
 future. If the coach was off at that cook (Liam not chosen, Only with headphones and no headphones in), the milestone passes
-unheard and never comes back. A "first" note never arrives on the eighth cook.
+unheard and never comes back. A "first" note never arrives on the eighth cook. 2.31.0: the same when its note is hotter than
+the cook's Heat setting (Sweet hears only heat 1, Flirty up to 2), so write a milestone warm unless it is fine to lose it at
+Sweet; first-cook, five-stars and first-dinner-together are heat 1.
 
 | Trigger | Met when the cook that just finished... | Write it as if... |
 | --- | --- | --- |

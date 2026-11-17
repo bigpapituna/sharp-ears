@@ -3617,3 +3617,77 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Tests: CookTwoTest, CookPlayTest, CoachPlayRowsTest, HeatDialTest, CookNotesTest pass; the full afterdark suite is 2,352 tests with
   2 failures, both allowed (PopPrivateTest, the 241 unrecorded lines). Nobody has read the lines aloud or heard them yet; the
   word lists catch the obvious, not a line that would make a pair wince.
+
+## 2.31.0 cook-heat: the heat dial and Cooking together (2026-11-17, branch `cook-heat` from cook-fun 2.30.0 80c1e53f, versionCode 65)
+- Roy: the cook chooses how forward the coach is (Sweet, Flirty, Spicy), and a date-night mode where the coach cooks with a
+  couple. Four commits, each with its section above: heat-dial (1e01f7ae), heat-content (3dee383d), cook-two (581ba45a), cook-two
+  content (dca1a8c4); then this gate's commit. Not pushed or merged; main, cook-video and cook-fun untouched.
+- Code the gate fixed, each with a test:
+  - Cooking together is the coach's. Before, every grown-up with Cooking saw the switch, in either build, and its lines reached a
+    profile with the coach Off (a kiss dare, "Dim the lights and sit a little closer", said by the normal voice). Now the recipe
+    page shows it, and the session takes a stored "on", only where `Extras.together()` says so (afterdark: CoachHost.coachOn =
+    CoachGate.narrates, a grown-up with a voice chosen and the Plain look off, heard or hushed by Only with headphones; the empty
+    door: false). A stored "on" stays in the kitchen file, unused, until the coach is back. ExtrasDoorTest, CookTwoWiringTest,
+    CookTwoCoachTest.cookingTogetherIsTheCoachsAndNoDialDrawsItsSpicyLines.
+  - No dial, no spicy line. A bag drawn with no dial (the coach off for the profile, the build without it, or the coach hushed by
+    Only with headphones, when the normal voice says the line on the speaker) drew every heat. `Heat.unspiced` in Heated.next now
+    leaves its heat-3 lines out unless only they are left. Their plain words were written for the spicy take, and the pair's carry
+    the heat themselves. Old lines are unaffected (no heat-3 line was in a Heated bag before this round). HeatTest, HeatDialTest.
+  - A voice note that names a count came early. VoiceNotes.pick walked notes.json past the ones the dial skips and stored the
+    walk's place as the count, so at Sweet "Ten lessons" came as the third note and "Thirty lessons" as the tenth. Now
+    `coachNotesGiven` stays the real count, the walk's place is `coachNotesAt` (VoiceNotes.AT_KEY, Prefs.extraString; absent: the
+    count, so a 2.30 profile carries on), and a COUNTED note (0, 9, 19, 29) comes at its own count and is never walked to.
+    HeatDialTest.aNoteThatNamesACountComesAtItsCountAtEveryDial plays 40 finishes at each dial against the real file.
+  - Never hotter than the dial for a note tied to its moment (`Heat.fits`: Sweet 1, Flirty up to 2, Spicy all). A kitchen
+    milestone's note played "whatever its heat", so Sweet heard the flirty cook-3, cook-10, first-dessert and first-skill notes. Now
+    a milestone note, and a counted note, plays only at a dial at least as hot as it; a milestone that does not fit passes unheard
+    (dropped from cookNotesDue, as one met with the coach off). first-cook and five-stars are heat 1 now (heat.json), with
+    first-dinner-together, so Sweet keeps three. HeatTest, HeatDialTest, CookNotesTest.aMilestoneHotterThanTheDialPassesUnheard.
+- Words the gate changed (30 recording rows replaced; nothing new added):
+  - Safety, Cooking together: the blind taste ("holds a spoon, the other tastes with eyes closed") and the feed-each-other dare
+    used a hot spoon; now "holds out a cooled spoonful" / "Cool two small spoonfuls, then feed each other a taste". "Taste from the
+    same spoon" is "Share one cooled spoonful, a taste each". The slow turn steps back from the stove first; the in-the-way tease
+    keeps its bump "away from the hot pans". docs/cook-two-content.md says so.
+  - A line that asks for the command again: yes chef "Say that once more for me." (the cook says "yes chef" again and a second
+    step goes by) is "That has a lovely ring to it."; two takes ending "Say it like that all night" / "Say it in that voice for me"
+    end "I'll be smiling all night" / "Don't ever lose that voice". Questions the mic cannot answer: chat.ask "Describe it to me"
+    is "Just how you want it?"; the taste card's spicy take "Tell me exactly what you're tasting" is "Mm, slowly now. Taste it."
+  - Unsafe advice: chat.ask "Have a look, or a taste" (asked on a raw-chicken step too) is "Look closely, and breathe it in."
+  - Too close to the line: a kitchen note's "your hands doing exactly what they were told ... I'll tell you what else I'd like
+    to watch" is "doing exactly what I asked ... I've already thought of a few more things to ask for"; "let me enjoy you a little
+    longer" is "let me keep you a little longer"; praise moments "Don't stop..." is "Keep going...", "I wonder what else you can
+    keep that steady while I'm watching" is "I find that very hard to ignore", "just give me that" is "That's exactly what I
+    wanted". A spice tease's "before I get my turn" is "before I get a taste".
+  - Wrong for the instrument: "all you did was play the piano" and "Sit close, hands on the keys" (every instrument hears the
+    moments) are "all you did was play" and "Come sit a little closer".
+  - Heat: 19 lines rated 1 flirt, so they are 2 again (out of heat.json): the 12 bank lines Liam recorded [seductive] (start_09,
+    run10_01, run20_01, run_05, halfway_02, hard_passed_05, steady_06, focus20_02, finish_06, stars3_02, comeback_05, streak_01;
+    the writer saw captions without their tags), 6 [low voice] ones with an innuendo ("Don't stop now", "nice and slow", "give me
+    three", "It's just you and me now", "don't lose it now") and the note "Wipe the counter, switch off the light... That's you."
+    Spicy takes that were flirty at most got bolder (the same spoon, the compliment, "You say that so confidently").
+    run10 is now 3 sweet lines for anyone, not 4 (HeatDialTest prints it).
+  - Flat or repeated, Cooking together: six dare replies opened "Lovely.", six dares "A dare for you both.", three teases "Be
+    honest, you two."; varied. "two-compliment" (heat 3) said "one thing you love about the way the other cooks", a sweet line; it
+    is "one thing you find irresistible about the other tonight".
+- Recording list, the 2.30.0 way (export with COOK_LINES_OUT and COOK_RECIPES = `D:\ai\sharp-ears-media\recipes` plus Trending
+  W45, then `python scripts/cooking_gap.py <export>`): scripts/liam_cooking_gap.json 5,949 rows (30 replaced, 0 added to
+  coach_cooking.json). New: scripts/liam_gap_231.json, the 5,216 rows of it that cook-fun's list (733) does not have, same
+  shape: 4,959 sweet `_s` takes of fixed lines, 29 spicy `_h` takes, 92 solo bag lines (12 heat 1, 72 heat 3 for anyone, 4 + 4
+  heat-3 yes chef takes for a woman and a man), 120 lines for two (33 heat 1, 58 heat 2, 29 heat 3), 16 kitchen notes (15 heat 3,
+  the first-dinner-together note at 1). 4,996 rows name their "file" (`_s`, `_h`, `_w`, `_m`); render by it (course_render.py
+  ignores it). Not in either list: the 69 new praise moments, scripts/liam_heat_moments.json (bank lines, rendered as
+  male_us/<id>.ogg; their append to lines.json with "heat" is not written).
+- Version 2.31.0 (65); What's new in the afterdark door's map (Extras.WHATS_NEW; both features are the coach's now): Heat, and
+  Cooking together.
+- Tests: afterdark (`-Psharpears.afterdark=true --max-workers=6 testDebugUnitTest`) 2,356, 2 failed, both allowed: PopPrivateTest
+  (no secrets.properties) and CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines ("... of 241 (241 of them in
+  scripts/liam_cooking_gap.json, not yet recorded; not listed: [])"). Keyless (`-Psharpears.afterdark=false`) 2,282, only
+  PopPrivateTest. 2,352 and 2,281 before the gate; new: HeatTest 1, HeatDialTest 1, CookNotesTest 1, CookTwoCoachTest 1. Changed to
+  the new rules, not loosened: HeatDialTest's no-dial string, the nearest-heat case now starting past note 0 (it names a count),
+  and its milestone case (now at a dial as hot as it).
+- Open, none of it seen or heard: nothing has run on an emulator or a phone (the Heat chips and rows, the Cooking together switch,
+  the turn chip's 44 dp, "swap" through the recogniser). Liam's render of 5,216 + 69 rows (GPU); until the `_s` takes land, Sweet
+  still hears Liam's ordinary takes of steps, tips and lessons, which flirt (the dial reaches only the bag lines and notes), and
+  until the rest land the coach shows these lines and does not say them. 981 `_s` rows keep the screen's digits ("1 carrot",
+  "220 degrees"), as the recorded takes did. coach_bank.py still deletes course .ogg files not in its indexes (it would take the
+  `_s` / `_h` files). Roy's read of the spicy lines before the render is the real check.

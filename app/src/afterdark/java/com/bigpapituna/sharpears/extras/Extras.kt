@@ -54,6 +54,9 @@ object Extras {
         "2.30.0" to listOf("Eight new kitchen skills, from a chicken broth and a white sauce to mayonnaise and seasoning to taste.",
             "Set the kitchen to Chatty and Liam brings a quiz or a dare while a timer runs. Tap Help when something goes wrong, or say yes chef to move on.",
             "Finish a dish and Liam leaves you a voice note. They wait for you in your Cookbook."),
+        // 2.31.0 (cook-heat): the heat dial and Cooking together, both the coach's (the app's own map has none for it).
+        "2.31.0" to listOf("Choose how forward Liam is: Sweet, Flirty or Spicy. Find Heat on a recipe's page or in Settings. Spicy is never explicit.",
+            "Cooking together: turn it on from a recipe's page and you and your date take the steps in turn. Liam hands each step over, and the dish is marked in your Cookbook."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */
@@ -97,6 +100,12 @@ object Extras {
 
     /** heat-dial: the Heat setting on the recipe page, beside the talk level (where the coach is offered and a voice chosen). */
     @Composable fun HeatPart() = com.bigpapituna.sharpears.afterdark.CoachHeatPart()
+
+    /**
+     * 2.31.0 gate: Cooking together (the coach cooks with a couple) is offered and kept for the profile open: the coach is on for
+     * it (a grown-up, a voice chosen, the Plain look off), heard now or hushed by Only with headphones.
+     */
+    fun together(): Boolean = CoachHost.coachOn()
 
     /** A step, a try or a run began (a wrong key and a hint may have their line again). */
     fun stepBegan() = CoachHost.stepBegan()

@@ -30,7 +30,10 @@ nothing at the setting plays its nearest heat instead of going quiet. Each bag l
 - the wait moments (`play.json` "wait") and a tease's reactions when an answer has more than one;
 - the yes chef praise (`play.json` "yesChef");
 - the voice notes of both sets: `assets/coach/notes.json` (after a lesson, 30) and the `seq` notes of
-  `assets/coach/cook_notes.json` (after a cook). A milestone note is its one note, played whatever its heat.
+  `assets/coach/cook_notes.json` (after a cook). 2.31.0: a note tied to its moment (a kitchen milestone's, and the four
+  after-lesson notes that name a count: the 1st, 10th, 20th and 30th) is its one note, so it is never drawn: it plays only at
+  a setting at least as hot as it (Sweet only a 1, Flirty up to 2), else that moment passes without it. Rate them gently.
+  With the coach off or hushed (no setting), a bag never draws a heat-3 line while it has another.
 
 **Fixed lines** are said as they come: a recipe step, a tip, a question, a rescue fix, a taste line, every lesson line of
 every subject. They are not chosen, so they have no heat. Instead a fixed line may have up to three recordings:

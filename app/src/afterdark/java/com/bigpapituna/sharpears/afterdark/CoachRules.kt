@@ -378,18 +378,29 @@ object VoiceNotes {
     }
 
     /**
-     * heat-dial: the note to give after [given] at [dial], of notes with [heats] (in file order), with the count to store once
-     * it is given: [index]'s, or the first after it that the voice has [recorded] and the dial draws (Heat.levels over the
-     * recorded notes' heats: the nearest when none is allowed), passing over the others. No dial: [index]'s, as before.
-     * Null when there are none (or none recorded).
+     * 2.31.0 gate: the place in file order the dial's walk ([pick]) has reached (Prefs.extraString). The dial passes notes over,
+     * so the place runs ahead of [GIVEN_KEY]'s count, which stays the real number given; absent, the place is the count.
      */
-    fun pick(given: Int, heats: List<Int>, dial: Int?, recorded: (Int) -> Boolean = { true }): Pair<Int, Int>? {
-        val first = index(given, heats.size) ?: return null
-        val from = maxOf(0, given)
-        if (dial == null) return first to from + 1
+    const val AT_KEY = "coachNotesAt"
+
+    /**
+     * heat-dial: the note to give after [given] were given (the real count) at [dial], of notes with [heats] (in file order),
+     * with the place to walk on from once it is given ([at]: the place reached so far). No dial: [index]'s, as before. With one
+     * (2.31.0 gate): a [COUNTED] note comes at its own count and never earlier, since it says how many lessons, when the voice
+     * has [recorded] it and it is no hotter than the dial ([Heat.fits]; else that count passes without it); the others are
+     * walked in order from [at], passing over the counted ones, the ones not recorded and the ones the dial does not draw
+     * (Heat.levels over the recorded notes' heats: the nearest when none is allowed). Null when there are none (or none recorded).
+     */
+    fun pick(given: Int, heats: List<Int>, dial: Int?, at: Int = given, recorded: (Int) -> Boolean = { true }): Pair<Int, Int>? {
+        val size = heats.size
+        val n = maxOf(0, given)
+        val first = index(n, size) ?: return null
+        if (dial == null) return first to n + 1
+        if (n < size && n in COUNTED && recorded(n) && Heat.fits(dial, heats[n])) return n to maxOf(at, n + 1)
         val levels = Heat.levels(dial, heats.indices.filter(recorded).map { heats[it] }.toSet())
-        return (from until from + 2 * heats.size).firstNotNullOfOrNull { g ->
-            index(g, heats.size)!!.takeIf { heats[it] in levels && recorded(it) }?.let { it to g + 1 }
+        val from = maxOf(n, at)
+        return (from until from + 2 * size).firstNotNullOfOrNull { g ->
+            index(g, size)!!.takeIf { (g >= size || it !in COUNTED) && heats[it] in levels && recorded(it) }?.let { it to g + 1 }
         }
     }
 }
@@ -505,19 +516,25 @@ object CookNotes {
     /**
      * The note to give: the first of [due] with a note [recorded] and not [earned], else the next such of the sequence; null:
      * none. heat-dial: at [dial] the sequence passes over the notes the dial does not draw (Heat.levels over the open ones'
-     * heats, so the nearest heat when none is allowed); they stay unearned for another dial. A milestone is its one note,
-     * whatever its heat. A note's heat: its own, else [heats]' (heat.json), else 2.
+     * heats, so the nearest heat when none is allowed); they stay unearned for another dial. A milestone is its one note: 2.31.0
+     * gate, it is given only when no hotter than the dial ([fits]; Sweet promises no innuendo), else it passes unheard
+     * (CookNoteBook.earn drops it from the due ones). A note's heat ([heatOf]): its own, else [heats]' (heat.json), else 2.
      */
     fun pick(notes: List<CookNote>, earned: Set<String>, due: List<String>, recorded: (String) -> Boolean,
              dial: Int? = null, heats: Map<String, Int> = emptyMap()): CookNote? {
         fun open(n: CookNote) = n.key !in earned && recorded(n.key)
-        due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) } }?.let { return it }
+        due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) && fits(it, dial, heats) } }?.let { return it }
         val seq = notes.filter { it.trigger == SEQ && open(it) }
         if (dial == null) return seq.firstOrNull()
-        fun heat(n: CookNote) = n.heat ?: heats[n.key] ?: Heat.DEFAULT
-        val levels = Heat.levels(dial, seq.map(::heat).toSet())
-        return seq.firstOrNull { heat(it) in levels }
+        val levels = Heat.levels(dial, seq.map { heatOf(it, heats) }.toSet())
+        return seq.firstOrNull { heatOf(it, heats) in levels }
     }
+
+    /** A note's heat: its own, else [heats]' (heat.json), else 2. */
+    fun heatOf(n: CookNote, heats: Map<String, Int>): Int = n.heat ?: heats[n.key] ?: Heat.DEFAULT
+
+    /** 2.31.0 gate: [n] may be given at [dial] as a milestone's note: no hotter than the dial reaches (Heat.fits). */
+    fun fits(n: CookNote, dial: Int?, heats: Map<String, Int>): Boolean = Heat.fits(dial, heatOf(n, heats))
 
     /** A note's name in the Cookbook: its words up to the first pause after three or more, six words at most (then "..."). */
     fun title(caption: String): String {
@@ -562,8 +579,9 @@ class CookNoteBook(private val book: Cookbook) {
         if (history.isEmpty()) return null
         val keys = earned.map { it.key }.toSet()
         val given = notes.filter { it.key in keys }.map { it.trigger }.toSet()
+        // 2.31.0 gate: a milestone whose note is hotter than the dial passes unheard, as one met with the coach off would.
         val due = (due() + CookNotes.met(history)).distinct()
-            .filter { t -> t !in given && notes.any { it.trigger == t && it.key !in keys && recorded(it.key) } }
+            .filter { t -> t !in given && notes.any { it.trigger == t && it.key !in keys && recorded(it.key) && CookNotes.fits(it, dial, heats) } }
         val note = CookNotes.pick(notes, keys, due, recorded, dial, heats)
         book.setExtra(HEARD, at.toString())
         book.setExtra(DUE, due.filter { it != note?.trigger }.joinToString(",").ifEmpty { null })

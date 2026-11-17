@@ -51,6 +51,9 @@ object Extras {
     /** heat-dial: its dial on the recipe page, beside the talk level: nothing. */
     @Composable fun HeatPart() {}
 
+    /** 2.31.0: the extra offers Cooking together for the profile open: never here. */
+    fun together(): Boolean = false
+
     /** A step, a try or a run began. */
     fun stepBegan() {}
 

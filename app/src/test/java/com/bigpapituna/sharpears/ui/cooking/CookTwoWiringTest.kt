@@ -14,7 +14,8 @@ class CookTwoWiringTest {
 
     /** 2.22.1's rule: the turns, the steps handed over and the greeting are saved state, and a recreate says none of them again. */
     @Test fun theTurnsAreSavedAndARecreateSaysNothingAgain() {
-        assertTrue("val together = rememberSaveable { kitchen.together }" in s)
+        // 2.31.0 gate: and only where the build's extra offers it for the profile (never in a build without it, ExtrasDoorTest).
+        assertTrue("val together = rememberSaveable { kitchen.together && Extras.together() }" in s)
         for (v in listOf("swapped", "handed")) assertTrue("$v is saved", Regex("""val $v = rememberSaveable[ ({]""").containsMatchIn(s))
         assertTrue("var greeted by rememberSaveable { mutableStateOf(false) }" in s)
         // The handoff is in the step's opening, after the recreate guard and before the step's own line.
@@ -49,6 +50,9 @@ class CookTwoWiringTest {
         val page = src("ui/cooking/RecipePage.kt")
         assertTrue("var together by remember { mutableStateOf(kitchen.together) }" in page && "kitchen.together = it" in page)
         assertTrue("Text(\"Cooking together\"" in page)
+        // 2.31.0 gate: the switch shows only where the build's extra offers it.
+        assertTrue("if (com.bigpapituna.sharpears.extras.Extras.together()) Row(" in page)
+        assertTrue(page.indexOf("Extras.together()") < page.indexOf("Text(\"Cooking together\""))
         assertTrue("get() = p.getString(\"together\", null) == \"on\"" in src("data/KitchenStore.kt"))
     }
 }

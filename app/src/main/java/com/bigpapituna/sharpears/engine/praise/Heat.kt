@@ -41,6 +41,19 @@ object Heat {
     fun drawn(dial: Int, heat: Int, present: Set<Int>): Boolean = heat in levels(dial, present)
 
     /**
+     * 2.31.0 gate: a line tied to its moment rather than drawn from a bag (a voice note that names a count, a milestone's note)
+     * plays at [dial] only when it is no hotter than the dial reaches: Sweet only 1s, Flirty up to 2, Spicy all. No dial: always.
+     */
+    fun fits(dial: Int?, heat: Int): Boolean = dial == null || heat <= allowed(dial).max()
+
+    /**
+     * 2.31.0 gate: a bag drawn with no dial (no coach for the profile, a build without it, or the coach hushed by Only with
+     * headphones, when the normal voice says the line on the speaker) leaves out its spicy lines, unless that leaves none: their
+     * plain words were written for the coach's spicy take, and some carry the heat themselves (Cooking together's kiss).
+     */
+    fun unspiced(pool: List<String>, heatOf: (String) -> Int): List<String> = pool.filter { heatOf(it) < SPICY }.ifEmpty { pool }
+
+    /**
      * The bag a line of [heat] rotates in: a heat-2 line in [bag] itself (so the history kept before the dial still counts),
      * the others in "<bag>.h1" and "<bag>.h3". Each heat keeps its own round, so changing the dial never loses one.
      */

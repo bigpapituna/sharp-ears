@@ -154,6 +154,29 @@ class CookNotesTest {
         assertEquals(listOf("m-first-cook", "s1", "m-cook-3", "s2", "m-cook-5", "pair"), got)
     }
 
+    /**
+     * 2.31.0 gate: Sweet promises no innuendo, so a milestone whose note is hotter than the dial passes unheard (as one met with
+     * the coach off does) and never comes back on a later cook; at a dial as hot as it, it comes as before.
+     */
+    @Test fun aMilestoneHotterThanTheDialPassesUnheard() {
+        val flirtyFirst = listOf(CookNote("first", "first-cook", mapOf("any" to "First.")), CookNote("three", "cook-3", mapOf("any" to "Three."), heat = 1)) +
+            (1..4).map { CookNote("s$it", CookNotes.SEQ, mapOf("any" to "Seq $it."), heat = 1) }
+        val sweet = Kitchen()
+        fun cookAt(k: Kitchen, i: Int, dial: Int): String? {
+            k.at += 1_000
+            k.book.cooked(Cooked(k.at, "r$i", day.plusDays(i * 8L), "dinner"))
+            return k.notes.earn(k.at, flirtyFirst, everything, dial)
+        }
+        assertEquals("the first cook's note is flirty: Sweet hears the sequence", "s1", cookAt(sweet, 1, com.bigpapituna.sharpears.engine.praise.Heat.SWEET))
+        assertEquals(emptyList<String>(), sweet.notes.due())
+        assertEquals("s2", cookAt(sweet, 2, com.bigpapituna.sharpears.engine.praise.Heat.FLIRTY))
+        assertEquals("a sweet milestone comes at Sweet", "three", cookAt(sweet, 3, com.bigpapituna.sharpears.engine.praise.Heat.SWEET))
+        val flirty = Kitchen()
+        assertEquals("first", cookAt(flirty, 1, com.bigpapituna.sharpears.engine.praise.Heat.FLIRTY))
+        val spicy = Kitchen()
+        assertEquals("Spicy takes a warmer one too", "first", cookAt(spicy, 1, com.bigpapituna.sharpears.engine.praise.Heat.SPICY))
+    }
+
     @Test fun aCookThatMeetsSeveralGivesOneAndTheRestWait() {
         val k = Kitchen()
         // The first cook is a dessert from the date-night shelf: first-cook now, then first-dessert, then first-date-night.

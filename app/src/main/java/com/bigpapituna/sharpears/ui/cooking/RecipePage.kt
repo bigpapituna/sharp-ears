@@ -149,8 +149,9 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                     CookTalk.NORMAL -> "Each step, a word on your pace, and a check-in."; CookTalk.QUIET -> "Just the steps and the timers." },
                     style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
-            // cook-two: Cooking together, kept per profile, off by default (engine/cooking/CookTwo.kt).
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // cook-two: Cooking together, kept per profile, off by default (engine/cooking/CookTwo.kt). 2.31.0: only where the
+            // build's extra offers it for this profile (Extras.together), as the Heat below; elsewhere a stored "on" is kept, unused.
+            if (com.bigpapituna.sharpears.extras.Extras.together()) Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text("Cooking together", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
                     Text("You and your date take the steps in turn. Tap whose turn it is to swap a step.",

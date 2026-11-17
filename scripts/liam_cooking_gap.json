@@ -547,7 +547,7 @@
  {
   "key": "a9746278d02bc387",
   "orig": "Hot. Then handle it with care.",
-  "coach": "[seductive] Hot, is it? Mm. I like it hot too. Just be careful, I'd hate for you to burn before I get my turn."
+  "coach": "[seductive] Hot, is it? Mm. I like it hot too. Just be careful, I'd hate for you to get burnt before I get a taste."
  },
  {
   "key": "f495cba9c2e93e92",
@@ -587,7 +587,7 @@
  {
   "key": "edbca1bef6dd95fb",
   "orig": "The same spoon. Fine, if it's only you.",
-  "coach": "[chuckles softly] The same spoon... I won't tell. But if I were there, I'd ask for a taste."
+  "coach": "[seductive] The same spoon... I won't tell. If I were there, I'd steal that spoon and take my time with it."
  },
  {
   "key": "139b07ae464b40bf",
@@ -907,7 +907,7 @@
  {
   "key": "68d87a1b339f6e43",
   "orig": "Waving it away? You're too modest.",
-  "coach": "[seductive] You wave it away, but I can tell how good you are. Let me say it properly. You're wonderful in a kitchen."
+  "coach": "[seductive] You wave it away, but I can tell how good you are. So let me say it slowly, the way you deserve to hear it. You're wonderful in a kitchen."
  },
  {
   "key": "40de6533d97d7433",
@@ -1667,9 +1667,9 @@
   "file": "7cd9968c72fb297c_w"
  },
  {
-  "key": "a1952e688ed90518",
-  "orig": "Say that once more for me.",
-  "coach": "[low voice] Mm. Say that once more for me... slower this time."
+  "key": "c178dff5118511c9",
+  "orig": "That has a lovely ring to it.",
+  "coach": "[low voice] Mm. That has a lovely ring to it... you have no idea what that voice does to me."
  },
  {
   "key": "ee5ec76004c48d04",
@@ -1679,14 +1679,14 @@
  {
   "key": "84b1abd59331a427",
   "orig": "You've got me smiling.",
-  "coach": "[seductive] You've got me smiling over here, handsome. Say it like that all night.",
+  "coach": "[seductive] You've got me smiling over here, handsome. I'll be smiling all night.",
   "for": "m",
   "file": "84b1abd59331a427_m"
  },
  {
   "key": "84b1abd59331a427",
   "orig": "You've got me smiling.",
-  "coach": "[seductive] You've got me smiling over here, beautiful. Say it like that all night.",
+  "coach": "[seductive] You've got me smiling over here, beautiful. I'll be smiling all night.",
   "for": "w",
   "file": "84b1abd59331a427_w"
  },
@@ -1723,7 +1723,7 @@
  {
   "key": "39d5d9057b444449",
   "orig": "You say that so confidently. It suits you.",
-  "coach": "[seductive] You say that so confidently... mm. It suits you far too well."
+  "coach": "[seductive] You say that so confidently... mm. Confidence like that is very hard to resist."
  },
  {
   "key": "2fe0d5f1b7e8db23",
@@ -1747,14 +1747,14 @@
  {
   "key": "e44df830c6c49305",
   "orig": "That's exactly how I like it.",
-  "coach": "[seductive] Mm, that's exactly how I like it, handsome. Say it in that voice for me.",
+  "coach": "[seductive] Mm, that's exactly how I like it, handsome. Don't ever lose that voice.",
   "for": "m",
   "file": "e44df830c6c49305_m"
  },
  {
   "key": "e44df830c6c49305",
   "orig": "That's exactly how I like it.",
-  "coach": "[seductive] Mm, that's exactly how I like it, beautiful. Say it in that voice for me.",
+  "coach": "[seductive] Mm, that's exactly how I like it, beautiful. Don't ever lose that voice.",
   "for": "w",
   "file": "e44df830c6c49305_w"
  },
@@ -1923,9 +1923,9 @@
   "coach": "[seductive] Take a good look and tell me. Is it where it should be yet, or does it need more of your attention?"
  },
  {
-  "key": "ba8c71b93c3ceecc",
-  "orig": "How does it look? Describe it to me.",
-  "coach": "[low voice] How does it look? Tell me exactly what you see, slowly, in your own words."
+  "key": "5e629ea2fc49b23d",
+  "orig": "How does it look? Just how you want it?",
+  "coach": "[low voice] How does it look? Just how you want it? Take your time. I like watching you decide."
  },
  {
   "key": "49f8ea513cbc88de",
@@ -1933,9 +1933,9 @@
   "coach": "[chuckles softly] Is it there yet? Come on, have a proper look, and don't keep me in suspense."
  },
  {
-  "key": "3d539547eff04145",
-  "orig": "Have a look, or a taste. Is it right?",
-  "coach": "[seductive] Have a look, or a taste, whichever you like. Then tell me, is it just right?"
+  "key": "22ad2023699dedf8",
+  "orig": "Look closely, and breathe it in. Is it right?",
+  "coach": "[seductive] Look closely, and breathe it in... slowly. Then tell me, is it just right?"
  },
  {
   "key": "849096c58b95d1c3",
@@ -1975,7 +1975,7 @@
  {
   "key": "64c59421bb179d8e",
   "orig": "No problem. We can wait a little.",
-  "coach": "[chuckles softly] No problem. We can wait a little. I'm told the best things reward patience, and I'm very patient with you."
+  "coach": "[chuckles softly] No problem. We can wait a little. Waiting with you is hardly a hardship."
  },
  {
   "key": "b41468587416d853",
@@ -2273,14 +2273,14 @@
   "coach": "[chuckles softly] When you cook together, do you stay out of each other's way, or get in it on purpose?"
  },
  {
-  "key": "f615ac21bda19d94",
-  "orig": "Sensible. Though a little bump at the counter never hurt anyone.",
-  "coach": "[chuckles softly] Sensible. Though a little bump at the counter never hurt anyone."
+  "key": "c60f2712024b5f8a",
+  "orig": "Sensible, with hot pans about. A little bump at the counter is still allowed.",
+  "coach": "[chuckles softly] Sensible, with hot pans about. A little bump at the counter is still allowed... encouraged, even."
  },
  {
-  "key": "495e5af8cc30acb0",
-  "orig": "On purpose. I thought so. Keep doing it.",
-  "coach": "[low voice] On purpose. I thought so. Keep doing it. I'd get in your way too."
+  "key": "a51b1af4cd8c1e53",
+  "orig": "On purpose. I thought so. Just keep it away from the hot pans.",
+  "coach": "[low voice] On purpose. I thought so. Just keep it away from the hot pans... and I'd get in your way too."
  },
  {
   "key": "aba1601d7e8fb49f",
@@ -2328,9 +2328,9 @@
   "coach": "[low voice] Then tell your date so, out loud, with a smile. They'll melt."
  },
  {
-  "key": "f4c837b0a18952e7",
-  "orig": "Be honest, you two. Do you cook side by side at the counter, or one behind the other?",
-  "coach": "[seductive] Be honest, you two. Do you cook side by side at the counter, or one behind the other?"
+  "key": "e01bc1e00e5bfbc9",
+  "orig": "Picture it, you two. Do you cook side by side at the counter, or one behind the other?",
+  "coach": "[seductive] Picture it, you two. Do you cook side by side at the counter, or one behind the other?"
  },
  {
   "key": "8e4c9a405822b7dc",
@@ -2368,9 +2368,9 @@
   "coach": "[warmly] Lovely. Cooks who look after each other cook better."
  },
  {
-  "key": "15d9ff4c68596735",
-  "orig": "Here's a dare. One of you holds a spoon, the other tastes with eyes closed. Then tell me what it needs.",
-  "coach": "[chuckles softly] Here's a dare. One of you holds a spoon, the other tastes with eyes closed. Then tell me what it needs."
+  "key": "f2bab91f7f6c9136",
+  "orig": "Here's a dare. One of you holds out a cooled spoonful, the other tastes it with eyes closed and says what it needs.",
+  "coach": "[chuckles softly] Here's a dare. One of you holds out a cooled spoonful, the other tastes it with eyes closed and says what it needs."
  },
  {
   "key": "09f5b229cd291245",
@@ -2378,9 +2378,9 @@
   "coach": "[chuckles softly] Good. Trusting each other's palate is half of cooking together... the other half is the company."
  },
  {
-  "key": "7c760ed39da78190",
-  "orig": "A dare for you both. Each of you says one thing you love about the way the other cooks.",
-  "coach": "[low voice] A dare for you both. Each of you says one thing you love about the way the other cooks."
+  "key": "febc3ed459a55c9b",
+  "orig": "A dare for you both. Each of you says one thing you find irresistible about the other tonight.",
+  "coach": "[low voice] A dare for you both. Each of you says one thing you find irresistible about the other tonight."
  },
  {
   "key": "29775f7929131a5b",
@@ -2393,9 +2393,9 @@
   "coach": "[warmly] A small dare for the pair of you. Set the table together, two plates and two glasses."
  },
  {
-  "key": "3e0c3a63c1e20685",
-  "orig": "Lovely. A table laid by two is already half a feast.",
-  "coach": "[warmly] Lovely. A table laid by two is already half a feast."
+  "key": "082f162e74087653",
+  "orig": "There. A table laid by two is already half a feast.",
+  "coach": "[warmly] There. A table laid by two is already half a feast."
  },
  {
   "key": "136621d26fe9aa3c",
@@ -2408,9 +2408,9 @@
   "coach": "[warmly] Lovely. Small thanks are the best seasoning. I like hearing it."
  },
  {
-  "key": "83438260313d8662",
-  "orig": "A dare for you both. Taste from the same spoon, one after the other, and say what you notice.",
-  "coach": "[chuckles softly] A dare for you both. Taste from the same spoon, one after the other, and say what you notice."
+  "key": "555a15a5dc4362a1",
+  "orig": "Here's one for you both. Share one cooled spoonful, a taste each, and say what you notice.",
+  "coach": "[chuckles softly] Here's one for you both. Share one cooled spoonful, a taste each, and say what you notice."
  },
  {
   "key": "378895bf5c2b2542",
@@ -2423,14 +2423,14 @@
   "coach": "[chuckles softly] Here is a dare. Pour two glasses, clink them, and toast whoever is at the stove."
  },
  {
-  "key": "87e683d85072284a",
-  "orig": "Lovely. A toast is the best tip a cook can get.",
-  "coach": "[warmly] Lovely. A toast is the best tip a cook can get. Here's to both of you."
+  "key": "42ebea464817f9e6",
+  "orig": "Cheers to that. A toast is the best tip a cook can get.",
+  "coach": "[warmly] Cheers to that. A toast is the best tip a cook can get. Here's to both of you."
  },
  {
-  "key": "ed8a8375351b40e3",
-  "orig": "A dare for you both. One of you closes their eyes while the other holds a spice jar under their nose. Guess it.",
-  "coach": "[chuckles softly] A dare for you both. One of you closes their eyes while the other holds a spice jar under their nose. Guess it."
+  "key": "991dc8626853c6b9",
+  "orig": "Try this, you two. One of you closes their eyes while the other holds a spice jar under their nose. Guess it.",
+  "coach": "[chuckles softly] Try this, you two. One of you closes their eyes while the other holds a spice jar under their nose. Guess it."
  },
  {
   "key": "21112bae714f7798",
@@ -2438,19 +2438,19 @@
   "coach": "[chuckles softly] Good nose. You know each other's tastes better than you think. I'm taking notes."
  },
  {
-  "key": "b6a4ac529fb6c0d8",
-  "orig": "Dare time. Take one slow turn together, right where you stand, as if music were playing.",
-  "coach": "[low voice] Dare time. Take one slow turn together, right where you stand, as if music were playing."
+  "key": "a531e431ebbb4e06",
+  "orig": "Dare time. Step back from the stove and take one slow turn together, as if music were playing.",
+  "coach": "[low voice] Dare time. Step back from the stove and take one slow turn together, as if music were playing."
  },
  {
-  "key": "dec060f5404f8237",
-  "orig": "Lovely. Keep a little of that rhythm for the rest of the evening.",
-  "coach": "[seductive] Lovely. Keep a little of that rhythm for the rest of the evening. I'll be humming."
+  "key": "d7db76880ad6936b",
+  "orig": "Beautiful. Keep a little of that rhythm for the rest of the evening.",
+  "coach": "[seductive] Beautiful. Keep a little of that rhythm for the rest of the evening. I'll be humming."
  },
  {
-  "key": "7bab047df37d8633",
-  "orig": "A dare for you both. Whisper one thing each that you are looking forward to tonight.",
-  "coach": "[low voice] A dare for you both. Whisper one thing each that you are looking forward to tonight."
+  "key": "e25a797e63c3c1f5",
+  "orig": "A quiet dare for you both. Whisper one thing each that you are looking forward to tonight.",
+  "coach": "[low voice] A quiet dare for you both. Whisper one thing each that you are looking forward to tonight."
  },
  {
   "key": "a47bd4ca3dc39bfc",
@@ -2458,9 +2458,9 @@
   "coach": "[low voice] Mm. Keep that thought warm. It will make the evening taste better. I won't ask."
  },
  {
-  "key": "4ac8e2c53d3cb8c1",
-  "orig": "A dare for you both. Feed each other one small taste from a clean spoon, slowly, and look at each other while you do.",
-  "coach": "[seductive] A dare for you both. Feed each other one small taste from a clean spoon, slowly, and look at each other while you do."
+  "key": "5ae26247a94b4daa",
+  "orig": "A dare for you both. Cool two small spoonfuls, then feed each other a taste, slowly, looking at each other while you do.",
+  "coach": "[seductive] A dare for you both. Cool two small spoonfuls, then feed each other a taste, slowly, looking at each other while you do."
  },
  {
   "key": "026a8d53a549001c",
@@ -2468,14 +2468,14 @@
   "coach": "[seductive] Mm. I'm only a voice and I'm blushing. Keep looking at each other like that."
  },
  {
-  "key": "d0e8a4d3eee29aa6",
-  "orig": "A dare for you both. Steal one kiss while the stove is not watching.",
-  "coach": "[seductive] A dare for you both. Steal one kiss while the stove is not watching."
+  "key": "33a7770e8ef506b0",
+  "orig": "Here's a bold one for you both. Steal one kiss while the stove is not watching.",
+  "coach": "[seductive] Here's a bold one for you both. Steal one kiss while the stove is not watching."
  },
  {
-  "key": "526f95f147c9bbf1",
-  "orig": "Lovely. I saw nothing. I'll be thinking about it all evening, though.",
-  "coach": "[low voice] Lovely. I saw nothing. I'll be thinking about it all evening, though."
+  "key": "7a0ca13be84a99ef",
+  "orig": "I saw nothing, I promise. I'll be thinking about it all evening, though.",
+  "coach": "[low voice] I saw nothing, I promise. I'll be thinking about it all evening, though."
  },
  {
   "key": "929cd59d7a905dde",
@@ -34574,14 +34574,14 @@
   "coach": "[chuckles softly] Dinner was delicious. But I'll be honest, I was far more interested in the cook. Don't look so innocent. You know exactly what you do to a kitchen."
  },
  {
-  "key": "7b40de6363a79c5d",
-  "orig": "The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me enjoy you a little longer.",
-  "coach": "[low voice] The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me enjoy you a little longer."
+  "key": "9cc51e9ddbc79ee9",
+  "orig": "The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me keep you a little longer.",
+  "coach": "[low voice] The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me keep you a little longer."
  },
  {
-  "key": "a5547cd211b06efb",
-  "orig": "Heat, patience, and your hands doing exactly what they were told. That's my favourite kind of dinner. Come back soon, and I'll tell you what else I'd like to watch.",
-  "coach": "[seductive] Heat, patience, and your hands doing exactly what they were told. That's my favourite kind of dinner. Come back soon, and I'll tell you what else I'd like to watch."
+  "key": "b8a82cbcfb7b3d54",
+  "orig": "Heat, patience, and your hands doing exactly what I asked. That's my favourite kind of dinner. Come back soon. I've already thought of a few more things to ask for.",
+  "coach": "[seductive] Heat, patience, and your hands doing exactly what I asked. That's my favourite kind of dinner. Come back soon. I've already thought of a few more things to ask for."
  },
  {
   "key": "1355e5bca6f8eb3e",
@@ -34639,7 +34639,7 @@
  {
   "key": "d880a0cac9d32e5c",
   "orig": "Taste it. What does it need?",
-  "coach": "[seductive] Mm. Taste it. What does it need? Tell me exactly what you're tasting.",
+  "coach": "[seductive] Mm, slowly now. Taste it. What does it need?",
   "file": "d880a0cac9d32e5c_h"
  },
  {

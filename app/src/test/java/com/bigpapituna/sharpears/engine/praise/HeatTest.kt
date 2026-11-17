@@ -118,4 +118,23 @@ class HeatTest {
             got.forEachIndexed { i, l -> assertTrue("seed $seed: $l at ${dials[i]}", heat(l) in Heat.allowed(dials[i])) }
         }
     }
+
+    /**
+     * 2.31.0 gate: a note tied to a count or a milestone is never hotter than the dial reaches, and a bag drawn with no dial (no
+     * coach, or the coach hushed and the normal voice on the speaker) leaves out its spicy lines while it has others.
+     */
+    @Test fun aFixedNoteIsNeverHotterThanTheDialAndNoDialDrawsNothingSpicy() {
+        assertTrue(Heat.fits(Heat.SWEET, 1))
+        assertFalse(Heat.fits(Heat.SWEET, 2))
+        assertTrue(Heat.fits(Heat.FLIRTY, 2))
+        assertFalse(Heat.fits(Heat.FLIRTY, 3))
+        assertTrue("Spicy takes a warm one too", Heat.fits(Heat.SPICY, 1) && Heat.fits(Heat.SPICY, 3))
+        assertTrue("no dial: as before", Heat.fits(null, 3))
+        assertEquals(sweet + flirty, Heat.unspiced(pool, ::heat))
+        assertEquals("only spicy lines: still never silent", spicy, Heat.unspiced(spicy, ::heat))
+        for (seed in 0L until 10L) {
+            val bags = PraiseBags(Random(seed))
+            assertTrue(List(60) { bags.next("k", Heat.unspiced(pool, ::heat)) }.none { heat(it) == 3 })
+        }
+    }
 }

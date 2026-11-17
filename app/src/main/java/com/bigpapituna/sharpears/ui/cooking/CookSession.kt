@@ -171,7 +171,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     var rescueFix by rememberSaveable { mutableStateOf("") }
     // cook-two: Cooking together, as the recipe page left it when the session opened; the steps given to the other cook (CookTwo.whose),
     // the steps already handed over, and whether the pair was greeted. Saved state, so a recreate says none of it again.
-    val together = rememberSaveable { kitchen.together }
+    // 2.31.0: only where the build's extra offers it for this profile (Extras.together); a stored "on" elsewhere is not used.
+    val together = rememberSaveable { kitchen.together && Extras.together() }
     val swapped = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
     val handed = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
     var greeted by rememberSaveable { mutableStateOf(false) }

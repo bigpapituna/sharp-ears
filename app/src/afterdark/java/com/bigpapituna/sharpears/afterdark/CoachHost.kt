@@ -125,6 +125,16 @@ internal object CoachHost {
         return heatDial()
     }
 
+    /**
+     * 2.31.0 gate (Extras.coachOn): the coach is on for the profile open (CoachGate.narrates: a grown-up, a voice chosen, the
+     * Plain look off), heard now or hushed by Only with headphones: where Cooking together is offered and kept.
+     */
+    fun coachOn(): Boolean {
+        val p = who?.invoke() ?: return false
+        val pr = prefs ?: return false
+        return CoachGate.narrates(p, voice(), PlainLook.on(p.audience, pr.plainLook))
+    }
+
     /** heat-dial: assets/coach/heat.json (HeatMap), read once; a bad file logs and counts every line as 2. */
     private var heatMap: Map<String, Int>? = null
     private fun heats(): Map<String, Int> = heatMap ?: context?.let { c ->
@@ -155,7 +165,10 @@ internal object CoachHost {
     /** 2.24: "Only with headphones" is on and none are in: the coach says nothing (the normal voice narrates). */
     private fun speakerHushed(pr: Prefs): Boolean = pr.extraFlag(VoiceNotes.PHONES_KEY) == true && !Stage.headphones()
 
-    /** 2.24: a voice note the coach left, its [caption] and the file to play; heat-dial: [after], the count to store once given. */
+    /**
+     * 2.24: a voice note the coach left, its [caption] and the file to play; heat-dial: [after], the place the next pick walks
+     * on from once it is given (VoiceNotes.AT_KEY).
+     */
     data class Note(val caption: String, val path: String, val voiceName: String, val after: Int? = null)
     /** notes.json's {key, caption, heat?}: the key, the caption and the heat (its own, else heat.json's, else 2). */
     private var notes: List<Triple<String, String, Int>>? = null
@@ -176,7 +189,9 @@ internal object CoachHost {
                         ?: heats()[key] ?: com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT)
                 } }
         }.onFailure { Log.w(TAG, "coach: ${it.message}") }.getOrDefault(emptyList()).also { notes = it }
-        val (i, after) = VoiceNotes.pick(pr.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0, list.map { it.third }, heatDial()) { narration(list[it].first) != null } ?: return null
+        val given = pr.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0
+        val at = pr.extraString(VoiceNotes.AT_KEY)?.toIntOrNull() ?: given
+        val (i, after) = VoiceNotes.pick(given, list.map { it.third }, heatDial(), at) { narration(list[it].first) != null } ?: return null
         val path = narration(list[i].first) ?: return null
         return Note(list[i].second, path, voices().firstOrNull { it.id == v }?.name ?: v, after)
     }
@@ -227,8 +242,16 @@ internal object CoachHost {
     /** cook-notes: a dish's lesson finish gives way to its finish screen's note: the coach narrates the kitchen with one recorded. */
     fun cookNotesHere(): Boolean = narratesCooking() && cookNotes().any { narration(it.key) != null }
 
-    /** [n] was given: the next finish gives the next one (heat-dial: past the ones its pick passed over). */
-    fun noteGiven(n: Note) { prefs?.let { it.setExtraString(VoiceNotes.GIVEN_KEY, (n.after ?: ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1)).toString()) } }
+    /**
+     * [n] was given: the next finish gives the next one. The count stays the real number given (a note that names one comes at
+     * it); 2.31.0 gate: the walk's place goes past the ones its pick passed over.
+     */
+    fun noteGiven(n: Note) {
+        prefs?.let {
+            it.setExtraString(VoiceNotes.GIVEN_KEY, ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1).toString())
+            n.after?.let { a -> it.setExtraString(VoiceNotes.AT_KEY, a.toString()) }
+        }
+    }
 
     /**
      * Plays [n] now, asked by a tap: whatever the coach or the voice says stops first. 2.30.0: while it plays the coach is busy

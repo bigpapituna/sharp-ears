@@ -75,6 +75,8 @@ moments together), so Sweet is never thin, and about a quarter at heat 3.
   Put both choices in the question. A tease's reaction may be a list of lines (one is drawn), as in `heat-content.md`.
 - A dare is for the two of them together and safe with a hot pan going: clink glasses, taste from one spoon, set the table,
   say something kind. Nothing with knives or the heat, nothing that leaves the stove for long. Done and Skip are its buttons.
+  2.31.0: a taste is from a cooled spoonful (a blind taste or feeding each other with a hot spoon burns), and a dance or a
+  bump at the counter keeps away from the hot pans.
 - Ids: `two-...`, lowercase words joined by `-`, unique in the whole file (the solo moments' ids too).
 - Finish lines suit any dinner: no dish names, nothing about a dessert.
 

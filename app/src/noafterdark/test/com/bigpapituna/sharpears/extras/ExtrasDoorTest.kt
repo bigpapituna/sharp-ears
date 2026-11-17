@@ -19,6 +19,8 @@ class ExtrasDoorTest {
         // heat-dial: no dial, no heat: every bag draws as before.
         assertNull(Extras.dial())
         assertNull(Extras.heat("run_03"))
+        // 2.31.0: no Cooking together without the extra.
+        assertFalse(Extras.together())
         var ran = false
         Extras.afterLine { ran = true }
         assertTrue(ran)

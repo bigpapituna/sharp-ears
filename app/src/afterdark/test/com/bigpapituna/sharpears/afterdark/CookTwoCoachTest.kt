@@ -4,6 +4,9 @@ import com.bigpapituna.sharpears.engine.MiniJson
 import com.bigpapituna.sharpears.engine.SpokenCatalog
 import com.bigpapituna.sharpears.engine.cooking.CookPlay
 import com.bigpapituna.sharpears.engine.cooking.Cooked
+import com.bigpapituna.sharpears.engine.family.AgeBand
+import com.bigpapituna.sharpears.engine.family.Profile
+import com.bigpapituna.sharpears.engine.praise.Heat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -54,5 +57,28 @@ class CookTwoCoachTest {
         assertEquals(note, CookNotes.pick(notes, emptySet(), listOf("first-dinner-together", "first-cook"), { true }))
         assertEquals("given once", notes.first { it.trigger == "first-cook" },
             CookNotes.pick(notes, setOf(note.key), listOf("first-dinner-together", "first-cook"), { true }))
+    }
+
+    /**
+     * 2.31.0 gate: Cooking together is the coach's (Roy: "the coach cooks with a couple"): the recipe page offers it and the
+     * session keeps it only where the coach is on for the profile (CoachGate.narrates: never a kid, never Off or the Plain look),
+     * heard or hushed by Only with headphones; and with no dial (hushed: the normal voice on the speaker) no spicy line for two.
+     */
+    @Test fun cookingTogetherIsTheCoachsAndNoDialDrawsItsSpicyLines() {
+        val door = File("src/afterdark/java/com/bigpapituna/sharpears/extras/Extras.kt").readText()
+        assertTrue("fun together(): Boolean = CoachHost.coachOn()" in door)
+        val host = File("src/afterdark/java/com/bigpapituna/sharpears/afterdark/CoachHost.kt").readText().replace(Regex("\\s+"), " ")
+        assertTrue("fun coachOn(): Boolean { val p = who?.invoke() ?: return false val pr = prefs ?: return false " +
+            "return CoachGate.narrates(p, voice(), PlainLook.on(p.audience, pr.plainLook)) }" in host)
+        for (kid in listOf(Profile.kid("Mia", 1, reader = false, id = "p1"), Profile.kid("Leo", 2, reader = true, id = "p2", band = AgeBand.BIG)))
+            assertFalse(CoachGate.narrates(kid, "male_us", plain = false))
+        assertFalse("Off", CoachGate.narrates(Profile.owner(), null, plain = false))
+        assertFalse("the Plain look", CoachGate.narrates(Profile.owner(), "male_us", plain = true))
+        val play = CookPlay.content
+        val heat = { l: String -> play.heat[l] ?: Heat.DEFAULT }
+        for (lines in listOf(play.two.toYou, play.two.toDate, play.two.start, play.two.finish, play.two.waits.map { it.id })) {
+            assertTrue("the pair's lines have spicy ones", lines.any { heat(it) == Heat.SPICY })
+            assertTrue(Heat.unspiced(lines, heat).none { heat(it) == Heat.SPICY })
+        }
     }
 }

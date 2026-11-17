@@ -120,8 +120,10 @@ class HeatDialTest {
         assertEquals(4 to 5, VoiceNotes.pick(2, heats, Heat.SWEET))
         assertEquals(0 to 1, VoiceNotes.pick(0, heats, Heat.SPICY))
         assertEquals(2 to 3, VoiceNotes.pick(1, heats, Heat.SPICY))
-        // Nothing allowed: the nearest heat (none sweet: the 2s).
-        assertEquals(0 to 1, VoiceNotes.pick(0, listOf(2, 3, 2), Heat.SWEET))
+        // Nothing allowed: the nearest heat (none sweet: the 2s). 2.31.0 gate: the first names a count and is hotter than Sweet,
+        // so that count passes without it, and the walk goes on to the nearest heat.
+        assertEquals(2 to 3, VoiceNotes.pick(1, listOf(2, 3, 2), Heat.SWEET))
+        assertEquals(2 to 3, VoiceNotes.pick(0, listOf(2, 3, 2), Heat.SWEET))
         assertNull(VoiceNotes.pick(0, emptyList(), Heat.SWEET))
         // A note the voice has not recorded is passed over too (a note added later waits for its recording, not the others).
         assertEquals(4 to 5, VoiceNotes.pick(0, heats, Heat.SWEET) { it != 1 })
@@ -137,7 +139,11 @@ class HeatDialTest {
         assertEquals("c", CookNotes.pick(notes, setOf("b"), emptyList(), all, Heat.SWEET, mapOf("b" to 1, "c" to 1))?.key)
         assertEquals("no sweet one left: the nearest", "b", CookNotes.pick(notes, emptySet(), emptyList(), all, Heat.SWEET)?.key)
         assertEquals("a", CookNotes.pick(notes, emptySet(), emptyList(), all, Heat.SPICY)?.key)
-        assertEquals("a milestone is its one note, whatever its heat", "m", CookNotes.pick(notes, emptySet(), listOf("first-cook"), all, Heat.SWEET)?.key)
+        // 2.31.0 gate: a milestone is its one note, given only at a dial at least as hot as it; else the sequence's note comes.
+        assertEquals("m", CookNotes.pick(notes, emptySet(), listOf("first-cook"), all, Heat.SPICY)?.key)
+        assertEquals("b", CookNotes.pick(notes, emptySet(), listOf("first-cook"), all, Heat.SWEET)?.key)
+        assertEquals("b", CookNotes.pick(notes, emptySet(), listOf("first-cook"), all, Heat.FLIRTY)?.key)
+        assertEquals("no dial: as before", "m", CookNotes.pick(notes, emptySet(), listOf("first-cook"), all)?.key)
         // The file's heat: optional, 1 to 3, the same on a note's two versions.
         val row = { f: String, h: String -> "{\"key\": \"0123456789abcdef\", \"trigger\": \"seq\", \"for\": \"$f\", \"caption\": \"Hi $f.\"$h}" }
         assertEquals(3, CookNotes.parse("[${row("any", ", \"heat\": 3")}]").single().heat)
@@ -151,7 +157,43 @@ class HeatDialTest {
         assertTrue("3 sample notes with a heat", file.count { it.heat != null } >= 3)
         val host = src("afterdark/CoachHost.kt")
         assertTrue("earn(at, notes, { narration(it) != null }, heatDial(), heats())" in host)
-        assertTrue("VoiceNotes.pick(pr.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0, list.map { it.third }, heatDial()) { narration(list[it].first) != null }" in host)
+        assertTrue("VoiceNotes.pick(given, list.map { it.third }, heatDial(), at) { narration(list[it].first) != null }" in host)
+    }
+
+    /**
+     * 2.31.0 gate: a voice note that names a count ("Ten lessons") comes at that count at every dial, never earlier. The count
+     * kept is the real number given; the walk's own place runs ahead of it past the notes the dial passes over.
+     */
+    @Test fun aNoteThatNamesACountComesAtItsCountAtEveryDial() {
+        val map = HeatMap.parse(File(root, "heat.json").readText())
+        val heats = (MiniJson.read(File(root, "notes.json").readText()) as List<*>).map { e ->
+            val m = e as Map<*, *>
+            (m["heat"] as Number?)?.toInt() ?: map[m["key"] as String] ?: Heat.DEFAULT
+        }
+        assertEquals(30, heats.size)
+        for (c in VoiceNotes.COUNTED) assertEquals("note $c names a count, warmly", 1, heats[c])
+        for (dial in listOf(Heat.SWEET, Heat.FLIRTY, Heat.SPICY)) {
+            var given = 0
+            var at = 0
+            val got = List(40) {
+                val (i, after) = VoiceNotes.pick(given, heats, dial, at)!!
+                given++; at = after
+                i
+            }
+            got.forEachIndexed { n, i ->
+                if (i in VoiceNotes.COUNTED) assertEquals("dial $dial: note $i names a count, given as note ${n + 1}", i, n)
+                else assertTrue("dial $dial: note $i at heat ${heats[i]}", heats[i] in Heat.allowed(dial))
+            }
+            for (c in VoiceNotes.COUNTED) assertEquals("dial $dial: note $c at its count", c, got[c])
+            // Every other note the dial draws comes once before any comes again.
+            val pool = heats.indices.filter { it !in VoiceNotes.COUNTED && heats[it] in Heat.allowed(dial) }
+            assertEquals("dial $dial", pool.toSet(), got.filter { it !in VoiceNotes.COUNTED }.take(pool.size).toSet())
+        }
+        // A finish stores the real count and the walk's place apart.
+        val host = src("afterdark/CoachHost.kt")
+        assertTrue("val at = pr.extraString(VoiceNotes.AT_KEY)?.toIntOrNull() ?: given" in host)
+        assertTrue("it.setExtraString(VoiceNotes.GIVEN_KEY, ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1).toString())" in host)
+        assertTrue("n.after?.let { a -> it.setExtraString(VoiceNotes.AT_KEY, a.toString()) }" in host)
     }
 
     /** Kids never see the setting nor feel the dial: it is the coach's own (CoachGate.narrates), and the screens ask the wall. */
@@ -172,10 +214,11 @@ class HeatDialTest {
         assertTrue("CoachGate.voiceOf(prefs.extraString(CoachGate.KEY)" in part && "HeatChoice(prefs, rows = false)" in part)
         val page = main("ui/cooking/RecipePage.kt")
         assertTrue(page.indexOf("com.bigpapituna.sharpears.extras.Extras.HeatPart()") > page.indexOf("Text(\"While you cook\""))
-        // The session's bags ask the door's dial, and draw as before without one.
+        // The session's bags ask the door's dial; without one they draw as before, less their spicy lines (2.31.0 gate).
         val heated = main("ui/cooking/Heated.kt")
-        assertTrue("val dial = Extras.dial() ?: return Praise.bags.next(bag, pool)" in heated)
+        assertTrue("val dial = Extras.dial() ?: return Praise.bags.next(bag, Heat.unspiced(pool, ::heat))" in heated)
         assertTrue("play.heat[it] ?: Extras.heat(it) ?: Extras.heat(spoken(it)) ?: Heat.DEFAULT" in heated)
+        assertTrue("return Praise.bags.heated(bag, said, dial, ::heat)" in heated)
         val session = main("ui/cooking/CookSession.kt")
         for (b in listOf("CHAT_ASK", "DINNER_DONE", "CHAT_YES", "CHAT_NOT_YET", "CHAT_START", "CHECK_IN")) assertTrue(b, "Heated.next(PaceBag.$b)" in session)
         assertTrue("pace?.bag?.let(Heated::next)" in session && "Heated.next(\"cook.chef\", play.yesChef)" in session)
