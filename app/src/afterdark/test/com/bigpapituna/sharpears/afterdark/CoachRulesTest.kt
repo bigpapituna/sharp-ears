@@ -286,11 +286,14 @@ class CoachRulesTest {
         // 2.26: the recipe library's steps (remote, so not in Recipes.all) are rows of coach_cooking.json (scripts/stage_library.py);
         // their recordings may be there, and a batch not yet rendered falls back to the normal voice, so they are not in grown.
         val library = Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File("src/main/assets/cooking/coach_cooking.json").readText()).map { it.groupValues[1] }.toSet()
+        // cook-play: the session's play lines (CookLines.play; takes in src/afterdark/coach/coach_play.json, a yes chef line's
+        // a woman's and a man's) may be recorded; until they are they are shown, not said (CookingVoiceTest's gap list has them).
+        val play = com.bigpapituna.sharpears.engine.cooking.CookLines.play().map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet()
         for (dir in voiceDirs) {
             val stems = File(dir, "course").listFiles { f -> f.name.endsWith(".ogg") }!!.map { it.name.removeSuffix(".ogg") }
             val byKey = stems.groupBy { it.substringBefore('_') }
             for ((key, variants) in byKey) {
-                assertTrue("${dir.name}: $key is a grown-up line in the catalog, a voice note or a library step", key in grown || key in notes || key in library)
+                assertTrue("${dir.name}: $key is a grown-up line in the catalog, a voice note, a library step or a play line", key in grown || key in notes || key in library || key in play)
                 assertTrue("${dir.name}: $key has $variants", variants == listOf(key) || variants.sorted() == listOf("${key}_m", "${key}_w"))
             }
             // 2.18, bug 2: Liam narrates every grown-up line (a gap would switch to the pup's recording mid-lesson): re-run

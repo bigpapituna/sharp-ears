@@ -5,18 +5,36 @@ import com.bigpapituna.sharpears.engine.praise.PaceBag
 /** How a step's Next came against its expected time. */
 enum class Pace(val bag: PaceBag) { ON_TIME(PaceBag.PACE_ON_TIME), EARLY(PaceBag.PACE_EARLY), LATE(PaceBag.PACE_LATE) }
 
-/** What a heard phrase asks the session for. YES and NOT_YET answer the coach's question (CookTalk.CHATTY), else nothing. */
-enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET;
+/**
+ * What a heard phrase asks the session for. YES and NOT_YET answer the coach's question (CookTalk.CHATTY), else nothing.
+ * cook-play: YES_CHEF ("yes chef") counts as NEXT and may earn a praise line, WHATS_NEXT ("what's next") says the following
+ * step without moving on, HELP ("help") opens the rescue sheet; PICK_1 to PICK_4 answer the card under the step, heard only
+ * while one waits (its words come from CookPlay.ears), so "first", "salt" or "done" in a step's own text never count.
+ */
+enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET, YES_CHEF, WHATS_NEXT, HELP, PICK_1, PICK_2, PICK_3, PICK_4;
+    /** A card's answer as its place (0 for PICK_1), else -1. */
+    val pick: Int get() = if (ordinal >= PICK_1.ordinal) ordinal - PICK_1.ordinal else -1
+
     companion object {
-        /** "how long" first, then "repeat" / "again", "not yet" / "no", "next" / "done" / "finished", "yes" / "ready"; else nothing. */
-        fun of(heard: String): CookCommand? {
+        /**
+         * "yes chef" first, then a card's answer when [picks] (each answer's words, CookPlay.ears) has exactly one that was
+         * heard, then "how long", "what's next", "help", "repeat" / "again", "not yet" / "no", "next" / "done" / "finished",
+         * "yes" / "ready"; else nothing.
+         */
+        fun of(heard: String, picks: List<Set<String>> = emptyList()): CookCommand? {
             val t = heard.lowercase()
-            val w = t.split(Regex("[^a-z]+")).toSet()
-            val spaced = t.replace(Regex("[^a-z]+"), " ")
+            val w = t.split(Regex("[^a-z]+")).filter { it.isNotEmpty() }.toSet()
+            val spaced = " " + t.replace(Regex("[^a-z]+"), " ").trim() + " "
+            val picked = picks.indices.filter { i -> picks[i].any { it in w } }.singleOrNull()
             return when {
-                "how long" in spaced -> HOW_LONG
+                " yes chef " in spaced || " yes chefs " in spaced -> YES_CHEF
+                picked != null && picked < 4 -> entries[PICK_1.ordinal + picked]
+                " how long " in spaced -> HOW_LONG
+                " what s next " in spaced || " whats next " in spaced || " what is next " in spaced || " what comes next " in spaced -> WHATS_NEXT
+                // ponytail: four words at most ("help", "help me", "I need help"), so a sentence with the word in it is not a call; a phrase list if real calls run longer.
+                "help" in w && spaced.trim().split(' ').size <= 4 -> HELP
                 "repeat" in w || "again" in w -> REPEAT
-                "not yet" in spaced || w.any { it in NOT_YET_WORDS } -> NOT_YET
+                " not yet " in spaced || w.any { it in NOT_YET_WORDS } -> NOT_YET
                 "next" in w || "done" in w || "finished" in w -> NEXT
                 w.any { it in YES_WORDS } -> YES
                 else -> null

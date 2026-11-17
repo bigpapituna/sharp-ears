@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
@@ -36,7 +37,8 @@ private val GAP = 16.dp
 /**
  * The step screen's body under the header and the timer bar: [picture] (StepPicture, which fits its 16:9 or 4:3 shape into the
  * modifier's box), [text] (the step's words, scrolling in the modifier's box; small = set them smaller), [clock] (the timer or
- * "About ..."; slim = the one-row timer), [buttons]. [aspect] is the picture's shape (width / height).
+ * "About ..."; slim = the one-row timer), [buttons]. [aspect] is the picture's shape (width / height). cook-play: [extra] is the
+ * room a card under the step takes in [buttons] (playCardRoom while one shows), so a stacked picture gives it up.
  */
 @Composable
 internal fun CookStepLayout(
@@ -46,12 +48,13 @@ internal fun CookStepLayout(
     text: @Composable (Modifier, Boolean) -> Unit,
     clock: @Composable (Boolean) -> Unit,
     buttons: @Composable () -> Unit,
+    extra: Dp = 0.dp,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val w = maxWidth
         val h = maxHeight
         // The picture's height in a stack, and its width in two panes.
-        val stackedH = max(min(w / aspect, h - UNDER_PICTURE), 0.dp)
+        val stackedH = max(min(w / aspect, h - UNDER_PICTURE - extra), 0.dp)
         val paneW = min((w - GAP) * 0.6f, h * aspect)
         // the two panes' picture area against the stack's, both at the picture's shape
         val twoPane = w - GAP - paneW >= TEXT_PANE_MIN && paneW.value * paneW.value / aspect > 1.15f * stackedH.value * stackedH.value * aspect

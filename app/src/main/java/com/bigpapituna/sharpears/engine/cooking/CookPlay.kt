@@ -1,0 +1,288 @@
+package com.bigpapituna.sharpears.engine.cooking
+
+import com.bigpapituna.sharpears.engine.MiniJson
+import com.bigpapituna.sharpears.engine.praise.PraiseStore
+
+/*
+ * cook-play (Roy: make the cook-along more interactive and fun): what the session does besides the steps, Android-free.
+ *
+ *  1. While we wait: in the dead time of a long timer the coach offers one wait moment from a bag (a quiz, a tease or a dare),
+ *     answered by voice or by two buttons on a small card under the step ([CookPlay.waitDue] says when).
+ *  2. Taste and rescue: "Help" opens "What's wrong?" with common problems and their fixes; a step that asks you to taste gets a
+ *     small card, "Taste it. What does it need?" ([CookPlay.asksToTaste]).
+ *  3. Voice: "yes chef" counts as Next and every other time earns a praise line; "what's next" says the following step's text
+ *     without moving on; "help" opens the rescue sheet (CookCommand).
+ *
+ * The words live in assets/cooking/play/play.json (the plain text, shown and said by the normal voice), read strictly by
+ * [CookPlay.parse]; the coach's tagged takes of the same lines are rows in src/afterdark/coach/coach_play.json, behind the
+ * afterdark wall, recorded by Liam on the cooking road (CookLines.play, CookingVoiceTest.exportTheLines, scripts/cooking_gap.py).
+ * docs/cook-play-content.md tells the content writer what to write.
+ *
+ *     {"wait": [ {"id", "kind": "quiz",  "say", "answers": [a, b], "answer": 0 | 1, "right", "wrong"},
+ *                {"id", "kind": "tease", "say", "answers": [a, b], "react": [after a, after b]},
+ *                {"id", "kind": "dare",  "say", "done"} ],
+ *      "rescue": [ {"id", "problem", "fix": [line, line]} ],
+ *      "taste": {"salt": [lines], "sharp": [lines], "heat": [lines], "nothing": [lines]},
+ *      "yesChef": [lines]}
+ */
+
+/** A wait moment's kind: a cooking question with a right answer, a playful question, a small thing to do. */
+enum class WaitKind { QUIZ, TEASE, DARE }
+
+/**
+ * One wait moment: [say] is the question (or the dare), [answers] the two buttons' labels (a dare's are Done and Skip), [react]
+ * what is said after each answer (a quiz: the right or the wrong reaction; a dare's Skip: nothing, the card just leaves), [right]
+ * a quiz's right answer (else -1).
+ */
+data class WaitMoment(val id: String, val kind: WaitKind, val say: String, val answers: List<String>, val react: List<String>, val right: Int = -1)
+
+/** One problem of the rescue sheet: its label ([problem], shown) and its fixes, said in turn. */
+data class Rescue(val id: String, val problem: String, val fixes: List<String>)
+
+/** The taste card's four answers, in the card's order; [key] is the field in play.json. */
+enum class Taste(val label: String, val key: String) { SALT("Salt", "salt"), SHARP("Something sharp", "sharp"), HEAT("Heat", "heat"), NOTHING("Nothing", "nothing") }
+
+/** The play file read. [NONE]: no file, or a bad one (the session then offers none of it). */
+data class PlayContent(val waits: List<WaitMoment> = emptyList(), val rescue: List<Rescue> = emptyList(),
+                       val taste: Map<Taste, List<String>> = emptyMap(), val yesChef: List<String> = emptyList()) {
+    fun wait(id: String): WaitMoment? = waits.firstOrNull { it.id == id }
+
+    /** Every line the session can say from this file (the labels are only shown), in file order. */
+    fun lines(): List<String> = buildList {
+        for (w in waits) { add(w.say); addAll(w.react) }
+        for (r in rescue) addAll(r.fixes)
+        for (t in Taste.entries) addAll(taste[t].orEmpty())
+        addAll(yesChef)
+    }.filter(String::isNotBlank).distinct()
+
+    companion object { val NONE = PlayContent() }
+}
+
+/** The card under the step: a wait moment's (by [id]) or the taste card's ([CardKind.TASTE]). Saved state (Serializable). */
+enum class CardKind { QUIZ, TEASE, DARE, TASTE }
+
+/**
+ * A card on screen for step [step], offered at [since] (elapsedRealtime); [picked] the answer given (-1 none yet) and [reply] the
+ * line said for it, shown in the card until it leaves.
+ */
+data class PlayCard(val kind: CardKind, val id: String, val step: Int, val since: Long, val picked: Int = -1, val reply: String = "") : java.io.Serializable
+
+object CookPlay {
+    /** The play file, under assets/cooking. */
+    const val FILE = "play/play.json"
+
+    /** The taste card's question, shown and said. */
+    const val TASTE_ASK = "Taste it. What does it need?"
+    /** "What's next" on the last step. */
+    const val LAST_STEP = "This is the last step. Nearly there."
+
+    /** A wait moment needs the step's own timer to have this much left. */
+    const val WAIT_LEFT_MS = 120_000L
+    /** Never in a timer's last 30 seconds: the card leaves then, and none is offered unless every timer outlasts the card by it. */
+    const val LAST_MS = 30_000L
+    /** An unanswered card leaves this long after the voice last talked. */
+    const val CARD_MS = 25_000L
+    /** An answered card shows its reply this long after the voice last talked. */
+    const val REPLY_MS = 6_000L
+    /** "What's next"'s peek stays this long after the voice last talked (or until closed). */
+    const val PEEK_MS = 12_000L
+    /** The voice quiet this long before a wait moment is offered (the step's line and tip said, a breath after). */
+    const val QUIET_MS = 4_000L
+    /** Wait moments a cook. */
+    const val PER_COOK = 3
+
+    /** The app's copy, read once ([load]); a JVM test reads src/main/assets beside it. */
+    val content: PlayContent by lazy { load() }
+
+    /** Reads [FILE] through [Recipes.read]; never throws: a missing or bad file gives [PlayContent.NONE] and says why in [log]. */
+    fun load(log: (String) -> Unit = {}): PlayContent = runCatching {
+        val read = Recipes.read ?: { name -> java.io.File("src/main/assets/cooking/$name").readText() }
+        parse(read(FILE))
+    }.getOrElse { log("play: ${it.message}; no wait moments, rescue or taste card"); PlayContent.NONE }
+
+    private val TOP = setOf("wait", "rescue", "taste", "yesChef")
+    private val ID = Regex("[a-z0-9]+(-[a-z0-9]+)*")
+
+    /**
+     * Reads play.json strictly: an unknown field, a missing one, a wrong type, an empty line, a repeated id or a line that
+     * breaks the spoken rules ([lineProblem]) is an error naming "cooking/play/play.json: <field>: <why>".
+     */
+    fun parse(json: String): PlayContent {
+        fun fail(field: String, why: String): Nothing = throw IllegalArgumentException("cooking/$FILE: $field: $why")
+        val root = runCatching { MiniJson.read(json) }.getOrElse { fail("(file)", "not JSON (${it.message})") } as? Map<*, *> ?: fail("(file)", "expected an object")
+        (root.keys - TOP).firstOrNull()?.let { fail("$it", "unknown field (fields: ${TOP.joinToString()})") }
+        fun obj(v: Any?, f: String): Map<*, *> = v as? Map<*, *> ?: fail(f, "expected an object")
+        fun list(v: Any?, f: String): List<*> = v as? List<*> ?: fail(f, if (v == null) "missing" else "expected a list")
+        fun only(m: Map<*, *>, f: String, keys: Set<String>) = (m.keys - keys).firstOrNull()?.let { fail("$f.$it", "unknown field (fields: ${keys.joinToString()})") }
+        fun text(v: Any?, f: String, label: Boolean = false): String {
+            val s = (v as? String)?.trim()?.ifEmpty { null } ?: fail(f, if (v == null) "missing" else "expected text")
+            (if (label) labelProblem(s) else lineProblem(s))?.let { fail(f, "\"$s\": $it") }
+            return s
+        }
+        fun lines(v: Any?, f: String, size: Int? = null): List<String> = list(v, f).mapIndexed { i, l -> text(l, "$f[$i]") }.also {
+            if (it.isEmpty()) fail(f, "empty")
+            if (size != null && it.size != size) fail(f, "expected $size, has ${it.size}")
+        }
+        val ids = HashSet<String>()
+        fun id(m: Map<*, *>, f: String): String = (m["id"] as? String ?: fail("$f.id", "missing")).also {
+            if (!ID.matches(it)) fail("$f.id", "\"$it\": lowercase words joined by -")
+            if (!ids.add(it)) fail("$f.id", "\"$it\" is used twice")
+        }
+
+        val waits = list(root["wait"], "wait").mapIndexed { i, e ->
+            val f = "wait[$i]"
+            val m = obj(e, f)
+            val kind = when (m["kind"]) { "quiz" -> WaitKind.QUIZ; "tease" -> WaitKind.TEASE; "dare" -> WaitKind.DARE
+                else -> fail("$f.kind", "expected quiz, tease or dare") }
+            val wid = id(m, f)
+            val say = text(m["say"], "$f.say")
+            when (kind) {
+                WaitKind.QUIZ -> {
+                    only(m, f, setOf("id", "kind", "say", "answers", "answer", "right", "wrong"))
+                    val answers = list(m["answers"], "$f.answers").mapIndexed { n, a -> text(a, "$f.answers[$n]", label = true) }
+                    if (answers.size != 2) fail("$f.answers", "expected 2, has ${answers.size}")
+                    val right = (m["answer"] as? Number)?.toInt()?.takeIf { it == 0 || it == 1 } ?: fail("$f.answer", "expected 0 or 1 (the right answer's place)")
+                    val yes = text(m["right"], "$f.right"); val no = text(m["wrong"], "$f.wrong")
+                    WaitMoment(wid, kind, say, answers, if (right == 0) listOf(yes, no) else listOf(no, yes), right)
+                }
+                WaitKind.TEASE -> {
+                    only(m, f, setOf("id", "kind", "say", "answers", "react"))
+                    val answers = list(m["answers"], "$f.answers").mapIndexed { n, a -> text(a, "$f.answers[$n]", label = true) }
+                    if (answers.size != 2) fail("$f.answers", "expected 2, has ${answers.size}")
+                    WaitMoment(wid, kind, say, answers, lines(m["react"], "$f.react", 2))
+                }
+                WaitKind.DARE -> {
+                    only(m, f, setOf("id", "kind", "say", "done"))
+                    WaitMoment(wid, kind, say, DARE_ANSWERS, listOf(text(m["done"], "$f.done"), ""))
+                }
+            }
+        }
+        val rescue = list(root["rescue"], "rescue").mapIndexed { i, e ->
+            val f = "rescue[$i]"
+            val m = obj(e, f)
+            only(m, f, setOf("id", "problem", "fix"))
+            Rescue(id(m, f), text(m["problem"], "$f.problem", label = true), lines(m["fix"], "$f.fix", 2))
+        }
+        val tasteMap = obj(root["taste"] ?: fail("taste", "missing"), "taste")
+        only(tasteMap, "taste", Taste.entries.map { it.key }.toSet())
+        val taste = Taste.entries.associateWith { t -> lines(tasteMap[t.key], "taste.${t.key}") }
+        val chef = lines(root["yesChef"], "yesChef")
+        val all = waits.flatMap { listOf(it.say) + it.react } + rescue.flatMap { it.fixes } + taste.values.flatten() + chef
+        all.filter(String::isNotBlank).groupBy { it }.entries.firstOrNull { it.value.size > 1 }?.let { fail("(file)", "\"${it.key}\" is written twice") }
+        return PlayContent(waits, rescue, taste, chef)
+    }
+
+    /** A dare's two buttons. */
+    val DARE_ANSWERS = listOf("Done", "Skip")
+
+    /** Words a line in plain text never holds (shown on screen to anyone, said by the normal voice); the coach's take may differ. */
+    private val PLAIN_NEVER = Regex("\\b(girl|boy|babe|baby|darling|sweetheart|gorgeous|handsome|sexy)\\b", RegexOption.IGNORE_CASE)
+
+    /**
+     * Why [line] cannot be said ([CookCommand]'s words, the app's writing rules), or null. A spoken line: one or more sentences
+     * ending in . or ?, no exclamation marks, dashes, slashes, brackets or symbol glyphs, no word the recogniser takes for a
+     * command (it waits while the voice talks; this is the belt), nothing for a woman or a man only.
+     */
+    fun lineProblem(line: String): String? = when {
+        line.last() !in ".?" -> "end it with . or ?"
+        '!' in line -> "no exclamation marks"
+        Regex("[\\u2013\\u2014\\u00b7/\\[\\]{}<>*#&@%+=_~|]").containsMatchIn(line) || " - " in line -> "no dashes, slashes, brackets or symbols"
+        CookCommand.of(line).let { it != null && it != CookCommand.YES && it != CookCommand.NOT_YET } -> "holds a spoken command (${CookCommand.of(line)})"
+        PLAIN_NEVER.containsMatchIn(line) -> "the plain line is for anyone (a woman's or a man's take goes in the coach's row)"
+        else -> null
+    }
+
+    /** Why [label] cannot be a button or a sheet row (short, plain, no ending stop), or null. */
+    fun labelProblem(label: String): String? = when {
+        label.length > 24 -> "24 characters at most"
+        label.last() in ".?!" -> "a label has no ending punctuation"
+        Regex("[\\u2013\\u2014\\u00b7/\\[\\]{}<>*#&@%+=_~|!]").containsMatchIn(label) -> "no dashes, slashes, brackets or symbols"
+        else -> null
+    }
+
+    /**
+     * A wait moment is due now: the talk level is CHATTY; the step being cooked ([index], [step], on screen: [onScreen]) is timed
+     * and its own timer runs with [WAIT_LEFT_MS] or more left; every running timer outlasts a card by [LAST_MS] (so none is up
+     * in a timer's last 30 seconds); the voice has been quiet [QUIET_MS] ([quietMs]); nothing else is on ([busy]: a question
+     * waits, a card, the peek or the rescue sheet is up); fewer than [PER_COOK] this cook ([offered]); none yet on this step's
+     * timer ([offeredOn]).
+     */
+    fun waitDue(talk: CookTalk, step: CookStep, index: Int, onScreen: Boolean, timers: List<KitchenTimer>, now: Long, quietMs: Long,
+                busy: Boolean, offered: Int, offeredOn: Collection<Int>): Boolean {
+        if (talk != CookTalk.CHATTY || !step.timer || !onScreen || busy || offered >= PER_COOK || index in offeredOn || quietMs < QUIET_MS) return false
+        val own = timers.firstOrNull { it.step == index } ?: return false
+        if (CookTimers.leftMs(own, now) < WAIT_LEFT_MS) return false
+        return timers.filter { now < it.endsAt }.all { CookTimers.leftMs(it, now) >= LAST_MS + CARD_MS }
+    }
+
+    /** A wait card leaves now: some timer is running in its last [LAST_MS]. */
+    fun timerClosing(timers: List<KitchenTimer>, now: Long): Boolean = timers.any { now < it.endsAt && it.endsAt - now <= LAST_MS }
+
+    /** The card's time is up: unanswered [CARD_MS], answered [REPLY_MS], after the later of its offer and the voice's last word ([voiceAt]). */
+    fun cardOver(card: PlayCard, now: Long, voiceAt: Long): Boolean = now - maxOf(card.since, voiceAt) >= if (card.picked < 0) CARD_MS else REPLY_MS
+
+    private val TASTE = Regex("\\btast(e|ing)\\b", RegexOption.IGNORE_CASE)
+    private val SEASON = Regex("\\bseason(ing)?\\b", RegexOption.IGNORE_CASE)
+    private val RAW = Regex("\\b(pat|both sides)\\b", RegexOption.IGNORE_CASE)
+
+    /**
+     * The step's text asks the cook to taste or season the dish: a taste word, or "season" except on raw food ("Pat the fish
+     * dry and season it", "Season both sides", nothing to taste yet).
+     * ponytail: a word test on the text; the ceiling is a recipe field ("taste": true) if a dish's wording misleads it.
+     */
+    fun asksToTaste(text: String): Boolean = TASTE.containsMatchIn(text) || (SEASON.containsMatchIn(text) && !RAW.containsMatchIn(text))
+
+    private val ORDINALS = listOf("first", "second", "third", "fourth")
+    private val STOP = setOf("the", "a", "an", "it", "of", "and", "or", "to", "in", "on", "is", "my", "i", "im", "m", "s", "its", "for", "with")
+    private fun words(s: String) = s.lowercase().split(Regex("[^a-z]+")).filter { it.isNotEmpty() && it !in STOP }.toSet()
+
+    /** What a taste answer can be called out loud, by the card's order. */
+    private val TASTE_EARS = listOf(
+        setOf("salt", "salty", "saltier"),
+        setOf("sharp", "sharper", "acid", "lemon", "vinegar", "sour", "tang", "tangy"),
+        setOf("heat", "hot", "spice", "spicy", "chilli", "chili", "pepper", "kick"),
+        setOf("nothing", "perfect", "fine", "good", "nope"))
+    private val DARE_EARS = listOf(setOf("done", "did", "finished", "yes"), setOf("skip", "pass", "no", "nah"))
+
+    /**
+     * The words that pick each answer of [card] by voice (CookCommand.of's picks), by the card's order, once it waits for one:
+     * "first" / "second" and each answer's own words (a word both share left out: "True" / "False", "Yes" / "No", "Music" /
+     * "Quiet"); a dare's done / skip; the taste card's salt / sharp / heat / nothing and their kin. Answered: none.
+     */
+    fun ears(card: PlayCard?, play: PlayContent): List<Set<String>> {
+        if (card == null || card.picked >= 0) return emptyList()
+        return when (card.kind) {
+            CardKind.TASTE -> TASTE_EARS.mapIndexed { i, s -> s + ORDINALS[i] }
+            CardKind.DARE -> DARE_EARS.mapIndexed { i, s -> s + ORDINALS[i] }
+            else -> play.wait(card.id)?.answers?.let { a ->
+                val own = a.map(::words)
+                own.mapIndexed { i, s -> s - own.filterIndexed { j, _ -> j != i }.flatten().toSet() + ORDINALS[i] }
+            }.orEmpty()
+        }
+    }
+
+    /** The mic chip's words while [card] waits for an answer. */
+    fun earsHint(card: PlayCard): String = when (card.kind) {
+        CardKind.TASTE -> "Say salt, sharp, heat or nothing"
+        CardKind.DARE -> "Say done or skip"
+        else -> "Say first or second"
+    }
+
+    /** "yes chef" number [count] (1 the first) earns a praise line: every other time, the first included. */
+    fun chefPraises(count: Int): Boolean = count % 2 == 1
+
+    /**
+     * The next of [lines] in turn for [key], kept per profile in [store] (Prefs.praiseStore, "play.<key>" = the next place; a
+     * test gives none and the place is kept in memory): from the place, the first line [ok] takes (the gendered praise lines a
+     * voice has no take of for this player are passed over), else the line at the place.
+     */
+    fun turn(store: PraiseStore?, key: String, lines: List<String>, ok: (String) -> Boolean = { true }): String {
+        require(lines.isNotEmpty()) { "no lines for $key" }
+        val k = "play.$key"
+        val from = ((store?.read(k) ?: memory[k])?.toIntOrNull() ?: 0).mod(lines.size)
+        val at = lines.indices.map { (from + it) % lines.size }.firstOrNull { ok(lines[it]) } ?: from
+        ((at + 1) % lines.size).toString().let { store?.write(k, it) ?: memory.put(k, it) }
+        return lines[at]
+    }
+    private val memory = java.util.concurrent.ConcurrentHashMap<String, String>()
+}

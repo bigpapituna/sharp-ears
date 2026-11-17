@@ -3244,3 +3244,73 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Open: Liam's render of the 440 lines (CookingVoiceTest.exportTheLines with COOK_LINES_OUT, scripts/cooking_gap.py, the render, copy into
   male_us/course); the covers and step photos wanted (docs/ART-REQUESTS.md "cook-basics"); Kitchen chips are keywords, so a library dish that
   says "roast the" or "cooking water" carries them too; not walked on an emulator or a phone; not pushed.
+
+## cook-play: wait moments, taste and rescue, yes chef (2026-11-16, branch `cook-play` from cook-video 2.29.0; version not bumped)
+- Roy: make the cook-along more interactive and fun. Three features; the rules Android-free in engine/cooking/CookPlay.kt, the
+  cards and the sheet in ui/cooking/PlayCards.kt, the wiring in CookSession.kt.
+- Content: app/src/main/assets/cooking/play/play.json (the plain lines, shown and said by the normal voice; a subfolder so
+  CourseContentTest and RecipeTest do not take it for a recipe), read strictly by `CookPlay.parse` ("cooking/play/play.json:
+  <field>: <why>"), loaded once by `CookPlay.content` through Recipes.read, which never throws (missing or bad: no cards, no
+  Help). Shape: {"wait": [quiz {id, kind, say, answers[2], answer 0|1, right, wrong} | tease {id, kind, say, answers[2],
+  react[2]} | dare {id, kind, say, done}], "rescue": [{id, problem, fix[2]}], "taste": {salt, sharp, heat, nothing: [lines]},
+  "yesChef": [lines]}. The coach's takes: app/src/afterdark/coach/coach_play.json, [{for, orig, coach}] (the course index
+  shape, key worked out from orig; behind the wall because a yes chef line has a woman's and a man's take, `for` w and m,
+  recorded <key>_w / <key>_m and picked by CoachGate.narrationOf). docs/cook-play-content.md is the writer's brief (24 quiz,
+  24 tease, 12 dare, the 12 rescue ids, 4 lines per taste answer, 16 yes chef lines: 8 any, 8 with w and m takes). Now: 3 of
+  each kind, 3 rescue, 1 per taste answer, 3 + 3 yes chef; 42 lines, 45 takes.
+- 1, while we wait: CHATTY only; the step being cooked is timed and on screen, its own timer has 2 minutes or more, every
+  running timer outlasts the card by 30 s (`LAST_MS + CARD_MS`), the voice quiet 4 s (counted from the later of its last word,
+  the step's opening and the last command), no question, card, peek or sheet up; three a cook, one a timer (`waitDue`). Picked
+  from a shuffle bag (Praise.bags "cook.wait", per profile, every moment before any repeats). The card: the question and two
+  buttons (a dare's Done / Skip); by voice "first" / "second" or a word only that answer has ("true", "music", "done", "skip").
+  Unanswered it leaves 25 s after the voice's last word, answered 6 s after the reply; a wait card leaves when any timer enters
+  its last 30 s; moving on or a CHATTY question drops it; the quiet question waits for it to go.
+- 2, taste and rescue: Help (a text button beside Repeat) or "help" (four words at most) opens "What's wrong?" (a sheet of the
+  problems; a pick shows and says its fix, the two in turn per profile, "play.fix.<id>" in Prefs.praiseStore). A step whose
+  text has taste / tasting, or season except with "pat" or "both sides" (raw food), gets the taste card after its line and tip,
+  once per step, NORMAL and CHATTY: "Taste it. What does it need?" Salt / Something sharp / Heat / Nothing (by voice salt,
+  sharp, lemon, vinegar, heat, chilli, pepper, nothing...), each answer's lines in turn ("play.taste.<key>"). 9 bundled steps.
+- 3, voice (CookCommand): YES_CHEF ("yes chef", "yes, chef") is Next (the question's yes while one waits; Ready on the
+  checklist); the 1st, 3rd, 5th... earn a yesChef line in place of the pace line (not QUIET), in turn ("play.chef"), passing
+  over a line the coach has no take of for this player (the gendered pairs for "just my name"). WHATS_NEXT ("what's next")
+  says the following step's text (recorded already) or "This is the last step. Nearly there." and shows it as a peek under
+  the step for 12 s. HELP. PICK_1..4 only while a card waits: CookListener now takes a parse, the session passes the card's
+  words (CookPlay.ears), so "first", "salt" or "done" in a step never count. The mic chip says the card's words.
+- Saved state (2.22.1): card (PlayCard, Serializable), waits, waitedOn, tasted, chefs, peek, peekAt, rescueOpen, rescueId,
+  rescueFix; the taste card is offered after `if (opened == at) return@LaunchedEffect`, so a recreate shows a card, says nothing.
+  `voiceAt` is a clock local to the loop.
+- Voice road: CookLines.play() (TASTE_ASK, LAST_STEP and every play.json line) is in CookLines.fixed(); exportTheLines marks
+  them kind "play"; scripts/cooking_gap.py reads coach_play.json for their coach text, writes a gendered line as two gap rows
+  with "for" and "file" (<key>_w, <key>_m), and never appends play rows to coach_cooking.json (src/main). Run here (export with
+  no COOK_RECIPES, empty recipe and row folders): 1,310 lines, 42 without Liam (45 takes) in scripts/liam_cooking_gap.json.
+  CoachRulesTest accepts a course file whose key is a play line. Until the render, with Liam on, these lines are shown, not said.
+- Tests: CookPlayTest (13: the whole file, the writer's targets printed, strictness, a bad file, waitDue's every rule, a card's
+  time, the new commands, a card's ears, every answer in the file sayable, the taste test on bundled steps, turns, praise every
+  other time, CookLines), CookPlayWiringTest (3, the composable's rules by its source), CoachPlayRowsTest (3, afterdark: a take
+  for every line, w and m only for yes chef, one known tag first, a word list against explicit words, gendered takes not in
+  main). `-Psharpears.afterdark=true`: 2,288 JVM tests, only PopPrivateTest fails (no secrets.properties).
+- Open: the writer fills play.json and coach_play.json, then the export and cooking_gap.py again, then Liam's render
+  (liam_cooking_gap.sh; whether course_render.py names a row by its "file" for the w and m takes is not checked here, it lives
+  outside the repo). Not walked on an emulator or a phone: the card's room under a stacked picture (140 dp, 188 for the taste
+  card), the Help button's fit beside Repeat and Next on a narrow phone, the recogniser hearing "yes chef" and "what's next".
+  The rescue sheet is tap only (no voice pick). The taste test is a word test (ponytail; a recipe field if wording misleads).
+
+## cook-play content: the words (2026-11-16, branch `cook-play`)
+- What: the content writer filled both files to the brief's targets. play.json: 24 quiz (12 with the right answer first, 12
+  second), 24 tease, 12 dare, the 12 rescue ids with 2 fixes each, 4 lines per taste answer, 16 yes chef lines (8 for anyone,
+  8 neutral lines with a woman's and a man's take). 226 spoken lines. coach_play.json: 234 rows (the 2 fixed lines, 224 'any'
+  takes, 8 'w' and 8 'm' for the yes chef pairs); each take is one of the four tags and a space, then the line with flirt around it.
+  The quiz reactions, fixes and taste lines keep their instruction word for word; a tease, dare or praise line is rewritten freely.
+- Rules kept: plain lines 6 to 28 words (a yes chef line 2 to 8, as the brief says), numbers as words ("seventy four degrees
+  Celsius, one sixty five Fahrenheit"), no command word anywhere (next, done, finished, repeat, again, help, how long, yes
+  chef), no "first" or "second" in an answer label (they are the card's own pick words), spelling as the recipes ("flavour",
+  "chilli", "cornflour"). No line repeats any string in the bundled cooking assets or the afterdark coach rows.
+- Voice road: cooking_gap.py re-run (export with no COOK_RECIPES, empty recipe and row folders): 1,494 lines, 226 without Liam
+  (234 takes) in scripts/liam_cooking_gap.json. CookingVoiceTest passes with it. 8 + 8 gendered rows carry "for" and "file".
+- Tests: CookPlayTest and CoachPlayRowsTest green; full suite with `-Psharpears.afterdark=true`: 2,288 tests, only PopPrivateTest
+  fails (no secrets.properties).
+- Open: a human read of the coach takes before the render (the word list only catches the obvious); the gendered pet names in the
+  w and m takes (w: good girl, gorgeous, sweetheart, darling, beautiful, my girl, pretty girl, clever girl; m: good boy, handsome,
+  my man, sir, gorgeous man, my boy, tough guy, clever boy; one each, after the review gate) follow the precedent of the run lines in
+  male_us/lines.json; whether course_render.py honours "file" for the w and m rows; none of it is rendered, so with the coach on
+  these lines show on screen and are not said until Liam's render.

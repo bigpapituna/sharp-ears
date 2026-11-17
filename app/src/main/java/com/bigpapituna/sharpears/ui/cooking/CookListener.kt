@@ -25,9 +25,11 @@ enum class EarState { STARTING, LISTENING, PAUSED, OFF }
  * session; piano's MicInput is never started on this screen. Recognition stops itself after each phrase, so it starts
  * again after every result and after a quiet spell (no match, speech timeout). Any other error turns it [EarState.OFF] for
  * the session, logged once, no dialog: the buttons carry on. [pause] while the app's own voice talks (the speaker is next
- * to the mic), [resume] after. [release] on leaving.
+ * to the mic), [resume] after. [release] on leaving. cook-play: [parse] reads each phrase (CookCommand.of with the words of
+ * the card on screen, so a card's answers are heard only while it waits for one).
  */
-class CookListener(private val context: Context, private val onCommand: (CookCommand, String) -> Unit) {
+class CookListener(private val context: Context, private val parse: (String) -> CookCommand? = { CookCommand.of(it) },
+                   private val onCommand: (CookCommand, String) -> Unit) {
     var state by mutableStateOf(EarState.STARTING)
         private set
     private val main = Handler(Looper.getMainLooper())
@@ -116,7 +118,7 @@ class CookListener(private val context: Context, private val onCommand: (CookCom
         override fun onPartialResults(partialResults: Bundle?) {}
         override fun onResults(results: Bundle?) {
             val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
-            val hit = heard.firstNotNullOfOrNull { h -> CookCommand.of(h)?.let { it to h } }
+            val hit = heard.firstNotNullOfOrNull { h -> parse(h)?.let { it to h } }
             Log.d(TAG, "cook: heard ${heard.take(3)}${hit?.let { " -> ${it.first}" } ?: ""}")
             if (hit != null && gen == generation && !paused) onCommand(hit.first, hit.second)
             again()
