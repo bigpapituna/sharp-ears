@@ -505,6 +505,11 @@
   "coach": "[chuckles softly] Somebody special. Lucky them. Make it a good one, and I'll be quietly jealous."
  },
  {
+  "key": "4835861c39256545",
+  "orig": "Somebody special. I hope they know how lucky they are.",
+  "coach": "[low voice] Somebody special. Lucky them. But if I'm honest, I'd like to be the one you're cooking for."
+ },
+ {
   "key": "840cc80ceae817ad",
   "orig": "Sleeves up or sleeves down while you cook? Be honest.",
   "coach": "[seductive] Tell me how you're dressed for this. Sleeves up, or sleeves down?"
@@ -513,6 +518,11 @@
   "key": "21af03985165e6c6",
   "orig": "Up. Smart, and nothing gets dipped in the sauce.",
   "coach": "[low voice] Sleeves up. Mm, a cook who's ready to work. And nothing gets dipped in the sauce."
+ },
+ {
+  "key": "db7028c9709019ce",
+  "orig": "Sleeves up. A cook ready to get stuck in.",
+  "coach": "[seductive] Sleeves up... I do like a cook who's ready to get their hands dirty."
  },
  {
   "key": "d6f673988d6d38a6",
@@ -535,6 +545,11 @@
   "coach": "[seductive] Hot. Mm, a cook with courage. Keep a glass of milk nearby, just in case."
  },
  {
+  "key": "a9746278d02bc387",
+  "orig": "Hot. Then handle it with care.",
+  "coach": "[seductive] Hot, is it? Mm. I like it hot too. Just be careful, I'd hate for you to burn before I get my turn."
+ },
+ {
   "key": "f495cba9c2e93e92",
   "orig": "Do you sing while you cook, loudly or only when nobody is listening?",
   "coach": "[chuckles softly] Do you sing while you cook? Loudly, or only when nobody is listening?"
@@ -548,6 +563,11 @@
   "key": "05c6bb550c3b3929",
   "orig": "Only in secret. Don't worry, I won't tell a soul.",
   "coach": "[low voice] Only in secret. Then I'm honoured to be here. I won't tell a soul."
+ },
+ {
+  "key": "b958f07baebb6e46",
+  "orig": "Only in secret. Then sing just for me.",
+  "coach": "[seductive] Only when nobody's listening... then sing for me. I'm the only one here. Just once, softly."
  },
  {
   "key": "f696f4a203819a9a",
@@ -565,6 +585,11 @@
   "coach": "[chuckles softly] The same spoon, hm. Fine for you alone. Keep a clean one for guests."
  },
  {
+  "key": "edbca1bef6dd95fb",
+  "orig": "The same spoon. Fine, if it's only you.",
+  "coach": "[chuckles softly] The same spoon... I won't tell. But if I were there, I'd ask for a taste."
+ },
+ {
   "key": "139b07ae464b40bf",
   "orig": "Is this a proper dinner tonight, or a late night treat?",
   "coach": "[low voice] Is this a proper dinner tonight, or a late night treat?"
@@ -580,6 +605,11 @@
   "coach": "[seductive] A late night treat. Mm, the best cooking is the kind you do for yourself."
  },
  {
+  "key": "378de6a4f8584be7",
+  "orig": "A late night treat. You've earned it.",
+  "coach": "[seductive] A late night treat. Mm, then I'll keep you company while you make it. Take your time, and spoil yourself."
+ },
+ {
   "key": "c7bf586c54d3affd",
   "orig": "How do you like your kitchen tonight, candlelight or bright lights?",
   "coach": "[seductive] Set the scene for me. Is it candlelight in your kitchen tonight, or bright lights?"
@@ -588,6 +618,11 @@
   "key": "1e0af92abfdc9a65",
   "orig": "Candlelight. Soft light suits good food.",
   "coach": "[low voice] Candlelight. Mm, soft light suits good food, and good company."
+ },
+ {
+  "key": "1ab8f842ff75981e",
+  "orig": "Candlelight. Warm and soft, the best way to cook.",
+  "coach": "[low voice] Candlelight... I can picture you in it, warm and glowing over the stove. Don't blow them out too soon."
  },
  {
   "key": "6f32ea296c8b8cd0",
@@ -603,6 +638,11 @@
   "key": "f7f1071fdabc173a",
   "orig": "Barefoot. Comfortable, just mind the knives and the hot pans.",
   "coach": "[low voice] Barefoot. Mm, comfortable. Just mind the knives and the hot pans."
+ },
+ {
+  "key": "5e60515901a8da66",
+  "orig": "Barefoot. Relaxed, easy, and very you.",
+  "coach": "[seductive] Barefoot... mm. Now I can't stop picturing it. Mind the knives, and the hot pans, for me."
  },
  {
   "key": "31f942badf355f27",
@@ -625,6 +665,11 @@
   "coach": "[seductive] Just us, then. Nobody watching... so cook exactly the way you like."
  },
  {
+  "key": "138a5cb081172aa9",
+  "orig": "Just us. I like having you to myself.",
+  "coach": "[seductive] Just us. Good. I like having you all to myself, with nobody to interrupt this."
+ },
+ {
   "key": "a2e9d40f6fdb7946",
   "orig": "Do you follow a recipe to the letter, or do you make it your own?",
   "coach": "[warmly] Do you follow a recipe to the letter, or do you make it your own?"
@@ -638,6 +683,11 @@
   "key": "96c258a50ce2fcae",
   "orig": "Your own way. That's how a cook finds a signature dish.",
   "coach": "[seductive] Your own way. Bold. That's how a cook finds a signature dish."
+ },
+ {
+  "key": "fa413c9f89bd136b",
+  "orig": "Your own way. I love a cook with confidence.",
+  "coach": "[seductive] Your own way... mm. I love a cook with confidence. Break a few rules for me. Just not the knife rules."
  },
  {
   "key": "619a97c023d253b8",
@@ -655,6 +705,11 @@
   "coach": "[low voice] A happy mess. I like that. Just keep the knives where you can see them."
  },
  {
+  "key": "08eb7fdde935be9f",
+  "orig": "A happy mess. That's what real cooking looks like.",
+  "coach": "[chuckles softly] A happy mess... good. I'd love to see you flushed, with flour on your sleeve, laughing at it."
+ },
+ {
   "key": "8d6f83088d92bcdd",
   "orig": "Think back to the first thing you ever cooked. Was it eggs, or was it pasta?",
   "coach": "[low voice] Think back for me. The first thing you ever cooked, was it eggs, or was it pasta?"
@@ -663,6 +718,11 @@
   "key": "f1de9008966fbc8c",
   "orig": "Eggs. The best teacher, easy to love and easy to overcook.",
   "coach": "[warmly] Eggs. The best teacher, easy to love and easy to overcook. We all learned on them."
+ },
+ {
+  "key": "529abc94b155f9d7",
+  "orig": "Eggs. A good place to start, and a good place to learn.",
+  "coach": "[low voice] Eggs. Mm, patience and gentle heat. That's where you learned to take it slow, isn't it?"
  },
  {
   "key": "c209fefc68ef3a37",
@@ -678,6 +738,11 @@
   "key": "a97af325453bec2d",
   "orig": "Sweet. A cook with a sweet tooth is always welcome here.",
   "coach": "[low voice] Something sweet. Mm, a cook with a sweet tooth is always welcome here."
+ },
+ {
+  "key": "2288ce2044d127a0",
+  "orig": "Sweet. Something to look forward to.",
+  "coach": "[seductive] Something sweet. Mm, I thought so. Save me the last bite, and let me taste it from your spoon."
  },
  {
   "key": "3cbca6d29a1820d4",
@@ -700,6 +765,11 @@
   "coach": "[seductive] A lot. Brave. The whole kitchen will smell wonderful, and so will you."
  },
  {
+  "key": "2bf8e9098eed47f2",
+  "orig": "A lot of garlic. Bold, and very good for you.",
+  "coach": "[seductive] A lot of garlic. Bold. I like a cook who commits completely and doesn't hold anything back."
+ },
+ {
   "key": "62ce4677815f8acd",
   "orig": "Which do you enjoy more, the cooking or the eating?",
   "coach": "[warmly] I'm curious. Which do you enjoy more, the cooking or the eating?"
@@ -713,6 +783,11 @@
   "key": "b6493f2e87f4904f",
   "orig": "The eating. Fair enough. The cooking is just the road there.",
   "coach": "[chuckles softly] The eating. Fair enough. The cooking is just the slow road there, and I like the company."
+ },
+ {
+  "key": "09ac1660b43bb68b",
+  "orig": "The eating. Then I'll make sure it's worth it.",
+  "coach": "[seductive] The eating. Mm, so you like to enjoy things. Then I'll make sure the wait is worth your while."
  },
  {
   "key": "0abdab87a5e8fc32",
@@ -730,6 +805,11 @@
   "coach": "[chuckles softly] Straight to dessert. Life is short, and I won't say a word."
  },
  {
+  "key": "fce90b629ad0e6a6",
+  "orig": "Straight to dessert. Then life is sweet.",
+  "coach": "[seductive] Straight to dessert... you have no patience, do you? I rather like that. Save a bite for me."
+ },
+ {
   "key": "4eafb8cd72c0b6a9",
   "orig": "Which would you rather smell right now, garlic frying or bread baking?",
   "coach": "[low voice] Close your eyes. What would you rather smell right now, garlic frying or bread baking?"
@@ -738,6 +818,11 @@
   "key": "77e53cd8572a11d3",
   "orig": "Garlic frying. The smell that makes everyone walk into the kitchen.",
   "coach": "[seductive] Garlic frying. Mm, the smell that draws everyone into the kitchen."
+ },
+ {
+  "key": "1257d39f8b50bf3d",
+  "orig": "Garlic frying. That smell is hard to resist.",
+  "coach": "[low voice] Garlic frying. Warm, rich, impossible to resist. A bit like a certain cook I'm listening to."
  },
  {
   "key": "711a49ea5c39047c",
@@ -760,6 +845,11 @@
   "coach": "[low voice] Your nose. A good cook trusts it, and it's usually right. I like your instincts."
  },
  {
+  "key": "9c30e1db6f9e5020",
+  "orig": "Your nose. A cook with good instincts.",
+  "coach": "[low voice] Your nose. Good. Trust your instincts. Mine tell me I'd like to keep you in this kitchen all night."
+ },
+ {
   "key": "1f3aafa4b187b1a8",
   "orig": "How was today, a long day or a good one?",
   "coach": "[low voice] Tell me about your day. Was it a long one, or a good one?"
@@ -768,6 +858,11 @@
   "key": "ae0082ff23b49d1b",
   "orig": "A long day. Then dinner is your reward, so cook it slowly.",
   "coach": "[warmly] A long day. Then dinner is your reward. Come on, let's cook it slowly."
+ },
+ {
+  "key": "7069613f408d4ca5",
+  "orig": "A long day. Dinner is your reward.",
+  "coach": "[seductive] A long day. Then let me take your mind off it. Cook slowly, and let dinner be your reward."
  },
  {
   "key": "80517bc6e1820a19",
@@ -783,6 +878,11 @@
   "key": "f7bd9c4f0a8f7680",
   "orig": "Something nice. A little for the cook, a little for the pot.",
   "coach": "[low voice] Something nice. Mm, a little for the cook, and a little for the pot."
+ },
+ {
+  "key": "db1d6a1fcc6a5165",
+  "orig": "Something nice. Enjoy it, you've earned it.",
+  "coach": "[seductive] Something nice. Pour it slowly, take a sip, and think of me while you taste it."
  },
  {
   "key": "3a0a7ef01f7d5a7a",
@@ -803,6 +903,11 @@
   "key": "b185bacc8b6ae7e3",
   "orig": "Waving it away is modest. But you really are good at this.",
   "coach": "[low voice] Waving it away is modest. But you really are good at this, and I notice."
+ },
+ {
+  "key": "68d87a1b339f6e43",
+  "orig": "Waving it away? You're too modest.",
+  "coach": "[seductive] You wave it away, but I can tell how good you are. Let me say it properly. You're wonderful in a kitchen."
  },
  {
   "key": "40de6533d97d7433",
@@ -958,6 +1063,11 @@
   "key": "181a31b88c89707b",
   "orig": "I had a feeling you might. Keep moving.",
   "coach": "[seductive] I had a feeling you might. Keep moving... slowly, so I can enjoy it."
+ },
+ {
+  "key": "cebe7210314e08da",
+  "orig": "I thought so. Dance as much as you like.",
+  "coach": "[seductive] I thought so. Don't stop on my account. Move slowly, so I can imagine every step."
  },
  {
   "key": "08746270311006e3",
@@ -1581,9 +1691,146 @@
   "file": "84b1abd59331a427_w"
  },
  {
+  "key": "4d02a23ba5a4d6d6",
+  "orig": "Lovely. You sound calm and sure of this.",
+  "coach": "[warmly] Lovely. You sound calm and sure of this."
+ },
+ {
+  "key": "3aad22adbfe931d7",
+  "orig": "That's the way. I'm glad you're here.",
+  "coach": "[warmly] That's the way. I'm glad you're here."
+ },
+ {
+  "key": "abc87147e935c410",
+  "orig": "Nicely put. You're doing this beautifully.",
+  "coach": "[warmly] Nicely put. You're doing this beautifully."
+ },
+ {
+  "key": "b9a20f0c49cdf482",
+  "orig": "Good. I like how steady you are tonight.",
+  "coach": "[warmly] Good. I like how steady you are tonight."
+ },
+ {
+  "key": "800b7f5719d741c3",
+  "orig": "Perfect. Take your time, there's no rush.",
+  "coach": "[warmly] Perfect. Take your time, there's no rush."
+ },
+ {
+  "key": "b5089bbfd679a1ae",
+  "orig": "Wonderful. You've got a good feel for this.",
+  "coach": "[warmly] Wonderful. You've got a good feel for this."
+ },
+ {
+  "key": "39d5d9057b444449",
+  "orig": "You say that so confidently. It suits you.",
+  "coach": "[seductive] You say that so confidently... mm. It suits you far too well."
+ },
+ {
+  "key": "2fe0d5f1b7e8db23",
+  "orig": "I love it when you're decisive.",
+  "coach": "[low voice] I love it when you're decisive. Tell me what to do, and I just might listen."
+ },
+ {
+  "key": "704e7c8cf6d9736e",
+  "orig": "Now you have my full attention.",
+  "coach": "[low voice] Now you have my full attention, handsome. Keep it.",
+  "for": "m",
+  "file": "704e7c8cf6d9736e_m"
+ },
+ {
+  "key": "704e7c8cf6d9736e",
+  "orig": "Now you have my full attention.",
+  "coach": "[low voice] Now you have my full attention, gorgeous. Keep it.",
+  "for": "w",
+  "file": "704e7c8cf6d9736e_w"
+ },
+ {
+  "key": "e44df830c6c49305",
+  "orig": "That's exactly how I like it.",
+  "coach": "[seductive] Mm, that's exactly how I like it, handsome. Say it in that voice for me.",
+  "for": "m",
+  "file": "e44df830c6c49305_m"
+ },
+ {
+  "key": "e44df830c6c49305",
+  "orig": "That's exactly how I like it.",
+  "coach": "[seductive] Mm, that's exactly how I like it, beautiful. Say it in that voice for me.",
+  "for": "w",
+  "file": "e44df830c6c49305_w"
+ },
+ {
+  "key": "db5e0cc7fd05b6bc",
+  "orig": "You're a natural at this, and I'm impressed.",
+  "coach": "[chuckles softly] You're a natural at this, good boy, and I'm very, very impressed.",
+  "for": "m",
+  "file": "db5e0cc7fd05b6bc_m"
+ },
+ {
+  "key": "db5e0cc7fd05b6bc",
+  "orig": "You're a natural at this, and I'm impressed.",
+  "coach": "[chuckles softly] You're a natural at this, good girl, and I'm very, very impressed.",
+  "for": "w",
+  "file": "db5e0cc7fd05b6bc_w"
+ },
+ {
   "key": "3e428c7b4d892aa4",
   "orig": "Right on cue. I could get used to this.",
   "coach": "[seductive] Right on cue... I could get used to this. Very used to it."
+ },
+ {
+  "key": "14513fa0b68f3e7f",
+  "orig": "Right on the minute. Well judged.",
+  "coach": "[seductive] Right on the minute... well judged. Mm. I like a cook who knows exactly when."
+ },
+ {
+  "key": "07bff394cf0e1eb1",
+  "orig": "Perfect timing. You make it look easy.",
+  "coach": "[low voice] Perfect timing. You make it look so easy that I'm having trouble keeping my mind on the food."
+ },
+ {
+  "key": "7cad1795b90c4ba7",
+  "orig": "That's the pace I love. Keep going.",
+  "coach": "[chuckles softly] That's the pace I love... slow enough to savour, steady enough to trust. Don't change a thing."
+ },
+ {
+  "key": "70bd66717eee052b",
+  "orig": "You've beaten the clock. Is it ready?",
+  "coach": "[seductive] You've beaten the clock. Impressive. Now look closely, and tell me it's really ready."
+ },
+ {
+  "key": "bd68f0d233258ebc",
+  "orig": "Quick work. A careful look won't hurt.",
+  "coach": "[low voice] Quick hands. Impatient, are we? Take a careful look first. The best things reward patience."
+ },
+ {
+  "key": "392daeeceb9a4525",
+  "orig": "Faster than planned. Is it truly ready?",
+  "coach": "[chuckles softly] Faster than planned. Are you in a hurry to get to me? Make sure it's ready first."
+ },
+ {
+  "key": "5714dd882de11a1b",
+  "orig": "Eager today. Slow down and check it.",
+  "coach": "[seductive] Eager today... I like that. Just slow down and check it, so the best part isn't wasted."
+ },
+ {
+  "key": "ef6e3921e412d42f",
+  "orig": "Taking your time. I don't mind at all.",
+  "coach": "[low voice] Taking your time... good. I don't mind waiting, not when it's you. Anticipation makes everything sweeter."
+ },
+ {
+  "key": "cbbc326cfcab1852",
+  "orig": "That one was slow, and I enjoyed it.",
+  "coach": "[seductive] That one was slow... and I enjoyed every minute. Stay with it, and let it take exactly as long as it takes."
+ },
+ {
+  "key": "b2e17d948f2e3d75",
+  "orig": "No hurry here. I'm happy to watch.",
+  "coach": "[chuckles softly] No hurry. I'm quite happy to stand here and watch you work for as long as you like."
+ },
+ {
+  "key": "2b4358433a68463e",
+  "orig": "It's worth the wait. Keep going.",
+  "coach": "[seductive] Take your time... whatever you're making is already worth the wait. Keep those hands moving, nice and unhurried."
  },
  {
   "key": "f8989adad200ce70",
@@ -1591,9 +1838,144 @@
   "coach": "[warmly] Take all the time you need. I'm here."
  },
  {
+  "key": "899565bcc8c4baf1",
+  "orig": "I'm still here. How are things going?",
+  "coach": "[low voice] I'm still here, and I can't stop thinking about you over there. How are things going?"
+ },
+ {
+  "key": "ddef7d1a5158131f",
+  "orig": "Just checking on my favourite cook.",
+  "coach": "[seductive] Just checking on my favourite cook. You've gone quiet, and I find I miss your voice."
+ },
+ {
+  "key": "5c1ba9afd7663887",
+  "orig": "Say something. I like hearing your voice.",
+  "coach": "[low voice] Say something, anything. I love hearing your voice while you cook."
+ },
+ {
+  "key": "dd0cda96296a3172",
+  "orig": "Everything alright? I was thinking of you.",
+  "coach": "[chuckles softly] Everything alright over there? I was just wondering what you're doing with those hands."
+ },
+ {
+  "key": "8daacf15bc164bed",
+  "orig": "Let's cook something worth the wait.",
+  "coach": "[seductive] Let's cook something worth waiting for. Slow hands, good heat, and a reward at the end of it."
+ },
+ {
+  "key": "fb974e80a63561ec",
+  "orig": "Shall we begin? I've been looking forward to this.",
+  "coach": "[low voice] Shall we begin? I've been looking forward to this all day. Just you, me, and something warm on the stove."
+ },
+ {
+  "key": "4ffe6ae1a4b8085c",
+  "orig": "Time to cook. I'll be right beside you.",
+  "coach": "[seductive] Time to cook. Stand close to the stove, keep your sleeves up, and let me watch you work."
+ },
+ {
+  "key": "a139ec14b2c9e69e",
+  "orig": "Let's get the heat on. Shall we?",
+  "coach": "[seductive] Let's get the heat on... slowly. Good cooking, like most good things, shouldn't be rushed."
+ },
+ {
   "key": "f9fdd73f9b75d6a4",
   "orig": "Dinner looks wonderful. You made all of that.",
   "coach": "[low voice] Dinner looks wonderful... and so does the cook. Come here and let me look at you."
+ },
+ {
+  "key": "7d62989debc3f3d8",
+  "orig": "Dinner is ready, and it looks lovely.",
+  "coach": "[seductive] Dinner is ready, and it looks lovely. Now sit down. I want to hear all about that first bite."
+ },
+ {
+  "key": "69819ef73768fd58",
+  "orig": "Beautifully cooked. You should be proud.",
+  "coach": "[low voice] Beautifully cooked. You should be proud... though I'm the one who can't stop thinking about the cook."
+ },
+ {
+  "key": "7ea42af3d6cab611",
+  "orig": "That smells wonderful. Sit down and taste it.",
+  "coach": "[low voice] Mm, that smells wonderful. Sit down, take the first bite slowly, and let me hear how it tastes."
+ },
+ {
+  "key": "c7ec4f8653ece350",
+  "orig": "Whenever you're ready, we can begin together.",
+  "coach": "[seductive] Whenever you're ready... we begin. And I do hope you're ready for me to be this close all evening."
+ },
+ {
+  "key": "674cca9ab409a5e8",
+  "orig": "Let's start. I'll tell you what to do.",
+  "coach": "[low voice] Let's start. Just do exactly as I say, and tonight will be delicious."
+ },
+ {
+  "key": "160e17efbd062d67",
+  "orig": "Hands washed? Good. Then let's begin.",
+  "coach": "[seductive] Hands washed? Good. Now put them to work for me, slowly, and don't rush a thing."
+ },
+ {
+  "key": "147a731a18c5ffb9",
+  "orig": "Here we go. Stay close to the stove.",
+  "coach": "[chuckles softly] Here we go. Stay close, listen to my voice, and let me guide those hands."
+ },
+ {
+  "key": "bcdb0028424ed639",
+  "orig": "Is it where it should be yet?",
+  "coach": "[seductive] Take a good look and tell me. Is it where it should be yet, or does it need more of your attention?"
+ },
+ {
+  "key": "ba8c71b93c3ceecc",
+  "orig": "How does it look? Describe it to me.",
+  "coach": "[low voice] How does it look? Tell me exactly what you see, slowly, in your own words."
+ },
+ {
+  "key": "49f8ea513cbc88de",
+  "orig": "Is it there yet? Have a proper look.",
+  "coach": "[chuckles softly] Is it there yet? Come on, have a proper look, and don't keep me in suspense."
+ },
+ {
+  "key": "3d539547eff04145",
+  "orig": "Have a look, or a taste. Is it right?",
+  "coach": "[seductive] Have a look, or a taste, whichever you like. Then tell me, is it just right?"
+ },
+ {
+  "key": "849096c58b95d1c3",
+  "orig": "Wonderful. Then let's carry on together.",
+  "coach": "[seductive] Wonderful. I do love it when you're sure. Let's carry on, nice and slowly."
+ },
+ {
+  "key": "68fc45c3a0df7932",
+  "orig": "Good. I trust you completely on this.",
+  "coach": "[low voice] Good. I trust you completely, and that trust is very attractive on a cook."
+ },
+ {
+  "key": "509123b5bbc0d8b6",
+  "orig": "Glad to hear it. You're on a roll.",
+  "coach": "[chuckles softly] Glad to hear it. You're on a roll, and I'm enjoying every second of watching you."
+ },
+ {
+  "key": "87d19460a5ca6f87",
+  "orig": "Excellent. You have the touch for this.",
+  "coach": "[seductive] Excellent. You have the touch for this, you know. I could watch you use it all night."
+ },
+ {
+  "key": "31e70b5f6b77ecb1",
+  "orig": "Still working on it? Take your time.",
+  "coach": "[seductive] Not quite ready? Good things come to those who wait. Take your time, and I'll wait with you."
+ },
+ {
+  "key": "da6cc02b59c68ee7",
+  "orig": "Not yet is fine. The best things take time.",
+  "coach": "[low voice] Not yet is perfectly fine. The best things take time, and I'm in no rush where you're concerned."
+ },
+ {
+  "key": "359b327530cad5d6",
+  "orig": "Alright, a little longer. Keep an eye on it.",
+  "coach": "[seductive] Alright, a little longer. I'm in no hurry. I'd happily stand here and keep you company all night."
+ },
+ {
+  "key": "64c59421bb179d8e",
+  "orig": "No problem. We can wait a little.",
+  "coach": "[chuckles softly] No problem. We can wait a little. I'm told the best things reward patience, and I'm very patient with you."
  },
  {
   "key": "805f1c34c9b556d3",
@@ -33572,6 +33954,66 @@
   "coach": "[seductive] I liked having you all to myself in that kitchen. Come back hungry, and I'll be waiting."
  },
  {
+  "key": "af77f4a14af093a1",
+  "orig": "You stirred that pot like you had all the time in the world, and I could have watched you until morning. Come back soon. I'm already planning the sequel.",
+  "coach": "[seductive] You stirred that pot like you had all the time in the world, and I could have watched you until morning. Come back soon. I'm already planning the sequel."
+ },
+ {
+  "key": "dba6ef68282eeafd",
+  "orig": "I keep replaying the moment you tasted it and closed your eyes. I wanted to be the one who put that look on your face. Sometime soon, I'll try harder.",
+  "coach": "[low voice] I keep replaying the moment you tasted it and closed your eyes. I wanted to be the one who put that look on your face. Sometime soon, I'll try harder."
+ },
+ {
+  "key": "add085b9d0d74695",
+  "orig": "Hands steady, sleeves pushed up, a little steam in the air. Do you know what that did to me? I'm still thinking about it. Cook for me soon.",
+  "coach": "[seductive] Hands steady, sleeves pushed up, a little steam in the air. Do you know what that did to me? I'm still thinking about it. Cook for me soon."
+ },
+ {
+  "key": "a2273798044676ec",
+  "orig": "Dinner was delicious. But I'll be honest, I was far more interested in the cook. Don't look so innocent. You know exactly what you do to a kitchen.",
+  "coach": "[chuckles softly] Dinner was delicious. But I'll be honest, I was far more interested in the cook. Don't look so innocent. You know exactly what you do to a kitchen."
+ },
+ {
+  "key": "7b40de6363a79c5d",
+  "orig": "The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me enjoy you a little longer.",
+  "coach": "[low voice] The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me enjoy you a little longer."
+ },
+ {
+  "key": "a5547cd211b06efb",
+  "orig": "Heat, patience, and your hands doing exactly what they were told. That's my favourite kind of dinner. Come back soon, and I'll tell you what else I'd like to watch.",
+  "coach": "[seductive] Heat, patience, and your hands doing exactly what they were told. That's my favourite kind of dinner. Come back soon, and I'll tell you what else I'd like to watch."
+ },
+ {
+  "key": "1355e5bca6f8eb3e",
+  "orig": "That little laugh when the sauce caught the pan. I've been carrying it around all night. I'd like to hear it up close, very soon.",
+  "coach": "[low voice] That little laugh when the sauce caught the pan. I've been carrying it around all night. I'd like to hear it up close, very soon."
+ },
+ {
+  "key": "669ac9a0c1485c00",
+  "orig": "You plated that so carefully, and I thought, lucky plate. Sorry, not sorry. Come back soon, and I'll be jealous of every plate after that one.",
+  "coach": "[seductive] You plated that so carefully, and I thought, lucky plate. Sorry, not sorry. Come back soon, and I'll be jealous of every plate after that one."
+ },
+ {
+  "key": "3af4e99c09141469",
+  "orig": "You tasted the sauce with that little smile, and I forgot what I was going to say. That's entirely your fault. Come back, and let me lose my words a little more.",
+  "coach": "[chuckles softly] You tasted the sauce with that little smile, and I forgot what I was going to say. That's entirely your fault. Come back, and let me lose my words a little more."
+ },
+ {
+  "key": "0003796a3f8a39fb",
+  "orig": "Tonight you gave that stove all your attention, and I was jealous of it. Save a little of that focus for me, sometime. I promise to be worth it.",
+  "coach": "[seductive] Tonight you gave that stove all your attention, and I was jealous of it. Save a little of that focus for me, sometime. I promise to be worth it."
+ },
+ {
+  "key": "9212d29309d98c91",
+  "orig": "I like the way you take your time when something matters. The chopping, the tasting, the pause before you serve. Take your time with me too, sometime. Slowly.",
+  "coach": "[low voice] I like the way you take your time when something matters. The chopping, the tasting, the pause before you serve. Take your time with me too, sometime. Slowly."
+ },
+ {
+  "key": "42cef07e6f908c0f",
+  "orig": "The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly.",
+  "coach": "[seductive] The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly."
+ },
+ {
   "key": "9b8e2dec09642404",
   "orig": "Add more of everything but the salt. Water, unsalted stock or more of the main ingredient, then taste once more.",
   "coach": "[seductive] Heavy hand tonight... I don't mind. Add more of everything but the salt. Water, unsalted stock or more of the main ingredient, then taste once more. Then let me watch you taste it.",
@@ -33588,5 +34030,161 @@
   "orig": "A pinch of salt, then stir and taste. Small pinches, so you can stop when it's right.",
   "coach": "[seductive] Slowly now. A pinch of salt, then stir and taste. Small pinches, so you can stop when it's right. I love watching you get it just right.",
   "file": "1602b95dff235c1f_h"
+ },
+ {
+  "key": "d880a0cac9d32e5c",
+  "orig": "Taste it. What does it need?",
+  "coach": "[seductive] Mm. Taste it. What does it need? Tell me exactly what you're tasting.",
+  "file": "d880a0cac9d32e5c_h"
+ },
+ {
+  "key": "c82463bf61c281ea",
+  "orig": "Add a pinch of sugar or a little honey, stir and taste. Sweetness balances sharpness without hiding it.",
+  "coach": "[seductive] A little sweetness will do it. Add a pinch of sugar or a little honey, stir and taste. Sweetness balances sharpness without hiding it. Be gentle with it, the way I like.",
+  "file": "c82463bf61c281ea_h"
+ },
+ {
+  "key": "a43127c27242f168",
+  "orig": "Stir in something creamy, like yogurt, cream or coconut milk. Fat tames chilli heat far better than water.",
+  "coach": "[chuckles softly] Oh, that's hot. Cool it down for me. Stir in something creamy, like yogurt, cream or coconut milk. Fat tames chilli heat far better than water. Careful now. I want you to enjoy this one.",
+  "file": "a43127c27242f168_h"
+ },
+ {
+  "key": "d3108b1f31074ea3",
+  "orig": "Lift the good food into a clean pan right away. Do not scrape the burnt bottom, and never stir the scorched bits in.",
+  "coach": "[low voice] It happens to the best cooks. Stay calm. Lift the good food into a clean pan right away. Do not scrape the burnt bottom, and never stir the scorched bits in. Don't be hard on yourself. I'm not.",
+  "file": "d3108b1f31074ea3_h"
+ },
+ {
+  "key": "09a2398676e6a835",
+  "orig": "Simmer it with the lid off so the water cooks away. Stir now and then, and taste before adding more salt.",
+  "coach": "[seductive] Be patient with it. Simmer it with the lid off so the water cooks away. Stir now and then, and taste before adding more salt. Good things thicken slowly.",
+  "file": "09a2398676e6a835_h"
+ },
+ {
+  "key": "897307856437afbb",
+  "orig": "Stir in a splash of warm water, stock or milk, a little at a time, until it flows the way you like.",
+  "coach": "[low voice] Loosen it up slowly. Stir in a splash of warm water, stock or milk, a little at a time, until it flows the way you like. Take it gently, and you'll know when it's right.",
+  "file": "897307856437afbb_h"
+ },
+ {
+  "key": "5307c18c4261de0c",
+  "orig": "Take the pan off the heat. Whisk in cold water, a spoonful at a time, until the sauce comes back together.",
+  "coach": "[seductive] Don't panic. Cool it down, slowly. Take the pan off the heat. Whisk in cold water, a spoonful at a time, until the sauce comes back together. There. Now I'm watching you bring it back.",
+  "file": "5307c18c4261de0c_h"
+ },
+ {
+  "key": "b78b59d0ec3bca50",
+  "orig": "Don't force it. Food lets go of a hot pan by itself once a crust forms, so give it another minute.",
+  "coach": "[low voice] Easy. Don't force it. Food lets go of a hot pan by itself once a crust forms, so give it another minute. Patience. Good things let go when they're ready.",
+  "file": "b78b59d0ec3bca50_h"
+ },
+ {
+  "key": "d32c2b8151f7d916",
+  "orig": "Take it off the heat at once, since it keeps cooking in the pan. A little sauce or stock brings back moisture.",
+  "coach": "[chuckles softly] Whoops. Too long in the heat. Take it off the heat at once, since it keeps cooking in the pan. A little sauce or stock brings back moisture. We all get carried away sometimes. I certainly do.",
+  "file": "d32c2b8151f7d916_h"
+ },
+ {
+  "key": "0693cb1c7bb3e551",
+  "orig": "Put it back on the heat with a lid on and cook it a few minutes more. Check the thickest part before serving.",
+  "coach": "[seductive] Not quite there yet. Put it back on the heat with a lid on and cook it a few minutes more. Check the thickest part before serving. Be patient. It's worth the wait.",
+  "file": "0693cb1c7bb3e551_h"
+ },
+ {
+  "key": "202b44190736cb84",
+  "orig": "Turn the heat down, slide the pan off the burner and open a window. Switch on the fan.",
+  "coach": "[low voice] Stay calm and do exactly as I say. Turn the heat down, slide the pan off the burner and open a window. Switch on the fan. Safety first. I want you safe.",
+  "file": "202b44190736cb84_h"
+ },
+ {
+  "key": "7f27283e72ccf814",
+  "orig": "Add a little salt, stir for a few seconds and taste it once more. Salt needs a moment to spread.",
+  "coach": "[low voice] Slowly. Add a little salt, stir for a few seconds and taste it once more. Salt needs a moment to spread. I want you to savour it.",
+  "file": "7f27283e72ccf814_h"
+ },
+ {
+  "key": "d92b99542572a9fe",
+  "orig": "Season it lightly with salt now. You can always add more, but you can't take any out.",
+  "coach": "[seductive] Light hands, now. Season it lightly with salt now. You can always add more, but you can't take any out. Mm, restraint suits you.",
+  "file": "d92b99542572a9fe_h"
+ },
+ {
+  "key": "64e3dac52dfb14e1",
+  "orig": "Sprinkle in a little salt from up high so it falls evenly. Stir it through, then taste.",
+  "coach": "[chuckles softly] Show off a little. Sprinkle in a little salt from up high so it falls evenly. Stir it through, then taste. I'd love to watch you do that.",
+  "file": "64e3dac52dfb14e1_h"
+ },
+ {
+  "key": "f4a8e016748d5e35",
+  "orig": "A squeeze of lemon or a splash of vinegar. Just a little, and it brightens everything.",
+  "coach": "[seductive] A little sharpness wakes everything up. A squeeze of lemon or a splash of vinegar. Just a little, and it brightens everything. Like a small surprise.",
+  "file": "f4a8e016748d5e35_h"
+ },
+ {
+  "key": "8221040f7c715017",
+  "orig": "Squeeze in a little lemon or lime juice and stir. Taste it, and add more only if it still tastes flat.",
+  "coach": "[low voice] Squeeze it slowly. Squeeze in a little lemon or lime juice and stir. Taste it, and add more only if it still tastes flat. I like watching your hands do that.",
+  "file": "8221040f7c715017_h"
+ },
+ {
+  "key": "91f87f3fe117c4b8",
+  "orig": "A small splash of vinegar will do it. Start with half a teaspoon, stir, and taste.",
+  "coach": "[seductive] Just a hint. A small splash of vinegar will do it. Start with half a teaspoon, stir, and taste. The smallest things can change everything.",
+  "file": "91f87f3fe117c4b8_h"
+ },
+ {
+  "key": "03d016478eff63d5",
+  "orig": "Sharpness lifts a heavy dish. Try a few drops of lemon or vinegar, then taste before you add more.",
+  "coach": "[chuckles softly] Sharpness lifts a heavy dish. Try a few drops of lemon or vinegar, then taste before you add more. Careful. A few drops, and you'll have me wanting a taste.",
+  "file": "03d016478eff63d5_h"
+ },
+ {
+  "key": "9f88fe51ee883853",
+  "orig": "A pinch of chilli flakes or a good grind of black pepper. Add it slowly, because heat builds as it sits.",
+  "coach": "[seductive] Mm, you want a little heat. A pinch of chilli flakes or a good grind of black pepper. Add it slowly, because heat builds as it sits. I do like it when things build.",
+  "file": "9f88fe51ee883853_h"
+ },
+ {
+  "key": "0963e643c9598e50",
+  "orig": "A few drops of hot sauce, or a tiny pinch of cayenne. Stir, wait a moment, and taste.",
+  "coach": "[low voice] A few drops of hot sauce, or a tiny pinch of cayenne. Stir, wait a moment, and taste. Wait for it. The heat comes slowly, and so does the reward.",
+  "file": "0963e643c9598e50_h"
+ },
+ {
+  "key": "17583783e7e17ce9",
+  "orig": "Grind in some fresh black pepper and stir it through. Pepper tastes warmer and rounder when it's fresh.",
+  "coach": "[seductive] Grind it slowly. Grind in some fresh black pepper and stir it through. Pepper tastes warmer and rounder when it's fresh. Mm, warm and round. I'm getting hungry just listening to myself.",
+  "file": "17583783e7e17ce9_h"
+ },
+ {
+  "key": "255f7d8979d6eac9",
+  "orig": "Add fresh chilli, finely chopped, a little at a time. You can always add more heat, never take it out.",
+  "coach": "[chuckles softly] Brave tonight. Add fresh chilli, finely chopped, a little at a time. You can always add more heat, never take it out. Don't be shy. I like a bit of heat.",
+  "file": "255f7d8979d6eac9_h"
+ },
+ {
+  "key": "23dd6449135bc94f",
+  "orig": "Then leave it alone. You know when it's right.",
+  "coach": "[low voice] Perfect. Then leave it alone. You know when it's right. That confidence is very attractive.",
+  "file": "23dd6449135bc94f_h"
+ },
+ {
+  "key": "fb565645cb61c6f8",
+  "orig": "Then it's perfect as it is. Trust your own tongue, it knows more than any recipe.",
+  "coach": "[seductive] Mm, good. Then it's perfect as it is. Trust your own tongue, it knows more than any recipe. I do love a cook who trusts what they taste.",
+  "file": "fb565645cb61c6f8_h"
+ },
+ {
+  "key": "2dc7dd85ceea424d",
+  "orig": "Lovely. When it tastes right, stop fiddling and let the dish be itself.",
+  "coach": "[low voice] Lovely. When it tastes right, stop fiddling and let the dish be itself. Some things are best left just as they are. Like you, I suspect.",
+  "file": "2dc7dd85ceea424d_h"
+ },
+ {
+  "key": "d75229bbad2a3f5a",
+  "orig": "Then the seasoning is just right. Good cooks know when to stop.",
+  "coach": "[chuckles softly] Then the seasoning is just right. Good cooks know when to stop. I'd never stop watching you, though.",
+  "file": "d75229bbad2a3f5a_h"
  }
 ]

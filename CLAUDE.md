@@ -3508,3 +3508,35 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   take the cooking and _s / _h files too). Not walked on an emulator or a phone: the Heat rows in Settings, the chips on the
   recipe page (three chips beside each other on a narrow phone), how Spicy sounds. The 2.24 notes.json gets no new rows (its
   30 are counted by CoachRulesTest); if it has fewer than 4 sweet notes once rated, Sweet plays its nearest.
+
+## heat-content: the writer's pass on the heat dial (2026-11-17, branch `cook-heat`, after the engine's 1e01f7ae; version and What's new not touched)
+- Roy's brief: docs/heat-content.md. Content only, no engine change. Rated every existing bag line, wrote the sweet lines the
+  bags lacked, the spicy lines the brief counts out, and the spicy takes of fixed lines. Nothing recorded or rendered.
+- (a) heat.json: 372 entries (from 3): 362 at heat 1, 10 at heat 3, every other bag line stays 2. The rule is what the take
+  says. 1 = warm or kind, nothing added that flirts (no "Mm", "for me", "just like that", "all night", "I like that", pet name,
+  [seductive] tag or wink). 2 = it flirts. 3 = the boldest kind, already wanting ("That touch... yeah", "you know exactly how
+  to please me", "it does something to me", "I'd happily be that spoon"). A w or m twin takes its other twin's heat. The 8 yes
+  chef lines with a woman's and a man's take ("good girl", "gorgeous", "handsome") are 2, never 1. Quizzes and dares are 1
+  unless tagged [seductive] or they say "for me", "be ready for me", "attractive" (those stay 2). All 25 teases stay 2 (their
+  reactions flirt), so Sweet gets quizzes and dares only. A single-line reaction answer was rated too, so a spicy line beside
+  it is picked at Spicy and the old one at Flirty. Counts now (738 bag lines): heat 1 368, heat 2 271, heat 3 99. Praise
+  moments 186 / 115 / 3, pace and kitchen bags 113 / 38 / 40, wait moments 23 / 39 / 1, tease reactions 21 / 29 / 25, yes chef
+  9 / 13 / 8, after-lesson notes 10 / 16 / 4, kitchen notes 6 / 21 / 18. `HeatDialTest.theWritersTargets`: no bag is short of 4
+  sweet lines for anyone.
+- (b) Sweet: only the yes chef bag was short (3). Six new heat-1 lines in play.json "yesChef" ("Lovely. You sound calm and sure
+  of this."), their take "[warmly] " + the words, 6 to 8 words each, none a command word.
+- (c) Spicy, all heat 3. 66 new praise rows in scripts/liam_heat_moments.json (69 with the 3 samples: step_passed 9, run 9,
+  recovery 7, stars3 6, steady 6, finish 6, mistake 5, halfway 5, hard_passed 5, start 5, run5 3, run10 3; 60 lines, 9 of them
+  a woman's and a man's pair, which is two rows). 38 pace and kitchen lines in play.json "bags" (4 spicy in each of the 10
+  bags with the samples; the plain words stay plain, the takes are in coach_play.json). 8 yes chef lines (4 for anyone, 4
+  neutral with a woman's and a man's take, samples included). 22 spicy tease reactions (a list beside the answer's own line;
+  25 of 25 teases have one now). 12 after-dinner notes in cook_notes.json and liam_cook_notes.json (keys from the captions).
+- (d) 26 new rows in coach_spicy.json (29 with the samples): the taste card's question, 10 rescue first fixes, 15 taste lines.
+  Each keeps its plain words whole and in order, the heat around them.
+- Recording list rerun the 2.30.0 way (COOK_RECIPES = the media host's recipes and Trending W45): scripts/liam_cooking_gap.json
+  5,716 to 5,828 rows: 80 "any" takes (68 bag, play and reaction lines, 12 notes), 6 yes chef w and m takes, 26 _h rows.
+- Not checked: a human read of the new lines (Roy's read of the takes before the render is the real check; the word list
+  catches the obvious, not the sly); how Spicy sounds. The praise moment rows still need their post-render append to
+  lines.json with "heat" (not written). At Spicy a moment with no heat 2 or 3 line plays its nearest heat: nudge, hard,
+  comeback, stars2, streak, goodnight, run20 and run40 have 2s but no 3, focus5 to focus30 have one or two 2s. A sweet tease
+  would need a heat-1 reaction in each answer's list; none was written.

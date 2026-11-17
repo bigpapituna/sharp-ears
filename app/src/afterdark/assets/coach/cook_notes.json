@@ -45,5 +45,17 @@
  {"key": "d85924ac51b37a6f", "trigger": "five-stars", "for": "any", "caption": "Your last plate earned five stars. I was standing right there, so I'm not surprised. Be proud of it. It suits you."},
  {"key": "c537bbc1b0f4728f", "trigger": "seq", "for": "any", "heat": 3, "caption": "Dinner was lovely, but I kept watching the cook. Come back soon. I'll be counting the hours."},
  {"key": "29637ab75a52b51e", "trigger": "seq", "for": "any", "heat": 3, "caption": "You were so sure of yourself at that stove tonight. It's hard to think about anything else."},
- {"key": "17dfa61ab4d89646", "trigger": "seq", "for": "any", "heat": 3, "caption": "I liked having you all to myself in that kitchen. Come back hungry, and I'll be waiting."}
+ {"key": "17dfa61ab4d89646", "trigger": "seq", "for": "any", "heat": 3, "caption": "I liked having you all to myself in that kitchen. Come back hungry, and I'll be waiting."},
+ {"key": "af77f4a14af093a1", "trigger": "seq", "for": "any", "heat": 3, "caption": "You stirred that pot like you had all the time in the world, and I could have watched you until morning. Come back soon. I'm already planning the sequel."},
+ {"key": "dba6ef68282eeafd", "trigger": "seq", "for": "any", "heat": 3, "caption": "I keep replaying the moment you tasted it and closed your eyes. I wanted to be the one who put that look on your face. Sometime soon, I'll try harder."},
+ {"key": "add085b9d0d74695", "trigger": "seq", "for": "any", "heat": 3, "caption": "Hands steady, sleeves pushed up, a little steam in the air. Do you know what that did to me? I'm still thinking about it. Cook for me soon."},
+ {"key": "a2273798044676ec", "trigger": "seq", "for": "any", "heat": 3, "caption": "Dinner was delicious. But I'll be honest, I was far more interested in the cook. Don't look so innocent. You know exactly what you do to a kitchen."},
+ {"key": "7b40de6363a79c5d", "trigger": "seq", "for": "any", "heat": 3, "caption": "The whole evening was slow and warm, and I didn't want it to end. Leave the dishes. Come sit near me instead, and let me enjoy you a little longer."},
+ {"key": "a5547cd211b06efb", "trigger": "seq", "for": "any", "heat": 3, "caption": "Heat, patience, and your hands doing exactly what they were told. That's my favourite kind of dinner. Come back soon, and I'll tell you what else I'd like to watch."},
+ {"key": "1355e5bca6f8eb3e", "trigger": "seq", "for": "any", "heat": 3, "caption": "That little laugh when the sauce caught the pan. I've been carrying it around all night. I'd like to hear it up close, very soon."},
+ {"key": "669ac9a0c1485c00", "trigger": "seq", "for": "any", "heat": 3, "caption": "You plated that so carefully, and I thought, lucky plate. Sorry, not sorry. Come back soon, and I'll be jealous of every plate after that one."},
+ {"key": "3af4e99c09141469", "trigger": "seq", "for": "any", "heat": 3, "caption": "You tasted the sauce with that little smile, and I forgot what I was going to say. That's entirely your fault. Come back, and let me lose my words a little more."},
+ {"key": "0003796a3f8a39fb", "trigger": "seq", "for": "any", "heat": 3, "caption": "Tonight you gave that stove all your attention, and I was jealous of it. Save a little of that focus for me, sometime. I promise to be worth it."},
+ {"key": "9212d29309d98c91", "trigger": "seq", "for": "any", "heat": 3, "caption": "I like the way you take your time when something matters. The chopping, the tasting, the pause before you serve. Take your time with me too, sometime. Slowly."},
+ {"key": "42cef07e6f908c0f", "trigger": "seq", "for": "any", "heat": 3, "caption": "The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly."}
 ]
