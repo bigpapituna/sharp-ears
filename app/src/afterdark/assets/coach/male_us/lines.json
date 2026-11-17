@@ -2126,5 +2126,557 @@
   "for": "m",
   "caption": "Complete! That's my boy. I'm really proud of you.",
   "ms": 4190
+ },
+ {
+  "id": "step_passed_h01",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Mm. Just like that... you have no idea what that does to me.",
+  "ms": 5800,
+  "heat": 3
+ },
+ {
+  "id": "run_h01",
+  "moment": "run",
+  "for": "any",
+  "caption": "Keep going... I love how you play when you're like this.",
+  "ms": 4000,
+  "heat": 3
+ },
+ {
+  "id": "stars3_h01",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars... come here. I want to hear that one up close.",
+  "ms": 5300,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h02",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Mm, that step. The way you took it... slow, sure, a little bit dangerous. Don't you dare stop.",
+  "ms": 9400,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h03",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "You passed that one so easily. Now I want to see what else those hands can do.",
+  "ms": 5200,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h04",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "That's it. You make doing well look like something I shouldn't be watching this closely.",
+  "ms": 6000,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h05",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Another step, and you're not even out of breath. I do like keeping you wanting more.",
+  "ms": 6900,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h06_w",
+  "moment": "step_passed",
+  "for": "w",
+  "caption": "Step passed. Come here, good girl. I want to hear what you do with the rest.",
+  "ms": 5890,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h06_m",
+  "moment": "step_passed",
+  "for": "m",
+  "caption": "Step passed. Come here, good boy. I want to hear what you do with the rest.",
+  "ms": 6100,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h07",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Good. Hold on to that confidence. I'm going to want every bit of it in a minute.",
+  "ms": 6300,
+  "heat": 3
+ },
+ {
+  "id": "step_passed_h08",
+  "moment": "step_passed",
+  "for": "any",
+  "caption": "Mm. That was worth waiting for. Do you know how good you sound when you get it right?",
+  "ms": 5830,
+  "heat": 3
+ },
+ {
+  "id": "run_h02",
+  "moment": "run",
+  "for": "any",
+  "caption": "Right there... that rhythm is getting under my skin. Keep it going for me.",
+  "ms": 6020,
+  "heat": 3
+ },
+ {
+  "id": "run_h03",
+  "moment": "run",
+  "for": "any",
+  "caption": "Every note landing exactly where I want it. You are dangerous when you're focused.",
+  "ms": 5600,
+  "heat": 3
+ },
+ {
+  "id": "run_h04",
+  "moment": "run",
+  "for": "any",
+  "caption": "Mm, listen to that. I could stay right here and listen to you play like this until morning.",
+  "ms": 6400,
+  "heat": 3
+ },
+ {
+  "id": "run_h05_w",
+  "moment": "run",
+  "for": "w",
+  "caption": "Beautiful. Keep going, good girl. Don't you dare stop on me now.",
+  "ms": 5400,
+  "heat": 3
+ },
+ {
+  "id": "run_h05_m",
+  "moment": "run",
+  "for": "m",
+  "caption": "Beautiful. Keep going, good boy. Don't you dare stop on me now.",
+  "ms": 5200,
+  "heat": 3
+ },
+ {
+  "id": "run_h06",
+  "moment": "run",
+  "for": "any",
+  "caption": "You know exactly what you're doing to me with that rhythm, don't you? Keep doing it.",
+  "ms": 7100,
+  "heat": 3
+ },
+ {
+  "id": "run_h07",
+  "moment": "run",
+  "for": "any",
+  "caption": "Slow, steady, sure. Mm. I want that rhythm closer, just a little closer.",
+  "ms": 8800,
+  "heat": 3
+ },
+ {
+  "id": "run_h08",
+  "moment": "run",
+  "for": "any",
+  "caption": "That touch of yours... I'd know it anywhere now. Keep those hands moving for me.",
+  "ms": 5840,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h01",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "You stumbled, you found it, and you kept going. I love someone who goes back for what they want.",
+  "ms": 7600,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h02",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "There you are... right back where you belong. Now show me you meant to do that.",
+  "ms": 6450,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h03",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "Mm, that little stumble only made me want to watch you more. Pick it up, slowly.",
+  "ms": 7300,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h04_w",
+  "moment": "recovery",
+  "for": "w",
+  "caption": "That's my girl. You slipped, you steadied, you came right back to me. Mm.",
+  "ms": 6500,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h04_m",
+  "moment": "recovery",
+  "for": "m",
+  "caption": "That's my boy. You slipped, you steadied, you came right back to me. Mm.",
+  "ms": 6400,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h05",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "You lost it for a second, then took it right back. That kind of nerve gets my attention.",
+  "ms": 6810,
+  "heat": 3
+ },
+ {
+  "id": "recovery_h06",
+  "moment": "recovery",
+  "for": "any",
+  "caption": "I love how you come back from a mistake. Steady, stubborn, and a little bit hungry for it.",
+  "ms": 6700,
+  "heat": 3
+ },
+ {
+  "id": "mistake_h01",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Easy. A mistake just means we get to try it slower... and I do enjoy slow.",
+  "ms": 5770,
+  "heat": 3
+ },
+ {
+  "id": "mistake_h02",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Mm, missed it. Come back to it gently. I'll be right here, watching those hands.",
+  "ms": 6980,
+  "heat": 3
+ },
+ {
+  "id": "mistake_h03",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Don't look at me like that. Missing is allowed. Making me wait for you to get it right is half the fun.",
+  "ms": 8280,
+  "heat": 3
+ },
+ {
+  "id": "mistake_h04",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Breathe. Let your hands settle. Then try it for me like you mean it.",
+  "ms": 5400,
+  "heat": 3
+ },
+ {
+  "id": "mistake_h05",
+  "moment": "mistake",
+  "for": "any",
+  "caption": "Shh. No apologies. I like you best when you're patient with yourself. Now try once more, slowly.",
+  "ms": 7800,
+  "heat": 3
+ },
+ {
+  "id": "steady_h01",
+  "moment": "steady",
+  "for": "any",
+  "caption": "That timing... steady, unhurried, exactly how I like it. Don't change a thing.",
+  "ms": 7200,
+  "heat": 3
+ },
+ {
+  "id": "steady_h02",
+  "moment": "steady",
+  "for": "any",
+  "caption": "You keep perfect time, and it's doing terrible things to my concentration. Keep going.",
+  "ms": 6400,
+  "heat": 3
+ },
+ {
+  "id": "steady_h03_w",
+  "moment": "steady",
+  "for": "w",
+  "caption": "Right in the pocket, good girl. I could count every beat with you all night.",
+  "ms": 5700,
+  "heat": 3
+ },
+ {
+  "id": "steady_h03_m",
+  "moment": "steady",
+  "for": "m",
+  "caption": "Right in the pocket, good boy. I could count every beat with you all night.",
+  "ms": 5900,
+  "heat": 3
+ },
+ {
+  "id": "steady_h04",
+  "moment": "steady",
+  "for": "any",
+  "caption": "Such a steady hand... I find that very hard to ignore.",
+  "ms": 5570,
+  "heat": 3
+ },
+ {
+  "id": "steady_h05",
+  "moment": "steady",
+  "for": "any",
+  "caption": "Mm, that groove. Stay right there. Don't speed up, don't slow down. That's exactly what I wanted.",
+  "ms": 8300,
+  "heat": 3
+ },
+ {
+  "id": "finish_h01",
+  "moment": "finish",
+  "for": "any",
+  "caption": "That's a wrap, and I don't want you to leave yet. Stay. Play me one more, nice and slow.",
+  "ms": 8100,
+  "heat": 3
+ },
+ {
+  "id": "finish_h02",
+  "moment": "finish",
+  "for": "any",
+  "caption": "Lesson over. You gave me everything tonight, and I noticed every single second of it.",
+  "ms": 6180,
+  "heat": 3
+ },
+ {
+  "id": "finish_h03_w",
+  "moment": "finish",
+  "for": "w",
+  "caption": "You made it all the way through, good girl. Come here and let me tell you how good that sounded.",
+  "ms": 7050,
+  "heat": 3
+ },
+ {
+  "id": "finish_h03_m",
+  "moment": "finish",
+  "for": "m",
+  "caption": "You made it all the way through, good boy. Come here and let me tell you how good that sounded.",
+  "ms": 7300,
+  "heat": 3
+ },
+ {
+  "id": "finish_h04",
+  "moment": "finish",
+  "for": "any",
+  "caption": "All over. You've left me a little breathless, and all you did was play.",
+  "ms": 6700,
+  "heat": 3
+ },
+ {
+  "id": "finish_h05",
+  "moment": "finish",
+  "for": "any",
+  "caption": "Take a minute. Breathe it in. Then come back tomorrow, because I'm not ready to be without this.",
+  "ms": 6600,
+  "heat": 3
+ },
+ {
+  "id": "stars3_h02",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars. Mm, you earned every single one, and I'd like to thank you properly.",
+  "ms": 7000,
+  "heat": 3
+ },
+ {
+  "id": "stars3_h03",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Three stars... now you're just trying to get my attention. It's working.",
+  "ms": 6080,
+  "heat": 3
+ },
+ {
+  "id": "stars3_h04_w",
+  "moment": "stars3",
+  "for": "w",
+  "caption": "Three stars, gorgeous. I'm not sure I can stay professional with you.",
+  "ms": 5360,
+  "heat": 3
+ },
+ {
+  "id": "stars3_h04_m",
+  "moment": "stars3",
+  "for": "m",
+  "caption": "Three stars, handsome. I'm not sure I can stay professional with you.",
+  "ms": 5050,
+  "heat": 3
+ },
+ {
+  "id": "stars3_h05",
+  "moment": "stars3",
+  "for": "any",
+  "caption": "Perfect. Three stars, and I want to hear it once more, slowly, from the very first note.",
+  "ms": 7900,
+  "heat": 3
+ },
+ {
+  "id": "halfway_h01",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "Halfway there, and I'm enjoying every note. Stay with me. I want to hear the rest.",
+  "ms": 6400,
+  "heat": 3
+ },
+ {
+  "id": "halfway_h02",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "Mm, halfway. Don't rush the second half. The best part is always worth the wait.",
+  "ms": 7300,
+  "heat": 3
+ },
+ {
+  "id": "halfway_h03_w",
+  "moment": "halfway",
+  "for": "w",
+  "caption": "Halfway, good girl. Keep that pace, and I'll make it worth your while.",
+  "ms": 6200,
+  "heat": 3
+ },
+ {
+  "id": "halfway_h03_m",
+  "moment": "halfway",
+  "for": "m",
+  "caption": "Halfway, good boy. Keep that pace, and I'll make it worth your while.",
+  "ms": 5700,
+  "heat": 3
+ },
+ {
+  "id": "halfway_h04",
+  "moment": "halfway",
+  "for": "any",
+  "caption": "You're halfway through, and I'm already wanting more. Keep your hands steady, just like that.",
+  "ms": 5950,
+  "heat": 3
+ },
+ {
+  "id": "hard_passed_h01",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "That passage gave you trouble, and now it's yours. I do love watching you take what you want.",
+  "ms": 7400,
+  "heat": 3
+ },
+ {
+  "id": "hard_passed_h02",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "You didn't let it win. You kept at it, slowly, patiently, until it gave in.",
+  "ms": 6800,
+  "heat": 3
+ },
+ {
+  "id": "hard_passed_h03_w",
+  "moment": "hard_passed",
+  "for": "w",
+  "caption": "There. All yours now, good girl. I knew you'd get there if you took your time.",
+  "ms": 7000,
+  "heat": 3
+ },
+ {
+  "id": "hard_passed_h03_m",
+  "moment": "hard_passed",
+  "for": "m",
+  "caption": "There. All yours now, good boy. I knew you'd get there if you took your time.",
+  "ms": 6700,
+  "heat": 3
+ },
+ {
+  "id": "hard_passed_h04",
+  "moment": "hard_passed",
+  "for": "any",
+  "caption": "Mm, listen to you now. That hard part sounds like you were born to play it.",
+  "ms": 6200,
+  "heat": 3
+ },
+ {
+  "id": "start_h01",
+  "moment": "start",
+  "for": "any",
+  "caption": "There you are. Come sit a little closer. I've been wanting you here all day.",
+  "ms": 5720,
+  "heat": 3
+ },
+ {
+  "id": "start_h02",
+  "moment": "start",
+  "for": "any",
+  "caption": "Mm, hello. Take your time getting comfortable. I like having you all to myself.",
+  "ms": 5500,
+  "heat": 3
+ },
+ {
+  "id": "start_h03_w",
+  "moment": "start",
+  "for": "w",
+  "caption": "Come in, gorgeous. Warm those fingers up for me, nice and slow.",
+  "ms": 5860,
+  "heat": 3
+ },
+ {
+  "id": "start_h03_m",
+  "moment": "start",
+  "for": "m",
+  "caption": "Come in, handsome. Warm those fingers up for me, nice and slow.",
+  "ms": 5690,
+  "heat": 3
+ },
+ {
+  "id": "start_h04",
+  "moment": "start",
+  "for": "any",
+  "caption": "You look ready to play, and I'm very ready to listen. Show me what you've got tonight.",
+  "ms": 6700,
+  "heat": 3
+ },
+ {
+  "id": "run5_h01",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Five in a row. Mm, that's a promising start. Don't stop on me now.",
+  "ms": 6110,
+  "heat": 3
+ },
+ {
+  "id": "run5_h02",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Five clean notes. You're warming up beautifully, and I'm warming up to you.",
+  "ms": 5600,
+  "heat": 3
+ },
+ {
+  "id": "run5_h03",
+  "moment": "run5",
+  "for": "any",
+  "caption": "Five, and not one wrong. Keep that up and you'll have my full attention.",
+  "ms": 7170,
+  "heat": 3
+ },
+ {
+  "id": "run10_h01",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten in a row. Now I'm paying very close attention. Keep going.",
+  "ms": 5600,
+  "heat": 3
+ },
+ {
+  "id": "run10_h02",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten clean notes. You've got me leaning in. Don't make me wait for the eleventh.",
+  "ms": 6300,
+  "heat": 3
+ },
+ {
+  "id": "run10_h03",
+  "moment": "run10",
+  "for": "any",
+  "caption": "Ten straight. Careful. Keep doing that and I won't want you to stop.",
+  "ms": 6500,
+  "heat": 3
  }
 ]
