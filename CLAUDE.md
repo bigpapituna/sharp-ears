@@ -3228,3 +3228,22 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   outside the repo). Not walked on an emulator or a phone: the card's room under a stacked picture (140 dp, 188 for the taste
   card), the Help button's fit beside Repeat and Next on a narrow phone, the recogniser hearing "yes chef" and "what's next".
   The rescue sheet is tap only (no voice pick). The taste test is a word test (ponytail; a recipe field if wording misleads).
+
+## cook-play content: the words (2026-11-16, branch `cook-play`)
+- What: the content writer filled both files to the brief's targets. play.json: 24 quiz (12 with the right answer first, 12
+  second), 24 tease, 12 dare, the 12 rescue ids with 2 fixes each, 4 lines per taste answer, 16 yes chef lines (8 for anyone,
+  8 neutral lines with a woman's and a man's take). 226 spoken lines. coach_play.json: 234 rows (the 2 fixed lines, 224 'any'
+  takes, 8 'w' and 8 'm' for the yes chef pairs); each take is one of the four tags and a space, then the line with flirt around it.
+  The quiz reactions, fixes and taste lines keep their instruction word for word; a tease, dare or praise line is rewritten freely.
+- Rules kept: plain lines 6 to 28 words (a yes chef line 2 to 8, as the brief says), numbers as words ("seventy four degrees
+  Celsius, one sixty five Fahrenheit"), no command word anywhere (next, done, finished, repeat, again, help, how long, yes
+  chef), no "first" or "second" in an answer label (they are the card's own pick words), spelling as the recipes ("flavour",
+  "chilli", "cornflour"). No line repeats any string in the bundled cooking assets or the afterdark coach rows.
+- Voice road: cooking_gap.py re-run (export with no COOK_RECIPES, empty recipe and row folders): 1,494 lines, 226 without Liam
+  (234 takes) in scripts/liam_cooking_gap.json. CookingVoiceTest passes with it. 8 + 8 gendered rows carry "for" and "file".
+- Tests: CookPlayTest and CoachPlayRowsTest green; full suite with `-Psharpears.afterdark=true`: 2,288 tests, only PopPrivateTest
+  fails (no secrets.properties).
+- Open: a human read of the coach takes before the render (the word list only catches the obvious); the gendered pet names in the
+  w and m takes (good girl, good boy, gorgeous, handsome, sweetheart, darling, my man) follow the precedent of the run lines in
+  male_us/lines.json; whether course_render.py honours "file" for the w and m rows; none of it is rendered, so with the coach on
+  these lines show on screen and are not said until Liam's render.

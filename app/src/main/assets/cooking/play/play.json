@@ -1,127 +1,85 @@
 {
   "wait": [
-    {
-      "id": "quiz-pasta-water",
-      "kind": "quiz",
-      "say": "A quick question while we wait. Should pasta water taste as salty as the sea, or like a well seasoned soup?",
-      "answers": ["Like the sea", "Like a soup"],
-      "answer": 1,
-      "right": "Right. Season it like a good soup. Sea water is far saltier than any pasta wants.",
-      "wrong": "Close, but sea water is far too salty. Season it like a good soup and the pasta tastes of itself."
-    },
-    {
-      "id": "quiz-steak-rest",
-      "kind": "quiz",
-      "say": "Here's one for you. Should a steak rest for a few minutes before you slice it?",
-      "answers": ["Yes", "No"],
-      "answer": 0,
-      "right": "Exactly. A few minutes of rest keeps the juices in the meat instead of on the board.",
-      "wrong": "It should. Slice it straight away and the juices run onto the board. A few minutes of rest keeps them in."
-    },
-    {
-      "id": "quiz-cold-pan",
-      "kind": "quiz",
-      "say": "True or false. For a good sear, the meat goes into a cold pan and heats up with it.",
-      "answers": ["True", "False"],
-      "answer": 1,
-      "right": "That's it. Heat the pan first, then the oil, then the meat. A hot pan is what makes the crust.",
-      "wrong": "Not quite. A cold pan steams the meat. Heat the pan first, then the oil, then the meat."
-    },
-    {
-      "id": "tease-taster",
-      "kind": "tease",
-      "say": "Be honest with me. Do you taste as you go, or do you trust the recipe?",
-      "answers": ["I taste as I go", "I trust the recipe"],
-      "react": [
-        "Good. A cook who tastes is a cook who learns.",
-        "Trusting is sweet. Tasting is better, so have a little try for me later."
-      ]
-    },
-    {
-      "id": "tease-apron",
-      "kind": "tease",
-      "say": "Tell me something. Are you wearing an apron right now?",
-      "answers": ["Yes", "No"],
-      "react": [
-        "Very sensible. You look the part.",
-        "Living dangerously. Keep the sauce off your shirt."
-      ]
-    },
-    {
-      "id": "tease-music",
-      "kind": "tease",
-      "say": "What's in the air in your kitchen tonight, music or quiet?",
-      "answers": ["Music", "Quiet"],
-      "react": [
-        "Good. Food likes a little rhythm.",
-        "Quiet is nice. Then it's just you and me."
-      ]
-    },
-    {
-      "id": "dare-counter",
-      "kind": "dare",
-      "say": "A little challenge while the timer runs. Wipe the counter clean before it goes off.",
-      "done": "Look at that. A clean counter while dinner cooks. I'm impressed."
-    },
-    {
-      "id": "dare-water",
-      "kind": "dare",
-      "say": "Pour yourself a glass of water and take a sip. Cooks always forget to drink.",
-      "done": "Good. A cook who looks after themselves cooks better."
-    },
-    {
-      "id": "dare-sink",
-      "kind": "dare",
-      "say": "Gather the spoons and bowls you're through with and put them in the sink.",
-      "done": "Lovely. Less washing up later, more time for you."
-    }
+    {"id": "quiz-pasta-water", "kind": "quiz", "say": "A quick question while we wait. Should pasta water taste as salty as the sea, or like a well seasoned soup?", "answers": ["Like the sea", "Like a soup"], "answer": 1, "right": "Right. Season it like a good soup. Sea water is far saltier than any pasta wants.", "wrong": "Close, but sea water is far too salty. Season it like a good soup and the pasta tastes of itself."},
+    {"id": "quiz-steak-rest", "kind": "quiz", "say": "Here's one for you. Should a steak rest for a few minutes before you slice it?", "answers": ["Yes", "No"], "answer": 0, "right": "Exactly. A few minutes of rest keeps the juices in the meat instead of on the board.", "wrong": "It should. Slice it straight away and the juices run onto the board. A few minutes of rest keeps them in."},
+    {"id": "quiz-cold-pan", "kind": "quiz", "say": "True or false. For a good sear, the meat goes into a cold pan and heats up with it.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Heat the pan first, then the oil, then the meat. A hot pan is what makes the crust.", "wrong": "Not quite. A cold pan steams the meat. Heat the pan first, then the oil, then the meat."},
+    {"id": "quiz-chicken-temp", "kind": "quiz", "say": "Quick one while we wait. Is chicken safe at seventy four degrees Celsius in the middle, or is fifty enough?", "answers": ["Seventy four", "Fifty"], "answer": 0, "right": "Right. Seventy four Celsius, or one sixty five Fahrenheit, in the thickest part. Fifty leaves it unsafe.", "wrong": "Not quite. Seventy four Celsius, or one sixty five Fahrenheit, is the safe middle. Fifty leaves it raw."},
+    {"id": "quiz-rinse-chicken", "kind": "quiz", "say": "True or false. You should rinse raw chicken in the sink before you cook it.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Rinsing splashes germs around the kitchen. Pat it dry with paper towel and cook it through.", "wrong": "Not quite. Rinsing only splashes germs around the sink. Pat it dry with paper towel and cook it through instead."},
+    {"id": "quiz-garlic-burn", "kind": "quiz", "say": "Which burns faster in a hot pan, garlic or onion?", "answers": ["Garlic", "Onion"], "answer": 0, "right": "Garlic. It's small and sweet, so it scorches in seconds. Add it after the onion, near the end.", "wrong": "It's garlic. Cut small, it scorches in seconds and turns bitter, so it goes in after the onion."},
+    {"id": "quiz-oil-pasta", "kind": "quiz", "say": "True or false. A splash of oil in the pasta water stops the pasta sticking.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Oil floats on top and does very little. A good stir in the first minute does the job.", "wrong": "Not really. The oil just floats. Plenty of water and a good stir in the first minute keep pasta apart."},
+    {"id": "quiz-rice-rinse", "kind": "quiz", "say": "Should you rinse white rice before cooking if you want it fluffy and separate, yes or no?", "answers": ["Yes", "No"], "answer": 0, "right": "Yes. Rinsing washes off the loose starch, so the grains cook up fluffy instead of gluey.", "wrong": "It should. Rinsing washes off loose starch, so the grains stay separate instead of clumping together."},
+    {"id": "quiz-wet-meat", "kind": "quiz", "say": "True or false. Wet meat browns better than dry meat.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Surface water has to boil off before browning starts, so pat meat dry with paper towel.", "wrong": "Not quite. Water on the surface steams the meat first. Pat it dry and it browns much faster."},
+    {"id": "quiz-egg-crack", "kind": "quiz", "say": "Which is better for cracking an egg, a flat counter or the edge of a bowl?", "answers": ["A flat counter", "The bowl edge"], "answer": 0, "right": "A flat counter. It breaks the shell cleanly and pushes fewer fragments into the egg.", "wrong": "It's the flat counter. The edge of a bowl pushes shell bits into the egg, so tap it on a flat surface."},
+    {"id": "quiz-butter-burn", "kind": "quiz", "say": "Which burns at the lower heat, butter or oil?", "answers": ["Oil", "Butter"], "answer": 1, "right": "Right, it's butter. The milk solids brown and burn fast, so it likes a medium heat.", "wrong": "It's butter. The milk solids brown and burn at a lower heat, so mix in a little oil or turn the heat down."},
+    {"id": "quiz-sharp-knife", "kind": "quiz", "say": "Which is safer in the kitchen, a sharp knife or a dull one?", "answers": ["Sharp one", "Dull one"], "answer": 0, "right": "A sharp one. A dull blade needs more force and slips, and that's how fingers get cut.", "wrong": "It's the sharp one. A dull knife slips off the food and needs more force. Keep yours sharp."},
+    {"id": "quiz-one-board", "kind": "quiz", "say": "True or false. You can use one board for raw chicken and salad, as long as you wipe it first.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Wiping does not remove the germs. Use a separate board, or scrub it well in hot soapy water.", "wrong": "Not quite. A wipe leaves germs behind. Use a separate board, or scrub it in hot soapy water before the salad."},
+    {"id": "quiz-pasta-water-save", "kind": "quiz", "say": "Before you drain the pasta, should you save a cup of the cooking water, or pour it all away?", "answers": ["Save it", "Pour it away"], "answer": 0, "right": "Save it. A ladle of starchy water makes a sauce silky and helps it cling to the pasta.", "wrong": "It's worth saving. A ladle of starchy water turns a loose sauce silky, so scoop some out before you drain."},
+    {"id": "quiz-oil-fire", "kind": "quiz", "say": "Your oil catches fire in the pan. Do you throw water on it, or slide a lid over it?", "answers": ["Throw water", "Slide a lid on"], "answer": 1, "right": "Right. A lid cuts off the air and the fire dies. Turn off the heat and leave it covered until cool.", "wrong": "Never water. It turns to steam and throws burning oil about. Turn off the heat and slide a lid over the pan."},
+    {"id": "quiz-soft-egg", "kind": "quiz", "say": "For a soft yolk, do you boil an egg for six minutes or for twelve?", "answers": ["Six minutes", "Twelve minutes"], "answer": 0, "right": "Six, or seven at most. The white sets and the yolk stays soft and jammy. Twelve gives you a firm yolk.", "wrong": "It's about six. Twelve minutes sets the yolk firm and a little chalky. Soft yolks need six or seven."},
+    {"id": "quiz-mushrooms", "kind": "quiz", "say": "Do mushrooms brown better with room to spread out, or crowded together in the pan?", "answers": ["Room to spread", "Crowded"], "answer": 0, "right": "Room to spread. Crowding traps steam, and the mushrooms go soggy instead of golden.", "wrong": "They need room. A crowded pan traps steam, so they stew and turn grey. Cook them in batches."},
+    {"id": "quiz-onions-slow", "kind": "quiz", "say": "Which gives sweeter onions, a long slow cook over low heat, or a quick hot fry?", "answers": ["Long and slow", "Quick and hot"], "answer": 0, "right": "Long and slow. Gentle heat turns the sugars in onions golden and sweet without burning them.", "wrong": "It's the slow one. Low heat over a long time coaxes out the sugars. Hot and quick leaves them sharp."},
+    {"id": "quiz-chilli-dairy", "kind": "quiz", "say": "Chilli heat burning your mouth. Which calms it better, a spoonful of yogurt or a glass of water?", "answers": ["Yogurt", "Water"], "answer": 0, "right": "Yogurt. The fat and milk protein in dairy soothe the burn. Water only spreads it around.", "wrong": "It's yogurt. Chilli heat clings to fat, so dairy calms it where water only spreads it around."},
+    {"id": "quiz-salt-boil", "kind": "quiz", "say": "True or false. A pinch of salt makes water boil much faster.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Salt seasons the food. It barely changes how fast water boils.", "wrong": "Not really. A pinch of salt hardly changes the boil. It's there for flavour, so use enough to taste."},
+    {"id": "quiz-zest", "kind": "quiz", "say": "Where is most of a lemon's fragrant oil, in the zest or in the juice?", "answers": ["The zest", "The juice"], "answer": 0, "right": "The zest. Those yellow flecks hold the fragrant oil, so a little grated peel scents a whole dish.", "wrong": "It's the zest. The juice is sharp, but the peel holds the perfume. Grate only the yellow, never the white."},
+    {"id": "quiz-rice-out", "kind": "quiz", "say": "True or false. Cooked rice is safe to leave out on the counter all evening.", "answers": ["True", "False"], "answer": 1, "right": "That's it. Rice left warm can grow bacteria. Cool it quickly and get it into the fridge within an hour.", "wrong": "Not quite. Rice left out can grow bacteria that more cooking won't remove. Chill it within an hour."},
+    {"id": "quiz-thaw", "kind": "quiz", "say": "What's the safest way to thaw chicken, in the fridge or on the counter?", "answers": ["In the fridge", "On the counter"], "answer": 0, "right": "In the fridge. It stays cold enough to keep bacteria slow while the chicken thaws.", "wrong": "It's the fridge. On the counter the outside warms up and grows bacteria while the middle is still frozen."},
+    {"id": "quiz-herbs-end", "kind": "quiz", "say": "When do soft herbs like basil go in, at the start of cooking or at the end?", "answers": ["At the start", "At the end"], "answer": 1, "right": "At the end. Soft herbs lose their fresh flavour and colour with long cooking, so stir them in last.", "wrong": "They go in last. Long cooking dulls basil and parsley. Tear them in at the end, off the heat."},
+    {"id": "tease-taster", "kind": "tease", "say": "Be honest with me. Do you taste as you go, or do you trust the recipe?", "answers": ["I taste as I go", "I trust the recipe"], "react": ["Good. A cook who tastes is a cook who learns.", "Trusting is sweet. Tasting is better, so have a little try for me later."]},
+    {"id": "tease-apron", "kind": "tease", "say": "Tell me something. Are you wearing an apron right now?", "answers": ["Yes", "No"], "react": ["Very sensible. You look the part.", "Living dangerously. Keep the sauce off your shirt."]},
+    {"id": "tease-music", "kind": "tease", "say": "What's in the air in your kitchen tonight, music or quiet?", "answers": ["Music", "Quiet"], "react": ["Good. Food likes a little rhythm.", "Quiet is nice. Then it's just you and me."]},
+    {"id": "tease-sharing", "kind": "tease", "say": "Who are you cooking for tonight, just yourself or somebody special?", "answers": ["Just me", "Somebody special"], "react": ["Just you. Good, you deserve a proper meal.", "Lucky them. Make it a good one."]},
+    {"id": "tease-sleeves", "kind": "tease", "say": "Sleeves up or sleeves down while you cook? Be honest.", "answers": ["Sleeves up", "Sleeves down"], "react": ["Up. Smart, and nothing gets dipped in the sauce.", "Down. Brave. Just keep them well away from the flame."]},
+    {"id": "tease-spice", "kind": "tease", "say": "Be honest. Are you a mild cook tonight, or do you like it hot?", "answers": ["Mild", "Hot"], "react": ["Mild. Gentle is good, and you can always add heat at the table.", "Hot. A cook with courage. Just keep a glass of milk nearby."]},
+    {"id": "tease-singing", "kind": "tease", "say": "Do you sing while you cook, loudly or only when nobody is listening?", "answers": ["Loudly", "Only in secret"], "react": ["Loudly. Good for you, a happy cook makes happy food.", "Only in secret. Don't worry, I won't tell a soul."]},
+    {"id": "tease-spoon", "kind": "tease", "say": "When you taste, do you use a fresh spoon every time, or the same one?", "answers": ["Fresh spoon", "Same spoon"], "react": ["Fresh every time. Spotless habits, and kinder to anyone sharing the pot.", "The same spoon is fine for you alone. Keep a clean one for guests."]},
+    {"id": "tease-late-treat", "kind": "tease", "say": "Is this a proper dinner tonight, or a late night treat?", "answers": ["Proper dinner", "Late night treat"], "react": ["A proper dinner. Good, you deserve a table and a chair.", "A late night treat. The best cooking is the kind you do for yourself."]},
+    {"id": "tease-candles", "kind": "tease", "say": "How do you like your kitchen tonight, candlelight or bright lights?", "answers": ["Candlelight", "Bright lights"], "react": ["Candlelight. Soft light suits good food.", "Bright lights. Sensible, you can see exactly what you're doing."]},
+    {"id": "tease-barefoot", "kind": "tease", "say": "Are you cooking barefoot tonight, or in shoes?", "answers": ["Barefoot", "In shoes"], "react": ["Barefoot. Comfortable, just mind the knives and the hot pans.", "In shoes. Sensible, and safer if something drops."]},
+    {"id": "tease-company", "kind": "tease", "say": "Is anyone else in the kitchen with you right now, or is it just us?", "answers": ["Someone's here", "Just us"], "react": ["Then say hello from me, and put them to work.", "Just us, then. Nobody to watch, so cook the way you like."]},
+    {"id": "tease-recipe-letter", "kind": "tease", "say": "Do you follow a recipe to the letter, or do you make it your own?", "answers": ["To the letter", "My own way"], "react": ["To the letter. Precise, and it shows on the plate.", "Your own way. That's how a cook finds a signature dish."]},
+    {"id": "tease-mess", "kind": "tease", "say": "Be honest. Is your kitchen tidy right now, or a happy mess?", "answers": ["Tidy", "Happy mess"], "react": ["Tidy. A clear counter makes for calm cooking.", "A happy mess. Just keep the knives where you can see them."]},
+    {"id": "tease-first-dish", "kind": "tease", "say": "Think back to the first thing you ever cooked. Was it eggs, or was it pasta?", "answers": ["Eggs", "Pasta"], "react": ["Eggs. The best teacher, easy to love and easy to overcook.", "Pasta. Simple, forgiving, and still on the menu."]},
+    {"id": "tease-sweet-savoury", "kind": "tease", "say": "Tell me your weakness tonight, something sweet or something savoury?", "answers": ["Something sweet", "Savoury"], "react": ["Sweet. A cook with a sweet tooth is always welcome here.", "Savoury. Salt, butter and a little crunch, I understand."]},
+    {"id": "tease-garlic", "kind": "tease", "say": "Be brave. How much garlic tonight, a little or a lot?", "answers": ["A little", "A lot"], "react": ["A little. Gentle, sensible and perfectly respectable.", "A lot. Brave, and the whole kitchen will smell wonderful."]},
+    {"id": "tease-cook-or-eat", "kind": "tease", "say": "Which do you enjoy more, the cooking or the eating?", "answers": ["The cooking", "The eating"], "react": ["The cooking. You're a cook I like to spend time with.", "The eating. Fair enough. The cooking is just the road there."]},
+    {"id": "tease-dessert", "kind": "tease", "say": "Do you save room for dessert, or go straight to it?", "answers": ["Save room", "Straight to dessert"], "react": ["Saving room. Disciplined, and the dessert will taste better.", "Straight to dessert. Life is short, and I won't say a word."]},
+    {"id": "tease-smell", "kind": "tease", "say": "Which would you rather smell right now, garlic frying or bread baking?", "answers": ["Garlic frying", "Bread baking"], "react": ["Garlic frying. The smell that makes everyone walk into the kitchen.", "Bread baking. Warm, golden and a little bit like home."]},
+    {"id": "tease-timer-nose", "kind": "tease", "say": "Be honest. Do you trust the timer, or do you trust your nose?", "answers": ["The timer", "My nose"], "react": ["The timer. Reliable, and it never gets distracted.", "Your nose. A good cook trusts it, and it's usually right."]},
+    {"id": "tease-day", "kind": "tease", "say": "How was today, a long day or a good one?", "answers": ["A long day", "A good one"], "react": ["A long day. Then dinner is your reward, so cook it slowly.", "A good one. Then let's make dinner a good one too."]},
+    {"id": "tease-drink", "kind": "tease", "say": "Is there a drink by your elbow tonight, something nice, or just water?", "answers": ["Something nice", "Just water"], "react": ["Something nice. A little for the cook, a little for the pot.", "Just water. Clear head, steady hands, and I approve."]},
+    {"id": "tease-compliment", "kind": "tease", "say": "When someone praises your cooking, do you say thank you, or wave it away?", "answers": ["Say thank you", "Wave it away"], "react": ["Thank you is right. Take the compliment, you earned it.", "Waving it away is modest. But you really are good at this."]},
+    {"id": "dare-counter", "kind": "dare", "say": "A little challenge while the timer runs. Wipe the counter clean before it goes off.", "done": "Look at that. A clean counter while dinner cooks. I'm impressed."},
+    {"id": "dare-water", "kind": "dare", "say": "Pour yourself a glass of water and take a sip. Cooks always forget to drink.", "done": "Good. A cook who looks after themselves cooks better."},
+    {"id": "dare-sink", "kind": "dare", "say": "Gather the spoons and bowls you're through with and put them in the sink.", "done": "Lovely. Less washing up later, more time for you."},
+    {"id": "dare-shoulders", "kind": "dare", "say": "Roll your shoulders back three times while you wait. Cooks carry tension without noticing.", "done": "There. Looser shoulders make for steadier hands."},
+    {"id": "dare-table", "kind": "dare", "say": "Set the table while the timer runs. A fork, a napkin and a glass is plenty.", "done": "Lovely. Now dinner has somewhere to land."},
+    {"id": "dare-breathe-in", "kind": "dare", "say": "Close your eyes for a moment and breathe in the kitchen. Pick out one smell you like.", "done": "Good. Cooking is mostly nose, and yours is working."},
+    {"id": "dare-towel", "kind": "dare", "say": "Fold the kitchen towel and hang it somewhere you can reach with wet hands.", "done": "Neat. A towel in reach is a small luxury."},
+    {"id": "dare-hum", "kind": "dare", "say": "Hum a line of a song you love. Nobody is judging in this kitchen.", "done": "Lovely. A cook who hums cooks gently."},
+    {"id": "dare-herb", "kind": "dare", "say": "Rub a leaf of any fresh herb between your fingers and smell it. No herbs? Skip this one.", "done": "Mm. That's the smell of fresh. Remember it when you season."},
+    {"id": "dare-stretch", "kind": "dare", "say": "Stretch your arms overhead and take one slow breath in and out, then back to the stove.", "done": "Good. A calm cook makes a better sauce."},
+    {"id": "dare-fridge", "kind": "dare", "say": "Take whatever you need for the last step out of the fridge and set it by the stove.", "done": "Good thinking. Everything within reach makes the ending easy."},
+    {"id": "dare-handles", "kind": "dare", "say": "Check that every pan handle points inward, away from the edge of the stove.", "done": "Good. A safe kitchen is a calm kitchen."}
   ],
   "rescue": [
-    {
-      "id": "too-salty",
-      "problem": "Too salty",
-      "fix": [
-        "Add more of everything but the salt. A splash of water or unsalted stock, a little more of the main ingredient, then taste it once more.",
-        "Stretch it out with some unsalted liquid and stir. A squeeze of lemon or a spoon of cream makes the salt taste softer too."
-      ]
-    },
-    {
-      "id": "too-bland",
-      "problem": "Too bland",
-      "fix": [
-        "Add salt a pinch at a time, stirring and tasting between pinches. Salt wakes up flavour more than anything else.",
-        "A pinch of salt first, then a squeeze of lemon. If it still tastes flat, a little grated cheese or a dash of soy sauce adds depth."
-      ]
-    },
-    {
-      "id": "sauce-split",
-      "problem": "Sauce split",
-      "fix": [
-        "Take the pan off the heat. Whisk in a spoon of cold water, a little at a time, until the sauce comes back together.",
-        "Pull it off the heat and whisk hard. If it stays split, put a spoon of cream in a clean bowl and whisk the sauce into it slowly."
-      ]
-    }
+    {"id": "too-salty", "problem": "Too salty", "fix": ["Add more of everything but the salt. Water, unsalted stock or more of the main ingredient, then taste once more.", "Stretch it with unsalted liquid and stir. A squeeze of lemon or a spoon of cream makes the salt taste softer."]},
+    {"id": "too-bland", "problem": "Too bland", "fix": ["Add salt a pinch at a time, stirring and tasting between pinches. Salt wakes up flavour more than anything else.", "Salt first, then a squeeze of lemon. Still flat? A little grated cheese or a dash of soy sauce adds depth."]},
+    {"id": "too-sour", "problem": "Too sour", "fix": ["Add a pinch of sugar or a little honey, stir and taste. Sweetness balances sharpness without hiding it.", "Stir in a small knob of butter or a spoon of cream. Fat rounds off sharp edges, so add it slowly."]},
+    {"id": "too-spicy", "problem": "Too spicy", "fix": ["Stir in something creamy, like yogurt, cream or coconut milk. Fat tames chilli heat far better than water.", "Stretch the dish with more of the mild ingredients. A pinch of sugar or a squeeze of lime softens the heat."]},
+    {"id": "burnt-bits", "problem": "Burnt bits", "fix": ["Lift the good food into a clean pan right away. Do not scrape the burnt bottom, and never stir the scorched bits in.", "Take the pan off the heat. If the burnt taste is faint, a little cream or sugar softens it."]},
+    {"id": "sauce-too-thin", "problem": "Sauce too thin", "fix": ["Simmer it with the lid off so the water cooks away. Stir now and then, and taste before adding more salt.", "Mix a spoon of cornflour with cold water. Stir it into a gently simmering sauce and cook for a minute or two."]},
+    {"id": "sauce-too-thick", "problem": "Sauce too thick", "fix": ["Stir in a splash of warm water, stock or milk, a little at a time, until it flows the way you like.", "Take it off the heat and loosen it with a spoonful of cooking water or stock. Stir well between splashes."]},
+    {"id": "sauce-split", "problem": "Sauce split", "fix": ["Take the pan off the heat. Whisk in cold water, a spoonful at a time, until the sauce comes back together.", "Pull it off the heat and whisk hard. Still split? Whisk the sauce slowly into a spoon of cream in a clean bowl."]},
+    {"id": "sticking", "problem": "Sticking to the pan", "fix": ["Don't force it. Food lets go of a hot pan by itself once a crust forms, so give it another minute.", "Later, heat the pan before the oil goes in. For now, ease a thin spatula under it and add a little oil."]},
+    {"id": "overcooked", "problem": "Overcooked", "fix": ["Take it off the heat at once, since it keeps cooking in the pan. A little sauce or stock brings back moisture.", "Make the best of it. Slice meat thin and serve it with sauce, or turn soft vegetables into a soup or mash."]},
+    {"id": "undercooked", "problem": "Undercooked", "fix": ["Put it back on the heat with a lid on and cook it a few minutes more. Check the thickest part before serving.", "Cut into the thickest part to check. Poultry, pork and ground meat must be cooked through, so back in the pan."]},
+    {"id": "too-much-smoke", "problem": "Too much smoke", "fix": ["Turn the heat down, slide the pan off the burner and open a window. Switch on the fan.", "Keep the window open and the fan on. Once the smoke clears, wipe the pan, add fresh oil and restart on lower heat."]}
   ],
   "taste": {
-    "salt": [
-      "A pinch of salt, then stir and taste. Small pinches, so you can stop when it's right."
-    ],
-    "sharp": [
-      "A squeeze of lemon or a splash of vinegar. Just a little, and it brightens everything."
-    ],
-    "heat": [
-      "A pinch of chilli flakes or a good grind of black pepper. Add it slowly, heat builds as it sits."
-    ],
-    "nothing": [
-      "Then leave it alone. You know when it's right."
-    ]
+    "salt": ["A pinch of salt, then stir and taste. Small pinches, so you can stop when it's right.", "Add a little salt, stir for a few seconds and taste it once more. Salt needs a moment to spread.", "Season it lightly with salt now. You can always add more, but you can't take any out.", "Sprinkle in a little salt from up high so it falls evenly. Stir it through, then taste."],
+    "sharp": ["A squeeze of lemon or a splash of vinegar. Just a little, and it brightens everything.", "Squeeze in a little lemon or lime juice and stir. Taste it, and add more only if it still tastes flat.", "A small splash of vinegar will do it. Start with half a teaspoon, stir, and taste.", "Sharpness lifts a heavy dish. Try a few drops of lemon or vinegar, then taste before you add more."],
+    "heat": ["A pinch of chilli flakes or a good grind of black pepper. Add it slowly, because heat builds as it sits.", "A few drops of hot sauce, or a tiny pinch of cayenne. Stir, wait a moment, and taste.", "Grind in some fresh black pepper and stir it through. Pepper tastes warmer and rounder when it's fresh.", "Add fresh chilli, finely chopped, a little at a time. You can always add more heat, never take it out."],
+    "nothing": ["Then leave it alone. You know when it's right.", "Then it's perfect as it is. Trust your own tongue, it knows more than any recipe.", "Lovely. When it tastes right, stop fiddling and let the dish be itself.", "Then the seasoning is just right. Good cooks know when to stop."]
   },
-  "yesChef": [
-    "That's the spirit.",
-    "Love the attitude. On we go.",
-    "Sharp as ever.",
-    "Good answer.",
-    "I like how you say that.",
-    "Music to my ears."
-  ]
+  "yesChef": ["That's the spirit.", "Love the attitude. On we go.", "Sharp as ever.", "Spoken like a true chef.", "You sound like you own this kitchen.", "Crisp and confident. Lovely.", "That's a cook who means it.", "Right away. I like that.", "Good answer.", "I like how you say that.", "Music to my ears.", "Well said. Carry on.", "That's exactly what I wanted to hear.", "Say it like that anytime.", "You make that sound easy.", "Now that is how a cook answers."]
 }
