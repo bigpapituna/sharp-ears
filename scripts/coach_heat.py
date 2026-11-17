@@ -43,7 +43,7 @@ def main():
     moments = json.loads(MOMENTS.read_text(encoding="utf-8"))
     for m in moments:
         assert m["moment"] and m["for"] in ("any", "w", "m") and m["heat"] in (1, 2, 3) and m["caption"], m
-    ms = {}
+    ms, long = {}, []
     for m in moments:
         f, dst = src / f"{m['id']}.ogg", bank / f"{m['id']}.ogg"
         if f.is_file():
@@ -51,11 +51,17 @@ def main():
                 shutil.copyfile(f, dst)
         elif not dst.is_file():
             continue                            # not recorded (a copy already in the bank counts: the source may be gone)
-        ms[m["id"]] = duration_ms(dst)
+        d = duration_ms(dst)
+        if len(m["caption"]) > 90 or d > 8_000:   # the bank's limits (CoachRulesTest): a longer praise line talks over the playing
+            dst.unlink(); long.append(m["id"]); continue
+        ms[m["id"]] = d
     path = bank / "lines.json"
     out, missing = rows(json.loads(path.read_text(encoding="utf-8")), moments, ms)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(ms)} of {len(moments)} heat moment lines in {path} ({len(out)} rows)")
+    if long:
+        print(f"left out, over 90 characters or 8 s: {', '.join(long)}")
+    missing = [i for i in missing if i not in long]
     if missing:
         print(f"no recording in {src} for {len(missing)}: {', '.join(missing)}")
 

@@ -285,7 +285,8 @@ class HeatDialTest {
             assertTrue("${r["moment"]} is a bank", r["moment"] in CoachBank.MOMENTS)
             assertEquals(r.toString(), when (m!!.groupValues[3]) { "_w" -> "w"; "_m" -> "m"; else -> "any" }, r["for"])
             assertTrue(r.toString(), (r["heat"] as Number).toInt() in Heat.RANGE)
-            assertTrue("${r["id"]} is in lines.json", r["id"] in have)
+            assertEquals("${r["id"]}: in lines.json exactly when its recording is in the bank (coach_heat.py leaves out lines over 90 characters or 8 s)",
+                File(root, "male_us/${r["id"]}.ogg").isFile, r["id"] in have)
             val coach = r["coach"] as String
             val tag = tags.firstOrNull { coach.startsWith(it) }
             assertTrue("\"$coach\": one of the tags first", tag != null && '[' !in coach.removePrefix(tag) && ']' !in coach.removePrefix(tag))

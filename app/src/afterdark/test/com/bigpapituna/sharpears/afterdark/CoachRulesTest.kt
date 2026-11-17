@@ -47,7 +47,7 @@ class CoachRulesTest {
         var bytes = 0L
         for (dir in voiceDirs) {
             val b = CoachBank.parse(File(dir, "lines.json").readText())
-            val n = if (dir.name == "male_us") 373 else 157      // 2.25: Liam has 147 more, in livelier tones (scripts/coach_tones.py); 2.32: 69 heat moments (scripts/coach_heat.py)
+            val n = if (dir.name == "male_us") 360 else 157      // 2.25: Liam has 147 more, in livelier tones (scripts/coach_tones.py); 2.32: 56 heat moments (scripts/coach_heat.py)
             assertEquals(dir.name, n, b.lines.size)
             for (m in CoachBank.MOMENTS) for (w in listOf("w", "m")) assertTrue("${dir.name} $m $w", b.of(m, w).isNotEmpty())
             assertEquals(setOf("any", "w", "m"), b.lines.map { it.forWho }.toSet())
@@ -59,7 +59,7 @@ class CoachRulesTest {
     }
 
     @Test fun theBankHasEveryMomentWithCleanCaptionsAndItsSounds() {
-        assertEquals(373, bank.lines.size)
+        assertEquals(360, bank.lines.size)
         for (m in CoachBank.MOMENTS) assertTrue(m, bank.of(m).isNotEmpty())
         assertEquals(CoachBank.MOMENTS.toSet(), bank.lines.map { it.moment }.toSet())
         assertEquals("ids are unique", bank.lines.size, bank.lines.map { it.id }.toSet().size)
