@@ -47,8 +47,9 @@ class RecipeTest {
     @Test fun theCourseIsSkillsThenDinnersEachTwoSteps() {
         val course = cookingCourse(Recipes.all)
         assertEquals(listOf(COOK_SKILLS_ID, COOK_DINNERS_ID), course.map { it.id })
-        // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone); 2.23: four light dinners.
-        assertEquals(listOf(8, 12), course.map { it.lessons.size })
+        // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone); 2.23: four light dinners;
+        // cook-basics: eight more skills.
+        assertEquals(listOf(16, 12), course.map { it.lessons.size })
         assertTrue(course[0].lessons.any { it.id == "cook-eggs-three-ways" })
         for (lv in course) for (l in lv.lessons) {
             assertTrue(l.id.startsWith(COOK_PREFIX))

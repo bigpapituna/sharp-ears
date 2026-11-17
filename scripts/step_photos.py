@@ -24,6 +24,8 @@ def drawable(path: str) -> str:
 
 
 steps = json.loads((ART / "steps" / "steps-map.json").read_text(encoding="utf-8"))
+# cook-basics: the eight basics lessons borrow existing photos; their map lives here, in the repo (art/ is outside it).
+steps.update(json.loads((Path(__file__).with_name("steps-map-basics.json")).read_text(encoding="utf-8")))
 lines, upload = [], []
 for recipe, by_index in steps.items():
     names = [by_index[str(i)] for i in range(len(by_index))]

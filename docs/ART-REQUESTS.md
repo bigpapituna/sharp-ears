@@ -48,3 +48,18 @@ The board draws Unicode glyph pieces until these exist (ui/chess/Board.kt, `// p
   header. They satisfy the cooking section's `cooking/photos/<recipe id>.webp` requests.
 - Still open: the fretboard woods and the hands holding the instruments (strings), the twelve chess pieces (the board keeps its
   glyphs, as Roy chose).
+
+## cook-basics: the eight new skills (no art yet; they borrow the closest existing photo)
+
+Covers: `app/src/main/res/drawable-nodpi/skill_<id with underscores>.webp`, 800x600, then point ui/cooking/PantryPicker.kt `recipeArt`
+at them (today it borrows skill_vinaigrette, skill_stock, skill_pan_sauce, dinner_shakshuka, technique_dice, technique_sear_crust,
+dinner_spaghetti and technique_emulsion). Step photos: host files `cooking/steps/step-<id>-<n>.webp`, 4:3, then
+art/steps/steps-map.json and scripts/steps-map-basics.json (the borrowed ones now), rerun scripts/step_photos.py.
+- season-to-taste (`skill_season_to_taste`): a steaming mug of stock on a wooden board with a lemon half, a salt pinch bowl, a pepper mill and two tasting spoons. Steps 4 (lemon drops into the pot), 5 (a thread of olive oil), 8 (two spoons side by side, plain and seasoned).
+- broth (`skill_broth`): a clear golden chicken broth in a mug, a chicken thigh and carrots blurred behind. Steps 0 (chicken thighs in the pot, not bones), 7 (a thermometer in the thickest part), 9 (a spoon of broth being tasted).
+- roux-white-sauce (`skill_roux_white_sauce`): a small pot of smooth ivory sauce, a whisk resting in it, a pinch of nutmeg beside. Steps 2 (flour whisked into melted butter), 3 (the pale roux bubbling), 8 (sauce coating a tilted spoon).
+- tomato-sauce (`skill_tomato_sauce`): a wide pan of thick red sauce with torn basil, a jar beside it. Steps 1 (crushing whole tomatoes by hand in a bowl), 6 (the simmering sauce with oil at its edges).
+- caramelised-onions (`skill_caramelised_onions`): a wide pan of deep brown, jammy onions and a wooden spoon. Steps 4, 5 and 7 (the three colours: glassy and pale, golden, deep brown), 1 (even half moons on a board).
+- roast-vegetables (`skill_roast_vegetables`): a heavy tray of golden-edged roasted carrots and cauliflower with a lemon half. Steps 4 (a single layer with gaps on the hot tray), 6 (undersides browned, a spatula lifting one), 7 (a fork sliding into a piece).
+- pasta-water (`skill_pasta_water`): glossy spaghetti in a wide pan, a mug of cloudy pasta water beside it. Steps 2 (salt going into the boiling pot), 7 (the mug of cloudy water and tongs lifting the pasta), 8 (tossing the pasta into a glossy sauce).
+- mayonnaise (`skill_mayonnaise`): a bowl of pale mayonnaise and a small bowl of aioli, a lemon half and a garlic clove. Steps 0 (a pasteurised egg carton and an egg), 3 (oil dripping into the yolk while whisking), 4 (the thick stream), 10 (a split sauce and the rescue).

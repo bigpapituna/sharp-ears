@@ -1,0 +1,101 @@
+{
+  "id": "broth",
+  "title": "A chicken broth",
+  "serves": 0,
+  "minutes": 75,
+  "ingredients": [
+    "4 bone-in chicken thighs or drumsticks, about 800 g",
+    "1 onion",
+    "2 carrots",
+    "2 celery stalks",
+    "2 cloves garlic",
+    "1 bay leaf",
+    "5 peppercorns",
+    "about 1.5 litres cold water",
+    "salt"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Put the chicken in a large pot.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Meat gives broth its flavour quickly. Stock leans on bones and a long simmer, but broth leans on meat and takes under an hour."
+    },
+    {
+      "text": "Cut the onion, carrots and celery into big chunks and crush the garlic with the flat of a knife.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Big chunks hold their shape and give flavour without clouding the broth."
+    },
+    {
+      "text": "Add the vegetables, garlic, bay leaf and peppercorns to the pot.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "These aromatics scent the broth. They make it taste like a proper broth and not just boiled chicken."
+    },
+    {
+      "text": "Pour in cold water until everything is covered by about three centimetres.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold water draws flavour out slowly and keeps the broth clear. Too much water would make it taste weak."
+    },
+    {
+      "text": "Bring the pot slowly to a gentle simmer over medium heat.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Heat it slowly and keep it below a hard boil. Boiling hard would cloud the broth and toughen the meat.",
+      "ask": "Are small bubbles rising lazily at the edges?"
+    },
+    {
+      "text": "Skim the grey foam off the surface with a spoon.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The foam is protein and impurities from the chicken. Lift it off and the broth stays clean and clear."
+    },
+    {
+      "text": "Simmer the broth, partly covered, over low heat for forty minutes.",
+      "seconds": 2400,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Forty minutes is enough for chicken to give up its flavour. Stock takes hours because it waits on the bones.",
+      "ask": "Are only a few small bubbles breaking the surface?"
+    },
+    {
+      "text": "Lift out one piece of chicken and check that the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "That temperature is safe for chicken. Without a thermometer, cut into the thickest part: the meat should be white with clear juices.",
+      "ask": "Has the chicken reached the safe temperature?"
+    },
+    {
+      "text": "Lift out the chicken, then strain the broth through a sieve into a clean pot.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pull the meat off the bones for soup or sandwiches. It has given a lot of flavour but is still good to eat."
+    },
+    {
+      "text": "Taste the hot broth and stir in salt, a pinch at a time, until it tastes good enough to drink.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Unlike stock, broth is seasoned to drink. Add salt in pinches and taste in between, because it is easy to overdo.",
+      "ask": "Does it taste good enough to sip from a mug?"
+    },
+    {
+      "text": "Let the broth cool for ten minutes, then chill it in the fridge within two hours of cooking.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cooling food quickly keeps it safe. Divide the broth into shallow containers so it chills faster."
+    }
+  ]
+}

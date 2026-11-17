@@ -43,6 +43,14 @@ object Kitchen {
         // 2.22.1 (QA K-06): making stock (bones, a carcass, skimming), not pouring in a bought one ("warm vegetable stock").
         SkillChip("stock", "Stock") to listOf("bones", "carcass", "skim the", "skim off"),
         SkillChip("vinaigrette", "Dressing") to listOf("vinaigrette", "dressing", "dress the"),
+        // cook-basics: a dish that really does the move. No chip for broth (a dish pours one in, as with stock) or seasoning
+        // (every dish tastes and salts, so every card would carry it).
+        SkillChip("tomato-sauce", "Tomato sauce") to listOf("add the tomatoes", "tip in the tomatoes", "crush the tomatoes"),
+        SkillChip("pasta-water", "Pasta") to listOf("cooking water", "drain the pasta", "boiling water"),
+        SkillChip("roux-white-sauce", "White sauce") to listOf("roux", "white sauce", "bechamel", "b\u00e9chamel"),
+        SkillChip("caramelised-onions", "Caramelised onions") to listOf("caramelise", "caramelize"),
+        SkillChip("roast-vegetables", "Roasting") to listOf("roast for", "roast the", "roast until"),
+        SkillChip("mayonnaise", "Mayonnaise") to listOf("mayonnaise", "aioli"),
         SkillChip("knife-cuts", "Knife work") to listOf("dice", "mince", "chop", "slice", "julienne", "halve"),
         SkillChip("pan-heat", "Pan heat") to listOf("shimmer", "heat the oil", "heat the olive oil", "heavy pan"),
     )

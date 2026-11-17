@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Keep the heat gentle. A hard boil would shrink the stock and make every pinch of salt count for more.",
+    "Cold food hides flavour, so a dish seasoned cold often ends up too salty once it is hot."
+   ],
+   "ask": [
+    "Can you see steam rising from the surface?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use a clean spoon each time you taste, and never put a used spoon back into the pot.",
+    "Take a small sip, let it sit on your tongue, and notice what is missing before you add anything."
+   ]
+  },
+  "2": {
+   "chat": [
+    "A pinch is what you hold between your thumb and first finger. Start small, because you can add salt but never take it out.",
+    "Give the salt a few seconds to dissolve before you taste. Undissolved salt fools your tongue."
+   ],
+   "ask": [
+    "Does the flavour feel rounder than the plain spoonful?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Good seasoning does not taste salty. It tastes as if the food has been turned up.",
+    "If you are unsure, stop. You can add a pinch later, once the other flavours are in."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Lemon juice and vinegar do the same job. Add them a few drops at a time, because they get strong quickly.",
+    "A little sharpness makes salt taste cleaner. That is why a squeeze of lemon rescues so many dull soups."
+   ],
+   "ask": [
+    "Can you taste a fresh edge without it turning sour?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Fat is not only for richness. Many flavours dissolve in fat, so a little oil spreads them across your tongue.",
+    "Butter, cream, olive oil and cheese all do this job. Add them last, in small amounts, and taste."
+   ],
+   "ask": [
+    "Does the stock coat your tongue a little now?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pepper tastes best ground just before you use it. Its smell fades quickly once it is ground.",
+    "Chilli heat gathers at the back of your throat. Taste after a few seconds, not only on the first sip."
+   ],
+   "ask": [
+    "Is the warmth gentle enough that you want another sip?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Change one thing at a time. Then you know which pinch or drop made the difference.",
+    "Ask the same question every time: what is this missing? The answer is usually salt, something sharp, fat or heat."
+   ],
+   "ask": [
+    "Is there one flavour that still feels missing?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Your tongue gets used to a flavour quickly. Comparing with the plain spoonful resets what you notice.",
+    "Take a sip of water between tastes if everything starts to blend together."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Seasoning is a habit more than a recipe. Taste at the start, in the middle and just before you serve.",
+    "A dish that tastes good hot may need a little more salt when it cools. Remember that for leftovers."
+   ]
+  }
+ }
+}

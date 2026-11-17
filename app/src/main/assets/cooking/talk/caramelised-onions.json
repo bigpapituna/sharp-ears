@@ -1,0 +1,79 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Leave the root on while you peel, so the halves hold together.",
+    "A sharp knife is kinder to your eyes. A blunt one crushes the cells and releases more sting."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Aim for slices about three millimetres thick. Do not worry if a few are uneven.",
+    "A big pile of onions shrinks to about a quarter of its size, so slice more than seems sensible."
+   ]
+  },
+  "2": {
+   "chat": [
+    "A pan wider than the onions lets steam escape. Crowded onions steam instead of browning.",
+    "Medium-low is the key. High heat browns the edges and leaves the middles raw."
+   ],
+   "ask": [
+    "Is the fat warm and shimmering gently?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Do not skip the salt. It draws out moisture and speeds up the first stage.",
+    "The pan will look overfull at first. The onions cook down quickly."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Stir from the bottom and scrape the sides. That keeps the heat even.",
+    "If the onions start to brown early, lower the heat and add a spoonful of water."
+   ],
+   "ask": [
+    "Do the slices bend easily and look glassy?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "The bottom of the pan will start to brown. That is good, so scrape it but do not let it burn.",
+    "Turn the heat lower if you see dark flecks. Slow cooking gives sweetness, fast cooking gives bitterness."
+   ],
+   "ask": [
+    "Is the colour a deep honey, not yet brown?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Use two tablespoons of water at a time. More than that would stew the onions.",
+    "Keep scraping as the water bubbles. The pan should clean itself as you go."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Keep the heat low and stir every few minutes. A little attention in these last minutes pays off.",
+    "The onions will shrink to a small, glossy heap. That is a sign they are close."
+   ],
+   "ask": [
+    "Do they look dark, glossy and sticky?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "If they taste bitter, some pieces caught. Pick out the dark ones and carry on.",
+    "A few drops of vinegar make the sweetness taste cleaner."
+   ],
+   "ask": [
+    "Does the taste stay sweet, without a bitter edge?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "They keep in the fridge for about five days, or in the freezer for three months.",
+    "Freeze them in spoonfuls on a tray, then bag them. Drop one into a pan sauce or on toast."
+   ]
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Press each clove under the flat of a knife. The skin slips off in one go.",
+    "Slices give you soft pieces of flavour, while crushed garlic gives a stronger one. Both work."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Pull out any hard cores and throw them away. They stay tough however long you cook them.",
+    "Tinned tomatoes are picked ripe and canned quickly, so in winter they are often better than pale fresh ones."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Olive oil should look shimmery and ripple a little. It should not smoke.",
+    "A wide pan has more surface, so the water in the tomatoes steams off faster."
+   ],
+   "ask": [
+    "Does a garlic slice bubble gently when you test it?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Garlic cooks quickly. Stay by the pan and take it off the heat if it starts to colour.",
+    "Chilli flakes bloom in the warm oil and flavour the whole sauce, so a pinch goes a long way."
+   ],
+   "ask": [
+    "Is the garlic soft and fragrant, but not brown?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Rinse the bowl with a splash of water and add that too. It holds flavour.",
+    "Stand back a little as the tomatoes go in. The oil may spit."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Look for slow, lazy bubbles that break the surface now and then.",
+    "If it spits at the walls of the pan, turn the heat down a touch more."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Stir from the bottom each time, because the sauce catches there first.",
+    "Partly cover the pan if it spits, but leave a gap so steam can escape."
+   ],
+   "ask": [
+    "Has the sauce darkened from bright red to a deeper red?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Add the sugar a pinch at a time and taste in between. A little goes a long way.",
+    "A knob of butter stirred in is another way to soften a sharp sauce."
+   ],
+   "ask": [
+    "Has the sharp edge softened?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Taste with a piece of bread if you have one. It shows how the sauce will taste on a plate.",
+    "If the sauce will meet pasta or cheese later, go easy now, because they bring salt too."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Tear the leaves by hand. A knife can bruise them and turn them black.",
+    "If you have no basil, stir in a spoonful of olive oil to finish."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Freeze it in small portions, so you can thaw just what you need.",
+    "Make a double batch. This sauce is the base for pasta, pizza, eggs and braises."
+   ]
+  }
+ }
+}

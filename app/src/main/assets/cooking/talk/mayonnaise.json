@@ -1,0 +1,94 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Pasteurised eggs are gently heated in the shell to kill bacteria, and they whisk like any other egg.",
+    "Check the date and keep the egg in the fridge until the moment you use it. Never use a cracked egg."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use a deep bowl with a rounded base. The oil stays in the middle where the whisk can reach it.",
+    "Crack the egg over a cup first, so no shell or white spoils the yolk."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Whisk until the mixture turns pale and a little thick. That is your base, and it must be smooth before any oil goes in.",
+    "Salt dissolves in the lemon juice and spreads evenly. It would not dissolve in oil."
+   ],
+   "ask": [
+    "Does the yolk mixture look smooth and glossy?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "If you add the oil too quickly, the mixture splits into a greasy puddle. Patience here saves the sauce.",
+    "Use a small spoon or a bottle with a spout to count the drops. Count aloud if it helps."
+   ],
+   "ask": [
+    "Has the base thickened enough to leave a trail?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Pause now and then and whisk well, so each part is blended before more oil goes in.",
+    "Rest your arm and switch hands if you tire. Pausing is fine, so long as the oil is not poured in."
+   ],
+   "ask": [
+    "Does it hold a soft peak on the whisk?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Warm water works too. Whisk it in until the sauce looks smooth and the right thickness for a sandwich.",
+    "Thinner mayonnaise is good for dressing salads. Thicker is better for dipping."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Use a clean spoon each time. A used spoon can carry bacteria from your mouth into the bowl.",
+    "It should taste mild and creamy, with a gentle tang. Add lemon a few drops at a time, because too much will thin it."
+   ],
+   "ask": [
+    "Does it taste smooth and creamy, with a gentle tang?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Split it so you can taste the difference. Plain mayonnaise suits sandwiches, and aioli suits fish and vegetables.",
+    "Use a clean spoon for the scooping, so nothing spoils the plain half."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Press the flat of the knife and drag it across the garlic until no lumps remain.",
+    "Remove any green sprout from the middle of the clove. It tastes bitter."
+   ],
+   "ask": [
+    "Is there any garlic left in lumps?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Let the aioli sit in the fridge for ten minutes. The garlic mellows into the sauce.",
+    "Add the garlic a little at a time. You can stir in more, but you cannot take it out."
+   ],
+   "ask": [
+    "Is the garlic noticeable but not overpowering?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "A splitting sauce looks oily and thin. Stop adding oil at once and do not whisk harder.",
+    "You can also use a teaspoon of warm water in a clean bowl, and whisk the split sauce in slowly."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Put it back in the fridge straight after serving. Do not leave it out for more than an hour.",
+    "Label the jars with the date, so you know when the two days are up."
+   ]
+  }
+ }
+}

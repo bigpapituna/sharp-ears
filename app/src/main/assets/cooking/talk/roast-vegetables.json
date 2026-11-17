@@ -1,0 +1,79 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Most ovens take ten minutes or more to heat. An oven thermometer tells you if yours runs hot or cold.",
+    "Put the rack in the upper middle. Vegetables brown best away from the very bottom."
+   ],
+   "ask": [
+    "Has the oven signalled that it is hot?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Cut hard vegetables like carrots a little smaller than soft ones like cauliflower. They need more time.",
+    "Cut a flat side on round pieces so they sit steady on the tray and brown on one face."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Wash them first if you have not, then dry them, because moisture is the enemy of crisp edges.",
+    "Pat them dry, then leave them for a few minutes to air. Drier vegetables brown faster."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Use enough oil that the pieces glisten, but not so much that they swim.",
+    "Salt added before roasting seasons the vegetables right through, not only on the surface."
+   ]
+  },
+  "4": {
+   "chat": [
+    "They should sizzle the moment they land. That sound means the tray was hot enough.",
+    "Use thick oven gloves and tip the vegetables away from you. The tray is very hot."
+   ],
+   "ask": [
+    "Is every piece in a single layer, not touching its neighbours?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "The smell tells you a lot. When the kitchen smells sweet and toasty, the edges are browning.",
+    "Resist opening the oven door. Every peek lets out heat."
+   ],
+   "ask": [
+    "Are the edges starting to turn golden?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Use a thin metal spatula to get under the pieces. The crust sticks to the tray, and you want it on the vegetables.",
+    "Move the paler pieces to the hotter parts of the tray. Ovens heat unevenly."
+   ],
+   "ask": [
+    "Do the pieces lift easily from the tray?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Taste one. A well-roasted vegetable is sweet, with crisp edges and a soft centre.",
+    "If the outsides are dark but the centre is firm, lower the oven a little and roast on."
+   ],
+   "ask": [
+    "Is the centre tender, with crisp edges?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Taste a piece before you add more salt. The vegetables may already be seasoned enough.",
+    "A drizzle of good olive oil or a little vinegar works in place of the lemon."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Leftovers keep three days in the fridge. Re-crisp them in a hot pan or the oven, not the microwave.",
+    "Roasted vegetables are good with grains, in salads, or blended into soup."
+   ]
+  }
+ }
+}

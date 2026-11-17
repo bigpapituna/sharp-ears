@@ -1,0 +1,99 @@
+{
+  "id": "tomato-sauce",
+  "title": "A tomato sauce",
+  "serves": 0,
+  "minutes": 35,
+  "ingredients": [
+    "400 g tin of whole peeled tomatoes",
+    "3 tablespoons olive oil",
+    "3 cloves garlic",
+    "a pinch of chilli flakes, if you like",
+    "salt",
+    "a pinch of sugar, if needed",
+    "a few basil leaves, if you have them"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Slice the garlic thinly.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin slices cook gently and turn sweet. Chopped garlic burns much faster in hot oil."
+    },
+    {
+      "text": "Tip the tomatoes into a bowl and crush each one with your hand.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Crushing by hand gives a sauce with texture. Squeeze gently so the juice stays in the bowl."
+    },
+    {
+      "text": "Warm the olive oil in a wide pan over medium-low heat.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A wide pan lets the sauce reduce faster. Keep the heat gentle so the garlic does not burn.",
+      "ask": "Is the oil warm, with the first ripples showing?"
+    },
+    {
+      "text": "Add the garlic and chilli and cook for thirty to sixty seconds, until fragrant but still pale.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Garlic turns bitter once it browns, so pull the pan off the heat early if it colours.",
+      "ask": "Does it smell sweet, with the slices still pale?"
+    },
+    {
+      "text": "Pour in the crushed tomatoes and a pinch of salt, and stir.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pour carefully, because wet tomatoes spit when they hit hot oil. Salt now helps draw out the flavour as it cooks."
+    },
+    {
+      "text": "Bring the sauce to a gentle simmer, then turn the heat down low.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A gentle simmer thickens the sauce without browning it or scorching the bottom."
+    },
+    {
+      "text": "Simmer the sauce for twenty minutes, stirring now and then, until it is thick and a little oil shows at the edges.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cooking drives off water and concentrates the flavour. Oil gathering at the edges tells you the sauce is ready.",
+      "ask": "Is the sauce thicker, with oil gathering at the edges?"
+    },
+    {
+      "text": "Taste the sauce. If it tastes sharp, stir in a pinch of sugar.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tinned tomatoes vary in acidity. A tiny pinch of sugar rounds a sharp sauce, but it should not taste sweet.",
+      "ask": "Does it taste sweet and tomatoey, not sharp?"
+    },
+    {
+      "text": "Add salt a pinch at a time until the sauce tastes bright and full.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tomatoes need more salt than you expect. Add it until the flavour jumps forward, then stop."
+    },
+    {
+      "text": "Tear in the basil and take the pan off the heat.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Basil is delicate. Added at the end it keeps its scent, but cooked for long it turns dark and dull."
+    },
+    {
+      "text": "Spoon the sauce into a clean jar, and keep it in the fridge once it has cooled.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cool it within two hours before it goes in the fridge. It keeps for about four days, or freeze it for three months."
+    }
+  ]
+}
