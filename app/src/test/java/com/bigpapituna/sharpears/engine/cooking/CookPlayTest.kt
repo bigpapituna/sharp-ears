@@ -210,9 +210,47 @@ class CookPlayTest {
         assertFalse(CookPlay.asksToTaste("Season both sides with salt and pepper."))
         assertFalse(CookPlay.asksToTaste("Stir in the tomato paste."))
         assertFalse("seasoned is not season", CookPlay.asksToTaste("Add the seasoned rice."))
-        val tasting = Recipes.all.flatMap { r -> r.steps.filter { CookPlay.asksToTaste(it.text) }.map { "${r.id}: ${it.text}" } }
+        // 2.30.0: a doneness check is not a seasoning one.
+        assertFalse(CookPlay.asksToTaste("Taste a grain. It should be tender with a slight bite."))
+        assertFalse(CookPlay.asksToTaste("Taste a strand. It should be tender outside, with a firm bite in the centre."))
+        assertTrue(CookPlay.asksToTaste("Taste a spoonful. Add a pinch of salt if it needs it."))
+        // 2.30.0: a bundled step's own "taste" wins over its words, both ways.
+        assertFalse(CookPlay.asksToTaste(CookStep("Add one more pinch of salt, stir, and taste.", taste = false)))
+        assertTrue(CookPlay.asksToTaste(CookStep("Stir it through.", taste = true)))
+        val tasting = Recipes.all.flatMap { r -> r.steps.filter { CookPlay.asksToTaste(it) }.map { "${r.id}: ${it.text}" } }
         println("play: ${tasting.size} bundled steps get the taste card")
-        assertTrue(tasting.size in 6..20)
+        assertTrue(tasting.size in 6..24)
+    }
+
+    /**
+     * 2.30.0 (cook-fun): the taste card in the eight basics lessons. The seasoning lesson says what to add on its middle steps, so
+     * the card asks only before the first pinch and at "ask what it needs"; the tomato sauce that tastes sharp wants sugar, not the
+     * card's lemon; tasting a strand of pasta is a doneness check.
+     */
+    @Test fun theBasicsAskToTasteWhereTheCardHelps() {
+        fun at(id: String) = Recipes.of(id).steps.withIndex().filter { CookPlay.asksToTaste(it.value) }.map { it.index }
+        assertEquals(listOf(1, 7), at("season-to-taste"))
+        assertEquals(listOf(9), at("broth"))
+        assertEquals(listOf(7), at("roux-white-sauce"))
+        assertEquals(emptyList<Int>(), at("tomato-sauce"))
+        assertEquals(listOf(8), at("caramelised-onions"))
+        assertEquals(listOf(8), at("roast-vegetables"))
+        assertEquals(listOf(10), at("pasta-water"))
+        assertEquals(listOf(6, 9), at("mayonnaise"))
+        assertEquals("risotto's grain test", emptyList<Int>(), at("parmesan-risotto"))
+    }
+
+    /** 2.30.0: "taste" is a bundled recipe's field; a remote recipe.json keeps the old strict shape (older apps read it). */
+    @Test fun onlyABundledStepSaysTaste() {
+        val json = """{"id":"x","title":"X","serves":2,"minutes":10,"ingredients":["a"],"steps":[{"text":"Taste it.","taste":false}]}"""
+        assertEquals(false, Recipes.parse("x.json", json).steps[0].taste)
+        assertEquals(null, Recipes.parse("x.json", json.replace(""","taste":false""", "")).steps[0].taste)
+        try { Recipes.parse("x.json", json, remote = true, id = "x"); fail("a remote step with taste") } catch (e: IllegalArgumentException) {
+            assertTrue(e.message, "steps[0].taste" in e.message!!)
+        }
+        try { Recipes.parse("x.json", json.replace("false", "\"no\"")); fail("taste is true or false") } catch (e: IllegalArgumentException) {
+            assertTrue(e.message, "steps[0].taste" in e.message!!)
+        }
     }
 
     // ---- turns and praise ----------------------------------------------------------------------------------------------------

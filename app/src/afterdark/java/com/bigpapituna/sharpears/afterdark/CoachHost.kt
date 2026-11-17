@@ -198,22 +198,36 @@ internal object CoachHost {
     /** The note shown was given: the next finish gives the next one. */
     fun noteGiven() { prefs?.let { it.setExtraString(VoiceNotes.GIVEN_KEY, ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1).toString()) } }
 
-    /** Plays [n] now, asked by a tap: whatever the coach or the voice says stops first. */
+    /**
+     * Plays [n] now, asked by a tap: whatever the coach or the voice says stops first. 2.30.0: while it plays the coach is busy
+     * (no line of its own starts) and Voice.extraTalking is true, so a cook's timer line at the finish waits for its end
+     * (CookSession) instead of talking over it.
+     */
     fun playNote(n: Note, started: () -> Unit, ended: () -> Unit) {
         val c = context ?: return
         hush()
         voice?.stop()
         val player = clips ?: ClipPlayer(c).also { clips = it }
         Log.d(TAG, "coach: voice note ${n.path}")
+        val token = Any()
+        note = token
+        voice?.extraTalking?.value = true
         player.play(n.path, started = { com.bigpapituna.sharpears.ui.CandleState.speaking.value = true; started() },
-            ended = { com.bigpapituna.sharpears.ui.CandleState.speaking.value = false; ended() })
+            ended = {
+                com.bigpapituna.sharpears.ui.CandleState.speaking.value = false
+                if (note === token) { note = null; settle() }
+                ended()
+            })
     }
+
+    /** 2.30.0: the voice note playing ([playNote]'s), or null. */
+    private var note: Any? = null
 
     /** 2.24: the Candlelight look for [p] (MainActivity's LocalCandle): a voice chosen for a grown-up, the Plain look off. */
     fun candle(p: Profile, pr: Prefs): Boolean =
         CoachGate.narrates(p, CoachGate.voiceOf(pr.extraString(CoachGate.KEY), voices().map { it.id }), PlainLook.on(p.audience, pr.plainLook))
 
-    private val busy get() = pending != null || playing != null
+    private val busy get() = pending != null || playing != null || note != null
 
     private fun bank(): CoachBank? {
         val v = voice() ?: return null

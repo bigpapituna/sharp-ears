@@ -49,6 +49,11 @@ object Extras {
         "2.27.0" to listOf("Not sure what to cook? Tap What should I eat? in the kitchen, answer a few quick questions and get three ideas."),
         // 2.27.2: a cooking lesson says only Liam's recorded lines (SpeakingPolicy.World.narratedOnly), the rest is shown.
         "2.27.2" to listOf("With the coach on, only Liam talks you through a recipe. A line he has not recorded yet stays on the screen."),
+        // 2.30.0 (cook-fun): cook-basics' eight skills, cook-play's wait moments, taste card, Help and yes chef, cook-notes' voice
+        // notes. Three lines, the most Welcome shows (the app's own map has none for it).
+        "2.30.0" to listOf("Eight new kitchen skills, from a chicken broth and a white sauce to mayonnaise and seasoning to taste.",
+            "Set the kitchen to Chatty and Liam brings a quiz or a dare while a timer runs. Tap Help when something goes wrong, or say yes chef to move on.",
+            "Finish a dish and Liam leaves you a voice note. They wait for you in your Cookbook."),
     )
 
     /** MainActivity opened a profile: [who] is read live at every moment (a profile made a kid is a kid at once). */

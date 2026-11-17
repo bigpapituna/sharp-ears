@@ -3359,3 +3359,80 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Open: Liam's recordings of the 41 notes (44 rows in scripts/liam_cook_notes.json) (course_render.py does not read "for": flatten
   to key_w / key_m first); until recorded, no card and no section with Liam. Not walked on an emulator or a phone. The card
   sits above the coach's finish line and adds about 70 dp, so on a short screen Save may need a scroll. What's new not written.
+
+## 2.30.0 cook-fun: hosted clips, eight basics, play while you cook, voice notes (2026-11-16, branch `cook-fun` from cook-video 2.29.0 dcb1737b, versionCode 64)
+- Roy: every video hosted like the library's, more basics to teach (pan sauces, stock, broth and the like), and a more
+  interactive, fun kitchen, where the niche is the coach's flirting. Four branches, each described in its own section above,
+  merged in this order with merge commits: cook-hosted (5e5144f1), cook-basics (990068f3), cook-play (d940d880), cook-notes
+  (1014c432). Not pushed; main and cook-video untouched.
+- What each does and where it lives:
+  - cook-hosted: the built-in recipes' step clips come from `<base>cooking/clips.json` and `cooking/clips/<id>/clip-<i>-<h>.mp4`
+    (engine/cooking/HostedClips.kt, ui/cooking/Media.kt ClipFeed, StepClip.kt; staged by scripts/stage_builtin_clips.py, run by
+    stage_library.py). assets/cooking/clips.json and scripts/encode_clips.py are gone.
+  - cook-basics: eight skill lessons in assets/cooking (+ talk files), the road now 16 skills (Recipes.BUNDLED), 84 coach rows.
+  - cook-play: CHATTY wait moments (a quiz, a tease or a dare on a card in a long timer's dead time), the taste card (NORMAL and
+    CHATTY), Help's rescue sheet, "yes chef" and "what's next" (engine/cooking/CookPlay.kt, ui/cooking/PlayCards.kt, CookSession;
+    words in assets/cooking/play/play.json, the coach's takes in src/afterdark/coach/coach_play.json).
+  - cook-notes: every finished cook is logged (Cookbook "cooks"); the afterdark door gives one voice note a cook on the finish
+    screen and lists the earned ones under "Voice notes" in the Cookbook (src/afterdark/assets/coach/cook_notes.json, CoachRules
+    CookNoteBook, CoachUi CookNoteCard / CookNotesSection).
+- Conflicts: only CLAUDE.md (every branch appended its section at the end: all kept, in merge order) and CoachRulesTest's
+  course-file check, where cook-play added "a play line" and cook-notes "a cook note" to the same assert (now the union: a
+  catalog line, a voice note, a cook note, a library step or a play line). CookSession.kt, CookFinish.kt and CookLines.kt merged
+  without conflict (cook-play owns CookSession and CookLines, cook-notes CookFinish); the count tests (RecipeTest,
+  CourseContentTest) merged clean with cook-basics' 16 skills and cook-hosted's clips.json removal side by side.
+- Made to work together (cook-fun's own commit):
+  - Taste card in the new lessons: the word rule put it on 8 steps in a row of Seasoning to taste, each of which already says what
+    to add, on the tomato sauce's "if it tastes sharp, add sugar" (the card offers lemon) and on pasta's "Taste a strand" (a
+    doneness check, like the risotto's "Taste a grain"). Now `CookStep.taste` (a bundled step's optional "taste": true / false;
+    Recipes.parse rejects it in a remote recipe.json, which installed older apps read strictly) wins over the words, and the words
+    skip "taste a strand / grain / noodle / bean / lentil / piece". CookPlay.asksToTaste(step). Seasoning to taste has the card on
+    steps 2 and 8 (before the first pinch, and "ask what it needs"); broth 10, white sauce 8, onions 9, roasting 9, pasta 11,
+    mayonnaise 7 and 10; tomato sauce none. 17 bundled steps have it (26 before).
+  - Rescue in the mayonnaise lesson: Sauce split's second fix said cream only; it is now "Pull it off the heat and whisk hard.
+    Still split? Whisk it slowly into a fresh yolk or some cream in a clean bowl." (play.json and its coach take; the lesson's own
+    fix is a fresh yolk).
+  - Nothing over a voice note: CoachHost.playNote makes the coach busy (no line of its own starts) and sets Voice.extraTalking
+    for the note's length; CookSession holds a due timer line while extraTalking is true (a timer ending on the finish screen
+    waits for the note, then is said). Before, a timer line could start over a note playing.
+  - Wait moments and Help need nothing per lesson: the new lessons' long timers (broth's 40 minutes, the onions' three, roasting's
+    two, tomato sauce, white sauce, pasta) get wait moments in CHATTY. Chatty's line on the recipe page now names the quiz and dare.
+  - Hosted clips for the new lessons: they are built-ins, so the map takes their steps (HostedClipsTest
+    theBasicsLessonsTakeTheirClipsFromTheMap) and staging reads them from their assets files. A dry run of
+    stage_builtin_clips.plan on this branch gives the same 98 steps in 20 recipes as the staged map (version 3db11248, identical):
+    no pick exists yet for any of the eight lessons, so they show their step photos until clips are approved into
+    D:\ai\sharp-ears-steps\picks as `<id>-<i>.mp4` and staged.
+  - A voice note is earned by a finished skill lesson too: CookFinish is every cook's finish (a skill's category is "skill", so
+    first-skill counts it), and its lesson finish skips 2.24's note when the kitchen's notes are recorded, as for a dinner.
+- The recording list (nothing rendered): CookingVoiceTest.exportTheLines with COOK_LINES_OUT and
+  COOK_RECIPES=`D:\ai\sharp-ears-media\recipes;C:\Users\roy_y\OneDrive\Desktop\Claude Code\trending\2026-W45`, then
+  `python scripts/cooking_gap.py <export>` (default coach-row folders). The export now also lists the cooking road's own lesson
+  lines (kind "lesson": a reading step's whole text and "Next: the lesson <title>"), which CoachRulesTest wants and CookLines
+  lacked (15 for the new lessons). cooking_gap.py now also lists the voice notes (kind "note", from scripts/liam_cook_notes.json)
+  in the same rows, and never appends them to coach_cooking.json. scripts/liam_cooking_gap.json: 722 lines, 733 rows:
+  - basics 455 lines, 455 rows: 84 step, 258 chat, 83 ask, 15 what you need, 15 lesson (the 371 not already rows of
+    coach_cooking.json were appended there, the clean register "[warmly]" / "[low voice]" + the plain words; the 84 step rows
+    are cook-basics' flirty ones);
+  - play 226 lines, 234 rows: 218 "any", 8 "w" + 8 "m" (the paired yes chef praise, `{"for", "file": "<key>_w|_m"}`);
+  - voice notes 41, 44 rows: 38 "any", 3 "w" + 3 "m".
+  Render warning: tts-bakeoff/voices/course_render.py ignores "for" and "file" and names a take `<key>` or, when the coach text has
+  good girl / my girl / there she is, `<key>_w` plus a for_man `<key>_m`. On these rows it would write the "m" yes chef and note
+  takes as `<key>.ogg`, and both takes of the pairs with other pet names (gorgeous / handsome, sweetheart / my man...) as
+  `<key>.ogg`. Render the gendered rows by their "file".
+- Version 2.30.0 (64); What's new in the afterdark door's map (Extras.WHATS_NEW, as 2.26 to 2.27.2): the eight skills; Chatty's
+  quiz or dare, Help and yes chef; Liam's voice note after a dish, kept in the Cookbook.
+- Tests: afterdark (`-Psharpears.afterdark=true --max-workers=6 testDebugUnitTest`) 2,319, 2 failed: PopPrivateTest (no
+  secrets.properties in the worktree, expected) and CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines, "missing ... of 241
+  (241 of them in scripts/liam_cooking_gap.json, not yet recorded; not listed: [])" (the message now says how many wait in the
+  render list). CookingVoiceTest passes (681 bundled cooking lines without Liam, every one in the list). Keyless
+  (`-Psharpears.afterdark=false`) 2,259, 1 failed: PopPrivateTest. New: CookPlayTest theBasicsAskToTasteWhereTheCardHelps and
+  onlyABundledStepSaysTaste, HostedClipsTest theBasicsLessonsTakeTheirClipsFromTheMap, CoachWiringTest aVoiceNoteIsNotTalkedOver;
+  CookPlayWiringTest updated. Merged baseline before the fixes: 2,315 (2,269 + 6 + 5 + 19 + 16).
+- Open: Liam's render of the 733 rows, then copy into male_us/course and re-run the export and cooking_gap.py (until then, with
+  the coach on, these lines are shown, not said, and no voice note card or Cookbook section appears); upload
+  D:\ai\sharp-ears-media\cooking\ (clips.json and cooking/clips/, 99 files; keep the old flat cooking/*.mp4 for 2.29.0 and
+  older; until then every built-in step shows its photo); clips for the eight lessons; their covers and step photos
+  (docs/ART-REQUESTS.md "cook-basics"); Roy's read of the flirt (the 16 gendered yes chef takes, the notes the review named, the
+  flirt tails on safety lines, the 84 basics coach rows in src/main); never walked on an emulator or a phone (the cards' room,
+  Help beside Repeat and Next on a narrow phone, "yes chef" and "what's next" through Android's recogniser, the note card's
+  70 dp above Save); not pushed.

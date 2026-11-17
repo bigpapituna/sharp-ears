@@ -312,7 +312,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             say(tip)
         }
         // cook-play: a step that asks you to taste gets the taste card after its line, once (NORMAL and CHATTY).
-        if (talk != CookTalk.QUIET && play.taste.isNotEmpty() && at !in tasted && CookPlay.asksToTaste(step.text)) {
+        if (talk != CookTalk.QUIET && play.taste.isNotEmpty() && at !in tasted && CookPlay.asksToTaste(step)) {
             tasted += at
             card = PlayCard(CardKind.TASTE, "taste", at, t)
             Log.d(TAG, "cook: step ${at + 1} taste card")
@@ -329,7 +329,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             if (talkingNow) voiceAt = now
             if (phase != Phase.PREP) {
                 val due = CookTimers.due(timers, now)
-                if (due.isNotEmpty()) {
+                // 2.30.0: the build's extra talking through the speaker (Voice.extraTalking: a coach line, or the voice note on
+                // the finish screen, Extras.CookNote) is not talked over: a timer's line waits for its end, then is said.
+                if (due.isNotEmpty() && !voice.extraTalking.value) {
                     voiceAt = now
                     timers = CookTimers.said(timers, due)
                     due.forEach { t -> CookTimers.line(t).let { Log.d(TAG, "cook: step ${t.step + 1} timer up: \"$it\""); say(it) } }

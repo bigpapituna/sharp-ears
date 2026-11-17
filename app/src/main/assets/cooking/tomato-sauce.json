@@ -72,7 +72,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Tinned tomatoes vary in acidity. A tiny pinch of sugar rounds a sharp sauce, but it should not taste sweet.",
-      "ask": "Does it taste sweet and tomatoey, not sharp?"
+      "ask": "Does it taste sweet and tomatoey, not sharp?",
+      "taste": false
     },
     {
       "text": "Add salt a pinch at a time until the sauce tastes bright and full.",

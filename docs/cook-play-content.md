@@ -119,6 +119,10 @@ window open.
 After a step that asks the cook to taste, a card asks "Taste it. What does it need?" with Salt, Something sharp, Heat
 and Nothing. Each answer has 4 lines, said in turn.
 
+2.30.0: which steps "ask to taste" is the step's words (a taste word, or "season" except on raw food, and not a doneness
+check such as "Taste a grain"), unless a bundled recipe's step says `"taste": true` or `"taste": false` itself. The seasoning
+lesson and the tomato sauce use `false` where the step already says what to add.
+
 ```json
 "taste": {
   "salt": ["A pinch of salt, then stir and taste. Small pinches, so you can stop when it's right.", "...", "...", "..."],

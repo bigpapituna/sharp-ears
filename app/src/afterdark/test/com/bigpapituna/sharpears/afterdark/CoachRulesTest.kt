@@ -301,7 +301,12 @@ class CoachRulesTest {
             }
             // 2.18, bug 2: Liam narrates every grown-up line (a gap would switch to the pup's recording mid-lesson): re-run
             // coach_bank.py and record the missing ones before a copy change ships. Kid lines never have his narration.
-            if (dir.name == "male_us") assertTrue("Liam narrates every grown-up line; missing: ${(grown - byKey.keys).take(10)} of ${(grown - byKey.keys).size}",
+            // 2.30.0: the message says how many of the missing wait in the render list (scripts/liam_cooking_gap.json), so a
+            // failure that is only "not recorded yet" reads as such; it still fails until they are recorded.
+            val gap = File("../scripts/liam_cooking_gap.json").takeIf(File::isFile)?.readText()
+                ?.let { Regex("\"key\": \"([0-9a-f]{16})\"").findAll(it).map { m -> m.groupValues[1] }.toSet() }.orEmpty()
+            if (dir.name == "male_us") assertTrue("Liam narrates every grown-up line; missing: ${(grown - byKey.keys).take(10)} of ${(grown - byKey.keys).size}" +
+                " (${(grown - byKey.keys).count { it in gap }} of them in scripts/liam_cooking_gap.json, not yet recorded; not listed: ${(grown - byKey.keys - gap).take(10)})",
                 (grown - byKey.keys).isEmpty())
             if (dir.name == "male_us") assertTrue("Liam recorded every voice note", (notes - byKey.keys).isEmpty())
         }

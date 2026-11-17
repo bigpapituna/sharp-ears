@@ -142,7 +142,8 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                         FilterChip(talk == t, { talk = t; kitchen.talk = t; Log.d(TAG, "tonight: cook talk ${t.name.lowercase()}") }, label = { Text(t.label) })
                     }
                 }
-                Text(when (talk) { CookTalk.CHATTY -> "Tips as you go, and a question on how it's looking. Answer yes or not yet."
+                // 2.30.0: Chatty is also where cook-play's wait moments come (a quiz or a dare while a long timer runs).
+                Text(when (talk) { CookTalk.CHATTY -> "Tips as you go, a question on how it's looking, and a quiz or a dare while a long timer runs."
                     CookTalk.NORMAL -> "Each step, a word on your pace, and a check-in."; CookTalk.QUIET -> "Just the steps and the timers." },
                     style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }

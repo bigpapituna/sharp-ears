@@ -22,6 +22,16 @@ class CookingVoiceTest {
     private val course = File("src/afterdark/assets/coach/male_us/course").list()!!.filter { it.endsWith(".ogg") }
         .map { it.removeSuffix(".ogg").substringBefore('_') }.toSet()
 
+    /**
+     * 2.30.0 (cook-fun): the cooking road's own lesson lines as LessonScreen says them (SpokenCatalog.all's lesson part for the
+     * cooking course: a reading step's whole text beside its scenes, "Next: the lesson <title>" at a skill's finish), which
+     * CoachRulesTest's "Liam narrates every grown-up line" asks for and the cook session's lines (CookLines) do not hold.
+     */
+    private fun lessonLines(): List<String> {
+        val cooking = com.bigpapituna.sharpears.engine.subject.Courses.of(com.bigpapituna.sharpears.engine.subject.Subject.COOKING).flatMap { it.lessons }
+        return SpokenCatalog.all(lessons = cooking) - SpokenCatalog.all(lessons = emptyList()).toSet()
+    }
+
     private fun keys(file: File): Set<String> = if (!file.isFile) emptySet()
         else (MiniJson.read(file.readText()) as List<*>).map { (it as Map<*, *>)["key"] as String }.toSet()
 
@@ -30,7 +40,7 @@ class CookingVoiceTest {
      * renders are in the course folder the list can go and this holds with none missing.
      */
     @Test fun liamNarratesEveryCookingLine() {
-        val lines = (CookLines.fixed() + PREP_LINE + Recipes.all.flatMap(CookLines::of)).map(SpokenCatalog::key).toSet()
+        val lines = (CookLines.fixed() + PREP_LINE + Recipes.all.flatMap(CookLines::of) + lessonLines()).map(SpokenCatalog::key).toSet()
         val want = lines + keys(File("src/main/assets/cooking/coach_cooking.json"))
         val gap = keys(File("../scripts/liam_cooking_gap.json"))
         val missing = want - course
@@ -74,6 +84,8 @@ class CookingVoiceTest {
             val of = kinds(r, t).mapKeys { SpokenCatalog.normalize(it.key) }
             for (l in CookLines.of(r, t)) add(l, of[l] ?: if (l.startsWith("Time's up on step")) "timer" else "needs", r.id)
         }
+        // 2.30.0: the road's lesson lines the session does not say itself (a line already listed keeps its kind).
+        for (l in lessonLines()) add(l, "lesson", "")
         File(out).writeText(MiniJson.write(rows.values.toList()))
         println("cooking: ${rows.size} lines exported to $out")
     }

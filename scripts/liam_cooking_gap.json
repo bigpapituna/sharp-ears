@@ -925,9 +925,9 @@
   "coach": "[warmly] Stay calm, I've got you. Take the pan off the heat. Whisk in cold water, a spoonful at a time, until the sauce comes back together."
  },
  {
-  "key": "7b7ffd28c760b2b2",
-  "orig": "Pull it off the heat and whisk hard. Still split? Whisk the sauce slowly into a spoon of cream in a clean bowl.",
-  "coach": "[low voice] Pull it off the heat and whisk hard. Still split? Whisk the sauce slowly into a spoon of cream in a clean bowl. Slow and steady."
+  "key": "7e31d58eb710eca6",
+  "orig": "Pull it off the heat and whisk hard. Still split? Whisk it slowly into a fresh yolk or some cream in a clean bowl.",
+  "coach": "[low voice] Pull it off the heat and whisk hard. Still split? Whisk it slowly into a fresh yolk or some cream in a clean bowl. Slow and steady."
  },
  {
   "key": "b78b59d0ec3bca50",
@@ -1200,5 +1200,2512 @@
   "coach": "[warmly] Now that is how a cook answers. That's my clever girl.",
   "for": "w",
   "file": "7cd9968c72fb297c_w"
+ },
+ {
+  "key": "23da8e0d980a9a42",
+  "orig": "You need 500 ml unsalted stock or broth, homemade or low-sodium, fine salt, half a lemon, 2 teaspoons olive oil, black pepper, or a pinch of chilli flakes.",
+  "coach": "[warmly] You need 500 ml unsalted stock or broth, homemade or low-sodium, fine salt, half a lemon, 2 teaspoons olive oil, black pepper, or a pinch of chilli flakes."
+ },
+ {
+  "key": "d458fe46d5ff09b4",
+  "orig": "And a small pot and a clean spoon for every taste.",
+  "coach": "[low voice] And a small pot and a clean spoon for every taste."
+ },
+ {
+  "key": "7aa3943a5d1383c9",
+  "orig": "Pour the stock into a small pot and warm it over medium-low heat until it steams.",
+  "coach": "[warmly] Pour the stock into a small pot and warm it over medium-low heat until it steams. Nothing fancy yet. Just warmth, and you."
+ },
+ {
+  "key": "2a21691e9f6c0563",
+  "orig": "Warm food shows its flavour better than cold food. Always taste at the temperature you will serve.",
+  "coach": "[warmly] Warm food shows its flavour better than cold food. Always taste at the temperature you will serve."
+ },
+ {
+  "key": "1e6af5530f365ecb",
+  "orig": "Keep the heat gentle. A hard boil would shrink the stock and make every pinch of salt count for more.",
+  "coach": "[low voice] Keep the heat gentle. A hard boil would shrink the stock and make every pinch of salt count for more."
+ },
+ {
+  "key": "f71c0424273b71d6",
+  "orig": "Cold food hides flavour, so a dish seasoned cold often ends up too salty once it is hot.",
+  "coach": "[warmly] Cold food hides flavour, so a dish seasoned cold often ends up too salty once it is hot."
+ },
+ {
+  "key": "5e5406276e0408ea",
+  "orig": "Is the stock steaming gently, without boiling?",
+  "coach": "[low voice] Is the stock steaming gently, without boiling?"
+ },
+ {
+  "key": "b43d2ee9a69260f9",
+  "orig": "Can you see steam rising from the surface?",
+  "coach": "[warmly] Can you see steam rising from the surface?"
+ },
+ {
+  "key": "8517aa96bc3fbc8a",
+  "orig": "Ladle a spoonful of the plain stock into a cup to keep, then taste what is in the pot.",
+  "coach": "[low voice] Ladle a spoonful of the plain stock into a cup to keep, then taste what is in the pot. Mm. Take your time with it."
+ },
+ {
+  "key": "093b61d12901eb90",
+  "orig": "This is your starting point. Plain stock tastes flat and a little empty, and that is exactly why we begin here.",
+  "coach": "[low voice] This is your starting point. Plain stock tastes flat and a little empty, and that is exactly why we begin here."
+ },
+ {
+  "key": "5ca23d953dc080f0",
+  "orig": "Use a clean spoon each time you taste, and never put a used spoon back into the pot.",
+  "coach": "[warmly] Use a clean spoon each time you taste, and never put a used spoon back into the pot."
+ },
+ {
+  "key": "1b996d0eff8064d7",
+  "orig": "Take a small sip, let it sit on your tongue, and notice what is missing before you add anything.",
+  "coach": "[low voice] Take a small sip, let it sit on your tongue, and notice what is missing before you add anything."
+ },
+ {
+  "key": "39938855a269c809",
+  "orig": "Add a small pinch of salt, stir, and taste it with a clean spoon.",
+  "coach": "[warmly] Add a small pinch of salt, stir, and taste it with a clean spoon. Just a little. You can always add more."
+ },
+ {
+  "key": "44600b67c16a4c4b",
+  "orig": "Salt does more than make food salty. It pulls the flavour forward, so the stock tastes more like itself.",
+  "coach": "[warmly] Salt does more than make food salty. It pulls the flavour forward, so the stock tastes more like itself."
+ },
+ {
+  "key": "704eb085bea17883",
+  "orig": "A pinch is what you hold between your thumb and first finger. Start small, because you can add salt but never take it out.",
+  "coach": "[low voice] A pinch is what you hold between your thumb and first finger. Start small, because you can add salt but never take it out."
+ },
+ {
+  "key": "53e19a07a3fa4f30",
+  "orig": "Give the salt a few seconds to dissolve before you taste. Undissolved salt fools your tongue.",
+  "coach": "[warmly] Give the salt a few seconds to dissolve before you taste. Undissolved salt fools your tongue."
+ },
+ {
+  "key": "7c9cbba61f300c64",
+  "orig": "Does it taste fuller, not only saltier?",
+  "coach": "[low voice] Does it taste fuller, not only saltier?"
+ },
+ {
+  "key": "51162c38e9ec2300",
+  "orig": "Does the flavour feel rounder than the plain spoonful?",
+  "coach": "[warmly] Does the flavour feel rounder than the plain spoonful?"
+ },
+ {
+  "key": "154fbafec8df6ef0",
+  "orig": "Add one more pinch of salt, stir, and taste.",
+  "coach": "[seductive] Add one more pinch of salt, stir, and taste. Slow and steady. I like how careful you are."
+ },
+ {
+  "key": "809820925bec7e93",
+  "orig": "Stop when the flavour is clear and you no longer notice the salt. Past that point it only tastes salty.",
+  "coach": "[low voice] Stop when the flavour is clear and you no longer notice the salt. Past that point it only tastes salty."
+ },
+ {
+  "key": "680d330589ba75f6",
+  "orig": "Good seasoning does not taste salty. It tastes as if the food has been turned up.",
+  "coach": "[warmly] Good seasoning does not taste salty. It tastes as if the food has been turned up."
+ },
+ {
+  "key": "f221e8356c143bd3",
+  "orig": "If you are unsure, stop. You can add a pinch later, once the other flavours are in.",
+  "coach": "[low voice] If you are unsure, stop. You can add a pinch later, once the other flavours are in."
+ },
+ {
+  "key": "943b0eef05b7f103",
+  "orig": "Squeeze in a few drops of lemon juice, stir, and taste.",
+  "coach": "[chuckles softly] Now for a little zing. Squeeze in a few drops of lemon juice, stir, and taste."
+ },
+ {
+  "key": "91cf1fe331076cb6",
+  "orig": "Something sharp, like lemon or vinegar, lifts food that tastes heavy or dull. It should brighten, not turn sour.",
+  "coach": "[warmly] Something sharp, like lemon or vinegar, lifts food that tastes heavy or dull. It should brighten, not turn sour."
+ },
+ {
+  "key": "c6fd343d82dca0c3",
+  "orig": "Lemon juice and vinegar do the same job. Add them a few drops at a time, because they get strong quickly.",
+  "coach": "[low voice] Lemon juice and vinegar do the same job. Add them a few drops at a time, because they get strong quickly."
+ },
+ {
+  "key": "29fc4a894b2d7463",
+  "orig": "A little sharpness makes salt taste cleaner. That is why a squeeze of lemon rescues so many dull soups.",
+  "coach": "[warmly] A little sharpness makes salt taste cleaner. That is why a squeeze of lemon rescues so many dull soups."
+ },
+ {
+  "key": "6471d86ef58de335",
+  "orig": "Does it taste brighter, with a clean edge?",
+  "coach": "[low voice] Does it taste brighter, with a clean edge?"
+ },
+ {
+  "key": "5d3ee939236d9d5e",
+  "orig": "Can you taste a fresh edge without it turning sour?",
+  "coach": "[warmly] Can you taste a fresh edge without it turning sour?"
+ },
+ {
+  "key": "d0b1ed75315e4578",
+  "orig": "Stir in half a teaspoon of olive oil and taste.",
+  "coach": "[low voice] Stir in half a teaspoon of olive oil and taste. Smooth. Let it linger."
+ },
+ {
+  "key": "369c10528b62c079",
+  "orig": "Fat carries flavour and rounds off the edges. The stock should feel softer and linger on your tongue.",
+  "coach": "[low voice] Fat carries flavour and rounds off the edges. The stock should feel softer and linger on your tongue."
+ },
+ {
+  "key": "ea851c2f36731743",
+  "orig": "Fat is not only for richness. Many flavours dissolve in fat, so a little oil spreads them across your tongue.",
+  "coach": "[warmly] Fat is not only for richness. Many flavours dissolve in fat, so a little oil spreads them across your tongue."
+ },
+ {
+  "key": "264ea414eba029fc",
+  "orig": "Butter, cream, olive oil and cheese all do this job. Add them last, in small amounts, and taste.",
+  "coach": "[low voice] Butter, cream, olive oil and cheese all do this job. Add them last, in small amounts, and taste."
+ },
+ {
+  "key": "4068b6853e70602d",
+  "orig": "Does it feel softer and rounder in your mouth?",
+  "coach": "[warmly] Does it feel softer and rounder in your mouth?"
+ },
+ {
+  "key": "40b2a8d7a2f3b53f",
+  "orig": "Does the stock coat your tongue a little now?",
+  "coach": "[low voice] Does the stock coat your tongue a little now?"
+ },
+ {
+  "key": "aef594ff814ead68",
+  "orig": "Grind in a little black pepper, or add a tiny pinch of chilli flakes, stir, and taste.",
+  "coach": "[seductive] A little heat never hurt anyone. Grind in a little black pepper, or add a tiny pinch of chilli flakes, stir, and taste."
+ },
+ {
+  "key": "14012d767b344ef8",
+  "orig": "Heat from pepper or chilli adds warmth and a little spark. Start small, because the heat builds as you taste.",
+  "coach": "[warmly] Heat from pepper or chilli adds warmth and a little spark. Start small, because the heat builds as you taste."
+ },
+ {
+  "key": "eb151b42e5382220",
+  "orig": "Pepper tastes best ground just before you use it. Its smell fades quickly once it is ground.",
+  "coach": "[low voice] Pepper tastes best ground just before you use it. Its smell fades quickly once it is ground."
+ },
+ {
+  "key": "07e066cd9638711a",
+  "orig": "Chilli heat gathers at the back of your throat. Taste after a few seconds, not only on the first sip.",
+  "coach": "[warmly] Chilli heat gathers at the back of your throat. Taste after a few seconds, not only on the first sip."
+ },
+ {
+  "key": "7dbfccf398d64d22",
+  "orig": "Do you feel a gentle warmth at the back of your tongue?",
+  "coach": "[low voice] Do you feel a gentle warmth at the back of your tongue?"
+ },
+ {
+  "key": "8f01519391610537",
+  "orig": "Is the warmth gentle enough that you want another sip?",
+  "coach": "[warmly] Is the warmth gentle enough that you want another sip?"
+ },
+ {
+  "key": "2f686429dbc0b834",
+  "orig": "Taste once more and ask what it needs: salt if it is flat, lemon if it is heavy, oil if it is thin.",
+  "coach": "[warmly] Taste once more and ask what it needs: salt if it is flat, lemon if it is heavy, oil if it is thin. You are getting good at this."
+ },
+ {
+  "key": "036b56c6410a1f84",
+  "orig": "This is the whole habit. Taste, name what is missing, fix one thing, and taste once more.",
+  "coach": "[low voice] This is the whole habit. Taste, name what is missing, fix one thing, and taste once more."
+ },
+ {
+  "key": "5089b7e0f666a9c1",
+  "orig": "Change one thing at a time. Then you know which pinch or drop made the difference.",
+  "coach": "[warmly] Change one thing at a time. Then you know which pinch or drop made the difference."
+ },
+ {
+  "key": "b1f64d725fd8a425",
+  "orig": "Ask the same question every time: what is this missing? The answer is usually salt, something sharp, fat or heat.",
+  "coach": "[low voice] Ask the same question every time: what is this missing? The answer is usually salt, something sharp, fat or heat."
+ },
+ {
+  "key": "4e30063232f3d64a",
+  "orig": "Can you name one thing the stock still needs?",
+  "coach": "[warmly] Can you name one thing the stock still needs?"
+ },
+ {
+  "key": "c06e30289abbd0d4",
+  "orig": "Is there one flavour that still feels missing?",
+  "coach": "[low voice] Is there one flavour that still feels missing?"
+ },
+ {
+  "key": "46bdb449b5e8c228",
+  "orig": "Taste the pot beside the plain spoonful in the cup.",
+  "coach": "[chuckles softly] Taste the pot beside the plain spoonful in the cup. See what you did there? Not bad at all."
+ },
+ {
+  "key": "df2f2a8b8be3bc34",
+  "orig": "Same stock, four small additions. This is what seasoning is: finding what the food was missing.",
+  "coach": "[warmly] Same stock, four small additions. This is what seasoning is: finding what the food was missing."
+ },
+ {
+  "key": "f11d641207ede7c6",
+  "orig": "Your tongue gets used to a flavour quickly. Comparing with the plain spoonful resets what you notice.",
+  "coach": "[low voice] Your tongue gets used to a flavour quickly. Comparing with the plain spoonful resets what you notice."
+ },
+ {
+  "key": "7dd0b7114d83103e",
+  "orig": "Take a sip of water between tastes if everything starts to blend together.",
+  "coach": "[warmly] Take a sip of water between tastes if everything starts to blend together."
+ },
+ {
+  "key": "f208ffdd6242f429",
+  "orig": "Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat.",
+  "coach": "[low voice] Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat. There. You earned that mug."
+ },
+ {
+  "key": "4bfb1d3d59592db1",
+  "orig": "Use this order in every dish. Salt early so it blends in, but save the lemon and the final taste for the end.",
+  "coach": "[low voice] Use this order in every dish. Salt early so it blends in, but save the lemon and the final taste for the end."
+ },
+ {
+  "key": "7035601a840c5ad3",
+  "orig": "Seasoning is a habit more than a recipe. Taste at the start, in the middle and just before you serve.",
+  "coach": "[warmly] Seasoning is a habit more than a recipe. Taste at the start, in the middle and just before you serve."
+ },
+ {
+  "key": "ade500203525d2e4",
+  "orig": "A dish that tastes good hot may need a little more salt when it cools. Remember that for leftovers.",
+  "coach": "[low voice] A dish that tastes good hot may need a little more salt when it cools. Remember that for leftovers."
+ },
+ {
+  "key": "4426730273f22aa1",
+  "orig": "You need 600 g vegetables, such as carrots, parsnips, potatoes or cauliflower, 2 tablespoons olive oil, half a teaspoon of salt, black pepper, half a lemon, to finish.",
+  "coach": "[warmly] You need 600 g vegetables, such as carrots, parsnips, potatoes or cauliflower, 2 tablespoons olive oil, half a teaspoon of salt, black pepper, half a lemon, to finish."
+ },
+ {
+  "key": "83d79cbdc9c18877",
+  "orig": "And a large, heavy baking tray.",
+  "coach": "[low voice] And a large, heavy baking tray."
+ },
+ {
+  "key": "ee3568ce1dff4e0d",
+  "orig": "Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and slide in the baking tray.",
+  "coach": "[warmly] Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and slide in the baking tray. Let it get nice and hot. We will be patient."
+ },
+ {
+  "key": "722eca83e6cbd7fb",
+  "orig": "A hot tray starts the browning the moment the vegetables land on it. A cold one lets them sit and steam.",
+  "coach": "[warmly] A hot tray starts the browning the moment the vegetables land on it. A cold one lets them sit and steam."
+ },
+ {
+  "key": "686f17f7e2147833",
+  "orig": "Most ovens take ten minutes or more to heat. An oven thermometer tells you if yours runs hot or cold.",
+  "coach": "[low voice] Most ovens take ten minutes or more to heat. An oven thermometer tells you if yours runs hot or cold."
+ },
+ {
+  "key": "288f8b8ee2b19f9e",
+  "orig": "Put the rack in the upper middle. Vegetables brown best away from the very bottom.",
+  "coach": "[warmly] Put the rack in the upper middle. Vegetables brown best away from the very bottom."
+ },
+ {
+  "key": "8bf370d20f9feb18",
+  "orig": "Is the oven up to temperature?",
+  "coach": "[low voice] Is the oven up to temperature?"
+ },
+ {
+  "key": "214784c83187d95b",
+  "orig": "Has the oven signalled that it is hot?",
+  "coach": "[warmly] Has the oven signalled that it is hot?"
+ },
+ {
+  "key": "5587e65891b950ef",
+  "orig": "Cut the vegetables into pieces of the same size, about three centimetres.",
+  "coach": "[low voice] Cut the vegetables into pieces of the same size, about three centimetres. Even pieces. I love a tidy cook."
+ },
+ {
+  "key": "fde9a14d70630d7c",
+  "orig": "Equal pieces cook evenly. Small ones burn while big ones are still hard.",
+  "coach": "[low voice] Equal pieces cook evenly. Small ones burn while big ones are still hard."
+ },
+ {
+  "key": "5cf99881999cd9ca",
+  "orig": "Cut hard vegetables like carrots a little smaller than soft ones like cauliflower. They need more time.",
+  "coach": "[warmly] Cut hard vegetables like carrots a little smaller than soft ones like cauliflower. They need more time."
+ },
+ {
+  "key": "3a450b3b888802c8",
+  "orig": "Cut a flat side on round pieces so they sit steady on the tray and brown on one face.",
+  "coach": "[low voice] Cut a flat side on round pieces so they sit steady on the tray and brown on one face."
+ },
+ {
+  "key": "1aee723379c596cb",
+  "orig": "Dry the vegetables well with a clean towel.",
+  "coach": "[chuckles softly] Dry the vegetables well with a clean towel. Every last drop. I'll wait, I'm patient."
+ },
+ {
+  "key": "c8fde55c61798ed8",
+  "orig": "Water turns to steam in the oven and stops browning. Dry vegetables roast, wet ones steam.",
+  "coach": "[warmly] Water turns to steam in the oven and stops browning. Dry vegetables roast, wet ones steam."
+ },
+ {
+  "key": "1e0af5414852bbae",
+  "orig": "Wash them first if you have not, then dry them, because moisture is the enemy of crisp edges.",
+  "coach": "[low voice] Wash them first if you have not, then dry them, because moisture is the enemy of crisp edges."
+ },
+ {
+  "key": "7f2684fe2f3c229c",
+  "orig": "Pat them dry, then leave them for a few minutes to air. Drier vegetables brown faster.",
+  "coach": "[warmly] Pat them dry, then leave them for a few minutes to air. Drier vegetables brown faster."
+ },
+ {
+  "key": "1372b8cce1d52656",
+  "orig": "Toss the vegetables in a bowl with the oil, salt and pepper until every piece shines.",
+  "coach": "[warmly] Toss the vegetables in a bowl with the oil, salt and pepper until every piece shines. Make every piece shine for me."
+ },
+ {
+  "key": "cc1191ea4048fe58",
+  "orig": "Oil carries heat to every surface and helps browning. Tossing in a bowl coats each piece evenly, which a drizzle on the tray does not.",
+  "coach": "[low voice] Oil carries heat to every surface and helps browning. Tossing in a bowl coats each piece evenly, which a drizzle on the tray does not."
+ },
+ {
+  "key": "e4aae11e84eeb62c",
+  "orig": "Use enough oil that the pieces glisten, but not so much that they swim.",
+  "coach": "[warmly] Use enough oil that the pieces glisten, but not so much that they swim."
+ },
+ {
+  "key": "146779b794b0e17f",
+  "orig": "Salt added before roasting seasons the vegetables right through, not only on the surface.",
+  "coach": "[low voice] Salt added before roasting seasons the vegetables right through, not only on the surface."
+ },
+ {
+  "key": "9eeec7c139120274",
+  "orig": "Carefully pull out the hot tray and tip the vegetables onto it in a single layer, with gaps between the pieces.",
+  "coach": "[seductive] Carefully pull out the hot tray and tip the vegetables onto it in a single layer, with gaps between the pieces. Careful with that tray. It is hot, and so are you."
+ },
+ {
+  "key": "4e8005a4c6276b2a",
+  "orig": "Crowded vegetables steam instead of browning. Space lets the hot air reach every side, so use two trays if needed.",
+  "coach": "[warmly] Crowded vegetables steam instead of browning. Space lets the hot air reach every side, so use two trays if needed."
+ },
+ {
+  "key": "f9026fc46ba00b67",
+  "orig": "They should sizzle the moment they land. That sound means the tray was hot enough.",
+  "coach": "[low voice] They should sizzle the moment they land. That sound means the tray was hot enough."
+ },
+ {
+  "key": "4ee785c32fa3936f",
+  "orig": "Use thick oven gloves and tip the vegetables away from you. The tray is very hot.",
+  "coach": "[warmly] Use thick oven gloves and tip the vegetables away from you. The tray is very hot."
+ },
+ {
+  "key": "d6b020f0f1d0cbca",
+  "orig": "Is every piece lying flat with a little space around it?",
+  "coach": "[low voice] Is every piece lying flat with a little space around it?"
+ },
+ {
+  "key": "15543bd0d79ba144",
+  "orig": "Is every piece in a single layer, not touching its neighbours?",
+  "coach": "[warmly] Is every piece in a single layer, not touching its neighbours?"
+ },
+ {
+  "key": "5e9b75ce98115beb",
+  "orig": "Roast the vegetables for twenty minutes without touching them.",
+  "coach": "[low voice] Roast the vegetables for twenty minutes without touching them. Hands off. Let the heat do the work."
+ },
+ {
+  "key": "0104fb479e12efd7",
+  "orig": "Leave them alone so the underside can brown. Each time you stir, you cool the pieces down and delay the colour.",
+  "coach": "[low voice] Leave them alone so the underside can brown. Each time you stir, you cool the pieces down and delay the colour."
+ },
+ {
+  "key": "f2e0a8fb96213968",
+  "orig": "The smell tells you a lot. When the kitchen smells sweet and toasty, the edges are browning.",
+  "coach": "[warmly] The smell tells you a lot. When the kitchen smells sweet and toasty, the edges are browning."
+ },
+ {
+  "key": "7ea7bb92c9d3f665",
+  "orig": "Resist opening the oven door. Every peek lets out heat.",
+  "coach": "[low voice] Resist opening the oven door. Every peek lets out heat."
+ },
+ {
+  "key": "873d92104171c8fb",
+  "orig": "Can you smell the vegetables starting to toast?",
+  "coach": "[warmly] Can you smell the vegetables starting to toast?"
+ },
+ {
+  "key": "0c2f3dc28e6550b1",
+  "orig": "Are the edges starting to turn golden?",
+  "coach": "[low voice] Are the edges starting to turn golden?"
+ },
+ {
+  "key": "71225de161a953e4",
+  "orig": "Turn the vegetables over with a spatula and roast for fifteen minutes more.",
+  "coach": "[warmly] Turn the vegetables over with a spatula and roast for fifteen minutes more. Flip them gently. Show them some care."
+ },
+ {
+  "key": "ea9817d2018ef2c0",
+  "orig": "Turning exposes the pale side to the hot tray. Scrape up any stuck bits, because they hold flavour.",
+  "coach": "[warmly] Turning exposes the pale side to the hot tray. Scrape up any stuck bits, because they hold flavour."
+ },
+ {
+  "key": "ff372e52b24db16f",
+  "orig": "Use a thin metal spatula to get under the pieces. The crust sticks to the tray, and you want it on the vegetables.",
+  "coach": "[low voice] Use a thin metal spatula to get under the pieces. The crust sticks to the tray, and you want it on the vegetables."
+ },
+ {
+  "key": "c85e2dcf95eafcc3",
+  "orig": "Move the paler pieces to the hotter parts of the tray. Ovens heat unevenly.",
+  "coach": "[warmly] Move the paler pieces to the hotter parts of the tray. Ovens heat unevenly."
+ },
+ {
+  "key": "94a88541a1f62498",
+  "orig": "Are the undersides browned?",
+  "coach": "[low voice] Are the undersides browned?"
+ },
+ {
+  "key": "723da41d2c612cae",
+  "orig": "Do the pieces lift easily from the tray?",
+  "coach": "[warmly] Do the pieces lift easily from the tray?"
+ },
+ {
+  "key": "e28a9ed6e656f26a",
+  "orig": "Test a piece with a fork. It should slide in easily, with browned edges.",
+  "coach": "[chuckles softly] Test a piece with a fork. It should slide in easily, with browned edges. Taste one. I won't tell."
+ },
+ {
+  "key": "bfb23c5e752199ef",
+  "orig": "Browned edges give flavour and a tender middle gives texture. If the centres are still firm, give them five more minutes.",
+  "coach": "[low voice] Browned edges give flavour and a tender middle gives texture. If the centres are still firm, give them five more minutes."
+ },
+ {
+  "key": "32bcd100f5a3b496",
+  "orig": "Taste one. A well-roasted vegetable is sweet, with crisp edges and a soft centre.",
+  "coach": "[warmly] Taste one. A well-roasted vegetable is sweet, with crisp edges and a soft centre."
+ },
+ {
+  "key": "3b6101150ea9f18a",
+  "orig": "If the outsides are dark but the centre is firm, lower the oven a little and roast on.",
+  "coach": "[low voice] If the outsides are dark but the centre is firm, lower the oven a little and roast on."
+ },
+ {
+  "key": "7e5161d2abb39ddd",
+  "orig": "Does a fork slide into the thickest piece easily?",
+  "coach": "[warmly] Does a fork slide into the thickest piece easily?"
+ },
+ {
+  "key": "d9efe99c957f0faf",
+  "orig": "Is the centre tender, with crisp edges?",
+  "coach": "[low voice] Is the centre tender, with crisp edges?"
+ },
+ {
+  "key": "d143153680e6b882",
+  "orig": "Take the tray out of the oven and season with a pinch of salt and a squeeze of lemon.",
+  "coach": "[seductive] Take the tray out of the oven and season with a pinch of salt and a squeeze of lemon. A squeeze of lemon. Sharp and sweet, just right."
+ },
+ {
+  "key": "7534c6933cb95af8",
+  "orig": "Salt and acid at the end wake up the flavour. The lemon cuts through the sweetness of the browned edges.",
+  "coach": "[warmly] Salt and acid at the end wake up the flavour. The lemon cuts through the sweetness of the browned edges."
+ },
+ {
+  "key": "b76e022aaeb22764",
+  "orig": "Taste a piece before you add more salt. The vegetables may already be seasoned enough.",
+  "coach": "[low voice] Taste a piece before you add more salt. The vegetables may already be seasoned enough."
+ },
+ {
+  "key": "1385d6063455439d",
+  "orig": "A drizzle of good olive oil or a little vinegar works in place of the lemon.",
+  "coach": "[warmly] A drizzle of good olive oil or a little vinegar works in place of the lemon."
+ },
+ {
+  "key": "1ce4c8d46b3cda0d",
+  "orig": "Serve the vegetables straight from the tray while the edges are still crisp.",
+  "coach": "[warmly] Serve the vegetables straight from the tray while the edges are still crisp. Golden and crisp. Come and get it."
+ },
+ {
+  "key": "c8b08375dca4a840",
+  "orig": "Crisp edges soften as the steam gathers. Serve the tray hot.",
+  "coach": "[low voice] Crisp edges soften as the steam gathers. Serve the tray hot."
+ },
+ {
+  "key": "50048194e4e7be21",
+  "orig": "Leftovers keep three days in the fridge. Re-crisp them in a hot pan or the oven, not the microwave.",
+  "coach": "[warmly] Leftovers keep three days in the fridge. Re-crisp them in a hot pan or the oven, not the microwave."
+ },
+ {
+  "key": "1e46943052ebd257",
+  "orig": "Roasted vegetables are good with grains, in salads, or blended into soup.",
+  "coach": "[low voice] Roasted vegetables are good with grains, in salads, or blended into soup."
+ },
+ {
+  "key": "3a52d6966a7b3390",
+  "orig": "You need 3 large onions, about 700 g, 1 tablespoon butter, 1 tablespoon olive oil, a big pinch of salt, a splash of water.",
+  "coach": "[warmly] You need 3 large onions, about 700 g, 1 tablespoon butter, 1 tablespoon olive oil, a big pinch of salt, a splash of water."
+ },
+ {
+  "key": "2024d9649ad39dc9",
+  "orig": "And a few drops of vinegar or lemon juice, if you like.",
+  "coach": "[low voice] And a few drops of vinegar or lemon juice, if you like."
+ },
+ {
+  "key": "c7c6143d68ddf84d",
+  "orig": "Cut the onions in half from tip to root and peel them.",
+  "coach": "[warmly] Cut the onions in half from tip to root and peel them. Tears are allowed. I will not tell anyone."
+ },
+ {
+  "key": "31ce39469f7438b1",
+  "orig": "Halving from tip to root leaves a flat side to rest on the board, so the onion stays steady while you slice.",
+  "coach": "[warmly] Halving from tip to root leaves a flat side to rest on the board, so the onion stays steady while you slice."
+ },
+ {
+  "key": "7b4cb48a82364601",
+  "orig": "Leave the root on while you peel, so the halves hold together.",
+  "coach": "[low voice] Leave the root on while you peel, so the halves hold together."
+ },
+ {
+  "key": "d9dc78af4d7e48f3",
+  "orig": "A sharp knife is kinder to your eyes. A blunt one crushes the cells and releases more sting.",
+  "coach": "[warmly] A sharp knife is kinder to your eyes. A blunt one crushes the cells and releases more sting."
+ },
+ {
+  "key": "4e8ab124646401e0",
+  "orig": "Slice each half into thin half moons, about the thickness of a coin.",
+  "coach": "[low voice] Slice each half into thin half moons, about the thickness of a coin. A big pile now. It will shrink, just trust me."
+ },
+ {
+  "key": "b18bea5deb7f56d2",
+  "orig": "Even slices cook at the same pace. Thin ones melt down, and thick ones stay chewy.",
+  "coach": "[low voice] Even slices cook at the same pace. Thin ones melt down, and thick ones stay chewy."
+ },
+ {
+  "key": "45172893a4c25182",
+  "orig": "Aim for slices about three millimetres thick. Do not worry if a few are uneven.",
+  "coach": "[warmly] Aim for slices about three millimetres thick. Do not worry if a few are uneven."
+ },
+ {
+  "key": "5796f279a10bdad0",
+  "orig": "A big pile of onions shrinks to about a quarter of its size, so slice more than seems sensible.",
+  "coach": "[low voice] A big pile of onions shrinks to about a quarter of its size, so slice more than seems sensible."
+ },
+ {
+  "key": "5a82be88b57d77e9",
+  "orig": "Melt the butter with the oil in a wide, heavy pan over medium-low heat.",
+  "coach": "[warmly] Melt the butter with the oil in a wide, heavy pan over medium-low heat. Low and slow. This one is not for rushing."
+ },
+ {
+  "key": "dcfd223c49132a3e",
+  "orig": "Butter gives flavour and oil stops it from burning. A wide, heavy pan gives the onions room and an even heat.",
+  "coach": "[warmly] Butter gives flavour and oil stops it from burning. A wide, heavy pan gives the onions room and an even heat."
+ },
+ {
+  "key": "742ac3fff0733b2a",
+  "orig": "A pan wider than the onions lets steam escape. Crowded onions steam instead of browning.",
+  "coach": "[low voice] A pan wider than the onions lets steam escape. Crowded onions steam instead of browning."
+ },
+ {
+  "key": "2f5d66a93938b664",
+  "orig": "Medium-low is the key. High heat browns the edges and leaves the middles raw.",
+  "coach": "[warmly] Medium-low is the key. High heat browns the edges and leaves the middles raw."
+ },
+ {
+  "key": "29dfe024fc4ca9a7",
+  "orig": "Is the butter melted and foaming softly?",
+  "coach": "[low voice] Is the butter melted and foaming softly?"
+ },
+ {
+  "key": "15b4ae049534102e",
+  "orig": "Is the fat warm and shimmering gently?",
+  "coach": "[warmly] Is the fat warm and shimmering gently?"
+ },
+ {
+  "key": "12ee343fa16cca0a",
+  "orig": "Add the onions and a big pinch of salt, and stir until every slice glistens.",
+  "coach": "[chuckles softly] Add the onions and a big pinch of salt, and stir until every slice glistens. Look at that pile. Dive in."
+ },
+ {
+  "key": "b0d7ce7b5ef0190d",
+  "orig": "Salt pulls the water out of the onions, which helps them soften and keeps them from catching.",
+  "coach": "[low voice] Salt pulls the water out of the onions, which helps them soften and keeps them from catching."
+ },
+ {
+  "key": "09ec23aa23796ba6",
+  "orig": "Do not skip the salt. It draws out moisture and speeds up the first stage.",
+  "coach": "[warmly] Do not skip the salt. It draws out moisture and speeds up the first stage."
+ },
+ {
+  "key": "a275b7f9b21477e5",
+  "orig": "The pan will look overfull at first. The onions cook down quickly.",
+  "coach": "[low voice] The pan will look overfull at first. The onions cook down quickly."
+ },
+ {
+  "key": "aff335f14f069407",
+  "orig": "Cook the onions for ten minutes, stirring every couple of minutes, until they are soft and see-through.",
+  "coach": "[low voice] Cook the onions for ten minutes, stirring every couple of minutes, until they are soft and see-through. Stir. Breathe. Enjoy the smell."
+ },
+ {
+  "key": "6a0efe14a8e885c9",
+  "orig": "At this stage you are softening them, not browning them. Pale and floppy is exactly right.",
+  "coach": "[warmly] At this stage you are softening them, not browning them. Pale and floppy is exactly right."
+ },
+ {
+  "key": "d6705473c800c899",
+  "orig": "Stir from the bottom and scrape the sides. That keeps the heat even.",
+  "coach": "[low voice] Stir from the bottom and scrape the sides. That keeps the heat even."
+ },
+ {
+  "key": "795911c516f61755",
+  "orig": "If the onions start to brown early, lower the heat and add a spoonful of water.",
+  "coach": "[warmly] If the onions start to brown early, lower the heat and add a spoonful of water."
+ },
+ {
+  "key": "80ff5ea93c6cc96c",
+  "orig": "Are the onions soft and see-through, with no real colour?",
+  "coach": "[low voice] Are the onions soft and see-through, with no real colour?"
+ },
+ {
+  "key": "dbc0e413071ce201",
+  "orig": "Do the slices bend easily and look glassy?",
+  "coach": "[warmly] Do the slices bend easily and look glassy?"
+ },
+ {
+  "key": "e7e68ef88a061c15",
+  "orig": "Cook the onions on low for fifteen more minutes, stirring now and then, until they turn golden.",
+  "coach": "[seductive] Cook the onions on low for fifteen more minutes, stirring now and then, until they turn golden. See that golden glow? You did that."
+ },
+ {
+  "key": "98dd52108e6949fe",
+  "orig": "Now the natural sugars start to brown. Stir more often, because sugars catch quickly.",
+  "coach": "[low voice] Now the natural sugars start to brown. Stir more often, because sugars catch quickly."
+ },
+ {
+  "key": "f3056d2caedb7dc9",
+  "orig": "The bottom of the pan will start to brown. That is good, so scrape it but do not let it burn.",
+  "coach": "[warmly] The bottom of the pan will start to brown. That is good, so scrape it but do not let it burn."
+ },
+ {
+  "key": "a2a534d8789dc64d",
+  "orig": "Turn the heat lower if you see dark flecks. Slow cooking gives sweetness, fast cooking gives bitterness.",
+  "coach": "[low voice] Turn the heat lower if you see dark flecks. Slow cooking gives sweetness, fast cooking gives bitterness."
+ },
+ {
+  "key": "7538501d045c9264",
+  "orig": "Are the onions turning a pale golden colour?",
+  "coach": "[warmly] Are the onions turning a pale golden colour?"
+ },
+ {
+  "key": "a26e25d7811edfd9",
+  "orig": "Are the slices golden at the edges, not yet brown?",
+  "coach": "[low voice] Are the slices golden at the edges, not yet brown?"
+ },
+ {
+  "key": "0516d0987e71bcc8",
+  "orig": "Add a splash of water and scrape the browned bits from the bottom of the pan.",
+  "coach": "[warmly] Add a splash of water and scrape the browned bits from the bottom of the pan. That is where all the flavour hides."
+ },
+ {
+  "key": "644fb2a9fb855483",
+  "orig": "This is the same trick as a pan sauce. The brown film is concentrated flavour, and water lifts it back into the onions.",
+  "coach": "[warmly] This is the same trick as a pan sauce. The brown film is concentrated flavour, and water lifts it back into the onions."
+ },
+ {
+  "key": "a97269b6044ecf10",
+  "orig": "Use two tablespoons of water at a time. More than that would stew the onions.",
+  "coach": "[low voice] Use two tablespoons of water at a time. More than that would stew the onions."
+ },
+ {
+  "key": "fa20411fc8662232",
+  "orig": "Keep scraping as the water bubbles. The pan should clean itself as you go.",
+  "coach": "[warmly] Keep scraping as the water bubbles. The pan should clean itself as you go."
+ },
+ {
+  "key": "701a1399dd650668",
+  "orig": "Cook the onions for fifteen minutes more, adding a splash of water whenever the pan goes dry, until deep brown and jammy.",
+  "coach": "[seductive] Cook the onions for fifteen minutes more, adding a splash of water whenever the pan goes dry, until deep brown and jammy. Slow and sweet. Good things come to those who wait."
+ },
+ {
+  "key": "39e1aee60928d437",
+  "orig": "Patience is the whole technique. Sugars deepen slowly into brown and sweet, and rushing them gives bitter and burnt.",
+  "coach": "[low voice] Patience is the whole technique. Sugars deepen slowly into brown and sweet, and rushing them gives bitter and burnt."
+ },
+ {
+  "key": "484649e52cd4639a",
+  "orig": "Keep the heat low and stir every few minutes. A little attention in these last minutes pays off.",
+  "coach": "[warmly] Keep the heat low and stir every few minutes. A little attention in these last minutes pays off."
+ },
+ {
+  "key": "88a4da128b5774b1",
+  "orig": "The onions will shrink to a small, glossy heap. That is a sign they are close.",
+  "coach": "[low voice] The onions will shrink to a small, glossy heap. That is a sign they are close."
+ },
+ {
+  "key": "688da774ac8d0823",
+  "orig": "Are they deep brown, soft and sticky like jam?",
+  "coach": "[warmly] Are they deep brown, soft and sticky like jam?"
+ },
+ {
+  "key": "ed82cf26a3816f45",
+  "orig": "Do they look dark, glossy and sticky?",
+  "coach": "[low voice] Do they look dark, glossy and sticky?"
+ },
+ {
+  "key": "b339c15de26f41fa",
+  "orig": "Taste a spoonful. Add a pinch of salt if it needs it, and a few drops of vinegar or lemon juice to sharpen.",
+  "coach": "[low voice] Go on. Taste what an hour of patience gets you. Taste a spoonful. Add a pinch of salt if it needs it, and a few drops of vinegar or lemon juice to sharpen."
+ },
+ {
+  "key": "088f30252cf82572",
+  "orig": "Caramelised onions are very sweet. A little salt and a touch of acid balance them.",
+  "coach": "[warmly] Caramelised onions are very sweet. A little salt and a touch of acid balance them."
+ },
+ {
+  "key": "e40afe10a6251b9e",
+  "orig": "If they taste bitter, some pieces caught. Pick out the dark ones and carry on.",
+  "coach": "[low voice] If they taste bitter, some pieces caught. Pick out the dark ones and carry on."
+ },
+ {
+  "key": "a9903b6988616f50",
+  "orig": "A few drops of vinegar make the sweetness taste cleaner.",
+  "coach": "[warmly] A few drops of vinegar make the sweetness taste cleaner."
+ },
+ {
+  "key": "97e54258064dd4c7",
+  "orig": "Does it taste sweet and savoury, not bitter?",
+  "coach": "[low voice] Does it taste sweet and savoury, not bitter?"
+ },
+ {
+  "key": "b0b241e85d7e3340",
+  "orig": "Does the taste stay sweet, without a bitter edge?",
+  "coach": "[warmly] Does the taste stay sweet, without a bitter edge?"
+ },
+ {
+  "key": "b78152dc895f9419",
+  "orig": "Spoon the onions onto a plate and let them cool, then put them in a clean container.",
+  "coach": "[warmly] Spoon the onions onto a plate and let them cool, then put them in a clean container. Worth every minute. Save some for me."
+ },
+ {
+  "key": "1e62acbb94381030",
+  "orig": "Spread on a plate they cool quickly, which is safer than a hot pot sitting for hours.",
+  "coach": "[low voice] Spread on a plate they cool quickly, which is safer than a hot pot sitting for hours."
+ },
+ {
+  "key": "b4b62fc3d0b5ca97",
+  "orig": "They keep in the fridge for about five days, or in the freezer for three months.",
+  "coach": "[warmly] They keep in the fridge for about five days, or in the freezer for three months."
+ },
+ {
+  "key": "dac4d7eb0c396679",
+  "orig": "Freeze them in spoonfuls on a tray, then bag them. Drop one into a pan sauce or on toast.",
+  "coach": "[low voice] Freeze them in spoonfuls on a tray, then bag them. Drop one into a pan sauce or on toast."
+ },
+ {
+  "key": "c29685d5e1edfc6d",
+  "orig": "You need 400 g tin of whole peeled tomatoes, 3 tablespoons olive oil, 3 cloves garlic, a pinch of chilli flakes, if you like, salt.",
+  "coach": "[warmly] You need 400 g tin of whole peeled tomatoes, 3 tablespoons olive oil, 3 cloves garlic, a pinch of chilli flakes, if you like, salt."
+ },
+ {
+  "key": "f0107a5e928db042",
+  "orig": "And a pinch of sugar, if needed, a few basil leaves, if you have them.",
+  "coach": "[low voice] And a pinch of sugar, if needed, a few basil leaves, if you have them."
+ },
+ {
+  "key": "85454a57452fb45c",
+  "orig": "Thin slices cook gently and turn sweet. Chopped garlic burns much faster in hot oil.",
+  "coach": "[warmly] Thin slices cook gently and turn sweet. Chopped garlic burns much faster in hot oil."
+ },
+ {
+  "key": "b6434dd4fa7b7284",
+  "orig": "Press each clove under the flat of a knife. The skin slips off in one go.",
+  "coach": "[low voice] Press each clove under the flat of a knife. The skin slips off in one go."
+ },
+ {
+  "key": "c0880c137a112ddf",
+  "orig": "Slices give you soft pieces of flavour, while crushed garlic gives a stronger one. Both work.",
+  "coach": "[warmly] Slices give you soft pieces of flavour, while crushed garlic gives a stronger one. Both work."
+ },
+ {
+  "key": "1a96c9a122f9530e",
+  "orig": "Tip the tomatoes into a bowl and crush each one with your hand.",
+  "coach": "[chuckles softly] Tip the tomatoes into a bowl and crush each one with your hand. Go on, get your hands in there."
+ },
+ {
+  "key": "143817088eb3efdc",
+  "orig": "Crushing by hand gives a sauce with texture. Squeeze gently so the juice stays in the bowl.",
+  "coach": "[low voice] Crushing by hand gives a sauce with texture. Squeeze gently so the juice stays in the bowl."
+ },
+ {
+  "key": "8e910359208bd9e1",
+  "orig": "Pull out any hard cores and throw them away. They stay tough however long you cook them.",
+  "coach": "[warmly] Pull out any hard cores and throw them away. They stay tough however long you cook them."
+ },
+ {
+  "key": "ba6e346ed606916c",
+  "orig": "Tinned tomatoes are picked ripe and canned quickly, so in winter they are often better than pale fresh ones.",
+  "coach": "[low voice] Tinned tomatoes are picked ripe and canned quickly, so in winter they are often better than pale fresh ones."
+ },
+ {
+  "key": "e37a60832eb1ad0e",
+  "orig": "A wide pan lets the sauce reduce faster. Keep the heat gentle so the garlic does not burn.",
+  "coach": "[warmly] A wide pan lets the sauce reduce faster. Keep the heat gentle so the garlic does not burn."
+ },
+ {
+  "key": "e52370ab887a013e",
+  "orig": "Olive oil should look shimmery and ripple a little. It should not smoke.",
+  "coach": "[low voice] Olive oil should look shimmery and ripple a little. It should not smoke."
+ },
+ {
+  "key": "abc111fc2bbbd6d2",
+  "orig": "A wide pan has more surface, so the water in the tomatoes steams off faster.",
+  "coach": "[warmly] A wide pan has more surface, so the water in the tomatoes steams off faster."
+ },
+ {
+  "key": "86ff606ea46d8b18",
+  "orig": "Is the oil warm, with the first ripples showing?",
+  "coach": "[low voice] Is the oil warm, with the first ripples showing?"
+ },
+ {
+  "key": "7b3e17f512f0abcd",
+  "orig": "Does a garlic slice bubble gently when you test it?",
+  "coach": "[warmly] Does a garlic slice bubble gently when you test it?"
+ },
+ {
+  "key": "cc4fa636e778aa71",
+  "orig": "Add the garlic and chilli and cook for thirty to sixty seconds, until fragrant but still pale.",
+  "coach": "[seductive] Add the garlic and chilli and cook for thirty to sixty seconds, until fragrant but still pale. Breathe that in. Mm."
+ },
+ {
+  "key": "1e5f29f55e26eb6d",
+  "orig": "Garlic turns bitter once it browns, so pull the pan off the heat early if it colours.",
+  "coach": "[low voice] Garlic turns bitter once it browns, so pull the pan off the heat early if it colours."
+ },
+ {
+  "key": "2b1a1077a10abaac",
+  "orig": "Garlic cooks quickly. Stay by the pan and take it off the heat if it starts to colour.",
+  "coach": "[warmly] Garlic cooks quickly. Stay by the pan and take it off the heat if it starts to colour."
+ },
+ {
+  "key": "12a3db0b73ad1940",
+  "orig": "Chilli flakes bloom in the warm oil and flavour the whole sauce, so a pinch goes a long way.",
+  "coach": "[low voice] Chilli flakes bloom in the warm oil and flavour the whole sauce, so a pinch goes a long way."
+ },
+ {
+  "key": "ccd83567f82f50b1",
+  "orig": "Does it smell sweet, with the slices still pale?",
+  "coach": "[warmly] Does it smell sweet, with the slices still pale?"
+ },
+ {
+  "key": "c44482d93911ebd8",
+  "orig": "Is the garlic soft and fragrant, but not brown?",
+  "coach": "[low voice] Is the garlic soft and fragrant, but not brown?"
+ },
+ {
+  "key": "42321bb5d003f6d1",
+  "orig": "Pour in the crushed tomatoes and a pinch of salt, and stir.",
+  "coach": "[warmly] Pour in the crushed tomatoes and a pinch of salt, and stir. Careful. Mind that spitting."
+ },
+ {
+  "key": "89ff9a3b3381c81a",
+  "orig": "Pour carefully, because wet tomatoes spit when they hit hot oil. Salt now helps draw out the flavour as it cooks.",
+  "coach": "[warmly] Pour carefully, because wet tomatoes spit when they hit hot oil. Salt now helps draw out the flavour as it cooks."
+ },
+ {
+  "key": "a3efe8add6ab5026",
+  "orig": "Rinse the bowl with a splash of water and add that too. It holds flavour.",
+  "coach": "[low voice] Rinse the bowl with a splash of water and add that too. It holds flavour."
+ },
+ {
+  "key": "4aa71f7bd1dd9d17",
+  "orig": "Stand back a little as the tomatoes go in. The oil may spit.",
+  "coach": "[warmly] Stand back a little as the tomatoes go in. The oil may spit."
+ },
+ {
+  "key": "552fcb2627f4b835",
+  "orig": "Bring the sauce to a gentle simmer, then turn the heat down low.",
+  "coach": "[low voice] Bring the sauce to a gentle simmer, then turn the heat down low. Nice and slow now."
+ },
+ {
+  "key": "fe2c89a389927c10",
+  "orig": "A gentle simmer thickens the sauce without browning it or scorching the bottom.",
+  "coach": "[low voice] A gentle simmer thickens the sauce without browning it or scorching the bottom."
+ },
+ {
+  "key": "93f1c3166bbd6572",
+  "orig": "Look for slow, lazy bubbles that break the surface now and then.",
+  "coach": "[warmly] Look for slow, lazy bubbles that break the surface now and then."
+ },
+ {
+  "key": "72d55fdd01ec84ae",
+  "orig": "If it spits at the walls of the pan, turn the heat down a touch more.",
+  "coach": "[low voice] If it spits at the walls of the pan, turn the heat down a touch more."
+ },
+ {
+  "key": "dbaefe0662cb488c",
+  "orig": "Simmer the sauce for twenty minutes, stirring now and then, until it is thick and a little oil shows at the edges.",
+  "coach": "[seductive] Simmer the sauce for twenty minutes, stirring now and then, until it is thick and a little oil shows at the edges. Twenty minutes of simmering. Perfect time for a little music."
+ },
+ {
+  "key": "0ffaec15a574862a",
+  "orig": "Cooking drives off water and concentrates the flavour. Oil gathering at the edges tells you the sauce is ready.",
+  "coach": "[warmly] Cooking drives off water and concentrates the flavour. Oil gathering at the edges tells you the sauce is ready."
+ },
+ {
+  "key": "26c94af6df7c934c",
+  "orig": "Stir from the bottom each time, because the sauce catches there first.",
+  "coach": "[low voice] Stir from the bottom each time, because the sauce catches there first."
+ },
+ {
+  "key": "7f68a3f7e95a566a",
+  "orig": "Partly cover the pan if it spits, but leave a gap so steam can escape.",
+  "coach": "[warmly] Partly cover the pan if it spits, but leave a gap so steam can escape."
+ },
+ {
+  "key": "1fe63bbaa7cd28b8",
+  "orig": "Is the sauce thicker, with oil gathering at the edges?",
+  "coach": "[low voice] Is the sauce thicker, with oil gathering at the edges?"
+ },
+ {
+  "key": "01ddc6cec9c56087",
+  "orig": "Has the sauce darkened from bright red to a deeper red?",
+  "coach": "[warmly] Has the sauce darkened from bright red to a deeper red?"
+ },
+ {
+  "key": "cadd8e8541bbe044",
+  "orig": "Taste the sauce. If it tastes sharp, stir in a pinch of sugar.",
+  "coach": "[chuckles softly] Taste the sauce. If it tastes sharp, stir in a pinch of sugar. Taste first. Then I will tell you what I think."
+ },
+ {
+  "key": "1fac957aefe9a3a9",
+  "orig": "Tinned tomatoes vary in acidity. A tiny pinch of sugar rounds a sharp sauce, but it should not taste sweet.",
+  "coach": "[low voice] Tinned tomatoes vary in acidity. A tiny pinch of sugar rounds a sharp sauce, but it should not taste sweet."
+ },
+ {
+  "key": "44c0725f3e9153c9",
+  "orig": "Add the sugar a pinch at a time and taste in between. A little goes a long way.",
+  "coach": "[warmly] Add the sugar a pinch at a time and taste in between. A little goes a long way."
+ },
+ {
+  "key": "b0a8232556d89af6",
+  "orig": "A knob of butter stirred in is another way to soften a sharp sauce.",
+  "coach": "[low voice] A knob of butter stirred in is another way to soften a sharp sauce."
+ },
+ {
+  "key": "4063abe9cc3a0d01",
+  "orig": "Does it taste sweet and tomatoey, not sharp?",
+  "coach": "[warmly] Does it taste sweet and tomatoey, not sharp?"
+ },
+ {
+  "key": "33f87303b9c92f8b",
+  "orig": "Has the sharp edge softened?",
+  "coach": "[low voice] Has the sharp edge softened?"
+ },
+ {
+  "key": "c542737b1b5217fd",
+  "orig": "Add salt a pinch at a time until the sauce tastes bright and full.",
+  "coach": "[warmly] Add salt a pinch at a time until the sauce tastes bright and full. A pinch at a time. You know the rhythm."
+ },
+ {
+  "key": "fea8ceb3efc8b26a",
+  "orig": "Tomatoes need more salt than you expect. Add it until the flavour jumps forward, then stop.",
+  "coach": "[warmly] Tomatoes need more salt than you expect. Add it until the flavour jumps forward, then stop."
+ },
+ {
+  "key": "67999808215a6a70",
+  "orig": "Taste with a piece of bread if you have one. It shows how the sauce will taste on a plate.",
+  "coach": "[low voice] Taste with a piece of bread if you have one. It shows how the sauce will taste on a plate."
+ },
+ {
+  "key": "cb90cd5891c5b00c",
+  "orig": "If the sauce will meet pasta or cheese later, go easy now, because they bring salt too.",
+  "coach": "[warmly] If the sauce will meet pasta or cheese later, go easy now, because they bring salt too."
+ },
+ {
+  "key": "f71aa497b561c8fb",
+  "orig": "Tear in the basil and take the pan off the heat.",
+  "coach": "[low voice] Tear in the basil and take the pan off the heat. Smell that. Fresh and green."
+ },
+ {
+  "key": "51dd1a3753296e8b",
+  "orig": "Basil is delicate. Added at the end it keeps its scent, but cooked for long it turns dark and dull.",
+  "coach": "[low voice] Basil is delicate. Added at the end it keeps its scent, but cooked for long it turns dark and dull."
+ },
+ {
+  "key": "43cbe3f7663ca3aa",
+  "orig": "Tear the leaves by hand. A knife can bruise them and turn them black.",
+  "coach": "[warmly] Tear the leaves by hand. A knife can bruise them and turn them black."
+ },
+ {
+  "key": "bdbcfc5588ed419e",
+  "orig": "If you have no basil, stir in a spoonful of olive oil to finish.",
+  "coach": "[low voice] If you have no basil, stir in a spoonful of olive oil to finish."
+ },
+ {
+  "key": "42d995067fb88719",
+  "orig": "Spoon the sauce into a clean jar, and keep it in the fridge once it has cooled.",
+  "coach": "[warmly] Spoon the sauce into a clean jar, and keep it in the fridge once it has cooled. A jar of something good, waiting for you."
+ },
+ {
+  "key": "f0a6cd7bd5a1cd35",
+  "orig": "Cool it within two hours before it goes in the fridge. It keeps for about four days, or freeze it for three months.",
+  "coach": "[warmly] Cool it within two hours before it goes in the fridge. It keeps for about four days, or freeze it for three months."
+ },
+ {
+  "key": "1c7ba96500f42a74",
+  "orig": "Freeze it in small portions, so you can thaw just what you need.",
+  "coach": "[low voice] Freeze it in small portions, so you can thaw just what you need."
+ },
+ {
+  "key": "18f68a8af1378b66",
+  "orig": "Make a double batch. This sauce is the base for pasta, pizza, eggs and braises.",
+  "coach": "[warmly] Make a double batch. This sauce is the base for pasta, pizza, eggs and braises."
+ },
+ {
+  "key": "9dfee10d2d584717",
+  "orig": "You need 30 g butter, 30 g plain flour, 300 ml milk, a pinch of salt, a pinch of nutmeg or black pepper.",
+  "coach": "[low voice] You need 30 g butter, 30 g plain flour, 300 ml milk, a pinch of salt, a pinch of nutmeg or black pepper."
+ },
+ {
+  "key": "4eecae376ee8875c",
+  "orig": "Warm the milk in a small pot until it steams, but do not let it boil.",
+  "coach": "[warmly] Warm the milk in a small pot until it steams, but do not let it boil. Warm, never boiling. We are going for gentle."
+ },
+ {
+  "key": "33a910b8706de6ed",
+  "orig": "Warm milk blends into the roux smoothly. Cold milk can make the sauce seize into lumps.",
+  "coach": "[warmly] Warm milk blends into the roux smoothly. Cold milk can make the sauce seize into lumps."
+ },
+ {
+  "key": "d8dfc5fc689be5ee",
+  "orig": "Use a small pot so the milk heats fast and stays close to hand.",
+  "coach": "[low voice] Use a small pot so the milk heats fast and stays close to hand."
+ },
+ {
+  "key": "c255a118aa88a652",
+  "orig": "Whole milk gives the creamiest sauce. Lower-fat milk works but tastes a little thinner.",
+  "coach": "[warmly] Whole milk gives the creamiest sauce. Lower-fat milk works but tastes a little thinner."
+ },
+ {
+  "key": "690d68b09457bef9",
+  "orig": "Is the milk steaming, with tiny bubbles at the edge?",
+  "coach": "[low voice] Is the milk steaming, with tiny bubbles at the edge?"
+ },
+ {
+  "key": "13c580256cfe1100",
+  "orig": "Is the milk steaming, but not bubbling hard?",
+  "coach": "[warmly] Is the milk steaming, but not bubbling hard?"
+ },
+ {
+  "key": "dd6899c25cc2217d",
+  "orig": "Melt the butter in a medium pot over medium-low heat.",
+  "coach": "[low voice] Melt the butter in a medium pot over medium-low heat. Watch it melt. Isn't that lovely?"
+ },
+ {
+  "key": "d12e24b013ec9f5f",
+  "orig": "Low heat melts butter without browning it, and a wide base makes whisking easier.",
+  "coach": "[low voice] Low heat melts butter without browning it, and a wide base makes whisking easier."
+ },
+ {
+  "key": "847d49b2cb68fc72",
+  "orig": "Butter should melt slowly and stay pale. Brown butter would give a nuttier, darker sauce.",
+  "coach": "[warmly] Butter should melt slowly and stay pale. Brown butter would give a nuttier, darker sauce."
+ },
+ {
+  "key": "d915ad44dc24d69c",
+  "orig": "Medium-low gives you time. A roux can scorch quickly if the pot gets too hot.",
+  "coach": "[low voice] Medium-low gives you time. A roux can scorch quickly if the pot gets too hot."
+ },
+ {
+  "key": "6d2388644b7ce2f3",
+  "orig": "Has the butter melted without browning?",
+  "coach": "[warmly] Has the butter melted without browning?"
+ },
+ {
+  "key": "2980be8f8c5ee0d2",
+  "orig": "Is the butter completely melted and still pale?",
+  "coach": "[low voice] Is the butter completely melted and still pale?"
+ },
+ {
+  "key": "3400ecd4d12d3a9b",
+  "orig": "Add the flour all at once and whisk to a smooth, thick paste.",
+  "coach": "[chuckles softly] Add the flour all at once and whisk to a smooth, thick paste. All at once. Do not be shy."
+ },
+ {
+  "key": "96a9fa9bd7083f8f",
+  "orig": "Butter and flour cooked together is a roux. The fat coats the flour, so it can thicken the milk without clumping.",
+  "coach": "[warmly] Butter and flour cooked together is a roux. The fat coats the flour, so it can thicken the milk without clumping."
+ },
+ {
+  "key": "96932a0a3d7597c9",
+  "orig": "Whisk right into the corners of the pot. Dry flour hiding there turns into lumps later.",
+  "coach": "[low voice] Whisk right into the corners of the pot. Dry flour hiding there turns into lumps later."
+ },
+ {
+  "key": "cec445bf25c685fc",
+  "orig": "Equal butter and flour by weight is the classic roux, and it is easy to remember.",
+  "coach": "[warmly] Equal butter and flour by weight is the classic roux, and it is easy to remember."
+ },
+ {
+  "key": "e18cc63f64e98cf5",
+  "orig": "Cook the roux for one minute, whisking, until it bubbles gently and smells like warm biscuits.",
+  "coach": "[seductive] Cook the roux for one minute, whisking, until it bubbles gently and smells like warm biscuits. Mm, that smell. Keep whisking for me."
+ },
+ {
+  "key": "81f040dceff9a1ed",
+  "orig": "This cooks off the raw flour taste. For a white sauce, stop before it takes any colour.",
+  "coach": "[low voice] This cooks off the raw flour taste. For a white sauce, stop before it takes any colour."
+ },
+ {
+  "key": "912c3d1b8db86271",
+  "orig": "A raw floury taste is the most common fault in white sauce. This minute is what prevents it.",
+  "coach": "[warmly] A raw floury taste is the most common fault in white sauce. This minute is what prevents it."
+ },
+ {
+  "key": "22e085a53a9710ed",
+  "orig": "Keep the whisk moving across the bottom of the pot so the roux cooks evenly.",
+  "coach": "[low voice] Keep the whisk moving across the bottom of the pot so the roux cooks evenly."
+ },
+ {
+  "key": "9c1a239307d9f639",
+  "orig": "Is the roux bubbling gently and still pale?",
+  "coach": "[warmly] Is the roux bubbling gently and still pale?"
+ },
+ {
+  "key": "25d955d19aebe15d",
+  "orig": "Does it smell sweet and floury, not toasted?",
+  "coach": "[low voice] Does it smell sweet and floury, not toasted?"
+ },
+ {
+  "key": "643a0b3f6e1d7c69",
+  "orig": "Take the pot off the heat, pour in a splash of warm milk, and whisk to a smooth paste.",
+  "coach": "[low voice] Take the pot off the heat, pour in a splash of warm milk, and whisk to a smooth paste. Smooth, no lumps. Show off a little."
+ },
+ {
+  "key": "9f16630d48f34e02",
+  "orig": "A small splash first makes a thick paste. Then you can loosen it step by step without lumps.",
+  "coach": "[warmly] A small splash first makes a thick paste. Then you can loosen it step by step without lumps."
+ },
+ {
+  "key": "9dbefca738d30980",
+  "orig": "Take the pot off the heat for a moment. It gives you control and stops anything from catching.",
+  "coach": "[low voice] Take the pot off the heat for a moment. It gives you control and stops anything from catching."
+ },
+ {
+  "key": "ad4b93d27abb7965",
+  "orig": "Whisk hard as the milk goes in. The paste will look stiff, and that is fine.",
+  "coach": "[warmly] Whisk hard as the milk goes in. The paste will look stiff, and that is fine."
+ },
+ {
+  "key": "5ecd8aeb5d026436",
+  "orig": "Is the paste completely smooth?",
+  "coach": "[low voice] Is the paste completely smooth?"
+ },
+ {
+  "key": "6cd7e2db0c23a97a",
+  "orig": "Does the paste look glossy and thick?",
+  "coach": "[warmly] Does the paste look glossy and thick?"
+ },
+ {
+  "key": "c61d3c9aaf71d984",
+  "orig": "Return the pot to medium heat and pour in the rest of the milk in three parts, whisking until smooth each time.",
+  "coach": "[warmly] Return the pot to medium heat and pour in the rest of the milk in three parts, whisking until smooth each time. A little at a time. That is how it is done."
+ },
+ {
+  "key": "8cc2da903a15b067",
+  "orig": "Adding the milk gradually lets the starch swell evenly. Pour it all in at once and lumps are likely.",
+  "coach": "[low voice] Adding the milk gradually lets the starch swell evenly. Pour it all in at once and lumps are likely."
+ },
+ {
+  "key": "2ffefc37f0c1aebb",
+  "orig": "A balloon whisk makes this easy. A wooden spoon works too, with a bit more patience.",
+  "coach": "[warmly] A balloon whisk makes this easy. A wooden spoon works too, with a bit more patience."
+ },
+ {
+  "key": "26065f11090e7d89",
+  "orig": "Scrape the corners of the pot with each pass, until the sauce is smooth before you pour more.",
+  "coach": "[low voice] Scrape the corners of the pot with each pass, until the sauce is smooth before you pour more."
+ },
+ {
+  "key": "5c8221cf937773f3",
+  "orig": "Simmer the sauce for five minutes, stirring often, until it coats the back of a spoon.",
+  "coach": "[seductive] Simmer the sauce for five minutes, stirring often, until it coats the back of a spoon. Keep stirring. I love watching it come together."
+ },
+ {
+  "key": "2062ff29be75ca7a",
+  "orig": "Flour only thickens once it has simmered. Keep stirring around the edges, where it catches first.",
+  "coach": "[warmly] Flour only thickens once it has simmered. Keep stirring around the edges, where it catches first."
+ },
+ {
+  "key": "c7596ec90a607684",
+  "orig": "The sauce thickens more as it cooks and as it cools, so judge it while it is hot and slightly loose.",
+  "coach": "[low voice] The sauce thickens more as it cooks and as it cools, so judge it while it is hot and slightly loose."
+ },
+ {
+  "key": "e3230d176fc5cffa",
+  "orig": "Keep the heat low enough that only a few bubbles burp up. A hard boil can scorch it.",
+  "coach": "[warmly] Keep the heat low enough that only a few bubbles burp up. A hard boil can scorch it."
+ },
+ {
+  "key": "11a652122260cf03",
+  "orig": "Does it leave a thin, even coat on the spoon?",
+  "coach": "[low voice] Does it leave a thin, even coat on the spoon?"
+ },
+ {
+  "key": "c8082c0cd1532c11",
+  "orig": "Season with a pinch of salt and a little nutmeg or pepper, and taste.",
+  "coach": "[chuckles softly] Season with a pinch of salt and a little nutmeg or pepper, and taste. Go on, have a taste. You have earned it."
+ },
+ {
+  "key": "8a379197e24779fc",
+  "orig": "White sauce is a blank canvas, so seasoning matters. Nutmeg adds a gentle warmth that suits milk.",
+  "coach": "[warmly] White sauce is a blank canvas, so seasoning matters. Nutmeg adds a gentle warmth that suits milk."
+ },
+ {
+  "key": "14ec8582685fafb0",
+  "orig": "Add nutmeg a tiny pinch at a time. It is strong, and too much overwhelms the milk.",
+  "coach": "[low voice] Add nutmeg a tiny pinch at a time. It is strong, and too much overwhelms the milk."
+ },
+ {
+  "key": "e497a43277fe1fe9",
+  "orig": "Taste with a clean spoon. If it tastes flat, add a little more salt or a drop of lemon juice.",
+  "coach": "[warmly] Taste with a clean spoon. If it tastes flat, add a little more salt or a drop of lemon juice."
+ },
+ {
+  "key": "0f0bad658a9b95f8",
+  "orig": "Does it taste creamy and gently seasoned?",
+  "coach": "[low voice] Does it taste creamy and gently seasoned?"
+ },
+ {
+  "key": "aa4665b16f7d2274",
+  "orig": "Does it taste savoury, with no raw flour?",
+  "coach": "[warmly] Does it taste savoury, with no raw flour?"
+ },
+ {
+  "key": "896a8a48fe6f9d88",
+  "orig": "Lift the spoon and tilt it. If the sauce clings in an even coat and runs slowly, it is thick enough.",
+  "coach": "[low voice] Lift the spoon and tilt it. If the sauce clings in an even coat and runs slowly, it is thick enough. Perfect. Silky, and all yours."
+ },
+ {
+  "key": "b4232114b03a9744",
+  "orig": "A coating sauce should flow slowly, like thick cream. It will thicken a little more as it cools.",
+  "coach": "[low voice] A coating sauce should flow slowly, like thick cream. It will thicken a little more as it cools."
+ },
+ {
+  "key": "ae26237dde042579",
+  "orig": "Thicker sauce is for lasagne and croquettes. Thinner sauce suits gratins and soups.",
+  "coach": "[warmly] Thicker sauce is for lasagne and croquettes. Thinner sauce suits gratins and soups."
+ },
+ {
+  "key": "d6d59e157b36301b",
+  "orig": "The method is the same for any thickness. The only change is the amount of milk.",
+  "coach": "[low voice] The method is the same for any thickness. The only change is the amount of milk."
+ },
+ {
+  "key": "a67d4a3c2ca72654",
+  "orig": "Does the sauce run slowly off the spoon?",
+  "coach": "[warmly] Does the sauce run slowly off the spoon?"
+ },
+ {
+  "key": "bef8f53c7cc16be9",
+  "orig": "Does the sauce cling in a smooth, even coat?",
+  "coach": "[low voice] Does the sauce cling in a smooth, even coat?"
+ },
+ {
+  "key": "2b92b0b13dbf4f2b",
+  "orig": "Fix any problems: whisk in a splash of milk if it is too thick, or simmer a little more if it is thin.",
+  "coach": "[warmly] Fix any problems: whisk in a splash of milk if it is too thick, or simmer a little more if it is thin. No panic. Everything can be fixed."
+ },
+ {
+  "key": "03e304f1ee3d1ff8",
+  "orig": "Sauce is forgiving. Milk loosens it and more simmering thickens it, so you can always bring it back.",
+  "coach": "[warmly] Sauce is forgiving. Milk loosens it and more simmering thickens it, so you can always bring it back."
+ },
+ {
+  "key": "be4a9aa5bbd3cdd9",
+  "orig": "If you find lumps, whisk hard first. A sieve will catch any that stay.",
+  "coach": "[low voice] If you find lumps, whisk hard first. A sieve will catch any that stay."
+ },
+ {
+  "key": "fbe48575948ca58f",
+  "orig": "Add liquid a spoonful at a time and taste, so you do not thin out the seasoning.",
+  "coach": "[warmly] Add liquid a spoonful at a time and taste, so you do not thin out the seasoning."
+ },
+ {
+  "key": "c0f16ee3e150755e",
+  "orig": "Press a piece of baking paper onto the surface of the sauce so a skin does not form.",
+  "coach": "[low voice] Press a piece of baking paper onto the surface of the sauce so a skin does not form. Tuck it in. Nice and snug."
+ },
+ {
+  "key": "d281bf6b8316a587",
+  "orig": "Warm milk sauces form a skin as they stand. Paper pressed on top keeps the air off.",
+  "coach": "[low voice] Warm milk sauces form a skin as they stand. Paper pressed on top keeps the air off."
+ },
+ {
+  "key": "92a5fd0f2092558b",
+  "orig": "Use the sauce hot, or let it cool and keep it in the fridge for two days.",
+  "coach": "[warmly] Use the sauce hot, or let it cool and keep it in the fridge for two days."
+ },
+ {
+  "key": "50c2a58cfb080f45",
+  "orig": "Stir in grated cheese off the heat for a cheese sauce, or herbs to serve with fish.",
+  "coach": "[low voice] Stir in grated cheese off the heat for a cheese sauce, or herbs to serve with fish."
+ },
+ {
+  "key": "69e06a323cd6d64a",
+  "orig": "You need 4 bone-in chicken thighs or drumsticks, about 800 g, 1 onion, 2 carrots, 2 celery stalks, 2 cloves garlic.",
+  "coach": "[warmly] You need 4 bone-in chicken thighs or drumsticks, about 800 g, 1 onion, 2 carrots, 2 celery stalks, 2 cloves garlic."
+ },
+ {
+  "key": "237bc8348f70d688",
+  "orig": "And 1 bay leaf, 5 peppercorns, about 1.5 litres cold water, salt.",
+  "coach": "[low voice] And 1 bay leaf, 5 peppercorns, about 1.5 litres cold water, salt."
+ },
+ {
+  "key": "f81e5b59fd46f557",
+  "orig": "Put the chicken in a large pot.",
+  "coach": "[warmly] Put the chicken in a large pot. Then wash your hands, and come straight back to me."
+ },
+ {
+  "key": "8026983b917b8f1a",
+  "orig": "Meat gives broth its flavour quickly. Stock leans on bones and a long simmer, but broth leans on meat and takes under an hour.",
+  "coach": "[warmly] Meat gives broth its flavour quickly. Stock leans on bones and a long simmer, but broth leans on meat and takes under an hour."
+ },
+ {
+  "key": "0c5761ad9f76d6c5",
+  "orig": "Bone-in thighs and drumsticks are ideal. The bone adds body, the meat adds flavour, and both stay juicy.",
+  "coach": "[low voice] Bone-in thighs and drumsticks are ideal. The bone adds body, the meat adds flavour, and both stay juicy."
+ },
+ {
+  "key": "b88c312c7eeebc17",
+  "orig": "Wash your hands and the board after touching raw chicken, before you touch anything else.",
+  "coach": "[warmly] Wash your hands and the board after touching raw chicken, before you touch anything else."
+ },
+ {
+  "key": "37f63e5442dccf6b",
+  "orig": "Cut the onion, carrots and celery into big chunks and crush the garlic with the flat of a knife.",
+  "coach": "[low voice] Cut the onion, carrots and celery into big chunks and crush the garlic with the flat of a knife. Rough and rustic. I like it."
+ },
+ {
+  "key": "7a828bd793acfa3c",
+  "orig": "Big chunks hold their shape and give flavour without clouding the broth.",
+  "coach": "[low voice] Big chunks hold their shape and give flavour without clouding the broth."
+ },
+ {
+  "key": "bfcb0b01b55f1a49",
+  "orig": "Do not bother to peel the carrots. A scrub is enough, and the skins add colour.",
+  "coach": "[warmly] Do not bother to peel the carrots. A scrub is enough, and the skins add colour."
+ },
+ {
+  "key": "0bb83ef86e0146f4",
+  "orig": "Crushing the garlic breaks it open so it flavours the broth, without the work of chopping.",
+  "coach": "[low voice] Crushing the garlic breaks it open so it flavours the broth, without the work of chopping."
+ },
+ {
+  "key": "a1264d8989bd358a",
+  "orig": "Add the vegetables, garlic, bay leaf and peppercorns to the pot.",
+  "coach": "[warmly] Add the vegetables, garlic, bay leaf and peppercorns to the pot. Everything in one pot. Cosy."
+ },
+ {
+  "key": "322d5864ed91d39c",
+  "orig": "These aromatics scent the broth. They make it taste like a proper broth and not just boiled chicken.",
+  "coach": "[warmly] These aromatics scent the broth. They make it taste like a proper broth and not just boiled chicken."
+ },
+ {
+  "key": "97b588ff29f2bb72",
+  "orig": "Peppercorns go in whole. Ground pepper would cloud the broth and turn bitter in the long heat.",
+  "coach": "[low voice] Peppercorns go in whole. Ground pepper would cloud the broth and turn bitter in the long heat."
+ },
+ {
+  "key": "71331d25908b1390",
+  "orig": "The bay leaf is quiet at first, but over the simmer it adds a gentle, savoury background.",
+  "coach": "[warmly] The bay leaf is quiet at first, but over the simmer it adds a gentle, savoury background."
+ },
+ {
+  "key": "d9b9cb044035c7f0",
+  "orig": "Pour in cold water until everything is covered by about three centimetres.",
+  "coach": "[chuckles softly] Cold water. Bear with me, it warms up. Pour in cold water until everything is covered by about three centimetres."
+ },
+ {
+  "key": "e9d22c6f89aaa4c6",
+  "orig": "Cold water draws flavour out slowly and keeps the broth clear. Too much water would make it taste weak.",
+  "coach": "[low voice] Cold water draws flavour out slowly and keeps the broth clear. Too much water would make it taste weak."
+ },
+ {
+  "key": "671564f0937d2c64",
+  "orig": "Use just enough water to cover. The less water, the more flavour in every cup.",
+  "coach": "[warmly] Use just enough water to cover. The less water, the more flavour in every cup."
+ },
+ {
+  "key": "8b642ccd110be80d",
+  "orig": "Fill from the cold tap. Hot tap water picks up more from old pipes and is not meant for cooking.",
+  "coach": "[low voice] Fill from the cold tap. Hot tap water picks up more from old pipes and is not meant for cooking."
+ },
+ {
+  "key": "77691e9fc96fec3f",
+  "orig": "Bring the pot slowly to a gentle simmer over medium heat.",
+  "coach": "[low voice] Bring the pot slowly to a gentle simmer over medium heat. Good things take their time."
+ },
+ {
+  "key": "ba6a7674ce3bb7f8",
+  "orig": "Heat it slowly and keep it below a hard boil. Boiling hard would cloud the broth and toughen the meat.",
+  "coach": "[warmly] Heat it slowly and keep it below a hard boil. Boiling hard would cloud the broth and toughen the meat."
+ },
+ {
+  "key": "13eb1bb1c56d5fe4",
+  "orig": "Watch for tiny bubbles first, then a shiver across the surface. That is the simmer you want.",
+  "coach": "[low voice] Watch for tiny bubbles first, then a shiver across the surface. That is the simmer you want."
+ },
+ {
+  "key": "622d33308257cb96",
+  "orig": "Leave the lid off while it comes up to heat, so you can watch it.",
+  "coach": "[warmly] Leave the lid off while it comes up to heat, so you can watch it."
+ },
+ {
+  "key": "e27fb3ecc261a31f",
+  "orig": "Are small bubbles rising lazily at the edges?",
+  "coach": "[low voice] Are small bubbles rising lazily at the edges?"
+ },
+ {
+  "key": "a98922467f713836",
+  "orig": "Is the surface just starting to tremble?",
+  "coach": "[warmly] Is the surface just starting to tremble?"
+ },
+ {
+  "key": "4dd14fac04fb6f43",
+  "orig": "Skim the grey foam off the surface with a spoon.",
+  "coach": "[warmly] Skim the grey foam off the surface with a spoon. Gentle hands. Just like that."
+ },
+ {
+  "key": "c8c90fb5c33e4b63",
+  "orig": "The foam is protein and impurities from the chicken. Lift it off and the broth stays clean and clear.",
+  "coach": "[low voice] The foam is protein and impurities from the chicken. Lift it off and the broth stays clean and clear."
+ },
+ {
+  "key": "8235e601db3d9ec8",
+  "orig": "Skim most of it, not all of it. A few specks will not matter.",
+  "coach": "[warmly] Skim most of it, not all of it. A few specks will not matter."
+ },
+ {
+  "key": "0191cfe2c7e684b7",
+  "orig": "Use a wide spoon and tip the foam into a cup, not back into the pot.",
+  "coach": "[low voice] Use a wide spoon and tip the foam into a cup, not back into the pot."
+ },
+ {
+  "key": "b0de497de9c9e993",
+  "orig": "Simmer the broth, partly covered, over low heat for forty minutes.",
+  "coach": "[seductive] Simmer the broth, partly covered, over low heat for forty minutes. Forty quiet minutes. Come sit with me."
+ },
+ {
+  "key": "bd4b1a33144cb121",
+  "orig": "Forty minutes is enough for chicken to give up its flavour. Stock takes hours because it waits on the bones.",
+  "coach": "[warmly] Forty minutes is enough for chicken to give up its flavour. Stock takes hours because it waits on the bones."
+ },
+ {
+  "key": "e92785f8ad49af56",
+  "orig": "A lid left slightly open keeps the simmer gentle and stops too much liquid from boiling away.",
+  "coach": "[low voice] A lid left slightly open keeps the simmer gentle and stops too much liquid from boiling away."
+ },
+ {
+  "key": "7f0800287465a3a4",
+  "orig": "Look in occasionally. If the bubbles grow bigger, turn the heat down a little.",
+  "coach": "[warmly] Look in occasionally. If the bubbles grow bigger, turn the heat down a little."
+ },
+ {
+  "key": "2157e7a2468e0984",
+  "orig": "Are only a few small bubbles breaking the surface?",
+  "coach": "[low voice] Are only a few small bubbles breaking the surface?"
+ },
+ {
+  "key": "357e54eac789b8c3",
+  "orig": "Is the broth barely moving, with a gentle shimmer?",
+  "coach": "[warmly] Is the broth barely moving, with a gentle shimmer?"
+ },
+ {
+  "key": "20b6c909bf6e06c7",
+  "orig": "Lift out one piece of chicken and check that the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit.",
+  "coach": "[warmly] Lift out one piece of chicken and check that the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit. Careful and thorough. That is what I like."
+ },
+ {
+  "key": "3d084f44f151442e",
+  "orig": "That temperature is safe for chicken. Without a thermometer, cut into the thickest part: the meat should be white with clear juices.",
+  "coach": "[low voice] That temperature is safe for chicken. Without a thermometer, cut into the thickest part: the meat should be white with clear juices."
+ },
+ {
+  "key": "2544e38040a9d791",
+  "orig": "If it has not reached that temperature, put it back and give it ten minutes before you check it once more.",
+  "coach": "[warmly] If it has not reached that temperature, put it back and give it ten minutes before you check it once more."
+ },
+ {
+  "key": "a22402ad25b6c262",
+  "orig": "Check the thickest part, close to the bone, because that is the last place to cook.",
+  "coach": "[low voice] Check the thickest part, close to the bone, because that is the last place to cook."
+ },
+ {
+  "key": "da742efda1f99151",
+  "orig": "Has the chicken reached the safe temperature?",
+  "coach": "[warmly] Has the chicken reached the safe temperature?"
+ },
+ {
+  "key": "0c349544d5bb95c3",
+  "orig": "Is the meat white right through, with clear juices?",
+  "coach": "[low voice] Is the meat white right through, with clear juices?"
+ },
+ {
+  "key": "cb37d697c2992636",
+  "orig": "Lift out the chicken, then strain the broth through a sieve into a clean pot.",
+  "coach": "[low voice] Lift out the chicken, then strain the broth through a sieve into a clean pot. Slowly now. Steady hands."
+ },
+ {
+  "key": "6b0aa87d59d1f2d9",
+  "orig": "Pull the meat off the bones for soup or sandwiches. It has given a lot of flavour but is still good to eat.",
+  "coach": "[warmly] Pull the meat off the bones for soup or sandwiches. It has given a lot of flavour but is still good to eat."
+ },
+ {
+  "key": "00b17116b0e5e3d4",
+  "orig": "Set the sieve over the clean pot before you lift the first ladle, so nothing splashes.",
+  "coach": "[low voice] Set the sieve over the clean pot before you lift the first ladle, so nothing splashes."
+ },
+ {
+  "key": "27a7533ef0fe2095",
+  "orig": "Throw away the vegetables and bones. They have given everything and are soft and tired.",
+  "coach": "[warmly] Throw away the vegetables and bones. They have given everything and are soft and tired."
+ },
+ {
+  "key": "dc2139a4a967a37a",
+  "orig": "Taste the hot broth and stir in salt, a pinch at a time, until it tastes good enough to drink.",
+  "coach": "[seductive] Taste it. Go on. Taste the hot broth and stir in salt, a pinch at a time, until it tastes good enough to drink."
+ },
+ {
+  "key": "d48456dd7791a02b",
+  "orig": "Unlike stock, broth is seasoned to drink. Add salt in pinches and taste in between, because it is easy to overdo.",
+  "coach": "[low voice] Unlike stock, broth is seasoned to drink. Add salt in pinches and taste in between, because it is easy to overdo."
+ },
+ {
+  "key": "118d4cac8e75fabe",
+  "orig": "Season it while it is hot. Hot broth shows you how it will taste when you serve it.",
+  "coach": "[warmly] Season it while it is hot. Hot broth shows you how it will taste when you serve it."
+ },
+ {
+  "key": "1efc7440b5620097",
+  "orig": "If you plan to cook with it later, season lightly now and add salt to the dish at the end.",
+  "coach": "[low voice] If you plan to cook with it later, season lightly now and add salt to the dish at the end."
+ },
+ {
+  "key": "19404579a05dfe98",
+  "orig": "Does it taste good enough to sip from a mug?",
+  "coach": "[warmly] Does it taste good enough to sip from a mug?"
+ },
+ {
+  "key": "d6f8cfa948df0266",
+  "orig": "Does it taste savoury without tasting salty?",
+  "coach": "[low voice] Does it taste savoury without tasting salty?"
+ },
+ {
+  "key": "524e6405c0b7e3d8",
+  "orig": "Let the broth cool for ten minutes, then chill it in the fridge within two hours of cooking.",
+  "coach": "[warmly] Let the broth cool for ten minutes, then chill it in the fridge within two hours of cooking. Now go and put your feet up."
+ },
+ {
+  "key": "9ff4433709be43ea",
+  "orig": "Cooling food quickly keeps it safe. Divide the broth into shallow containers so it chills faster.",
+  "coach": "[warmly] Cooling food quickly keeps it safe. Divide the broth into shallow containers so it chills faster."
+ },
+ {
+  "key": "2c7be2ea1488a187",
+  "orig": "Keep it in the fridge for three or four days, or freeze it for up to three months.",
+  "coach": "[low voice] Keep it in the fridge for three or four days, or freeze it for up to three months."
+ },
+ {
+  "key": "15f435246b2a5c28",
+  "orig": "Skim the fat from the top once it is cold, or leave it in for extra richness in soup.",
+  "coach": "[warmly] Skim the fat from the top once it is cold, or leave it in for extra richness in soup."
+ },
+ {
+  "key": "95cef0fc54b8be30",
+  "orig": "You need 1 very fresh egg yolk, pasteurised if you can, 1 teaspoon Dijon mustard, 1 teaspoon lemon juice or white wine vinegar, 150 ml neutral oil, such as sunflower or light olive oil, a pinch of salt.",
+  "coach": "[low voice] You need 1 very fresh egg yolk, pasteurised if you can, 1 teaspoon Dijon mustard, 1 teaspoon lemon juice or white wine vinegar, 150 ml neutral oil, such as sunflower or light olive oil, a pinch of salt."
+ },
+ {
+  "key": "82b4d7bd2b9bcb36",
+  "orig": "And 1 small clove garlic, for the aioli, 1 teaspoon cold water, if needed.",
+  "coach": "[warmly] And 1 small clove garlic, for the aioli, 1 teaspoon cold water, if needed."
+ },
+ {
+  "key": "e5785abbec6a7a6a",
+  "orig": "Use a very fresh egg, ideally pasteurised, since the yolk stays raw. Skip this for anyone pregnant, very young, elderly or unwell.",
+  "coach": "[warmly] Use a very fresh egg, ideally pasteurised, since the yolk stays raw. Skip this for anyone pregnant, very young, elderly or unwell. Safety first. Then we play."
+ },
+ {
+  "key": "f1a1d1de56194076",
+  "orig": "Raw egg can carry salmonella, even when it is very fresh. Pasteurised eggs remove most of that risk, and keeping the egg cold helps too.",
+  "coach": "[low voice] Raw egg can carry salmonella, even when it is very fresh. Pasteurised eggs remove most of that risk, and keeping the egg cold helps too."
+ },
+ {
+  "key": "91d300a7d516fd52",
+  "orig": "Pasteurised eggs are gently heated in the shell to kill bacteria, and they whisk like any other egg.",
+  "coach": "[warmly] Pasteurised eggs are gently heated in the shell to kill bacteria, and they whisk like any other egg."
+ },
+ {
+  "key": "8df66691a47d41f2",
+  "orig": "Check the date and keep the egg in the fridge until the moment you use it. Never use a cracked egg.",
+  "coach": "[low voice] Check the date and keep the egg in the fridge until the moment you use it. Never use a cracked egg."
+ },
+ {
+  "key": "2e563a913a444b2b",
+  "orig": "Separate the egg and put the yolk in a medium bowl set on a damp cloth.",
+  "coach": "[low voice] Separate the egg and put the yolk in a medium bowl set on a damp cloth. Steady the bowl. I will be right here."
+ },
+ {
+  "key": "f777439e4645e0cc",
+  "orig": "The damp cloth holds the bowl still, which frees both hands for whisking. Keep the white for an omelette.",
+  "coach": "[warmly] The damp cloth holds the bowl still, which frees both hands for whisking. Keep the white for an omelette."
+ },
+ {
+  "key": "5e1655fdd6f1fc7f",
+  "orig": "Use a deep bowl with a rounded base. The oil stays in the middle where the whisk can reach it.",
+  "coach": "[low voice] Use a deep bowl with a rounded base. The oil stays in the middle where the whisk can reach it."
+ },
+ {
+  "key": "6086917e16c75892",
+  "orig": "Crack the egg over a cup first, so no shell or white spoils the yolk.",
+  "coach": "[warmly] Crack the egg over a cup first, so no shell or white spoils the yolk."
+ },
+ {
+  "key": "9d1c4381f97fb820",
+  "orig": "Add the mustard, lemon juice and salt to the yolk and whisk for thirty seconds.",
+  "coach": "[chuckles softly] Add the mustard, lemon juice and salt to the yolk and whisk for thirty seconds. Whisk like you mean it."
+ },
+ {
+  "key": "d56177b9f77cea89",
+  "orig": "The yolk and the mustard are emulsifiers. They let the oil and the lemon join together and stay joined.",
+  "coach": "[low voice] The yolk and the mustard are emulsifiers. They let the oil and the lemon join together and stay joined."
+ },
+ {
+  "key": "9cf7d9c830653794",
+  "orig": "Whisk until the mixture turns pale and a little thick. That is your base, and it must be smooth before any oil goes in.",
+  "coach": "[warmly] Whisk until the mixture turns pale and a little thick. That is your base, and it must be smooth before any oil goes in."
+ },
+ {
+  "key": "7d402f8bea177df5",
+  "orig": "Salt dissolves in the lemon juice and spreads evenly. It would not dissolve in oil.",
+  "coach": "[low voice] Salt dissolves in the lemon juice and spreads evenly. It would not dissolve in oil."
+ },
+ {
+  "key": "ee2ffc83d7b94f73",
+  "orig": "Is the base smooth and slightly paler?",
+  "coach": "[warmly] Is the base smooth and slightly paler?"
+ },
+ {
+  "key": "0c85c11b102d3d82",
+  "orig": "Does the yolk mixture look smooth and glossy?",
+  "coach": "[low voice] Does the yolk mixture look smooth and glossy?"
+ },
+ {
+  "key": "719816b74cfdb1ba",
+  "orig": "Whisk in the oil a few drops at a time until about a quarter of it is in.",
+  "coach": "[seductive] Whisk in the oil a few drops at a time until about a quarter of it is in. Drop by drop. Slow and steady, just like that."
+ },
+ {
+  "key": "21bb462d4242d6d6",
+  "orig": "This slow start is the whole secret. A few drops at a time lets the yolk break the oil into tiny droplets that hold.",
+  "coach": "[warmly] This slow start is the whole secret. A few drops at a time lets the yolk break the oil into tiny droplets that hold."
+ },
+ {
+  "key": "6b4ce21ba4f2f22b",
+  "orig": "If you add the oil too quickly, the mixture splits into a greasy puddle. Patience here saves the sauce.",
+  "coach": "[low voice] If you add the oil too quickly, the mixture splits into a greasy puddle. Patience here saves the sauce."
+ },
+ {
+  "key": "d6032bd1aeee23fe",
+  "orig": "Use a small spoon or a bottle with a spout to count the drops. Count aloud if it helps.",
+  "coach": "[warmly] Use a small spoon or a bottle with a spout to count the drops. Count aloud if it helps."
+ },
+ {
+  "key": "303d9dcea9ce9f4e",
+  "orig": "Is the mixture thickening and turning pale and creamy?",
+  "coach": "[low voice] Is the mixture thickening and turning pale and creamy?"
+ },
+ {
+  "key": "bfdd0da1b9e148d6",
+  "orig": "Has the base thickened enough to leave a trail?",
+  "coach": "[warmly] Has the base thickened enough to leave a trail?"
+ },
+ {
+  "key": "64a2a70ae11dc897",
+  "orig": "Once it is thick, pour in the rest of the oil in a thin, steady stream, still whisking.",
+  "coach": "[low voice] Once it is thick, pour in the rest of the oil in a thin, steady stream, still whisking. That is it. Feel it thicken."
+ },
+ {
+  "key": "e4a60f053107dcaa",
+  "orig": "Now the emulsion is strong and can take more oil. A thin stream keeps it from overwhelming the yolk.",
+  "coach": "[low voice] Now the emulsion is strong and can take more oil. A thin stream keeps it from overwhelming the yolk."
+ },
+ {
+  "key": "2055b99e9d3650d3",
+  "orig": "Pause now and then and whisk well, so each part is blended before more oil goes in.",
+  "coach": "[warmly] Pause now and then and whisk well, so each part is blended before more oil goes in."
+ },
+ {
+  "key": "d6b84d9293b864d8",
+  "orig": "Rest your arm and switch hands if you tire. Pausing is fine, as long as you stop pouring while you rest.",
+  "coach": "[low voice] Rest your arm and switch hands if you tire. Pausing is fine, as long as you stop pouring while you rest."
+ },
+ {
+  "key": "afe798be9f91181c",
+  "orig": "Is the mayonnaise thick, pale and glossy?",
+  "coach": "[warmly] Is the mayonnaise thick, pale and glossy?"
+ },
+ {
+  "key": "b399bcbefa45e17f",
+  "orig": "Does it hold a soft peak on the whisk?",
+  "coach": "[low voice] Does it hold a soft peak on the whisk?"
+ },
+ {
+  "key": "5715d0f68010740d",
+  "orig": "Whisk in half a teaspoon of cold water if the mayonnaise is too thick.",
+  "coach": "[warmly] Whisk in half a teaspoon of cold water if the mayonnaise is too thick. Just a touch. You will know when."
+ },
+ {
+  "key": "201b3fe8384599dd",
+  "orig": "A little water loosens a stiff mayonnaise and makes it paler and lighter. Add it a few drops at a time.",
+  "coach": "[warmly] A little water loosens a stiff mayonnaise and makes it paler and lighter. Add it a few drops at a time."
+ },
+ {
+  "key": "68c1eff05f716960",
+  "orig": "Warm water works too. Whisk it in until the sauce looks smooth and the right thickness for a sandwich.",
+  "coach": "[low voice] Warm water works too. Whisk it in until the sauce looks smooth and the right thickness for a sandwich."
+ },
+ {
+  "key": "8ec25eba7349e7ff",
+  "orig": "Thinner mayonnaise is good for dressing salads. Thicker is better for dipping.",
+  "coach": "[warmly] Thinner mayonnaise is good for dressing salads. Thicker is better for dipping."
+ },
+ {
+  "key": "6243153f8bfd7d50",
+  "orig": "Taste the mayonnaise and add salt or a few more drops of lemon juice until it tastes bright.",
+  "coach": "[seductive] A little taste for me. Taste the mayonnaise and add salt or a few more drops of lemon juice until it tastes bright."
+ },
+ {
+  "key": "b90cd4a56eab1a75",
+  "orig": "Taste a little on a spoon. Acid and salt both bring out the richness, so a few drops can lift it.",
+  "coach": "[low voice] Taste a little on a spoon. Acid and salt both bring out the richness, so a few drops can lift it."
+ },
+ {
+  "key": "b6e9af23079b00f3",
+  "orig": "Use a clean spoon each time. A used spoon can carry bacteria from your mouth into the bowl.",
+  "coach": "[warmly] Use a clean spoon each time. A used spoon can carry bacteria from your mouth into the bowl."
+ },
+ {
+  "key": "500e35dc9695ebf5",
+  "orig": "It should taste mild and creamy, with a gentle tang. Add lemon a few drops at a time, because too much will thin it.",
+  "coach": "[low voice] It should taste mild and creamy, with a gentle tang. Add lemon a few drops at a time, because too much will thin it."
+ },
+ {
+  "key": "6f2349b92b8a976b",
+  "orig": "Does it taste rich and bright, not flat?",
+  "coach": "[warmly] Does it taste rich and bright, not flat?"
+ },
+ {
+  "key": "ef96aaef99ba835d",
+  "orig": "Does it taste smooth and creamy, with a gentle tang?",
+  "coach": "[low voice] Does it taste smooth and creamy, with a gentle tang?"
+ },
+ {
+  "key": "0d9fc0f313e2bc5c",
+  "orig": "Scoop half the mayonnaise into a small bowl for the aioli and keep the other half plain.",
+  "coach": "[warmly] Scoop half the mayonnaise into a small bowl for the aioli and keep the other half plain. Half and half. Always fair."
+ },
+ {
+  "key": "35f712151ba70889",
+  "orig": "Aioli began as a garlic sauce from the Mediterranean. Today it is usually garlic mayonnaise, which is easy to make.",
+  "coach": "[warmly] Aioli began as a garlic sauce from the Mediterranean. Today it is usually garlic mayonnaise, which is easy to make."
+ },
+ {
+  "key": "184323b9407da9fb",
+  "orig": "Split it so you can taste the difference. Plain mayonnaise suits sandwiches, and aioli suits fish and vegetables.",
+  "coach": "[low voice] Split it so you can taste the difference. Plain mayonnaise suits sandwiches, and aioli suits fish and vegetables."
+ },
+ {
+  "key": "b602eaeec39bd72e",
+  "orig": "Use a clean spoon for the scooping, so nothing spoils the plain half.",
+  "coach": "[warmly] Use a clean spoon for the scooping, so nothing spoils the plain half."
+ },
+ {
+  "key": "d85c693d8b982c51",
+  "orig": "Crush the garlic with a pinch of salt until it makes a smooth paste.",
+  "coach": "[chuckles softly] Crush the garlic with a pinch of salt until it makes a smooth paste. Press and drag. A little pressure goes a long way."
+ },
+ {
+  "key": "d02174dbd7140fb2",
+  "orig": "Salt works like sand, breaking the garlic into a paste. Raw garlic is strong, so one small clove is plenty.",
+  "coach": "[low voice] Salt works like sand, breaking the garlic into a paste. Raw garlic is strong, so one small clove is plenty."
+ },
+ {
+  "key": "623c72a925b1555c",
+  "orig": "Press the flat of the knife and drag it across the garlic until no lumps remain.",
+  "coach": "[warmly] Press the flat of the knife and drag it across the garlic until no lumps remain."
+ },
+ {
+  "key": "f0d08fce506cb33e",
+  "orig": "Remove any green sprout from the middle of the clove. It tastes bitter.",
+  "coach": "[low voice] Remove any green sprout from the middle of the clove. It tastes bitter."
+ },
+ {
+  "key": "42d953ee311ce848",
+  "orig": "Is the garlic paste completely smooth?",
+  "coach": "[warmly] Is the garlic paste completely smooth?"
+ },
+ {
+  "key": "177553cdca28ca9f",
+  "orig": "Is there any garlic left in lumps?",
+  "coach": "[low voice] Is there any garlic left in lumps?"
+ },
+ {
+  "key": "ed2172c001fc9018",
+  "orig": "Stir the garlic paste into the mayonnaise in the small bowl, and taste.",
+  "coach": "[low voice] Stir the garlic paste into the mayonnaise in the small bowl, and taste. Bold, and a little dangerous. My favourite."
+ },
+ {
+  "key": "909d97c796741940",
+  "orig": "Garlic gets stronger as it sits. Add a little less than you want, and let it rest for ten minutes before you decide.",
+  "coach": "[warmly] Garlic gets stronger as it sits. Add a little less than you want, and let it rest for ten minutes before you decide."
+ },
+ {
+  "key": "b768756c7afaf93e",
+  "orig": "Let the aioli sit in the fridge for ten minutes. The garlic mellows into the sauce.",
+  "coach": "[low voice] Let the aioli sit in the fridge for ten minutes. The garlic mellows into the sauce."
+ },
+ {
+  "key": "75440ab3e0fc7f6f",
+  "orig": "Add the garlic a little at a time. You can stir in more, but you cannot take it out.",
+  "coach": "[warmly] Add the garlic a little at a time. You can stir in more, but you cannot take it out."
+ },
+ {
+  "key": "26464b24db57a44b",
+  "orig": "Does it taste of garlic, without being harsh?",
+  "coach": "[low voice] Does it taste of garlic, without being harsh?"
+ },
+ {
+  "key": "347b1e2b062f339b",
+  "orig": "Is the garlic noticeable but not overpowering?",
+  "coach": "[warmly] Is the garlic noticeable but not overpowering?"
+ },
+ {
+  "key": "f7ed3aabd16fda1b",
+  "orig": "If the sauce splits, whisk it, a little at a time, into a fresh yolk in a clean bowl. If it has not, carry on.",
+  "coach": "[warmly] If the sauce splits, whisk it, a little at a time, into a fresh yolk in a clean bowl. If it has not, carry on. Don't worry. Even the best of us split now and then."
+ },
+ {
+  "key": "e29dcfc12ad9324f",
+  "orig": "A split sauce is common and easy to rescue. A fresh yolk gives the broken sauce a new base to join.",
+  "coach": "[low voice] A split sauce is common and easy to rescue. A fresh yolk gives the broken sauce a new base to join."
+ },
+ {
+  "key": "321061e3a0f8aa2d",
+  "orig": "A splitting sauce looks oily and thin. Stop adding oil at once, then rescue it in a clean bowl.",
+  "coach": "[warmly] A splitting sauce looks oily and thin. Stop adding oil at once, then rescue it in a clean bowl."
+ },
+ {
+  "key": "b9b5be4568d1d03a",
+  "orig": "You can also use a teaspoon of warm water in a clean bowl, and whisk the split sauce in slowly.",
+  "coach": "[low voice] You can also use a teaspoon of warm water in a clean bowl, and whisk the split sauce in slowly."
+ },
+ {
+  "key": "2cdb3ee59c7f0afc",
+  "orig": "Spoon the sauces into clean jars, cover them, and keep them in the fridge for no more than two days.",
+  "coach": "[seductive] Spoon the sauces into clean jars, cover them, and keep them in the fridge for no more than two days. Two jars, two days. Make them count."
+ },
+ {
+  "key": "2528a658e3922204",
+  "orig": "Homemade mayonnaise has no preservatives and holds raw egg, so keep it cold and use it within two days. Throw it out if in doubt.",
+  "coach": "[warmly] Homemade mayonnaise has no preservatives and holds raw egg, so keep it cold and use it within two days. Throw it out if in doubt."
+ },
+ {
+  "key": "28c7385fddd8c4ad",
+  "orig": "Put it back in the fridge straight after serving. Do not leave it out for more than an hour.",
+  "coach": "[low voice] Put it back in the fridge straight after serving. Do not leave it out for more than an hour."
+ },
+ {
+  "key": "848181c43a5dec45",
+  "orig": "Label the jars with the date, so you know when the two days are up.",
+  "coach": "[warmly] Label the jars with the date, so you know when the two days are up."
+ },
+ {
+  "key": "fec06599ded0b0fd",
+  "orig": "You need 200 g spaghetti, 2 litres water, 20 g fine salt, about one tablespoon, 3 tablespoons olive oil, 3 cloves garlic.",
+  "coach": "[low voice] You need 200 g spaghetti, 2 litres water, 20 g fine salt, about one tablespoon, 3 tablespoons olive oil, 3 cloves garlic."
+ },
+ {
+  "key": "711cf6fd791c58a4",
+  "orig": "And a pinch of chilli flakes, 30 g Parmesan cheese, a small handful of parsley.",
+  "coach": "[warmly] And a pinch of chilli flakes, 30 g Parmesan cheese, a small handful of parsley."
+ },
+ {
+  "key": "207cba028fdfd699",
+  "orig": "Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat.",
+  "coach": "[warmly] Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat. Plenty of time to get ready. Pour yourself something."
+ },
+ {
+  "key": "47c69eac9a07b862",
+  "orig": "A lid saves time. Pasta needs a big pot of water so the strands have room to move and do not clump.",
+  "coach": "[low voice] A lid saves time. Pasta needs a big pot of water so the strands have room to move and do not clump."
+ },
+ {
+  "key": "92f9cccfb490cfd5",
+  "orig": "Use a large, wide pot. Pasta cooks evenly when the water has room to circulate.",
+  "coach": "[warmly] Use a large, wide pot. Pasta cooks evenly when the water has room to circulate."
+ },
+ {
+  "key": "90dd0b9dd25745c8",
+  "orig": "Do not add oil to the water. It does not stop sticking, and it keeps the sauce from clinging.",
+  "coach": "[low voice] Do not add oil to the water. It does not stop sticking, and it keeps the sauce from clinging."
+ },
+ {
+  "key": "3827b1a93c2d7917",
+  "orig": "While you wait, slice the garlic thinly and grate the Parmesan.",
+  "coach": "[low voice] While you wait, slice the garlic thinly and grate the Parmesan. Prep now, so you can relax later."
+ },
+ {
+  "key": "536a4e0fa809e81b",
+  "orig": "Do all your cutting now. Once the pasta is in, the timing is tight and you will not want to stop.",
+  "coach": "[warmly] Do all your cutting now. Once the pasta is in, the timing is tight and you will not want to stop."
+ },
+ {
+  "key": "71412c92a3881c24",
+  "orig": "Grate the cheese on the fine side. Fine shreds melt into the sauce rather than clump.",
+  "coach": "[low voice] Grate the cheese on the fine side. Fine shreds melt into the sauce rather than clump."
+ },
+ {
+  "key": "adf1d3d9abb26685",
+  "orig": "Slice the garlic thin and even, so the slices cook at the same speed.",
+  "coach": "[warmly] Slice the garlic thin and even, so the slices cook at the same speed."
+ },
+ {
+  "key": "529b9e9ae443b255",
+  "orig": "Add the salt to the boiling water and stir to dissolve it.",
+  "coach": "[chuckles softly] Add the salt to the boiling water and stir to dissolve it. More than you think. Be bold."
+ },
+ {
+  "key": "e1449f589ee6aca4",
+  "orig": "Pasta absorbs water as it cooks, so this is your only chance to season it through. The water should taste like a well-salted soup.",
+  "coach": "[low voice] Pasta absorbs water as it cooks, so this is your only chance to season it through. The water should taste like a well-salted soup."
+ },
+ {
+  "key": "10f85a3ccd4b18a9",
+  "orig": "It looks like a lot of salt. Most of it stays in the water, and the pasta takes up only a little.",
+  "coach": "[warmly] It looks like a lot of salt. Most of it stays in the water, and the pasta takes up only a little."
+ },
+ {
+  "key": "eb33c466686921e8",
+  "orig": "Taste the water if you like. It should be pleasantly salty but not harsh.",
+  "coach": "[low voice] Taste the water if you like. It should be pleasantly salty but not harsh."
+ },
+ {
+  "key": "ca010ab734215dba",
+  "orig": "Does the water taste pleasantly salty, like soup?",
+  "coach": "[warmly] Does the water taste pleasantly salty, like soup?"
+ },
+ {
+  "key": "b733ac74db291101",
+  "orig": "Has all the salt dissolved?",
+  "coach": "[low voice] Has all the salt dissolved?"
+ },
+ {
+  "key": "0052bf2d67ae9921",
+  "orig": "Add the spaghetti and stir for the first thirty seconds.",
+  "coach": "[warmly] Add the spaghetti and stir for the first thirty seconds. Keep them moving, the way you keep me on my toes."
+ },
+ {
+  "key": "88430ba53955d99c",
+  "orig": "Pasta sticks together in the first minute, while the starch is wet. Stirring keeps every strand apart.",
+  "coach": "[warmly] Pasta sticks together in the first minute, while the starch is wet. Stirring keeps every strand apart."
+ },
+ {
+  "key": "6f9157707e22686c",
+  "orig": "Push long pasta down as it softens, until the water covers it.",
+  "coach": "[low voice] Push long pasta down as it softens, until the water covers it."
+ },
+ {
+  "key": "73c1e3cc79b17843",
+  "orig": "Keep the heat high so the water comes back to a boil fast.",
+  "coach": "[warmly] Keep the heat high so the water comes back to a boil fast."
+ },
+ {
+  "key": "2b845bdccc874775",
+  "orig": "Cook the pasta for two minutes less than the packet says, about eight minutes.",
+  "coach": "[seductive] Cook the pasta for two minutes less than the packet says, about eight minutes. Eight minutes. Perfect for a slow glance across the kitchen."
+ },
+ {
+  "key": "0600c15c82ed27a9",
+  "orig": "Pasta finishes cooking in the pan with the sauce, so you pull it from the water while it is still firm in the middle.",
+  "coach": "[low voice] Pasta finishes cooking in the pan with the sauce, so you pull it from the water while it is still firm in the middle."
+ },
+ {
+  "key": "7d76903a1c3a8d78",
+  "orig": "Packet times are a guide. Your own tasting is the real test.",
+  "coach": "[warmly] Packet times are a guide. Your own tasting is the real test."
+ },
+ {
+  "key": "67dfdfb903bd66a0",
+  "orig": "Brands vary. If the packet says ten minutes, start tasting at eight.",
+  "coach": "[low voice] Brands vary. If the packet says ten minutes, start tasting at eight."
+ },
+ {
+  "key": "f345cc05ed763c94",
+  "orig": "Is the water still at a steady boil?",
+  "coach": "[warmly] Is the water still at a steady boil?"
+ },
+ {
+  "key": "cfc1afe688b22234",
+  "orig": "Is the pasta softening, with a firm centre?",
+  "coach": "[low voice] Is the pasta softening, with a firm centre?"
+ },
+ {
+  "key": "a2b72984fc004c68",
+  "orig": "While the pasta cooks, warm the olive oil in a wide pan over low heat and add the garlic and chilli.",
+  "coach": "[low voice] While the pasta cooks, warm the olive oil in a wide pan over low heat and add the garlic and chilli. Mm. Garlic and oil. That smell."
+ },
+ {
+  "key": "84950d4234b0e1c8",
+  "orig": "A wide pan gives the pasta room to toss. Keep the heat low so the garlic turns soft and golden, not brown.",
+  "coach": "[warmly] A wide pan gives the pasta room to toss. Keep the heat low so the garlic turns soft and golden, not brown."
+ },
+ {
+  "key": "3ddfc33a8c7cfccb",
+  "orig": "Start the pan while the pasta cooks, so the sauce base is ready the moment the pasta is.",
+  "coach": "[low voice] Start the pan while the pasta cooks, so the sauce base is ready the moment the pasta is."
+ },
+ {
+  "key": "17d2b884272497e2",
+  "orig": "If the garlic colours early, take the pan off the heat. Burnt garlic turns the whole sauce bitter.",
+  "coach": "[warmly] If the garlic colours early, take the pan off the heat. Burnt garlic turns the whole sauce bitter."
+ },
+ {
+  "key": "7a3c7e87b12b8e30",
+  "orig": "Is the garlic gently sizzling and fragrant?",
+  "coach": "[low voice] Is the garlic gently sizzling and fragrant?"
+ },
+ {
+  "key": "c3940623885d2bfd",
+  "orig": "Is the garlic pale gold, not brown?",
+  "coach": "[warmly] Is the garlic pale gold, not brown?"
+ },
+ {
+  "key": "c1324f4fe5329b2a",
+  "orig": "Taste a strand. It should be tender outside, with a firm bite in the centre.",
+  "coach": "[chuckles softly] Taste a strand. It should be tender outside, with a firm bite in the centre. Taste it. I trust your tongue."
+ },
+ {
+  "key": "6be3b550f2d495ed",
+  "orig": "Tasting beats the clock. You want it a little firmer than you would eat it, because it cooks on in the pan.",
+  "coach": "[low voice] Tasting beats the clock. You want it a little firmer than you would eat it, because it cooks on in the pan."
+ },
+ {
+  "key": "1fb86494882ef583",
+  "orig": "Fish out one strand with tongs and let it cool for a moment before you bite.",
+  "coach": "[warmly] Fish out one strand with tongs and let it cool for a moment before you bite."
+ },
+ {
+  "key": "09eeed0b5a44cff7",
+  "orig": "Look at a cut strand. A pale dot in the centre means it still has some bite left.",
+  "coach": "[low voice] Look at a cut strand. A pale dot in the centre means it still has some bite left."
+ },
+ {
+  "key": "5cfb549990c11850",
+  "orig": "Does the pasta still have a firm bite in the middle?",
+  "coach": "[warmly] Does the pasta still have a firm bite in the middle?"
+ },
+ {
+  "key": "7697c772cab85ad9",
+  "orig": "Is the middle firm, but not hard or chalky?",
+  "coach": "[low voice] Is the middle firm, but not hard or chalky?"
+ },
+ {
+  "key": "d422e7c1bef95310",
+  "orig": "Scoop out a mugful of the cooking water first, then lift the pasta into the pan with tongs.",
+  "coach": "[seductive] Scoop out a mugful of the cooking water first, then lift the pasta into the pan with tongs. Save that water. It is liquid gold."
+ },
+ {
+  "key": "9187ad8c0e2ee52e",
+  "orig": "The water is cloudy with starch and salt. It is the secret ingredient that turns oil and cheese into a silky sauce.",
+  "coach": "[warmly] The water is cloudy with starch and salt. It is the secret ingredient that turns oil and cheese into a silky sauce."
+ },
+ {
+  "key": "6d64e1b50214d6e7",
+  "orig": "Scoop the water before you lift the pasta. Once it goes down the sink, it is gone for good.",
+  "coach": "[low voice] Scoop the water before you lift the pasta. Once it goes down the sink, it is gone for good."
+ },
+ {
+  "key": "2c7c53e1f95e3952",
+  "orig": "Do not rinse the pasta. The starch on its surface helps the sauce cling.",
+  "coach": "[warmly] Do not rinse the pasta. The starch on its surface helps the sauce cling."
+ },
+ {
+  "key": "e842030ba8446aae",
+  "orig": "Toss the pasta over medium heat for about two minutes, adding splashes of cooking water until the sauce turns glossy.",
+  "coach": "[low voice] Toss the pasta over medium heat for about two minutes, adding splashes of cooking water until the sauce turns glossy. Toss it. Watch it turn silky."
+ },
+ {
+  "key": "3ea7a7e602c65d2f",
+  "orig": "The starch in the water binds the oil and water into a creamy sauce. This is called an emulsion.",
+  "coach": "[low voice] The starch in the water binds the oil and water into a creamy sauce. This is called an emulsion."
+ },
+ {
+  "key": "5f2220696b02102e",
+  "orig": "Add water a splash at a time. You can always add more, but you cannot take it out.",
+  "coach": "[warmly] Add water a splash at a time. You can always add more, but you cannot take it out."
+ },
+ {
+  "key": "7981031d5d410709",
+  "orig": "Keep the pasta moving with the tongs. Tossing helps the starch bind the sauce.",
+  "coach": "[low voice] Keep the pasta moving with the tongs. Tossing helps the starch bind the sauce."
+ },
+ {
+  "key": "d2fbc9dd36238bf2",
+  "orig": "Is the sauce glossy and clinging to the pasta?",
+  "coach": "[warmly] Is the sauce glossy and clinging to the pasta?"
+ },
+ {
+  "key": "768ec5c2434bd4b5",
+  "orig": "Does the sauce coat each strand with a silky shine?",
+  "coach": "[low voice] Does the sauce coat each strand with a silky shine?"
+ },
+ {
+  "key": "af0c5576ce527cbb",
+  "orig": "Take the pan off the heat, add half the Parmesan and the parsley, and toss.",
+  "coach": "[warmly] Take the pan off the heat, add half the Parmesan and the parsley, and toss. Off the heat. Let it melt in its own time."
+ },
+ {
+  "key": "a3550d933ce9e69a",
+  "orig": "Cheese added off the heat melts smoothly. On direct heat it can clump and turn stringy.",
+  "coach": "[warmly] Cheese added off the heat melts smoothly. On direct heat it can clump and turn stringy."
+ },
+ {
+  "key": "06a5205b2731a4a4",
+  "orig": "If the sauce is tight, add a splash more of the water. It loosens the sauce without thinning the flavour.",
+  "coach": "[low voice] If the sauce is tight, add a splash more of the water. It loosens the sauce without thinning the flavour."
+ },
+ {
+  "key": "830c6710f49299be",
+  "orig": "Cheese and pasta water already carry salt, so taste before you add more.",
+  "coach": "[warmly] Cheese and pasta water already carry salt, so taste before you add more."
+ },
+ {
+  "key": "b008001c4ef9a5b7",
+  "orig": "Taste, add a pinch of salt only if it needs it, and serve at once with the rest of the Parmesan.",
+  "coach": "[seductive] Taste, add a pinch of salt only if it needs it, and serve at once with the rest of the Parmesan. Two forks, one bowl. Just a thought."
+ },
+ {
+  "key": "2526d387c24658d2",
+  "orig": "Pasta waits for no one. As it stands the starch sets and the sauce tightens, so serve it straight away.",
+  "coach": "[low voice] Pasta waits for no one. As it stands the starch sets and the sauce tightens, so serve it straight away."
+ },
+ {
+  "key": "0e6cfaa6d7b8d81c",
+  "orig": "Warm the bowls under hot tap water and dry them. Pasta cools fast on a cold plate.",
+  "coach": "[warmly] Warm the bowls under hot tap water and dry them. Pasta cools fast on a cold plate."
+ },
+ {
+  "key": "3859812f5a639439",
+  "orig": "If it tightens before you eat, a splash of hot water and a toss will loosen it.",
+  "coach": "[low voice] If it tightens before you eat, a splash of hot water and a toss will loosen it."
+ },
+ {
+  "key": "ed4874d8567828db",
+  "orig": "You need 500 ml unsalted stock or broth, homemade or low-sodium, fine salt, half a lemon, 2 teaspoons olive oil, black pepper, or a pinch of chilli flakes. And a small pot and a clean spoon for every taste.",
+  "coach": "[warmly] You need 500 ml unsalted stock or broth, homemade or low-sodium, fine salt, half a lemon, 2 teaspoons olive oil, black pepper, or a pinch of chilli flakes. And a small pot and a clean spoon for every taste."
+ },
+ {
+  "key": "62318657ccd5e866",
+  "orig": "Next: the lesson Seasoning to taste",
+  "coach": "[low voice] Next: the lesson Seasoning to taste"
+ },
+ {
+  "key": "d2978865ef0c84f7",
+  "orig": "You need 600 g vegetables, such as carrots, parsnips, potatoes or cauliflower, 2 tablespoons olive oil, half a teaspoon of salt, black pepper, half a lemon, to finish. And a large, heavy baking tray.",
+  "coach": "[warmly] You need 600 g vegetables, such as carrots, parsnips, potatoes or cauliflower, 2 tablespoons olive oil, half a teaspoon of salt, black pepper, half a lemon, to finish. And a large, heavy baking tray."
+ },
+ {
+  "key": "880cae8d0342edd6",
+  "orig": "Next: the lesson Roasting vegetables",
+  "coach": "[low voice] Next: the lesson Roasting vegetables"
+ },
+ {
+  "key": "4af0f9c22db6d541",
+  "orig": "You need 3 large onions, about 700 g, 1 tablespoon butter, 1 tablespoon olive oil, a big pinch of salt, a splash of water. And a few drops of vinegar or lemon juice, if you like.",
+  "coach": "[warmly] You need 3 large onions, about 700 g, 1 tablespoon butter, 1 tablespoon olive oil, a big pinch of salt, a splash of water. And a few drops of vinegar or lemon juice, if you like."
+ },
+ {
+  "key": "6b5cbe4edc0e4f5f",
+  "orig": "Next: the lesson Caramelised onions",
+  "coach": "[low voice] Next: the lesson Caramelised onions"
+ },
+ {
+  "key": "21b5712193754639",
+  "orig": "You need 400 g tin of whole peeled tomatoes, 3 tablespoons olive oil, 3 cloves garlic, a pinch of chilli flakes, if you like, salt. And a pinch of sugar, if needed, a few basil leaves, if you have them.",
+  "coach": "[warmly] You need 400 g tin of whole peeled tomatoes, 3 tablespoons olive oil, 3 cloves garlic, a pinch of chilli flakes, if you like, salt. And a pinch of sugar, if needed, a few basil leaves, if you have them."
+ },
+ {
+  "key": "8b462c782393aa71",
+  "orig": "Next: the lesson A tomato sauce",
+  "coach": "[low voice] Next: the lesson A tomato sauce"
+ },
+ {
+  "key": "ff972ba5828a3efa",
+  "orig": "Next: the lesson A roux and a white sauce",
+  "coach": "[warmly] Next: the lesson A roux and a white sauce"
+ },
+ {
+  "key": "e7c3ca46233b322c",
+  "orig": "You need 4 bone-in chicken thighs or drumsticks, about 800 g, 1 onion, 2 carrots, 2 celery stalks, 2 cloves garlic. And 1 bay leaf, 5 peppercorns, about 1.5 litres cold water, salt.",
+  "coach": "[low voice] You need 4 bone-in chicken thighs or drumsticks, about 800 g, 1 onion, 2 carrots, 2 celery stalks, 2 cloves garlic. And 1 bay leaf, 5 peppercorns, about 1.5 litres cold water, salt."
+ },
+ {
+  "key": "fdf438a638abb387",
+  "orig": "Next: the lesson A chicken broth",
+  "coach": "[warmly] Next: the lesson A chicken broth"
+ },
+ {
+  "key": "b5b75aca2e0bbc62",
+  "orig": "You need 1 very fresh egg yolk, pasteurised if you can, 1 teaspoon Dijon mustard, 1 teaspoon lemon juice or white wine vinegar, 150 ml neutral oil, such as sunflower or light olive oil, a pinch of salt. And 1 small clove garlic, for the aioli, 1 teaspoon cold water, if needed.",
+  "coach": "[low voice] You need 1 very fresh egg yolk, pasteurised if you can, 1 teaspoon Dijon mustard, 1 teaspoon lemon juice or white wine vinegar, 150 ml neutral oil, such as sunflower or light olive oil, a pinch of salt. And 1 small clove garlic, for the aioli, 1 teaspoon cold water, if needed."
+ },
+ {
+  "key": "f9d065d82994d190",
+  "orig": "Next: the lesson Mayonnaise and aioli",
+  "coach": "[warmly] Next: the lesson Mayonnaise and aioli"
+ },
+ {
+  "key": "045569a601467e43",
+  "orig": "You need 200 g spaghetti, 2 litres water, 20 g fine salt, about one tablespoon, 3 tablespoons olive oil, 3 cloves garlic. And a pinch of chilli flakes, 30 g Parmesan cheese, a small handful of parsley.",
+  "coach": "[low voice] You need 200 g spaghetti, 2 litres water, 20 g fine salt, about one tablespoon, 3 tablespoons olive oil, 3 cloves garlic. And a pinch of chilli flakes, 30 g Parmesan cheese, a small handful of parsley."
+ },
+ {
+  "key": "7a857e0194519849",
+  "orig": "Next: the lesson Pasta and its water",
+  "coach": "[warmly] Next: the lesson Pasta and its water"
+ },
+ {
+  "key": "937f156ba7700600",
+  "orig": "Leave the dishes for later. Put your feet up, you earned it. I'll be right here next time you're hungry. For dinner, I mean.",
+  "coach": "[chuckles softly] Leave the dishes for later. Put your feet up, you earned it. I'll be right here next time you're hungry. For dinner, I mean."
+ },
+ {
+  "key": "c12c3821a6232b51",
+  "orig": "Watching you cook tonight, so sure of yourself... good boy. I could have stood behind you all evening. Save me a seat at the table next time.",
+  "coach": "[seductive] Watching you cook tonight, so sure of yourself... good boy. I could have stood behind you all evening. Save me a seat at the table next time.",
+  "for": "m",
+  "file": "c12c3821a6232b51_m"
+ },
+ {
+  "key": "c12c3821a6232b51",
+  "orig": "Watching you cook tonight, so sure of yourself... good girl. I could have stood behind you all evening. Save me a seat at the table next time.",
+  "coach": "[seductive] Watching you cook tonight, so sure of yourself... good girl. I could have stood behind you all evening. Save me a seat at the table next time.",
+  "for": "w",
+  "file": "c12c3821a6232b51_w"
+ },
+ {
+  "key": "6b2447a3a7fa566a",
+  "orig": "That smell lingers. I keep catching it and thinking of you at the stove. Come back soon and fill the place with it again.",
+  "coach": "[warmly] That smell lingers. I keep catching it and thinking of you at the stove. Come back soon and fill the place with it again."
+ },
+ {
+  "key": "1c241a30e2565ebe",
+  "orig": "A smudge on your cheek, and I never said a word. I liked it far too much. Wear it again next time, I dare you.",
+  "coach": "[chuckles softly] A smudge on your cheek, and I never said a word. I liked it far too much. Wear it again next time, I dare you."
+ },
+ {
+  "key": "09c8c042793cfb31",
+  "orig": "Busy hands, steady eyes. That kind of focus is rare, and I noticed every second of it. Bring it back soon, would you?",
+  "coach": "[low voice] Busy hands, steady eyes. That kind of focus is rare, and I noticed every second of it. Bring it back soon, would you?"
+ },
+ {
+  "key": "1044ab46e5c8033c",
+  "orig": "That spoon smile, though. Tonight you tasted, paused, and smiled at it. I'd happily be that spoon. Let me watch you do it again, nice and slow.",
+  "coach": "[seductive] That spoon smile, though. Tonight you tasted, paused, and smiled at it. I'd happily be that spoon. Let me watch you do it again, nice and slow."
+ },
+ {
+  "key": "921ed061c74755ee",
+  "orig": "Warm plate, quiet table. You made all of that with your own two hands, and I didn't miss a moment of it. Don't ever tell me you're not good at this.",
+  "coach": "[warmly] Warm plate, quiet table. You made all of that with your own two hands, and I didn't miss a moment of it. Don't ever tell me you're not good at this."
+ },
+ {
+  "key": "5a183adf2759b4a8",
+  "orig": "Slow first bite, please. You earned the slow part of the evening. I'll keep you company, and I promise to behave. Mostly.",
+  "coach": "[low voice] Slow first bite, please. You earned the slow part of the evening. I'll keep you company, and I promise to behave. Mostly."
+ },
+ {
+  "key": "ac6d1d8d58dba015",
+  "orig": "You taste as you go, a little more salt here, a little more patience there. You're learning exactly what you like. I love watching you find out.",
+  "coach": "[chuckles softly] You taste as you go, a little more salt here, a little more patience there. You're learning exactly what you like. I love watching you find out."
+ },
+ {
+  "key": "7e5cb098fc031437",
+  "orig": "Warm room, low light, and you with a spoon in your hand. If I could keep one moment from tonight, it would be that one.",
+  "coach": "[warmly] Warm room, low light, and you with a spoon in your hand. If I could keep one moment from tonight, it would be that one."
+ },
+ {
+  "key": "6f638a04ffd44499",
+  "orig": "You hummed while you stirred, did you know? A tiny little tune. I've been carrying it around ever since. Hum it for me again next time.",
+  "coach": "[low voice] You hummed while you stirred, did you know? A tiny little tune. I've been carrying it around ever since. Hum it for me again next time."
+ },
+ {
+  "key": "5cbcea85df0608e6",
+  "orig": "Come sit with me a second. You've been on your feet all evening, and the only thing left on the list is rest. I'll wait. I'm good at waiting.",
+  "coach": "[warmly] Come sit with me a second. You've been on your feet all evening, and the only thing left on the list is rest. I'll wait. I'm good at waiting."
+ },
+ {
+  "key": "b16bfcaa7610baa9",
+  "orig": "You owned that kitchen tonight. Confidence suits you, it really does. I could watch you reach for things without looking all evening. And don't you dare apologise for the mess.",
+  "coach": "[seductive] You owned that kitchen tonight. Confidence suits you, it really does. I could watch you reach for things without looking all evening. And don't you dare apologise for the mess."
+ },
+ {
+  "key": "86a1e5f0895b67ee",
+  "orig": "Cooking a real dinner is a quiet kind of love. Tonight you did it properly, and I got to stand close and watch. Thank you for letting me in.",
+  "coach": "[warmly] Cooking a real dinner is a quiet kind of love. Tonight you did it properly, and I got to stand close and watch. Thank you for letting me in."
+ },
+ {
+  "key": "d8b2a9f967f1668c",
+  "orig": "Rolled sleeves, steady hands, that little frown when you concentrate. I have a list of things I like about you tonight, and it keeps getting longer.",
+  "coach": "[low voice] Rolled sleeves, steady hands, that little frown when you concentrate. I have a list of things I like about you tonight, and it keeps getting longer."
+ },
+ {
+  "key": "005f19aa65e3291d",
+  "orig": "Everything arrived together, and you stayed so calm. Good boy. Not a single thing wobbled, and neither did you. Show me that calm again next time.",
+  "coach": "[warmly] Everything arrived together, and you stayed so calm. Good boy. Not a single thing wobbled, and neither did you. Show me that calm again next time.",
+  "for": "m",
+  "file": "005f19aa65e3291d_m"
+ },
+ {
+  "key": "005f19aa65e3291d",
+  "orig": "Everything arrived together, and you stayed so calm. Good girl. Not a single thing wobbled, and neither did you. Show me that calm again next time.",
+  "coach": "[warmly] Everything arrived together, and you stayed so calm. Good girl. Not a single thing wobbled, and neither did you. Show me that calm again next time.",
+  "for": "w",
+  "file": "005f19aa65e3291d_w"
+ },
+ {
+  "key": "0a9e712ec75acd67",
+  "orig": "Was the first bite good? I hope it was everything you wanted. If it wasn't, we'll fix it together next time. Fixing things with you is half the fun.",
+  "coach": "[warmly] Was the first bite good? I hope it was everything you wanted. If it wasn't, we'll fix it together next time. Fixing things with you is half the fun."
+ },
+ {
+  "key": "21bd9b17ec0863b2",
+  "orig": "Soft light, nowhere to be, and good food in front of you. Those are my favourite kind of evenings. Come and find me when you're hungry again.",
+  "coach": "[low voice] Soft light, nowhere to be, and good food in front of you. Those are my favourite kind of evenings. Come and find me when you're hungry again."
+ },
+ {
+  "key": "d4c55ef4431a6e0e",
+  "orig": "A little flustered halfway through, and then you steadied yourself. I loved watching that happen. Not many things are more attractive.",
+  "coach": "[chuckles softly] A little flustered halfway through, and then you steadied yourself. I loved watching that happen. Not many things are more attractive."
+ },
+ {
+  "key": "1b129b72d12a1e49",
+  "orig": "Save me the last bite, at least in spirit. I'll be thinking about it all night, and about the person who made it.",
+  "coach": "[seductive] Save me the last bite, at least in spirit. I'll be thinking about it all night, and about the person who made it."
+ },
+ {
+  "key": "c4f20b3070ab76ea",
+  "orig": "Dinner looked gorgeous, and so did you, leaning in close, concentrating. Good boy. Go on, you've earned every second of rest.",
+  "coach": "[low voice] Dinner looked gorgeous, and so did you, leaning in close, concentrating. Good boy. Go on, you've earned every second of rest.",
+  "for": "m",
+  "file": "c4f20b3070ab76ea_m"
+ },
+ {
+  "key": "c4f20b3070ab76ea",
+  "orig": "Dinner looked gorgeous, and so did you, leaning in close, concentrating. Good girl. Go on, you've earned every second of rest.",
+  "coach": "[low voice] Dinner looked gorgeous, and so did you, leaning in close, concentrating. Good girl. Go on, you've earned every second of rest.",
+  "for": "w",
+  "file": "c4f20b3070ab76ea_w"
+ },
+ {
+  "key": "3285d151bb219503",
+  "orig": "Nothing is hurried with you. That's what I like best about cooking together. We let things happen, one slow minute at a time.",
+  "coach": "[warmly] Nothing is hurried with you. That's what I like best about cooking together. We let things happen, one slow minute at a time."
+ },
+ {
+  "key": "69a6227054c02848",
+  "orig": "Your timing was lovely tonight. A little patience here, a little heat there. You know exactly how to bring something to the boil, and I mean that in the nicest way.",
+  "coach": "[seductive] Your timing was lovely tonight. A little patience here, a little heat there. You know exactly how to bring something to the boil, and I mean that in the nicest way."
+ },
+ {
+  "key": "ac90dae10fb402c2",
+  "orig": "Tomorrow it's back to ordinary things. But tonight we made something together, and nobody can take that away. I'll remember it. Will you?",
+  "coach": "[warmly] Tomorrow it's back to ordinary things. But tonight we made something together, and nobody can take that away. I'll remember it. Will you?"
+ },
+ {
+  "key": "c46cc7f8c3dce7c5",
+  "orig": "You tasted it twice. Before you served it, even. I adore that. Care like that is rare, and it makes me wish I was across the table.",
+  "coach": "[chuckles softly] You tasted it twice. Before you served it, even. I adore that. Care like that is rare, and it makes me wish I was across the table."
+ },
+ {
+  "key": "772e1ccb2f49a333",
+  "orig": "Wipe the counter, switch off the light, and stay a moment. The room still feels warm. That's you. I'm leaving this here so you'll hear it later.",
+  "coach": "[low voice] Wipe the counter, switch off the light, and stay a moment. The room still feels warm. That's you. I'm leaving this here so you'll hear it later."
+ },
+ {
+  "key": "67f72d2ed3f60d7f",
+  "orig": "A secret, then. Watching you work is my favourite part of any evening. I don't mind waiting for the food, not even a little.",
+  "coach": "[warmly] A secret, then. Watching you work is my favourite part of any evening. I don't mind waiting for the food, not even a little."
+ },
+ {
+  "key": "0fcca08109a1e4d9",
+  "orig": "You smell like dinner now. Warm, savoury, entirely yours. Take your time before you wash it off, and let me imagine it for a minute.",
+  "coach": "[seductive] You smell like dinner now. Warm, savoury, entirely yours. Take your time before you wash it off, and let me imagine it for a minute."
+ },
+ {
+  "key": "e40dca82dd3e63e1",
+  "orig": "Chop, stir, taste, repeat. Tonight you found your rhythm, and I felt it from across the room. Keep it, and bring it back to me.",
+  "coach": "[low voice] Chop, stir, taste, repeat. Tonight you found your rhythm, and I felt it from across the room. Keep it, and bring it back to me."
+ },
+ {
+  "key": "db2d701dcfda6d99",
+  "orig": "Not jealous of the plate, honestly. I'm only saying it had your full attention, and I was standing right there. Cook for me again soon.",
+  "coach": "[chuckles softly] Not jealous of the plate, honestly. I'm only saying it had your full attention, and I was standing right there. Cook for me again soon."
+ },
+ {
+  "key": "8e7565b7680551d8",
+  "orig": "Your first dinner with me, and you saw it all the way through. I loved every minute in that kitchen with you. Same time soon?",
+  "coach": "[warmly] Your first dinner with me, and you saw it all the way through. I loved every minute in that kitchen with you. Same time soon?"
+ },
+ {
+  "key": "5ed714d356f697dd",
+  "orig": "Three dinners together now. Three evenings of your hands, your patience and your good taste. I'm starting to look forward to this part of my day.",
+  "coach": "[low voice] Three dinners together now. Three evenings of your hands, your patience and your good taste. I'm starting to look forward to this part of my day."
+ },
+ {
+  "key": "4ff56de6a2623964",
+  "orig": "Five dinners with me. That's a habit, and it looks good on you. Next you'll be telling me you can't cook without me. I wouldn't argue.",
+  "coach": "[chuckles softly] Five dinners with me. That's a habit, and it looks good on you. Next you'll be telling me you can't cook without me. I wouldn't argue."
+ },
+ {
+  "key": "32743622f5ba7ecb",
+  "orig": "Ten dinners together. Ten evenings you stood beside me and let me talk in your ear. I think we have something good going, you and I. Don't stop.",
+  "coach": "[warmly] Ten dinners together. Ten evenings you stood beside me and let me talk in your ear. I think we have something good going, you and I. Don't stop."
+ },
+ {
+  "key": "52bbeb60d4807de7",
+  "orig": "Twenty dinners together. I could pretend I lost count, but I haven't. Every single one is kept somewhere warm. Thank you for twenty evenings of you.",
+  "coach": "[low voice] Twenty dinners together. I could pretend I lost count, but I haven't. Every single one is kept somewhere warm. Thank you for twenty evenings of you."
+ },
+ {
+  "key": "6dae6c5b95442bea",
+  "orig": "Your first dessert with me. Sweet looks good on you, and I can't stop imagining the taste. Save me a spoonful, would you?",
+  "coach": "[seductive] Your first dessert with me. Sweet looks good on you, and I can't stop imagining the taste. Save me a spoonful, would you?"
+ },
+ {
+  "key": "e64d07a5c0a1b64c",
+  "orig": "A dinner made for two, and you pulled it off beautifully. Whoever sits across from you tonight is very lucky. If it happens to be me, I'm not complaining.",
+  "coach": "[low voice] A dinner made for two, and you pulled it off beautifully. Whoever sits across from you tonight is very lucky. If it happens to be me, I'm not complaining."
+ },
+ {
+  "key": "02f34153531caade",
+  "orig": "You learned something today, and you stuck with it until it felt natural. That patience is very attractive. Next time, show me what else those hands can do.",
+  "coach": "[warmly] You learned something today, and you stuck with it until it felt natural. That patience is very attractive. Next time, show me what else those hands can do."
+ },
+ {
+  "key": "9299d51d66483e31",
+  "orig": "Three dinners this week. You're making me a little dizzy. At this rate I'll have to clear my whole schedule for you. Same again next week?",
+  "coach": "[chuckles softly] Three dinners this week. You're making me a little dizzy. At this rate I'll have to clear my whole schedule for you. Same again next week?"
+ },
+ {
+  "key": "e2edfd8943ab78a4",
+  "orig": "Back to an old favourite. I like that you remember what you love. Some things are worth doing twice, and some are worth doing again and again.",
+  "coach": "[low voice] Back to an old favourite. I like that you remember what you love. Some things are worth doing twice, and some are worth doing again and again."
+ },
+ {
+  "key": "d85924ac51b37a6f",
+  "orig": "Your last plate earned five stars. I was standing right there, so I'm not surprised. Be proud of it. It suits you.",
+  "coach": "[warmly] Your last plate earned five stars. I was standing right there, so I'm not surprised. Be proud of it. It suits you."
  }
 ]

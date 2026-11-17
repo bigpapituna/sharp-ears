@@ -54,6 +54,18 @@ class CoachWiringTest {
         assertTrue("com.bigpapituna.sharpears.extras.Extras.open(this, { profiles.current }, prefs, mic, voice)" in src("MainActivity.kt"))
     }
 
+    /**
+     * 2.30.0: a voice note (the finish screen's, the Cookbook's) keeps the coach busy and holds the speaker for the app
+     * (Voice.extraTalking), so no coach line starts over it and a cook's timer line at the finish waits for its end.
+     */
+    @Test fun aVoiceNoteIsNotTalkedOver() {
+        val flat = mine("afterdark/CoachHost.kt").replace(Regex("""\s+"""), " ")
+        assertTrue("private val busy get() = pending != null || playing != null || note != null" in flat)
+        assertTrue("note = token voice?.extraTalking?.value = true player.play(n.path" in flat)
+        assertTrue("if (note === token) { note = null; settle() }" in flat)
+        assertTrue("if (due.isNotEmpty() && !voice.extraTalking.value) {" in src("ui/cooking/CookSession.kt"))
+    }
+
     @Test fun theVoiceAsksTheDoorForANarrationFirst() {
         // 2.18: the speaking policy picks the narration before the recording (engine/voice RecordingChoice), the host asks the door.
         assertTrue("override fun narration(key: String) = com.bigpapituna.sharpears.extras.Extras.narration(key)" in src("audio/Voice.kt"))

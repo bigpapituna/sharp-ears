@@ -28,10 +28,12 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                   /** 2.23: about how many calories a serving has (0 = not known); "Under 500 calories" is worked out from it. */
                   val calories: Int = 0)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,
-                    val chat: String = "", val ask: String = "")
+                    val chat: String = "", val ask: String = "", val taste: Boolean? = null)
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
 // checkIn: seconds of silence before the coach asks whether you're still there (0 = never).
 // 2.22, CookTalk.CHATTY only: chat, said after the step's text; ask, a yes / not yet question on whether the step is ready.
+// 2.30.0, taste: the cook-play taste card on this step (true) or never (false); absent, its words decide (CookPlay.asksToTaste).
+// Bundled recipes only: an installed older app reads a remote recipe.json strictly and would drop one carrying it.
 
 object Recipes {
     /**
@@ -107,6 +109,7 @@ object Recipes {
      * that is not the file's name, an empty list, a timer with no time, a dinner without `serves` are all errors naming
      * "cooking/<file>: <field>". 2.21: a [remote] file (a Trending recipe.json, whose id must be [id]) may also carry "photos"
      * and "clips" ({"<step index>": "<path on the media host>"}), and a shelf it names that this version does not know is dropped.
+     * 2.30.0: a bundled file's step may carry "taste" (CookStep.taste); a remote one may not.
      */
     fun parse(file: String, json: String, remote: Boolean = false, id: String = file.removeSuffix(".json")): Recipe {
         fun fail(field: String, why: String): Nothing = throw IllegalArgumentException("cooking/$file: $field: $why")
@@ -142,10 +145,12 @@ object Recipes {
         val steps = list("steps").mapIndexed { i, v ->
             val at = "steps[$i]"
             val m = v as? Map<*, *> ?: fail(at, "expected an object")
-            (m.keys - STEP).firstOrNull()?.let { fail("$at.$it", "unknown field (fields: ${STEP.joinToString()})") }
+            val fields = if (remote) STEP else STEP + "taste"
+            (m.keys - fields).firstOrNull()?.let { fail("$at.$it", "unknown field (fields: ${fields.joinToString()})") }
             val step = CookStep(str(m, "text", "$at.text"), int(m, "seconds", "$at.seconds", 0), bool(m, "timer", "$at.timer"),
                 int(m, "checkIn", "$at.checkIn", 0), if (m["chat"] == null) "" else str(m, "chat", "$at.chat"),
-                if (m["ask"] == null) "" else str(m, "ask", "$at.ask"))
+                if (m["ask"] == null) "" else str(m, "ask", "$at.ask"),
+                if (m["taste"] == null) null else bool(m, "taste", "$at.taste"))
             if (step.timer && step.seconds == 0) fail("$at.timer", "a timer needs seconds")
             step
         }.ifEmpty { fail("steps", "empty") }

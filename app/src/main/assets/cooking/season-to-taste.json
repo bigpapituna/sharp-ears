@@ -34,14 +34,16 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Salt does more than make food salty. It pulls the flavour forward, so the stock tastes more like itself.",
-      "ask": "Does it taste fuller, not only saltier?"
+      "ask": "Does it taste fuller, not only saltier?",
+      "taste": false
     },
     {
       "text": "Add one more pinch of salt, stir, and taste.",
       "seconds": 45,
       "timer": false,
       "checkIn": 0,
-      "chat": "Stop when the flavour is clear and you no longer notice the salt. Past that point it only tastes salty."
+      "chat": "Stop when the flavour is clear and you no longer notice the salt. Past that point it only tastes salty.",
+      "taste": false
     },
     {
       "text": "Squeeze in a few drops of lemon juice, stir, and taste.",
@@ -49,7 +51,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Something sharp, like lemon or vinegar, lifts food that tastes heavy or dull. It should brighten, not turn sour.",
-      "ask": "Does it taste brighter, with a clean edge?"
+      "ask": "Does it taste brighter, with a clean edge?",
+      "taste": false
     },
     {
       "text": "Stir in half a teaspoon of olive oil and taste.",
@@ -57,7 +60,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Fat carries flavour and rounds off the edges. The stock should feel softer and linger on your tongue.",
-      "ask": "Does it feel softer and rounder in your mouth?"
+      "ask": "Does it feel softer and rounder in your mouth?",
+      "taste": false
     },
     {
       "text": "Grind in a little black pepper, or add a tiny pinch of chilli flakes, stir, and taste.",
@@ -65,7 +69,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Heat from pepper or chilli adds warmth and a little spark. Start small, because the heat builds as you taste.",
-      "ask": "Do you feel a gentle warmth at the back of your tongue?"
+      "ask": "Do you feel a gentle warmth at the back of your tongue?",
+      "taste": false
     },
     {
       "text": "Taste once more and ask what it needs: salt if it is flat, lemon if it is heavy, oil if it is thin.",
@@ -80,7 +85,8 @@
       "seconds": 60,
       "timer": false,
       "checkIn": 0,
-      "chat": "Same stock, four small additions. This is what seasoning is: finding what the food was missing."
+      "chat": "Same stock, four small additions. This is what seasoning is: finding what the food was missing.",
+      "taste": false
     },
     {
       "text": "Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat.",

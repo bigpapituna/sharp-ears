@@ -224,13 +224,23 @@ object CookPlay {
     private val TASTE = Regex("\\btast(e|ing)\\b", RegexOption.IGNORE_CASE)
     private val SEASON = Regex("\\bseason(ing)?\\b", RegexOption.IGNORE_CASE)
     private val RAW = Regex("\\b(pat|both sides)\\b", RegexOption.IGNORE_CASE)
+    /** 2.30.0: tasting one piece to see whether it is cooked ("Taste a grain", "Taste a strand"), not to season it. */
+    private val DONENESS = Regex("\\btaste an? (strand|grain|noodle|bean|lentil|piece)\\b", RegexOption.IGNORE_CASE)
 
     /**
      * The step's text asks the cook to taste or season the dish: a taste word, or "season" except on raw food ("Pat the fish
-     * dry and season it", "Season both sides", nothing to taste yet).
-     * ponytail: a word test on the text; the ceiling is a recipe field ("taste": true) if a dish's wording misleads it.
+     * dry and season it", "Season both sides", nothing to taste yet), and not a doneness check ("Taste a grain. It should be
+     * tender").
+     * ponytail: a word test on the text; a bundled step whose wording misleads it says so itself ([CookStep.taste]).
      */
-    fun asksToTaste(text: String): Boolean = TASTE.containsMatchIn(text) || (SEASON.containsMatchIn(text) && !RAW.containsMatchIn(text))
+    fun asksToTaste(text: String): Boolean = !DONENESS.containsMatchIn(text) &&
+        (TASTE.containsMatchIn(text) || (SEASON.containsMatchIn(text) && !RAW.containsMatchIn(text)))
+
+    /**
+     * 2.30.0: [step] gets the taste card: its own "taste" when the recipe says (the seasoning lesson tells you what to add on
+     * most of its tasting steps, and a tomato sauce that tastes sharp wants sugar, not the card's lemon), else its words.
+     */
+    fun asksToTaste(step: CookStep): Boolean = step.taste ?: asksToTaste(step.text)
 
     private val ORDINALS = listOf("first", "second", "third", "fourth")
     private val STOP = setOf("the", "a", "an", "it", "of", "and", "or", "to", "in", "on", "is", "my", "i", "im", "m", "s", "its", "for", "with")

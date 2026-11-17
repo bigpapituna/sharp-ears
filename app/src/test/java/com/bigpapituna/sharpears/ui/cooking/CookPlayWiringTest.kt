@@ -19,7 +19,7 @@ class CookPlayWiringTest {
         // The taste card is offered in the step's opening, after the recreate guard: a recreate shows the saved card, says nothing.
         val opening = s.indexOf("if (opened == at) return@LaunchedEffect")
         assertTrue(opening > 0 && s.indexOf("say(CookPlay.TASTE_ASK)") > opening)
-        assertTrue("at !in tasted && CookPlay.asksToTaste(step.text)" in s && "talk != CookTalk.QUIET && play.taste.isNotEmpty()" in s)
+        assertTrue("at !in tasted && CookPlay.asksToTaste(step)" in s && "talk != CookTalk.QUIET && play.taste.isNotEmpty()" in s)
         // A wait moment is offered from the clock only, through CookPlay.waitDue, with everything else that may be on as busy.
         assertTrue("busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn" in s)
         assertTrue("quietMs = now - maxOf(voiceAt, quietFrom, stepAt)" in s)
@@ -36,6 +36,8 @@ class CookPlayWiringTest {
         assertTrue("val picks by rememberUpdatedState(CookPlay.ears(card, play))" in s && "CookCommand.of(h, picks)" in s)
         assertTrue("LaunchedEffect(talking) { if (talking) ears.pause() else { delay(300); ears.resume() } }" in s)
         assertTrue("private val parse: (String) -> CookCommand?" in src("ui/cooking/CookListener.kt"))
+        // 2.30.0: a timer's line waits while the build's extra talks (a coach line, the finish screen's voice note), then is said.
+        assertTrue("if (due.isNotEmpty() && !voice.extraTalking.value) {" in s)
     }
 
     @Test fun theVoiceCommandsAndTheHelpButton() {
