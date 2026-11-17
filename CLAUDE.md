@@ -3601,3 +3601,19 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   "swap" through Android's recogniser. A library recipe's chat "Swap the trays and turn them round" is spoken (the mic waits while
   the voice talks, and it is longer than four words, so it is no command). The handoff after a swap is queued behind whatever the
   voice is saying, so it can come a few seconds late.
+
+## cook-two content: the writer's lines (2026-11-17, branch `cook-heat`, after 581ba45a; version and What's new not touched)
+
+- docs/cook-two-content.md's targets are met: play.json "two" now holds toYou 20 and toDate 20 (heat 1 / 2 / 3: 5 / 10 / 5 each),
+  12 questions (teases, 3 / 6 / 3) each with its two reactions, 12 dares (3 / 6 / 3) each with its reply to Done, start 10 and
+  finish 10 (4 / 4 / 2 each). Sweet is never under 4 in any kind. The three samples of each kind were kept.
+- Every plain line is a bag line with its heat; 93 new rows in coach_play.json, all "for": "any", one tag, the plain words kept whole
+  and in order, the flirt added before or after them (heat 1 warm and calm, 2 playful, 3 seductive and close, never explicit).
+  The takes name no one's gender (your date, the two of you, them) and hold none of the app's command words. Handoffs are 4 to 10
+  words; a question 25 words at most; answers are labels of 20 characters at most, each with a word the other lacks.
+- Recording list: scripts/liam_cooking_gap.json 5,856 to 5,949 rows (the 93 takes, nothing else changed; COOK_RECIPES as the engine
+  commit). CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines still fails, as allowed: the same 241 lines, every one listed.
+  Until Liam records them the coach shows these lines and does not say them.
+- Tests: CookTwoTest, CookPlayTest, CoachPlayRowsTest, HeatDialTest, CookNotesTest pass; the full afterdark suite is 2,352 tests with
+  2 failures, both allowed (PopPrivateTest, the 241 unrecorded lines). Nobody has read the lines aloud or heard them yet; the
+  word lists catch the obvious, not a line that would make a pair wince.
