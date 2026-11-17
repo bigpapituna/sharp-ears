@@ -59,7 +59,6 @@ import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.Report
-import com.bigpapituna.sharpears.engine.SpokenCatalog
 import com.bigpapituna.sharpears.engine.cooking.CardKind
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import com.bigpapituna.sharpears.engine.cooking.CookPace
@@ -77,7 +76,6 @@ import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.engine.cooking.Taste
 import com.bigpapituna.sharpears.engine.playground.Game
 import com.bigpapituna.sharpears.engine.praise.PaceBag
-import com.bigpapituna.sharpears.engine.praise.Praise
 import com.bigpapituna.sharpears.extras.Extras
 import com.bigpapituna.sharpears.ui.ChunkyButton
 import com.bigpapituna.sharpears.ui.LessonDeps
@@ -167,8 +165,6 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     var rescueFix by rememberSaveable { mutableStateOf("") }
 
     fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
-    /** cook-play: the coach has a take of [line] for this player, or narrates nothing (the normal voice says every line). */
-    fun voiced(line: String) = !Extras.narratesCooking() || Extras.narration(SpokenCatalog.key(line)) != null
     fun dropCard(why: String) { card?.let { Log.d(TAG, "cook: step ${it.step + 1} ${it.kind.name.lowercase()} card ${it.id} left ($why)"); card = null } }
 
     fun start(by: String) {
@@ -181,7 +177,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         asking = true; asks++
         // cook-talk: the step's questions take turns (its ask, then its talk file's); a step with none asks from the bag.
         val own = turns.ask(recipe, at, talkLines, heard)?.also { heard += it }
-        val line = own ?: PaceBag.CHAT_ASK.next()
+        val line = own ?: Heated.next(PaceBag.CHAT_ASK)
         Log.d(TAG, "cook: step ${at + 1} asks ($why, ${asks}/${CookPace.MAX_ASKS}${if (own != null) ", ${talkLines.asks(recipe, at).indexOf(own) + 1} of ${talkLines.asks(recipe, at).size}" else ", bag"}): \"$line\"")
         say(line)
     }
@@ -193,7 +189,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         val step = steps[at]
         val pace = CookPace.of(t - stepAt, step.seconds)
         paces += pace
-        val line = if (react) pace?.bag?.next() else null
+        val line = if (react) pace?.bag?.let(Heated::next) else null
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} next by $by after ${(t - stepAt) / 100 / 10.0} s " +
             "(expected ${step.seconds} s): ${pace?.name?.lowercase() ?: "untimed"}${line?.let { " \"$it\"" } ?: ""}")
         line?.let { say(it, interrupt = true) }
@@ -204,7 +200,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             val finish = CookPace.finish(stars, CookPace.rushed(paces))
             // 2.22.1 (QA K-09): the dinner bag's lines are for a dinner; a snack, side or dessert gets the stars line, as a skill does.
             val dinner = recipe.category == "dinner"
-            doneLine.value = if (dinner) PaceBag.DINNER_DONE.next() else finish
+            doneLine.value = if (dinner) Heated.next(PaceBag.DINNER_DONE) else finish
             if (talk != CookTalk.QUIET) {
                 say(finish, interrupt = line == null && react)   // not over CHAT_YES
                 if (dinner) say(doneLine.value)
@@ -214,7 +210,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
     /** cook-play: a wait moment from the bag (every one before any repeats, per profile), on a card, its question said. */
     fun offerWait(t: Long) {
-        val m = play.wait(Praise.bags.next("cook.wait", play.waits.map { it.id })) ?: return
+        // heat-dial: at the coach's dial (Heated), each moment by its question's recording.
+        val m = play.wait(Heated.next("cook.wait", play.waits.map { it.id }, spoken = { id -> play.wait(id)?.say ?: id })) ?: return
         waits++; waitedOn += at
         card = PlayCard(CardKind.valueOf(m.kind.name), m.id, at, t)
         Log.d(TAG, "cook: step ${at + 1} wait moment ${m.id} ($waits of ${CookPlay.PER_COOK}): \"${m.say}\"")
@@ -225,7 +222,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         val c = card?.takeIf { it.picked < 0 } ?: return
         val line = when (c.kind) {
             CardKind.TASTE -> Taste.entries.getOrNull(i)?.let { t -> play.taste[t]?.takeIf { it.isNotEmpty() }?.let { CookPlay.turn(deps.prefs.praiseStore, "taste.${t.key}", it) } }
-            else -> play.wait(c.id)?.react?.getOrNull(i)
+            // heat-dial: a tease's answer with several reactions draws one at the coach's dial.
+            else -> play.wait(c.id)?.let { w -> w.reacts.getOrNull(i)?.let { r -> if (r.size > 1) Heated.next("cook.react.${w.id}.$i", r) else r.firstOrNull() } }
         } ?: return
         val right = play.wait(c.id)?.right?.takeIf { it >= 0 }?.let { if (it == i) ", right" else ", wrong" }.orEmpty()
         Log.d(TAG, "cook: step ${c.step + 1} ${c.kind.name.lowercase()} card ${c.id} answered ${i + 1} by $by$right${if (line.isBlank()) ", nothing said" else ": \"$line\""}")
@@ -247,7 +245,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             c == CookCommand.YES_CHEF -> {
                 chefs++
                 val praise = if (talk != CookTalk.QUIET && play.yesChef.isNotEmpty() && CookPlay.chefPraises(chefs))
-                    CookPlay.turn(deps.prefs.praiseStore, "chef", play.yesChef, ::voiced) else null
+                    Heated.next("cook.chef", play.yesChef) else null
                 Log.d(TAG, "cook: yes chef $chefs by $by${praise?.let { ": \"$it\"" } ?: ""}")
                 when {
                     praise != null -> { asking = false; say(praise, interrupt = true); next(by, react = false) }
@@ -265,8 +263,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             c == CookCommand.YES || c == CookCommand.NOT_YET -> if (asking) {
                 asking = false
                 Log.d(TAG, "cook: step ${at + 1} answered ${c.name.lowercase()} by $by")
-                if (c == CookCommand.YES) { say(PaceBag.CHAT_YES.next(), interrupt = true); next(by, react = false) }
-                else say(PaceBag.CHAT_NOT_YET.next(), interrupt = true)
+                if (c == CookCommand.YES) { say(Heated.next(PaceBag.CHAT_YES), interrupt = true); next(by, react = false) }
+                else say(Heated.next(PaceBag.CHAT_NOT_YET), interrupt = true)
             }
             c == CookCommand.NEXT -> next(by)
             c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true) }
@@ -303,7 +301,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         stepAt = t; quietFrom = t; checkedIn = false; asking = false; asks = 0
         if (step.timer) timers = CookTimers.start(timers, at, step.seconds, CookTimers.shortName(step.text), t)
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""})")
-        if (talk == CookTalk.CHATTY && at == 0) say(PaceBag.CHAT_START.next())
+        if (talk == CookTalk.CHATTY && at == 0) say(Heated.next(PaceBag.CHAT_START))
         say(step.text)
         // cook-talk: the step's next tip in turn (its chat, then its talk file's), never one this cook has heard; none once all are.
         if (talk == CookTalk.CHATTY) turns.tip(recipe, at, talkLines, heard)?.let { tip ->
@@ -343,7 +341,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 ask("${(now - quietFrom) / 1000} s quiet")
             if (talk == CookTalk.NORMAL && phase == Phase.COOK && CookPace.checkInDue(now - quietFrom, steps[at].checkIn, checkedIn)) {
                 checkedIn = true
-                val line = PaceBag.CHECK_IN.next()
+                val line = Heated.next(PaceBag.CHECK_IN)
                 Log.d(TAG, "cook: step ${at + 1} check-in after ${(now - quietFrom) / 1000} s quiet: \"$line\"")
                 say(line)
             }

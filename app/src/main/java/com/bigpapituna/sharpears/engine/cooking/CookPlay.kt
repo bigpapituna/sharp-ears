@@ -1,6 +1,8 @@
 package com.bigpapituna.sharpears.engine.cooking
 
 import com.bigpapituna.sharpears.engine.MiniJson
+import com.bigpapituna.sharpears.engine.praise.Heat
+import com.bigpapituna.sharpears.engine.praise.PaceBag
 import com.bigpapituna.sharpears.engine.praise.PraiseStore
 
 /*
@@ -24,6 +26,12 @@ import com.bigpapituna.sharpears.engine.praise.PraiseStore
  *      "rescue": [ {"id", "problem", "fix": [line, line]} ],
  *      "taste": {"salt": [lines], "sharp": [lines], "heat": [lines], "nothing": [lines]},
  *      "yesChef": [lines]}
+ *
+ * heat-dial (docs/heat-content.md): the lines drawn from a bag carry an optional heat, 1 sweet, 2 (when absent) or 3 spicy,
+ * which the build's extra draws by (Extras.dial; without it every line is drawn as before). A wait moment takes "heat"
+ * beside its id; a line of "yesChef", of a tease's "react" and of "bags" is a string or {"say": line, "heat": 1 | 2 | 3}; a
+ * tease's reaction to an answer may be a list of such lines (one is drawn); "bags" (optional) adds lines to the session's
+ * pace and kitchen bags, {"<PaceBag key>": [lines]}. The rescue fixes and the taste lines are fixed lines, said in turn: no heat.
  */
 
 /** A wait moment's kind: a cooking question with a right answer, a playful question, a small thing to do. */
@@ -34,7 +42,9 @@ enum class WaitKind { QUIZ, TEASE, DARE }
  * what is said after each answer (a quiz: the right or the wrong reaction; a dare's Skip: nothing, the card just leaves), [right]
  * a quiz's right answer (else -1).
  */
-data class WaitMoment(val id: String, val kind: WaitKind, val say: String, val answers: List<String>, val react: List<String>, val right: Int = -1)
+data class WaitMoment(val id: String, val kind: WaitKind, val say: String, val answers: List<String>, val react: List<String>, val right: Int = -1,
+                      /** heat-dial: every reaction to each answer (a tease's may have several, one drawn); [react] holds the first. */
+                      val reacts: List<List<String>> = react.map { listOf(it) })
 
 /** One problem of the rescue sheet: its label ([problem], shown) and its fixes, said in turn. */
 data class Rescue(val id: String, val problem: String, val fixes: List<String>)
@@ -44,15 +54,30 @@ enum class Taste(val label: String, val key: String) { SALT("Salt", "salt"), SHA
 
 /** The play file read. [NONE]: no file, or a bad one (the session then offers none of it). */
 data class PlayContent(val waits: List<WaitMoment> = emptyList(), val rescue: List<Rescue> = emptyList(),
-                       val taste: Map<Taste, List<String>> = emptyMap(), val yesChef: List<String> = emptyList()) {
+                       val taste: Map<Taste, List<String>> = emptyMap(), val yesChef: List<String> = emptyList(),
+                       /** heat-dial: the heats the file writes down, by wait moment id and by line; any other is Heat.DEFAULT. */
+                       val heat: Map<String, Int> = emptyMap(),
+                       /** heat-dial: lines added to the session's pace and kitchen bags, by PaceBag key. */
+                       val bags: Map<String, List<String>> = emptyMap()) {
     fun wait(id: String): WaitMoment? = waits.firstOrNull { it.id == id }
 
     /** Every line the session can say from this file (the labels are only shown), in file order. */
     fun lines(): List<String> = buildList {
-        for (w in waits) { add(w.say); addAll(w.react) }
+        for (w in waits) { add(w.say); w.reacts.forEach(::addAll) }
         for (r in rescue) addAll(r.fixes)
         for (t in Taste.entries) addAll(taste[t].orEmpty())
         addAll(yesChef)
+        bags.values.forEach(::addAll)
+    }.filter(String::isNotBlank).distinct()
+
+    /**
+     * heat-dial: the lines drawn from a bag (a wait moment's question and reactions, the yes chef praise, the bags' lines), as
+     * against the fixed ones said in turn (a rescue fix, a taste line), which may have a sweet and a spicy take instead.
+     */
+    fun bagLines(): List<String> = buildList {
+        for (w in waits) { add(w.say); w.reacts.forEach(::addAll) }
+        addAll(yesChef)
+        bags.values.forEach(::addAll)
     }.filter(String::isNotBlank).distinct()
 
     companion object { val NONE = PlayContent() }
@@ -100,7 +125,7 @@ object CookPlay {
         parse(read(FILE))
     }.getOrElse { log("play: ${it.message}; no wait moments, rescue or taste card"); PlayContent.NONE }
 
-    private val TOP = setOf("wait", "rescue", "taste", "yesChef")
+    private val TOP = setOf("wait", "rescue", "taste", "yesChef", "bags")
     private val ID = Regex("[a-z0-9]+(-[a-z0-9]+)*")
 
     /**
@@ -128,6 +153,16 @@ object CookPlay {
             if (!ID.matches(it)) fail("$f.id", "\"$it\": lowercase words joined by -")
             if (!ids.add(it)) fail("$f.id", "\"$it\" is used twice")
         }
+        // heat-dial: the heats written down, by wait moment id and by line.
+        val heat = LinkedHashMap<String, Int>()
+        fun heatOf(m: Map<*, *>, f: String, of: String) = Heat.field(m["heat"]) { fail("$f.heat", it) }?.let { heat[of] = it }
+        /** A bag's line: a string, or {"say": line, "heat": 1 | 2 | 3}. */
+        fun entry(v: Any?, f: String): String {
+            if (v !is Map<*, *>) return text(v, f)
+            only(v, f, setOf("say", "heat"))
+            return text(v["say"], "$f.say").also { heatOf(v, f, it) }
+        }
+        fun entries(v: Any?, f: String): List<String> = list(v, f).mapIndexed { i, l -> entry(l, "$f[$i]") }.also { if (it.isEmpty()) fail(f, "empty") }
 
         val waits = list(root["wait"], "wait").mapIndexed { i, e ->
             val f = "wait[$i]"
@@ -135,10 +170,11 @@ object CookPlay {
             val kind = when (m["kind"]) { "quiz" -> WaitKind.QUIZ; "tease" -> WaitKind.TEASE; "dare" -> WaitKind.DARE
                 else -> fail("$f.kind", "expected quiz, tease or dare") }
             val wid = id(m, f)
+            heatOf(m, f, wid)
             val say = text(m["say"], "$f.say")
             when (kind) {
                 WaitKind.QUIZ -> {
-                    only(m, f, setOf("id", "kind", "say", "answers", "answer", "right", "wrong"))
+                    only(m, f, setOf("id", "kind", "say", "answers", "answer", "right", "wrong", "heat"))
                     val answers = list(m["answers"], "$f.answers").mapIndexed { n, a -> text(a, "$f.answers[$n]", label = true) }
                     if (answers.size != 2) fail("$f.answers", "expected 2, has ${answers.size}")
                     val right = (m["answer"] as? Number)?.toInt()?.takeIf { it == 0 || it == 1 } ?: fail("$f.answer", "expected 0 or 1 (the right answer's place)")
@@ -146,13 +182,15 @@ object CookPlay {
                     WaitMoment(wid, kind, say, answers, if (right == 0) listOf(yes, no) else listOf(no, yes), right)
                 }
                 WaitKind.TEASE -> {
-                    only(m, f, setOf("id", "kind", "say", "answers", "react"))
+                    only(m, f, setOf("id", "kind", "say", "answers", "react", "heat"))
                     val answers = list(m["answers"], "$f.answers").mapIndexed { n, a -> text(a, "$f.answers[$n]", label = true) }
                     if (answers.size != 2) fail("$f.answers", "expected 2, has ${answers.size}")
-                    WaitMoment(wid, kind, say, answers, lines(m["react"], "$f.react", 2))
+                    val react = list(m["react"], "$f.react").mapIndexed { n, r -> if (r is List<*>) entries(r, "$f.react[$n]") else listOf(entry(r, "$f.react[$n]")) }
+                    if (react.size != 2) fail("$f.react", "expected 2, has ${react.size}")
+                    WaitMoment(wid, kind, say, answers, react.map { it.first() }, reacts = react)
                 }
                 WaitKind.DARE -> {
-                    only(m, f, setOf("id", "kind", "say", "done"))
+                    only(m, f, setOf("id", "kind", "say", "done", "heat"))
                     WaitMoment(wid, kind, say, DARE_ANSWERS, listOf(text(m["done"], "$f.done"), ""))
                 }
             }
@@ -166,10 +204,15 @@ object CookPlay {
         val tasteMap = obj(root["taste"] ?: fail("taste", "missing"), "taste")
         only(tasteMap, "taste", Taste.entries.map { it.key }.toSet())
         val taste = Taste.entries.associateWith { t -> lines(tasteMap[t.key], "taste.${t.key}") }
-        val chef = lines(root["yesChef"], "yesChef")
-        val all = waits.flatMap { listOf(it.say) + it.react } + rescue.flatMap { it.fixes } + taste.values.flatten() + chef
+        val chef = entries(root["yesChef"], "yesChef")
+        // heat-dial: lines added to the pace and kitchen bags, never one the bag has already.
+        val bags = (root["bags"]?.let { obj(it, "bags") } ?: emptyMap<String, Any?>()).entries.associate { (k, v) ->
+            val bag = PaceBag.entries.firstOrNull { it.key == k } ?: fail("bags.$k", "not a bag (bags: ${PaceBag.entries.joinToString { it.key }})")
+            bag.key to entries(v, "bags.$k").onEach { l -> if (l in bag.lines) fail("bags.$k", "\"$l\" is in the bag already") }
+        }
+        val all = waits.flatMap { listOf(it.say) + it.reacts.flatten() } + rescue.flatMap { it.fixes } + taste.values.flatten() + chef + bags.values.flatten()
         all.filter(String::isNotBlank).groupBy { it }.entries.firstOrNull { it.value.size > 1 }?.let { fail("(file)", "\"${it.key}\" is written twice") }
-        return PlayContent(waits, rescue, taste, chef)
+        return PlayContent(waits, rescue, taste, chef, heat, bags)
     }
 
     /** A dare's two buttons. */

@@ -52,8 +52,8 @@ internal object VoicePacks {
     fun path(path: String): String = root?.let { file(it, path) }?.path ?: path
 
     /** The narration of [key] in [voice] (CoachGate.narrationOf): the pack's course first, then the APK's ([assets]), as a path ClipPlayer plays. */
-    fun narration(key: String, forWho: String?, voice: String, assets: Set<String>): String? =
-        narration(root, key, forWho, voice, assets, courses)
+    fun narration(key: String, forWho: String?, voice: String, assets: Set<String>, heat: Int = com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT): String? =
+        narration(root, key, forWho, voice, assets, courses, heat)
 
     /**
      * Downloads [voice]'s pack ([BuildConfig.VOICE_PACK_URL] + "<voice>.zip") into the files dir, then [done] on the main
@@ -104,13 +104,13 @@ internal object VoicePacks {
      * into [cache]), then the same in the APK's [assets] (the course files there, as CoachGate.narrationOf takes them).
      */
     fun narration(root: File?, key: String, forWho: String?, voice: String, assets: Set<String>,
-                  cache: MutableMap<String, Set<String>> = HashMap()): String? {
+                  cache: MutableMap<String, Set<String>> = HashMap(), heat: Int = com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT): String? {
         if (root != null && ready(root, voice)) {
             val dir = File(root, "coach/$voice/course")
             val files = cache.getOrPut(voice) { dir.list().orEmpty().toSet() }
-            CoachGate.narrationOf(key, forWho, files)?.let { return File(dir, it).path }
+            CoachGate.narrationOf(key, forWho, files, heat)?.let { return File(dir, it).path }
         }
-        return CoachGate.narrationOf(key, forWho, assets)?.let { "coach/$voice/course/$it" }
+        return CoachGate.narrationOf(key, forWho, assets, heat)?.let { "coach/$voice/course/$it" }
     }
 
     /**

@@ -49,6 +49,10 @@ class CookPlayWiringTest {
         assertTrue("if (play.rescue.isNotEmpty()) TextButton(onClick = { command(CookCommand.HELP, \"button\") }) { Text(\"Help\") }" in s)
         assertTrue("rescueFix = CookPlay.turn(deps.prefs.praiseStore, \"fix.\${r.id}\", r.fixes)" in s)
         // A woman's or a man's take the player has no voice for is passed over (the coach on, nothing recorded: the line is shown).
-        assertTrue("fun voiced(line: String) = !Extras.narratesCooking() || Extras.narration(SpokenCatalog.key(line)) != null" in s)
+        // heat-dial: the yes chef praise is a bag now, drawn at the coach's dial among the lines voiced for this player.
+        assertTrue("Heated.next(\"cook.chef\", play.yesChef)" in s)
+        val heated = src("ui/cooking/Heated.kt")
+        assertTrue("fun voiced(line: String) = !Extras.narratesCooking() || Extras.narration(SpokenCatalog.key(line)) != null" in heated)
+        assertTrue("val said = pool.filter { voiced(spoken(it)) }.ifEmpty { pool }" in heated)
     }
 }

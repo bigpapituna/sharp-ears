@@ -98,6 +98,48 @@ internal object CoachCopy {
     const val COOK_NOTES_FIRST = "Finish a dish to hear the first one."
     const val COOK_NOTES_NEXT = "Cook once more to hear the next one."
     const val COOK_NOTES_PHONES = "Put your headphones in to listen."
+    /** heat-dial: how forward the coach is, Sweet / Flirty / Spicy (CoachGate.HEATS, in order), one plain line each. */
+    const val HEAT = "Heat"
+    val HEAT_NAMES = listOf("Sweet", "Flirty", "Spicy")
+    val HEAT_LINES = listOf("Warm and kind. No innuendo.", "Playful teasing and a little innuendo.",
+        "Bolder innuendo and more wanting. Never explicit.")
+}
+
+/**
+ * heat-dial: Heat, Sweet / Flirty / Spicy (CoachGate.HEAT_KEY, the profile's own file beside the voice; Flirty when never set),
+ * read at every line, so a change takes effect at the next one. Settings shows radio rows with each one's line ([rows]); the
+ * recipe page chips and the chosen one's line, as its talk level does. Only where the coach is offered and a voice chosen.
+ */
+@Composable
+private fun HeatChoice(prefs: Prefs, rows: Boolean, modifier: Modifier = Modifier) {
+    val me = LocalProfile.current
+    var heat by remember(prefs) { mutableStateOf(CoachGate.heatOf(prefs.extraString(CoachGate.HEAT_KEY))) }
+    fun set(h: Int) { heat = h; prefs.setExtraString(CoachGate.HEAT_KEY, CoachGate.heatWord(h)); Log.d(TAG, "coach: heat ${CoachGate.heatWord(h)} for ${me.id}") }
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    if (rows) Column(modifier) {
+        Text(CoachCopy.HEAT, style = MaterialTheme.typography.bodySmall, color = dim, modifier = Modifier.padding(top = 8.dp))
+        Column(Modifier.selectableGroup().padding(top = 4.dp)) {
+            for (h in com.bigpapituna.sharpears.engine.praise.Heat.RANGE) ChoiceRow(CoachCopy.HEAT_NAMES[h - 1], heat == h, CoachCopy.HEAT_LINES[h - 1]) { set(h) }
+        }
+    } else Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // ponytail: chips with the chosen one's line only, the talk level's pattern beside it; radio rows with a line each
+        // (Settings') if the recipe page should spell out all three.
+        Text(CoachCopy.HEAT, style = MaterialTheme.typography.labelLarge, color = dim)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (h in com.bigpapituna.sharpears.engine.praise.Heat.RANGE)
+                androidx.compose.material3.FilterChip(heat == h, { set(h) }, label = { Text(CoachCopy.HEAT_NAMES[h - 1]) })
+        }
+        Text(CoachCopy.HEAT_LINES[heat - 1], style = MaterialTheme.typography.bodySmall, color = dim)
+    }
+}
+
+/** heat-dial: the recipe page's Heat, beside the talk level: a grown-up (CoachGate.offered) with a voice chosen, the Plain look off. */
+@Composable
+internal fun CoachHeatPart() {
+    if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return
+    val prefs = CoachHost.prefs ?: return
+    if (CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), remember { CoachHost.voices() }.map { it.id }) == null) return
+    HeatChoice(prefs, rows = false)
 }
 
 /**
@@ -180,6 +222,8 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
             ChoiceRow(CoachCopy.AS_MAN, forStored == "m") { setFor("m") }
             ChoiceRow(CoachCopy.BY_NAME, forStored == CoachGate.NAME) { setFor(CoachGate.NAME) }
         }
+        // heat-dial: how forward the coach is, beside the voice and how it talks to you.
+        HeatChoice(prefs, rows = true)
         if (PlainLook.cheerFrequency(false, prefs.cheerFrequency) == CheerFrequency.OFF)
             Text(CoachCopy.QUIET, style = MaterialTheme.typography.bodySmall, color = dim)
         // 2.24: only through headphones (CoachHost.speakerHushed).
@@ -267,7 +311,7 @@ internal fun VoiceNoteCard(modifier: Modifier, cooking: Boolean = false) {
     // cook-notes: a dish's finish had the kitchen's own note on its finish screen (CookNoteCard), so not this one too.
     if (cooking && remember { CoachHost.cookNotesHere() }) return
     val note = remember { CoachHost.peekNote() } ?: return
-    LaunchedEffect(note) { CoachHost.noteGiven() }
+    LaunchedEffect(note) { CoachHost.noteGiven(note) }
     NoteCard(note, modifier)
 }
 

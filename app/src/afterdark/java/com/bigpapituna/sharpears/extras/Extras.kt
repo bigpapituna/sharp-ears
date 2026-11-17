@@ -85,6 +85,19 @@ object Extras {
     /** 2.27.2: the coach narrates the kitchen for the profile open now (Liam, not hushed): a cooking lesson then says only his lines. */
     fun narratesCooking(): Boolean = CoachHost.narratesCooking()
 
+    /**
+     * heat-dial: how forward the coach is for the profile open (engine/praise/Heat: 1 Sweet, 2 Flirty, 3 Spicy; the profile's
+     * own setting, Flirty when never set), or null when the coach does not narrate for it (a kid, Off, the Plain look, hushed):
+     * then every bag draws as before.
+     */
+    fun dial(): Int? = CoachHost.dial()
+
+    /** heat-dial: [line]'s heat as assets/coach/heat.json writes it (by the line or its id, then its SpokenCatalog key), or null. */
+    fun heat(line: String): Int? = CoachHost.heat(line)
+
+    /** heat-dial: the Heat setting on the recipe page, beside the talk level (where the coach is offered and a voice chosen). */
+    @Composable fun HeatPart() = com.bigpapituna.sharpears.afterdark.CoachHeatPart()
+
     /** A step, a try or a run began (a wrong key and a hint may have their line again). */
     fun stepBegan() = CoachHost.stepBegan()
 

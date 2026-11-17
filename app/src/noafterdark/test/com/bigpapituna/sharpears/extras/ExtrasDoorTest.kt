@@ -16,6 +16,9 @@ class ExtrasDoorTest {
         assertFalse(Extras.BUILT)
         assertTrue(Extras.WHATS_NEW.isEmpty())
         for (m in Moment.entries) assertNull(m.name, Extras.line(m, 5))
+        // heat-dial: no dial, no heat: every bag draws as before.
+        assertNull(Extras.dial())
+        assertNull(Extras.heat("run_03"))
         var ran = false
         Extras.afterLine { ran = true }
         assertTrue(ran)

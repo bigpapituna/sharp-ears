@@ -8,6 +8,7 @@ import com.bigpapituna.sharpears.engine.family.ProfileKind
 import com.bigpapituna.sharpears.engine.lessons.CheerCoach
 import com.bigpapituna.sharpears.engine.lessons.CheerFrequency
 import com.bigpapituna.sharpears.engine.lessons.StepPopRules
+import com.bigpapituna.sharpears.engine.praise.Heat
 import com.bigpapituna.sharpears.extras.Moment
 import java.time.LocalDate
 
@@ -19,9 +20,10 @@ import java.time.LocalDate
 
 /**
  * One recorded line: its file ("run5_03_w" is assets/coach/<voice>/run5_03_w.ogg), its bank, who it is for ([forWho]: "any",
- * or "w" / "m", the line said to a woman or to a man), the caption shown, its length.
+ * or "w" / "m", the line said to a woman or to a man), the caption shown, its length. heat-dial: [heat] as lines.json writes it
+ * (a line added with its heat), else null: assets/coach/heat.json's, else Heat.DEFAULT.
  */
-data class CoachLine(val id: String, val moment: String, val forWho: String, val caption: String, val ms: Long)
+data class CoachLine(val id: String, val moment: String, val forWho: String, val caption: String, val ms: Long, val heat: Int? = null)
 
 /**
  * A voice: its folder under assets/coach ([id], the tester's `coach_voice_id`), the name Settings shows and where in the list
@@ -57,7 +59,9 @@ class CoachBank(val lines: List<CoachLine>) {
 
         fun parse(json: String): CoachBank = CoachBank((MiniJson.read(json) as List<*>).map { e ->
             val m = e as Map<*, *>
-            CoachLine(m["id"] as String, m["moment"] as String, (m["for"] as? String) ?: ANY, m["caption"] as String, (m["ms"] as Number).toLong())
+            val id = m["id"] as String
+            CoachLine(id, m["moment"] as String, (m["for"] as? String) ?: ANY, m["caption"] as String, (m["ms"] as Number).toLong(),
+                Heat.field(m["heat"]) { throw IllegalArgumentException("lines.json: $id: $it") })
         })
     }
 }
@@ -118,9 +122,46 @@ object CoachGate {
      */
     fun narrates(p: Profile, voice: String?, plain: Boolean): Boolean = offered(p) && voice != null && !plain
 
-    /** The narration's file for [key] in a voice's course folder ([files]): the player's own variant first, then the one for anyone. */
-    fun narrationOf(key: String, forWho: String?, files: Set<String>): String? =
-        listOfNotNull(forWho?.let { "${key}_$it.ogg" }, "$key.ogg").firstOrNull { it in files }
+    /**
+     * The narration's file for [key] in a voice's course folder ([files]): the player's own variant first, then the one for
+     * anyone. heat-dial: at Sweet ([heat] 1) the sweet take "<key>_s.ogg" (the plain words, warmly) comes first, at Spicy the
+     * spicy take "<key>_h.ogg", when the voice has it; else the ordinary one, as at Flirty.
+     */
+    fun narrationOf(key: String, forWho: String?, files: Set<String>, heat: Int = Heat.DEFAULT): String? =
+        listOfNotNull(when (heat) { Heat.SWEET -> "${key}_s.ogg"; Heat.SPICY -> "${key}_h.ogg"; else -> null },
+            forWho?.let { "${key}_$it.ogg" }, "$key.ogg").firstOrNull { it in files }
+
+    /** heat-dial: Prefs key (the profile's own file, beside [KEY]): how forward the coach is, one of [HEATS]; absent is Flirty. */
+    const val HEAT_KEY = "coachHeat"
+    /** What is stored for heat 1, 2 and 3. */
+    val HEATS = listOf("sweet", "flirty", "spicy")
+
+    /** The dial for [stored] (Heat: 1 Sweet, 2 Flirty, 3 Spicy): Flirty, today's tone, when never set or unknown. */
+    fun heatOf(stored: String?): Int = HEATS.indexOf(stored).takeIf { it >= 0 }?.plus(1) ?: Heat.DEFAULT
+
+    /** What [heat] is stored as. */
+    fun heatWord(heat: Int): String = HEATS[heat.coerceIn(Heat.RANGE) - 1]
+}
+
+/**
+ * heat-dial: the heat of the lines already written, assets/coach/heat.json: {"<line id or SpokenCatalog key>": 1 | 2 | 3}.
+ * A line id is a bank line's (lines.json, "run5_03_w") or a wait moment's ("quiz-steak-rest"); a key is the 16 hex digits of
+ * a spoken line's words (a pace line, a yes chef line, a voice note's key). A line not listed is 2 (Heat.DEFAULT); a line whose
+ * own file writes its heat (lines.json, play.json, notes.json, cook_notes.json "heat") keeps its own. docs/heat-content.md.
+ */
+object HeatMap {
+    const val FILE = "coach/heat.json"
+    private val ID = Regex("[a-z0-9]+([_-][a-z0-9]+)*")
+
+    /** The file, strictly: an object of ids or keys to 1, 2 or 3; anything else throws, naming the entry. */
+    fun parse(text: String): Map<String, Int> {
+        val m = MiniJson.read(text) as? Map<*, *> ?: throw IllegalArgumentException("heat.json: not an object")
+        return m.entries.associate { (k, v) ->
+            val id = k as String
+            if (!ID.matches(id)) throw IllegalArgumentException("heat.json: \"$id\" is not a line id or key")
+            id to (Heat.field(v) { throw IllegalArgumentException("heat.json: $id: $it") } ?: throw IllegalArgumentException("heat.json: $id: no heat"))
+        }
+    }
 }
 
 /**
@@ -186,13 +227,18 @@ class CoachBrain(seed: Long = System.nanoTime(), bags: com.bigpapituna.sharpears
         return times.size < CheerCoach.perMinute(frequency)
     }
 
-    /** The line for [m] now for a player who is [forWho] (null: none allowed, or none recorded for it), recorded as played. */
-    fun pick(m: Moment, count: Int?, nowMs: Long, frequency: CheerFrequency, bank: CoachBank, forWho: String? = null): CoachLine? {
+    /**
+     * The line for [m] now for a player who is [forWho] (null: none allowed, or none recorded for it), recorded as played.
+     * heat-dial: drawn at [dial] (null: every line, as before), each line's heat its own, else [heats]' (heat.json), else 2.
+     */
+    fun pick(m: Moment, count: Int?, nowMs: Long, frequency: CheerFrequency, bank: CoachBank, forWho: String? = null,
+             dial: Int? = null, heats: Map<String, Int> = emptyMap()): CoachLine? {
         if (!allowed(m, nowMs, frequency)) return null
         val name = CoachMoments.bankOf(m, count, numbered = random.nextBoolean())
         val pool = name?.let { bank.of(it, forWho) }.orEmpty()
         if (pool.isEmpty()) return null
-        val id = bags.next("coach.$name.${forWho ?: "-"}", pool.map { it.id })
+        val heat = pool.associate { it.id to (it.heat ?: heats[it.id] ?: Heat.DEFAULT) }
+        val id = bags.heated("coach.$name.${forWho ?: "-"}", pool.map { it.id }, dial) { heat.getValue(it) }
         val line = pool.first { it.id == id }
         recent.addLast(line.id); while (recent.size > RECENT) recent.removeFirst()
         times.addLast(nowMs); lastMs = nowMs
@@ -330,6 +376,22 @@ object VoiceNotes {
         val again = (0 until size).filter { it !in COUNTED }.ifEmpty { (0 until size).toList() }
         return again[(given - size) % again.size]
     }
+
+    /**
+     * heat-dial: the note to give after [given] at [dial], of notes with [heats] (in file order), with the count to store once
+     * it is given: [index]'s, or the first after it that the voice has [recorded] and the dial draws (Heat.levels over the
+     * recorded notes' heats: the nearest when none is allowed), passing over the others. No dial: [index]'s, as before.
+     * Null when there are none (or none recorded).
+     */
+    fun pick(given: Int, heats: List<Int>, dial: Int?, recorded: (Int) -> Boolean = { true }): Pair<Int, Int>? {
+        val first = index(given, heats.size) ?: return null
+        val from = maxOf(0, given)
+        if (dial == null) return first to from + 1
+        val levels = Heat.levels(dial, heats.indices.filter(recorded).map { heats[it] }.toSet())
+        return (from until from + 2 * heats.size).firstNotNullOfOrNull { g ->
+            index(g, heats.size)!!.takeIf { heats[it] in levels && recorded(it) }?.let { it to g + 1 }
+        }
+    }
 }
 
 /**
@@ -339,7 +401,9 @@ object VoiceNotes {
  * "any" alone, or a "w" and an "m" version, recorded as <key>_w.ogg and <key>_m.ogg (the course lines' rule,
  * CoachGate.narrationOf), so a player who chose "Just use my name" never hears a w/m note.
  */
-data class CookNote(val key: String, val trigger: String, val captions: Map<String, String>) {
+data class CookNote(val key: String, val trigger: String, val captions: Map<String, String>,
+                    /** heat-dial: as its rows write it (all of a note's rows alike), else null: heat.json's, else 2. */
+                    val heat: Int? = null) {
     /** The words of the version in [file] (a course file name, "<key>_w.ogg"): the one played. */
     fun captionOf(file: String): String? = when (file) {
         "${key}_w.ogg" -> captions["w"]
@@ -360,7 +424,7 @@ object CookNotes {
     /** What the writer was asked for: this many in the sequence, and one for each milestone. */
     const val WANTED_SEQ = 30
     val FOR = setOf("any", "w", "m")
-    private val FIELDS = setOf("key", "trigger", "for", "caption")
+    private val FIELDS = setOf("key", "trigger", "for", "caption", "heat")
     private val KEY = Regex("[0-9a-f]{16}")
     private val BANNED = listOf("[", "]", "—", "–", "·", "*", " - ")
 
@@ -372,6 +436,7 @@ object CookNotes {
     fun parse(text: String): List<CookNote> {
         val rows = MiniJson.read(text) as? List<*> ?: fail("not a list")
         val byKey = LinkedHashMap<String, Pair<String, LinkedHashMap<String, String>>>()
+        val heats = HashMap<String, Int?>()
         rows.forEachIndexed { i, v ->
             val m = v as? Map<*, *> ?: fail("row ${i + 1}: not an object")
             val key = m["key"] as? String ?: fail("row ${i + 1}: no key")
@@ -385,11 +450,14 @@ object CookNotes {
             val caption = m["caption"] as? String ?: fail("$at: no caption")
             if (caption.isBlank() || caption != caption.trim()) fail("$at: the caption is blank or padded")
             BANNED.firstOrNull { it in caption }?.let { fail("$at: the caption has \"$it\" (a tag, a dash or a symbol)") }
+            val heat = Heat.field(m["heat"]) { fail("$at: $it") }
+            if (key in heats && heats[key] != heat) fail("$at: heat ${heat ?: "absent"}, its other version says ${heats[key] ?: "absent"}")
+            heats[key] = heat
             val (t, versions) = byKey.getOrPut(key) { trigger to LinkedHashMap() }
             if (t != trigger) fail("$at: trigger \"$trigger\", its other version says \"$t\"")
             if (versions.put(forWho, caption) != null) fail("$at: a second \"$forWho\" version")
         }
-        val notes = byKey.map { (k, v) -> CookNote(k, v.first, v.second) }
+        val notes = byKey.map { (k, v) -> CookNote(k, v.first, v.second, heats[k]) }
         for (n in notes) if (n.captions.keys != setOf("any") && n.captions.keys != setOf("w", "m"))
             fail("${n.key}: versions ${n.captions.keys}; a note is for anyone, or has one for a woman and one for a man")
         for (t in MILESTONES) if (notes.count { it.trigger == t } > 1) fail("two notes for \"$t\"")
@@ -432,11 +500,21 @@ object CookNotes {
         }
     }
 
-    /** The note to give: the first of [due] with a note [recorded] and not [earned], else the next such of the sequence; null: none. */
-    fun pick(notes: List<CookNote>, earned: Set<String>, due: List<String>, recorded: (String) -> Boolean): CookNote? {
+    /**
+     * The note to give: the first of [due] with a note [recorded] and not [earned], else the next such of the sequence; null:
+     * none. heat-dial: at [dial] the sequence passes over the notes the dial does not draw (Heat.levels over the open ones'
+     * heats, so the nearest heat when none is allowed); they stay unearned for another dial. A milestone is its one note,
+     * whatever its heat. A note's heat: its own, else [heats]' (heat.json), else 2.
+     */
+    fun pick(notes: List<CookNote>, earned: Set<String>, due: List<String>, recorded: (String) -> Boolean,
+             dial: Int? = null, heats: Map<String, Int> = emptyMap()): CookNote? {
         fun open(n: CookNote) = n.key !in earned && recorded(n.key)
-        return due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) } }
-            ?: notes.firstOrNull { it.trigger == SEQ && open(it) }
+        due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) } }?.let { return it }
+        val seq = notes.filter { it.trigger == SEQ && open(it) }
+        if (dial == null) return seq.firstOrNull()
+        fun heat(n: CookNote) = n.heat ?: heats[n.key] ?: Heat.DEFAULT
+        val levels = Heat.levels(dial, seq.map(::heat).toSet())
+        return seq.firstOrNull { heat(it) in levels }
     }
 
     /** A note's name in the Cookbook: its words up to the first pause after three or more, six words at most (then "..."). */
@@ -474,7 +552,7 @@ class CookNoteBook(private val book: Cookbook) {
      * heard earns nothing. What it meets joins the milestones due, a milestone kept only while its note is [recorded] in the
      * voice (one not recorded passes unheard, as it would with the coach off), so a later recording never brings back an old one.
      */
-    fun earn(at: Long, notes: List<CookNote>, recorded: (String) -> Boolean): String? {
+    fun earn(at: Long, notes: List<CookNote>, recorded: (String) -> Boolean, dial: Int? = null, heats: Map<String, Int> = emptyMap()): String? {
         val earned = earned()
         earned.firstOrNull { it.at == at }?.let { return it.key }
         if ((book.extra(HEARD)?.toLongOrNull() ?: Long.MIN_VALUE) >= at) return null
@@ -484,7 +562,7 @@ class CookNoteBook(private val book: Cookbook) {
         val given = notes.filter { it.key in keys }.map { it.trigger }.toSet()
         val due = (due() + CookNotes.met(history)).distinct()
             .filter { t -> t !in given && notes.any { it.trigger == t && it.key !in keys && recorded(it.key) } }
-        val note = CookNotes.pick(notes, keys, due, recorded)
+        val note = CookNotes.pick(notes, keys, due, recorded, dial, heats)
         book.setExtra(HEARD, at.toString())
         book.setExtra(DUE, due.filter { it != note?.trigger }.joinToString(",").ifEmpty { null })
         if (note != null) book.setExtra(EARNED, MiniJson.write((listOf(EarnedNote(note.key, at, history.first().day)) + earned).map {
@@ -494,8 +572,8 @@ class CookNoteBook(private val book: Cookbook) {
     }
 
     /** Another cook would give a note now (one of the sequence left, or a milestone due): the Cookbook's line for the next. */
-    fun next(notes: List<CookNote>, recorded: (String) -> Boolean): Boolean =
-        CookNotes.pick(notes, earned().map { it.key }.toSet(), due(), recorded) != null
+    fun next(notes: List<CookNote>, recorded: (String) -> Boolean, dial: Int? = null, heats: Map<String, Int> = emptyMap()): Boolean =
+        CookNotes.pick(notes, earned().map { it.key }.toSet(), due(), recorded, dial, heats) != null
 
     companion object {
         const val EARNED = "cookNotes"

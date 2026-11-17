@@ -111,6 +111,30 @@ internal object CoachHost {
     /** How the coach talks to the player open: "w", "m", or null (unset: only the lines for anyone). */
     private fun forWho(): String? = CoachGate.forOf(prefs?.extraString(CoachGate.FOR_KEY))
 
+    /** heat-dial: the profile's Heat setting (CoachGate.heatOf: Flirty when never set), read at every line. */
+    private fun heatDial(): Int = CoachGate.heatOf(prefs?.extraString(CoachGate.HEAT_KEY))
+
+    /**
+     * heat-dial: the dial the app's bags draw at (Extras.dial): [heatDial] while the coach narrates for the profile open
+     * (CoachGate.narrates: a grown-up, a voice chosen, the Plain look off; not hushed by Only with headphones), else null.
+     */
+    fun dial(): Int? {
+        val p = who?.invoke() ?: return null
+        val pr = prefs ?: return null
+        if (!CoachGate.narrates(p, voice(), PlainLook.on(p.audience, pr.plainLook)) || speakerHushed(pr)) return null
+        return heatDial()
+    }
+
+    /** heat-dial: assets/coach/heat.json (HeatMap), read once; a bad file logs and counts every line as 2. */
+    private var heatMap: Map<String, Int>? = null
+    private fun heats(): Map<String, Int> = heatMap ?: context?.let { c ->
+        runCatching { HeatMap.parse(c.assets.open(HeatMap.FILE).reader(Charsets.UTF_8).use { it.readText() }) }
+            .onFailure { Log.w(TAG, "coach: ${it.message}") }.getOrDefault(emptyMap()).also { heatMap = it }
+    }.orEmpty()
+
+    /** heat-dial: [line]'s heat in heat.json, by the line itself (an id) or its SpokenCatalog key; null: not listed. */
+    fun heat(line: String): Int? = heats().let { it[line] ?: it[com.bigpapituna.sharpears.engine.SpokenCatalog.key(line)] }
+
     /**
      * Lines play now for the profile open: CoachGate.on, asked of the profile as it is now (a kid, a big kid: never). Keeps the
      * tester's three super properties up to date (Tester.extra sends only a change).
@@ -131,22 +155,30 @@ internal object CoachHost {
     /** 2.24: "Only with headphones" is on and none are in: the coach says nothing (the normal voice narrates). */
     private fun speakerHushed(pr: Prefs): Boolean = pr.extraFlag(VoiceNotes.PHONES_KEY) == true && !Stage.headphones()
 
-    /** 2.24: a voice note the coach left, its [caption] and the file to play. */
-    data class Note(val caption: String, val path: String, val voiceName: String)
-    private var notes: List<Pair<String, String>>? = null
+    /** 2.24: a voice note the coach left, its [caption] and the file to play; heat-dial: [after], the count to store once given. */
+    data class Note(val caption: String, val path: String, val voiceName: String, val after: Int? = null)
+    /** notes.json's {key, caption, heat?}: the key, the caption and the heat (its own, else heat.json's, else 2). */
+    private var notes: List<Triple<String, String, Int>>? = null
 
-    /** The note a finish would give now (VoiceNotes.index), or null: no voice, the Plain look, or the voice has not recorded it. */
+    /**
+     * The note a finish would give now (VoiceNotes.pick at the Heat setting: in order, passing over the ones the dial does not
+     * draw), or null: no voice, the Plain look, or the voice has not recorded it.
+     */
     fun peekNote(): Note? {
         val pr = prefs ?: return null
         val v = voice() ?: return null
         val c = context ?: return null
         val list = notes ?: runCatching {
             (com.bigpapituna.sharpears.engine.MiniJson.read(c.assets.open("coach/notes.json").reader(Charsets.UTF_8).use { it.readText() }) as List<*>)
-                .map { e -> (e as Map<*, *>).let { it["key"] as String to it["caption"] as String } }
-        }.getOrDefault(emptyList()).also { notes = it }
-        val i = VoiceNotes.index(pr.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0, list.size) ?: return null
+                .map { e -> (e as Map<*, *>).let { m ->
+                    val key = m["key"] as String
+                    Triple(key, m["caption"] as String, com.bigpapituna.sharpears.engine.praise.Heat.field(m["heat"]) { error("notes.json: $key: $it") }
+                        ?: heats()[key] ?: com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT)
+                } }
+        }.onFailure { Log.w(TAG, "coach: ${it.message}") }.getOrDefault(emptyList()).also { notes = it }
+        val (i, after) = VoiceNotes.pick(pr.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0, list.map { it.third }, heatDial()) { narration(list[it].first) != null } ?: return null
         val path = narration(list[i].first) ?: return null
-        return Note(list[i].second, path, voices().firstOrNull { it.id == v }?.name ?: v)
+        return Note(list[i].second, path, voices().firstOrNull { it.id == v }?.name ?: v, after)
     }
 
     /** cook-notes: the kitchen's notes (assets/coach/cook_notes.json, CookNotes.parse), read once; a bad file logs and gives none. */
@@ -172,7 +204,7 @@ internal object CoachHost {
     fun cookNote(kitchen: com.bigpapituna.sharpears.data.KitchenStore, at: Long): Note? {
         if (!narratesCooking()) return null
         val notes = cookNotes()
-        val key = CookNoteBook(kitchen.book).earn(at, notes) { narration(it) != null } ?: return null
+        val key = CookNoteBook(kitchen.book).earn(at, notes, { narration(it) != null }, heatDial(), heats()) ?: return null
         Log.d(TAG, "coach: cook note $key for the cook at $at")
         return notes.firstOrNull { it.key == key }?.let { noteOf(it, evenHushed = false) }
     }
@@ -188,15 +220,15 @@ internal object CoachHost {
         if (notes.none { course(it.key, evenHushed = true) != null }) return null
         val book = CookNoteBook(kitchen.book)
         val listed = book.earned().mapNotNull { e -> notes.firstOrNull { it.key == e.key }?.let { noteOf(it, evenHushed = true) }?.let { e to it } }
-        val next = book.next(notes) { course(it, evenHushed = true) != null }
+        val next = book.next(notes, { course(it, evenHushed = true) != null }, heatDial(), heats())
         return if (listed.isEmpty() && !next) null else CookShelf(listed, next, speakerHushed(pr))
     }
 
     /** cook-notes: a dish's lesson finish gives way to its finish screen's note: the coach narrates the kitchen with one recorded. */
     fun cookNotesHere(): Boolean = narratesCooking() && cookNotes().any { narration(it.key) != null }
 
-    /** The note shown was given: the next finish gives the next one. */
-    fun noteGiven() { prefs?.let { it.setExtraString(VoiceNotes.GIVEN_KEY, ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1).toString()) } }
+    /** [n] was given: the next finish gives the next one (heat-dial: past the ones its pick passed over). */
+    fun noteGiven(n: Note) { prefs?.let { it.setExtraString(VoiceNotes.GIVEN_KEY, (n.after ?: ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1)).toString()) } }
 
     /**
      * Plays [n] now, asked by a tap: whatever the coach or the voice says stops first. 2.30.0: while it plays the coach is busy
@@ -259,7 +291,7 @@ internal object CoachHost {
             return ExtraLine(h.line.caption, CoachSound.showMs(h.line.ms))
         }
         val b = bank() ?: return null
-        val l = brain.pick(m, count, now(), frequency(), b, forWho()) ?: return null
+        val l = brain.pick(m, count, now(), frequency(), b, forWho(), heatDial(), heats()) ?: return null
         queue(Pending(l, voice()!!, m, overlay = false, ExtraTurn(startAt = now() + afterMs, waitMs = CoachSound.SHOWN_WAIT_MS, outlastsTheVoice = false)))
         return ExtraLine(l.caption, CoachSound.showMs(l.ms))
     }
@@ -270,7 +302,7 @@ internal object CoachHost {
      */
     private fun holdReaction(m: Moment, count: Int?) {
         val b = bank() ?: return
-        val l = brain.pick(m, count, now(), frequency(), b, forWho()) ?: return
+        val l = brain.pick(m, count, now(), frequency(), b, forWho(), heatDial(), heats()) ?: return
         val p = Pending(l, voice()!!, m, overlay = true, ExtraTurn(startAt = now(), waitMs = 0L, outlastsTheVoice = false))
         val before = reaction.item
         if (!reaction.offer(p, CoachHold.rank(m), now())) { Log.d(TAG, "coach: ${m.name.lowercase()} ${l.id} not held, ${before?.line?.id} says more"); return }
@@ -313,7 +345,7 @@ internal object CoachHost {
                 ExtraTurn(startAt = now(), waitMs = CoachSound.WAIT_MS, outlastsTheVoice = true), h.askedAt))
         }
         val b = bank() ?: return
-        val l = brain.pick(m, null, now(), frequency(), b, forWho()) ?: return
+        val l = brain.pick(m, null, now(), frequency(), b, forWho(), heatDial(), heats()) ?: return
         queue(Pending(l, voice()!!, m, overlay = true,
             ExtraTurn(startAt = now(), waitMs = CoachSound.waitMs(overlay = true, inTurn = false), outlastsTheVoice = true)))
     }
@@ -344,7 +376,8 @@ internal object CoachHost {
                 .also { it.prime() }
         }
         // 2.20: the downloaded pack's course first (filesDir/coach/<voice>/course, an absolute path), then the APK's.
-        return VoicePacks.narration(key, forWho(), v, files)
+        // heat-dial: the line's sweet or spicy take at Sweet or Spicy, when the voice has it (CoachGate.narrationOf).
+        return VoicePacks.narration(key, forWho(), v, files, heatDial())
     }
 
     /**

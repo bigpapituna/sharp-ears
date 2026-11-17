@@ -3436,3 +3436,75 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   flirt tails on safety lines, the 84 basics coach rows in src/main); never walked on an emulator or a phone (the cards' room,
   Help beside Repeat and Next on a narrow phone, "yes chef" and "what's next" through Android's recogniser, the note card's
   70 dp above Save); not pushed.
+
+## heat-dial: Sweet, Flirty or Spicy (2026-11-17, branch `cook-heat` from cook-fun 2.30.0 80c1e53f; version and What's new not touched)
+- Roy: the cook (any grown-up with the coach on) chooses how forward the coach is. Engine, setting and content format here;
+  the writer follows with docs/heat-content.md (what to write, where, how many).
+- Heat, as a plain number (engine/praise/Heat.kt, src/main, neutral): 1 sweet (warm, kind, no innuendo), 2 flirty (a line's
+  heat when nothing says, today's tone), 3 spicy (bolder innuendo and wanting, never explicit). `Heat.allowed`: Sweet 1, Flirty 1
+  and 2, Spicy 2 and 3; `Heat.levels`: the allowed heats a bag has, else the nearest it has (never silent). `Heat.bag`: a heat-2
+  line rotates in the bag's own key (the history from before the dial still counts), 1s in "<bag>.h1", 3s in "<bag>.h3".
+- The draw (`PraiseBags.heated(key, pool, dial, heatOf)`): no dial, `next` exactly as before; one heat, its bag; Sweet and
+  Flirty across their heats as one round (a heat picked by its unheard count, all heats' rounds restarted together, so no line
+  twice before all came); Spicy picks a 3 `Heat.REACH` (2) times as readily per unheard line and each heat restarts on its own,
+  so the 3s come round more often than chance. Rounds are per heat, per profile (Prefs.praiseStore), so a change of dial or a
+  restart loses nothing. Random is drawn for the heat only when the bag has two, so today's seeded picks are unchanged.
+- Bag lines (the dial picks among them): the praise moments of coach/<voice>/lines.json (CoachBrain.pick, its new `dial`,
+  `heats`), the 10 PaceBag bags plus the lines play.json adds to them, the wait moments and a tease's several reactions, the
+  yes chef praise (now a shuffle bag "cook.chef", no longer CookPlay.turn "play.chef"), and the voice notes of both sets
+  (VoiceNotes.pick: in order, passing over the heats the dial does not draw and the notes not recorded, the count to store in
+  Note.after; CookNotes.pick: the sequence passes over, a skipped note stays unearned; a milestone is its one note whatever its
+  heat). In the kitchen: ui/cooking/Heated.kt `Heated.next` (CookSession, RecipePage): no `Extras.dial()`, the bag as before;
+  with one, only lines the coach has recorded for this player (`voiced`, moved here from CookSession; none recorded: all), heat =
+  play.json's, else `Extras.heat(line or id)`, else `Extras.heat(words said)`, else 2.
+- Fixed lines (said as they come: steps, tips, questions, rescue fixes, taste lines, every subject's lesson lines): no heat, but
+  `CoachGate.narrationOf(key, forWho, files, heat)` plays `<key>_s.ogg` at Sweet ("[warmly] " + the plain words) and
+  `<key>_h.ogg` at Spicy when the voice has it, else the ordinary one (VoicePacks.narration passes it; CoachHost.course asks at
+  `heatDial()`). CoachRulesTest's course check allows `_s` and `_h` beside a line's own takes, never alone.
+- The heat of existing bag lines is data: src/afterdark/assets/coach/heat.json, {"<line id or SpokenCatalog key>": 1 | 2 | 3}
+  (`HeatMap.parse`, strict; a line not listed is 2; a bank line by its id, one entry for every voice; a wait moment by its id;
+  a pace, yes chef or note line by its key). New lines carry "heat" where they are written: lines.json rows (CoachBank.parse),
+  play.json (a wait moment's "heat"; a yesChef, react or bags line may be {"say", "heat"}; a tease's react[i] may be a list,
+  WaitMoment.reacts; new top-level "bags": {"<PaceBag key>": [lines]}; PlayContent.heat by id and line, .bags, .bagLines()),
+  cook_notes.json and notes.json rows ("heat", both versions of a note alike). Unknown heat, bag or field fails, named.
+- The setting (CoachUi `HeatChoice`): "Heat", Sweet "Warm and kind. No innuendo." / Flirty "Playful teasing and a little
+  innuendo." / Spicy "Bolder innuendo and more wanting. Never explicit." In Settings > Playing > Coach voice under "How should
+  your coach talk to you?" as radio rows with the line under each; on the recipe page under "While you cook" as chips with the
+  chosen one's line (`Extras.HeatPart()` -> `CoachHeatPart`: CoachGate.offered, Plain look off, a voice chosen). Stored as
+  Prefs.extraString `coachHeat` = sweet / flirty / spicy (CoachGate.HEAT_KEY, heatOf, heatWord; Flirty when never set), read at
+  every line, so a change takes effect at the next one. `CoachHost.dial()` (Extras.dial) is null unless CoachGate.narrates and
+  Only with headphones does not hush, so a kid, Off and the Plain look never feel it. The noafterdark door: dial() and heat()
+  null, HeatPart() nothing (ExtrasDoorTest). No analytics property.
+- Content samples (3 of each new kind): heat.json (comeback_t04 1, "Everything alright over there?" 1, run_03 3); play.json:
+  3 spicy tease reactions (music, apron, taster), 3 wait moments with a heat (quiz-lid-boil 1, dare-spices-away 1, tease-dance
+  3), 3 yes chef lines with heat 3 (one with a woman's and a man's take), 3 bag lines (pace.on_time 3, pace.check_in 1,
+  dinner.done 3, its plain words kept plain: "Dinner looks wonderful. You made all of that."), with 18 takes in coach_play.json; cook_notes.json 3 seq notes with heat 3 (+ liam_cook_notes.json);
+  scripts/liam_heat_moments.json (new: new praise moment lines {id <moment>_hNN[_w|_m], moment, for, heat, caption, coach}, 3);
+  src/afterdark/coach/coach_spicy.json (new: spicy takes of fixed lines {orig, coach}, 3: two rescue fixes, one taste line).
+- Recording list: CookingVoiceTest.exportTheLines now marks "bag" (PaceBag and play.json bags), "play" (wait moments,
+  reactions, yes chef) and "play fixed" (fixes, taste lines, TASTE_ASK, LAST_STEP), and exports every other subject's grown-up
+  catalog lines as "course". scripts/cooking_gap.py adds {key, orig, coach: "[warmly] " + orig, file: <key>_s} for every fixed
+  line whose take is more than one tag and the plain words (the recorded words first: the ElevenLabs index and the 2.29 render
+  list D:\tts-liam\qwen_full\lines.json, read only; else the coach rows), and {key, orig, coach, file: <key>_h} for each
+  coach_spicy.json row; neither goes into coach_cooking.json. Run (COOK_RECIPES = the media host's recipes and Trending W45):
+  10,303 lines, scripts/liam_cooking_gap.json 5,716 rows: the 733 of 2.30.0 unchanged, 21 for the samples, 4,959 _s rows
+  (cooking 1,813: step 1,459, chat 179, ask 69, play fixed 42, lesson 32, needs 24, fixed 6, how long 2; other subjects 3,146,
+  every one of them, since their takes all add flirt), 3 _h rows. 981 of the _s rows have digits in the plain words (the
+  lines' own: "You need 1 carrot, 1 onion...", "220 degrees Celsius"); the render reads them as written, as it did the takes.
+- Tests: HeatTest (7, src/test: the dials, the fallback, a content heat, no dial as before, Sweet and Flirty rounds, Spicy's
+  reach, rotation across dial changes and restarts), PlayHeatTest (3: the format, unknown heat / bag / field, the samples),
+  HeatDialTest (9, afterdark: the setting, _s / _h and their fallback, heat.json strict and bag lines only, the bank at each
+  dial, both note sets, the gate by source, the recording list's _s and _h rows, the moment lines' list, the writer's targets
+  printed and HEAT_LINES_OUT's sheet), ExtrasDoorTest (keyless: no dial), CoachRulesTest (heat.json at the top, _s / _h
+  beside), CookPlayWiringTest and KitchenFixWiringTest (Heated.next), CookNotesTest (one call's lambda in parentheses).
+  `-Psharpears.afterdark=true` full suite: 2,338 tests, 2 failed, the expected two: PopPrivateTest (no secrets.properties) and
+  CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines (241 missing, all 241 in scripts/liam_cooking_gap.json). Keyless
+  (`-Psharpears.afterdark=false`): 2,269, only PopPrivateTest; `assembleDebug` keyless ran checkNoAfterdarkDebug: no coach
+  asset, class or caption (302 captions checked). 2.30.0 had 2,319 and 2,259.
+- Open: the writer (docs/heat-content.md: 590 existing bag lines to rate, then 4 sweet lines per moment and bag, about 60 + 40
+  + 12 + 24 + 12 spicy lines, 29 spicy takes); Liam's render of the 4,959 _s and the _h rows (GPU; course_render.py ignores
+  "file", render by it), then copy into male_us/course; the new praise moment lines' post-render append to lines.json with
+  "heat" (coach_tones.py's way, not written); coach_bank.py's course step deletes any .ogg not in its indexes (as before, it would
+  take the cooking and _s / _h files too). Not walked on an emulator or a phone: the Heat rows in Settings, the chips on the
+  recipe page (three chips beside each other on a narrow phone), how Spicy sounds. The 2.24 notes.json gets no new rows (its
+  30 are counted by CoachRulesTest); if it has fewer than 4 sweet notes once rated, Sweet plays its nearest.

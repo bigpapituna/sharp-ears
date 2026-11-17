@@ -42,6 +42,15 @@ object Extras {
     /** 2.27.2: the extra narrates the kitchen for the profile open: never here. */
     fun narratesCooking(): Boolean = false
 
+    /** heat-dial: the extra's dial for the profile open (Heat, 1 to 3): none here, so every bag draws as before. */
+    fun dial(): Int? = null
+
+    /** heat-dial: [line]'s heat (by the line, its id or its key) as the extra wrote it down: none here. */
+    fun heat(line: String): Int? = null
+
+    /** heat-dial: its dial on the recipe page, beside the talk level: nothing. */
+    @Composable fun HeatPart() {}
+
     /** A step, a try or a run began. */
     fun stepBegan() {}
 

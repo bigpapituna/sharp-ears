@@ -80,7 +80,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     val learn = skills.firstOrNull { !done(COOK_PREFIX + it.recipeId) }
     // The coach as a dinner companion: a line from his bag each time a dish's page opens (grown-ups only, as cooking is).
     // 2.22.1 (QA K-09): a dinner's page only ("Tonight's dinner, made by you" read on a bean salad).
-    val coach = remember(r.id) { if (r.category != "dinner") null else PaceBag.DINNER_START.next() }
+    val coach = remember(r.id) { if (r.category != "dinner") null else Heated.next(PaceBag.DINNER_START) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp,
         containerColor = c.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
@@ -147,6 +147,8 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                     CookTalk.NORMAL -> "Each step, a word on your pace, and a check-in."; CookTalk.QUIET -> "Just the steps and the timers." },
                     style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
+            // heat-dial: the build's extra's dial, beside the talk level (nothing without it, or where it is not offered).
+            com.bigpapituna.sharpears.extras.Extras.HeatPart()
             Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = {
                     shareText(context, "Share the shopping list", r.title + (if (r.serves > 0) " for $serves" else "") + "\n\n" + lines.joinToString("\n"))

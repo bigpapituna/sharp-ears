@@ -222,7 +222,7 @@ class CookNotesTest {
         assertNull(none.cook(all, day, recorded = { false }))
         assertEquals(emptyList<String>(), none.notes.due())
         assertEquals(emptyList<EarnedNote>(), none.notes.earned())
-        assertFalse(none.notes.next(all) { false })
+        assertFalse(none.notes.next(all, { false }))
         // A milestone not recorded passes unheard; recorded later, it does not come back.
         val some = Kitchen()
         assertEquals("s1", some.cook(all, day, recorded = { it != "m-first-cook" }))

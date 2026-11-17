@@ -32,6 +32,13 @@ class CookingVoiceTest {
         return SpokenCatalog.all(lessons = cooking) - SpokenCatalog.all(lessons = emptyList()).toSet()
     }
 
+    /** heat-dial: the catalog's grown-up lines, every subject's (CoachRulesTest's "grown" without the kitchen's own). */
+    private fun courseLines(): List<String> {
+        val titles = Regex("\"title\": \"([^\"]+)\",\\s*\"composer\"").findAll(File("src/main/assets/songs/index.json").readText()).map { it.groupValues[1] }.toList()
+        val kid = SpokenCatalog.kidLines().map(SpokenCatalog::normalize).toSet()
+        return SpokenCatalog.all(titles, com.bigpapituna.sharpears.engine.subject.Courses.lessons()).filter { it !in kid }
+    }
+
     private fun keys(file: File): Set<String> = if (!file.isFile) emptySet()
         else (MiniJson.read(file.readText()) as List<*>).map { (it as Map<*, *>)["key"] as String }.toSet()
 
@@ -70,9 +77,18 @@ class CookingVoiceTest {
         val rows = LinkedHashMap<String, Map<String, String>>()
         fun add(text: String, kind: String, recipe: String) { val k = SpokenCatalog.key(text); rows.putIfAbsent(k, mapOf("key" to k, "text" to text, "kind" to kind, "recipe" to recipe)) }
         add(PREP_LINE, "fixed", "")
+        // heat-dial: a line drawn from a bag ("bag": the pace and kitchen bags, with the lines play.json adds to them; "play":
+        // the wait moments, their reactions, the yes chef praise) is chosen by the dial, so it has no sweet or spicy take;
+        // every other kind is a fixed line, said as it comes ("play fixed": a rescue fix, a taste line, the two code lines),
+        // which scripts/cooking_gap.py gives a sweet take (<key>_s) when its coach text is more than a tag and the words.
+        val content = com.bigpapituna.sharpears.engine.cooking.CookPlay.content
         val play = CookLines.play().toSet()
+        val playBag = content.bagLines().map(SpokenCatalog::normalize).toSet()
+        val bag = (com.bigpapituna.sharpears.engine.praise.PaceBag.entries.flatMap { it.lines } + content.bags.values.flatten()).map(SpokenCatalog::normalize).toSet()
         for (l in CookLines.fixed()) add(l, when {
-            l in play -> "play"
+            l in bag -> "bag"
+            l in playBag -> "play"
+            l in play -> "play fixed"
             l.startsWith("Time's up on step") -> "timer"
             l.startsWith("About ") || l.startsWith("This step takes") || l.startsWith("Another timer") || l == "The timer is up." || l == "Take as long as you need." -> "how long"
             else -> "fixed"
@@ -86,6 +102,9 @@ class CookingVoiceTest {
         }
         // 2.30.0: the road's lesson lines the session does not say itself (a line already listed keeps its kind).
         for (l in lessonLines()) add(l, "lesson", "")
+        // heat-dial: every other subject's grown-up lines too (piano, guitar, ukulele, chess...: kind "course"), so the same
+        // script lists their sweet takes; they are recorded already (CoachRulesTest), so they add no gap rows of their own.
+        for (l in courseLines()) add(l, "course", "")
         File(out).writeText(MiniJson.write(rows.values.toList()))
         println("cooking: ${rows.size} lines exported to $out")
     }

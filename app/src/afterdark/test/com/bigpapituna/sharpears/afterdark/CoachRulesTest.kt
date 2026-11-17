@@ -37,8 +37,8 @@ class CoachRulesTest {
         assertEquals("Sienna (Australian)", voices.first { it.id == "female_au" }.name)
         assertEquals(voices.size, voices.map { it.name }.toSet().size)
         // No file but the voice folders at the top (the first flat layout is gone), and 2.24's voice notes, shared by the voices,
-        // and the kitchen's (cook-notes).
-        assertEquals(listOf("cook_notes.json", "notes.json"), root.listFiles { f -> f.isFile }!!.map { it.name }.sorted())
+        // and the kitchen's (cook-notes), and the lines' heat (heat-dial).
+        assertEquals(listOf("cook_notes.json", "heat.json", "notes.json"), root.listFiles { f -> f.isFile }!!.map { it.name }.sorted())
         // Data-driven: an unknown folder sorts last by name.
         assertEquals(listOf("a", "b", "z"), CoachVoice.sorted(listOf(CoachVoice("z", "Zed", 99), CoachVoice("b", "B", 1), CoachVoice("a", "A", 0))).map { it.id })
     }
@@ -297,7 +297,9 @@ class CoachRulesTest {
             val byKey = stems.groupBy { it.substringBefore('_') }
             for ((key, variants) in byKey) {
                 assertTrue("${dir.name}: $key is a grown-up line in the catalog, a voice note, a cook note, a library step or a play line", key in grown || key in notes || key in cookNotes || key in library || key in play)
-                assertTrue("${dir.name}: $key has $variants", variants == listOf(key) || variants.sorted() == listOf("${key}_m", "${key}_w"))
+                // heat-dial: beside them, a sweet take <key>_s and a spicy one <key>_h (CoachGate.narrationOf), never alone.
+                val takes = variants - "${key}_s" - "${key}_h"
+                assertTrue("${dir.name}: $key has $variants", takes == listOf(key) || takes.sorted() == listOf("${key}_m", "${key}_w"))
             }
             // 2.18, bug 2: Liam narrates every grown-up line (a gap would switch to the pup's recording mid-lesson): re-run
             // coach_bank.py and record the missing ones before a copy change ships. Kid lines never have his narration.

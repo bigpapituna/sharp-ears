@@ -36,7 +36,7 @@ class PraiseBags(private val random: java.util.Random = java.util.Random(), priv
         var fresh = lines.filter { it.hashCode() !in r.played }
         if (fresh.isEmpty()) {
             // The round is over: its last few are carried into the next, which opens with something else.
-            r = Round(r.played.toList().takeLast(carry(lines.size)), LinkedHashSet()).also { rounds[key] = it }
+            r = newRound(key, lines.size)
             fresh = lines
         }
         val last = r.played.lastOrNull() ?: r.carry.lastOrNull()
@@ -45,6 +45,47 @@ class PraiseBags(private val random: java.util.Random = java.util.Random(), priv
         r.played += line.hashCode()
         store?.write(key, "${r.carry.joinToString(",") { hex(it) }};${r.played.joinToString(",") { hex(it) }}")
         return line
+    }
+
+    /**
+     * heat-dial: the next line of [pool] for bag [key] at [dial] (Heat), each line's heat [heatOf]. No dial (the build's extra
+     * off or absent): [next], as before. Else the heats the dial draws (Heat.levels: the allowed ones the pool has, else the
+     * nearest), each in its own round ([Heat.bag], so a change of dial keeps every round). Sweet and Flirty draw the heats
+     * together as one round: a heat is picked by how many of its lines are still unheard, and when every heat's round is over
+     * they all start again, so no line comes twice before all have come. Spicy picks a heat-3 line [Heat.REACH] times as
+     * readily as a heat-2 one, each heat starting its round again on its own, so the 3s come round more often than chance.
+     */
+    @Synchronized fun heated(key: String, pool: List<String>, dial: Int?, heatOf: (String) -> Int): String {
+        if (dial == null) return next(key, pool)
+        require(pool.isNotEmpty()) { "empty pool for $key" }
+        val by = pool.groupBy { heatOf(it).coerceIn(Heat.RANGE) }
+        val levels = Heat.levels(dial, by.keys).sorted()
+        val level = if (levels.size == 1) levels.single() else {
+            fun left(h: Int) = unheard(Heat.bag(key, h), by.getValue(h))
+            val weight = if (dial == Heat.SPICY) levels.map { h -> (left(h).takeIf { it > 0 } ?: size(by.getValue(h))) * (if (h == Heat.SPICY) Heat.REACH else 1) }
+            else {
+                if (levels.all { left(it) == 0 }) levels.forEach { newRound(Heat.bag(key, it), size(by.getValue(it))) }
+                levels.map(::left)
+            }
+            var n = random.nextInt(weight.sum())
+            levels[weight.indices.first { n -= weight[it]; n < 0 }]
+        }
+        return next(Heat.bag(key, level), by.getValue(level))
+    }
+
+    /** How many of [pool] bag [key]'s round has not played yet (0: the round is over, the next pick starts another). */
+    @Synchronized fun unheard(key: String, pool: List<String>): Int {
+        val played = round(key).played
+        return pool.distinctBy { it.hashCode() }.count { it.hashCode() !in played }
+    }
+
+    private fun size(pool: List<String>) = pool.distinctBy { it.hashCode() }.size
+
+    /** Bag [key] starts a new round now, the last few of the old one carried (a pool of [size] lines). */
+    private fun newRound(key: String, size: Int): Round {
+        val r = Round(round(key).played.toList().takeLast(carry(size)), LinkedHashSet()).also { rounds[key] = it }
+        store?.write(key, "${r.carry.joinToString(",") { hex(it) }};")
+        return r
     }
 
     /** [next] over the positions 0 until [size], for lists a screen indexes (a kid recap's three titles). */
