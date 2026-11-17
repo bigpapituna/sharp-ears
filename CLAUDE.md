@@ -3314,3 +3314,48 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   my man, sir, gorgeous man, my boy, tough guy, clever boy; one each, after the review gate) follow the precedent of the run lines in
   male_us/lines.json; whether course_render.py honours "file" for the w and m rows; none of it is rendered, so with the coach on
   these lines show on screen and are not said until Liam's render.
+
+## cook-notes: voice notes after dinner (2026-11-16, branch `cook-notes` from cook-video 2.29.0; version not bumped)
+- Roy: finishing a cook earns the next voice note from the coach, and they collect in the Cookbook. 2.24's machinery reused
+  (CoachHost.Note, playNote, the card); no second player.
+- Content: `src/afterdark/assets/coach/cook_notes.json`, [{key, trigger, for, caption}] (for = any, or a w row and an m row
+  sharing the key; never all three, the course folder's rule); trigger "seq" (given in file order) or one of
+  `CookNotes.MILESTONES` (first-cook, cook-3, cook-5, cook-10, cook-20, first-dessert, first-date-night, first-skill,
+  three-in-a-week, cooked-again, five-stars). key = SpokenCatalog.key(the any caption, or the w one). Read strictly by
+  `CookNotes.parse` (CoachRules.kt); a bad file logs `coach: cook_notes.json: ...` and gives no notes. The recording list is
+  `scripts/liam_cook_notes.json`, [{key, for, orig, coach}], coach = one tag + " " + caption. Recordings go where 2.24's do:
+  `coach/<voice>/course/<key>.ogg` or `<key>_w.ogg` / `<key>_m.ogg` (CoachGate.narrationOf, packs first). The file now holds all
+  41 notes (30 seq, 3 of them with w and m versions, and the 11 milestones, all for anyone); the writer's guide is docs/cook-notes-content.md.
+- The log (src/main, every build, neutral): engine/cooking/Cookbook.kt `Cooked` {at, recipe, day, category, shelves, rating}
+  under "cooks" in the kitchen file (500 newest), written by CookFinish when it opens (`cookAt` = rememberSaveable time, so a
+  recreate is the same cook; `cooked()` is a no-op for a time already logged); Save to Cookbook also `rate(cookAt, stars)`.
+  Before the first logged cook, the Cookbook's plates stand in (no shelves: a ponytail). `Cookbook.extra/setExtra` keep the
+  door's strings under "extra:<key>" in the same file, so backup, import and profile deletion carry them.
+- Earning (afterdark, `CookNoteBook`, Android-free): `earn(at, notes, recorded)` once a cook (HEARD = the last cook time heard;
+  the same cook asked again gives the same note, an older one nothing). `CookNotes.met(history)` is about the cook just
+  finished: count exactly 1/3/5/10/20, its kind or shelf for the first time, three or more in its ISO week, a dish logged
+  before, the cook before it saved with 5 stars (stars come after the finish screen, so heard one cook late). Met milestones
+  join DUE (kept in MILESTONES order behind older ones) only while their note is recorded in the voice; one note a cook: the
+  first due, else the next unearned seq note recorded. A milestone met while the coach was off, or not recorded, is never
+  heard later. Stored: extra:cookNotes [{key, at, day}] newest first, extra:cookNotesDue, extra:cookNotesHeard.
+- The gate: CoachHost.cookNote asks `narratesCooking()` first (a grown-up, a voice with the kitchen recorded, Plain look off,
+  not hushed by Only with headphones); `recorded` = narration(key) != null (the player's w/m file, else the any one), so a
+  "Just use my name" player skips w/m notes (they stay unearned). The composables also check CoachGate.offered and LocalPlain.
+- Screens: CookFinish shows `Extras.CookNote(kitchen, cookAt)` at the top (CoachUi.CookNoteCard, 2.24's card, NoteCard now
+  shared): "<voice name> left you a voice note", play / stop, the words once it plays; it stays through the share step.
+  LessonScreen passes `cooking` to `Extras.VoiceNote`: a dish's lesson finish shows no 2.24 note while the voice has a cook note
+  recorded (`CoachHost.cookNotesHere`). CookbookTab: `Extras.CookNotes(kitchen)` after the plates (a full-span grid item) or
+  under the empty state's button: "Voice notes", each earned note the voice has recorded, newest first, title =
+  `CookNotes.title` (the first words to the first pause after three, six words at most then "..."), the day, play / stop, the
+  words once played; then "Cook once more to hear the next one." (none earned yet: "Finish a dish to hear the first one.")
+  when another cook would give one. Locked notes' words never show. With Only with headphones on and none in, the list stays,
+  without play buttons, and says "Put your headphones in to listen." No recording in the voice: no section.
+- noafterdark: `CookNote`, `CookNotes` and `VoiceNote(cooking)` do nothing (AfterdarkWallTest: same calls, no word of it).
+  AfterdarkWallTest also checks no cook note caption is in src/main.
+- Tests: CookNotesTest (afterdark, 14: the file against the recording list, keys, collisions with notes.json /
+  coach_cooking.json / coach_pace.json, the strict parser, titles, sequence order, milestones first, several at once, each
+  milestone's rule, once only, the gate, persistence, wiring; `theWritersFileIsComplete` runs now the 41 are in), CookbookTest (the log, rate, the plates standing in, extra), CoachRulesTest (cook_notes.json at the top, course
+  files may be cook note keys), AfterdarkWallTest.
+- Open: Liam's recordings of the 41 notes (44 rows in scripts/liam_cook_notes.json) (course_render.py does not read "for": flatten
+  to key_w / key_m first); until recorded, no card and no section with Liam. Not walked on an emulator or a phone. The card
+  sits above the coach's finish line and adds about 70 dp, so on a short screen Save may need a scroll. What's new not written.

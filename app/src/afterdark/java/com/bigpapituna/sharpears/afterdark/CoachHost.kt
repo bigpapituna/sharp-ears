@@ -149,6 +149,52 @@ internal object CoachHost {
         return Note(list[i].second, path, voices().firstOrNull { it.id == v }?.name ?: v)
     }
 
+    /** cook-notes: the kitchen's notes (assets/coach/cook_notes.json, CookNotes.parse), read once; a bad file logs and gives none. */
+    private var cookNoteList: List<CookNote>? = null
+    private fun cookNotes(): List<CookNote> = cookNoteList ?: context?.let { c ->
+        runCatching { CookNotes.parse(c.assets.open(CookNotes.FILE).reader(Charsets.UTF_8).use { it.readText() }) }
+            .onFailure { Log.w(TAG, "coach: ${it.message}") }.getOrDefault(emptyList()).also { cookNoteList = it }
+    }.orEmpty()
+
+    private fun voiceName(): String = voice()?.let { v -> voices().firstOrNull { it.id == v }?.name ?: v }.orEmpty()
+
+    /** [n] as the voice open says it (the player's version, CoachGate.narrationOf) with its words, or null: not recorded. */
+    private fun noteOf(n: CookNote, evenHushed: Boolean): Note? {
+        val path = course(n.key, evenHushed) ?: return null
+        return n.captionOf(path.substringAfterLast('/'))?.let { Note(it, path, voiceName()) }
+    }
+
+    /**
+     * cook-notes: the note the cook finished at [at] earned (CookNoteBook.earn: once a cook, a milestone first, else the
+     * sequence), or null: the coach does not narrate the kitchen now (narratesCooking: a grown-up, a voice with the kitchen
+     * recorded, the Plain look off, not hushed), or no note left that the voice has recorded.
+     */
+    fun cookNote(kitchen: com.bigpapituna.sharpears.data.KitchenStore, at: Long): Note? {
+        if (!narratesCooking()) return null
+        val notes = cookNotes()
+        val key = CookNoteBook(kitchen.book).earn(at, notes) { narration(it) != null } ?: return null
+        Log.d(TAG, "coach: cook note $key for the cook at $at")
+        return notes.firstOrNull { it.key == key }?.let { noteOf(it, evenHushed = false) }
+    }
+
+    /** cook-notes: the Cookbook's "Voice notes": the notes earned that the voice has recorded, newest first, with their day. */
+    class CookShelf(val notes: List<Pair<EarnedNote, Note>>, val next: Boolean, val hushed: Boolean)
+
+    /** The shelf now, or null: the coach does not narrate the kitchen (Only with headphones aside) or has none of its notes recorded. */
+    fun cookShelf(kitchen: com.bigpapituna.sharpears.data.KitchenStore): CookShelf? {
+        val pr = prefs ?: return null
+        if (course(com.bigpapituna.sharpears.engine.SpokenCatalog.key(com.bigpapituna.sharpears.engine.cooking.COOK_ALONG), evenHushed = true) == null) return null
+        val notes = cookNotes()
+        if (notes.none { course(it.key, evenHushed = true) != null }) return null
+        val book = CookNoteBook(kitchen.book)
+        val listed = book.earned().mapNotNull { e -> notes.firstOrNull { it.key == e.key }?.let { noteOf(it, evenHushed = true) }?.let { e to it } }
+        val next = book.next(notes) { course(it, evenHushed = true) != null }
+        return if (listed.isEmpty() && !next) null else CookShelf(listed, next, speakerHushed(pr))
+    }
+
+    /** cook-notes: a dish's lesson finish gives way to its finish screen's note: the coach narrates the kitchen with one recorded. */
+    fun cookNotesHere(): Boolean = narratesCooking() && cookNotes().any { narration(it.key) != null }
+
     /** The note shown was given: the next finish gives the next one. */
     fun noteGiven() { prefs?.let { it.setExtraString(VoiceNotes.GIVEN_KEY, ((it.extraString(VoiceNotes.GIVEN_KEY)?.toIntOrNull() ?: 0) + 1).toString()) } }
 
@@ -268,11 +314,14 @@ internal object CoachHost {
      * A spoken line's narration in the coach's voice for the profile open, as an asset path, or null (the normal voice):
      * CoachGate.narrates (a grown-up with a voice chosen, the Plain look off), and the file there (CoachGate.narrationOf).
      */
-    fun narration(key: String): String? {
+    fun narration(key: String): String? = course(key, evenHushed = false)
+
+    /** [narration], or with [evenHushed] the file even while Only with headphones keeps the speaker quiet (the Cookbook's list). */
+    private fun course(key: String, evenHushed: Boolean): String? {
         val p = who?.invoke() ?: return null
         val pr = prefs ?: return null
         val v = voice() ?: return null
-        if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || speakerHushed(pr)) return null
+        if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || (!evenHushed && speakerHushed(pr))) return null
         val c = context ?: return null
         // 2.19.0 (B-02): a short listing is checked file by file (AssetIndex), never a line in the pup's voice by mistake.
         val files = courseFiles.getOrPut(v) {

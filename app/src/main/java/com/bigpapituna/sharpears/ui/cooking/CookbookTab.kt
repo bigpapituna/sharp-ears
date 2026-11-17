@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Icon
@@ -50,7 +51,7 @@ import java.time.format.DateTimeFormatter
 /**
  * 2.21: Learn's Cookbook tab for cooking: every dish saved from a finish screen, newest first, as a grid of plates (the photo
  * taken, or the dish's own picture), each with its day, rating, note and "Cook again" (its recipe page). Empty, it says so
- * warmly and points to Tonight ([onTonight]).
+ * warmly and points to Tonight ([onTonight]). cook-notes: the build's extra adds its own section under the plates (Extras.CookNotes).
  */
 @Composable
 fun KitchenCookbook(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (CourseLesson) -> Unit, onLesson: (CourseLesson) -> Unit,
@@ -63,9 +64,12 @@ fun KitchenCookbook(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (C
         Text("Your cookbook is empty for now. Cook something tonight, snap the plate, and it lives here.",
             style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 420.dp))
         ChunkyButton(onClick = onTonight) { Text("Find something for tonight") }
+        com.bigpapituna.sharpears.extras.Extras.CookNotes(kitchen, Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(top = 8.dp))
     } else LazyVerticalGrid(GridCells.Adaptive(168.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 48.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(entries, key = { it.at }) { e -> Plate(e, kitchen, onCookAgain = Recipes.find(e.recipeId)?.let { r -> { open = r } }) }
+        // cook-notes: the build's extra may list what it gave after each cook, under the plates (nothing without it).
+        item(key = "notes", span = { GridItemSpan(maxLineSpan) }) { com.bigpapituna.sharpears.extras.Extras.CookNotes(kitchen, Modifier.fillMaxWidth().padding(top = 8.dp)) }
     }
     open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null }, onStart = { l -> open = null; onCook(l) }, onLesson = { l -> open = null; onLesson(l) }) }
 }

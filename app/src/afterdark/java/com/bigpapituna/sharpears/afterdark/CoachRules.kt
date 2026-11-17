@@ -1,12 +1,15 @@
 package com.bigpapituna.sharpears.afterdark
 
 import com.bigpapituna.sharpears.engine.MiniJson
+import com.bigpapituna.sharpears.engine.cooking.Cookbook
+import com.bigpapituna.sharpears.engine.cooking.Cooked
 import com.bigpapituna.sharpears.engine.family.Profile
 import com.bigpapituna.sharpears.engine.family.ProfileKind
 import com.bigpapituna.sharpears.engine.lessons.CheerCoach
 import com.bigpapituna.sharpears.engine.lessons.CheerFrequency
 import com.bigpapituna.sharpears.engine.lessons.StepPopRules
 import com.bigpapituna.sharpears.extras.Moment
+import java.time.LocalDate
 
 /*
  * 2.16, the coach voice (CLAUDE.md "2.16 coach voice"): Roy's ElevenLabs banks, one per voice (157 lines each), a low, flirty
@@ -326,5 +329,177 @@ object VoiceNotes {
         if (given < size) return maxOf(0, given)
         val again = (0 until size).filter { it !in COUNTED }.ifEmpty { (0 until size).toList() }
         return again[(given - size) % again.size]
+    }
+}
+
+/**
+ * cook-notes: a voice note the coach leaves after a cook (assets/coach/cook_notes.json; the writer's guide is
+ * docs/cook-notes-content.md). [trigger]: [CookNotes.SEQ], the ordinary ones given in file order, or one of
+ * [CookNotes.MILESTONES], given once, the first time a cook meets it, ahead of the sequence. [captions] by who it is said to:
+ * "any" alone, or a "w" and an "m" version, recorded as <key>_w.ogg and <key>_m.ogg (the course lines' rule,
+ * CoachGate.narrationOf), so a player who chose "Just use my name" never hears a w/m note.
+ */
+data class CookNote(val key: String, val trigger: String, val captions: Map<String, String>) {
+    /** The words of the version in [file] (a course file name, "<key>_w.ogg"): the one played. */
+    fun captionOf(file: String): String? = when (file) {
+        "${key}_w.ogg" -> captions["w"]
+        "${key}_m.ogg" -> captions["m"]
+        else -> captions["any"]
+    }
+}
+
+/** A note one profile earned: its [key], the cook it came after ([at], Cooked.at) and that cook's [day]. */
+data class EarnedNote(val key: String, val at: Long, val day: LocalDate)
+
+object CookNotes {
+    const val FILE = "coach/cook_notes.json"
+    const val SEQ = "seq"
+    /** In the order they go when one cook meets several: the rest wait for the next cooks, still ahead of the sequence. */
+    val MILESTONES = listOf("first-cook", "cook-3", "cook-5", "cook-10", "cook-20", "first-dessert", "first-date-night",
+        "first-skill", "three-in-a-week", "cooked-again", "five-stars")
+    /** What the writer was asked for: this many in the sequence, and one for each milestone. */
+    const val WANTED_SEQ = 30
+    val FOR = setOf("any", "w", "m")
+    private val FIELDS = setOf("key", "trigger", "for", "caption")
+    private val KEY = Regex("[0-9a-f]{16}")
+    private val BANNED = listOf("[", "]", "—", "–", "·", "*", " - ")
+
+    /**
+     * The file, strictly: a list of {key, trigger, for (optional, "any"), caption}; a 16 hex digit key; a known trigger; a
+     * caption that is trimmed, not blank, untagged and free of dashes and symbol glyphs; a key's versions share its trigger and
+     * are "any" alone or "w" and "m"; one note a milestone at most. Anything else throws, naming the row.
+     */
+    fun parse(text: String): List<CookNote> {
+        val rows = MiniJson.read(text) as? List<*> ?: fail("not a list")
+        val byKey = LinkedHashMap<String, Pair<String, LinkedHashMap<String, String>>>()
+        rows.forEachIndexed { i, v ->
+            val m = v as? Map<*, *> ?: fail("row ${i + 1}: not an object")
+            val key = m["key"] as? String ?: fail("row ${i + 1}: no key")
+            val at = "row ${i + 1} ($key)"
+            if (!KEY.matches(key)) fail("$at: the key is not 16 lowercase hex digits")
+            (m.keys - FIELDS).firstOrNull()?.let { fail("$at: unknown field \"$it\"") }
+            val trigger = m["trigger"] as? String ?: fail("$at: no trigger")
+            if (trigger != SEQ && trigger !in MILESTONES) fail("$at: unknown trigger \"$trigger\"")
+            val forWho = (m["for"] ?: "any") as? String ?: fail("$at: \"for\" is not a string")
+            if (forWho !in FOR) fail("$at: \"for\" is \"$forWho\", not any, w or m")
+            val caption = m["caption"] as? String ?: fail("$at: no caption")
+            if (caption.isBlank() || caption != caption.trim()) fail("$at: the caption is blank or padded")
+            BANNED.firstOrNull { it in caption }?.let { fail("$at: the caption has \"$it\" (a tag, a dash or a symbol)") }
+            val (t, versions) = byKey.getOrPut(key) { trigger to LinkedHashMap() }
+            if (t != trigger) fail("$at: trigger \"$trigger\", its other version says \"$t\"")
+            if (versions.put(forWho, caption) != null) fail("$at: a second \"$forWho\" version")
+        }
+        val notes = byKey.map { (k, v) -> CookNote(k, v.first, v.second) }
+        for (n in notes) if (n.captions.keys != setOf("any") && n.captions.keys != setOf("w", "m"))
+            fail("${n.key}: versions ${n.captions.keys}; a note is for anyone, or has one for a woman and one for a man")
+        for (t in MILESTONES) if (notes.count { it.trigger == t } > 1) fail("two notes for \"$t\"")
+        return notes
+    }
+
+    private fun fail(why: String): Nothing = throw IllegalArgumentException("cook_notes.json: $why")
+
+    /** What [notes] lacks against what the writer was asked for (empty: complete). */
+    fun gaps(notes: List<CookNote>): List<String> =
+        listOfNotNull(notes.count { it.trigger == SEQ }.takeIf { it < WANTED_SEQ }?.let { "seq: $it of $WANTED_SEQ" }) +
+            MILESTONES.filter { t -> notes.none { it.trigger == t } }.map { "no note for $it" }
+
+    /**
+     * The milestones the cook just finished meets: [cooks] newest first, that cook first (Cookbook.cooks). Each is about that
+     * cook, so a milestone met while the coach was off is not heard later: the count is exactly 1, 3, 5, 10, 20; its kind or
+     * shelf for the first time; three or more in its ISO week; a dish logged before; the plate before it saved with 5 stars
+     * (the stars come after the finish screen, so the next cook hears about them).
+     */
+    fun met(cooks: List<Cooked>): List<String> {
+        val now = cooks.firstOrNull() ?: return emptyList()
+        val before = cooks.drop(1)
+        val week = Cookbook.week(now.day)
+        fun first(of: (Cooked) -> Boolean) = of(now) && before.none(of)
+        return MILESTONES.filter { t ->
+            when (t) {
+                "first-cook" -> cooks.size == 1
+                "cook-3" -> cooks.size == 3
+                "cook-5" -> cooks.size == 5
+                "cook-10" -> cooks.size == 10
+                "cook-20" -> cooks.size == 20
+                "first-dessert" -> first { it.category == "dessert" }
+                "first-date-night" -> first { "date-night" in it.shelves }
+                "first-skill" -> first { it.category == "skill" }
+                "three-in-a-week" -> cooks.count { Cookbook.week(it.day) == week } >= 3
+                "cooked-again" -> before.any { it.recipeId == now.recipeId }
+                "five-stars" -> before.firstOrNull()?.rating == 5
+                else -> false
+            }
+        }
+    }
+
+    /** The note to give: the first of [due] with a note [recorded] and not [earned], else the next such of the sequence; null: none. */
+    fun pick(notes: List<CookNote>, earned: Set<String>, due: List<String>, recorded: (String) -> Boolean): CookNote? {
+        fun open(n: CookNote) = n.key !in earned && recorded(n.key)
+        return due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) } }
+            ?: notes.firstOrNull { it.trigger == SEQ && open(it) }
+    }
+
+    /** A note's name in the Cookbook: its words up to the first pause after three or more, six words at most (then "..."). */
+    fun title(caption: String): String {
+        val words = caption.split(' ').filter { it.isNotEmpty() }
+        val out = ArrayList<String>()
+        for (w in words) {
+            out += w
+            if (out.size >= 3 && w.last() in ",.;:?!") return out.joinToString(" ").trimEnd(',', '.', ';', ':')
+            if (out.size == 6 && out.size < words.size) return out.joinToString(" ").trimEnd(',', '.', ';', ':') + "..."
+        }
+        return out.joinToString(" ")
+    }
+}
+
+/**
+ * cook-notes: the notes one profile earned and the milestones waiting, kept in its kitchen (Cookbook.extra, the "kitchen"
+ * preference file: backup, import and deleting the profile carry them). One note a cook at most, never the same twice.
+ */
+class CookNoteBook(private val book: Cookbook) {
+    /** Every note earned, newest first. */
+    fun earned(): List<EarnedNote> = runCatching {
+        (MiniJson.read(book.extra(EARNED) ?: return emptyList()) as List<*>).mapNotNull { v ->
+            val m = v as? Map<*, *> ?: return@mapNotNull null
+            runCatching { EarnedNote(m["key"] as String, (m["at"] as Number).toLong(), LocalDate.parse(m["day"] as String)) }.getOrNull()
+        }
+    }.getOrDefault(emptyList())
+
+    /** The milestones met that wait for a cook to give them (one cook met several). */
+    fun due(): List<String> = book.extra(DUE)?.split(',')?.filter { it in CookNotes.MILESTONES }.orEmpty()
+
+    /**
+     * The cook finished at [at] (logged first, Cookbook.cooked) earns its note: the key, or null. Asked again for the same cook
+     * (the finish shown again) it gives the same note or none, never a second. A cook is heard once: one no newer than the last
+     * heard earns nothing. What it meets joins the milestones due, a milestone kept only while its note is [recorded] in the
+     * voice (one not recorded passes unheard, as it would with the coach off), so a later recording never brings back an old one.
+     */
+    fun earn(at: Long, notes: List<CookNote>, recorded: (String) -> Boolean): String? {
+        val earned = earned()
+        earned.firstOrNull { it.at == at }?.let { return it.key }
+        if ((book.extra(HEARD)?.toLongOrNull() ?: Long.MIN_VALUE) >= at) return null
+        val history = book.cooks().dropWhile { it.at != at }
+        if (history.isEmpty()) return null
+        val keys = earned.map { it.key }.toSet()
+        val given = notes.filter { it.key in keys }.map { it.trigger }.toSet()
+        val due = (due() + CookNotes.met(history)).distinct()
+            .filter { t -> t !in given && notes.any { it.trigger == t && it.key !in keys && recorded(it.key) } }
+        val note = CookNotes.pick(notes, keys, due, recorded)
+        book.setExtra(HEARD, at.toString())
+        book.setExtra(DUE, due.filter { it != note?.trigger }.joinToString(",").ifEmpty { null })
+        if (note != null) book.setExtra(EARNED, MiniJson.write((listOf(EarnedNote(note.key, at, history.first().day)) + earned).map {
+            mapOf("key" to it.key, "at" to it.at, "day" to it.day.toString())
+        }))
+        return note?.key
+    }
+
+    /** Another cook would give a note now (one of the sequence left, or a milestone due): the Cookbook's line for the next. */
+    fun next(notes: List<CookNote>, recorded: (String) -> Boolean): Boolean =
+        CookNotes.pick(notes, earned().map { it.key }.toSet(), due(), recorded) != null
+
+    companion object {
+        const val EARNED = "cookNotes"
+        const val DUE = "cookNotesDue"
+        const val HEARD = "cookNotesHeard"
     }
 }

@@ -34,6 +34,10 @@ class AfterdarkWallTest {
         assertTrue(banks.size >= 3 && banks.all { it.isFile })
         val captions = banks.flatMap { b -> Regex(""""caption": "([^"]+)"""").findAll(b.readText()).map { it.groupValues[1] }.toList() }.toSet()
         assertTrue("${captions.size} captions", captions.size >= 150)
+        // cook-notes: nor the words of the kitchen's voice notes (shown only by src/afterdark, read from its assets).
+        val cookNotes = Regex(""""caption": "([^"]+)"""").findAll(File(afterdark, "assets/coach/cook_notes.json").readText()).map { it.groupValues[1] }.toList()
+        assertTrue(cookNotes.isNotEmpty())
+        for (c in cookNotes) assertTrue("\"$c\" is in main", texts.none { c in it.readText() })
         val code = texts.filter { it.extension != "md" }.map { it.readText() }
         for (c in captions) assertTrue("\"$c\" is in main", code.none { c in it })
     }

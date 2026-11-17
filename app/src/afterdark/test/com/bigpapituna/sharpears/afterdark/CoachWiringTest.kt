@@ -61,7 +61,9 @@ class CoachWiringTest {
         assertTrue("narration != null && !kid -> Source.NARRATION to narration" in policy)
         assertTrue(policy.indexOf("Source.NARRATION to narration") < policy.indexOf("Source.RECORDING to recording"))
         val host = mine("afterdark/CoachHost.kt")
-        assertTrue("if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || speakerHushed(pr)) return null" in host)
+        // cook-notes: the check is course()'s, and narration never takes the Cookbook's way round Only with headphones.
+        assertTrue("fun narration(key: String): String? = course(key, evenHushed = false)" in host)
+        assertTrue("if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || (!evenHushed && speakerHushed(pr))) return null" in host)
     }
 
     @Test fun theSettingIsAGrownUpsBehindTheGateWithTheNotice() {

@@ -64,8 +64,14 @@ object Extras {
     @Composable fun SettingsPart(prefs: Prefs, sub: @Composable (String) -> Unit) {}
 
     /** Its words over every screen: nothing. */
-    /** 2.24: its part of a grown-up's lesson finish: nothing. */
-    @Composable fun VoiceNote(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {}
+    /** 2.24: its part of a grown-up's lesson finish ([cooking]: a dish's): nothing. */
+    @Composable fun VoiceNote(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier, cooking: Boolean = false) {}
+
+    /** cook-notes: its part of a dish's finish screen, the cook finished at [at]: nothing. */
+    @Composable fun CookNote(kitchen: com.bigpapituna.sharpears.data.KitchenStore, at: Long, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {}
+
+    /** cook-notes: its section of the Cookbook tab: nothing. */
+    @Composable fun CookNotes(kitchen: com.bigpapituna.sharpears.data.KitchenStore, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {}
 
     @Composable fun Overlay() {}
 }
