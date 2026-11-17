@@ -8,7 +8,7 @@ import com.bigpapituna.sharpears.engine.theory.spokenTheory
  * 2.27.2 (Roy: "make sure that Liam's voice is the only one playing"): every line a cooking lesson says to a grown-up, so each
  * one can have Liam's narration (with the coach on, a line he has not recorded is shown, not said: SpeakingPolicy.World.narratedOnly).
  * [fixed]: the lesson's own lines, the session's bags and finishes, "how long" and the timers' lines, every time [CookPace.words]
- * can say; [of]: a recipe's, what you need as the lesson reads it and each step's text, chat and ask, with every tip and
+ * can say, and the play lines ([play], cook-play); [of]: a recipe's, what you need as the lesson reads it and each step's text, chat and ask, with every tip and
  * question its talk file adds (cook-talk, engine/cooking/Talk.kt). Not here: the session's
  * PREP_LINE (ui/cooking, the tests add it) and the finish's reward sheet (its words are the world's, shown when Liam has none).
  * scripts/liam_cooking_gap.json lists the ones still waiting for a recording (CookingVoiceTest).
@@ -31,7 +31,16 @@ object CookLines {
             add(CookPace.howLong(CookStep("t"), 1, listOf(KitchenTimer(0, null, s * 1000L)), 0))
         }
         for (i in 0 until TIMER_STEPS) add(CookTimers.line(KitchenTimer(i, null, 0)))
+        addAll(play())
     }.map(SpokenCatalog::normalize).distinct()
+
+    /**
+     * cook-play: the session's play lines ([CookPlay]): the taste card's question, "what's next" on the last step, and every
+     * line of assets/cooking/play/play.json (the wait moments, the rescue fixes, the taste answers, the yes chef praise). The
+     * coach's takes are rows of src/afterdark/coach/coach_play.json; a gendered praise line has a woman's and a man's.
+     */
+    fun play(content: PlayContent = CookPlay.content): List<String> =
+        (listOf(CookPlay.TASTE_ASK, CookPlay.LAST_STEP) + content.lines()).map(SpokenCatalog::normalize).distinct()
 
     /**
      * [r]'s lines: its lesson's (what you need, scene by scene as the lesson reads it), then each step's text, its tips and its

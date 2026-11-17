@@ -60,7 +60,9 @@ class CookingVoiceTest {
         val rows = LinkedHashMap<String, Map<String, String>>()
         fun add(text: String, kind: String, recipe: String) { val k = SpokenCatalog.key(text); rows.putIfAbsent(k, mapOf("key" to k, "text" to text, "kind" to kind, "recipe" to recipe)) }
         add(PREP_LINE, "fixed", "")
+        val play = CookLines.play().toSet()
         for (l in CookLines.fixed()) add(l, when {
+            l in play -> "play"
             l.startsWith("Time's up on step") -> "timer"
             l.startsWith("About ") || l.startsWith("This step takes") || l.startsWith("Another timer") || l == "The timer is up." || l == "Take as long as you need." -> "how long"
             else -> "fixed"
