@@ -1,0 +1,92 @@
+{
+  "id": "roast-vegetables",
+  "title": "Roasting vegetables",
+  "serves": 0,
+  "minutes": 60,
+  "ingredients": [
+    "600 g vegetables, such as carrots, parsnips, potatoes or cauliflower",
+    "2 tablespoons olive oil",
+    "half a teaspoon of salt",
+    "black pepper",
+    "half a lemon, to finish",
+    "a large, heavy baking tray"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and slide in the baking tray.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "A hot tray starts the browning the moment the vegetables land on it. A cold one lets them sit and steam.",
+      "ask": "Is the oven up to temperature?"
+    },
+    {
+      "text": "Cut the vegetables into pieces of the same size, about three centimetres.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Equal pieces cook evenly. Small ones burn while big ones are still hard."
+    },
+    {
+      "text": "Dry the vegetables well with a clean towel.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Water turns to steam in the oven and stops browning. Dry vegetables roast, wet ones steam."
+    },
+    {
+      "text": "Toss the vegetables in a bowl with the oil, salt and pepper until every piece shines.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Oil carries heat to every surface and helps browning. Tossing in a bowl coats each piece evenly, which a drizzle on the tray does not."
+    },
+    {
+      "text": "Carefully pull out the hot tray and tip the vegetables onto it in a single layer, with gaps between the pieces.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Crowded vegetables steam instead of browning. Space lets the hot air reach every side, so use two trays if needed.",
+      "ask": "Is every piece lying flat with a little space around it?"
+    },
+    {
+      "text": "Roast the vegetables for twenty minutes without touching them.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Leave them alone so the underside can brown. Each time you stir, you cool the pieces down and delay the colour.",
+      "ask": "Can you smell the vegetables starting to toast?"
+    },
+    {
+      "text": "Turn the vegetables over with a spatula and roast for fifteen minutes more.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Turning exposes the pale side to the hot tray. Scrape up any stuck bits, because they hold flavour.",
+      "ask": "Are the undersides browned?"
+    },
+    {
+      "text": "Test a piece with a fork. It should slide in easily, with browned edges.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Browned edges give flavour and a tender middle gives texture. If the centres are still firm, give them five more minutes.",
+      "ask": "Does a fork slide into the thickest piece easily?"
+    },
+    {
+      "text": "Take the tray out of the oven and season with a pinch of salt and a squeeze of lemon.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt and acid at the end wake up the flavour. The lemon cuts through the sweetness of the browned edges."
+    },
+    {
+      "text": "Serve the vegetables straight from the tray while the edges are still crisp.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Crisp edges soften as the steam gathers. Serve the tray hot."
+    }
+  ]
+}

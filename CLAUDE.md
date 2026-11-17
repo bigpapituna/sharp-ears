@@ -3212,3 +3212,35 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   files for 2.29.0 and older. Until the upload, a build with this branch shows photos on every built-in step (2.29 showed 28
   clips). Library clips keep clip-<i>.mp4 names, so a remade library clip does not reach a phone that cached it. Not run on an
   emulator or a phone.
+
+## cook-basics: eight more skills (2026-11-16, branch `cook-basics` from cook-video 2.29.0 dcb1737b; version and What's new not touched)
+- Roy: more fundamentals a home cook builds on. Eight new skill lessons in assets/cooking (strict shape, "skill": true, serves 0), each with a
+  talk file in assets/cooking/talk (2 more tips on every step, 1 more question on every step that asks one; validate_talk.py ok on all eight):
+  season-to-taste "Seasoning to taste" (10 steps; one pot of unsalted stock, tasted as salt, lemon, oil and pepper go in), broth "A chicken
+  broth" (11; bone-in thighs, the 74 C / 165 F check, seasoned to drink, chilled within two hours; says how it differs from stock),
+  roux-white-sauce "A roux and a white sauce" (11; 30 g butter, 30 g flour, 300 ml milk), tomato-sauce "A tomato sauce" (11; one tin, garlic,
+  20 minutes), caramelised-onions (10; about an hour, three timers), roast-vegetables "Roasting vegetables" (10; 220 C / 425 F, a hot tray, a
+  single layer), pasta-water "Pasta and its water" (11; 200 g spaghetti, salt, the saved water, finished in the pan), mayonnaise "Mayonnaise
+  and aioli" (12; the raw-egg caution is step 1's text, two days in the fridge at most, how to rescue a split sauce).
+- Road order (Recipes.BUNDLED, skills now 16): knife-cuts, pan-heat, season-to-taste, eggs-three-ways, roast-vegetables, caramelised-onions,
+  pan-sauce, tomato-sauce, roux-white-sauce, stock, broth, vinaigrette, mayonnaise, rice, pasta-water, searing. The old eight keep their order.
+- Wired: Recipes.BUNDLED; CourseCooking TECHNIQUE_PHOTOS (the closest technique photo over each "what you need" scene; season-to-taste has none,
+  so its recipe picture shows); PantryPicker `recipeArt` (a borrowed picture each); Kitchen.SKILLS chips (tomato-sauce, pasta-water,
+  roux-white-sauce, caramelised-onions, roast-vegetables, mayonnaise; none for broth, which a dish pours in as it does stock, nor for
+  season-to-taste, which every dish does; today shakshuka, bolognese, the curry and the spaghetti show Tomato sauce, the spaghetti and
+  bolognese Pasta, the cod Roasting, the other dinners are unchanged); StepPhotos (each step borrows an existing photo, only host paths
+  already uploaded or local drawables, so nothing new to upload; scripts/steps-map-basics.json is merged into art/steps/steps-map.json's map by
+  scripts/step_photos.py, which regenerated the file with 8 lines more and nothing else changed); the spoken catalog (it reads Courses, so
+  packs-spoken-keys.txt gained 61 lines). coach_cooking.json gained 84 rows (one per new step text, the coach's gentle line around it; two step
+  texts already had rows) because CourseContentTest wants a row for every step.
+- Written to the repo's rules: step text and tips have numbers as words (a temperature keeps its digits), no `!`, no long dash, none of next,
+  done, finished, repeat, again, how long; chat at most 25 words, ask at most 15; checkIn 120 on a step over 300 s, else 0.
+- Tests: BasicsTest (new: shape, a tip on every step, no digits or command words, talk files, road order, the safety lines, the chips),
+  RecipeTest, CourseContentTest and SubjectTest counts 8 to 16, packs-spoken-keys.txt regenerated. Afterdark full suite: 2,274 tests, 3 failed:
+  PopPrivateTest (no secrets.properties, expected) and the two that name the new lines as unrecorded, left failing on purpose:
+  CookingVoiceTest "440 cooking lines have no narration of Liam's" (every new step, tip, question and what-you-need scene) and CoachRulesTest
+  "Liam narrates every grown-up line; missing ... of 241". Keyless: AfterdarkWallTest, ExtrasDoorTest, BasicsTest, RecipeTest and
+  CourseContentTest pass.
+- Open: Liam's render of the 440 lines (CookingVoiceTest.exportTheLines with COOK_LINES_OUT, scripts/cooking_gap.py, the render, copy into
+  male_us/course); the covers and step photos wanted (docs/ART-REQUESTS.md "cook-basics"); Kitchen chips are keywords, so a library dish that
+  says "roast the" or "cooking water" carries them too; not walked on an emulator or a phone; not pushed.

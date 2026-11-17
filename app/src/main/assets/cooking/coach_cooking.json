@@ -30133,5 +30133,425 @@
     "key": "0eee5eb8308604f2",
     "orig": "Go gently, so the berries sit on top and do not break the surface.",
     "coach": "[low voice] Go gently, so the berries sit on top and do not break the surface."
+  },
+  {
+    "key": "7aa3943a5d1383c9",
+    "orig": "Pour the stock into a small pot and warm it over medium-low heat until it steams.",
+    "coach": "[warmly] Pour the stock into a small pot and warm it over medium-low heat until it steams. Nothing fancy yet. Just warmth, and you."
+  },
+  {
+    "key": "8517aa96bc3fbc8a",
+    "orig": "Ladle a spoonful of the plain stock into a cup to keep, then taste what is in the pot.",
+    "coach": "[low voice] Ladle a spoonful of the plain stock into a cup to keep, then taste what is in the pot. Mm. Take your time with it."
+  },
+  {
+    "key": "39938855a269c809",
+    "orig": "Add a small pinch of salt, stir, and taste it with a clean spoon.",
+    "coach": "[warmly] Add a small pinch of salt, stir, and taste it with a clean spoon. Just a little. You can always add more."
+  },
+  {
+    "key": "154fbafec8df6ef0",
+    "orig": "Add one more pinch of salt, stir, and taste.",
+    "coach": "[seductive] Add one more pinch of salt, stir, and taste. Slow and steady. I like how careful you are."
+  },
+  {
+    "key": "943b0eef05b7f103",
+    "orig": "Squeeze in a few drops of lemon juice, stir, and taste.",
+    "coach": "[chuckles softly] Now for a little zing. Squeeze in a few drops of lemon juice, stir, and taste."
+  },
+  {
+    "key": "d0b1ed75315e4578",
+    "orig": "Stir in half a teaspoon of olive oil and taste.",
+    "coach": "[low voice] Stir in half a teaspoon of olive oil and taste. Smooth. Let it linger."
+  },
+  {
+    "key": "aef594ff814ead68",
+    "orig": "Grind in a little black pepper, or add a tiny pinch of chilli flakes, stir, and taste.",
+    "coach": "[seductive] A little heat never hurt anyone. Grind in a little black pepper, or add a tiny pinch of chilli flakes, stir, and taste."
+  },
+  {
+    "key": "2f686429dbc0b834",
+    "orig": "Taste once more and ask what it needs: salt if it is flat, lemon if it is heavy, oil if it is thin.",
+    "coach": "[warmly] Taste once more and ask what it needs: salt if it is flat, lemon if it is heavy, oil if it is thin. You are getting good at this."
+  },
+  {
+    "key": "46bdb449b5e8c228",
+    "orig": "Taste the pot beside the plain spoonful in the cup.",
+    "coach": "[chuckles softly] Taste the pot beside the plain spoonful in the cup. See what you did there? Not bad at all."
+  },
+  {
+    "key": "f208ffdd6242f429",
+    "orig": "Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat.",
+    "coach": "[low voice] Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat. There. You earned that mug."
+  },
+  {
+    "key": "f81e5b59fd46f557",
+    "orig": "Put the chicken in a large pot.",
+    "coach": "[warmly] Put the chicken in a large pot. Then wash your hands, and come straight back to me."
+  },
+  {
+    "key": "37f63e5442dccf6b",
+    "orig": "Cut the onion, carrots and celery into big chunks and crush the garlic with the flat of a knife.",
+    "coach": "[low voice] Cut the onion, carrots and celery into big chunks and crush the garlic with the flat of a knife. Rough and rustic. I like it."
+  },
+  {
+    "key": "a1264d8989bd358a",
+    "orig": "Add the vegetables, garlic, bay leaf and peppercorns to the pot.",
+    "coach": "[warmly] Add the vegetables, garlic, bay leaf and peppercorns to the pot. Everything in one pot. Cosy."
+  },
+  {
+    "key": "d9b9cb044035c7f0",
+    "orig": "Pour in cold water until everything is covered by about three centimetres.",
+    "coach": "[chuckles softly] Cold water. Bear with me, it warms up. Pour in cold water until everything is covered by about three centimetres."
+  },
+  {
+    "key": "77691e9fc96fec3f",
+    "orig": "Bring the pot slowly to a gentle simmer over medium heat.",
+    "coach": "[low voice] Bring the pot slowly to a gentle simmer over medium heat. Good things take their time."
+  },
+  {
+    "key": "4dd14fac04fb6f43",
+    "orig": "Skim the grey foam off the surface with a spoon.",
+    "coach": "[warmly] Skim the grey foam off the surface with a spoon. Gentle hands. Just like that."
+  },
+  {
+    "key": "b0de497de9c9e993",
+    "orig": "Simmer the broth, partly covered, over low heat for forty minutes.",
+    "coach": "[seductive] Simmer the broth, partly covered, over low heat for forty minutes. Forty quiet minutes. Come sit with me."
+  },
+  {
+    "key": "20b6c909bf6e06c7",
+    "orig": "Lift out one piece of chicken and check that the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit.",
+    "coach": "[warmly] Lift out one piece of chicken and check that the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit. Careful and thorough. That is what I like."
+  },
+  {
+    "key": "cb37d697c2992636",
+    "orig": "Lift out the chicken, then strain the broth through a sieve into a clean pot.",
+    "coach": "[low voice] Lift out the chicken, then strain the broth through a sieve into a clean pot. Slowly now. Steady hands."
+  },
+  {
+    "key": "dc2139a4a967a37a",
+    "orig": "Taste the hot broth and stir in salt, a pinch at a time, until it tastes good enough to drink.",
+    "coach": "[seductive] Taste it. Go on. Taste the hot broth and stir in salt, a pinch at a time, until it tastes good enough to drink."
+  },
+  {
+    "key": "524e6405c0b7e3d8",
+    "orig": "Let the broth cool for ten minutes, then chill it in the fridge within two hours of cooking.",
+    "coach": "[warmly] Let the broth cool for ten minutes, then chill it in the fridge within two hours of cooking. Now go and put your feet up."
+  },
+  {
+    "key": "4eecae376ee8875c",
+    "orig": "Warm the milk in a small pot until it steams, but do not let it boil.",
+    "coach": "[warmly] Warm the milk in a small pot until it steams, but do not let it boil. Warm, never boiling. We are going for gentle."
+  },
+  {
+    "key": "dd6899c25cc2217d",
+    "orig": "Melt the butter in a medium pot over medium-low heat.",
+    "coach": "[low voice] Melt the butter in a medium pot over medium-low heat. Watch it melt. Isn't that lovely?"
+  },
+  {
+    "key": "3400ecd4d12d3a9b",
+    "orig": "Add the flour all at once and whisk to a smooth, thick paste.",
+    "coach": "[chuckles softly] Add the flour all at once and whisk to a smooth, thick paste. All at once. Do not be shy."
+  },
+  {
+    "key": "e18cc63f64e98cf5",
+    "orig": "Cook the roux for one minute, whisking, until it bubbles gently and smells like warm biscuits.",
+    "coach": "[seductive] Cook the roux for one minute, whisking, until it bubbles gently and smells like warm biscuits. Mm, that smell. Keep whisking for me."
+  },
+  {
+    "key": "643a0b3f6e1d7c69",
+    "orig": "Take the pot off the heat, pour in a splash of warm milk, and whisk to a smooth paste.",
+    "coach": "[low voice] Take the pot off the heat, pour in a splash of warm milk, and whisk to a smooth paste. Smooth, no lumps. Show off a little."
+  },
+  {
+    "key": "c61d3c9aaf71d984",
+    "orig": "Return the pot to medium heat and pour in the rest of the milk in three parts, whisking until smooth each time.",
+    "coach": "[warmly] Return the pot to medium heat and pour in the rest of the milk in three parts, whisking until smooth each time. A little at a time. That is how it is done."
+  },
+  {
+    "key": "5c8221cf937773f3",
+    "orig": "Simmer the sauce for five minutes, stirring often, until it coats the back of a spoon.",
+    "coach": "[seductive] Simmer the sauce for five minutes, stirring often, until it coats the back of a spoon. Keep stirring. I love watching it come together."
+  },
+  {
+    "key": "c8082c0cd1532c11",
+    "orig": "Season with a pinch of salt and a little nutmeg or pepper, and taste.",
+    "coach": "[chuckles softly] Season with a pinch of salt and a little nutmeg or pepper, and taste. Go on, have a taste. You have earned it."
+  },
+  {
+    "key": "896a8a48fe6f9d88",
+    "orig": "Lift the spoon and tilt it. If the sauce clings in an even coat and runs slowly, it is thick enough.",
+    "coach": "[low voice] Lift the spoon and tilt it. If the sauce clings in an even coat and runs slowly, it is thick enough. Perfect. Silky, and all yours."
+  },
+  {
+    "key": "2b92b0b13dbf4f2b",
+    "orig": "Fix any problems: whisk in a splash of milk if it is too thick, or simmer a little more if it is thin.",
+    "coach": "[warmly] Fix any problems: whisk in a splash of milk if it is too thick, or simmer a little more if it is thin. No panic. Everything can be fixed."
+  },
+  {
+    "key": "c0f16ee3e150755e",
+    "orig": "Press a piece of baking paper onto the surface of the sauce so a skin does not form.",
+    "coach": "[low voice] Press a piece of baking paper onto the surface of the sauce so a skin does not form. Tuck it in. Nice and snug."
+  },
+  {
+    "key": "1a96c9a122f9530e",
+    "orig": "Tip the tomatoes into a bowl and crush each one with your hand.",
+    "coach": "[chuckles softly] Tip the tomatoes into a bowl and crush each one with your hand. Go on, get your hands in there."
+  },
+  {
+    "key": "cc4fa636e778aa71",
+    "orig": "Add the garlic and chilli and cook for thirty to sixty seconds, until fragrant but still pale.",
+    "coach": "[seductive] Add the garlic and chilli and cook for thirty to sixty seconds, until fragrant but still pale. Breathe that in. Mm."
+  },
+  {
+    "key": "42321bb5d003f6d1",
+    "orig": "Pour in the crushed tomatoes and a pinch of salt, and stir.",
+    "coach": "[warmly] Pour in the crushed tomatoes and a pinch of salt, and stir. Careful. Mind that spitting."
+  },
+  {
+    "key": "552fcb2627f4b835",
+    "orig": "Bring the sauce to a gentle simmer, then turn the heat down low.",
+    "coach": "[low voice] Bring the sauce to a gentle simmer, then turn the heat down low. Nice and slow now."
+  },
+  {
+    "key": "dbaefe0662cb488c",
+    "orig": "Simmer the sauce for twenty minutes, stirring now and then, until it is thick and a little oil shows at the edges.",
+    "coach": "[seductive] Simmer the sauce for twenty minutes, stirring now and then, until it is thick and a little oil shows at the edges. Twenty minutes of simmering. Perfect time for a little music."
+  },
+  {
+    "key": "cadd8e8541bbe044",
+    "orig": "Taste the sauce. If it tastes sharp, stir in a pinch of sugar.",
+    "coach": "[chuckles softly] Taste the sauce. If it tastes sharp, stir in a pinch of sugar. Taste first. Then I will tell you what I think."
+  },
+  {
+    "key": "c542737b1b5217fd",
+    "orig": "Add salt a pinch at a time until the sauce tastes bright and full.",
+    "coach": "[warmly] Add salt a pinch at a time until the sauce tastes bright and full. A pinch at a time. You know the rhythm."
+  },
+  {
+    "key": "f71aa497b561c8fb",
+    "orig": "Tear in the basil and take the pan off the heat.",
+    "coach": "[low voice] Tear in the basil and take the pan off the heat. Smell that. Fresh and green."
+  },
+  {
+    "key": "42d995067fb88719",
+    "orig": "Spoon the sauce into a clean jar, and keep it in the fridge once it has cooled.",
+    "coach": "[warmly] Spoon the sauce into a clean jar, and keep it in the fridge once it has cooled. A jar of something good, waiting for you."
+  },
+  {
+    "key": "c7c6143d68ddf84d",
+    "orig": "Cut the onions in half from tip to root and peel them.",
+    "coach": "[warmly] Cut the onions in half from tip to root and peel them. Tears are allowed. I will not tell anyone."
+  },
+  {
+    "key": "4e8ab124646401e0",
+    "orig": "Slice each half into thin half moons, about the thickness of a coin.",
+    "coach": "[low voice] Slice each half into thin half moons, about the thickness of a coin. A big pile now. It will shrink, just trust me."
+  },
+  {
+    "key": "5a82be88b57d77e9",
+    "orig": "Melt the butter with the oil in a wide, heavy pan over medium-low heat.",
+    "coach": "[warmly] Melt the butter with the oil in a wide, heavy pan over medium-low heat. Low and slow. This one is not for rushing."
+  },
+  {
+    "key": "12ee343fa16cca0a",
+    "orig": "Add the onions and a big pinch of salt, and stir until every slice glistens.",
+    "coach": "[chuckles softly] Add the onions and a big pinch of salt, and stir until every slice glistens. Look at that pile. Dive in."
+  },
+  {
+    "key": "aff335f14f069407",
+    "orig": "Cook the onions for ten minutes, stirring every couple of minutes, until they are soft and see-through.",
+    "coach": "[low voice] Cook the onions for ten minutes, stirring every couple of minutes, until they are soft and see-through. Stir. Breathe. Enjoy the smell."
+  },
+  {
+    "key": "e7e68ef88a061c15",
+    "orig": "Cook the onions on low for fifteen more minutes, stirring now and then, until they turn golden.",
+    "coach": "[seductive] Cook the onions on low for fifteen more minutes, stirring now and then, until they turn golden. See that golden glow? You did that."
+  },
+  {
+    "key": "0516d0987e71bcc8",
+    "orig": "Add a splash of water and scrape the browned bits from the bottom of the pan.",
+    "coach": "[warmly] Add a splash of water and scrape the browned bits from the bottom of the pan. That is where all the flavour hides."
+  },
+  {
+    "key": "701a1399dd650668",
+    "orig": "Cook the onions for fifteen minutes more, adding a splash of water whenever the pan goes dry, until deep brown and jammy.",
+    "coach": "[seductive] Cook the onions for fifteen minutes more, adding a splash of water whenever the pan goes dry, until deep brown and jammy. Slow and sweet. Good things come to those who wait."
+  },
+  {
+    "key": "b339c15de26f41fa",
+    "orig": "Taste a spoonful. Add a pinch of salt if it needs it, and a few drops of vinegar or lemon juice to sharpen.",
+    "coach": "[low voice] Go on. Taste what an hour of patience gets you. Taste a spoonful. Add a pinch of salt if it needs it, and a few drops of vinegar or lemon juice to sharpen."
+  },
+  {
+    "key": "b78152dc895f9419",
+    "orig": "Spoon the onions onto a plate and let them cool, then put them in a clean container.",
+    "coach": "[warmly] Spoon the onions onto a plate and let them cool, then put them in a clean container. Worth every minute. Save some for me."
+  },
+  {
+    "key": "ee3568ce1dff4e0d",
+    "orig": "Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and slide in the baking tray.",
+    "coach": "[warmly] Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and slide in the baking tray. Let it get nice and hot. We will be patient."
+  },
+  {
+    "key": "5587e65891b950ef",
+    "orig": "Cut the vegetables into pieces of the same size, about three centimetres.",
+    "coach": "[low voice] Cut the vegetables into pieces of the same size, about three centimetres. Even pieces. I love a tidy cook."
+  },
+  {
+    "key": "1aee723379c596cb",
+    "orig": "Dry the vegetables well with a clean towel.",
+    "coach": "[chuckles softly] Dry the vegetables well with a clean towel. Every last drop. I'll wait, I'm patient."
+  },
+  {
+    "key": "1372b8cce1d52656",
+    "orig": "Toss the vegetables in a bowl with the oil, salt and pepper until every piece shines.",
+    "coach": "[warmly] Toss the vegetables in a bowl with the oil, salt and pepper until every piece shines. Make every piece shine for me."
+  },
+  {
+    "key": "9eeec7c139120274",
+    "orig": "Carefully pull out the hot tray and tip the vegetables onto it in a single layer, with gaps between the pieces.",
+    "coach": "[seductive] Carefully pull out the hot tray and tip the vegetables onto it in a single layer, with gaps between the pieces. Careful with that tray. It is hot, and so are you."
+  },
+  {
+    "key": "5e9b75ce98115beb",
+    "orig": "Roast the vegetables for twenty minutes without touching them.",
+    "coach": "[low voice] Roast the vegetables for twenty minutes without touching them. Hands off. Let the heat do the work."
+  },
+  {
+    "key": "71225de161a953e4",
+    "orig": "Turn the vegetables over with a spatula and roast for fifteen minutes more.",
+    "coach": "[warmly] Turn the vegetables over with a spatula and roast for fifteen minutes more. Flip them gently. Show them some care."
+  },
+  {
+    "key": "e28a9ed6e656f26a",
+    "orig": "Test a piece with a fork. It should slide in easily, with browned edges.",
+    "coach": "[chuckles softly] Test a piece with a fork. It should slide in easily, with browned edges. Taste one. I won't tell."
+  },
+  {
+    "key": "d143153680e6b882",
+    "orig": "Take the tray out of the oven and season with a pinch of salt and a squeeze of lemon.",
+    "coach": "[seductive] Take the tray out of the oven and season with a pinch of salt and a squeeze of lemon. A squeeze of lemon. Sharp and sweet, just right."
+  },
+  {
+    "key": "1ce4c8d46b3cda0d",
+    "orig": "Serve the vegetables straight from the tray while the edges are still crisp.",
+    "coach": "[warmly] Serve the vegetables straight from the tray while the edges are still crisp. Golden and crisp. Come and get it."
+  },
+  {
+    "key": "207cba028fdfd699",
+    "orig": "Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat.",
+    "coach": "[warmly] Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat. Plenty of time to get ready. Pour yourself something."
+  },
+  {
+    "key": "3827b1a93c2d7917",
+    "orig": "While you wait, slice the garlic thinly and grate the Parmesan.",
+    "coach": "[low voice] While you wait, slice the garlic thinly and grate the Parmesan. Prep now, so you can relax later."
+  },
+  {
+    "key": "529b9e9ae443b255",
+    "orig": "Add the salt to the boiling water and stir to dissolve it.",
+    "coach": "[chuckles softly] Add the salt to the boiling water and stir to dissolve it. More than you think. Be bold."
+  },
+  {
+    "key": "0052bf2d67ae9921",
+    "orig": "Add the spaghetti and stir for the first thirty seconds.",
+    "coach": "[warmly] Add the spaghetti and stir for the first thirty seconds. Keep them moving, the way you keep me on my toes."
+  },
+  {
+    "key": "2b845bdccc874775",
+    "orig": "Cook the pasta for two minutes less than the packet says, about eight minutes.",
+    "coach": "[seductive] Cook the pasta for two minutes less than the packet says, about eight minutes. Eight minutes. Perfect for a slow glance across the kitchen."
+  },
+  {
+    "key": "a2b72984fc004c68",
+    "orig": "While the pasta cooks, warm the olive oil in a wide pan over low heat and add the garlic and chilli.",
+    "coach": "[low voice] While the pasta cooks, warm the olive oil in a wide pan over low heat and add the garlic and chilli. Mm. Garlic and oil. That smell."
+  },
+  {
+    "key": "c1324f4fe5329b2a",
+    "orig": "Taste a strand. It should be tender outside, with a firm bite in the centre.",
+    "coach": "[chuckles softly] Taste a strand. It should be tender outside, with a firm bite in the centre. Taste it. I trust your tongue."
+  },
+  {
+    "key": "d422e7c1bef95310",
+    "orig": "Scoop out a mugful of the cooking water first, then lift the pasta into the pan with tongs.",
+    "coach": "[seductive] Scoop out a mugful of the cooking water first, then lift the pasta into the pan with tongs. Save that water. It is liquid gold."
+  },
+  {
+    "key": "e842030ba8446aae",
+    "orig": "Toss the pasta over medium heat for about two minutes, adding splashes of cooking water until the sauce turns glossy.",
+    "coach": "[low voice] Toss the pasta over medium heat for about two minutes, adding splashes of cooking water until the sauce turns glossy. Toss it. Watch it turn silky."
+  },
+  {
+    "key": "af0c5576ce527cbb",
+    "orig": "Take the pan off the heat, add half the Parmesan and the parsley, and toss.",
+    "coach": "[warmly] Take the pan off the heat, add half the Parmesan and the parsley, and toss. Off the heat. Let it melt in its own time."
+  },
+  {
+    "key": "b008001c4ef9a5b7",
+    "orig": "Taste, add a pinch of salt only if it needs it, and serve at once with the rest of the Parmesan.",
+    "coach": "[seductive] Taste, add a pinch of salt only if it needs it, and serve at once with the rest of the Parmesan. Two forks, one bowl. Just a thought."
+  },
+  {
+    "key": "e5785abbec6a7a6a",
+    "orig": "Use a very fresh egg, ideally pasteurised, since the yolk stays raw. Skip this for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Use a very fresh egg, ideally pasteurised, since the yolk stays raw. Skip this for anyone pregnant, very young, elderly or unwell. Safety first. Then we play."
+  },
+  {
+    "key": "2e563a913a444b2b",
+    "orig": "Separate the egg and put the yolk in a medium bowl set on a damp cloth.",
+    "coach": "[low voice] Separate the egg and put the yolk in a medium bowl set on a damp cloth. Steady the bowl. I will be right here."
+  },
+  {
+    "key": "9d1c4381f97fb820",
+    "orig": "Add the mustard, lemon juice and salt to the yolk and whisk for thirty seconds.",
+    "coach": "[chuckles softly] Add the mustard, lemon juice and salt to the yolk and whisk for thirty seconds. Whisk like you mean it."
+  },
+  {
+    "key": "719816b74cfdb1ba",
+    "orig": "Whisk in the oil a few drops at a time until about a quarter of it is in.",
+    "coach": "[seductive] Whisk in the oil a few drops at a time until about a quarter of it is in. Drop by drop. Slow and steady, just like that."
+  },
+  {
+    "key": "64a2a70ae11dc897",
+    "orig": "Once it is thick, pour in the rest of the oil in a thin, steady stream, still whisking.",
+    "coach": "[low voice] Once it is thick, pour in the rest of the oil in a thin, steady stream, still whisking. That is it. Feel it thicken."
+  },
+  {
+    "key": "5715d0f68010740d",
+    "orig": "Whisk in half a teaspoon of cold water if the mayonnaise is too thick.",
+    "coach": "[warmly] Whisk in half a teaspoon of cold water if the mayonnaise is too thick. Just a touch. You will know when."
+  },
+  {
+    "key": "6243153f8bfd7d50",
+    "orig": "Taste the mayonnaise and add salt or a few more drops of lemon juice until it tastes bright.",
+    "coach": "[seductive] A little taste for me. Taste the mayonnaise and add salt or a few more drops of lemon juice until it tastes bright."
+  },
+  {
+    "key": "0d9fc0f313e2bc5c",
+    "orig": "Scoop half the mayonnaise into a small bowl for the aioli and keep the other half plain.",
+    "coach": "[warmly] Scoop half the mayonnaise into a small bowl for the aioli and keep the other half plain. Half and half. Always fair."
+  },
+  {
+    "key": "d85c693d8b982c51",
+    "orig": "Crush the garlic with a pinch of salt until it makes a smooth paste.",
+    "coach": "[chuckles softly] Crush the garlic with a pinch of salt until it makes a smooth paste. Press and drag. A little pressure goes a long way."
+  },
+  {
+    "key": "ed2172c001fc9018",
+    "orig": "Stir the garlic paste into the mayonnaise in the small bowl, and taste.",
+    "coach": "[low voice] Stir the garlic paste into the mayonnaise in the small bowl, and taste. Bold, and a little dangerous. My favourite."
+  },
+  {
+    "key": "f7ed3aabd16fda1b",
+    "orig": "If the sauce splits, whisk it, a little at a time, into a fresh yolk in a clean bowl. If it has not, carry on.",
+    "coach": "[warmly] If the sauce splits, whisk it, a little at a time, into a fresh yolk in a clean bowl. If it has not, carry on. Don't worry. Even the best of us split now and then."
+  },
+  {
+    "key": "2cdb3ee59c7f0afc",
+    "orig": "Spoon the sauces into clean jars, cover them, and keep them in the fridge for no more than two days.",
+    "coach": "[seductive] Spoon the sauces into clean jars, cover them, and keep them in the fridge for no more than two days. Two jars, two days. Make them count."
   }
 ]

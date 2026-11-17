@@ -1,0 +1,91 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a small pot so the milk heats fast and stays close to hand.",
+    "Whole milk gives the creamiest sauce. Lower-fat milk works but tastes a little thinner."
+   ],
+   "ask": [
+    "Is the milk steaming, but not bubbling hard?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Butter should melt slowly and stay pale. Brown butter would give a nuttier, darker sauce.",
+    "Medium-low gives you time. A roux can scorch quickly if the pot gets too hot."
+   ],
+   "ask": [
+    "Is the butter completely melted and still pale?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Whisk right into the corners of the pot. Dry flour hiding there turns into lumps later.",
+    "Equal butter and flour by weight is the classic roux, and it is easy to remember."
+   ]
+  },
+  "3": {
+   "chat": [
+    "A raw floury taste is the most common fault in white sauce. This minute is what prevents it.",
+    "Keep the whisk moving across the bottom of the pot so the roux cooks evenly."
+   ],
+   "ask": [
+    "Does it smell sweet and floury, not toasted?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Take the pot off the heat for a moment. It gives you control and stops anything from catching.",
+    "Whisk hard as the milk goes in. The paste will look stiff, and that is fine."
+   ],
+   "ask": [
+    "Does the paste look glossy and thick?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "A balloon whisk makes this easy. A wooden spoon works too, with a bit more patience.",
+    "Scrape the corners of the pot with each pass, until the sauce is smooth before you pour more."
+   ]
+  },
+  "6": {
+   "chat": [
+    "The sauce thickens more as it cooks and as it cools, so judge it while it is hot and slightly loose.",
+    "Keep the heat low enough that only a few bubbles burp up. A hard boil can scorch it."
+   ],
+   "ask": [
+    "Does it leave a thin, even coat on the spoon?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Add nutmeg a tiny pinch at a time. It is strong, and too much overwhelms the milk.",
+    "Taste with a clean spoon. If it tastes flat, add a little more salt or a drop of lemon juice."
+   ],
+   "ask": [
+    "Does it taste savoury, with no raw flour?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Thicker sauce is for lasagne and croquettes. Thinner sauce suits gratins and soups.",
+    "The method is the same for any thickness. The only change is the amount of milk."
+   ],
+   "ask": [
+    "Does the sauce cling in a smooth, even coat?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "If you find lumps, whisk hard first. A sieve will catch any that stay.",
+    "Add liquid a spoonful at a time and taste, so you do not thin out the seasoning."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Use the sauce hot, or let it cool and keep it in the fridge for two days.",
+    "Stir in grated cheese off the heat for a cheese sauce, or herbs to serve with fish."
+   ]
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a large, wide pot. Pasta cooks evenly when the water has room to circulate.",
+    "Do not add oil to the water. It does not stop sticking, and it keeps the sauce from clinging."
+   ],
+   "ask": [
+    "Are big bubbles rolling across the whole surface?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Grate the cheese on the fine side. Fine shreds melt into the sauce rather than clump.",
+    "Slice the garlic thin and even, so the slices cook at the same speed."
+   ]
+  },
+  "2": {
+   "chat": [
+    "It looks like a lot of salt. Most of it stays in the water, and the pasta takes up only a little.",
+    "Taste the water if you like. It should be pleasantly salty but not harsh."
+   ],
+   "ask": [
+    "Has all the salt dissolved?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Push long pasta down as it softens, until the water covers it.",
+    "Keep the heat high so the water comes back to a boil fast."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Packet times are a guide. Your own tasting is the real test.",
+    "Brands vary. If the packet says ten minutes, start tasting at eight."
+   ],
+   "ask": [
+    "Is the pasta softening, with a firm centre?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Start the pan while the pasta cooks, so the sauce base is ready the moment the pasta is.",
+    "If the garlic colours early, take the pan off the heat. Burnt garlic turns the whole sauce bitter."
+   ],
+   "ask": [
+    "Is the garlic pale gold, not brown?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Fish out one strand with tongs and let it cool for a moment before you bite.",
+    "Look at a cut strand. A pale dot in the centre means it still has some bite left."
+   ],
+   "ask": [
+    "Is the middle firm, but not hard or chalky?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Scoop the water before you lift the pasta. Once it goes down the sink, it is gone for good.",
+    "Do not rinse the pasta. The starch on its surface helps the sauce cling."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Add water a splash at a time. You can always add more, but you cannot take it out.",
+    "Keep the pasta moving with the tongs. Tossing helps the starch bind the sauce."
+   ],
+   "ask": [
+    "Does the sauce coat each strand with a silky shine?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "If the sauce is tight, add a splash more of the water. It loosens the sauce without thinning the flavour.",
+    "Cheese and pasta water already carry salt, so taste before you add more."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Warm the bowls under hot tap water and dry them. Pasta cools fast on a cold plate.",
+    "If it tightens before you eat, a splash of hot water and a toss will loosen it."
+   ]
+  }
+ }
+}

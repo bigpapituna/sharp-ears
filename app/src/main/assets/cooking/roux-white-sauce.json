@@ -1,0 +1,100 @@
+{
+  "id": "roux-white-sauce",
+  "title": "A roux and a white sauce",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "30 g butter",
+    "30 g plain flour",
+    "300 ml milk",
+    "a pinch of salt",
+    "a pinch of nutmeg or black pepper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Warm the milk in a small pot until it steams, but do not let it boil.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Warm milk blends into the roux smoothly. Cold milk can make the sauce seize into lumps.",
+      "ask": "Is the milk steaming, with tiny bubbles at the edge?"
+    },
+    {
+      "text": "Melt the butter in a medium pot over medium-low heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Low heat melts butter without browning it, and a wide base makes whisking easier.",
+      "ask": "Has the butter melted without browning?"
+    },
+    {
+      "text": "Add the flour all at once and whisk to a smooth, thick paste.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter and flour cooked together is a roux. The fat coats the flour, so it can thicken the milk without clumping."
+    },
+    {
+      "text": "Cook the roux for one minute, whisking, until it bubbles gently and smells like warm biscuits.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "This cooks off the raw flour taste. For a white sauce, stop before it takes any colour.",
+      "ask": "Is the roux bubbling gently and still pale?"
+    },
+    {
+      "text": "Take the pot off the heat, pour in a splash of warm milk, and whisk to a smooth paste.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A small splash first makes a thick paste. Then you can loosen it step by step without lumps.",
+      "ask": "Is the paste completely smooth?"
+    },
+    {
+      "text": "Return the pot to medium heat and pour in the rest of the milk in three parts, whisking until smooth each time.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Adding the milk gradually lets the starch swell evenly. Pour it all in at once and lumps are likely."
+    },
+    {
+      "text": "Simmer the sauce for five minutes, stirring often, until it coats the back of a spoon.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Flour only thickens once it has simmered. Keep stirring around the edges, where it catches first.",
+      "ask": "Does the sauce coat the back of the spoon?"
+    },
+    {
+      "text": "Season with a pinch of salt and a little nutmeg or pepper, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "White sauce is a blank canvas, so seasoning matters. Nutmeg adds a gentle warmth that suits milk.",
+      "ask": "Does it taste creamy and gently seasoned?"
+    },
+    {
+      "text": "Lift the spoon and tilt it. If the sauce clings in an even coat and runs slowly, it is thick enough.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A coating sauce should flow slowly, like thick cream. It will thicken a little more as it cools.",
+      "ask": "Does the sauce run slowly off the spoon?"
+    },
+    {
+      "text": "Fix any problems: whisk in a splash of milk if it is too thick, or simmer a little more if it is thin.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sauce is forgiving. Milk loosens it and more simmering thickens it, so you can always bring it back."
+    },
+    {
+      "text": "Press a piece of baking paper onto the surface of the sauce so a skin does not form.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Warm milk sauces form a skin as they stand. Paper pressed on top keeps the air off."
+    }
+  ]
+}

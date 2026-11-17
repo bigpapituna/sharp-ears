@@ -1,0 +1,108 @@
+{
+  "id": "mayonnaise",
+  "title": "Mayonnaise and aioli",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "1 very fresh egg yolk, pasteurised if you can",
+    "1 teaspoon Dijon mustard",
+    "1 teaspoon lemon juice or white wine vinegar",
+    "150 ml neutral oil, such as sunflower or light olive oil",
+    "a pinch of salt",
+    "1 small clove garlic, for the aioli",
+    "1 teaspoon cold water, if needed"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Use a very fresh egg, ideally pasteurised, since the yolk stays raw. Skip this for anyone pregnant, very young, elderly or unwell.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raw egg can carry salmonella, even when it is very fresh. Pasteurised eggs remove most of that risk, and keeping the egg cold helps too."
+    },
+    {
+      "text": "Separate the egg and put the yolk in a medium bowl set on a damp cloth.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The damp cloth holds the bowl still, which frees both hands for whisking. Keep the white for an omelette."
+    },
+    {
+      "text": "Add the mustard, lemon juice and salt to the yolk and whisk for thirty seconds.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The yolk and the mustard are emulsifiers. They let the oil and the lemon join together and stay joined.",
+      "ask": "Is the base smooth and slightly paler?"
+    },
+    {
+      "text": "Whisk in the oil a few drops at a time until about a quarter of it is in.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This slow start is the whole secret. A few drops at a time lets the yolk break the oil into tiny droplets that hold.",
+      "ask": "Is the mixture thickening and turning pale and creamy?"
+    },
+    {
+      "text": "Once it is thick, pour in the rest of the oil in a thin, steady stream, still whisking.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Now the emulsion is strong and can take more oil. A thin stream keeps it from overwhelming the yolk.",
+      "ask": "Is the mayonnaise thick, pale and glossy?"
+    },
+    {
+      "text": "Whisk in half a teaspoon of cold water if the mayonnaise is too thick.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A little water loosens a stiff mayonnaise and makes it paler and lighter. Add it a few drops at a time."
+    },
+    {
+      "text": "Taste the mayonnaise and add salt or a few more drops of lemon juice until it tastes bright.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Taste a little on a spoon. Acid and salt both bring out the richness, so a few drops can lift it.",
+      "ask": "Does it taste rich and bright, not flat?"
+    },
+    {
+      "text": "Scoop half the mayonnaise into a small bowl for the aioli and keep the other half plain.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Aioli began as a garlic sauce from the Mediterranean. Today it is usually garlic mayonnaise, which is easy to make."
+    },
+    {
+      "text": "Crush the garlic with a pinch of salt until it makes a smooth paste.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt works like sand, breaking the garlic into a paste. Raw garlic is strong, so one small clove is plenty.",
+      "ask": "Is the garlic paste completely smooth?"
+    },
+    {
+      "text": "Stir the garlic paste into the mayonnaise in the small bowl, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Garlic gets stronger as it sits. Add a little less than you want, and let it rest for ten minutes before you decide.",
+      "ask": "Does it taste of garlic, without being harsh?"
+    },
+    {
+      "text": "If the sauce splits, whisk it, a little at a time, into a fresh yolk in a clean bowl. If it has not, carry on.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A split sauce is common and easy to rescue. A fresh yolk gives the broken sauce a new base to join."
+    },
+    {
+      "text": "Spoon the sauces into clean jars, cover them, and keep them in the fridge for no more than two days.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Homemade mayonnaise has no preservatives and holds raw egg, so keep it cold and use it within two days. Throw it out if in doubt."
+    }
+  ]
+}

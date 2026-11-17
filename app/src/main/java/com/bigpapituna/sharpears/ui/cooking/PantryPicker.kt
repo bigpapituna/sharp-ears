@@ -79,6 +79,15 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "vinaigrette" -> R.drawable.skill_vinaigrette
     "rice" -> R.drawable.skill_rice
     "searing" -> R.drawable.skill_searing
+    // cook-basics: no covers made yet, the closest existing picture stands in (docs/ART-REQUESTS.md lists the covers wanted).
+    "season-to-taste" -> R.drawable.skill_vinaigrette
+    "broth" -> R.drawable.skill_stock
+    "roux-white-sauce" -> R.drawable.skill_pan_sauce
+    "tomato-sauce" -> R.drawable.dinner_shakshuka
+    "caramelised-onions" -> R.drawable.technique_dice
+    "roast-vegetables" -> R.drawable.technique_sear_crust
+    "pasta-water" -> R.drawable.dinner_spaghetti
+    "mayonnaise" -> R.drawable.technique_emulsion
     "garlic-tomato-spaghetti" -> R.drawable.dinner_spaghetti
     "shakshuka" -> R.drawable.dinner_shakshuka
     "potato-onion-frittata" -> R.drawable.dinner_frittata

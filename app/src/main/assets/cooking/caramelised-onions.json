@@ -1,0 +1,92 @@
+{
+  "id": "caramelised-onions",
+  "title": "Caramelised onions",
+  "serves": 0,
+  "minutes": 60,
+  "ingredients": [
+    "3 large onions, about 700 g",
+    "1 tablespoon butter",
+    "1 tablespoon olive oil",
+    "a big pinch of salt",
+    "a splash of water",
+    "a few drops of vinegar or lemon juice, if you like"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Cut the onions in half from tip to root and peel them.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Halving from tip to root leaves a flat side to rest on the board, so the onion stays steady while you slice."
+    },
+    {
+      "text": "Slice each half into thin half moons, about the thickness of a coin.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Even slices cook at the same pace. Thin ones melt down, and thick ones stay chewy."
+    },
+    {
+      "text": "Melt the butter with the oil in a wide, heavy pan over medium-low heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter gives flavour and oil stops it from burning. A wide, heavy pan gives the onions room and an even heat.",
+      "ask": "Is the butter melted and foaming softly?"
+    },
+    {
+      "text": "Add the onions and a big pinch of salt, and stir until every slice glistens.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt pulls the water out of the onions, which helps them soften and keeps them from catching."
+    },
+    {
+      "text": "Cook the onions for ten minutes, stirring every couple of minutes, until they are soft and see-through.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "At this stage you are softening them, not browning them. Pale and floppy is exactly right.",
+      "ask": "Are the onions soft and see-through, with no real colour?"
+    },
+    {
+      "text": "Cook the onions on low for fifteen more minutes, stirring now and then, until they turn golden.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Now the natural sugars start to brown. Stir more often, because sugars catch quickly.",
+      "ask": "Are the onions turning a pale golden colour?"
+    },
+    {
+      "text": "Add a splash of water and scrape the browned bits from the bottom of the pan.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is the same trick as a pan sauce. The brown film is concentrated flavour, and water lifts it back into the onions."
+    },
+    {
+      "text": "Cook the onions for fifteen minutes more, adding a splash of water whenever the pan goes dry, until deep brown and jammy.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Patience is the whole technique. Sugars deepen slowly into brown and sweet, and rushing them gives bitter and burnt.",
+      "ask": "Are they deep brown, soft and sticky like jam?"
+    },
+    {
+      "text": "Taste a spoonful. Add a pinch of salt if it needs it, and a few drops of vinegar or lemon juice to sharpen.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Caramelised onions are very sweet. A little salt and a touch of acid balance them.",
+      "ask": "Does it taste sweet and savoury, not bitter?"
+    },
+    {
+      "text": "Spoon the onions onto a plate and let them cool, then put them in a clean container.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Spread on a plate they cool quickly, which is safer than a hot pot sitting for hours."
+    }
+  ]
+}

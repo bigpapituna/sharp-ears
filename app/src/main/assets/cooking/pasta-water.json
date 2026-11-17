@@ -1,0 +1,102 @@
+{
+  "id": "pasta-water",
+  "title": "Pasta and its water",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "200 g spaghetti",
+    "2 litres water",
+    "20 g fine salt, about one tablespoon",
+    "3 tablespoons olive oil",
+    "3 cloves garlic",
+    "a pinch of chilli flakes",
+    "30 g Parmesan cheese",
+    "a small handful of parsley"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat.",
+      "seconds": 480,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "A lid saves time. Pasta needs a big pot of water so the strands have room to move and do not clump.",
+      "ask": "Is the water at a full rolling boil?"
+    },
+    {
+      "text": "While you wait, slice the garlic thinly and grate the Parmesan.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Do all your cutting now. Once the pasta is in, the timing is tight and you will not want to stop."
+    },
+    {
+      "text": "Add the salt to the boiling water and stir to dissolve it.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pasta absorbs water as it cooks, so this is your only chance to season it through. The water should taste like a well-salted soup.",
+      "ask": "Does the water taste pleasantly salty, like soup?"
+    },
+    {
+      "text": "Add the spaghetti and stir for the first thirty seconds.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pasta sticks together in the first minute, while the starch is wet. Stirring keeps every strand apart."
+    },
+    {
+      "text": "Cook the pasta for two minutes less than the packet says, about eight minutes.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Pasta finishes cooking in the pan with the sauce, so you pull it from the water while it is still firm in the middle.",
+      "ask": "Is the water still at a steady boil?"
+    },
+    {
+      "text": "While the pasta cooks, warm the olive oil in a wide pan over low heat and add the garlic and chilli.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A wide pan gives the pasta room to toss. Keep the heat low so the garlic turns soft and golden, not brown.",
+      "ask": "Is the garlic gently sizzling and fragrant?"
+    },
+    {
+      "text": "Taste a strand. It should be tender outside, with a firm bite in the centre.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tasting beats the clock. You want it a little firmer than you would eat it, because it cooks on in the pan.",
+      "ask": "Does the pasta still have a firm bite in the middle?"
+    },
+    {
+      "text": "Scoop out a mugful of the cooking water first, then lift the pasta into the pan with tongs.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The water is cloudy with starch and salt. It is the secret ingredient that turns oil and cheese into a silky sauce."
+    },
+    {
+      "text": "Toss the pasta over medium heat for about two minutes, adding splashes of cooking water until the sauce turns glossy.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "The starch in the water binds the oil and water into a creamy sauce. This is called an emulsion.",
+      "ask": "Is the sauce glossy and clinging to the pasta?"
+    },
+    {
+      "text": "Take the pan off the heat, add half the Parmesan and the parsley, and toss.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cheese added off the heat melts smoothly. On direct heat it can clump and turn stringy."
+    },
+    {
+      "text": "Taste, add a pinch of salt only if it needs it, and serve at once with the rest of the Parmesan.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pasta waits for no one. As it stands the starch sets and the sauce tightens, so serve it straight away."
+    }
+  ]
+}

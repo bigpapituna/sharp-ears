@@ -1,0 +1,93 @@
+{
+  "id": "season-to-taste",
+  "title": "Seasoning to taste",
+  "serves": 0,
+  "minutes": 15,
+  "ingredients": [
+    "500 ml unsalted stock or broth, homemade or low-sodium",
+    "fine salt",
+    "half a lemon",
+    "2 teaspoons olive oil",
+    "black pepper, or a pinch of chilli flakes",
+    "a small pot and a clean spoon for every taste"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Pour the stock into a small pot and warm it over medium-low heat until it steams.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Warm food shows its flavour better than cold food. Always taste at the temperature you will serve.",
+      "ask": "Is the stock steaming gently, without boiling?"
+    },
+    {
+      "text": "Ladle a spoonful of the plain stock into a cup to keep, then taste what is in the pot.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is your starting point. Plain stock tastes flat and a little empty, and that is exactly why we begin here."
+    },
+    {
+      "text": "Add a small pinch of salt, stir, and taste it with a clean spoon.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt does more than make food salty. It pulls the flavour forward, so the stock tastes more like itself.",
+      "ask": "Does it taste fuller, not only saltier?"
+    },
+    {
+      "text": "Add one more pinch of salt, stir, and taste.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stop when the flavour is clear and you no longer notice the salt. Past that point it only tastes salty."
+    },
+    {
+      "text": "Squeeze in a few drops of lemon juice, stir, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Something sharp, like lemon or vinegar, lifts food that tastes heavy or dull. It should brighten, not turn sour.",
+      "ask": "Does it taste brighter, with a clean edge?"
+    },
+    {
+      "text": "Stir in half a teaspoon of olive oil and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fat carries flavour and rounds off the edges. The stock should feel softer and linger on your tongue.",
+      "ask": "Does it feel softer and rounder in your mouth?"
+    },
+    {
+      "text": "Grind in a little black pepper, or add a tiny pinch of chilli flakes, stir, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Heat from pepper or chilli adds warmth and a little spark. Start small, because the heat builds as you taste.",
+      "ask": "Do you feel a gentle warmth at the back of your tongue?"
+    },
+    {
+      "text": "Taste once more and ask what it needs: salt if it is flat, lemon if it is heavy, oil if it is thin.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is the whole habit. Taste, name what is missing, fix one thing, and taste once more.",
+      "ask": "Can you name one thing the stock still needs?"
+    },
+    {
+      "text": "Taste the pot beside the plain spoonful in the cup.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Same stock, four small additions. This is what seasoning is: finding what the food was missing."
+    },
+    {
+      "text": "Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Use this order in every dish. Salt early so it blends in, but save the lemon and the final taste for the end."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Bone-in thighs and drumsticks are ideal. The bone adds body, the meat adds flavour, and both stay juicy.",
+    "Wash your hands and the board after touching raw chicken, before you touch anything else."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Do not bother to peel the carrots. A scrub is enough, and the skins add colour.",
+    "Crushing the garlic breaks it open so it flavours the broth, without the work of chopping."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Peppercorns go in whole. Ground pepper would cloud the broth and turn bitter in the long heat.",
+    "The bay leaf is quiet at first, but over the simmer it adds a gentle, savoury background."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Use just enough water to cover. The less water, the more flavour in every cup.",
+    "Fill from the cold tap. Hot tap water picks up more from old pipes and is not meant for cooking."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Watch for tiny bubbles first, then a shiver across the surface. That is the simmer you want.",
+    "Leave the lid off while it comes up to heat, so you can watch it."
+   ],
+   "ask": [
+    "Is the surface just starting to tremble?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Skim most of it, not all of it. A few specks will not matter.",
+    "Use a wide spoon and tip the foam into a cup, not back into the pot."
+   ]
+  },
+  "6": {
+   "chat": [
+    "A lid left slightly open keeps the simmer gentle and stops too much liquid from boiling away.",
+    "Look in occasionally. If the bubbles grow bigger, turn the heat down a little."
+   ],
+   "ask": [
+    "Is the broth barely moving, with a gentle shimmer?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "If it has not reached that temperature, put it back and give it ten minutes before you check it once more.",
+    "Check the thickest part, close to the bone, because that is the last place to cook."
+   ],
+   "ask": [
+    "Is the meat white right through, with clear juices?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Set the sieve over the clean pot before you lift the first ladle, so nothing splashes.",
+    "Throw away the vegetables and bones. They have given everything and are soft and tired."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Season it while it is hot. Hot broth shows you how it will taste when you serve it.",
+    "If you plan to cook with it later, season lightly now and add salt to the dish at the end."
+   ],
+   "ask": [
+    "Does it taste savoury without tasting salty?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Keep it in the fridge for three or four days, or freeze it for up to three months.",
+    "Skim the fat from the top once it is cold, or leave it in for extra richness in soup."
+   ]
+  }
+ }
+}
