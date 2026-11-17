@@ -66,6 +66,7 @@ import com.bigpapituna.sharpears.data.AppClock
 import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.data.Share
 import com.bigpapituna.sharpears.engine.cooking.CookbookEntry
+import com.bigpapituna.sharpears.engine.cooking.Cooked
 import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.ui.ChunkyButton
 import kotlinx.coroutines.Dispatchers
@@ -91,6 +92,10 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
     var notes by rememberSaveable { mutableStateOf("") }
     var saved by rememberSaveable { mutableStateOf(false) }
     var noCamera by remember { mutableStateOf(false) }
+    // cook-notes: the finish's own time is the cook's id, saved so a recreate is the same cook: logged once (Cookbook.cooks),
+    // and the build's extra gives at most one thing for it (Extras.CookNote).
+    val cookAt = rememberSaveable { System.currentTimeMillis() }
+    remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves)) }
     // 2.22.1 (QA K-03): the finish takes no tap for a moment, so a second tap on the last step's Finish (or Next) never opens
     // the camera or saves by itself.
     var armed by remember { mutableStateOf(false) }
@@ -125,6 +130,7 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
     val photoMax = (maxHeight * 0.36f).coerceAtLeast(160.dp)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
+        com.bigpapituna.sharpears.extras.Extras.CookNote(kitchen, cookAt, Modifier.widthIn(max = 520.dp).fillMaxWidth())
         if (!saved) {
             CoachLine(line, Modifier.fillMaxWidth())
             Box(Modifier.widthIn(max = 520.dp).heightIn(max = photoMax).aspectRatio(4f / 3f).clip(MaterialTheme.shapes.large)
@@ -154,6 +160,7 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
                 ChunkyButton(onClick = {
                     if (!armed) return@ChunkyButton
                     kitchen.book.add(CookbookEntry(System.currentTimeMillis(), r.id, r.title, r.category, AppClock.today(), rating, notes.trim(), photo))
+                    kitchen.book.rate(cookAt, rating)
                     saved = true
                     Log.d(TAG, "cook: ${r.id} saved to the cookbook, $rating stars, photo ${photo ?: "none"}")
                 }) { Text("Save to Cookbook") }

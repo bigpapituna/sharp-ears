@@ -8,6 +8,13 @@ import java.time.temporal.IsoFields
 data class CookbookEntry(val at: Long, val recipeId: String, val title: String, val category: String, val day: LocalDate,
                          val rating: Int, val notes: String, val photo: String?)
 
+/**
+ * cook-notes: a cook that reached its finish screen (saved to the Cookbook or not), [at] the finish's own time (its id), with
+ * what the dish was ([category], "skill" for a skill; Tonight's [shelves]) and, once its plate is saved, its [rating].
+ */
+data class Cooked(val at: Long, val recipeId: String, val day: LocalDate, val category: String, val shelves: List<String> = emptyList(),
+                  val rating: Int = 0)
+
 /** Where the kitchen keeps its strings: the profile's own preference file in the app (data/KitchenStore.kt), a map in a test. */
 interface KitchenStorage {
     fun get(key: String): String?
@@ -23,6 +30,32 @@ class Cookbook(private val store: KitchenStorage) {
 
     /** [e] saved at the top. */
     fun add(e: CookbookEntry) = store.put(BOOK, encode(listOf(e) + entries().filter { it.at != e.at }))
+
+    /**
+     * cook-notes: every cook that reached its finish, newest first, [COOKS_MAX] at most. Before the first is logged, the
+     * Cookbook's plates stand in (a profile that cooked before this log existed is not on its first cook).
+     * `// ponytail: the plates have no shelves, so a date-night dish cooked before the log does not count as one.`
+     */
+    fun cooks(): List<Cooked> = store.get(COOKS)?.let { runCatching { decodeCooks(it) }.getOrDefault(emptyList()) }
+        ?: entries().map { Cooked(it.at, it.recipeId, it.day, it.category, rating = it.rating) }
+
+    /** [c] logged at the top; false when a cook with its time is logged already (the finish shown again after a recreate). */
+    fun cooked(c: Cooked): Boolean {
+        val all = cooks()
+        if (all.any { it.at == c.at }) return false
+        store.put(COOKS, encodeCooks((listOf(c) + all).take(COOKS_MAX)))
+        return true
+    }
+
+    /** The plate of the cook finished at [at] was saved with [rating] stars. */
+    fun rate(at: Long, rating: Int) {
+        val all = cooks()
+        if (all.any { it.at == at }) store.put(COOKS, encodeCooks(all.map { if (it.at == at) it.copy(rating = rating.coerceIn(0, 5)) else it }))
+    }
+
+    /** A string the build's extra keeps with this profile's kitchen (extras/Extras.kt), under its own [key]; null removes it. */
+    fun extra(key: String): String? = store.get(EXTRA + key)
+    fun setExtra(key: String, value: String?) = store.put(EXTRA + key, value)
 
     /** The dinners planned for [week] ([week] of a date); none when the plan kept is another week's. */
     fun plan(week: String): List<String> = store.get(PLAN)?.split('|')?.takeIf { it.size == 2 && it[0] == week }
@@ -40,6 +73,21 @@ class Cookbook(private val store: KitchenStorage) {
         private const val BOOK = "cookbook"
         private const val PLAN = "plan"
         private const val SERVES = "serves:"
+        private const val COOKS = "cooks"
+        private const val EXTRA = "extra:"
+        const val COOKS_MAX = 500
+
+        fun encodeCooks(cooks: List<Cooked>): String = MiniJson.write(cooks.map { c ->
+            mapOf("at" to c.at, "recipe" to c.recipeId, "day" to c.day.toString(), "category" to c.category, "shelves" to c.shelves, "rating" to c.rating)
+        })
+
+        fun decodeCooks(text: String): List<Cooked> = (MiniJson.read(text) as List<*>).mapNotNull { v ->
+            val m = v as? Map<*, *> ?: return@mapNotNull null
+            runCatching {
+                Cooked((m["at"] as Number).toLong(), m["recipe"] as String, LocalDate.parse(m["day"] as String), m["category"] as? String ?: "dinner",
+                    (m["shelves"] as? List<*>).orEmpty().filterIsInstance<String>(), ((m["rating"] as? Number)?.toInt() ?: 0).coerceIn(0, 5))
+            }.getOrNull()
+        }
 
         /** The ISO week of [day], "2026-W45": a plan holds for the week it was made in. */
         fun week(day: LocalDate): String = "%d-W%02d".format(day.get(IsoFields.WEEK_BASED_YEAR), day.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR))

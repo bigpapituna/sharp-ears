@@ -17,6 +17,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Switch
 import androidx.compose.material3.RadioButton
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -91,6 +93,11 @@ internal object CoachCopy {
     const val NOTE_TAP = "Tap to listen"
     const val NOTE_PLAY = "Play voice note"
     const val NOTE_STOP = "Stop voice note"
+    /** cook-notes: the Cookbook tab's section of the notes earned after cooking. */
+    const val COOK_NOTES = "Voice notes"
+    const val COOK_NOTES_FIRST = "Finish a dish to hear the first one."
+    const val COOK_NOTES_NEXT = "Cook once more to hear the next one."
+    const val COOK_NOTES_PHONES = "Put your headphones in to listen."
 }
 
 /**
@@ -255,10 +262,29 @@ internal fun CoachOverlay() {
  * next one, given as it shows; none when the voice has not recorded it). The words show once it plays. Nothing for a kid.
  */
 @Composable
-internal fun VoiceNoteCard(modifier: Modifier) {
+internal fun VoiceNoteCard(modifier: Modifier, cooking: Boolean = false) {
     if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return
+    // cook-notes: a dish's finish had the kitchen's own note on its finish screen (CookNoteCard), so not this one too.
+    if (cooking && remember { CoachHost.cookNotesHere() }) return
     val note = remember { CoachHost.peekNote() } ?: return
     LaunchedEffect(note) { CoachHost.noteGiven() }
+    NoteCard(note, modifier)
+}
+
+/**
+ * cook-notes: on a dish's finish screen (CookFinish), the note this cook earned (CoachHost.cookNote: once a cook, kept in the
+ * profile's kitchen), in 2.24's card. Nothing for a kid, in the Plain look, or when there is none.
+ */
+@Composable
+internal fun CookNoteCard(kitchen: com.bigpapituna.sharpears.data.KitchenStore, at: Long, modifier: Modifier) {
+    if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return
+    val note = remember(at) { CoachHost.cookNote(kitchen, at) } ?: return
+    NoteCard(note, modifier)
+}
+
+/** 2.24's card: "<voice> left you a voice note", play / stop, the words once it plays. */
+@Composable
+private fun NoteCard(note: CoachHost.Note, modifier: Modifier) {
     var playing by remember { mutableStateOf(false) }
     var heard by remember { mutableStateOf(false) }
     val c = MaterialTheme.colorScheme
@@ -275,5 +301,43 @@ internal fun VoiceNoteCard(modifier: Modifier) {
             Text(if (heard) note.caption else CoachCopy.NOTE_TAP, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
                 color = c.onPrimaryContainer.copy(alpha = 0.8f))
         }
+    }
+}
+
+private val NOTE_DAY = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy")
+
+/**
+ * cook-notes: the Cookbook tab's "Voice notes" (CoachHost.cookShelf): each note earned that the voice has recorded, newest
+ * first, by its first words and its day, with play / stop and its words once played; then one quiet line when another cook
+ * would bring one. Never a locked note's words. With Only with headphones on and none in, the list stays and a line asks for them.
+ */
+@Composable
+internal fun CookNotesSection(kitchen: com.bigpapituna.sharpears.data.KitchenStore, modifier: Modifier) {
+    if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return
+    val shelf = remember(kitchen.version.intValue) { CoachHost.cookShelf(kitchen) } ?: return
+    var playing by remember { mutableStateOf<String?>(null) }
+    val heard = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (playing != null) CoachHost.hush() } }
+    val c = MaterialTheme.colorScheme
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(CoachCopy.COOK_NOTES, style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() })
+        if (shelf.hushed && shelf.notes.isNotEmpty()) Text(CoachCopy.COOK_NOTES_PHONES, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        for ((e, n) in shelf.notes) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val on = playing == e.key
+            if (!shelf.hushed) FilledIconButton(onClick = {
+                if (on) { CoachHost.hush(); playing = null }
+                else CoachHost.playNote(n, started = { playing = e.key; if (e.key !in heard) heard += e.key }, ended = { if (playing == e.key) playing = null })
+            }, modifier = Modifier.size(48.dp)) {
+                Icon(painterResource(if (on) R.drawable.ic_stop else R.drawable.ic_play_arrow), contentDescription = if (on) CoachCopy.NOTE_STOP else CoachCopy.NOTE_PLAY)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(CookNotes.title(n.caption), style = MaterialTheme.typography.titleSmall)
+                Text(e.day.format(NOTE_DAY), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                if (e.key in heard) Text(n.caption, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic), color = c.onSurfaceVariant)
+            }
+        }
+        if (shelf.next) Text(if (shelf.notes.isEmpty()) CoachCopy.COOK_NOTES_FIRST else CoachCopy.COOK_NOTES_NEXT,
+            style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
     }
 }

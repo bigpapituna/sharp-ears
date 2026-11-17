@@ -1,7 +1,9 @@
 package com.bigpapituna.sharpears.engine.cooking
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
@@ -52,5 +54,40 @@ class CookbookTest {
         assertEquals(4, book.servings("shakshuka"))
         book.saveServings("shakshuka", 99)
         assertEquals(Cookbook.SERVES_MAX, book.servings("shakshuka"))
+    }
+
+    @Test fun everyFinishedCookIsLoggedOnce() {
+        val store = Store()
+        val book = Cookbook(store)
+        // Before the log: the plates saved stand in, so a profile that cooked before it is not on its first cook.
+        book.add(CookbookEntry(1L, "shakshuka", "Shakshuka", "dinner", day, 4, "", null))
+        assertEquals(listOf(Cooked(1L, "shakshuka", day, "dinner", rating = 4)), book.cooks())
+        val a = Cooked(10L, "mug-cake", day.plusDays(1), "dessert", listOf("date-night"))
+        assertTrue(book.cooked(a))
+        assertFalse("the finish shown again is the same cook", book.cooked(a.copy(recipeId = "other")))
+        assertEquals(listOf(a, Cooked(1L, "shakshuka", day, "dinner", rating = 4)), book.cooks())
+        book.rate(10L, 5)
+        book.rate(99L, 3)
+        assertEquals(5, book.cooks().first().rating)
+        assertEquals("a profile's store read again", book.cooks(), Cookbook(store).cooks())
+        // Not a plate: a cook not saved to the Cookbook is logged all the same, and the Cookbook does not show it.
+        assertEquals(1, book.entries().size)
+        repeat(Cookbook.COOKS_MAX + 5) { book.cooked(Cooked(100L + it, "r", day, "dinner")) }
+        assertEquals(Cookbook.COOKS_MAX, book.cooks().size)
+        store.map["cooks"] = "[{\"at\":7,\"recipe\":\"x\",\"day\":\"2026-11-03\",\"rating\":9},{\"oops\":1}]"
+        assertEquals(listOf(Cooked(7L, "x", day, "dinner", rating = 5)), book.cooks())
+        store.map["cooks"] = "not json"
+        assertEquals(emptyList<Cooked>(), book.cooks())
+    }
+
+    @Test fun theExtraKeepsItsStringsUnderItsOwnKeys() {
+        val store = Store()
+        val book = Cookbook(store)
+        assertNull(book.extra("a"))
+        book.setExtra("a", "1")
+        assertEquals("1", book.extra("a"))
+        assertEquals(setOf("extra:a"), store.map.keys)
+        book.setExtra("a", null)
+        assertTrue(store.map.isEmpty())
     }
 }

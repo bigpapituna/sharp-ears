@@ -1,0 +1,6 @@
+[
+ {"key": "937f156ba7700600", "trigger": "seq", "for": "any", "caption": "Leave the dishes for later. Put your feet up, you earned it. I'll be right here next time you're hungry. For dinner, I mean."},
+ {"key": "eaed0ace610491aa", "trigger": "seq", "for": "w", "caption": "Watching you cook tonight, so sure of yourself... good girl. Save me a seat at the table next time."},
+ {"key": "eaed0ace610491aa", "trigger": "seq", "for": "m", "caption": "Watching you cook tonight, so sure of yourself... good boy. Save me a seat at the table next time."},
+ {"key": "8e7565b7680551d8", "trigger": "first-cook", "for": "any", "caption": "Your first dinner with me, and you saw it all the way through. I loved every minute in that kitchen with you. Same time soon?"}
+]

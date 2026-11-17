@@ -105,8 +105,20 @@ object Extras {
     @Composable fun SettingsPart(prefs: Prefs, sub: @Composable (String) -> Unit) = CoachSettings(prefs, sub)
 
     /** The words of a line with no bubble of its own, over every screen. */
-    /** 2.24: a grown-up's lesson finish: the coach's voice note, when there is one. */
-    @Composable fun VoiceNote(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) = com.bigpapituna.sharpears.afterdark.VoiceNoteCard(modifier)
+    /**
+     * 2.24: a grown-up's lesson finish: the coach's voice note, when there is one. cook-notes: none on a dish's finish
+     * ([cooking]) while the voice has the kitchen's notes recorded (its finish screen had one: [CookNote]).
+     */
+    @Composable fun VoiceNote(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier, cooking: Boolean = false) =
+        com.bigpapituna.sharpears.afterdark.VoiceNoteCard(modifier, cooking)
+
+    /** cook-notes: a dish's finish screen, the cook finished at [at]: the voice note it earned (assets/coach/cook_notes.json), if any. */
+    @Composable fun CookNote(kitchen: com.bigpapituna.sharpears.data.KitchenStore, at: Long, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) =
+        com.bigpapituna.sharpears.afterdark.CookNoteCard(kitchen, at, modifier)
+
+    /** cook-notes: the Cookbook tab's "Voice notes": the notes earned, newest first, and a line for the next. */
+    @Composable fun CookNotes(kitchen: com.bigpapituna.sharpears.data.KitchenStore, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) =
+        com.bigpapituna.sharpears.afterdark.CookNotesSection(kitchen, modifier)
 
     @Composable fun Overlay() = CoachOverlay()
 }
