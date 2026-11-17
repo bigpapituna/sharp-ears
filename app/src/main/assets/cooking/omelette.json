@@ -1,0 +1,99 @@
+{
+  "id": "omelette",
+  "title": "An omelette",
+  "serves": 0,
+  "minutes": 10,
+  "ingredients": [
+    "3 eggs",
+    "1 tablespoon butter",
+    "a pinch of salt",
+    "a pinch of black pepper",
+    "a small handful of grated cheese, if you like",
+    "a 20 cm non-stick pan, and a rubber spatula"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Crack three eggs into a bowl and add a pinch of salt.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt loosens the egg proteins, so the whites and yolks blend, and the omelette cooks tender instead of rubbery."
+    },
+    {
+      "text": "Beat the eggs with a fork for thirty seconds, until the yolks and whites are one even colour.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stop when no clear strands of white remain. More beating only adds air, and air makes an omelette dry and puffy.",
+      "ask": "Is the egg one even colour, with no clear strands?"
+    },
+    {
+      "text": "Set a twenty centimetre non-stick pan over medium heat for one minute.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Medium heat sets the egg gently. Too hot, and the egg browns and toughens before the middle sets. A smaller pan makes a thicker omelette."
+    },
+    {
+      "text": "Add the butter and swirl it until the foam settles, with the butter still pale.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter foams while its water cooks off. When the foam settles the pan is ready, and pale butter means it is still gentle enough.",
+      "ask": "Has the foam settled, with the butter still pale?"
+    },
+    {
+      "text": "Pour in the eggs. They should hiss softly and begin to set at the edge straight away.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "If nothing happens, the pan is too cool and the egg will sit and stick. A fierce roar means it is too hot.",
+      "ask": "Are the edges starting to set straight away?"
+    },
+    {
+      "text": "Stir the eggs in small circles with a spatula while shaking the pan, for about twenty seconds, until small soft curds form with wet egg between them.",
+      "seconds": 20,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Stirring breaks the egg into tiny curds, which gives the creamy texture. Think of scrambled eggs, but quicker and smoother.",
+      "ask": "Are small curds forming, with wet egg still between them?"
+    },
+    {
+      "text": "Stop stirring. Tilt the pan so the loose egg runs to the edges, then let it set for fifteen seconds.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Now the egg forms one smooth layer with a pale underside. This pause gives the omelette its shape and keeps the middle soft."
+    },
+    {
+      "text": "Scatter the cheese down the middle, if you are using it, then fold the third nearest the handle over the centre.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The heat of the egg melts the cheese gently. Do not overfill the omelette, because it tears if the filling is too much."
+    },
+    {
+      "text": "Take the pan off the heat while the top still looks glossy and wet.",
+      "seconds": 10,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The omelette keeps cooking from the heat of the pan and from its own heat, so a wet-looking top will set as it rests. This is what keeps the middle soft."
+    },
+    {
+      "text": "Tilt the pan over a warm plate and roll the omelette out, so it lands seam side down.",
+      "seconds": 15,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Seam down keeps it closed and shows a smooth, unbroken top. A warm plate stops it cooling before you eat."
+    },
+    {
+      "text": "Cut into the middle to check. It should look creamy and just set, never runny. Cook it until firm all through for anyone pregnant, very young, elderly or unwell.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A soft middle is only lightly cooked. Eggs are safely cooked at 71 degrees Celsius, or 160 Fahrenheit, and a creamy centre can sit under that.",
+      "ask": "Is the middle creamy and just set?"
+    }
+  ]
+}

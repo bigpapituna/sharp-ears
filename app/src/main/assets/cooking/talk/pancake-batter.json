@@ -1,0 +1,91 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Use a bowl bigger than you think you need. A wide bowl makes it easier to mix the batter without splashing it.",
+        "A fork works if you have no whisk. The point is only to mix the dry things together."
+      ]
+    },
+    "1": {
+      "chat": [
+        "Pour in the milk a little at a time while you whisk. The egg blends in more smoothly that way.",
+        "A jug with a spout is useful here, because it makes pouring into the flour tidy."
+      ]
+    },
+    "2": {
+      "chat": [
+        "Push the flour to the sides with the back of a spoon, so the well reaches all the way to the base.",
+        "Pour the liquid into the well in one go, and leave it for a moment before you begin to stir."
+      ]
+    },
+    "3": {
+      "chat": [
+        "Scrape the bottom and sides of the bowl once. Dry flour likes to hide in the corners.",
+        "Overmixed batter makes pancakes that are flat and rubbery. A short mix gives a tender crumb."
+      ],
+      "ask": [
+        "Are there only a few small lumps, with no dry patches?"
+      ]
+    },
+    "4": {
+      "chat": [
+        "Cover the bowl with a plate or a cloth. This keeps a dry skin from forming on top.",
+        "While it rests, set a plate and a clean tea towel by the stove for the cooked pancakes."
+      ]
+    },
+    "5": {
+      "chat": [
+        "Thin batter should pour like single cream. Thick batter should fall from a spoon in a slow, wide ribbon.",
+        "Stir the thick batter only until the flour disappears. Baking powder starts working as soon as it meets the wet batter."
+      ],
+      "ask": [
+        "Does the thin batter pour as easily as single cream?"
+      ]
+    },
+    "6": {
+      "chat": [
+        "Wipe the butter around with a paper towel for the thinnest film. Too much butter makes the pancakes spotty and greasy.",
+        "Test the heat with a drop of batter. It should sizzle quietly and set within a few seconds."
+      ],
+      "ask": [
+        "Does the butter foam quietly without turning brown?"
+      ]
+    },
+    "7": {
+      "chat": [
+        "Pour the batter into the middle, then swirl at once. Tilting the pan in a circle spreads it into an even round.",
+        "The edges lifting away from the pan tell you the underside is set and ready to turn."
+      ]
+    },
+    "8": {
+      "chat": [
+        "Loosen the edge with the spatula first, then slide it right under the middle and flip in one quick move.",
+        "A golden underside with a few lacy brown spots is the look you want."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Stir the batter before each ladle. Flour settles to the bottom as it stands, and the last crêpes come out thick.",
+        "Stack them flat. Folded or piled crêpes can stick together when they are hot."
+      ],
+      "ask": [
+        "Are the crêpes thin, with golden, lacy edges?"
+      ]
+    },
+    "10": {
+      "chat": [
+        "Do not spread the batter. Let it sit as a round and settle by itself, so the pancake stays tall.",
+        "If the bubbles pop but the batter fills back in, wait a little longer."
+      ],
+      "ask": [
+        "Are small holes appearing across the surface?"
+      ]
+    },
+    "11": {
+      "chat": [
+        "Flip it once only. A pancake turned more than once goes tough and dry.",
+        "Cut the first pancake open to check. The middle should be soft and cooked, with no raw batter."
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "garlic-ginger-herbs",
+  "title": "Garlic, ginger and herbs",
+  "serves": 0,
+  "minutes": 15,
+  "ingredients": [
+    "4 cloves garlic",
+    "1 piece fresh ginger, about 5 cm",
+    "1 small bunch soft herbs, such as parsley or coriander",
+    "1 tablespoon neutral oil",
+    "a pinch of salt",
+    "a small pan, a sharp knife and a fine grater"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Crush the garlic cloves one at a time under the flat of your knife, peel them and slice off the tough root ends.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "As in the knife lesson, pressing splits the papery skin so it slides off in one piece. Trimming the hard root end lets each clove sit flat and cut evenly."
+    },
+    {
+      "text": "Slice the cloves thinly, turn the slices and cut across them, then rock the knife through the pile until it is finely minced.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The smaller you cut garlic, the sharper and stronger it tastes, because cutting breaks its cells and releases the bite. Slices stay mild.",
+      "ask": "Are the pieces about the size of coarse sand?"
+    },
+    {
+      "text": "Snap off a piece of ginger the size of your thumb and scrape off its skin with the edge of a spoon.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A spoon follows the bumps and takes only the thin skin. A peeler or knife would waste the juicy flesh underneath."
+    },
+    {
+      "text": "Grate half the ginger on the fine side of a grater, leaving the stringy fibres behind.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Grated ginger melts into a sauce and spreads its warmth everywhere. The fibres are tough, so scrape the pulp off the grater and discard them.",
+      "ask": "Is the ginger a fine, damp pulp with no long strings?"
+    },
+    {
+      "text": "Slice the rest of the ginger into thin coins, stack them and cut them into fine matchsticks.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Matchsticks stay whole in a dish, so you meet little bursts of ginger. Grated ginger disappears into the food, and sticks give a bite."
+    },
+    {
+      "text": "Wash the herbs, then dry them very well in a clean tea towel.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wet leaves turn slimy and stick to the knife and the board. Dry leaves cut cleanly and stay bright."
+    },
+    {
+      "text": "Pick the leaves off the stems, pile them up and chop them with a very sharp knife in just a few passes.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A dull knife crushes the leaves, so they bruise and turn dark and wet. A sharp knife cuts them clean, and they stay bright green.",
+      "ask": "Are the leaves bright green, not dark or wet?"
+    },
+    {
+      "text": "Warm the oil in a small pan over low to medium heat until it shimmers.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Garlic and ginger need gentle heat. In a very hot pan the garlic would burn before it softened."
+    },
+    {
+      "text": "Add the garlic and stir for thirty seconds, until it smells sweet and is barely pale gold.",
+      "seconds": 30,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Garlic burns in seconds, because its small pieces are full of sugars that brown fast. Burnt garlic is bitter and cannot be rescued. Lift the pan off the heat if it darkens.",
+      "ask": "Is the garlic fragrant, and still pale?"
+    },
+    {
+      "text": "Add the ginger and stir for thirty seconds, then take the pan off the heat.",
+      "seconds": 30,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Ginger can take a little more heat than garlic, but it turns bitter if scorched. The hot oil carries its warmth into the dish."
+    },
+    {
+      "text": "Off the heat, stir in the herbs and a pinch of salt, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Soft herbs like parsley, coriander and basil lose their colour and scent in heat, so they go in last. Woody herbs like thyme and rosemary go in early.",
+      "ask": "Do the herbs still look bright green?"
+    }
+  ]
+}

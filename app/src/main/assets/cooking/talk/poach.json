@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Wash your hands, the board and the knife in hot soapy water after raw chicken. Never rinse the chicken, as splashes spread germs.",
+    "Poach the trimmed tail alongside, and test it early. It cooks in half the time."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Stock instead of water makes a richer liquid. Use unsalted or low-salt stock, and add salt after tasting it.",
+    "Add a slice of onion or a few slices of ginger if you have them. Each flavours the meat and the liquid."
+   ]
+  },
+  "2": {
+   "chat": [
+    "The surface should shiver and steam. Fast bubbles mean the water is too hot, so turn the heat down at once.",
+    "With a thermometer, aim for about 80 degrees Celsius in the liquid, and never above 85 degrees Celsius."
+   ],
+   "ask": [
+    "Does the surface barely move, with steam rising?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Cold chicken lowers the temperature of the liquid for a minute or two. Raise the heat a little only if it stops steaming.",
+    "Use tongs, not your fingers. The liquid is hot enough to scald."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Skim off any grey foam that rises, with a spoon. It is only protein, but removing it keeps the liquid clean.",
+    "Resist poking the chicken. Every lift lets the heat out and slows things down."
+   ],
+   "ask": [
+    "Is the liquid still steaming gently, not bubbling?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Cover tightly so the heat stays in. A pot lid, or a plate on top, works well.",
+    "This rest is part of the cooking. Slicing the chicken now would let the juices run out."
+   ]
+  },
+  "6": {
+   "chat": [
+    "If it falls short, put it back in the liquid over low heat for five minutes and test it once more.",
+    "A thermometer is the surest way to avoid dry chicken. Push it into the thickest part, from the side."
+   ],
+   "ask": [
+    "Do the juices run clear when you cut in?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Look for the lines running along the breast and cut across them, not along them.",
+    "Use a long, sharp knife and a gentle sawing stroke. Pressing down squeezes out the juice."
+   ]
+  },
+  "8": {
+   "chat": [
+    "A squeeze of lemon, or a drizzle of good olive oil, makes a plain breast taste bright.",
+    "Chill leftover chicken within two hours, keep it in a little of its liquid, and eat it within two days."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Pour it into a shallow container so it chills faster, then put it in the fridge within two hours.",
+    "Use it within three days, or freeze it in small tubs for soups, rice and sauces."
+   ]
+  }
+ }
+}

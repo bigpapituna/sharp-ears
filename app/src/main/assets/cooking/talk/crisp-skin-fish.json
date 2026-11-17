@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "For the crispest skin, leave the fillets uncovered on a plate in the fridge for an hour before cooking.",
+    "Use a fresh paper towel for the skin. A damp one only moves the water around."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Scrape from the head end to the tail end, with gentle, even pressure. You are not cutting.",
+    "Check the skin with a fingertip. It should feel dry and a little tacky, like paper."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Salt the skin side a little more generously. Skin is thicker, and it carries a lot of flavour.",
+    "If you salted earlier, blot the skin dry once more before it goes in."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Use a pan big enough to leave a gap around each fillet. Crowded fish steams.",
+    "Oil that smokes is too hot. Take the pan off the heat for a moment, then set it back."
+   ],
+   "ask": [
+    "Does the oil run thin and ripple when you tilt the pan?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Laying them away from you keeps the oil from splashing towards your hand.",
+    "Press gently and evenly, with the spatula held flat. The fillet should lie flat when you let go."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Listen. A steady, lively sizzle means a good heat. Silence means the pan is too cool and the skin will steam.",
+    "If the skin is darkening too fast, turn the heat down a little. It should be golden, not black."
+   ],
+   "ask": [
+    "Can you hear a steady sizzle from the pan?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Bend down and look from the side. The pale band climbs from the pan like a rising tide.",
+    "A thicker fillet needs a little longer. The line, not the clock, is your guide."
+   ],
+   "ask": [
+    "Is the pale band most of the way up the fillet?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Slide the spatula right under the fillet, near the skin, and lift with one confident motion.",
+    "Never force a sticking fillet. Forcing tears the skin, and a minute of patience saves it."
+   ],
+   "ask": [
+    "Does the spatula slide under the skin without tearing it?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "If it is still glassy in the middle, turn it skin side down and give it another minute.",
+    "Thin ends cook faster than thick middles, so check the thickest part for the safe temperature."
+   ],
+   "ask": [
+    "Is the flesh opaque, not glassy, at the thickest part?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Never lay the fish skin side down on the plate. The wet plate would soften it at once.",
+    "Use the thin, flexible spatula to lift the whole fillet in one go. Two spatulas make it easier still."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Put a spoonful of sauce or salsa beside the fish, never on top of the skin.",
+    "Eat it while the skin is still hot and crisp. It softens as it cools."
+   ]
+  }
+ }
+}

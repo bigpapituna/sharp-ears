@@ -1,0 +1,102 @@
+{
+  "id": "gravy",
+  "title": "Gravy",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "the roasting pan and juices from a roast chicken, turkey or pork",
+    "2 tablespoons clear fat skimmed from the juices",
+    "2 tablespoons plain flour, about 20 g",
+    "400 ml stock, hot",
+    "a few drops of soy sauce or Worcestershire sauce, optional",
+    "salt and black pepper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Tip the juices from the roasting pan into a jug and leave them for two minutes while the fat rises.",
+      "seconds": 135,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fat floats on the juices. Separating them lets you measure exactly how much fat goes into the roux.",
+      "ask": "Is a clear layer of fat floating on top?"
+    },
+    {
+      "text": "Spoon two tablespoons of the clear fat back into the roasting pan and set it over medium heat.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The fat is the base of the roux. Using the roast's own fat puts its flavour into every spoonful of gravy.",
+      "ask": "Is the fat melted and shimmering gently?"
+    },
+    {
+      "text": "Warm the stock in a small pot until it steams.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Hot stock goes into the roux without a shock, so it blends smoothly. Cold stock makes lumps and slows everything down.",
+      "ask": "Is the stock steaming gently?"
+    },
+    {
+      "text": "Sprinkle in two tablespoons of flour and whisk it with the fat to a thick paste.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Flour and fat make a roux, as in the white sauce lesson. The fat coats every grain of flour, which keeps it from clumping when the liquid goes in.",
+      "ask": "Is it a smooth paste with no dry flour?"
+    },
+    {
+      "text": "Cook the roux for two minutes, whisking, until it smells toasty and turns pale gold.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Cooking the flour in fat takes away the raw taste and adds a nutty flavour. A browner roux has more flavour but thickens a little less.",
+      "ask": "Does it smell nutty and look pale gold?"
+    },
+    {
+      "text": "Pour in a splash of the hot stock and whisk smooth, then add the rest in four more parts, whisking smooth each time.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Liquid goes in a little at a time so the flour swells evenly. A thick paste smooths out easily, but a flood of stock leaves lumps.",
+      "ask": "Is it smooth before each new splash goes in?"
+    },
+    {
+      "text": "Pour in the dark juices from the bottom of the jug and scrape up the browned bits.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The dark juices and browned bits carry the roast's flavour. Leaving the fat behind keeps the gravy clean instead of greasy."
+    },
+    {
+      "text": "Simmer for five minutes, stirring often, until the gravy coats the back of a spoon.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Flour only reaches its full thickening power once it has simmered, and simmering cooks out any floury taste.",
+      "ask": "Does the gravy coat the back of the spoon?"
+    },
+    {
+      "text": "Season with pepper and a few drops of soy sauce, then taste and add salt a pinch at a time.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stock and drippings are already salty, so taste before you add any. Soy sauce adds depth without much extra liquid.",
+      "ask": "Does it taste savoury and rounded?"
+    },
+    {
+      "text": "Fix the thickness: whisk in hot stock if the gravy is too thick, or simmer a little longer if it is thin. Pour it through a sieve if any lumps remain.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Gravy thickens as it cools, so aim for a little looser than you want on the plate."
+    },
+    {
+      "text": "Serve the gravy steaming hot. Cool leftovers within two hours, keep them in the fridge for up to two days, and reheat until they bubble.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Gravy made from meat juices is a good home for bacteria if it stays warm, so cool it fast and reheat it fully."
+    }
+  ]
+}

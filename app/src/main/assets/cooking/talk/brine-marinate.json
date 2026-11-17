@@ -1,0 +1,94 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Choose breasts of a similar size, so they cook at the same speed.",
+    "Keep raw chicken on the bottom shelf of the fridge until you need it, so its juices cannot drip onto other food."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Sprinkle from a height, like light snow, so the salt falls evenly instead of clumping in patches.",
+    "Use fine salt for this. Coarse flakes are lighter, so the same spoonful would give you much less salt."
+   ],
+   "ask": [
+    "Does the chicken look lightly dusted all over?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Acid works on the surface and, left too long, makes chicken mushy. Keep a lemon marinade to about an hour.",
+    "A marinade does not tenderise much, and it reaches only a few millimetres. It adds flavour to the outside."
+   ],
+   "ask": [
+    "Is the oil mixed through, with no clear layer?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Leave the other salted breast plain. Salt alone, salt with a marinade, and a brine make a fair three-way test.",
+    "Never leave chicken marinating on the counter. Room temperature lets bacteria grow quickly."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Warm water dissolves salt faster, but the brine must be cold once more before the chicken goes in.",
+    "Measure by weight, because different salts fill a spoon differently."
+   ],
+   "ask": [
+    "Is the water clear, with no grains at the bottom?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Weigh the chicken down with a small plate if it floats above the surface.",
+    "Keep the bowl on a low shelf, covered, away from food that is ready to eat."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Forty-five minutes is enough for chicken breasts. Much longer in brine makes them spongy and too salty.",
+    "Use the time to heat the pan, and set out a clean plate for the cooked chicken, apart from the raw one."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Throw the brine away. It now holds raw chicken juices and must never be reused.",
+    "Do not rinse the chicken. Rinsing splashes bacteria around the sink and wets the surface all over once more."
+   ],
+   "ask": [
+    "Does the chicken feel tacky and dry, not wet?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "A thin film of oil on the chicken is fine and aids browning. Wipe off only what is thick or chunky.",
+    "If you want a sauce, mix a fresh batch of marinade and keep it away from the raw meat."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Turn the heat down if the outside browns faster than the middle cooks. Salted chicken browns quickly.",
+    "Slide the probe in from the side, into the thickest part, without touching the pan."
+   ],
+   "ask": [
+    "Has the thickest part reached 74 degrees Celsius?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Use a clean plate, never the one that held the raw chicken.",
+    "Cover it loosely with foil to keep it warm. The temperature rises a few more degrees as it rests."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Lay the three side by side. Note the juices on the board and the seasoning in the middle.",
+    "A marinade reaches only a few millimetres. For deep flavour, salt ahead and keep the marinade for the surface."
+   ],
+   "ask": [
+    "Is one breast clearly juicier than the others?"
+   ]
+  }
+ }
+}

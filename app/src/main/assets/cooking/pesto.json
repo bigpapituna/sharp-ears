@@ -1,0 +1,97 @@
+{
+  "id": "pesto",
+  "title": "Pesto and green sauces",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "40 g pine nuts, or walnuts",
+    "50 g fresh basil leaves, about two big handfuls",
+    "1 small clove garlic, peeled",
+    "a pinch of salt",
+    "40 g Parmesan, finely grated",
+    "80 to 100 ml extra virgin olive oil",
+    "1 teaspoon lemon juice",
+    "200 g cooked pasta and a mug of its water, to serve"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Toast the pine nuts in a dry pan over medium-low heat for three minutes, shaking the pan, until they turn golden.",
+      "seconds": 190,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Toasting dries the nuts and brings out their flavour. Raw nuts taste milky, while toasted ones taste rich and sweet.",
+      "ask": "Are the nuts golden and smelling toasty?"
+    },
+    {
+      "text": "Tip the nuts onto a cold plate and leave them for five minutes.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Nuts keep cooking in a hot pan. A cold plate stops them, and cool nuts will not wilt the basil in the processor.",
+      "ask": "Are the nuts cool enough to hold in your palm?"
+    },
+    {
+      "text": "Pick the basil leaves from the stems, then wash them and dry them very well.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wet leaves dilute the pesto and turn it watery and dull. Dry leaves bruise less and keep their colour.",
+      "ask": "Are the leaves completely dry to the touch?"
+    },
+    {
+      "text": "Put the nuts, garlic and salt in a food processor, or a mortar, and pulse or pound them to coarse crumbs.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Nuts and garlic go first because they are the hardest. The salt gives the blades or the pestle something to grip.",
+      "ask": "Are the pieces about the size of coarse crumbs?"
+    },
+    {
+      "text": "Add the basil and pulse in short bursts until it is finely chopped, scraping down the sides.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Short pulses chop the leaves cleanly. Over-processing turns them into a dark, bruised paste.",
+      "ask": "Is the basil chopped small and still bright green?"
+    },
+    {
+      "text": "Add the Parmesan and pulse once or twice to mix.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cheese goes in late and gently. It adds salt and savoury depth, and too much blending turns it gluey."
+    },
+    {
+      "text": "With the machine running on low, or while stirring in a bowl, pour in the oil in a thin stream until the pesto is loose enough to spoon.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Oil goes in last so the leaves are chopped before they meet it. The oil coats them and keeps the air off, which keeps them green.",
+      "ask": "Does it fall slowly from the spoon, loose but not runny?"
+    },
+    {
+      "text": "Stir in the lemon juice, then taste and add salt or a little more cheese if it needs it.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Acid brightens the flavour and slows the basil from browning. Taste before adding salt, because the cheese brings plenty.",
+      "ask": "Does it taste fresh and rich, not flat?"
+    },
+    {
+      "text": "Toss a few spoonfuls of the pesto through the hot cooked pasta, off the heat, loosening it with a splash of the pasta water.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Heat dulls basil and splits the oil from the cheese. Hot pasta off the heat warms the sauce just enough.",
+      "ask": "Is every piece of pasta coated, with no oily puddle?"
+    },
+    {
+      "text": "Press the rest into a jar, pour a thin layer of oil on top, cover it, and keep it in the fridge for up to four days.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The oil layer keeps the air off the surface, so the pesto stays green. Garlic in oil can grow harmful bacteria if kept warm, so keep it cold and use it soon."
+    }
+  ]
+}

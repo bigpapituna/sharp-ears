@@ -1,0 +1,94 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Pound from the middle outwards, with the flat of a rolling pin or a heavy pan. Short, even blows work best.",
+        "Wash your hands, the board and the knife in hot soapy water after touching raw chicken."
+      ],
+      "ask": [
+        "Do the thick and thin parts now look the same height?"
+      ]
+    },
+    "1": {
+      "chat": [
+        "Salt the chicken now, because the crumbs carry little salt of their own. Plain breading tastes flat.",
+        "Throw the paper towels in the bin straight away, and wash your hands before touching anything else."
+      ]
+    },
+    "2": {
+      "chat": [
+        "Beat the eggs with a fork until no clear strands of white remain. A shallow dish makes dipping easy.",
+        "Add a pinch of salt to the flour if you like. Spread the crumbs out, so a flat piece lies in them easily."
+      ],
+      "ask": [
+        "Is the egg beaten smooth, with no strands of white?"
+      ]
+    },
+    "3": {
+      "chat": [
+        "Flour is the glue for the egg, so a light dusting is enough. A thick layer turns pasty.",
+        "Pick the chicken up by a corner, so the flour covers the whole surface."
+      ]
+    },
+    "4": {
+      "chat": [
+        "Slide the piece through the egg and hold it over the dish for a few seconds, until it stops dripping.",
+        "The egg is what the crumbs stick to, so cover every side. Bare patches will lose their crust."
+      ]
+    },
+    "5": {
+      "chat": [
+        "Spoon crumbs over the top as well, and press down once more on both sides. A firm press makes a crust that stays on.",
+        "If your wet hand gets clumpy, rinse and dry it quickly. Clumps of crumbs on your fingers make a messy crust."
+      ],
+      "ask": [
+        "Can you see any pale, bare spots on the chicken?"
+      ]
+    },
+    "6": {
+      "chat": [
+        "Leave the plate uncovered. A dry surface makes a crisper crust, and cold keeps the chicken safe.",
+        "While you wait, set the wire rack over a tray near the stove. You will want it ready the moment the chicken is cooked."
+      ]
+    },
+    "7": {
+      "chat": [
+        "The oil should be about half as deep as the chicken is thick. That is enough to fry both sides without a deep pan.",
+        "Keep a lid nearby. If the oil ever flares up, slide the lid over the pan and turn off the heat. Never use water."
+      ],
+      "ask": [
+        "Does a dropped crumb bubble steadily, without turning dark?"
+      ]
+    },
+    "8": {
+      "chat": [
+        "Lower each piece by one edge, and let it drop. The oil should bubble around it right away.",
+        "Keep the first batch warm on the rack in a low oven while you cook the rest."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Lift a corner with the tongs to look. If it is pale, give it another minute. If it is dark, turn the heat down.",
+        "Turn the cutlet away from you, using tongs, so the oil does not splash."
+      ],
+      "ask": [
+        "Does the crust look an even gold, with no dark patches?"
+      ]
+    },
+    "10": {
+      "chat": [
+        "Let the oil run off for a moment before you move them. A sprinkle of salt now helps the flavour stick.",
+        "Throw away the leftover flour, egg and crumbs. They have touched raw chicken."
+      ]
+    },
+    "11": {
+      "chat": [
+        "If it reads under, put it back in the pan for a minute on each side and check once more.",
+        "Serve with a lemon wedge. The sharp juice cuts through the richness of the fried crust."
+      ],
+      "ask": [
+        "Does the thermometer read seventy-four degrees or above?"
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "crisp-skin-fish",
+  "title": "Crisp-skinned fish",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "2 skin-on salmon fillets, about 150 g each, or sea bass",
+    "half a teaspoon fine salt",
+    "1 tablespoon neutral oil",
+    "half a lemon",
+    "a wide non-stick frying pan",
+    "a thin, flexible fish spatula"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Pat the fish dry on both sides with paper towels, pressing firmly on the skin.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Water on the skin must boil off before it can crisp. While it boils, the skin steams and sticks, so dry skin is the first rule."
+    },
+    {
+      "text": "Run the back of a knife along the skin to scrape off water and any loose scales, then dry it once more.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Scraping brings up hidden moisture, and scales never crisp. They feel gritty in the mouth."
+    },
+    {
+      "text": "Sprinkle the salt over both sides of the fish just before it goes in the pan.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt draws water to the surface. Add it at the last second, or it will leave the skin damp."
+    },
+    {
+      "text": "Heat the oil in a wide non-stick pan over medium-high heat until it shimmers.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A hot pan sets the skin at once, so it lets go of the pan instead of sticking. A non-stick pan is the easiest to begin with.",
+      "ask": "Is the oil shimmering?"
+    },
+    {
+      "text": "Lay the fillets in the pan skin side down, away from you, and press each one flat with a spatula for ten seconds.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fish skin shrinks and curls the moment it touches the heat. Pressing keeps all of the skin on the pan, so it crisps evenly."
+    },
+    {
+      "text": "Cook the fillets skin side down on medium heat, without moving them, for five minutes.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Most of the cooking happens through the skin, which shields the flesh from the heat. Moving the fish tears the skin before it has crisped and let go.",
+      "ask": "Is the flesh turning pale from the bottom up?"
+    },
+    {
+      "text": "Look at the side of a fillet. When the flesh has turned pale about three quarters of the way up, it is ready to turn.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The colour line shows how far the heat has travelled. By then the skin should be golden and crisp, and ready to release with a gentle nudge.",
+      "ask": "Has the flesh turned pale about three quarters of the way up?"
+    },
+    {
+      "text": "Nudge a fillet with the spatula. If it lifts freely, turn the fillets over and cook the flesh side for one minute.",
+      "seconds": 75,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "If it sticks, give it another thirty seconds, because skin lets go of the pan once it is crisp. The flesh side needs very little time.",
+      "ask": "Does the fillet lift freely from the pan?"
+    },
+    {
+      "text": "Check that the thickest part of a fillet reaches 63 degrees Celsius, or 145 Fahrenheit, and the flesh flakes with a fork, while it is still in the pan.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "That is the safe temperature for fish. Many cooks stop a little lower for salmon, but that leaves it lightly cooked, and not for anyone pregnant, very young, elderly or unwell.",
+      "ask": "Does the flesh flake easily at the thickest part?"
+    },
+    {
+      "text": "Lift the fillets onto a plate with the skin side up, and leave them uncovered.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Steam from a lid, foil or a plate would soften the crisp skin you just worked for. Skin side up, in the open air, it stays crisp."
+    },
+    {
+      "text": "Rest the fish for two minutes, then squeeze lemon over the flesh and not the skin.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "A short rest lets the juices settle. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate."
+    }
+  ]
+}

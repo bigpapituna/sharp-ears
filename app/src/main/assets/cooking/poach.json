@@ -1,0 +1,92 @@
+{
+  "id": "poach",
+  "title": "Poaching",
+  "serves": 0,
+  "minutes": 50,
+  "ingredients": [
+    "2 boneless, skinless chicken breasts, about 400 g in all",
+    "about 1 litre water, or low-salt stock",
+    "2 teaspoons salt",
+    "1 bay leaf",
+    "5 peppercorns",
+    "a few parsley stems",
+    "half a lemon, to serve",
+    "a food thermometer, if you have one"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin parts cook faster and dry out while the thick part catches up. Even thickness means even cooking."
+    },
+    {
+      "text": "Pour enough water into a medium pot to cover the chicken by about two centimetres, then add the salt, bay leaf, peppercorns and parsley stems.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salted water seasons the chicken from the inside, and the herbs scent the liquid. Use only as much liquid as you need, so it stays full of flavour."
+    },
+    {
+      "text": "Bring the liquid to a simmer, then turn the heat down until only a few tiny bubbles rise now and then.",
+      "seconds": 480,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius. A hard boil makes chicken tight and stringy.",
+      "ask": "Is the surface just shivering, with a few tiny bubbles?"
+    },
+    {
+      "text": "Lower the chicken into the liquid with tongs, so it is fully covered.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Any chicken above the surface cooks unevenly. Lower it gently, so the liquid does not splash."
+    },
+    {
+      "text": "Poach the chicken for twelve minutes, keeping the liquid barely trembling and the lid set slightly open.",
+      "seconds": 720,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Check the heat every few minutes. A gentle heat is easy to lose in either direction, and a lid set ajar lets steam out, so it cannot creep up to a boil.",
+      "ask": "Is the surface still barely trembling, without bubbling?"
+    },
+    {
+      "text": "Turn off the heat, cover the pot and leave the chicken in the liquid for fifteen minutes.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The liquid is still hot enough to carry on the cooking gently, and the chicken cools slowly in its own bath, so it stays juicy instead of drying in the air."
+    },
+    {
+      "text": "Lift out one breast and check that the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "That temperature is safe for chicken. Without a thermometer, cut into the thickest part: the meat should be white all the way through, with clear juices.",
+      "ask": "Is the thickest part white right through?"
+    },
+    {
+      "text": "Lift the chicken onto a board and slice it across the grain, or pull it into shreds.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Slicing across the grain cuts the fibres short, so each bite is tender. Shreds are easier still, and soak up dressing and sauce."
+    },
+    {
+      "text": "Spoon a little of the warm liquid over the chicken, then taste a slice and add a pinch of salt if it needs it.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Poached chicken is mild by design, so seasoning at the end matters. A spoonful of liquid keeps the slices moist as they stand."
+    },
+    {
+      "text": "Strain the poaching liquid, cool it quickly and keep it in the fridge.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The liquid is now a light chicken broth, like the one in the broth lesson, so keep it. Cool it quickly, since warm liquid is a place where germs grow fast."
+    }
+  ]
+}

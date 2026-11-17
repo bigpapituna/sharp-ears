@@ -1,0 +1,108 @@
+{
+  "id": "pancake-batter",
+  "title": "A batter: pancakes and crêpes",
+  "serves": 0,
+  "minutes": 35,
+  "ingredients": [
+    "150 g plain flour",
+    "1 tablespoon sugar",
+    "a quarter teaspoon salt",
+    "2 eggs",
+    "300 ml milk",
+    "2 tablespoons melted butter, cooled",
+    "2 tablespoons more flour and 1 teaspoon baking powder, for the thick batter",
+    "butter, for the pan"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Whisk the flour, sugar and salt together in a large bowl.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Whisking the dry ingredients first spreads the salt and sugar evenly. It also breaks up any lumps in the flour before liquid meets it."
+    },
+    {
+      "text": "In a jug, whisk the eggs, milk and melted butter together.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Let the butter cool a little first. Hot butter would start to cook the egg, and you would find little strands of it in the batter."
+    },
+    {
+      "text": "Make a well in the middle of the flour and pour in the wet mixture.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wet into dry, in a well, lets you pull the flour in from the sides slowly. It stops pockets of dry flour hiding at the bottom."
+    },
+    {
+      "text": "Whisk gently, just until no dry flour is left. A few small lumps are fine.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stirring starts gluten, the stretchy protein in flour, and a lot of it makes pancakes tough and chewy. Lumps are soft and melt away as the batter rests.",
+      "ask": "Has all the dry flour disappeared into the batter?"
+    },
+    {
+      "text": "Let the batter rest for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Resting lets the flour soak up the milk, which smooths the lumps and relaxes the gluten. The pancakes come out more tender."
+    },
+    {
+      "text": "Pour half the batter into a second bowl and stir in two tablespoons of flour and a teaspoon of baking powder. The thin batter is for crêpes, and this thick one is for pancakes.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The only real difference is how much liquid there is for the flour. Thin batter spreads flat into a crêpe. Thick batter holds its shape and rises with the baking powder.",
+      "ask": "Does the thick batter fall slowly from a spoon, and the thin one pour?"
+    },
+    {
+      "text": "Heat a non-stick pan over medium heat for two minutes, then rub it with a little butter.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Medium heat is right for both batters. The butter should sizzle quietly. A thin film is enough, because there is already butter in the batter.",
+      "ask": "Does a drop of batter sizzle gently when it lands?"
+    },
+    {
+      "text": "Pour a small ladle of the thin batter into the pan, then tilt and swirl the pan to spread it thin. Cook for one minute, until the edges lift and the underside is golden.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Work quickly while the batter is still liquid, because it sets within seconds. Thin batter cooks fast and needs no baking powder."
+    },
+    {
+      "text": "Flip the crêpe and cook for twenty seconds, then look at it: if it is pale, turn the heat up a little, and if it is dark, turn it down.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The first one is always the test, so do not worry if it looks messy. It tells you what heat the pan needs. Eat it as the cook's treat."
+    },
+    {
+      "text": "Cook the rest of the thin batter in the same way, stacking the crêpes on a plate under a clean tea towel.",
+      "seconds": 360,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "The tea towel keeps them warm and soft with trapped steam. Rub the pan with butter only when the crêpes start to stick.",
+      "ask": "Does each crêpe lift easily from the pan?"
+    },
+    {
+      "text": "Pour two or three small ladles of the thick batter into the pan, with space between them, and cook until bubbles rise, break and stay open on the surface.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Bubbles that burst and leave holes mean the underside is set and the pancake is ready to turn. Flipping early makes a messy pancake.",
+      "ask": "Are bubbles breaking and staying open on top?"
+    },
+    {
+      "text": "Flip the pancakes and cook for one more minute, until golden and springy when pressed lightly, then cook the rest of the thick batter the same way.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The pancake rises while it cooks, so do not press it flat with the spatula. That squeezes out the air the baking powder made."
+    }
+  ]
+}

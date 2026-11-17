@@ -1,0 +1,121 @@
+{
+  "id": "curry-base",
+  "title": "A curry base",
+  "serves": 0,
+  "minutes": 55,
+  "ingredients": [
+    "2 tablespoons neutral oil or ghee",
+    "1 teaspoon cumin seeds",
+    "1 small cinnamon stick",
+    "2 onions, about 300 g, finely sliced",
+    "4 cloves garlic, grated",
+    "a 3 cm piece of fresh ginger, grated",
+    "1 teaspoon ground turmeric",
+    "2 teaspoons ground coriander",
+    "1 teaspoon ground cumin",
+    "half a teaspoon chilli powder, or to taste",
+    "400 g tin chopped tomatoes",
+    "1 teaspoon salt",
+    "100 ml water",
+    "a pinch of sugar, if the tomatoes taste sharp",
+    "a 400 g tin of chickpeas, drained"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Slice the onions finely and grate the garlic and ginger.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fine slices cook down to a jammy base. Thick pieces stay chunky and take longer.",
+      "ask": "Are the onion slices thin and even?"
+    },
+    {
+      "text": "Heat the oil in a wide pan over medium heat until a cumin seed sizzles when dropped in.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The oil must be hot enough to wake the spices. Too cool and they sit and soak it up. Too hot and they burn.",
+      "ask": "Does a seed sizzle the moment it touches the oil?"
+    },
+    {
+      "text": "Add the cumin seeds and the cinnamon stick, and stir for thirty seconds until they sizzle and smell toasty.",
+      "seconds": 30,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Whole spices hold their flavour inside, and hot oil releases it. This is called blooming, and it flavours the fat that carries the whole dish.",
+      "ask": "Do the seeds sizzle and smell warm and nutty?"
+    },
+    {
+      "text": "Add the onions and a pinch of salt, and cook, stirring often, for about twelve minutes, until soft and deep golden brown.",
+      "seconds": 780,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Salt draws water out of the onions so they soften. Slow browning turns their sugars into the sweet, deep base of the curry.",
+      "ask": "Are the onions soft and golden brown at the edges?"
+    },
+    {
+      "text": "Stir in the garlic and ginger and cook for one minute, until the raw smell is gone.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Garlic and ginger go in after the onions, because they burn within minutes. One minute cooks out the sharp raw edge.",
+      "ask": "Has the raw, sharp smell mellowed?"
+    },
+    {
+      "text": "Turn the heat low, add the turmeric, coriander, ground cumin and chilli with a splash of water, and stir for thirty seconds.",
+      "seconds": 45,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Ground spices burn in seconds, so the heat drops first. The water protects them and lets them toast gently into the onions.",
+      "ask": "Do the onions look coated in a deep yellow paste?"
+    },
+    {
+      "text": "Pour in the tomatoes and the salt, and scrape up anything stuck to the base of the pan.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tomatoes bring acid and moisture, which lift the spices from the base of the pan and bring everything together into one sauce."
+    },
+    {
+      "text": "Cook over medium heat for about ten minutes, stirring every minute or so, until the paste thickens and oil shines at the edges.",
+      "seconds": 660,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "As the water cooks off, the oil separates and floats. That shine tells you the spices and tomatoes are fully cooked and the flavour is concentrated.",
+      "ask": "Do you see oil gathering at the edges of the paste?"
+    },
+    {
+      "text": "Stir in the water and simmer for two minutes to make a loose, glossy sauce.",
+      "seconds": 150,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "The shining paste is the base. Water turns it into a sauce that will coat whatever you add, and spreads the flavour through the pan.",
+      "ask": "Is the sauce glossy and loose enough to pour slowly?"
+    },
+    {
+      "text": "Taste the sauce, and add salt, or a pinch of sugar if the tomatoes taste sharp.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tinned tomatoes vary in sharpness. A pinch of sugar rounds a sharp base, and more salt lifts a flat one.",
+      "ask": "Does it taste rich, balanced and a little sweet?",
+      "taste": false
+    },
+    {
+      "text": "Stir in a tin of drained chickpeas and simmer for ten minutes. For chicken, simmer until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "This base suits many curries. Change what goes in and it becomes a different dish: chickpeas, lentils, vegetables, paneer, eggs, fish or chicken.",
+      "ask": "Are the chickpeas heated through and coated in sauce?"
+    },
+    {
+      "text": "Cool any leftover curry within two hours, then keep it in the fridge for three days or freeze it for up to three months.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A double batch of base saves an hour on a weeknight. Freeze the spare base flat in bags, before anything goes in, so it thaws quickly."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "breaded-cutlet",
+  "title": "Breading and shallow frying",
+  "serves": 0,
+  "minutes": 35,
+  "ingredients": [
+    "2 boneless, skinless chicken breasts (about 400 g in all)",
+    "60 g plain flour",
+    "2 eggs",
+    "100 g dry breadcrumbs, such as panko",
+    "salt and black pepper",
+    "about 250 ml neutral oil, such as sunflower",
+    "1 lemon, cut in wedges",
+    "a wire rack set over a tray"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Slice each chicken breast in half through its thickness, then pound the pieces between sheets of baking paper until they are one centimetre thick.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin, even pieces cook through in the few minutes it takes the crumbs to turn golden. A thick piece would burn outside and stay raw inside.",
+      "ask": "Is every piece the same thickness all over?"
+    },
+    {
+      "text": "Pat the chicken dry with paper towels and sprinkle both sides with a pinch of salt and pepper.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A dry surface lets the flour stick. Wet chicken makes a paste that slides off in the pan."
+    },
+    {
+      "text": "Set three shallow dishes in a row: flour in the first, two beaten eggs in the second, and breadcrumbs in the third.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The order matters. Flour grips the chicken, egg grips the flour, and the crumbs grip the egg. Set them in a line so you move in one direction.",
+      "ask": "Are the dishes lined up as flour, egg and crumbs?"
+    },
+    {
+      "text": "Keep one hand dry for the flour and crumbs, and one hand wet for the egg. Turn a piece of chicken in the flour and shake off the extra.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Using one hand for each stops your fingers building up a thick clump of crumbs. Shaking off extra flour leaves a thin, even coat."
+    },
+    {
+      "text": "Lift the floured chicken through the egg with your wet hand and let the extra run off.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Let it drip for a moment. Too much egg makes a heavy, soggy crust."
+    },
+    {
+      "text": "Lay the chicken in the crumbs and press with your dry hand until it is covered, then set it on a clean plate. Coat the other pieces the same way.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Press the crumbs on firmly so they grip. Keep the coated pieces apart on the plate, so the crumbs do not rub off.",
+      "ask": "Is each piece covered in crumbs, with no bare patches?"
+    },
+    {
+      "text": "Chill the coated chicken in the fridge for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Resting lets the coating dry and bond to the chicken, which stops the crust sliding off in the oil. Raw chicken should stay cold, too."
+    },
+    {
+      "text": "Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Too cool, and the crust soaks up oil and goes greasy. Too hot, and it burns before the chicken cooks through. Never leave hot oil alone.",
+      "ask": "Does a crumb sizzle straight away, without browning at once?"
+    },
+    {
+      "text": "Lay the cutlets in the oil, moving away from you, with space between them. Cook in two batches if the pan is crowded.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Crowding drops the oil temperature, so the cutlets steam instead of fry and the crust goes soft. Laying them away from you keeps splashes off your hands."
+    },
+    {
+      "text": "Cook for three minutes until the underside is golden brown, then turn once with tongs and cook for three minutes more.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Leave the cutlets alone while they cook, since moving them tears the crust. Turn them only once.",
+      "ask": "Is the underside a deep golden brown?"
+    },
+    {
+      "text": "Lift the cutlets onto a wire rack set over a tray to drain.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A rack lets air under the cutlets, so the underside stays crisp. On a flat plate or paper towel, steam collects and softens it."
+    },
+    {
+      "text": "Check that the thickest part of the chicken reaches 74 degrees Celsius, or 165 Fahrenheit, then rest it for two minutes.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A golden crust does not tell you the chicken is cooked, so a thermometer is the safe check. Without one, cut into the thickest piece: no pink, and the juices run clear.",
+      "ask": "Is the middle white all through, with clear juices?"
+    }
+  ]
+}

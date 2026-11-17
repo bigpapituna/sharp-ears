@@ -1,0 +1,88 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Russets give the fluffiest mash. Yukon Gold is a little creamier, and a good middle road.",
+        "Check for green patches or sprouts. Cut them away, because they taste bitter."
+      ]
+    },
+    "1": {
+      "chat": [
+        "Cut big potatoes in half, then into chunks, with a flat side down on the board so they stay steady.",
+        "Drop the chunks into a bowl of cold water as you go, so they do not turn brown."
+      ]
+    },
+    "2": {
+      "chat": [
+        "Cold start, every time. It is the trick that makes the texture even from the skin to the middle.",
+        "Most of the salt goes down the drain, and the potato keeps just enough to taste seasoned through."
+      ],
+      "ask": [
+        "Is every chunk under the water?"
+      ]
+    },
+    "3": {
+      "chat": [
+        "Turn the heat down the moment the water boils. Watch for it, because a pot can boil over quickly.",
+        "Leave the lid slightly open. A tight lid makes the pot boil over."
+      ],
+      "ask": [
+        "Is the surface simmering softly, with small, steady bubbles?"
+      ]
+    },
+    "4": {
+      "chat": [
+        "Do not let the milk boil. A skin forms, and the milk can scorch on the bottom of the pot.",
+        "Keep the little pot on the lowest heat until you need it, so it is still warm when the potatoes are ready."
+      ]
+    },
+    "5": {
+      "chat": [
+        "Lift out a chunk and test it, since the ones at the top cook a little slower than those at the bottom.",
+        "A chunk that crumbles at the edges is perfect. Firm in the middle means more time."
+      ],
+      "ask": [
+        "Does the knife go through a chunk as if it were soft butter?"
+      ]
+    },
+    "6": {
+      "chat": [
+        "Let the colander sit for a moment so the steam carries the water off. Shake it once or twice.",
+        "The floury film that forms on the outside means they are dry. That is what you want."
+      ],
+      "ask": [
+        "Do the chunks look dry and a little floury on the outside?"
+      ]
+    },
+    "7": {
+      "chat": [
+        "Press straight down and lift, as you would with a stamp. Do not swirl the masher around.",
+        "A ricer gives the smoothest result, because it pushes the potato through tiny holes without crushing it."
+      ],
+      "ask": [
+        "Can you find any lumps with the back of a spoon?"
+      ]
+    },
+    "8": {
+      "chat": [
+        "Fold with the side of the spoon, as if folding a blanket. Large, slow movements.",
+        "Pour the liquid in a thin stream around the edge of the pot, not in a pool in the middle."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Never put mashed potato in a blender or food processor. The blades turn it to a gummy paste in seconds.",
+        "If the mash is too stiff, add a splash of warm milk. If it is loose, it will tighten as it stands."
+      ],
+      "ask": [
+        "Does it fall from the spoon in a soft, slow ribbon?"
+      ]
+    },
+    "10": {
+      "chat": [
+        "Use a clean spoon each time you taste. A spoon that has been in your mouth should not go back in the pot.",
+        "A little extra butter rounds out a mash that tastes thin. Add it in small pieces, and taste once more."
+      ]
+    }
+  }
+}

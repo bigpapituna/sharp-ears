@@ -1,0 +1,94 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Check the date, and keep the eggs in the fridge until the moment you use them.",
+    "Never use a cracked egg, and wash your hands after you handle the shells."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Melt it slowly so it does not spit or brown. Browned butter would turn the sauce nutty and darker.",
+    "Pour it into a jug with a lip, ready for dribbling. A jug is easier to control than a pot."
+   ],
+   "ask": [
+    "Is the butter fully melted, with no solid pieces?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Choose a bowl that sits snugly on the pot, so steam stays below. Escaping steam can scald your hand.",
+    "Keep the water barely moving. A rolling boil makes the bowl too hot and the yolks too quick."
+   ],
+   "ask": [
+    "Is the water barely trembling, with no rolling boil?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Whisk before the bowl goes over the heat, so the yolks are loose and even.",
+    "A balloon whisk is best. Its thin wires add air and lift the sauce."
+   ],
+   "ask": [
+    "Is it smooth and pale yellow, with no streaks of white?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "If the bowl feels too hot to touch or the edges begin to set, lift it off the heat and keep whisking.",
+    "Whisk in a figure of eight across the whole bowl, scraping the edges where yolk cooks fastest."
+   ],
+   "ask": [
+    "Is the mixture thick enough to leave a trail on its surface?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Dry the base of the bowl so no water drips into the sauce.",
+    "Keep the pot of hot water close. You can warm the bowl briefly if the sauce cools too much."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pour from a jug or add the butter by the spoonful. A thin trickle is easier to control than a splash.",
+    "Once the sauce holds its shape and the whisk leaves trails, it will take the butter more quickly."
+   ],
+   "ask": [
+    "Is the sauce thickening and holding together?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Stop pouring and whisk whenever the sauce looks thin or oily. Let it catch up before more butter goes in.",
+    "A little water in the sauce is normal. If it seems too stiff, loosen it with warm water, not more butter."
+   ],
+   "ask": [
+    "Does the sauce hold soft ribbons when you lift the whisk?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Add lemon juice a few drops at a time. Too much thins the sauce and makes it taste sour.",
+    "The salt is already in. Taste before adding more, because butter and salt build up quickly."
+   ],
+   "ask": [
+    "Does it taste rich and lemony without being sour?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "A split sauce looks oily and grainy at the edges. Act at the first sign, before it turns into a puddle.",
+    "If the yolks set into little lumps, pour the sauce through a sieve. If lumps remain, start over with fresh yolks."
+   ],
+   "ask": [
+    "Is the sauce smooth enough to pour in a ribbon?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Stand the bowl over a pot of warm, not hot, water so the sauce stays pourable and cannot set.",
+    "Spoon it over poached eggs, asparagus or fish at the last moment, so it stays glossy."
+   ]
+  }
+ }
+}

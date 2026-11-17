@@ -1,0 +1,88 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Use a pot wide enough for the eggs to sit in one layer. They cook evenly and knock about less.",
+        "Salt in the water is optional. A splash of vinegar only matters if a shell cracks, because it sets the white that leaks."
+      ],
+      "ask": [
+        "Are big bubbles breaking steadily across the whole surface?"
+      ]
+    },
+    "1": {
+      "chat": [
+        "Use more ice than you think. Hot eggs melt it quickly, and you want the water properly cold.",
+        "Set the bowl close to the pot, so the eggs travel only a few seconds and nothing drips on the floor."
+      ]
+    },
+    "2": {
+      "chat": [
+        "If an egg floats on its side, nudge it down. Every egg needs to be fully under the water.",
+        "Lowering with a spoon keeps the water from splashing and the shells from knocking the bottom."
+      ],
+      "ask": [
+        "Is every egg fully covered by the water?"
+      ]
+    },
+    "3": {
+      "chat": [
+        "Small, steady bubbles are what you want. If the pot starts to thrash, turn the heat down a little more.",
+        "Start the timer the moment the heat goes down, not when the water first boils. The eggs are already cooking."
+      ],
+      "ask": [
+        "Is the surface bubbling gently and steadily?"
+      ]
+    },
+    "4": {
+      "chat": [
+        "Lift the eggs out straight away. Even a minute of delay moves them towards jammy.",
+        "Lower them into the ice with the spoon, as gently as they went in, so the soft white does not tear."
+      ]
+    },
+    "5": {
+      "chat": [
+        "Jammy is the favourite on toast and in noodle soup. The white is firm and the yolk is thick and glossy.",
+        "The timing is tight. A minute either way changes how the yolk looks, so watch the clock."
+      ]
+    },
+    "6": {
+      "chat": [
+        "A hard egg cooked this way stays pale yellow and creamy, not chalky. Much longer than eleven minutes starts to dry the yolk.",
+        "While you wait, tidy the board. The timer will tell you when to lift."
+      ]
+    },
+    "7": {
+      "chat": [
+        "Keep the eggs under the water. If the ice melts, add more, so the bath stays cold all through.",
+        "The cold firms the white too, which makes the egg easier to handle and to peel without tearing."
+      ]
+    },
+    "8": {
+      "chat": [
+        "Press lightly. A soft egg is fragile, so treat it as you would a ripe fruit.",
+        "Crack the shell at both ends too. The wide end holds an air pocket that gives you a start."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Look for the thin skin under the shell and slide your thumb under it. That is the layer to follow.",
+        "Fresh eggs peel worse than older ones. An egg a week or two old is easiest."
+      ],
+      "ask": [
+        "Is the shell sliding off in large pieces?"
+      ]
+    },
+    "10": {
+      "chat": [
+        "Notice how the white is firm in all three and only the yolk changes. Heat moves from the outside in, a little at a time.",
+        "Salt and pepper bring out the flavour of an egg at any stage. Try the jammy yolk with a pinch of flaky salt."
+      ]
+    },
+    "11": {
+      "chat": [
+        "Mark the hard eggs with a pencil dot, so they never get mixed up with raw eggs in the carton.",
+        "Cooked eggs should not sit out for more than two hours. Cool them in the ice, then refrigerate them soon."
+      ]
+    }
+  }
+}

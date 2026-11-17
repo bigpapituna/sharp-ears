@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Wash your hands, the board and the sink area in hot soapy water after touching raw chicken. Do not rinse the bird.",
+    "Bin the paper towels at once. They carry raw chicken juices."
+   ]
+  },
+  "1": {
+   "chat": [
+    "A little over a teaspoon of fine salt per kilo of chicken is a good guide. Fine salt is saltier than flaky salt.",
+    "Lift the skin over the breast and rub a little salt directly onto the meat for extra flavour."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Put the plate on a tray to catch drips, and keep it away from cooked food and salad.",
+    "Overnight gives the crispest skin of all. Cook it within a day or two of buying, as the date on the pack says."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Put a rack in the lower middle, so the top of the bird has room and the skin does not scorch.",
+    "An oven thermometer is worth having. Many ovens run hotter or cooler than the dial says."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Use a tin just big enough to hold it. A huge tin lets the juices spread out and burn.",
+    "Tuck the wing tips under the bird, so they do not scorch."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Close the oven door and leave it. Every peek lets the heat out and slows the browning.",
+    "Fat will start to sizzle in the tin after a few minutes. That is the skin crisping."
+   ]
+  },
+  "6": {
+   "chat": [
+    "If the skin colours too fast, cover the breast loosely with foil. The legs can take more heat than the breast.",
+    "Do not baste. Wet skin goes soft, and the chicken has plenty of fat of its own."
+   ],
+   "ask": [
+    "Is the skin crisp and golden over the whole breast?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "If it reads lower, roast for ten minutes more and test once more. Cooking times are only a guide.",
+    "No thermometer? Pierce the thigh. The juices must run clear, and the leg should wiggle freely in the joint."
+   ],
+   "ask": [
+    "Do the juices from the thigh run clear?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Loose foil keeps the heat in without trapping steam that would soften the crisp skin.",
+    "The temperature rises a few degrees as it rests, so the centre gets safer, not cooler."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Hold the bird steady with a fork or a folded cloth. A hot, slippery chicken can slide.",
+    "Cut each leg in two at the knee joint if you like, so everyone gets a drumstick or a thigh."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Use a sharp, thin knife and long, gentle strokes. Pressing down squeezes out the juices you just saved.",
+    "Keep the carcass for the stock lesson. Chill it within two hours, or freeze it."
+   ]
+  },
+  "11": {
+   "chat": [
+    "Tip off most of the fat first, then spoon the dark juices from the bottom. Those are the flavourful ones.",
+    "Warm the plates if you can. Carved chicken cools quickly on a cold plate."
+   ]
+  }
+ }
+}

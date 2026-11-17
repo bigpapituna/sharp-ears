@@ -1,0 +1,100 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Fine shreds melt in seconds, so the sauce spends less time hot. Coarse shreds need longer and risk graininess.",
+    "Mature cheddar has more flavour, so you need less of it. Very young cheese melts easily but tastes mild."
+   ],
+   "ask": [
+    "Are the shreds fine, with no big lumps?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use plenty of water, so the pasta moves freely and does not stick.",
+    "Turn it down to a low simmer once it boils, if the sauce is not ready yet."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stop before it takes any colour. A pale roux keeps the cheese flavour front and centre.",
+    "Whisk across the whole base so the roux cooks evenly and nothing catches."
+   ],
+   "ask": [
+    "Is the paste bubbling softly, with a sweet floury smell?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Whisk into the corners of the pot, where thick sauce catches first and can scorch.",
+    "Warming the milk first makes lumps even less likely, but cold milk works if you add it slowly and whisk hard."
+   ],
+   "ask": [
+    "Does the sauce run slowly off the spoon, like thin cream?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "The sauce should stop bubbling but still feel very hot. That heat is enough to melt the cheese on its own.",
+    "Use the minute to put the mustard and pepper within reach, and to check on the water."
+   ],
+   "ask": [
+    "Is the surface calm and no longer bubbling?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Stir with a spoon or spatula, slowly. Whisking hard can make a cheese sauce stringy.",
+    "If the cheese will not melt, set the pot over the very lowest heat for ten seconds, stirring all the time."
+   ],
+   "ask": [
+    "Is the sauce glossy, with no strings or lumps of cheese?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Cheese is already salty, so add salt last and in tiny pinches, tasting after each one.",
+    "A few drops of lemon juice or a grate of nutmeg can lift a sauce that tastes heavy."
+   ],
+   "ask": [
+    "Does it taste bright and cheesy, not heavy?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Prevention beats rescue. Grainy sauce usually means cheese added to a boiling pot, or cheese that was old and dry.",
+    "If it will not smooth out, a few seconds with a stick blender works. Use it as a dip or over vegetables."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Salt the water well, as in the pasta lesson. It should taste like a well-seasoned soup.",
+    "The lid keeps a skin from forming on the sauce while the pasta cooks."
+   ],
+   "ask": [
+    "Is the pasta moving freely in the bubbling water?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Scoop the water out before you drain. It is easy to forget once the pot is empty.",
+    "Do not rinse the pasta. The starch on its surface is what the sauce clings to."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Keep the heat very low. More heat now brings back the risk of grainy cheese.",
+    "The sauce thickens quickly as it stands, so loosen it a little more than you think you need."
+   ],
+   "ask": [
+    "Does the sauce slide slowly off the pasta, without clumping?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Spoon it over cauliflower or broccoli, add breadcrumbs, and bake for twenty minutes for a golden crust.",
+    "Stir the sauce over low heat while it reheats. A hot pan makes cheese sauce split."
+   ]
+  }
+ }
+}

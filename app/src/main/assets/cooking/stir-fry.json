@@ -1,0 +1,112 @@
+{
+  "id": "stir-fry",
+  "title": "A stir-fry",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "250 g boneless, skinless chicken thighs",
+    "1 carrot",
+    "150 g broccoli",
+    "1 red pepper",
+    "2 cloves garlic",
+    "a piece of ginger, about 2 cm",
+    "2 spring onions",
+    "3 tablespoons soy sauce",
+    "1 tablespoon rice vinegar",
+    "1 teaspoon each of sugar and cornflour, and 3 tablespoons water",
+    "2 tablespoons neutral oil"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Slice the chicken thinly across the grain into short strips.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin strips cook through in two or three minutes, before they dry out. Cutting across the grain keeps them tender."
+    },
+    {
+      "text": "Cut the carrot into thin matchsticks, the pepper into strips and the broccoli into small florets.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "In a stir-fry everything cooks in minutes, so every piece must be small and thin. The hardest vegetables need the thinnest cuts."
+    },
+    {
+      "text": "Mince the garlic and ginger, and slice the spring onions thinly, then keep them together in a small pile.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Garlic, ginger and spring onions are the aromatics. They go in together near the end, so keep them in one pile."
+    },
+    {
+      "text": "Stir the soy sauce, vinegar, sugar, cornflour and water together in a small bowl.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mixing the sauce first means you can pour it in one go. There is no time to measure once the pan is hot. The cornflour thickens it into a glaze."
+    },
+    {
+      "text": "Line everything up beside the stove: the chicken, vegetables, aromatics, sauce and a clean plate.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A stir-fry takes only a few minutes at the stove, so there is no time to chop. Having everything ready first is half the skill.",
+      "ask": "Is everything within arm's reach of the stove?"
+    },
+    {
+      "text": "Heat a wok or large frying pan over high heat for two minutes, then swirl in half the oil.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A very hot pan sears food and gives it a smoky edge. In a cooler pan the food releases water and steams, so it turns grey and soft.",
+      "ask": "Is the oil shimmering and very hot?"
+    },
+    {
+      "text": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left, about three minutes.",
+      "seconds": 210,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. The thickest strip must reach 74 degrees Celsius, or 165 Fahrenheit.",
+      "ask": "Is the chicken white all the way through?"
+    },
+    {
+      "text": "Slide the cooked chicken onto a clean plate, not the one it was raw on.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Taking it out stops it overcooking while the vegetables cook. A plate that held raw chicken must never touch cooked food, because it can carry germs."
+    },
+    {
+      "text": "Toss the carrot and broccoli in the rest of the oil for two minutes, then add the pepper and toss for one minute more.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Hard vegetables go in first and soft ones last, so they all cook through together. Tossing keeps them from scorching while the high heat browns the edges.",
+      "ask": "Are the vegetables bright, with browned edges and a little crunch?"
+    },
+    {
+      "text": "Push the vegetables aside, add the garlic, ginger and spring onions, and stir for fifteen seconds until fragrant.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Garlic and ginger burn in seconds in a very hot pan, so they go in last. Fifteen seconds is plenty."
+    },
+    {
+      "text": "Return the chicken, pour in the sauce and toss for one minute, until it bubbles and glazes everything.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "The sauce goes in at the end so it can cling to the food. It thickens as it bubbles, thanks to the cornflour.",
+      "ask": "Is the sauce bubbling and glossy?"
+    },
+    {
+      "text": "Taste a vegetable and the sauce, add a splash of water if it is too salty, and serve at once.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Soy sauce is salty and gets stronger as it cooks down. A splash of water softens it. A stir-fry loses its crunch as it sits, so serve it straight away.",
+      "taste": false
+    }
+  ]
+}

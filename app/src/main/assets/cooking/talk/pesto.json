@@ -1,0 +1,88 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Stay at the stove. Nuts go from golden to burnt in under thirty seconds.",
+    "Another day, try walnuts with parsley or rocket, and cashews with coriander or mint. The method stays the same."
+   ],
+   "ask": [
+    "Do the nuts smell toasty, with no sign of burning?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Spread them in one layer, so the heat escapes quickly.",
+    "Warm nuts would darken the basil as it is chopped. A few patient minutes keep the colour bright."
+   ],
+   "ask": [
+    "Do the nuts feel cool, with no warmth left?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Spin them in a salad spinner, or pat them between clean tea towels, until no water clings.",
+    "Tear any big leaves, and leave out the thick stems, which can taste bitter."
+   ],
+   "ask": [
+    "Do the leaves feel dry, with no drops on them?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Pulse in short bursts. A running blade warms the mixture, and heat dulls the basil later.",
+    "In a mortar, pound slowly with a turning motion. The pesto will be rougher and taste more fragrant."
+   ],
+   "ask": [
+    "Are there still big pieces of nut, or is it all crumbs?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Scrape the sides between bursts, so no leaves hide out of reach of the blade.",
+    "If the machine heats up, stop and let it rest. Cool basil stays brighter."
+   ],
+   "ask": [
+    "Do you see flecks of bright green, not a brown paste?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Grate it finely first, so it blends in a pulse or two.",
+    "Parmesan is salty, so you will need less salt than you expect."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Start with eighty millilitres and add more if you want it looser. You can always add oil, but you cannot take it out.",
+    "A mild extra virgin olive oil works best. Strong, peppery oils can turn bitter once blended."
+   ],
+   "ask": [
+    "Is it a spoonable paste that holds a trail?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Pesto is a method: a leaf, a nut, a hard cheese, garlic and oil. Parsley, rocket, coriander, mint and carrot tops all work.",
+    "If it tastes dull, add a tiny pinch of salt. If it tastes sharp, a little more oil softens it."
+   ],
+   "ask": [
+    "Does it taste bright, with a good savoury backbone?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Loosen it with the pasta water a spoonful at a time. The starch makes the sauce creamy and clingy.",
+    "Use about two spoonfuls of pesto for every hundred grams of cooked pasta, then add more to taste."
+   ],
+   "ask": [
+    "Does the sauce cling to the pasta in a glossy coat?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Freeze extra in an ice cube tray, then pop the cubes into a bag. They keep for three months.",
+    "Use a clean spoon each time, and top up the oil layer after every use."
+   ]
+  }
+ }
+}

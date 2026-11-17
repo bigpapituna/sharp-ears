@@ -1,0 +1,108 @@
+{
+  "id": "beans-lentils",
+  "title": "Dried beans and lentils",
+  "serves": 0,
+  "minutes": 160,
+  "ingredients": [
+    "200 g dried white beans, such as cannellini",
+    "100 g dried brown or green lentils",
+    "1 bay leaf",
+    "half an onion",
+    "about 1 and a quarter teaspoons salt in all",
+    "water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Tip the beans onto a plate, pick out any stones or shrivelled beans, and rinse them in a sieve.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dried beans can hide a stray stone. Pick them over on a plate, where a stone stands out against the pale beans."
+    },
+    {
+      "text": "Put the beans in a large pot, cover them with cold water by five centimetres, and bring to a boil.",
+      "seconds": 480,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Beans swell as they soak, so use a pot much bigger than the dry beans. They can double or even triple in size.",
+      "ask": "Is the water at a full boil?"
+    },
+    {
+      "text": "Boil for two minutes, then turn off the heat, cover the pot, and leave the beans to soak for one hour.",
+      "seconds": 3720,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "This quick soak does the work of a night in cold water. Soaking hydrates the beans, so they cook faster and more evenly."
+    },
+    {
+      "text": "Drain and rinse the beans, cover them with fresh cold water by five centimetres, and bring the pot to a rolling boil.",
+      "seconds": 390,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "The soaking water carries some of the sugars that upset stomachs, so pour it away and start with fresh water.",
+      "ask": "Is the water at a hard, rolling boil?"
+    },
+    {
+      "text": "Boil the beans hard for ten full minutes. Kidney beans, red or white, hold a toxin that only a hard boil destroys.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Undercooked kidney beans, red ones most of all, can make people ill. A slow cooker may never get hot enough, so they always boil hard first.",
+      "ask": "Is the pot still boiling hard?"
+    },
+    {
+      "text": "Add the bay leaf and the half onion, then turn the heat down so only a few bubbles break the surface.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A gentle simmer cooks beans evenly and keeps the skins whole. A hard boil splits the skins and turns some beans to mush before the rest are soft.",
+      "ask": "Are only a few bubbles breaking the surface?"
+    },
+    {
+      "text": "Simmer the beans, partly covered, for forty minutes.",
+      "seconds": 2400,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Check the level now and then. If the beans poke above the water, add a little hot water, because the exposed ones stay hard.",
+      "ask": "Is the surface only just trembling?"
+    },
+    {
+      "text": "Stir in a teaspoon of salt, and add a little hot water if the beans are no longer covered.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salting partway seasons the beans through while they are still taking up water. Salt does not toughen beans. Acid does, so add tomato, lemon or vinegar only once they are tender."
+    },
+    {
+      "text": "Rinse the lentils in a sieve, then put them in a small pot, cover with water by three centimetres, and bring them to a gentle simmer.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lentils are small and thin-skinned, so they need no soaking. They go from hard to tender in about twenty minutes, so watch them more closely than beans.",
+      "ask": "Are the lentils starting to simmer gently?"
+    },
+    {
+      "text": "Simmer both pots gently for twenty minutes.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Keep both at a gentle simmer. Lentils turn mushy fast if boiled hard, and the beans need steady heat to keep softening."
+    },
+    {
+      "text": "Lift out one bean and a few lentils, let them cool a moment, and bite them. Both should be soft right through, with no chalky centre.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Test a few, since beans in one pot cook at slightly different speeds. A chalky middle means more time. Older beans can take much longer.",
+      "ask": "Are they soft all the way through, with no chalky centre?"
+    },
+    {
+      "text": "Drain the lentils and stir in a quarter teaspoon of salt. Leave the beans to cool in their liquid, then chill them, covered, within two hours.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Beans cooled in their cooking liquid stay plump and creamy instead of wrinkling. They keep in the fridge for about four days, or freeze well."
+    }
+  ]
+}
