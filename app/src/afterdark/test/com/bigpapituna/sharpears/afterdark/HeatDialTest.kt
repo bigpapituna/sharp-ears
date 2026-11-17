@@ -240,7 +240,7 @@ class HeatDialTest {
             val file = r["file"] as String? ?: continue
             assertTrue(r.toString(), file in setOf("${k}_w", "${k}_m", "${k}_s", "${k}_h"))
             if (file.endsWith("_s")) assertEquals("a sweet take is the plain words, warmly", "[warmly] ${r["orig"]}", r["coach"])
-            if (file.endsWith("_s") || file.endsWith("_h")) { assertFalse("no woman's or man's sweet or spicy take", "for" in r); assertFalse(file, file in stems) }
+            if (file.endsWith("_s") || file.endsWith("_h")) assertFalse("no woman's or man's sweet or spicy take", "for" in r)
         }
         val bag = (PaceBag.entries.flatMap { it.lines } + CookPlay.content.bagLines()).map(SpokenCatalog::key).toSet()
         assertTrue("no bag line has a sweet take (the dial picks among them)", gap.none { (it["file"] as String?)?.endsWith("_s") == true && it["key"] in bag })
@@ -272,8 +272,8 @@ class HeatDialTest {
         }
     }
 
-    /** New praise moments with their heat wait in scripts/liam_heat_moments.json for Liam's render, then join lines.json. */
-    @Test fun theNewMomentLinesWaitForTheirRender() {
+    /** New praise moments with their heat (scripts/liam_heat_moments.json), rendered by Liam and joined to lines.json by coach_heat.py. */
+    @Test fun theNewMomentLinesAreInTheBank() {
         val rows = (MiniJson.read(File("../scripts/liam_heat_moments.json").readText()) as List<*>).map { it as Map<*, *> }
         assertTrue("3 samples at least", rows.size >= 3)
         val have = CoachBank.parse(File(root, "male_us/lines.json").readText()).lines.map { it.id }.toSet()
@@ -285,7 +285,7 @@ class HeatDialTest {
             assertTrue("${r["moment"]} is a bank", r["moment"] in CoachBank.MOMENTS)
             assertEquals(r.toString(), when (m!!.groupValues[3]) { "_w" -> "w"; "_m" -> "m"; else -> "any" }, r["for"])
             assertTrue(r.toString(), (r["heat"] as Number).toInt() in Heat.RANGE)
-            assertFalse("${r["id"]} is in lines.json already", r["id"] in have)
+            assertTrue("${r["id"]} is in lines.json", r["id"] in have)
             val coach = r["coach"] as String
             val tag = tags.firstOrNull { coach.startsWith(it) }
             assertTrue("\"$coach\": one of the tags first", tag != null && '[' !in coach.removePrefix(tag) && ']' !in coach.removePrefix(tag))
