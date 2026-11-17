@@ -33,7 +33,7 @@
   "4": {
    "chat": [
     "Pause now and then and whisk well, so each part is blended before more oil goes in.",
-    "Rest your arm and switch hands if you tire. Pausing is fine, so long as the oil is not poured in."
+    "Rest your arm and switch hands if you tire. Pausing is fine, as long as you stop pouring while you rest."
    ],
    "ask": [
     "Does it hold a soft peak on the whisk?"
@@ -80,7 +80,7 @@
   },
   "10": {
    "chat": [
-    "A splitting sauce looks oily and thin. Stop adding oil at once and do not whisk harder.",
+    "A splitting sauce looks oily and thin. Stop adding oil at once, then rescue it in a clean bowl.",
     "You can also use a teaspoon of warm water in a clean bowl, and whisk the split sauce in slowly."
    ]
   },
