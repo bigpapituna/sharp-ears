@@ -172,7 +172,7 @@ for another setting, so a cook at Sweet never uses up the spicy ones.
 The rules of `docs/cook-play-content.md` hold for every new line: whole sentences ending in `.` or `?`, no exclamation
 marks, no dashes, slashes, brackets or symbols, numbers and fractions as words ("one and a half", "seventy four degrees"),
 no brand or celebrity names, and none of the words the cook says to the app (**next, done, finished, repeat, again, help,
-how long, what's next, yes chef**; "finished with" counts). A take is one of `[warmly]`, `[low voice]`, `[seductive]`,
+how long, what's next, yes chef, swap**; "finished with" counts). A take is one of `[warmly]`, `[low voice]`, `[seductive]`,
 `[chuckles softly]` and a space, then the words, nothing else in brackets. Mix the tags; Spicy leans on `[seductive]` and
 `[low voice]`, Sweet on `[warmly]`.
 

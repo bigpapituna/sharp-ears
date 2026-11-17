@@ -25,6 +25,13 @@ class KitchenStore(context: Context, val profileId: String) {
     var talk: CookTalk
         get() = CookTalk.of(p.getString("talk", null))
         set(v) { p.edit { putString("talk", v.name.lowercase()) }; version.intValue++ }
+    /**
+     * cook-two: Cooking together (the recipe page's switch): the steps alternate between you and your date. Off by default.
+     * A string like the rest of the file, so backup and import carry it as they carry "talk".
+     */
+    var together: Boolean
+        get() = p.getString("together", null) == "on"
+        set(v) { p.edit { if (v) putString("together", "on") else remove("together") }; version.intValue++ }
     /** Where the plates' photos are kept (the camera writes there through the FileProvider, res/xml/file_paths.xml). */
     val photos: File = File(context.filesDir, "cookbook").apply { mkdirs() }
 

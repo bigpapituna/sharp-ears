@@ -10,15 +10,16 @@ enum class Pace(val bag: PaceBag) { ON_TIME(PaceBag.PACE_ON_TIME), EARLY(PaceBag
  * cook-play: YES_CHEF ("yes chef") counts as NEXT and may earn a praise line, WHATS_NEXT ("what's next") says the following
  * step without moving on, HELP ("help") opens the rescue sheet; PICK_1 to PICK_4 answer the card under the step, heard only
  * while one waits (its words come from CookPlay.ears), so "first", "salt" or "done" in a step's own text never count.
+ * cook-two: SWAP ("swap") gives the step being cooked to the other cook while Cooking together is on.
  */
-enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET, YES_CHEF, WHATS_NEXT, HELP, PICK_1, PICK_2, PICK_3, PICK_4;
+enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET, YES_CHEF, WHATS_NEXT, HELP, SWAP, PICK_1, PICK_2, PICK_3, PICK_4;
     /** A card's answer as its place (0 for PICK_1), else -1. */
     val pick: Int get() = if (ordinal >= PICK_1.ordinal) ordinal - PICK_1.ordinal else -1
 
     companion object {
         /**
          * "yes chef" first, then a card's answer when [picks] (each answer's words, CookPlay.ears) has exactly one that was
-         * heard, then "how long", "what's next", "help", "repeat" / "again", "not yet" / "no", "next" / "done" / "finished",
+         * heard, then "how long", "what's next", "help", "swap", "repeat" / "again", "not yet" / "no", "next" / "done" / "finished",
          * "yes" / "ready"; else nothing.
          */
         fun of(heard: String, picks: List<Set<String>> = emptyList()): CookCommand? {
@@ -33,6 +34,8 @@ enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET, YES_CHEF, WHATS_N
                 " what s next " in spaced || " whats next " in spaced || " what is next " in spaced || " what comes next " in spaced -> WHATS_NEXT
                 // ponytail: four words at most ("help", "help me", "I need help"), so a sentence with the word in it is not a call; a phrase list if real calls run longer.
                 "help" in w && spaced.trim().split(' ').size <= 4 -> HELP
+                // cook-two, the same ponytail: "swap", "swap turns", "let's swap" (four words at most), not "swap the trays round".
+                "swap" in w && spaced.trim().split(' ').size <= 4 -> SWAP
                 "repeat" in w || "again" in w -> REPEAT
                 " not yet " in spaced || w.any { it in NOT_YET_WORDS } -> NOT_YET
                 "next" in w || "done" in w || "finished" in w -> NEXT

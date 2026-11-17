@@ -76,6 +76,9 @@ fun KitchenCookbook(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (C
 
 private val DAY = DateTimeFormatter.ofPattern("d MMM yyyy")
 
+/** cook-two: the Cookbook's mark on a dish cooked together. */
+internal const val COOKED_TOGETHER = "Cooked together"
+
 /** One dish in the grid: its plate, title, day and kind, the stars given, the note, "Cook again" (null: the recipe is gone). */
 @Composable
 private fun Plate(e: CookbookEntry, kitchen: KitchenStore, onCookAgain: (() -> Unit)?) {
@@ -92,6 +95,9 @@ private fun Plate(e: CookbookEntry, kitchen: KitchenStore, onCookAgain: (() -> U
                 Text(Kitchen.categoryLabel(e.category), style = MaterialTheme.typography.bodySmall, color = c.primary)
             }
             if (e.rating > 0) Stars(e.rating, 16)
+            // cook-two: a dish cooked with Cooking together on.
+            if (e.together) Text(COOKED_TOGETHER, style = MaterialTheme.typography.labelSmall, color = c.primary,
+                modifier = Modifier.clip(MaterialTheme.shapes.small).background(c.primaryContainer.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 2.dp))
             if (e.notes.isNotBlank()) Text(e.notes, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (onCookAgain != null) TextButton(onClick = onCookAgain, Modifier.padding(start = 2.dp)) { Text("Cook again") }

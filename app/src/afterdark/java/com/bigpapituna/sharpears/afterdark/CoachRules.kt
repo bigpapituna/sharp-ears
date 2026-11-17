@@ -419,7 +419,7 @@ object CookNotes {
     const val FILE = "coach/cook_notes.json"
     const val SEQ = "seq"
     /** In the order they go when one cook meets several: the rest wait for the next cooks, still ahead of the sequence. */
-    val MILESTONES = listOf("first-cook", "cook-3", "cook-5", "cook-10", "cook-20", "first-dessert", "first-date-night",
+    val MILESTONES = listOf("first-dinner-together", "first-cook", "cook-3", "cook-5", "cook-10", "cook-20", "first-dessert", "first-date-night",
         "first-skill", "three-in-a-week", "cooked-again", "five-stars")
     /** What the writer was asked for: this many in the sequence, and one for each milestone. */
     const val WANTED_SEQ = 30
@@ -484,6 +484,8 @@ object CookNotes {
         fun first(of: (Cooked) -> Boolean) = of(now) && before.none(of)
         return MILESTONES.filter { t ->
             when (t) {
+                // cook-two: the first dinner cooked with Cooking together on; first in MILESTONES, so it goes ahead of any met with it.
+                "first-dinner-together" -> first { it.together && it.category == "dinner" }
                 "first-cook" -> cooks.size == 1
                 "cook-3" -> cooks.size == 3
                 "cook-5" -> cooks.size == 5

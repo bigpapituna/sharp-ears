@@ -82,9 +82,10 @@ import java.time.format.DateTimeFormatter
  * ACTION_IMAGE_CAPTURE, writing into filesDir/cookbook through the FileProvider; the app asks for no camera permission), a 1 to
  * 5 rating and a note, then Save to Cookbook. Once saved, a card of the plate in the app's look (drawn by Compose, captured
  * as an image) goes to the share sheet. [onDone] when they are through (saved or not): the lesson's own finish follows.
+ * cook-two: [together], cooked with Cooking together on: logged and saved with the cook, so the Cookbook marks it.
  */
 @Composable
-fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Unit, modifier: Modifier = Modifier) {
+fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean, onDone: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var photo by rememberSaveable { mutableStateOf<String?>(null) }     // the plate's file name, once taken
     var pending by rememberSaveable { mutableStateOf<String?>(null) }   // the file the camera is writing
@@ -95,7 +96,7 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
     // cook-notes: the finish's own time is the cook's id, saved so a recreate is the same cook: logged once (Cookbook.cooks),
     // and the build's extra gives at most one thing for it (Extras.CookNote).
     val cookAt = rememberSaveable { System.currentTimeMillis() }
-    remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves)) }
+    remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves, together = together)) }
     // 2.22.1 (QA K-03): the finish takes no tap for a moment, so a second tap on the last step's Finish (or Next) never opens
     // the camera or saves by itself.
     var armed by remember { mutableStateOf(false) }
@@ -159,7 +160,7 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, onDone: () -> Uni
                 Spacer(Modifier.weight(1f))
                 ChunkyButton(onClick = {
                     if (!armed) return@ChunkyButton
-                    kitchen.book.add(CookbookEntry(System.currentTimeMillis(), r.id, r.title, r.category, AppClock.today(), rating, notes.trim(), photo))
+                    kitchen.book.add(CookbookEntry(System.currentTimeMillis(), r.id, r.title, r.category, AppClock.today(), rating, notes.trim(), photo, together))
                     kitchen.book.rate(cookAt, rating)
                     saved = true
                     Log.d(TAG, "cook: ${r.id} saved to the cookbook, $rating stars, photo ${photo ?: "none"}")

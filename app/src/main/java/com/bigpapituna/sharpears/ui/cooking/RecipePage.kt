@@ -28,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -65,7 +66,7 @@ import com.bigpapituna.sharpears.ui.Numeric
  * 2.21: a dish's recipe page, in a sheet over Tonight or the Cookbook: the photo, servings (the ingredient lines that start
  * with a number scale, Servings.scale; the choice is kept per dish), the ingredients, what it uses ("New to searing?" opens
  * that skill's lesson until it is learned), the coach's line and the pairing, then "Shopping list" (the share sheet, as text)
- * and "Start cooking" ([onStart] with its lesson).
+ * and "Start cooking" ([onStart] with its lesson). cook-two: "Cooking together", the session's steps taken in turn with your date.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -75,6 +76,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     val c = MaterialTheme.colorScheme
     var serves by remember(r.id) { mutableIntStateOf(kitchen.book.servings(r.id) ?: r.serves) }
     var talk by remember { mutableStateOf(kitchen.talk) }
+    var together by remember { mutableStateOf(kitchen.together) }
     val lines = r.ingredients.map { Servings.scale(it, r.serves, serves) }
     val skills = remember(r.id) { Kitchen.skillsOf(r) }
     val learn = skills.firstOrNull { !done(COOK_PREFIX + it.recipeId) }
@@ -146,6 +148,16 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                 Text(when (talk) { CookTalk.CHATTY -> "Tips as you go, a question on how it's looking, and a quiz or a dare while a long timer runs."
                     CookTalk.NORMAL -> "Each step, a word on your pace, and a check-in."; CookTalk.QUIET -> "Just the steps and the timers." },
                     style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+            }
+            // cook-two: Cooking together, kept per profile, off by default (engine/cooking/CookTwo.kt).
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Cooking together", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+                    Text("You and your date take the steps in turn. Tap whose turn it is to swap a step.",
+                        style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                }
+                Switch(together, { together = it; kitchen.together = it; Log.d(TAG, "tonight: cooking together ${if (it) "on" else "off"}") },
+                    Modifier.padding(start = 12.dp))
             }
             // heat-dial: the build's extra's dial, beside the talk level (nothing without it, or where it is not offered).
             com.bigpapituna.sharpears.extras.Extras.HeatPart()

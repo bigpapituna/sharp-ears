@@ -96,5 +96,19 @@
     "chat.ask": [{"say": "Is it where it should be yet?", "heat": 3}, {"say": "How does it look? Describe it to me.", "heat": 3}, {"say": "Is it there yet? Have a proper look.", "heat": 3}, {"say": "Have a look, or a taste. Is it right?", "heat": 3}],
     "chat.yes": [{"say": "Wonderful. Then let's carry on together.", "heat": 3}, {"say": "Good. I trust you completely on this.", "heat": 3}, {"say": "Glad to hear it. You're on a roll.", "heat": 3}, {"say": "Excellent. You have the touch for this.", "heat": 3}],
     "chat.not_yet": [{"say": "Still working on it? Take your time.", "heat": 3}, {"say": "Not yet is fine. The best things take time.", "heat": 3}, {"say": "Alright, a little longer. Keep an eye on it.", "heat": 3}, {"say": "No problem. We can wait a little.", "heat": 3}]
+  },
+  "two": {
+    "toYou": [{"say": "Over to you for this one. Your date gets a breather.", "heat": 1}, {"say": "Your turn at the stove. Let your date watch how it's made.", "heat": 2}, {"say": "Back to you. Your date kept it warm for you.", "heat": 3}],
+    "toDate": [{"say": "This step is for your date. You can stand back and watch.", "heat": 1}, {"say": "Hand the spoon to your date. You've earned a little rest.", "heat": 2}, {"say": "Your date takes this one. Stay close and keep them company.", "heat": 3}],
+    "wait": [
+      {"id": "two-first-dish", "kind": "tease", "heat": 1, "say": "A question for you both. Who cooked for the other first, you or your date?", "answers": ["Me", "My date"], "react": ["Then tonight your date gets to return the favour.", "Then tonight you get to return the favour."]},
+      {"id": "two-who-tastes", "kind": "tease", "heat": 2, "say": "Be honest, you two. Who sneaks more tastes from the pot, you or your date?", "answers": ["Me, always", "My date"], "react": ["I suspected as much. A good cook tastes as they go.", "Your date has good instincts. Keep a spoon handy."]},
+      {"id": "two-music", "kind": "tease", "heat": 3, "say": "Tell me, would you two rather cook to music or to quiet conversation?", "answers": ["Music", "Conversation"], "react": ["Something slow, I hope. It suits a kitchen for two.", "Good. Talk to each other. I'll listen."]},
+      {"id": "two-water", "kind": "dare", "heat": 1, "say": "A small dare for the pair of you. Pour each other a glass of water and clink them.", "done": "Lovely. Cooks who look after each other cook better."},
+      {"id": "two-blind-taste", "kind": "dare", "heat": 2, "say": "Here's a dare. One of you holds a spoon, the other tastes with eyes closed. Then tell me what it needs.", "done": "Good. Trusting each other's palate is half of cooking together."},
+      {"id": "two-compliment", "kind": "dare", "heat": 3, "say": "A dare for you both. Each of you says one thing you love about the way the other cooks.", "done": "That was sweet. Keep saying things like that tonight."}
+    ],
+    "start": [{"say": "Two cooks tonight. Let's make something lovely between us.", "heat": 1}, {"say": "A dinner for two, cooked by two. I'll keep you both on track.", "heat": 2}, {"say": "You and your date in one kitchen. This should be fun to watch.", "heat": 3}],
+    "finish": [{"say": "You two made that together. Sit down and enjoy it.", "heat": 1}, {"say": "Dinner for two, and neither of you burnt a thing. Well cooked, both of you.", "heat": 2}, {"say": "Look what the two of you made. Light a candle and take your time over it.", "heat": 3}]
   }
 }

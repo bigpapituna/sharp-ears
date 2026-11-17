@@ -80,7 +80,8 @@ class CookNotesTest {
         // Runs once the writer's notes replace the three samples (docs/cook-notes-content.md): 30 in the sequence, every milestone.
         assumeTrue("the 3 samples only; checked in full once the writer's notes are in", notes.size > 3)
         assertEquals(emptyList<String>(), CookNotes.gaps(notes))
-        assertEquals(11, CookNotes.MILESTONES.size)
+        // cook-two: first-dinner-together is the twelfth.
+        assertEquals(12, CookNotes.MILESTONES.size)
     }
 
     @Test fun theParserIsStrict() {
@@ -263,7 +264,7 @@ class CookNotesTest {
         val main = File("src/main/java/com/bigpapituna/sharpears")
         val finish = File(main, "ui/cooking/CookFinish.kt").readText()
         assertTrue("val cookAt = rememberSaveable { System.currentTimeMillis() }" in finish)
-        assertTrue("remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves)) }" in finish)
+        assertTrue("remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves, together = together)) }" in finish)
         assertTrue("com.bigpapituna.sharpears.extras.Extras.CookNote(kitchen, cookAt," in finish)
         assertTrue("kitchen.book.rate(cookAt, rating)" in finish)
         assertTrue("com.bigpapituna.sharpears.extras.Extras.CookNotes(kitchen," in File(main, "ui/cooking/CookbookTab.kt").readText())

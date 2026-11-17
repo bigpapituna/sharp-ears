@@ -1978,6 +1978,141 @@
   "coach": "[chuckles softly] No problem. We can wait a little. I'm told the best things reward patience, and I'm very patient with you."
  },
  {
+  "key": "b41468587416d853",
+  "orig": "Over to you for this one. Your date gets a breather.",
+  "coach": "[warmly] Over to you for this one. Your date gets a breather."
+ },
+ {
+  "key": "a51d6980260c7271",
+  "orig": "Your turn at the stove. Let your date watch how it's made.",
+  "coach": "[chuckles softly] Your turn at the stove. Let your date watch how it's made... I know I like to."
+ },
+ {
+  "key": "2e864712dd07338d",
+  "orig": "Back to you. Your date kept it warm for you.",
+  "coach": "[low voice] Back to you. Your date kept it warm for you... and I've been waiting for you to come back to me."
+ },
+ {
+  "key": "9b5de034b265a877",
+  "orig": "This step is for your date. You can stand back and watch.",
+  "coach": "[warmly] This step is for your date. You can stand back and watch."
+ },
+ {
+  "key": "48c410d72731e8da",
+  "orig": "Hand the spoon to your date. You've earned a little rest.",
+  "coach": "[chuckles softly] Hand the spoon to your date. You've earned a little rest. Lean on the counter and let me admire you."
+ },
+ {
+  "key": "06ce71f064eebce4",
+  "orig": "Your date takes this one. Stay close and keep them company.",
+  "coach": "[seductive] Your date takes this one. Stay close and keep them company... close enough to make the kitchen a little warmer."
+ },
+ {
+  "key": "c13500cdb4cfb0b6",
+  "orig": "A question for you both. Who cooked for the other first, you or your date?",
+  "coach": "[warmly] A question for you both. Who cooked for the other first, you or your date?"
+ },
+ {
+  "key": "4f4df864aeae8f12",
+  "orig": "Then tonight your date gets to return the favour.",
+  "coach": "[warmly] Then tonight your date gets to return the favour."
+ },
+ {
+  "key": "890256ee34579103",
+  "orig": "Then tonight you get to return the favour.",
+  "coach": "[warmly] Then tonight you get to return the favour."
+ },
+ {
+  "key": "d2391630914ca907",
+  "orig": "Be honest, you two. Who sneaks more tastes from the pot, you or your date?",
+  "coach": "[chuckles softly] Be honest, you two. Who sneaks more tastes from the pot, you or your date?"
+ },
+ {
+  "key": "9d15b06dbaca3242",
+  "orig": "I suspected as much. A good cook tastes as they go.",
+  "coach": "[chuckles softly] I suspected as much. A good cook tastes as they go... and you have such good taste."
+ },
+ {
+  "key": "cbf56a008314a6b2",
+  "orig": "Your date has good instincts. Keep a spoon handy.",
+  "coach": "[chuckles softly] Your date has good instincts. Keep a spoon handy, and maybe share it."
+ },
+ {
+  "key": "af4f86d340d719eb",
+  "orig": "Tell me, would you two rather cook to music or to quiet conversation?",
+  "coach": "[low voice] Tell me, would you two rather cook to music or to quiet conversation?"
+ },
+ {
+  "key": "0e0106daae19e99e",
+  "orig": "Something slow, I hope. It suits a kitchen for two.",
+  "coach": "[seductive] Something slow, I hope. It suits a kitchen for two... and it suits the way you two look at each other."
+ },
+ {
+  "key": "e346ef2797e45a3b",
+  "orig": "Good. Talk to each other. I'll listen.",
+  "coach": "[low voice] Good. Talk to each other. I'll listen... and I'll try not to blush."
+ },
+ {
+  "key": "1aa37ca8699aa816",
+  "orig": "A small dare for the pair of you. Pour each other a glass of water and clink them.",
+  "coach": "[warmly] A small dare for the pair of you. Pour each other a glass of water and clink them."
+ },
+ {
+  "key": "e132530d9e6a6528",
+  "orig": "Lovely. Cooks who look after each other cook better.",
+  "coach": "[warmly] Lovely. Cooks who look after each other cook better."
+ },
+ {
+  "key": "15d9ff4c68596735",
+  "orig": "Here's a dare. One of you holds a spoon, the other tastes with eyes closed. Then tell me what it needs.",
+  "coach": "[chuckles softly] Here's a dare. One of you holds a spoon, the other tastes with eyes closed. Then tell me what it needs."
+ },
+ {
+  "key": "09f5b229cd291245",
+  "orig": "Good. Trusting each other's palate is half of cooking together.",
+  "coach": "[chuckles softly] Good. Trusting each other's palate is half of cooking together... the other half is the company."
+ },
+ {
+  "key": "7c760ed39da78190",
+  "orig": "A dare for you both. Each of you says one thing you love about the way the other cooks.",
+  "coach": "[low voice] A dare for you both. Each of you says one thing you love about the way the other cooks."
+ },
+ {
+  "key": "29775f7929131a5b",
+  "orig": "That was sweet. Keep saying things like that tonight.",
+  "coach": "[seductive] That was sweet. Keep saying things like that tonight... I could listen to you two all evening."
+ },
+ {
+  "key": "929cd59d7a905dde",
+  "orig": "Two cooks tonight. Let's make something lovely between us.",
+  "coach": "[warmly] Two cooks tonight. Let's make something lovely between us."
+ },
+ {
+  "key": "94a0be75013211e0",
+  "orig": "A dinner for two, cooked by two. I'll keep you both on track.",
+  "coach": "[chuckles softly] A dinner for two, cooked by two. I'll keep you both on track... mostly."
+ },
+ {
+  "key": "e3a1f305f87729cf",
+  "orig": "You and your date in one kitchen. This should be fun to watch.",
+  "coach": "[seductive] You and your date in one kitchen. This should be fun to watch... and I do love watching."
+ },
+ {
+  "key": "ea58d974113d8684",
+  "orig": "You two made that together. Sit down and enjoy it.",
+  "coach": "[warmly] You two made that together. Sit down and enjoy it."
+ },
+ {
+  "key": "01b09674f2d5be3b",
+  "orig": "Dinner for two, and neither of you burnt a thing. Well cooked, both of you.",
+  "coach": "[chuckles softly] Dinner for two, and neither of you burnt a thing. Well cooked, both of you. I'm a little proud."
+ },
+ {
+  "key": "7b4edeeef1154e94",
+  "orig": "Look what the two of you made. Light a candle and take your time over it.",
+  "coach": "[seductive] Look what the two of you made. Light a candle and take your time over it... the best part of the evening is still ahead."
+ },
+ {
   "key": "805f1c34c9b556d3",
   "orig": "You need 1 carrot, 1 onion, 1 clove of garlic, a sharp chef's knife, a cutting board.",
   "coach": "[warmly] You need 1 carrot, 1 onion, 1 clove of garlic, a sharp chef's knife, a cutting board.",
@@ -34012,6 +34147,11 @@
   "key": "42cef07e6f908c0f",
   "orig": "The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly.",
   "coach": "[seductive] The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly."
+ },
+ {
+  "key": "01c4aa2502f75dba",
+  "orig": "Your first dinner cooked together, and the two of you made it look easy. I loved hearing you share that kitchen. Come back and cook for each other soon.",
+  "coach": "[warmly] Your first dinner cooked together, and the two of you made it look easy. I loved hearing you share that kitchen. Come back and cook for each other soon."
  },
  {
   "key": "9b8e2dec09642404",

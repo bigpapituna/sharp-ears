@@ -32,6 +32,11 @@ import com.bigpapituna.sharpears.engine.praise.PraiseStore
  * beside its id; a line of "yesChef", of a tease's "react" and of "bags" is a string or {"say": line, "heat": 1 | 2 | 3}; a
  * tease's reaction to an answer may be a list of such lines (one is drawn); "bags" (optional) adds lines to the session's
  * pace and kitchen bags, {"<PaceBag key>": [lines]}. The rescue fixes and the taste lines are fixed lines, said in turn: no heat.
+ *
+ * cook-two (docs/cook-two-content.md; CookTwo.kt): "two" (optional) holds the lines of Cooking together, every one drawn from a
+ * bag and every one carrying its heat: {"toYou": [lines], "toDate": [lines], "wait": [wait moments, each with "heat"],
+ * "start": [lines], "finish": [lines]}, a line being {"say": line, "heat": 1 | 2 | 3}. The second cook is "your date": no line
+ * for two says he, she or any other word that gives them a gender.
  */
 
 /** A wait moment's kind: a cooking question with a right answer, a playful question, a small thing to do. */
@@ -52,14 +57,32 @@ data class Rescue(val id: String, val problem: String, val fixes: List<String>)
 /** The taste card's four answers, in the card's order; [key] is the field in play.json. */
 enum class Taste(val label: String, val key: String) { SALT("Salt", "salt"), SHARP("Something sharp", "sharp"), HEAT("Heat", "heat"), NOTHING("Nothing", "nothing") }
 
+/**
+ * cook-two: the lines of Cooking together (play.json "two"): the handoffs as the turn changes ([toYou], [toDate]), the wait
+ * moments for the pair ([waits]: a question for the two of them or a small dare), a line as the session opens ([start]) and one
+ * in place of the dinner's finish line ([finish]). Every one is a bag line with its heat (PlayContent.heat).
+ */
+data class TwoContent(val toYou: List<String> = emptyList(), val toDate: List<String> = emptyList(), val waits: List<WaitMoment> = emptyList(),
+                      val start: List<String> = emptyList(), val finish: List<String> = emptyList()) {
+    /** Every line said from this section, in file order. */
+    fun lines(): List<String> = buildList {
+        addAll(toYou); addAll(toDate)
+        for (w in waits) { add(w.say); w.reacts.forEach(::addAll) }
+        addAll(start); addAll(finish)
+    }.filter(String::isNotBlank)
+}
+
 /** The play file read. [NONE]: no file, or a bad one (the session then offers none of it). */
 data class PlayContent(val waits: List<WaitMoment> = emptyList(), val rescue: List<Rescue> = emptyList(),
                        val taste: Map<Taste, List<String>> = emptyMap(), val yesChef: List<String> = emptyList(),
                        /** heat-dial: the heats the file writes down, by wait moment id and by line; any other is Heat.DEFAULT. */
                        val heat: Map<String, Int> = emptyMap(),
                        /** heat-dial: lines added to the session's pace and kitchen bags, by PaceBag key. */
-                       val bags: Map<String, List<String>> = emptyMap()) {
-    fun wait(id: String): WaitMoment? = waits.firstOrNull { it.id == id }
+                       val bags: Map<String, List<String>> = emptyMap(),
+                       /** cook-two: the lines for two cooks; none when the file has no "two". */
+                       val two: TwoContent = TwoContent()) {
+    /** A wait moment by id, of either set (the solo ones or the two's). */
+    fun wait(id: String): WaitMoment? = waits.firstOrNull { it.id == id } ?: two.waits.firstOrNull { it.id == id }
 
     /** Every line the session can say from this file (the labels are only shown), in file order. */
     fun lines(): List<String> = buildList {
@@ -68,6 +91,7 @@ data class PlayContent(val waits: List<WaitMoment> = emptyList(), val rescue: Li
         for (t in Taste.entries) addAll(taste[t].orEmpty())
         addAll(yesChef)
         bags.values.forEach(::addAll)
+        addAll(two.lines())
     }.filter(String::isNotBlank).distinct()
 
     /**
@@ -78,6 +102,7 @@ data class PlayContent(val waits: List<WaitMoment> = emptyList(), val rescue: Li
         for (w in waits) { add(w.say); w.reacts.forEach(::addAll) }
         addAll(yesChef)
         bags.values.forEach(::addAll)
+        addAll(two.lines())
     }.filter(String::isNotBlank).distinct()
 
     companion object { val NONE = PlayContent() }
@@ -125,7 +150,10 @@ object CookPlay {
         parse(read(FILE))
     }.getOrElse { log("play: ${it.message}; no wait moments, rescue or taste card"); PlayContent.NONE }
 
-    private val TOP = setOf("wait", "rescue", "taste", "yesChef", "bags")
+    private val TOP = setOf("wait", "rescue", "taste", "yesChef", "bags", "two")
+    private val TWO = setOf("toYou", "toDate", "wait", "start", "finish")
+    /** cook-two: words that would give the second cook (or the cook) a gender; a line for two never has one. */
+    private val GENDERED = Regex("\\b(he|she|him|her|his|hers|himself|herself|man|men|woman|women|guy|guys|lady|ladies|husband|wife|boyfriend|girlfriend|bride|groom|sir|madam|mister|missus)\\b", RegexOption.IGNORE_CASE)
     private val ID = Regex("[a-z0-9]+(-[a-z0-9]+)*")
 
     /**
@@ -156,20 +184,22 @@ object CookPlay {
         // heat-dial: the heats written down, by wait moment id and by line.
         val heat = LinkedHashMap<String, Int>()
         fun heatOf(m: Map<*, *>, f: String, of: String) = Heat.field(m["heat"]) { fail("$f.heat", it) }?.let { heat[of] = it }
-        /** A bag's line: a string, or {"say": line, "heat": 1 | 2 | 3}. */
-        fun entry(v: Any?, f: String): String {
-            if (v !is Map<*, *>) return text(v, f)
+        /** A bag's line: a string, or {"say": line, "heat": 1 | 2 | 3}; cook-two ([two]): always the object, with its heat. */
+        fun entry(v: Any?, f: String, two: Boolean = false): String {
+            if (v !is Map<*, *>) return if (two) fail(f, "a line for two is {\"say\": line, \"heat\": 1, 2 or 3}") else text(v, f)
             only(v, f, setOf("say", "heat"))
+            if (two && v["heat"] == null) fail("$f.heat", "missing (a line for two carries its heat)")
             return text(v["say"], "$f.say").also { heatOf(v, f, it) }
         }
-        fun entries(v: Any?, f: String): List<String> = list(v, f).mapIndexed { i, l -> entry(l, "$f[$i]") }.also { if (it.isEmpty()) fail(f, "empty") }
+        fun entries(v: Any?, f: String, two: Boolean = false): List<String> = list(v, f).mapIndexed { i, l -> entry(l, "$f[$i]", two) }.also { if (it.isEmpty()) fail(f, "empty") }
 
-        val waits = list(root["wait"], "wait").mapIndexed { i, e ->
-            val f = "wait[$i]"
+        fun waitList(v: Any?, at: String, two: Boolean = false): List<WaitMoment> = list(v, at).mapIndexed { i, e ->
+            val f = "$at[$i]"
             val m = obj(e, f)
             val kind = when (m["kind"]) { "quiz" -> WaitKind.QUIZ; "tease" -> WaitKind.TEASE; "dare" -> WaitKind.DARE
                 else -> fail("$f.kind", "expected quiz, tease or dare") }
             val wid = id(m, f)
+            if (two && m["heat"] == null) fail("$f.heat", "missing (a wait moment for two carries its heat)")
             heatOf(m, f, wid)
             val say = text(m["say"], "$f.say")
             when (kind) {
@@ -195,6 +225,7 @@ object CookPlay {
                 }
             }
         }
+        val waits = waitList(root["wait"], "wait")
         val rescue = list(root["rescue"], "rescue").mapIndexed { i, e ->
             val f = "rescue[$i]"
             val m = obj(e, f)
@@ -210,15 +241,27 @@ object CookPlay {
             val bag = PaceBag.entries.firstOrNull { it.key == k } ?: fail("bags.$k", "not a bag (bags: ${PaceBag.entries.joinToString { it.key }})")
             bag.key to entries(v, "bags.$k").onEach { l -> if (l in bag.lines) fail("bags.$k", "\"$l\" is in the bag already") }
         }
-        val all = waits.flatMap { listOf(it.say) + it.reacts.flatten() } + rescue.flatMap { it.fixes } + taste.values.flatten() + chef + bags.values.flatten()
+        // cook-two: the lines for two, each with its heat, none giving the second cook a gender.
+        val two = root["two"]?.let { v ->
+            val m = obj(v, "two")
+            only(m, "two", TWO)
+            TwoContent(entries(m["toYou"], "two.toYou", true), entries(m["toDate"], "two.toDate", true), waitList(m["wait"], "two.wait", true),
+                entries(m["start"], "two.start", true), entries(m["finish"], "two.finish", true)).also { t ->
+                if (t.waits.isEmpty()) fail("two.wait", "empty")
+                t.lines().firstOrNull { GENDERED.containsMatchIn(it) }?.let { fail("two", "\"$it\": your date has no gender here (no he, she, him, her...)") }
+            }
+        } ?: TwoContent()
+        val all = waits.flatMap { listOf(it.say) + it.reacts.flatten() } + rescue.flatMap { it.fixes } + taste.values.flatten() + chef + bags.values.flatten() + two.lines()
         all.filter(String::isNotBlank).groupBy { it }.entries.firstOrNull { it.value.size > 1 }?.let { fail("(file)", "\"${it.key}\" is written twice") }
-        return PlayContent(waits, rescue, taste, chef, heat, bags)
+        return PlayContent(waits, rescue, taste, chef, heat, bags, two)
     }
 
     /** A dare's two buttons. */
     val DARE_ANSWERS = listOf("Done", "Skip")
 
     /** Words a line in plain text never holds (shown on screen to anyone, said by the normal voice); the coach's take may differ. */
+    /** cook-two: "swap" gives the step to the other cook, so no spoken line says it, however long. */
+    private val SWAP_WORD = Regex("\\bswap\\b", RegexOption.IGNORE_CASE)
     private val PLAIN_NEVER = Regex("\\b(girl|boy|babe|baby|darling|sweetheart|gorgeous|handsome|sexy)\\b", RegexOption.IGNORE_CASE)
 
     /**
@@ -231,6 +274,7 @@ object CookPlay {
         '!' in line -> "no exclamation marks"
         Regex("[\\u2013\\u2014\\u00b7/\\[\\]{}<>*#&@%+=_~|]").containsMatchIn(line) || " - " in line -> "no dashes, slashes, brackets or symbols"
         CookCommand.of(line).let { it != null && it != CookCommand.YES && it != CookCommand.NOT_YET } -> "holds a spoken command (${CookCommand.of(line)})"
+        SWAP_WORD.containsMatchIn(line) -> "holds a spoken command (SWAP)"
         PLAIN_NEVER.containsMatchIn(line) -> "the plain line is for anyone (a woman's or a man's take goes in the coach's row)"
         else -> null
     }

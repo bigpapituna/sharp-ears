@@ -90,4 +90,30 @@ class CookbookTest {
         book.setExtra("a", null)
         assertTrue(store.map.isEmpty())
     }
+
+    /** cook-two: a dish cooked together keeps its mark in the Cookbook and in the log; older entries read as before. */
+    @Test fun aDishCookedTogetherKeepsItsMark() {
+        val store = Store()
+        val book = Cookbook(store)
+        val alone = CookbookEntry(1L, "shakshuka", "Shakshuka", "dinner", day, 4, "", null)
+        val two = CookbookEntry(2L, "steak-pan-sauce-greens", "Steak", "dinner", day, 5, "", "owner-2.jpg", together = true)
+        book.add(alone); book.add(two)
+        assertEquals(listOf(two, alone), Cookbook(store).entries())
+        assertEquals("written only when true", 1, Regex("together").findAll(store.map.getValue("cookbook")).count())
+        // An entry stored before cook-two (no field) reads as cooked alone; a stray value is not a yes.
+        store.map["cookbook"] = "[{\"at\":3,\"recipe\":\"x\",\"title\":\"X\",\"day\":\"2026-11-03\",\"rating\":2,\"together\":\"yes\"},{\"at\":4,\"recipe\":\"y\",\"title\":\"Y\",\"day\":\"2026-11-03\",\"rating\":2}]"
+        assertTrue(book.entries().none { it.together })
+        // The log carries it too, and the plates standing in for an empty log keep it.
+        val log = Cookbook(Store())
+        log.add(two)
+        assertTrue(log.cooks().single().together)
+        assertTrue(log.cooked(Cooked(9L, "rice", day, "skill", together = true)))
+        assertEquals("the new cook and the plate standing in", listOf(true, true), log.cooks().map { it.together })
+        val solo = Cookbook(Store())
+        solo.cooked(Cooked(1L, "rice", day, "skill"))
+        assertFalse(solo.cooks().single().together)
+        assertEquals(Cooked(9L, "rice", day, "skill", together = true), log.cooks().first())
+        // The kitchen file is the profile's, in ProgressFiles.NAMES, so backup and import carry the string as it is.
+        assertEquals(two, Cookbook.decode(Cookbook.encode(listOf(two))).single())
+    }
 }

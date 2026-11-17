@@ -57,5 +57,6 @@
  {"key": "3af4e99c09141469", "trigger": "seq", "for": "any", "heat": 3, "caption": "You tasted the sauce with that little smile, and I forgot what I was going to say. That's entirely your fault. Come back, and let me lose my words a little more."},
  {"key": "0003796a3f8a39fb", "trigger": "seq", "for": "any", "heat": 3, "caption": "Tonight you gave that stove all your attention, and I was jealous of it. Save a little of that focus for me, sometime. I promise to be worth it."},
  {"key": "9212d29309d98c91", "trigger": "seq", "for": "any", "heat": 3, "caption": "I like the way you take your time when something matters. The chopping, the tasting, the pause before you serve. Take your time with me too, sometime. Slowly."},
- {"key": "42cef07e6f908c0f", "trigger": "seq", "for": "any", "heat": 3, "caption": "The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly."}
+ {"key": "42cef07e6f908c0f", "trigger": "seq", "for": "any", "heat": 3, "caption": "The kitchen smelled of garlic and butter, and under it, you. Warm, and a little bit dangerous. Stay a minute longer, and let me say goodnight properly."},
+ {"key": "01c4aa2502f75dba", "trigger": "first-dinner-together", "for": "any", "heat": 1, "caption": "Your first dinner cooked together, and the two of you made it look easy. I loved hearing you share that kitchen. Come back and cook for each other soon."}
 ]

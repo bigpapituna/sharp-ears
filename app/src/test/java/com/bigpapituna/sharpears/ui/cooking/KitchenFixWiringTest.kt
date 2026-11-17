@@ -60,6 +60,9 @@ class KitchenFixWiringTest {
         // K-09: the dinner line and Plan my week are for dinners only.
         assertTrue("if (r.category != \"dinner\") null else Heated.next(PaceBag.DINNER_START)" in src("ui/cooking/RecipePage.kt"))
         assertTrue("PlanSheet(Kitchen.dinners(dinners), kitchen, week" in src("ui/cooking/Tonight.kt"))
-        assertTrue("doneLine.value = if (dinner) Heated.next(PaceBag.DINNER_DONE) else finish" in src("ui/cooking/CookSession.kt"))
+        // cook-two: a dinner cooked together has the pair's finish line in its place (CookTwoWiringTest); still a dinner's only.
+        val session = src("ui/cooking/CookSession.kt")
+        assertTrue("doneLine.value = if (!dinner) finish else if (together && play.two.finish.isNotEmpty())" in session)
+        assertTrue("                else Heated.next(PaceBag.DINNER_DONE)" in session)
     }
 }

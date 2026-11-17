@@ -13,7 +13,7 @@ You write two files. Keep them in step: the tests fail when they disagree.
 ## What is wanted
 
 - 30 notes with trigger `seq`. The app gives these in file order, one per cook.
-- 11 milestone notes, one for each trigger in the table below. Each one is given once, the first time a cook meets it, ahead
+- 12 milestone notes, one for each trigger in the table below (cook-two added `first-dinner-together`, written). Each one is given once, the first time a cook meets it, ahead
   of the sequence.
 - A few notes with a version for a woman and a version for a man (see "For a woman, for a man" below).
 
@@ -28,6 +28,7 @@ unheard and never comes back. A "first" note never arrives on the eighth cook.
 
 | Trigger | Met when the cook that just finished... | Write it as if... |
 | --- | --- | --- |
+| `first-dinner-together` | is the first dinner cooked with Cooking together on (cook-two, `docs/cook-two-content.md`) | the two of them cooked their first dinner together |
 | `first-cook` | is the profile's first finished cook | their first dinner with him |
 | `cook-3` | is the 3rd finished cook | three now |
 | `cook-5` | is the 5th | five |

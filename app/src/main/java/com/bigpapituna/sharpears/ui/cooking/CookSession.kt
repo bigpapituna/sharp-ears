@@ -60,12 +60,14 @@ import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.Report
 import com.bigpapituna.sharpears.engine.cooking.CardKind
+import com.bigpapituna.sharpears.engine.cooking.Cook
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import com.bigpapituna.sharpears.engine.cooking.CookPace
 import com.bigpapituna.sharpears.engine.cooking.CookPlay
 import com.bigpapituna.sharpears.engine.cooking.CookStep
 import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.CookTimers
+import com.bigpapituna.sharpears.engine.cooking.CookTwo
 import com.bigpapituna.sharpears.engine.cooking.KitchenTimer
 import com.bigpapituna.sharpears.engine.cooking.Pace
 import com.bigpapituna.sharpears.engine.cooking.PlayCard
@@ -115,6 +117,10 @@ internal const val PREP_MIN = 3
  * on); NORMAL and CHATTY, a step that asks you to taste gets the taste card after its line (Salt, Something sharp, Heat,
  * Nothing). Help (the button or "help") opens "What's wrong?", a fix for each problem said in turn. "Yes chef" counts as Next
  * and every other one earns a praise line (not QUIET); "what's next" says the following step without moving on and shows it.
+ * cook-two (engine/cooking/CookTwo.kt): with Cooking together on, the steps alternate between you and your date from the first
+ * (each shows whose it is; its chip, or "swap", gives the step being cooked to the other), the coach hands the work over as the
+ * turn changes (a line from the cook's bag before the step's own, once a step, not QUIET), the checklist is in two halves, the
+ * wait moments are the pair's, and the pair has its own start line and dinner's finish line.
  */
 @Composable
 fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
@@ -163,10 +169,40 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     var rescueOpen by rememberSaveable { mutableStateOf(false) }
     var rescueId by rememberSaveable { mutableStateOf<String?>(null) }
     var rescueFix by rememberSaveable { mutableStateOf("") }
+    // cook-two: Cooking together, as the recipe page left it when the session opened; the steps given to the other cook (CookTwo.whose),
+    // the steps already handed over, and whether the pair was greeted. Saved state, so a recreate says none of it again.
+    val together = rememberSaveable { kitchen.together }
+    val swapped = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
+    val handed = rememberSaveable(saver = listSaver({ it.toList() }, { it.toMutableStateList() })) { mutableStateListOf<Int>() }
+    var greeted by rememberSaveable { mutableStateOf(false) }
 
     fun say(line: String, interrupt: Boolean = false) = voice.speak(line, interrupt = interrupt)
     fun dropCard(why: String) { card?.let { Log.d(TAG, "cook: step ${it.step + 1} ${it.kind.name.lowercase()} card ${it.id} left ($why)"); card = null } }
 
+    /** cook-two: the pair's line as the session opens, once (not QUIET). */
+    fun greetTwo() {
+        if (!together || greeted || talk == CookTalk.QUIET || play.two.start.isEmpty()) return
+        greeted = true
+        val line = Heated.next(CookTwo.START_BAG, play.two.start)
+        Log.d(TAG, "cook: ${recipe.id} cooking together, start: \"$line\"")
+        say(line)
+    }
+    /** cook-two: the coach hands the step being cooked to [to], a line from that cook's bag, once a step. */
+    fun handOff(to: Cook) {
+        val lines = CookTwo.handoffLines(to, play).takeIf { it.isNotEmpty() } ?: return
+        handed += at
+        val line = Heated.next(CookTwo.handoffBag(to), lines)
+        Log.d(TAG, "cook: step ${at + 1} handed to ${to.name.lowercase()}: \"$line\"")
+        say(line)
+    }
+    /** cook-two: the step being cooked goes to the other cook (its chip, or "swap"); the other steps keep theirs. */
+    fun swap(by: String) {
+        if (!together || phase != Phase.COOK) return
+        val turned = CookTwo.swap(swapped.toList(), at)
+        swapped.clear(); swapped.addAll(turned)
+        Log.d(TAG, "cook: step ${at + 1} swapped by $by, ${CookTwo.whose(at, swapped).name.lowercase()} now")
+        CookTwo.handoffOnSwap(at, swapped, handed, talk)?.let { handOff(it) }   // queued: the step's own words are not cut off
+    }
     fun start(by: String) {
         if (phase != Phase.PREP) return
         Log.d(TAG, "cook: ${recipe.id} prep ${ticked.size}/${needs.size} ticked, started by $by")
@@ -200,7 +236,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             val finish = CookPace.finish(stars, CookPace.rushed(paces))
             // 2.22.1 (QA K-09): the dinner bag's lines are for a dinner; a snack, side or dessert gets the stars line, as a skill does.
             val dinner = recipe.category == "dinner"
-            doneLine.value = if (dinner) Heated.next(PaceBag.DINNER_DONE) else finish
+            // cook-two: cooked together, the pair's finish line in place of the dinner's.
+            doneLine.value = if (!dinner) finish else if (together && play.two.finish.isNotEmpty()) Heated.next(CookTwo.FINISH_BAG, play.two.finish)
+                else Heated.next(PaceBag.DINNER_DONE)
             if (talk != CookTalk.QUIET) {
                 say(finish, interrupt = line == null && react)   // not over CHAT_YES
                 if (dinner) say(doneLine.value)
@@ -210,8 +248,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
     /** cook-play: a wait moment from the bag (every one before any repeats, per profile), on a card, its question said. */
     fun offerWait(t: Long) {
-        // heat-dial: at the coach's dial (Heated), each moment by its question's recording.
-        val m = play.wait(Heated.next("cook.wait", play.waits.map { it.id }, spoken = { id -> play.wait(id)?.say ?: id })) ?: return
+        // heat-dial: at the coach's dial (Heated), each moment by its question's recording. cook-two: together, the pair's set only.
+        val m = play.wait(Heated.next(CookTwo.waitBag(together), CookTwo.waits(play, together).map { it.id }, spoken = { id -> play.wait(id)?.say ?: id })) ?: return
         waits++; waitedOn += at
         card = PlayCard(CardKind.valueOf(m.kind.name), m.id, at, t)
         Log.d(TAG, "cook: step ${at + 1} wait moment ${m.id} ($waits of ${CookPlay.PER_COOK}): \"${m.say}\"")
@@ -236,7 +274,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         when {
             phase == Phase.PREP -> when (c) {
                 CookCommand.NEXT, CookCommand.YES, CookCommand.YES_CHEF -> start(by)
-                CookCommand.NOT_YET -> {}
+                CookCommand.NOT_YET, CookCommand.SWAP -> {}
                 else -> say(PREP_LINE, interrupt = true)
             }
             phase == Phase.FINISH -> {}
@@ -266,6 +304,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 if (c == CookCommand.YES) { say(Heated.next(PaceBag.CHAT_YES), interrupt = true); next(by, react = false) }
                 else say(Heated.next(PaceBag.CHAT_NOT_YET), interrupt = true)
             }
+            c == CookCommand.SWAP -> swap(by)
             c == CookCommand.NEXT -> next(by)
             c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true) }
             else -> CookPace.howLong(steps[view], view, timers, SystemClock.elapsedRealtime()).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
@@ -288,7 +327,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val talking = voice.speaking.value || voice.extraTalking.value
     LaunchedEffect(talking) { if (talking) ears.pause() else { delay(300); ears.resume() } }
 
-    LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things, talk ${talk.name.lowercase()}"); if (talk != CookTalk.QUIET) say(PREP_LINE) } }
+    LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things, talk ${talk.name.lowercase()}"); if (talk != CookTalk.QUIET) { greetTwo(); say(PREP_LINE) } } }
     // QA-2.21 K-02: the mic closes at the finish, not when the screen goes (the camera and the rating come first).
     LaunchedEffect(phase == Phase.FINISH) { if (phase == Phase.FINISH) ears.release() }
     // Each step: said as it opens, its clock started, its timer (if it has one) started.
@@ -300,7 +339,12 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         val step = steps[at]
         stepAt = t; quietFrom = t; checkedIn = false; asking = false; asks = 0
         if (step.timer) timers = CookTimers.start(timers, at, step.seconds, CookTimers.shortName(step.text), t)
-        Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""})")
+        Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""}${if (together) ", ${CookTwo.whose(at, swapped).name.lowercase()}" else ""})")
+        // cook-two: the pair greeted as the session opens (a dish with no checklist); as the turn changes, the step handed over first.
+        if (together) {
+            if (at == 0) greetTwo()
+            CookTwo.handoffAt(at, swapped, handed, talk)?.let { handOff(it) }
+        }
         if (talk == CookTalk.CHATTY && at == 0) say(Heated.next(PaceBag.CHAT_START))
         say(step.text)
         // cook-talk: the step's next tip in turn (its chat, then its talk file's), never one this cook has heard; none once all are.
@@ -351,7 +395,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else if (c.kind != CardKind.TASTE && c.picked < 0 && CookPlay.timerClosing(timers, now)) dropCard("a timer nears its end")
             }
             if (peek >= 0 && !talkingNow && now - maxOf(peekAt, voiceAt) >= CookPlay.PEEK_MS) peek = -1
-            if (phase == Phase.COOK && play.waits.isNotEmpty() && CookPlay.waitDue(talk, steps[at], at, view == at, timers, now,
+            if (phase == Phase.COOK && CookTwo.waits(play, together).isNotEmpty() && CookPlay.waitDue(talk, steps[at], at, view == at, timers, now,
                     quietMs = now - maxOf(voiceAt, quietFrom, stepAt), busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn))
                 offerWait(now)
             delay(250)
@@ -366,13 +410,14 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> if (recipe.category == "dinner") "Dinner's ready" else "Ready"
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
-            if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (asking) "Say yes or not yet" else null)
+            if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (asking) "Say yes or not yet"
+                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null)
         }
         when (phase) {
-            Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), onReady = { start("button") }, onSkip = { start("skip") })
+            Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), together, onReady = { start("button") }, onSkip = { start("skip") })
             Phase.FINISH -> {
                 if (timers.any { !it.said }) TimerBar(CookTimers.shown(timers).filter { !it.said }, now, -1) {}
-                CookFinish(recipe, kitchen, doneLine.value, onDone = { onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)) }, Modifier.weight(1f))
+                CookFinish(recipe, kitchen, doneLine.value, together, onDone = { onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)) }, Modifier.weight(1f))
             }
             Phase.COOK -> {
                 val step = steps[view]
@@ -385,13 +430,15 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 }
                 val shown = card?.takeIf { it.step == view }
                 // 2.20.2: the step's photo, or its streamed clip (StepClip.kt); 2.26.1: arranged by CookLayout.kt.
-                CookStepLayout(stepAspect(recipe.id, view), Modifier.weight(1f), extra = if (shown != null || peek >= 0) playCardRoom(shown) else 0.dp,
+                CookStepLayout(stepAspect(recipe.id, view), Modifier.weight(1f), extra = (if (shown != null || peek >= 0) playCardRoom(shown) else 0.dp) + if (together) TURN_ROOM else 0.dp,
                     picture = { StepPicture(recipe.id, view, it) },
                     text = { m, small -> Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = m.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite }) },
                     clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) },
                     buttons = {
+                        // cook-two: whose step it is; a tap gives the step being cooked to the other cook (a timer's step shown: just whose).
+                        if (together) TurnChip(CookTwo.whose(view, swapped), view == at) { command(CookCommand.SWAP, "button") }
                         // cook-play: the card under the step (a wait moment's or the taste card), else "what's next"'s peek.
                         if (shown != null) PlayCardView(shown, play) { i -> command(CookCommand.entries[CookCommand.PICK_1.ordinal + i], "button") }
                         else if (peek >= 0) PeekCard(if (peek < steps.size) peek + 1 else null, steps.getOrNull(peek)?.text ?: CookPlay.LAST_STEP) { peek = -1 }
@@ -444,25 +491,52 @@ private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Bool
     }
 }
 
-/** The mise en place: each thing the dish needs, a box to tick; Ready (or "next") starts the steps, Skip does too. */
+/**
+ * The mise en place: each thing the dish needs, a box to tick; Ready (or "next") starts the steps, Skip does too. cook-two:
+ * [together], in two halves, "You" and "Your date", the things taken in turn (CookTwo.halves); ticking is as before.
+ */
 @Composable
-private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifier, onReady: () -> Unit, onSkip: () -> Unit) {
+private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifier, together: Boolean, onReady: () -> Unit, onSkip: () -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Get everything out", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         Text("${ticked.size} of ${needs.size} on the counter", style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
-            needs.forEachIndexed { i, line ->
+            @Composable fun item(i: Int) {
                 val on = i in ticked
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Checkbox) { if (on) ticked -= i else ticked += i }
                     .padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = on, onCheckedChange = null, modifier = Modifier.padding(12.dp))
-                    Text(line, style = MaterialTheme.typography.bodyLarge, color = if (on) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+                    Text(needs[i], style = MaterialTheme.typography.bodyLarge, color = if (on) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
                 }
+            }
+            if (!together) needs.indices.forEach { item(it) }
+            else CookTwo.halves(needs.size).toList().zip(listOf(CookTwo.YOU, CookTwo.DATE)).forEach { (half, who) ->
+                if (half.isNotEmpty()) Text(who, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(top = 10.dp, bottom = 2.dp).semantics { heading() })
+                half.forEach { item(it) }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onSkip) { Text("Skip") }
             ChunkyButton(onClick = onReady, Modifier.weight(1f)) { Text("Ready", style = MaterialTheme.typography.titleMedium) }
+        }
+    }
+}
+
+/** cook-two: the room [TurnChip] takes above the step's buttons (CookStepLayout's extra). */
+private val TURN_ROOM = 44.dp
+
+/** cook-two: whose step it is; [canSwap] (the step being cooked is on screen), a tap gives it to the other cook. */
+@Composable
+private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.clip(CircleShape).background(if (who == Cook.YOU) c.primaryContainer else c.secondaryContainer)
+        .then(if (canSwap) Modifier.clickable(role = Role.Button, onClickLabel = if (who == Cook.YOU) "Give this step to your date" else "Take this step yourself") { onSwap() } else Modifier)
+        .padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(who.label, style = MaterialTheme.typography.labelLarge, color = if (who == Cook.YOU) c.onPrimaryContainer else c.onSecondaryContainer)
+        if (canSwap) {
+            Spacer(Modifier.size(10.dp))
+            Text("Tap to swap", style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
         }
     }
 }

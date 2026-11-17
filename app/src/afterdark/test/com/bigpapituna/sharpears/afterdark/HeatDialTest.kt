@@ -179,7 +179,10 @@ class HeatDialTest {
         val session = main("ui/cooking/CookSession.kt")
         for (b in listOf("CHAT_ASK", "DINNER_DONE", "CHAT_YES", "CHAT_NOT_YET", "CHAT_START", "CHECK_IN")) assertTrue(b, "Heated.next(PaceBag.$b)" in session)
         assertTrue("pace?.bag?.let(Heated::next)" in session && "Heated.next(\"cook.chef\", play.yesChef)" in session)
-        assertTrue("Heated.next(\"cook.wait\", play.waits.map { it.id }" in session && "Heated.next(\"cook.react.\${w.id}.\$i\", r)" in session)
+        // cook-two: the wait moments are the pair's set while cooking together (CookTwo.waits, CookTwo.waitBag: "cook.wait" alone).
+        assertTrue("Heated.next(CookTwo.waitBag(together), CookTwo.waits(play, together).map { it.id }" in session && "Heated.next(\"cook.react.\${w.id}.\$i\", r)" in session)
+        assertTrue("Heated.next(CookTwo.handoffBag(to), lines)" in session && "Heated.next(CookTwo.START_BAG, play.two.start)" in session &&
+            "Heated.next(CookTwo.FINISH_BAG, play.two.finish)" in session)
         assertFalse("no bag drawn round the dial", Regex("""PaceBag\.\w+\.next\(""").containsMatchIn(session + page))
     }
 
@@ -274,6 +277,12 @@ class HeatDialTest {
             for (w in play.waits.filter { it.kind == com.bigpapituna.sharpears.engine.cooking.WaitKind.TEASE })
                 w.reacts.forEachIndexed { i, r -> r.forEach { add(line("cook.react.${w.id}.$i", it, play.heat[it])) } }
             for (l in play.yesChef) add(line("cook.chef", l, play.heat[l]))
+            // cook-two: the lines for two, each carrying its heat (docs/cook-two-content.md).
+            for (l in play.two.toYou) add(line(com.bigpapituna.sharpears.engine.cooking.CookTwo.TO_YOU_BAG, l, play.heat[l]))
+            for (l in play.two.toDate) add(line(com.bigpapituna.sharpears.engine.cooking.CookTwo.TO_DATE_BAG, l, play.heat[l]))
+            for (w in play.two.waits) add(line(com.bigpapituna.sharpears.engine.cooking.CookTwo.WAIT_BAG, w.say, play.heat[w.id], w.id))
+            for (l in play.two.start) add(line(com.bigpapituna.sharpears.engine.cooking.CookTwo.START_BAG, l, play.heat[l]))
+            for (l in play.two.finish) add(line(com.bigpapituna.sharpears.engine.cooking.CookTwo.FINISH_BAG, l, play.heat[l]))
             for (m in (MiniJson.read(File(root, "notes.json").readText()) as List<*>).map { it as Map<*, *> })
                 add(BagLine("notes", m["key"] as String, m["caption"] as String, m["caption"] as String, h(Heat.field(m["heat"]) { error(it) }, m["key"] as String)))
             for (n in CookNotes.parse(File(root, "cook_notes.json").readText()).filter { it.trigger == CookNotes.SEQ })

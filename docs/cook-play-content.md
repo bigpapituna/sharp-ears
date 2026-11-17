@@ -182,7 +182,7 @@ The parser (`CookPlay.parse`) and its tests refuse a line that breaks any of the
 - One or more full sentences, ending in `.` or `?`. No exclamation marks.
 - No dashes, slashes, brackets or symbols (`/ - – — · & % + = * # @`). Write "1 and a half", "salt and pepper".
 - None of the words the cook says to the app: **next, done, finished, repeat, again, how long, help, what's next, yes
-  chef**. ("Helps" and "helping" are fine; "help" is not.) The mic is paused while the voice talks, but the app must
+  chef, swap** (cook-two: "swap" gives a step to the other cook). ("Helps" and "helping" are fine; "help" is not.) The mic is paused while the voice talks, but the app must
   never be able to hear itself giving a command.
 - A line is written once. Two kinds cannot share a line (they would share one recording), and no line may repeat a line
   the kitchen already says (a recipe's step or tip, a pace line).

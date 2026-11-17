@@ -3540,3 +3540,64 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   lines.json with "heat" (not written). At Spicy a moment with no heat 2 or 3 line plays its nearest heat: nudge, hard,
   comeback, stars2, streak, goodnight, run20 and run40 have 2s but no 3, focus5 to focus30 have one or two 2s. A sweet tease
   would need a heat-1 reaction in each answer's list; none was written.
+
+## cook-two: cooking for two (2026-11-17, branch `cook-heat`, after heat-content 3dee383d; version and What's new not touched)
+- Roy: a date-night mode where the coach cooks with a couple and hands the work back and forth. Engine, UI and content format
+  here, 3 samples of every kind; the writer follows with docs/cook-two-content.md.
+- The switch: the recipe page's "Cooking together" (under "While you cook", before the Heat chips), a Switch with "You and
+  your date take the steps in turn. Tap whose turn it is to swap a step." KitchenStore.together, the profile's kitchen file
+  ("together" = "on", absent when off; off by default), so backup, import and deleting the profile carry it. No second
+  profile: the second cook is "your date" on screen and in speech, never a gendered word (the parser and CookTwoCoachTest).
+- Turns (engine/cooking/CookTwo.kt, Android-free): `whose(step, swapped)` alternates from you on the first step; a step in
+  `swapped` goes to the other, the rest keep theirs (`swap` toggles one). The session reads `together` once as it opens
+  (rememberSaveable). On the step: `TurnChip` above the buttons ("Your turn" / "Your date's turn", "Tap to swap"; a timer's
+  step shown gives whose without the tap), its room in CookStepLayout's `extra` (TURN_ROOM 44 dp). Voice: CookCommand.SWAP
+  ("swap", four words at most like help: "swap the trays round" is not one), ignored in PREP and when not together; the mic
+  chip says "Say next, swap, repeat". SWAP sits before PICK_1 (CookCommand.pick counts from it).
+- Handoffs: `handoffAt(at, swapped, handed, talk)` at the step's opening, after the 2.22.1 recreate guard and before the
+  step's own line: the step's cook when it differs from the step before's; never on the first step (the start line greets the
+  pair), never at QUIET, never for a step in `handed`. A swap is a change of turn: `handoffOnSwap` says the new cook's line,
+  queued (the step's words are not cut), unless the step was handed over already. The line: `Heated.next("cook.two.you" |
+  "cook.two.date", play.two.toYou | toDate)`, so at the coach's dial.
+- The checklist (`Prep`, together): two halves under "You" and "Your date" headings, items taken in turn (`halves`: even
+  places yours, odd your date's); ticking keeps each item's place in `ticked`, as before.
+- Wait moments: together, `CookTwo.waits(play, true)` (play.two.wait) in their own bag "cook.wait.two"; the solo ones are not
+  drawn while it is on, nor the pair's while it is off. Same CookPlay.waitDue, same three a cook and one a timer, the same card,
+  ears and reactions (PlayContent.wait finds an id in either set).
+- Start and finish: `greetTwo()` once a session (saved `greeted`), as it opens: before PREP_LINE, or before CHAT_START and the
+  first step for a dish with no checklist; not QUIET. A dinner's finish together takes `Heated.next("cook.two.finish",
+  play.two.finish)` in place of DINNER_DONE (a non-dinner keeps its stars line, 2.22.1 K-09).
+- The Cookbook mark: CookbookEntry.together and Cooked.together, written as `"together": true` only when true (an older entry,
+  or one cooked alone, is stored and read as before; anything but true reads false); CookFinish takes `together`, logs and
+  saves it; the plates standing in for an empty log keep it. KitchenCookbook's Plate shows a small "Cooked together" label
+  (COOKED_TOGETHER) under the stars.
+- The milestone (afterdark): CookNotes.MILESTONES gains "first-dinner-together", first in the list (so a first cook done
+  together hears it and first-cook waits for the next cook), met by the first cook with together on whose category is dinner.
+  Its note in cook_notes.json (for anyone, heat 1, key 01c4aa2502f75dba) and liam_cook_notes.json; docs/cook-notes-content.md
+  lists it (12 milestones).
+- Content format, play.json's new optional "two" (CookPlay.parse, strict, `TwoContent`): {"toYou": [line], "toDate": [line],
+  "wait": [wait moment], "start": [line], "finish": [line]}, a line ALWAYS {"say", "heat": 1|2|3} (a bare string or a missing
+  heat fails, naming the field), a wait moment the solo shape (quiz, tease or dare) with a required "heat"; ids unique across
+  both sets; every list non-empty; no line repeats any line of the file; no line says he, she, him, her, his, hers, man, woman,
+  guy, lady, husband, wife, boyfriend, girlfriend, sir, madam... (fails naming "two"). The lines are bag lines
+  (PlayContent.bagLines, kind "play" in the export, no _s take) and in CookLines.play(), so the recording road is the
+  existing one: coach takes in coach_play.json ("any" only; CoachPlayRowsTest), the export, scripts/cooking_gap.py.
+  lineProblem now refuses "swap" in any spoken line, however long (docs updated: cook-play-content.md, heat-content.md).
+- Samples: toYou 3, toDate 3, 3 questions (tease: two-first-dish, two-who-tastes, two-music), 3 dares (two-water,
+  two-blind-taste, two-compliment), start 3, finish 3, one of each heat in every kind; 27 takes in coach_play.json; the
+  milestone note. Recording list rerun (COOK_RECIPES = the media host's recipes and Trending W45): scripts/liam_cooking_gap.json
+  5,828 to 5,856 rows, the 27 play takes and the note, nothing else changed.
+- ponytail (CookTwo.kt): steps alternate, one cook a step. True side-by-side jobs (one chops while the other heats the pan) need
+  each recipe written for two (which jobs run at once, who holds the knife), so they are not built; a recipe field if Roy wants them.
+- Tests: CookTwoTest (8: the section whole, the writer's targets printed, strictness, turns and swap, the handoff rules, the
+  pair's set drawn and the solo never, the halves, the swap command), CookTwoWiringTest (3: saved state and the recreate guard,
+  chip / swap / halves / set, finish and Cookbook wiring), CookbookTest.aDishCookedTogetherKeepsItsMark, CookTwoCoachTest
+  (afterdark, 2: the takes for anyone with no gender or command word, the milestone). Changed to match, not loosened:
+  KitchenFixWiringTest (K-09's finish string), HeatDialTest (the wait draw's string, the two bags in the writer's sheet),
+  CookNotesTest (12 milestones, CookFinish's Cooked call).
+- Open: the writer (docs/cook-two-content.md: 20 + 20 handoffs, 12 questions, 12 dares, 10 start, 10 finish lines, at least 4
+  sweet in each kind; HeatDialTest's sheet now lists the two bags short of sweet lines); Liam's render of the 28 rows. Not walked on
+  an emulator or a phone: the switch, the chip above the buttons (44 dp more under a stacked picture), the two-half checklist,
+  "swap" through Android's recogniser. A library recipe's chat "Swap the trays and turn them round" is spoken (the mic waits while
+  the voice talks, and it is longer than four words, so it is no command). The handoff after a swap is queued behind whatever the
+  voice is saying, so it can come a few seconds late.

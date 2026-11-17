@@ -4,16 +4,21 @@ import com.bigpapituna.sharpears.engine.MiniJson
 import java.time.LocalDate
 import java.time.temporal.IsoFields
 
-/** 2.21: a dish cooked and saved from the finish screen: [photo] is the plate's file name in filesDir/cookbook, or null. */
+/**
+ * 2.21: a dish cooked and saved from the finish screen: [photo] is the plate's file name in filesDir/cookbook, or null.
+ * cook-two: [together], cooked with Cooking together on (the Cookbook marks it); an entry saved before reads false.
+ */
 data class CookbookEntry(val at: Long, val recipeId: String, val title: String, val category: String, val day: LocalDate,
-                         val rating: Int, val notes: String, val photo: String?)
+                         val rating: Int, val notes: String, val photo: String?, val together: Boolean = false)
 
 /**
  * cook-notes: a cook that reached its finish screen (saved to the Cookbook or not), [at] the finish's own time (its id), with
  * what the dish was ([category], "skill" for a skill; Tonight's [shelves]) and, once its plate is saved, its [rating].
  */
 data class Cooked(val at: Long, val recipeId: String, val day: LocalDate, val category: String, val shelves: List<String> = emptyList(),
-                  val rating: Int = 0)
+                  val rating: Int = 0,
+                  /** cook-two: cooked with Cooking together on; a cook logged before reads false. */
+                  val together: Boolean = false)
 
 /** Where the kitchen keeps its strings: the profile's own preference file in the app (data/KitchenStore.kt), a map in a test. */
 interface KitchenStorage {
@@ -37,7 +42,7 @@ class Cookbook(private val store: KitchenStorage) {
      * `// ponytail: the plates have no shelves, so a date-night dish cooked before the log does not count as one.`
      */
     fun cooks(): List<Cooked> = store.get(COOKS)?.let { runCatching { decodeCooks(it) }.getOrDefault(emptyList()) }
-        ?: entries().map { Cooked(it.at, it.recipeId, it.day, it.category, rating = it.rating) }
+        ?: entries().map { Cooked(it.at, it.recipeId, it.day, it.category, rating = it.rating, together = it.together) }
 
     /** [c] logged at the top; false when a cook with its time is logged already (the finish shown again after a recreate). */
     fun cooked(c: Cooked): Boolean {
@@ -78,14 +83,16 @@ class Cookbook(private val store: KitchenStorage) {
         const val COOKS_MAX = 500
 
         fun encodeCooks(cooks: List<Cooked>): String = MiniJson.write(cooks.map { c ->
-            mapOf("at" to c.at, "recipe" to c.recipeId, "day" to c.day.toString(), "category" to c.category, "shelves" to c.shelves, "rating" to c.rating)
+            mapOf("at" to c.at, "recipe" to c.recipeId, "day" to c.day.toString(), "category" to c.category, "shelves" to c.shelves, "rating" to c.rating) +
+                (if (c.together) mapOf("together" to true) else emptyMap())
         })
 
         fun decodeCooks(text: String): List<Cooked> = (MiniJson.read(text) as List<*>).mapNotNull { v ->
             val m = v as? Map<*, *> ?: return@mapNotNull null
             runCatching {
                 Cooked((m["at"] as Number).toLong(), m["recipe"] as String, LocalDate.parse(m["day"] as String), m["category"] as? String ?: "dinner",
-                    (m["shelves"] as? List<*>).orEmpty().filterIsInstance<String>(), ((m["rating"] as? Number)?.toInt() ?: 0).coerceIn(0, 5))
+                    (m["shelves"] as? List<*>).orEmpty().filterIsInstance<String>(), ((m["rating"] as? Number)?.toInt() ?: 0).coerceIn(0, 5),
+                    m["together"] == true)
             }.getOrNull()
         }
 
@@ -94,7 +101,9 @@ class Cookbook(private val store: KitchenStorage) {
 
         fun encode(entries: List<CookbookEntry>): String = MiniJson.write(entries.map { e ->
             mapOf("at" to e.at, "recipe" to e.recipeId, "title" to e.title, "category" to e.category, "day" to e.day.toString(),
-                "rating" to e.rating, "notes" to e.notes, "photo" to e.photo)
+                "rating" to e.rating, "notes" to e.notes, "photo" to e.photo) +
+                // cook-two: written only when true, so an entry cooked alone is stored as it always was.
+                (if (e.together) mapOf("together" to true) else emptyMap())
         })
 
         fun decode(text: String?): List<CookbookEntry> = if (text.isNullOrBlank()) emptyList() else (MiniJson.read(text) as List<*>).mapNotNull { v ->
@@ -102,7 +111,7 @@ class Cookbook(private val store: KitchenStorage) {
             runCatching {
                 CookbookEntry((m["at"] as Number).toLong(), m["recipe"] as String, m["title"] as String, m["category"] as? String ?: "dinner",
                     LocalDate.parse(m["day"] as String), ((m["rating"] as? Number)?.toInt() ?: 0).coerceIn(0, 5), m["notes"] as? String ?: "",
-                    m["photo"] as? String)
+                    m["photo"] as? String, m["together"] == true)
             }.getOrNull()
         }
     }
