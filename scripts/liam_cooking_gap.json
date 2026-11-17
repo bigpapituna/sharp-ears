@@ -67,7 +67,7 @@
  {
   "key": "23b1865743e864d9",
   "orig": "Not quite. Seventy four Celsius, or one sixty five Fahrenheit, is the safe middle. Fifty leaves it raw.",
-  "coach": "[warmly] Not quite. Seventy four Celsius, or one sixty five Fahrenheit, is the safe middle. Fifty leaves it raw. Now you know."
+  "coach": "[warmly] Not quite. Seventy four Celsius, or one sixty five Fahrenheit, is the safe middle. Fifty leaves it raw. I need you safe, so keep that one."
  },
  {
   "key": "e74a3fc2d6c71bcd",
@@ -90,9 +90,9 @@
   "coach": "[chuckles softly] Here's a little test. Which burns faster in a hot pan, garlic or onion?"
  },
  {
-  "key": "feb0f86680c84362",
-  "orig": "Garlic. It's small and sweet, so it scorches in seconds. Add it after the onion, near the end.",
-  "coach": "[seductive] Garlic. It's small and sweet, so it scorches in seconds. Add it after the onion, near the end. Mm, you know it well."
+  "key": "4d7a98c9ecb6bf74",
+  "orig": "Garlic. Its small pieces hold little water, so they scorch in seconds. Add it after the onion, near the end.",
+  "coach": "[seductive] Garlic. Its small pieces hold little water, so they scorch in seconds. Add it after the onion, near the end. Mm, you know it well."
  },
  {
   "key": "98b142439751e9ca",
@@ -102,12 +102,12 @@
  {
   "key": "a2cdd5b5044bcc43",
   "orig": "True or false. A splash of oil in the pasta water stops the pasta sticking.",
-  "coach": "[warmly] True or false. A splash of oil in the pasta water stops the pasta sticking."
+  "coach": "[warmly] True or false, and no peeking at the pot. A splash of oil in the pasta water stops the pasta sticking."
  },
  {
   "key": "9e9cb8e55767c249",
   "orig": "Not really. The oil just floats. Plenty of water and a good stir in the first minute keep pasta apart.",
-  "coach": "[chuckles softly] Not really. The oil just floats. Plenty of water and a good stir in the first minute keep pasta apart."
+  "coach": "[chuckles softly] Not really. The oil just floats. Plenty of water and a good stir in the first minute keep pasta apart. Stay close and stir for me."
  },
  {
   "key": "ebe6bb68caf01510",
@@ -167,7 +167,7 @@
  {
   "key": "6e892464eccb3b86",
   "orig": "It's butter. The milk solids brown and burn at a lower heat, so mix in a little oil or turn the heat down.",
-  "coach": "[chuckles softly] It's butter. The milk solids brown and burn at a lower heat, so mix in a little oil or turn the heat down."
+  "coach": "[chuckles softly] It's butter. The milk solids brown and burn at a lower heat, so mix in a little oil or turn the heat down. Some things like it gentle."
  },
  {
   "key": "41151462425ea610",
@@ -197,7 +197,7 @@
  {
   "key": "2a3bb76b6bc835a5",
   "orig": "Not quite. A wipe leaves germs behind. Use a separate board, or scrub it in hot soapy water before the salad.",
-  "coach": "[low voice] Not quite. A wipe leaves germs behind. Use a separate board, or scrub it in hot soapy water before the salad."
+  "coach": "[low voice] Not quite. A wipe leaves germs behind. Use a separate board, or scrub it in hot soapy water before the salad. Humour me on this one."
  },
  {
   "key": "de5c135c89232f44",
@@ -217,7 +217,7 @@
  {
   "key": "e4b11251340fa6cd",
   "orig": "It's worth saving. A ladle of starchy water turns a loose sauce silky, so scoop some out before you drain.",
-  "coach": "[low voice] It's worth saving. A ladle of starchy water turns a loose sauce silky, so scoop some out before you drain."
+  "coach": "[low voice] It's worth saving. A ladle of starchy water turns a loose sauce silky, so scoop some out before you drain. Trust me, it's worth it."
  },
  {
   "key": "46bab61a990e3fbe",
@@ -237,32 +237,32 @@
  {
   "key": "ee747a4ca795e3f3",
   "orig": "For a soft yolk, do you boil an egg for six minutes or for twelve?",
-  "coach": "[chuckles softly] For a soft yolk, do you boil an egg for six minutes or for twelve?"
+  "coach": "[chuckles softly] Choose wisely now. For a soft yolk, do you boil an egg for six minutes or for twelve?"
  },
  {
   "key": "6bf33db0a543f83d",
   "orig": "Six, or seven at most. The white sets and the yolk stays soft and jammy. Twelve gives you a firm yolk.",
-  "coach": "[seductive] Six, or seven at most. The white sets and the yolk stays soft and jammy. Twelve gives you a firm yolk."
+  "coach": "[seductive] Six, or seven at most. The white sets and the yolk stays soft and jammy. Twelve gives you a firm yolk. Soft and golden, just how I like it."
  },
  {
   "key": "df2602d91768958f",
   "orig": "It's about six. Twelve minutes sets the yolk firm and a little chalky. Soft yolks need six or seven.",
-  "coach": "[warmly] It's about six. Twelve minutes sets the yolk firm and a little chalky. Soft yolks need six or seven."
+  "coach": "[warmly] It's about six. Twelve minutes sets the yolk firm and a little chalky. Soft yolks need six or seven. You'll get it right for me."
  },
  {
   "key": "9973954fad3594b3",
   "orig": "Do mushrooms brown better with room to spread out, or crowded together in the pan?",
-  "coach": "[warmly] Do mushrooms brown better with room to spread out, or crowded together in the pan?"
+  "coach": "[warmly] I saved this one for you. Do mushrooms brown better with room to spread out, or crowded together in the pan?"
  },
  {
   "key": "bec90c929316b93f",
   "orig": "Room to spread. Crowding traps steam, and the mushrooms go soggy instead of golden.",
-  "coach": "[low voice] Room to spread. Crowding traps steam, and the mushrooms go soggy instead of golden. Give them space."
+  "coach": "[low voice] Room to spread. Crowding traps steam, and the mushrooms go soggy instead of golden. Everyone needs a little room to breathe."
  },
  {
   "key": "9bc80daae29d22b3",
   "orig": "They need room. A crowded pan traps steam, so they stew and turn grey. Cook them in batches.",
-  "coach": "[chuckles softly] They need room. A crowded pan traps steam, so they stew and turn grey. Cook them in batches, and give them space."
+  "coach": "[chuckles softly] They need room. A crowded pan traps steam, so they stew and turn grey. Cook them in batches. Patience, and they turn golden for you."
  },
  {
   "key": "cc16e9ba3ed6e37c",
@@ -277,7 +277,7 @@
  {
   "key": "50867103ca5dbc8d",
   "orig": "It's the slow one. Low heat over a long time coaxes out the sugars. Hot and quick leaves them sharp.",
-  "coach": "[warmly] It's the slow one. Low heat over a long time coaxes out the sugars. Hot and quick leaves them sharp."
+  "coach": "[warmly] It's the slow one. Low heat over a long time coaxes out the sugars. Hot and quick leaves them sharp. The best things are coaxed, never rushed."
  },
  {
   "key": "8aa47d249c6fc088",
@@ -292,27 +292,27 @@
  {
   "key": "81d54846210c80b2",
   "orig": "It's yogurt. Chilli heat clings to fat, so dairy calms it where water only spreads it around.",
-  "coach": "[low voice] It's yogurt. Chilli heat clings to fat, so dairy calms it where water only spreads it around."
+  "coach": "[low voice] It's yogurt. Chilli heat clings to fat, so dairy calms it where water only spreads it around. Remember that when things get hot."
  },
  {
   "key": "5d56cd0e69a61513",
   "orig": "True or false. A pinch of salt makes water boil much faster.",
-  "coach": "[warmly] True or false. A pinch of salt makes water boil much faster."
+  "coach": "[warmly] True or false, and be honest with me. A pinch of salt makes water boil much faster."
  },
  {
   "key": "02a1927a2988c24c",
   "orig": "Not really. A pinch of salt hardly changes the boil. It's there for flavour, so use enough to taste.",
-  "coach": "[low voice] Not really. A pinch of salt hardly changes the boil. It's there for flavour, so use enough to taste."
+  "coach": "[low voice] Not really. A pinch of salt hardly changes the boil. It's there for flavour, so use enough to taste. I love teaching you little things."
  },
  {
   "key": "f6f852b58457ed87",
   "orig": "That's it. Salt seasons the food. It barely changes how fast water boils.",
-  "coach": "[chuckles softly] That's it. Salt seasons the food. It barely changes how fast water boils. You can't fool me, or you."
+  "coach": "[chuckles softly] That's it. Salt seasons the food. It barely changes how fast water boils. Nobody fools you, do they?"
  },
  {
   "key": "dbc655e9add88e1c",
   "orig": "Where is most of a lemon's fragrant oil, in the zest or in the juice?",
-  "coach": "[low voice] Where is most of a lemon's fragrant oil, in the zest or in the juice?"
+  "coach": "[low voice] Lean in, this one smells lovely. Where is most of a lemon's fragrant oil, in the zest or in the juice?"
  },
  {
   "key": "9ff6ccd7df84fba1",
@@ -322,37 +322,37 @@
  {
   "key": "bc6de65804d3f87e",
   "orig": "It's the zest. The juice is sharp, but the peel holds the perfume. Grate only the yellow, never the white.",
-  "coach": "[warmly] It's the zest. The juice is sharp, but the peel holds the perfume. Grate only the yellow, never the white."
+  "coach": "[warmly] It's the zest. The juice is sharp, but the peel holds the perfume. Grate only the yellow, never the white. Gently, with a light hand."
  },
  {
   "key": "28b00b7c8d7fc49e",
   "orig": "True or false. Cooked rice is safe to leave out on the counter all evening.",
-  "coach": "[chuckles softly] True or false. Cooked rice is safe to leave out on the counter all evening."
+  "coach": "[chuckles softly] This one matters, so think. True or false. Cooked rice is safe to leave out on the counter all evening."
  },
  {
-  "key": "54fee6f03f3acc91",
-  "orig": "Not quite. Rice left out can grow bacteria that more cooking won't remove. Chill it within an hour.",
-  "coach": "[low voice] Not quite. Rice left out can grow bacteria that more cooking won't remove. Chill it within an hour."
+  "key": "de35db41d6f59533",
+  "orig": "Not quite. Rice left out can grow bacteria whose toxins survive reheating. Chill it within an hour.",
+  "coach": "[low voice] Not quite. Rice left out can grow bacteria whose toxins survive reheating. Chill it within an hour. Do that for me, would you?"
  },
  {
   "key": "911ab2a05216ac07",
   "orig": "That's it. Rice left warm can grow bacteria. Cool it quickly and get it into the fridge within an hour.",
-  "coach": "[warmly] That's it. Rice left warm can grow bacteria. Cool it quickly and get it into the fridge within an hour."
+  "coach": "[warmly] That's it. Rice left warm can grow bacteria. Cool it quickly and get it into the fridge within an hour. Look at you, keeping us safe."
  },
  {
   "key": "c50596684a235c70",
   "orig": "What's the safest way to thaw chicken, in the fridge or on the counter?",
-  "coach": "[warmly] What's the safest way to thaw chicken, in the fridge or on the counter?"
+  "coach": "[warmly] One for your safety, since I care. What's the safest way to thaw chicken, in the fridge or on the counter?"
  },
  {
   "key": "1d2bff559ed0472f",
   "orig": "In the fridge. It stays cold enough to keep bacteria slow while the chicken thaws.",
-  "coach": "[low voice] In the fridge. It stays cold enough to keep bacteria slow while the chicken thaws. Slow and safe."
+  "coach": "[low voice] In the fridge. It stays cold enough to keep bacteria slow while the chicken thaws. Slow and safe, my favourite way."
  },
  {
   "key": "1b9c2ae9df66eba1",
   "orig": "It's the fridge. On the counter the outside warms up and grows bacteria while the middle is still frozen.",
-  "coach": "[chuckles softly] It's the fridge. On the counter the outside warms up and grows bacteria while the middle is still frozen. Slow and safe."
+  "coach": "[chuckles softly] It's the fridge. On the counter the outside warms up and grows bacteria while the middle is still frozen. Plan ahead, and let it take its time."
  },
  {
   "key": "8bc486bb31a65000",
@@ -362,7 +362,7 @@
  {
   "key": "a007b789f9440950",
   "orig": "They go in last. Long cooking dulls basil and parsley. Tear them in at the end, off the heat.",
-  "coach": "[warmly] They go in last. Long cooking dulls basil and parsley. Tear them in at the end, off the heat."
+  "coach": "[warmly] They go in last. Long cooking dulls basil and parsley. Tear them in at the end, off the heat. A fresh finish, every time."
  },
  {
   "key": "3bb7d05784095220",
@@ -447,7 +447,7 @@
  {
   "key": "706f7a896ca991a3",
   "orig": "Be honest. Are you a mild cook tonight, or do you like it hot?",
-  "coach": "[seductive] Be honest with me. Do you like it mild tonight, or do you like it hot?"
+  "coach": "[seductive] Tell me the truth. Do you like it mild tonight, or do you like it hot?"
  },
  {
   "key": "96418c0f8c7b8039",
@@ -482,7 +482,7 @@
  {
   "key": "e70f4e7f3c6fd059",
   "orig": "Fresh every time. Spotless habits, and kinder to anyone sharing the pot.",
-  "coach": "[warmly] Fresh every time. Spotless habits, and kinder to anyone sharing the pot. I like a careful cook."
+  "coach": "[warmly] Fresh every time. Spotless habits, and kinder to anyone sharing the pot. Thoughtful, and I notice."
  },
  {
   "key": "617c9d74e0d92685",
@@ -532,7 +532,7 @@
  {
   "key": "31f942badf355f27",
   "orig": "In shoes. Sensible, and safer if something drops.",
-  "coach": "[warmly] In shoes. Sensible, and safer if something drops. I do like a careful cook."
+  "coach": "[warmly] In shoes. Sensible, and safer if something drops. Sure footed, I like that."
  },
  {
   "key": "383e84c097edbec4",
@@ -567,7 +567,7 @@
  {
   "key": "619a97c023d253b8",
   "orig": "Be honest. Is your kitchen tidy right now, or a happy mess?",
-  "coach": "[chuckles softly] Be honest with me. Is your kitchen tidy right now, or a happy mess?"
+  "coach": "[chuckles softly] Confession time. Is your kitchen tidy right now, or a happy mess?"
  },
  {
   "key": "05033874443eb412",
@@ -842,7 +842,7 @@
  {
   "key": "d3209c0a4e5f5cd8",
   "orig": "Check that every pan handle points inward, away from the edge of the stove.",
-  "coach": "[warmly] Check that every pan handle points inward, away from the edge of the stove. Safety first."
+  "coach": "[warmly] Check that every pan handle points inward, away from the edge of the stove. I want nothing to happen to you."
  },
  {
   "key": "2ed1f5543afd4cb3",
@@ -862,7 +862,7 @@
  {
   "key": "442c18414f892046",
   "orig": "Add salt a pinch at a time, stirring and tasting between pinches. Salt wakes up flavour more than anything else.",
-  "coach": "[warmly] Add salt a pinch at a time, stirring and tasting between pinches. Salt wakes up flavour more than anything else."
+  "coach": "[warmly] Flat? We'll fix that together. Add salt a pinch at a time, stirring and tasting between pinches. Salt wakes up flavour more than anything else."
  },
  {
   "key": "5365d43775d20393",
@@ -892,7 +892,7 @@
  {
   "key": "d3108b1f31074ea3",
   "orig": "Lift the good food into a clean pan right away. Do not scrape the burnt bottom, and never stir the scorched bits in.",
-  "coach": "[warmly] Stay calm. Lift the good food into a clean pan right away. Do not scrape the burnt bottom, and never stir the scorched bits in."
+  "coach": "[warmly] Move quickly for me. Lift the good food into a clean pan right away. Do not scrape the burnt bottom, and never stir the scorched bits in."
  },
  {
   "key": "78b90ff9fe7177b8",
@@ -907,7 +907,7 @@
  {
   "key": "6de92f74a73ee5bc",
   "orig": "Mix a spoon of cornflour with cold water. Stir it into a gently simmering sauce and cook for a minute or two.",
-  "coach": "[warmly] Quick fix. Mix a spoon of cornflour with cold water. Stir it into a gently simmering sauce and cook for a minute or two."
+  "coach": "[warmly] I know a trick. Mix a spoon of cornflour with cold water. Stir it into a gently simmering sauce and cook for a minute or two."
  },
  {
   "key": "897307856437afbb",
@@ -935,14 +935,14 @@
   "coach": "[chuckles softly] Be patient with it. Don't force it. Food lets go of a hot pan by itself once a crust forms, so give it another minute."
  },
  {
-  "key": "c7624842856a6b1d",
-  "orig": "Later, heat the pan before the oil goes in. For now, ease a thin spatula under it and add a little oil.",
-  "coach": "[warmly] Gently does it. Later, heat the pan before the oil goes in. For now, ease a thin spatula under it and add a little oil."
+  "key": "e683c15b7f1f865a",
+  "orig": "In future, heat the pan before the oil goes in. For now, ease a thin spatula under it and add a little oil.",
+  "coach": "[warmly] Gently does it. In future, heat the pan before the oil goes in. For now, ease a thin spatula under it and add a little oil."
  },
  {
   "key": "d32c2b8151f7d916",
   "orig": "Take it off the heat at once, since it keeps cooking in the pan. A little sauce or stock brings back moisture.",
-  "coach": "[warmly] It happens. Take it off the heat at once, since it keeps cooking in the pan. A little sauce or stock brings back moisture."
+  "coach": "[warmly] Don't fret, we'll save it. Take it off the heat at once, since it keeps cooking in the pan. A little sauce or stock brings back moisture."
  },
  {
   "key": "6d1ff44437a88c68",
@@ -952,7 +952,7 @@
  {
   "key": "0693cb1c7bb3e551",
   "orig": "Put it back on the heat with a lid on and cook it a few minutes more. Check the thickest part before serving.",
-  "coach": "[warmly] No problem. Put it back on the heat with a lid on and cook it a few minutes more. Check the thickest part before serving."
+  "coach": "[warmly] Not quite there, that's all. Put it back on the heat with a lid on and cook it a few minutes more. Check the thickest part before serving."
  },
  {
   "key": "2bcf1d00a49bd6d6",
@@ -962,7 +962,7 @@
  {
   "key": "202b44190736cb84",
   "orig": "Turn the heat down, slide the pan off the burner and open a window. Switch on the fan.",
-  "coach": "[warmly] Safety first. Turn the heat down, slide the pan off the burner and open a window. Switch on the fan."
+  "coach": "[warmly] Easy, I'm right here. Turn the heat down, slide the pan off the burner and open a window. Switch on the fan."
  },
  {
   "key": "1e9274bf682cc317",
@@ -977,12 +977,12 @@
  {
   "key": "7f27283e72ccf814",
   "orig": "Add a little salt, stir for a few seconds and taste it once more. Salt needs a moment to spread.",
-  "coach": "[warmly] Add a little salt, stir for a few seconds and taste it once more. Salt needs a moment to spread."
+  "coach": "[warmly] Add a little salt, stir for a few seconds and taste it once more. Salt needs a moment to spread. Patience suits you."
  },
  {
   "key": "d92b99542572a9fe",
   "orig": "Season it lightly with salt now. You can always add more, but you can't take any out.",
-  "coach": "[chuckles softly] Season it lightly with salt now. You can always add more, but you can't take any out."
+  "coach": "[chuckles softly] Season it lightly with salt now. You can always add more, but you can't take any out. Tease it a little."
  },
  {
   "key": "64e3dac52dfb14e1",
@@ -997,17 +997,17 @@
  {
   "key": "8221040f7c715017",
   "orig": "Squeeze in a little lemon or lime juice and stir. Taste it, and add more only if it still tastes flat.",
-  "coach": "[low voice] Squeeze in a little lemon or lime juice and stir. Taste it, and add more only if it still tastes flat."
+  "coach": "[low voice] Squeeze in a little lemon or lime juice and stir. Taste it, and add more only if it still tastes flat. Mm, bright and fresh."
  },
  {
   "key": "91f87f3fe117c4b8",
   "orig": "A small splash of vinegar will do it. Start with half a teaspoon, stir, and taste.",
-  "coach": "[chuckles softly] A small splash of vinegar will do it. Start with half a teaspoon, stir, and taste."
+  "coach": "[chuckles softly] A small splash of vinegar will do it. Start with half a teaspoon, stir, and taste. A little bite never hurts."
  },
  {
   "key": "03d016478eff63d5",
   "orig": "Sharpness lifts a heavy dish. Try a few drops of lemon or vinegar, then taste before you add more.",
-  "coach": "[seductive] Sharpness lifts a heavy dish. Try a few drops of lemon or vinegar, then taste before you add more."
+  "coach": "[seductive] Sharpness lifts a heavy dish. Try a few drops of lemon or vinegar, then taste before you add more. A little edge suits you."
  },
  {
   "key": "9f88fe51ee883853",
@@ -1022,12 +1022,12 @@
  {
   "key": "17583783e7e17ce9",
   "orig": "Grind in some fresh black pepper and stir it through. Pepper tastes warmer and rounder when it's fresh.",
-  "coach": "[low voice] Grind in some fresh black pepper and stir it through. Pepper tastes warmer and rounder when it's fresh."
+  "coach": "[low voice] Grind in some fresh black pepper and stir it through. Pepper tastes warmer and rounder when it's fresh. Fresh is always better, isn't it?"
  },
  {
   "key": "255f7d8979d6eac9",
   "orig": "Add fresh chilli, finely chopped, a little at a time. You can always add more heat, never take it out.",
-  "coach": "[warmly] Add fresh chilli, finely chopped, a little at a time. You can always add more heat, never take it out."
+  "coach": "[warmly] Add fresh chilli, finely chopped, a little at a time. You can always add more heat, never take it out. Bring it up slowly, the way I like it."
  },
  {
   "key": "23dd6449135bc94f",
@@ -1037,12 +1037,12 @@
  {
   "key": "fb565645cb61c6f8",
   "orig": "Then it's perfect as it is. Trust your own tongue, it knows more than any recipe.",
-  "coach": "[low voice] Then it's perfect as it is. Trust your own tongue, it knows more than any recipe."
+  "coach": "[low voice] Then it's perfect as it is. Trust your own tongue, it knows more than any recipe. You have good taste, and I noticed."
  },
  {
   "key": "2dc7dd85ceea424d",
   "orig": "Lovely. When it tastes right, stop fiddling and let the dish be itself.",
-  "coach": "[warmly] Lovely. When it tastes right, stop fiddling and let the dish be itself. I like a cook who knows."
+  "coach": "[warmly] Lovely. When it tastes right, stop fiddling and let the dish be itself. Knowing when to stop is very attractive."
  },
  {
   "key": "d75229bbad2a3f5a",
@@ -1052,7 +1052,7 @@
  {
   "key": "05cbb315614240cf",
   "orig": "That's the spirit.",
-  "coach": "[chuckles softly] That's the spirit... say it like that sometime."
+  "coach": "[chuckles softly] That's the spirit... I could listen to you say that all night."
  },
  {
   "key": "3a03cf6db49926fc",
@@ -1077,7 +1077,7 @@
  {
   "key": "ad665f31167c0fb3",
   "orig": "Crisp and confident. Lovely.",
-  "coach": "[warmly] Crisp and confident. Lovely. Confidence suits you."
+  "coach": "[warmly] Crisp and confident. Lovely. I could get used to hearing that."
  },
  {
   "key": "f77feafba219496d",
@@ -1134,7 +1134,7 @@
  {
   "key": "fca1804f81ab161d",
   "orig": "Well said. Carry on.",
-  "coach": "[warmly] Well said, handsome. Carry on, I'm right here.",
+  "coach": "[warmly] Well said, sir. Carry on, I'm right here.",
   "for": "m",
   "file": "fca1804f81ab161d_m"
  },
@@ -1148,7 +1148,7 @@
  {
   "key": "b8e616c87753de61",
   "orig": "That's exactly what I wanted to hear.",
-  "coach": "[low voice] That's exactly what I wanted to hear... my man.",
+  "coach": "[low voice] That's exactly what I wanted to hear... gorgeous man.",
   "for": "m",
   "file": "b8e616c87753de61_m"
  },
@@ -1176,28 +1176,28 @@
  {
   "key": "6b18ab386a2b0314",
   "orig": "You make that sound easy.",
-  "coach": "[chuckles softly] You make that sound easy, handsome. Keep going.",
+  "coach": "[chuckles softly] You make that sound easy, tough guy. Keep going.",
   "for": "m",
   "file": "6b18ab386a2b0314_m"
  },
  {
   "key": "6b18ab386a2b0314",
   "orig": "You make that sound easy.",
-  "coach": "[chuckles softly] You make that sound easy, gorgeous. Keep going.",
+  "coach": "[chuckles softly] You make that sound easy, pretty girl. Keep going.",
   "for": "w",
   "file": "6b18ab386a2b0314_w"
  },
  {
   "key": "7cd9968c72fb297c",
   "orig": "Now that is how a cook answers.",
-  "coach": "[warmly] Now that is how a cook answers. Well, my good boy.",
+  "coach": "[warmly] Now that is how a cook answers. That's my clever boy.",
   "for": "m",
   "file": "7cd9968c72fb297c_m"
  },
  {
   "key": "7cd9968c72fb297c",
   "orig": "Now that is how a cook answers.",
-  "coach": "[warmly] Now that is how a cook answers. Well, my good girl.",
+  "coach": "[warmly] Now that is how a cook answers. That's my clever girl.",
   "for": "w",
   "file": "7cd9968c72fb297c_w"
  }

@@ -3244,6 +3244,7 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Tests: CookPlayTest and CoachPlayRowsTest green; full suite with `-Psharpears.afterdark=true`: 2,288 tests, only PopPrivateTest
   fails (no secrets.properties).
 - Open: a human read of the coach takes before the render (the word list only catches the obvious); the gendered pet names in the
-  w and m takes (good girl, good boy, gorgeous, handsome, sweetheart, darling, my man) follow the precedent of the run lines in
+  w and m takes (w: good girl, gorgeous, sweetheart, darling, beautiful, my girl, pretty girl, clever girl; m: good boy, handsome,
+  my man, sir, gorgeous man, my boy, tough guy, clever boy; one each, after the review gate) follow the precedent of the run lines in
   male_us/lines.json; whether course_render.py honours "file" for the w and m rows; none of it is rendered, so with the coach on
   these lines show on screen and are not said until Liam's render.
