@@ -1,0 +1,94 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Leave the browned bits stuck to the pan. They dissolve into the gravy later and give it its colour.",
+    "A clear glass jug lets you see the line between the golden fat on top and the dark juices below."
+   ],
+   "ask": [
+    "Can you see a pale golden layer above the dark juices?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "No flameproof pan? Use a wide pot instead, and scrape the pan's browned bits into it with a little stock.",
+    "Spoon the fat from the top rather than pouring, so none of the dark juices go in with it."
+   ],
+   "ask": [
+    "Is the fat warm and runny, with no smoke?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stock from the same bird is best. A good shop-bought stock works nearly as well, but check how salty it is.",
+    "Keep it on the lowest heat while you work. It should steam, not boil away."
+   ],
+   "ask": [
+    "Can you see steam rising from the stock?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Sprinkle the flour evenly, not in one heap. A heap leaves dry pockets in the middle.",
+    "Equal fat and flour by volume is a good rule. Too much flour makes a pasty gravy."
+   ],
+   "ask": [
+    "Does the paste look smooth, with no dry patches?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Keep the whisk moving over the whole base. The edges colour first and can scorch.",
+    "If it smells burnt, stop. Scrape it out and start over, because burnt flour cannot be rescued."
+   ],
+   "ask": [
+    "Is the roux bubbling gently and turning golden?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "The first splash will look stiff. Keep whisking and it turns glossy and loosens as more stock goes in.",
+    "Whisk into the corners of the pan. Lumps hide where the whisk does not reach."
+   ],
+   "ask": [
+    "Has the mixture turned glossy and lump free?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Stop pouring when you reach the last of the fat on top. Any oily drops can go in the bin.",
+    "Use a wooden spoon to loosen the stuck bits, which dissolve in the hot liquid."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Keep it at a gentle bubble. A hard boil can catch on the base and darken the gravy.",
+    "Draw a finger across the coating on the spoon. If the line holds, it is thick enough."
+   ],
+   "ask": [
+    "Does a finger drawn across the spoon leave a clean line?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Pepper stands out more in gravy than you expect. Add a little, stir, and taste before adding more.",
+    "If it tastes flat, a pinch of salt usually fixes it. If it tastes sharp, a spoon of stock softens it."
+   ],
+   "ask": [
+    "Does it taste full and savoury, not flat or too salty?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Add stock a spoonful at a time and stir well, so you do not thin the flavour too far.",
+    "A sieve over the serving jug catches any lumps and tiny burnt specks, leaving the gravy silky."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Pour leftovers into a shallow container so they cool faster, and cover them only once they are cold.",
+    "Cold gravy sets like jelly. That is only the gelatin from the meat, and it melts as it reheats."
+   ]
+  }
+ }
+}

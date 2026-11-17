@@ -1,0 +1,85 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Crack the eggs on a flat surface, not the rim of the bowl. It pushes less shell into the egg.",
+        "If a bit of shell falls in, scoop it out with a larger piece of shell. A fingertip only chases it round the bowl."
+      ]
+    },
+    "1": {
+      "chat": [
+        "Tilt the bowl and use short strokes with the fork. You want it smooth, with no froth on top.",
+        "A fork is as good as a whisk here, and leaves you with less to wash."
+      ],
+      "ask": [
+        "Does it pour from the fork in one smooth, pale yellow ribbon?"
+      ]
+    },
+    "2": {
+      "chat": [
+        "Browned omelettes are a different dish. For a classic pale yellow one, keep the heat gentle.",
+        "Use a pan that is clean and truly non-stick. Eggs grab at scratched or stuck-on surfaces."
+      ]
+    },
+    "3": {
+      "chat": [
+        "Swirl the butter up the sides of the pan too. A thin film all around stops the edges sticking.",
+        "If the butter turns brown or smells nutty, the pan is too hot. Lift it off the burner for a moment."
+      ],
+      "ask": [
+        "Is the butter melted, quiet and still pale yellow?"
+      ]
+    },
+    "4": {
+      "chat": [
+        "Pour all the egg in one go, from low over the pan, so it spreads evenly.",
+        "A soft hiss and tiny bubbles at the edge tell you the heat is right. Silence means wait a moment."
+      ],
+      "ask": [
+        "Can you hear a soft hiss as the egg meets the pan?"
+      ]
+    },
+    "5": {
+      "chat": [
+        "Keep the spatula flat against the pan, and move it quickly. Slow stirring makes big curds and a lumpy omelette.",
+        "Hold the pan handle with one hand and stir with the other. Shaking moves the loose egg to the edge."
+      ],
+      "ask": [
+        "Is the egg looking like soft, small curds in a puddle?"
+      ]
+    },
+    "6": {
+      "chat": [
+        "Tilt in each direction, so the loose egg flows to every gap. Lift the edges with the spatula to let it run under.",
+        "Resist the urge to keep stirring. A still pan is what makes a smooth underside."
+      ]
+    },
+    "7": {
+      "chat": [
+        "Grate the cheese finely, so it melts through quickly. A handful is plenty for three eggs.",
+        "Tilt the pan towards the fold as you go, and use the spatula to turn it over, so the pan does the work."
+      ]
+    },
+    "8": {
+      "chat": [
+        "Do not wait for the top to look dry. Once it looks dry in the pan, it will be overcooked on the plate.",
+        "Move the pan to a cool burner or a trivet, so it stops cooking fast."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Warm the plate under hot water and dry it, or set it on top of the pot you used earlier.",
+        "If it tears, do not worry. Tuck it together with the spatula, and no one will know."
+      ]
+    },
+    "10": {
+      "chat": [
+        "Cook it longer if the person eating needs a firm one, until no liquid egg remains anywhere.",
+        "A good omelette is judged by its middle. Pale outside and soft inside is the aim."
+      ],
+      "ask": [
+        "Does the centre look soft and creamy, with no runny egg?"
+      ]
+    }
+  }
+}

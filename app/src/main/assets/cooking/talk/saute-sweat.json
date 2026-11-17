@@ -1,0 +1,88 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Cut the onion last, so its sting does not reach your eyes while you work through the rest.",
+    "Curl your fingertips back and let the flat of the knife rest against your knuckles as you cut."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Weigh them if you like. Two equal piles make the comparison fair.",
+    "Keep both bowls beside the stove, so each batch is ready the moment its pan is."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Use a pan with a lid that fits. A loose lid lets the steam escape, and the vegetables dry out.",
+    "Low heat keeps the pan below the point where onion browns, so the colour stays pale."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Stir only now and then. Every time you lift the lid, steam escapes, so be quick about it.",
+    "Turn the heat down if you hear sizzling or smell anything toasty. Sweating should be nearly silent."
+   ],
+   "ask": [
+    "Can you hear only a faint murmur from the pan?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Press a piece of onion with a spoon. It should squash easily and look glassy.",
+    "If they are still firm, cover and cook a few more minutes. There is no rush when sweating."
+   ],
+   "ask": [
+    "Does a piece of carrot squash easily under a spoon?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Choose the widest pan you have. More surface means more of the vegetables touch the hot metal.",
+    "A heavy pan holds its heat when the cold vegetables go in, so the sizzle does not fade."
+   ],
+   "ask": [
+    "Does the oil ripple like water when you tilt the pan?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "If they do not fit in one layer, cook them in two batches. Crowding is the commonest reason food turns out pale and limp.",
+    "The sizzle should be lively. If it goes quiet and the pan fills with liquid, turn the heat up."
+   ],
+   "ask": [
+    "Is the pan sizzling loudly and steadily?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Toss rather than stir, if you can. A flick of the pan turns every piece and keeps the browning even.",
+    "Turn the heat down a little if the edges go dark brown before the middles soften."
+   ],
+   "ask": [
+    "Are most of the pieces golden at the edges?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Salt added at the end stays on the surface, so you taste it straight away.",
+    "It is the same salt in both pans. When it goes in decides whether the vegetables steam or brown."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Notice the smell too. Browned vegetables smell nutty and toasty, and sweated ones smell soft and sweet.",
+    "Let each spoonful cool a little first. Hot food dulls your tongue and hides the flavour."
+   ],
+   "ask": [
+    "Is one clearly sweeter and the other more savoury?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Sweated vegetables keep for two days in the fridge, so make a big batch and use it through the week.",
+    "Golden vegetables are best straight from the pan, while their edges are crisp."
+   ]
+  }
+ }
+}

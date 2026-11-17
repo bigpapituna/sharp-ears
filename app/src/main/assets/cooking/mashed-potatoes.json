@@ -1,0 +1,99 @@
+{
+  "id": "mashed-potatoes",
+  "title": "Mashed potatoes",
+  "serves": 0,
+  "minutes": 40,
+  "ingredients": [
+    "600 g russet or Yukon Gold potatoes",
+    "1 teaspoon salt, for the water",
+    "60 g butter",
+    "100 ml whole milk",
+    "salt and black pepper, to finish"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Weigh out six hundred grams of russet or Yukon Gold potatoes. Choose these starchy kinds, not waxy ones.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Starchy potatoes fall apart soft and fluffy. Waxy ones hold their shape and mash into something dense and gluey."
+    },
+    {
+      "text": "Peel the potatoes and cut them into even chunks about four centimetres across.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Even chunks cook through at the same moment. Small ones turn to mush while big ones stay hard in the middle."
+    },
+    {
+      "text": "Put the potatoes in a pot, cover them with cold water by two centimetres, and stir in a teaspoon of salt.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold water warms the potatoes from the outside to the centre together. Hot water cooks the outside to mush before the middle softens. The salt flavours them all the way through.",
+      "ask": "Are the potatoes fully covered with cold water?"
+    },
+    {
+      "text": "Bring the pot to a boil over high heat, then turn the heat down to a steady simmer.",
+      "seconds": 480,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "A gentle simmer cooks the potatoes evenly. A hard boil batters the edges and breaks them apart, and the potatoes soak up water.",
+      "ask": "Are the bubbles rolling gently, not furiously?"
+    },
+    {
+      "text": "While the potatoes simmer, warm the milk and butter in a small pot over low heat until the butter melts.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Warm liquid soaks into hot potato. Cold milk would cool the mash and sit on top of it, which makes it stodgy."
+    },
+    {
+      "text": "Keep simmering until a knife slides into the middle of a chunk with no resistance, about fifteen more minutes.",
+      "seconds": 900,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The potatoes should be soft right through, almost falling apart. Slightly overcooked is better than undercooked for mash.",
+      "ask": "Does a knife slide in with no resistance?"
+    },
+    {
+      "text": "Drain well, then put the potatoes back in the hot empty pot over low heat and shake for a minute to dry them out.",
+      "seconds": 90,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Water left on the potatoes makes the mash thin and wet. Drying them lets them soak up the butter and milk instead.",
+      "ask": "Is steam rising off them, with the bottom of the pot dry?"
+    },
+    {
+      "text": "Mash the potatoes with a masher or a ricer until no lumps are left.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A masher or ricer breaks the potatoes up gently. Do it while they are still hot, because cold potato goes lumpy and stiff.",
+      "ask": "Is it free of lumps?"
+    },
+    {
+      "text": "Pour in half of the warm milk and butter and fold it in with a wooden spoon.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The butter coats the starch, which gives a rich, smooth feel. Adding the liquid in two goes keeps the mash from turning loose and soupy."
+    },
+    {
+      "text": "Fold in the rest of the milk and butter, and stop stirring as soon as the mash looks smooth.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stirring too long bursts the starch grains and lets out sticky starch, which turns the mash to glue. A blender makes the glue worst of all.",
+      "ask": "Is it smooth, soft and just holding its shape?"
+    },
+    {
+      "text": "Taste a spoonful, then stir in salt a pinch at a time, with a little black pepper, until it tastes rich and full.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Potatoes soak up a lot of salt, so mash needs more than you expect. Taste after each pinch, since salt takes a moment to spread."
+    }
+  ]
+}

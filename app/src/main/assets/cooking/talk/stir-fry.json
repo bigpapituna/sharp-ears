@@ -1,0 +1,91 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Slice the chicken while it is very cold. Firm meat cuts into thin, even strips far more easily.",
+    "Use a separate board for the chicken, or wash it in hot soapy water before you cut vegetables."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Cut the carrot very thin. It takes the longest, so its pieces should be the smallest.",
+    "Keep each vegetable in its own pile. They go into the pan at different times."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Mincing makes them cook in seconds. Bigger pieces would stay raw and harsh.",
+    "Slice the spring onions across, white and green together. They add freshness at the end."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Stir just before you pour. Cornflour sinks to the bottom, and it only thickens if it is spread through the sauce.",
+    "Soy sauce is salty, so this sauce needs no extra salt. A little water at the end softens it if it is strong."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Cooks call this mise en place, which means everything in its place. It is how restaurant kitchens stay calm.",
+    "Put a spoon in the sauce and a spatula by the pan. Reaching for a tool mid-cook costs seconds you do not have."
+   ],
+   "ask": [
+    "Do you have a clean plate ready for the cooked chicken?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Turn on the extractor fan or open a window. High heat makes some smoke.",
+    "Use an oil that handles heat, such as sunflower, groundnut or rapeseed. Olive oil can burn and taste bitter."
+   ],
+   "ask": [
+    "Does the oil ripple and shimmer across the pan?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Leave the strips alone for the first thirty seconds. They brown, and then release from the pan by themselves.",
+    "Cut open the thickest strip to be sure. It should be white, with clear juices and no pink."
+   ],
+   "ask": [
+    "Has the chicken turned white, with golden edges?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Leave the browned bits in the pan. They dissolve into the sauce at the end.",
+    "Wipe the pan only if something has burnt. Anything black will taste bitter."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Toss constantly, or keep the pieces moving with a spatula. Standing still is how stir-fries scorch.",
+    "If the pan looks dry and things are sticking, add a spoonful of water. It steams the vegetables."
+   ],
+   "ask": [
+    "Do the vegetables still have a bright colour and some bite?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Clear a small space in the pan so the aromatics sit on hot metal and fry, rather than steam on top.",
+    "If the garlic browns, lift the pan off the heat. A dark colour tastes bitter."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Pour the sauce around the edge of the pan, so it heats as it runs down.",
+    "If it goes too thick, a splash of water loosens it at once."
+   ],
+   "ask": [
+    "Does the sauce coat everything in a shiny glaze?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Serve on hot rice or noodles, or just in a bowl. Hot plates keep the stir-fry crisp for a little longer.",
+    "A squeeze of lime, or a few drops of sesame oil at the table, adds freshness."
+   ]
+  }
+ }
+}

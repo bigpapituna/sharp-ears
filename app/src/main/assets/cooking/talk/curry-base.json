@@ -1,0 +1,106 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Cut the onion from pole to pole, in thin half moons. They break down faster than rings.",
+    "Keep the garlic and ginger apart from the onion. They go in later, because they burn quickly."
+   ],
+   "ask": [
+    "Are the slices all about the same thickness?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Test with a single seed. It should fizz gently and rise, not smoke or snap violently.",
+    "A wide pan gives the onions room to brown instead of steaming."
+   ],
+   "ask": [
+    "Is the oil shimmering without smoking?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "If they pop violently, lift the pan off the heat for a moment. A short rest calms them.",
+    "The cinnamon stick is for flavour, not for eating. Fish it out at the end if you like."
+   ],
+   "ask": [
+    "Have the seeds darkened a shade and started to smell toasty?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Lower the heat if the edges blacken before the middle softens. A splash of water slows the browning.",
+    "Be patient here. Pale onions give a raw sweet taste, and deep golden ones give the curry its body."
+   ],
+   "ask": [
+    "Have the onions shrunk to a soft golden mass?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Keep stirring. Garlic turns bitter if it catches on the base of the pan.",
+    "Add a spoon of water if the pan looks dry, so nothing sticks."
+   ],
+   "ask": [
+    "Does it smell sweet and fragrant, not sharp?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Measure the spices into a small bowl beforehand, so you can tip them in all at once.",
+    "Raw ground spice tastes dusty and bitter. Thirty seconds cooks that away, and much longer risks scorching."
+   ],
+   "ask": [
+    "Is the spice paste fragrant and clinging to the onions?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Use a wooden spoon and break up any big pieces of tomato as you stir.",
+    "Add the salt now. It draws water out and builds flavour as the sauce cooks down."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Turn the heat down if it spits. A lid held half over the pan keeps splashes in without trapping steam.",
+    "Drag the spoon across the base. If the trail stays open for a moment and the paste looks jammy, it is close."
+   ],
+   "ask": [
+    "Is the paste thick and jammy, with a shiny edge of oil?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Add more water a splash at a time if you want a thinner sauce. It will thicken as it simmers.",
+    "Keep the base at a gentle bubble, so it stays glossy and smooth."
+   ],
+   "ask": [
+    "Does the sauce coat the back of the spoon?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Taste with a clean spoon after a minute of stirring. Salt needs a little time to blend in.",
+    "If it tastes bitter, the spices may have caught. A spoon of yoghurt or cream can soften it."
+   ],
+   "ask": [
+    "Does it taste deep and savoury, with no raw spice?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Fish and paneer need only about five minutes. Add them last, and keep the simmer gentle so they do not break up.",
+    "A few handfuls of spinach wilt in a minute at the end, as in the chickpea and spinach curry."
+   ],
+   "ask": [
+    "Is the sauce bubbling gently around the chickpeas?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Label it with the date and what it holds. Frozen orange sauces all look alike.",
+    "Thaw it in the fridge overnight, then heat it until it bubbles before adding the main ingredient."
+   ]
+  }
+ }
+}

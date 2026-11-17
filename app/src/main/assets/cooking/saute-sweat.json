@@ -1,0 +1,101 @@
+{
+  "id": "saute-sweat",
+  "title": "Sweating and sautéing",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "1 large onion",
+    "1 carrot",
+    "1 celery stalk",
+    "2 tablespoons neutral oil",
+    "a good pinch of salt, and another for the second pan",
+    "2 medium pans, one with a lid"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Dice the onion, carrot and celery into small even pieces, about one centimetre wide.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Even pieces cook at the same speed, as in the knife lesson. Mixed sizes mean the small bits scorch while the big ones stay hard."
+    },
+    {
+      "text": "Divide the vegetables between two bowls, so each pan gets the same amount.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The same vegetables, in the same size and amount: that way the method is the only thing that changes."
+    },
+    {
+      "text": "Put the first pan over medium-low heat with some of the oil, then add one bowl of vegetables and a good pinch of salt.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt draws water out of the vegetables, and that water is what steams them soft. So for sweating, salt goes in early."
+    },
+    {
+      "text": "Sweat the vegetables, covered, for eight minutes, stirring now and then.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The lid traps steam, so the vegetables cook gently in their own moisture. Cooking this way, without colour, is called sweating.",
+      "ask": "Are the vegetables soft and glossy, with no brown?"
+    },
+    {
+      "text": "Check that the vegetables are soft and see-through, with no colour, then take the pan off the heat.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sweated vegetables are sweet and mellow, which is why soups, sauces and braises start with them. Colour would add a roasted flavour you may not want.",
+      "ask": "Are the pieces soft and see-through, with no brown?"
+    },
+    {
+      "text": "Heat the second pan over medium-high heat for two minutes, then add the rest of the oil and wait until it shimmers.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Colour needs a hot pan. If the pan is not hot enough, the vegetables sit in their own moisture and stew.",
+      "ask": "Is the oil shimmering?"
+    },
+    {
+      "text": "Tip the vegetables from the second bowl into the pan, spread them in a single layer and leave them alone for one minute.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Crowded vegetables trap steam and stew. A single layer lets the steam escape, and leaving them still lets the hot metal brown them.",
+      "ask": "Can you hear a steady, lively sizzle?"
+    },
+    {
+      "text": "Stir or toss the vegetables every minute for about six minutes, until the edges are golden.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Stirring often keeps the small pieces from scorching, while the high heat browns their edges. Browning is where the savoury, roasted flavour comes from.",
+      "ask": "Are the edges turning golden brown?"
+    },
+    {
+      "text": "Add a pinch of salt for the last minute and toss to coat.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt added late keeps the vegetables dry while they brown. Salt them early, as in the first pan, and the water it pulls out would steam them instead."
+    },
+    {
+      "text": "Spoon a little from each pan onto a plate, side by side, and taste both.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pale and sweet, or golden and savoury: two different flavours from the same vegetables. The method made the difference.",
+      "ask": "Can you tell the two apart by colour and taste?",
+      "taste": false
+    },
+    {
+      "text": "Scrape each batch into its own bowl: the pale one for soups, sauces and braises, the golden one for sides, eggs and pasta.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pick the method by what the dish needs. A soup base wants mellow sweetness, and a side dish wants colour and bite."
+    }
+  ]
+}

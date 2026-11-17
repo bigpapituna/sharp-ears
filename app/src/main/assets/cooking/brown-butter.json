@@ -1,0 +1,91 @@
+{
+  "id": "brown-butter",
+  "title": "Brown butter",
+  "serves": 0,
+  "minutes": 15,
+  "ingredients": [
+    "100 g unsalted butter",
+    "a pinch of salt",
+    "a few drops of lemon juice",
+    "warm boiled potatoes, cooked pasta or steamed vegetables, to serve"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Cut the butter into even cubes and put them in a pale, light-coloured pan.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Even cubes melt together. A light pan lets you see the colour change, while a dark non-stick one hides it.",
+      "ask": "Can you see the pale base of the pan clearly?"
+    },
+    {
+      "text": "Melt the butter over medium heat, swirling the pan.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter is mostly fat with a little water and milk solids. The solids are what brown and give the nutty flavour.",
+      "ask": "Are all the cubes melted into a clear golden pool?"
+    },
+    {
+      "text": "Keep swirling while it foams and spits, until the noise quietens.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The spitting is water boiling out of the butter. Once the water is gone, the temperature can rise and browning begins.",
+      "ask": "Has the spitting slowed to a quiet fizz?"
+    },
+    {
+      "text": "Watch the bottom of the pan for the milk solids to turn hazelnut brown, and sniff for a smell like toasted nuts.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is the moment to stop. Golden is mild, hazelnut brown is nutty, and dark brown tastes bitter. The colour and the smell go together.",
+      "ask": "Are there brown flecks and a smell of toasted nuts?"
+    },
+    {
+      "text": "Take the pan off the heat and pour the butter straight into a cool bowl, scraping in the brown flecks.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The hot pan keeps cooking the butter after the heat is off. A cool bowl stops it before it burns."
+    },
+    {
+      "text": "Stir in a pinch of salt and a few drops of lemon juice, and taste.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt rounds out the richness and lemon cuts it. Add the lemon off the heat, because hot butter spits when water hits it.",
+      "ask": "Does it taste nutty, rich and rounded?"
+    },
+    {
+      "text": "If it smells acrid and the flecks are nearly black, throw it away and start over with fresh butter.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Over-browned butter tastes bitter and burnt, and no seasoning fixes it. Butter is cheap, so start over.",
+      "ask": "Are the flecks brown, rather than black?"
+    },
+    {
+      "text": "Spoon a tablespoon of the butter over something warm, such as boiled potatoes, pasta or steamed vegetables.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Brown butter is a sauce, a finish and a flavour all at once. A little spooned over plain warm food makes it taste cooked with care."
+    },
+    {
+      "text": "For baking, let the butter cool until warm, then use it in place of melted butter, adding a tablespoon of water for every hundred grams.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Browning cooks water out of the butter, so baked goods can come out drier. A little water puts it back, and the nutty flavour carries into cookies, cakes and blondies."
+    },
+    {
+      "text": "Pour what is left into a jar, let it cool, and keep it covered in the fridge for up to a week.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Browning removes water, so brown butter keeps a little better than plain butter. Keep it cold and covered anyway."
+    }
+  ]
+}

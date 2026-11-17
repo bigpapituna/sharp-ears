@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Choose firm, heavy heads of garlic. A soft or sprouting clove tastes bitter and is harder to peel.",
+    "If there is a green shoot in the middle, pull it out. It is bitter, especially in older garlic."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Sprinkle a pinch of salt on the pile and press it with the flat of the knife for a smooth paste.",
+    "Keep the tip of the knife on the board and rock the heel up and down, with your fingers curled back."
+   ],
+   "ask": [
+    "Is the garlic in small, even pieces, with no big chunks?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Choose ginger with tight, smooth skin. Wrinkled, dry ginger is old and stringy.",
+    "Keep what you do not use in the freezer. Frozen ginger grates easily, straight from the bag."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Grate with firm strokes, holding the ginger by the end that is not peeled, so your knuckles stay clear.",
+    "Scrape the pulp off the back of the grater with a knife. A lot of the flavour clings there."
+   ],
+   "ask": [
+    "Do you have a small, damp pile of fine ginger pulp?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Lay a flat side down on the board before you slice, so the ginger cannot roll.",
+    "Cut the coins thin and stack only a few at a time. Tall stacks slide, and the sticks come out uneven."
+   ]
+  },
+  "5": {
+   "chat": [
+    "A salad spinner dries herbs in seconds, and a towel works too. Pat, do not rub, so the leaves do not bruise.",
+    "Herbs wrapped in damp paper and kept in a bag in the fridge stay fresh for several days."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Chop herbs only when you need them. Cut leaves lose their scent and darken as they sit.",
+    "The soft stems of parsley and coriander are full of flavour. Chop them very finely and add them with the leaves."
+   ],
+   "ask": [
+    "Do the chopped herbs look light and fluffy?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use a small pan, so the oil stays deep enough to heat the garlic evenly.",
+    "Test with one tiny piece of garlic. It should fizz softly, not spit and darken."
+   ]
+  },
+  "8": {
+   "chat": [
+    "If the garlic goes dark brown, throw it out and start over. Bitter garlic spoils the whole dish.",
+    "A splash of water, or any wet ingredient, cools the pan at once and stops the garlic browning further."
+   ],
+   "ask": [
+    "Does the garlic smell sweet, not sharp or burnt?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Ginger gives a clean, peppery heat. Matchsticks need a little longer than grated ginger, which cooks in seconds.",
+    "The oil is now scented with both. Pour it over rice, eggs or vegetables for a quick flavour boost."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Heat dulls the green flavour of soft herbs within a minute. Tough herbs have time to soften and give up their oil.",
+    "Taste once the herbs are in, since they change the flavour. A squeeze of lemon would lift it further."
+   ],
+   "ask": [
+    "Does it smell fresh and bright, with the herbs still green?"
+   ]
+  }
+ }
+}

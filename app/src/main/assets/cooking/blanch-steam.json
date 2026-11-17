@@ -1,0 +1,102 @@
+{
+  "id": "blanch-steam",
+  "title": "Blanching and steaming greens",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "400 g green beans, or broccoli florets",
+    "2 litres water, for blanching",
+    "20 g fine salt, about 1 tablespoon",
+    "a large bowl of ice and cold water",
+    "2 centimetres of water, for steaming",
+    "1 tablespoon butter",
+    "half a lemon",
+    "a pinch of salt, to finish",
+    "a steamer basket, or a sieve that sits in a pot with a lid"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Trim the beans, or cut the broccoli into florets of the same size, and divide the greens into two equal piles.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Even pieces cook at the same speed, and two equal piles let you compare the two methods side by side."
+    },
+    {
+      "text": "Fill a large bowl with ice and cold water and set it beside the stove.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The ice bath stops the cooking at once. Without it, the heat stored inside the greens keeps cooking them, and the colour fades to olive."
+    },
+    {
+      "text": "Bring a large pot of water to a rolling boil and add the salt.",
+      "seconds": 480,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "A big pot barely drops in temperature when the greens go in, so it is back to boiling quickly and the cook stays short. The salt seasons them through.",
+      "ask": "Is the water at a hard, rolling boil?"
+    },
+    {
+      "text": "Lower the greens into the boiling water and cook for two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "A short cook in fast water sets the bright green colour while the greens stay crisp. Longer, and they turn soft and dull.",
+      "ask": "Are the greens a bright, glossy green?"
+    },
+    {
+      "text": "Scoop the greens out with a slotted spoon and plunge them straight into the ice water.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The cold stops the cooking at once and locks in the bright green."
+    },
+    {
+      "text": "Leave the greens in the ice water for about a minute, until cold, then drain them and pat them dry.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wet greens water down any butter or dressing and slip around the plate. Dry greens take on flavour.",
+      "ask": "Are the greens cold all the way through?"
+    },
+    {
+      "text": "Pour two centimetres of water into a wide pot, set a steamer basket inside and bring the water to a boil.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Steaming cooks with hot vapour, not water, so nothing washes out. Keep the water below the basket, or you are boiling, not steaming.",
+      "ask": "Is steam rising from the pot?"
+    },
+    {
+      "text": "Put the remaining greens in the basket, cover the pot and steam for three minutes.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "The lid keeps the steam in, so the greens cook evenly from every side. Lifting it lets the heat out and adds time.",
+      "ask": "Are the greens bright green, with a little give?"
+    },
+    {
+      "text": "Lift out one piece and bite it. It should be bright green and tender, with a little snap.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Biting one is the only test that counts. Cooking times shift with the thickness of your greens and the heat of your stove."
+    },
+    {
+      "text": "Melt the butter in a wide pan and toss the cold blanched greens in it for one minute to warm them through.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Blanching ahead is a head start. The hard work happens early, and a minute in butter brings dinner to the table."
+    },
+    {
+      "text": "Toss in the steamed greens, add a pinch of salt and a squeeze of lemon at the last second, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Acid turns green vegetables dull and olive if it sits on them, so the lemon goes on last. Steamed greens taste more of themselves, so they often want a little more salt."
+    }
+  ]
+}

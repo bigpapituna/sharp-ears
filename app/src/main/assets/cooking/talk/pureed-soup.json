@@ -1,0 +1,103 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Cut the carrots roughly, and keep the pieces about the same size so they soften together.",
+    "The potato thickens the soup naturally as it breaks down, with no flour or cream."
+   ],
+   "ask": [
+    "Are the pieces all about two centimetres wide?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Chop the onion fine, so it melts into the soup. The garlic can be rougher.",
+    "Keep the garlic aside until the onion is cooked, so it does not burn."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Use a pot large enough to hold all the stock, with space for bubbles.",
+    "Heat gently. You want the fat warm, not sizzling hard."
+   ],
+   "ask": [
+    "Is the butter foaming gently, not browning?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Turn down the heat if you hear sharp sizzling. Sweating should be quiet.",
+    "Keep the lid slightly open, so steam can escape and the onion softens without boiling."
+   ],
+   "ask": [
+    "Do the onion pieces look glossy and translucent?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Keep stirring, so the garlic does not catch.",
+    "Everything should look glossy. If the pot is dry, add a small splash of stock."
+   ],
+   "ask": [
+    "Does every piece look glossy and coated?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Hot stock reaches a boil faster than cold, so the vegetables spend less time in a lukewarm pot.",
+    "Keep the rest of the stock hot nearby, to adjust the soup at the end."
+   ],
+   "ask": [
+    "Is the whole surface bubbling?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Keep a gentle bubble. A hard boil reduces the liquid too much and breaks up the vegetables unevenly.",
+    "If the liquid drops below the vegetables, top it up with hot water."
+   ],
+   "ask": [
+    "Does a piece of carrot crumble when pressed?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Take the lid off the pot so the steam escapes and the soup cools faster.",
+    "Use the minutes to find a tea towel and make sure the blender jug is dry and clean."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Hold the lid down firmly with the towel, and keep your face and hands clear of the opening.",
+    "A stick blender works too. Keep the blade under the surface the whole time, and tilt the pot slightly."
+   ],
+   "ask": [
+    "Is the soup completely smooth, with no flecks?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Add stock a splash at a time and stir. It is easy to thin a soup, but much harder to thicken one.",
+    "The soup thickens as it cools, so leave it a little loose in the pot."
+   ],
+   "ask": [
+    "Does it coat the spoon and run off slowly?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "Season in small pinches, and stir between each. Taste with a clean spoon once it has had a minute.",
+    "If it tastes flat, add salt first. If it tastes heavy, add a little acid."
+   ],
+   "ask": [
+    "Does the soup taste well rounded, not flat?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Store it in shallow containers so it cools fast, and leave the lid off until it is cold.",
+    "This method works for any vegetable: pumpkin, cauliflower, broccoli, peas, leeks or tomatoes. Change the vegetables and keep the steps."
+   ]
+  }
+ }
+}

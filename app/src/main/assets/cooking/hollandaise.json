@@ -1,0 +1,104 @@
+{
+  "id": "hollandaise",
+  "title": "Hollandaise",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "3 egg yolks, from very fresh eggs, pasteurised if you can",
+    "150 g unsalted butter",
+    "1 tablespoon lemon juice, plus a little more",
+    "1 tablespoon cold water",
+    "a pinch of salt",
+    "a tiny pinch of cayenne pepper",
+    "a little warm water, for rescue",
+    "an instant-read thermometer"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Use very fresh eggs, ideally pasteurised, because the yolks are only lightly cooked. Skip this sauce for anyone pregnant, very young, elderly or unwell.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Hollandaise is a lightly cooked egg sauce, so any bacteria on the egg may survive. Pasteurised eggs remove most of that risk."
+    },
+    {
+      "text": "Melt the butter in a small pot over low heat, then keep it warm.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Warm, liquid butter blends in smoothly. Cold butter cools the yolks and stops them thickening.",
+      "ask": "Is the butter completely melted and warm, not smoking?"
+    },
+    {
+      "text": "Pour two centimetres of water into a pot, bring it to a bare simmer, then turn the heat low.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Steam heats the bowl gently. Direct heat would scramble yolks in seconds, but a water bath gives you time to react.",
+      "ask": "Are only a few small bubbles rising?"
+    },
+    {
+      "text": "Put the yolks, lemon juice, water and salt in a heatproof bowl and whisk for thirty seconds.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The water and lemon juice thin the yolks, which gives them room to thicken without curdling. The salt dissolves into them now.",
+      "ask": "Is the mixture smooth and a little paler?"
+    },
+    {
+      "text": "Set the bowl over the pot, with the bottom clear of the water, and whisk constantly for about three minutes, until the yolks are thick and pale and a thermometer reads 71 degrees Celsius, or 160 Fahrenheit.",
+      "seconds": 200,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius the yolks thicken, and the egg is cooked enough to be much safer.",
+      "ask": "Do the yolks leave a ribbon trail when the whisk lifts?"
+    },
+    {
+      "text": "Lift the bowl off the pot and stand it on a damp cloth.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Off the heat, the sauce stops cooking. The cloth holds the bowl still, which frees both hands for whisking."
+    },
+    {
+      "text": "Whisk in the warm butter a few drops at a time, until about a quarter of it is in.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Like mayonnaise, this is an emulsion. A few drops at a time let the yolks break the fat into tiny droplets that stay suspended.",
+      "ask": "Is the sauce getting thicker and glossier?"
+    },
+    {
+      "text": "Pour in the rest of the butter in a thin, steady stream, whisking all the time, and leave the milky liquid at the bottom of the jug.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Now the emulsion is strong enough to take the butter faster. The milky liquid at the bottom is water and milk solids, which would thin the sauce.",
+      "ask": "Is the sauce thick, pale and glossy?"
+    },
+    {
+      "text": "Season with a pinch of cayenne and a few drops more lemon juice, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lemon cuts through the butter and sharpens the sauce. Cayenne adds warmth without changing the colour.",
+      "ask": "Does it taste rich, with a clean sharp edge?"
+    },
+    {
+      "text": "If the sauce is too thick, whisk in a teaspoon of warm water. If it starts to split, whisk in a teaspoon of cold water, or whisk the split sauce a little at a time into a fresh yolk in a clean bowl.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Water thins a thick sauce and cools an overheated one. A fresh yolk gives a split sauce a new base to join.",
+      "ask": "Is the sauce smooth and glossy, with no oily patches?"
+    },
+    {
+      "text": "Serve within one hour, keeping the bowl somewhere warm, and throw away what is left.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A warm egg and butter sauce is a good place for bacteria to multiply, so it is not worth keeping or reheating."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Place the bowl on the scale and set it to zero. Then pour the flour in until it reads three hundred.",
+        "Bakers think in ratios: for every hundred parts of flour, about sixty-five of water, two of salt and one of yeast."
+      ]
+    },
+    "1": {
+      "chat": [
+        "Salt does two jobs. It flavours the bread, and it tightens the dough so it holds its shape.",
+        "Instant yeast can go straight into the flour. Active dry yeast needs a few minutes in warm water first."
+      ]
+    },
+    "2": {
+      "chat": [
+        "If you have a thermometer, aim for about thirty-five degrees Celsius. Test it on your wrist if you do not.",
+        "Mix until it forms a rough, sticky mass. It will not look smooth, and that is fine."
+      ],
+      "ask": [
+        "Does the dough look like one shaggy mass?"
+      ]
+    },
+    "3": {
+      "chat": [
+        "Use only a light dusting of flour. Too much flour makes the dough dry and tight.",
+        "If the dough sticks to your hands, wet them slightly instead of adding more flour. It will feel stickier before it turns smooth."
+      ],
+      "ask": [
+        "Is the dough still sticking badly to your fingers?"
+      ]
+    },
+    "4": {
+      "chat": [
+        "Wet your fingertips slightly first. A dry, floury surface tears the film and gives a false result.",
+        "Do not worry if it is not perfect. For a flatbread, a good stretch is all you need."
+      ],
+      "ask": [
+        "Can you almost see light through the stretched dough?"
+      ]
+    },
+    "5": {
+      "chat": [
+        "Choose a bowl big enough for the dough to double. A large glass bowl lets you see the rise.",
+        "A plate or a plastic bag over the bowl works as well as a cloth."
+      ]
+    },
+    "6": {
+      "chat": [
+        "A turned-off oven with the light on is a good warm place. A sunny windowsill works in summer.",
+        "Poke the dough with a floured finger. If the dent springs back slowly, it is ready."
+      ],
+      "ask": [
+        "Does the dough fill the bowl, with a puffy, soft look?"
+      ]
+    },
+    "7": {
+      "chat": [
+        "Weigh the pieces if you have the scale. Each one should be about one hundred and twenty-five grams.",
+        "Use a knife or a scraper to cut, rather than tearing. Tearing the dough damages the gluten."
+      ]
+    },
+    "8": {
+      "chat": [
+        "Cup your hand over the dough and move it in small circles on the counter. It tightens into a ball.",
+        "Cover the balls with a damp cloth. An uncovered ball dries out and cracks when you roll it."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Dust the counter and the rolling pin lightly with flour. A little is enough, and too much dries the surface.",
+        "If the dough keeps shrinking back, cover it and let it rest for a few minutes more."
+      ]
+    },
+    "10": {
+      "chat": [
+        "Do not add oil to the pan. Dry heat gives flatbread its brown, blistered spots.",
+        "If the bread browns too quickly, turn the heat down a little, so the middle cooks through."
+      ],
+      "ask": [
+        "Are bubbles rising in the dough as it heats?"
+      ]
+    },
+    "11": {
+      "chat": [
+        "Keep the pan at the same heat for each one. If it smokes, lower the heat for a moment.",
+        "These keep for a day in a bag. Warm them in a dry pan for a few seconds before serving."
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use unsalted butter, so you control the salt. Salted butter works but foams a little more.",
+    "A small, wide pan gives the butter a thin layer, which browns evenly and gives you time to react."
+   ],
+   "ask": [
+    "Is the inside of the pan pale enough to show colour?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Medium heat is enough. Higher heat browns the solids before the water has cooked out, and burns them quickly.",
+    "Swirl rather than stir. Swirling keeps the solids moving and the butter evenly heated."
+   ],
+   "ask": [
+    "Are all the cubes melted into one pool?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Foam can hide the colour. Tilt the pan, or push a little foam aside with a spoon, to look underneath.",
+    "Stand close. It can go from foaming to browning in under a minute."
+   ],
+   "ask": [
+    "Is the foam thinner and the sizzling quieter?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Look at the flecks on the floor of the pan, not the butter on top. The flecks tell you the truth.",
+    "Smell is a better guide than the clock. When it smells like toast and caramel, you are there."
+   ],
+   "ask": [
+    "Is the smell nutty and warm, with no bitterness?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Use a heatproof bowl and pour carefully. Hot butter spits and can burn your skin.",
+    "Scrape in every fleck. The brown specks hold most of the flavour."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Add the lemon a few drops at a time. Even off the heat, it can make the butter spit.",
+    "If you used salted butter, skip the salt and taste first."
+   ],
+   "ask": [
+    "Does it taste warm and nutty, with no burnt edge?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Dark brown is the edge. Light hazelnut is safer, especially the first time.",
+    "Lift the pan off the heat a little sooner on the second try. The butter keeps darkening for a few seconds."
+   ],
+   "ask": [
+    "Is the butter a deep tan, not black?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Pour it on at the last moment, so it sizzles on the food and perfumes the room.",
+    "It works with fish, chicken, squash, sprouts and gnocchi. Anything that likes butter likes it browned."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Cool it first, so it does not cook eggs or melt other fats in a batter.",
+    "Brown butter sets in the fridge into a soft, spreadable paste, which is good in icing and pastry."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Use it straight from the fridge when you cook. It melts back into nutty liquid in seconds.",
+    "Label the jar with the date. Old butter smells stale, and you should not use it."
+   ]
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "cheese-sauce",
+  "title": "A cheese sauce",
+  "serves": 0,
+  "minutes": 35,
+  "ingredients": [
+    "200 g dried macaroni or other short pasta",
+    "30 g butter",
+    "30 g plain flour",
+    "300 ml whole milk",
+    "100 g mature cheddar, grated from a block",
+    "1 teaspoon Dijon mustard",
+    "a pinch of cayenne pepper or black pepper",
+    "salt, for the pasta water and the sauce"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Grate the cheddar from the block and leave it on the counter while you cook.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cheese from a block melts smooth. Bagged cheese carries a starch coating that can leave the sauce gritty, and cold cheese melts slowly.",
+      "ask": "Is the cheese grated fine?"
+    },
+    {
+      "text": "Put a large pot of water on to boil for the macaroni, with a lid on.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The water heats while you make the sauce. A lid brings it to the boil much faster."
+    },
+    {
+      "text": "Melt the butter in a medium pot over medium-low heat, whisk in the flour, and cook for one minute until it bubbles gently.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is the same roux as in the white sauce lesson. The flour thickens the milk, and the cheese then rides on that body.",
+      "ask": "Is the roux bubbling gently and still pale?"
+    },
+    {
+      "text": "Whisk in the milk in three parts, smooth each time, then simmer for five minutes, stirring, until it coats the back of a spoon.",
+      "seconds": 420,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Milk goes in a little at a time so the flour swells evenly, as in the white sauce lesson. Simmering cooks out the raw flour taste.",
+      "ask": "Does the sauce coat the back of the spoon?"
+    },
+    {
+      "text": "Take the pot off the heat and let it stand for one minute.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Cheese turns grainy when it is too hot. Its proteins tighten and squeeze out the fat, so the sauce splits into grit and grease. A minute off the heat prevents that.",
+      "ask": "Has the bubbling stopped?"
+    },
+    {
+      "text": "Stir in the cheese a handful at a time, waiting for each handful to melt before adding more.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Small additions keep the temperature steady and let each handful melt into the sauce instead of clumping.",
+      "ask": "Is the last handful melted and the sauce smooth?"
+    },
+    {
+      "text": "Stir in the mustard, a pinch of salt and a pinch of cayenne or pepper, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mustard adds sharpness that cuts the richness, and it keeps the sauce smooth. Cayenne lifts the cheese without making it spicy.",
+      "ask": "Does the cheese taste sharp and savoury, with no flat edge?"
+    },
+    {
+      "text": "If the sauce looks grainy, take it off the heat, add a splash of cold milk and whisk hard until it comes together.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A grainy sauce has been split by heat. Cold liquid and a vigorous whisk cool it quickly and often bring the fat and proteins back together."
+    },
+    {
+      "text": "Salt the boiling water well and cook the macaroni for one minute less than the packet says, with a lid on the sauce.",
+      "seconds": 540,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Pasta absorbs salt as it cooks, which seasons it from the inside. Stopping a minute early means it cooks its last minute in the sauce.",
+      "ask": "Is the water at a rolling boil with the pasta moving?"
+    },
+    {
+      "text": "Drain the pasta, keeping a mugful of the cooking water.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Starchy pasta water is a free loosener and thickener. It keeps the sauce silky and makes it cling to the pasta."
+    },
+    {
+      "text": "Tip the pasta into the sauce over the lowest heat and stir for a minute until every piece is coated, adding a splash of the cooking water if it is thick.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The pasta cooks its last minute in the sauce, soaking up flavour. Pasta water loosens the sauce without thinning the taste.",
+      "ask": "Is every piece of pasta glossy and coated?"
+    },
+    {
+      "text": "Serve straight away. Cool leftovers within two hours, keep them in the fridge for two days, and reheat gently with a splash of milk.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cheese sauce thickens in the fridge and can split if it is reheated hard. Low heat and a splash of milk keep it smooth."
+    }
+  ]
+}

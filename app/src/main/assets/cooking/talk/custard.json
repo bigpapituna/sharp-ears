@@ -1,0 +1,82 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Make sure the clean bowl is dry. A little water in the custard will not hurt it, but it will thin it.",
+        "Set the sieve so it sits firmly. You will be pouring from a hot pot, and you want steady hands."
+      ]
+    },
+    "1": {
+      "chat": [
+        "Stay near the pot. Milk can rise and boil over in a moment, and a skin forms on the top.",
+        "Heat the milk gently. If it boils hard, it can scorch on the bottom and taste burnt."
+      ],
+      "ask": [
+        "Do tiny bubbles circle the edge of the pot?"
+      ]
+    },
+    "2": {
+      "chat": [
+        "Whisk as soon as the sugar meets the yolk. Left sitting, sugar makes the yolk form hard little lumps.",
+        "Rest the bowl on a damp cloth so it stays still, which leaves both hands free."
+      ],
+      "ask": [
+        "Does it fall from the whisk in a slow, ribbon-like trail?"
+      ]
+    },
+    "3": {
+      "chat": [
+        "Ask someone to pour while you whisk, if you can. If not, rest the bowl on a damp cloth and manage both.",
+        "Never pour the hot milk in all at once. The yolks would cook on contact, and the custard would be lumpy from the start."
+      ]
+    },
+    "4": {
+      "chat": [
+        "Use a rubber spatula to scrape the bowl clean. Every drop of yolk makes the custard richer.",
+        "Rinse the pot first if milk has stuck to the bottom. Stuck milk can scorch and spoil the flavour."
+      ]
+    },
+    "5": {
+      "chat": [
+        "Draw a figure of eight with the spoon, so you reach the bottom, the sides and the corners.",
+        "If steam rises and the custard feels hot on the spoon, lift the pot off the heat for a few seconds."
+      ],
+      "ask": [
+        "Is the custard still smooth, with steam rising and no bubbles?"
+      ]
+    },
+    "6": {
+      "chat": [
+        "A line that runs back together means it needs another minute or two. Test it once more after thirty seconds.",
+        "A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius."
+      ],
+      "ask": [
+        "Does the custard cling to the spoon like thin cream?"
+      ]
+    },
+    "7": {
+      "chat": [
+        "Pour in one smooth movement, and scrape the pot with a spatula. Hot custard left behind will keep cooking.",
+        "Tap the sieve on the bowl and press with a spoon to move the custard through."
+      ]
+    },
+    "8": {
+      "chat": [
+        "Stir slowly as it cools. Custard left alone sets into a thick layer at the edges.",
+        "Use a stick blender if you have one. A few pulses make a lumpy custard silky once more."
+      ]
+    },
+    "9": {
+      "chat": [
+        "Taste with a clean spoon. Vanilla paste or a scraped pod gives a stronger flavour than extract.",
+        "Sweet and creamy, with a gentle egg richness, is the goal. It should not taste eggy."
+      ]
+    },
+    "10": {
+      "chat": [
+        "Label the container with the date. Throw the custard out after two days, even if it still looks fine.",
+        "Pour it over fruit or cake, or serve it cold with a spoon. It is a sauce that can also be a dessert."
+      ]
+    }
+  }
+}

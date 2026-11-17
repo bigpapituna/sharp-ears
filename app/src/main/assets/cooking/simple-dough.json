@@ -1,0 +1,106 @@
+{
+  "id": "simple-dough",
+  "title": "A simple dough",
+  "serves": 0,
+  "minutes": 110,
+  "ingredients": [
+    "300 g bread flour or plain flour",
+    "200 g lukewarm water",
+    "3 g instant yeast (about 1 teaspoon)",
+    "6 g salt (about 1 teaspoon)",
+    "1 tablespoon olive oil, for the bowl",
+    "a kitchen scale"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Weigh three hundred grams of flour into a large bowl.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Weigh the flour, rather than scooping it. A cup of flour can vary by a fifth, and bakers use weight for that reason."
+    },
+    {
+      "text": "Add six grams of salt to one side of the bowl and three grams of yeast to the other.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt in direct contact with yeast can slow it, so they start on opposite sides until the flour spreads them out."
+    },
+    {
+      "text": "Pour in two hundred grams of lukewarm water and stir with a spoon until no dry flour is left and the dough looks shaggy.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lukewarm should feel barely warm on your wrist. Hot water kills the yeast, and cold water makes it sluggish.",
+      "ask": "Is there any dry flour left in the bowl?"
+    },
+    {
+      "text": "Tip the dough onto a lightly floured counter and knead it for eight minutes, pushing it away with the heel of your hand, folding it back, and turning it a quarter turn.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Kneading lines up the gluten, the stretchy protein in flour, into a network that traps gas. This is what makes bread chewy and lets it rise.",
+      "ask": "Does the dough feel smooth and springy, rather than ragged?"
+    },
+    {
+      "text": "Pinch off a piece the size of a golf ball and stretch it thin between your fingers. If it stretches until you can almost see light through it before it tears, it is ready.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is the windowpane test. A thin, strong film means the gluten has formed. If it tears quickly, knead for two more minutes and test it once more.",
+      "ask": "Does it stretch thin without tearing?"
+    },
+    {
+      "text": "Put the dough in a bowl rubbed with olive oil, turn it once to coat it, and cover the bowl with a damp cloth.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Oil stops the dough sticking to the bowl. The cover keeps a dry skin from forming, since a skin would stop the dough from rising evenly."
+    },
+    {
+      "text": "Leave the dough in a warm place for one hour, until it has doubled in size.",
+      "seconds": 3600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The yeast eats the sugars in the flour and gives off gas, and the gluten traps it. That is the rise. Warmer is faster, and cooler gives a slower, tastier dough.",
+      "ask": "Has the dough doubled in size?"
+    },
+    {
+      "text": "Press the dough down gently and cut it into four equal pieces.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pressing pushes out the large bubbles and spreads the yeast through the dough. Equal pieces cook at the same speed."
+    },
+    {
+      "text": "Roll each piece into a ball, cover them, and let them rest for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Resting lets the gluten relax. Without it, the dough springs back as you roll, and the flatbread will not hold its shape."
+    },
+    {
+      "text": "Heat a dry heavy pan over medium-high heat, and roll one ball into a round about three millimetres thick while it heats.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin dough cooks fast and puffs in the heat. Roll from the middle outwards, turning the dough a quarter turn between strokes."
+    },
+    {
+      "text": "Lay the flatbread in the hot pan and cook for two minutes, until it puffs and has brown spots underneath, then turn it and cook for one more minute.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "A hot, dry pan bakes the dough fast. The moisture inside turns to steam, which puffs the bread and gives it soft layers.",
+      "ask": "Is the flatbread puffing, with brown spots underneath?"
+    },
+    {
+      "text": "Roll and cook the other three the same way, stacking the flatbreads in a clean cloth as they come out of the pan.",
+      "seconds": 780,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "The cloth traps steam, which keeps the flatbreads soft and bendy. Brush them with a little oil or butter if you like."
+    }
+  ]
+}

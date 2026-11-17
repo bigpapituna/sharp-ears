@@ -1,0 +1,88 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "The oven wraps the pot in even heat from every side, so nothing catches on the bottom as it can on a hob.",
+    "Put a rack in the lower middle, so the pot sits in the centre of the oven with room above it."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Trim off thick, hard fat but leave the thin streaks and gristle. They melt into the sauce.",
+    "Salting before browning seasons the meat all the way through, and the long cook carries it deep."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Let each piece lift away from the pot on its own. If it sticks, it needs another minute to brown.",
+    "A shimmering surface means the oil is ready. If it smokes, lift the pot off the heat for a moment."
+   ],
+   "ask": [
+    "Is the crust a rich brown, and not black?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Tip the fat into a heatproof cup and let it cool before it goes in the bin. Never pour it down the sink.",
+    "Do not scrub the pot. The brown film on the bottom is the base of the sauce."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Stir often and scrape the bottom with a wooden spoon. The vegetables lift the brown film without burning.",
+    "Keep the heat at medium. Browned vegetables are sweet, and burnt ones are bitter."
+   ],
+   "ask": [
+    "Are the onions soft and starting to turn golden?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "The wine boils and loosens everything stuck on. Scrape firmly while it bubbles, and the pot almost cleans itself.",
+    "No wine? Use stock and a splash of vinegar or lemon juice for a little sharpness."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Check the depth of the liquid. Add a little more stock if the meat is barely wet.",
+    "Hot stock gets the pot going faster. Cold stock slows it for a few minutes."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use thick oven gloves for the pot and the lid. The handles get as hot as the pot.",
+    "Lift the lid away from your face, once, around the one hour mark, to check the liquid is only trembling."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Use two forks and pull a piece apart. If it shreds without effort, it is ready.",
+    "A braise forgives extra time. Fifteen minutes too long is far better than fifteen minutes too short."
+   ],
+   "ask": [
+    "Does a fork slide in with no resistance?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Tip the pot a little so the fat gathers in one corner, then spoon it off.",
+    "Drag a piece of paper towel lightly across the surface to soak up the last drops."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Bubbles get bigger and slower as the sauce thickens. Watch it near the end, because it can catch.",
+    "Stir now and then and scrape the sides. Sauce dries on the edge of the pot first."
+   ],
+   "ask": [
+    "Do the bubbles look larger and slower than before?"
+   ]
+  },
+  "11": {
+   "chat": [
+    "Serve the beef with mash, polenta, rice or bread. Anything that catches the sauce makes a good plate.",
+    "Chill leftovers within two hours. A braise tastes even better the day after, reheated gently until it bubbles."
+   ]
+  }
+ }
+}

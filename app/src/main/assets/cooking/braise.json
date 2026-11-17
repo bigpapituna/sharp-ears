@@ -1,0 +1,111 @@
+{
+  "id": "braise",
+  "title": "A braise",
+  "serves": 0,
+  "minutes": 170,
+  "ingredients": [
+    "600 g beef chuck or shoulder",
+    "1 teaspoon salt, plus a pinch for the vegetables",
+    "2 tablespoons neutral oil",
+    "1 onion, finely chopped",
+    "1 carrot, finely chopped",
+    "1 celery stalk, finely chopped",
+    "3 cloves garlic, crushed",
+    "1 tablespoon tomato paste",
+    "120 ml red wine, or more stock",
+    "about 400 ml stock",
+    "2 sprigs thyme and 1 bay leaf",
+    "a heavy ovenproof pot with a tight lid"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Heat the oven to 160 degrees Celsius, or 325 Fahrenheit.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A braise cooks best at a low, steady heat: hot enough to melt tough meat, gentle enough that the liquid only trembles."
+    },
+    {
+      "text": "Cut the beef into pieces about four centimetres wide, pat them very dry and sprinkle them with salt.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Big pieces stay juicy through the long cook. Dry surfaces brown, and wet ones steam grey."
+    },
+    {
+      "text": "Heat the oil in a heavy pot over medium-high heat until it shimmers, then brown the beef in two batches until every side is deep brown.",
+      "seconds": 750,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "A heavy pot holds steady heat. Browning builds the flavour of the whole dish, and batches keep the pot hot, since crowded meat steams and turns grey.",
+      "ask": "Are the pieces a deep brown on all sides?"
+    },
+    {
+      "text": "Lift the beef onto a plate and pour off all but a spoonful of fat.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The brown crust stuck to the pot is flavour, so leave it there. Too much fat would make the sauce greasy."
+    },
+    {
+      "text": "Add the onion, carrot and celery with a pinch of salt and cook for five minutes, stirring, until soft and lightly golden.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "As the vegetables soften they release moisture that loosens the brown bits from the pot. They also sweeten the sauce.",
+      "ask": "Have the vegetables softened and picked up a little colour?"
+    },
+    {
+      "text": "Stir in the garlic and tomato paste for one minute, then pour in the wine and scrape up the brown bits.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Frying tomato paste briefly turns it from raw and sour to deep and sweet. The wine dissolves the browned bits that stuck to the pot."
+    },
+    {
+      "text": "Return the beef to the pot with its juices, add the thyme and bay leaf, and pour in stock until it comes halfway up the meat.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Halfway up the meat is the heart of a braise. The liquid simmers the bottom while the trapped steam cooks the top. Covering it completely would make a stew."
+    },
+    {
+      "text": "Bring the stock to a simmer, cover the pot and slide it into the oven for two hours.",
+      "seconds": 7200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Low heat and a tight lid let the tough connective tissue melt into gelatin. That makes the meat tender and the sauce rich. Higher heat only toughens it."
+    },
+    {
+      "text": "Test a piece of beef with a fork. It should pull apart with no resistance.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tender means the connective tissue has melted. If the meat springs back, it is not ready: tough cuts need time, not heat. Cover it and cook for another thirty minutes.",
+      "ask": "Does the meat fall apart when pressed with a fork?"
+    },
+    {
+      "text": "Lift the beef onto a plate and spoon the fat off the surface of the liquid.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Skimming the fat leaves a clean, glossy sauce. Fat floats, so a flat spoon lifts it easily."
+    },
+    {
+      "text": "Boil the liquid over medium-high heat for about ten minutes, until it has reduced by a third and coats a spoon.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Reducing evaporates the water and leaves the flavour behind, so the sauce goes from thin and brothy to glossy and rich.",
+      "ask": "Does the sauce coat the back of a spoon?"
+    },
+    {
+      "text": "Return the beef to the sauce, warm it for two minutes, then taste and add salt if it needs it.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Season last. The sauce gets saltier as it reduces, so the right amount is easy to overshoot early."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "steps": {
+    "0": {
+      "chat": [
+        "Work in a good light and a small handful at a time. A stone is easy to spot among pale beans.",
+        "Rinse until the water runs clear. This washes off dust from the bag."
+      ]
+    },
+    "1": {
+      "chat": [
+        "The beans will take up water as they sit, so start with plenty. Too little leaves the top ones dry and hard.",
+        "Use a heavy, wide pot if you have one. It holds steady heat and cooks the beans evenly."
+      ],
+      "ask": [
+        "Are bubbles rolling across the surface of the water?"
+      ]
+    },
+    "2": {
+      "chat": [
+        "You can soak in cold water overnight instead, about eight hours, then drain and rinse them and carry on from here.",
+        "Skipping the soak works too, but the beans take much longer to cook and are more likely to split."
+      ]
+    },
+    "3": {
+      "chat": [
+        "Rinse well under cold running water. This washes away loose skins and the starchy froth.",
+        "Fresh water is clearer and cleaner. It makes the pot of beans taste better in the end."
+      ],
+      "ask": [
+        "Are big bubbles breaking all over the surface?"
+      ]
+    },
+    "4": {
+      "chat": [
+        "Keep the boil rolling the whole ten minutes. A gentle simmer is not enough to make the beans safe.",
+        "Tinned beans are already cooked safely. This rule is for dried beans you cook yourself."
+      ],
+      "ask": [
+        "Are the beans tumbling in big bubbles?"
+      ]
+    },
+    "5": {
+      "chat": [
+        "Turn the heat down in steps and give the pot a minute to settle. Beans love a slow pace.",
+        "Skim off any grey foam that rises with a spoon. It is harmless, but it clouds the pot."
+      ],
+      "ask": [
+        "Is the pot barely trembling, with a few lazy bubbles?"
+      ]
+    },
+    "6": {
+      "chat": [
+        "Keep the lid slightly open, so the pot cannot boil over. Stir once or twice only, as stirring breaks the beans.",
+        "Use hot water for topping up, not cold. Cold water stops the cooking and slows the beans."
+      ],
+      "ask": [
+        "Are the beans still covered by water?"
+      ]
+    },
+    "7": {
+      "chat": [
+        "Old advice said never to salt early. Cooks have found that early salt gives a creamier bean with better flavour.",
+        "Keep any acid for the end. Tomatoes, wine and vinegar slow the softening, and the beans stay firm."
+      ]
+    },
+    "8": {
+      "chat": [
+        "Brown and green lentils hold their shape. Red lentils fall apart in minutes, which suits soups but not this.",
+        "Use a pot with plenty of room. Lentils foam up as they heat, and the pot can boil over."
+      ],
+      "ask": [
+        "Are small bubbles rising around the lentils, with no hard boil?"
+      ]
+    },
+    "9": {
+      "chat": [
+        "Take a quick look at both pots every few minutes. Lentils can drink up the water, and need topping up.",
+        "Set a spoon on each pot to remind you which has the beans. They look alike when they are pale."
+      ]
+    },
+    "10": {
+      "chat": [
+        "Press a bean between your fingers instead if it is too hot. It should squash easily, with no hard core.",
+        "If the beans are not ready, simmer them for ten minutes more and test them once more."
+      ],
+      "ask": [
+        "Does the bean mash easily between your fingers?"
+      ]
+    },
+    "11": {
+      "chat": [
+        "Keep a cup of the bean cooking liquid. Stir it into soups and sauces, where it adds body.",
+        "Freeze beans in their liquid in portions. They thaw quickly and are ready for any meal."
+      ]
+    }
+  }
+}

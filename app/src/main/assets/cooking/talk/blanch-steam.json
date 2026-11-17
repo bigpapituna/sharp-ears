@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Snap the stem ends off the beans, or trim them with a knife. The thin tails are fine to leave.",
+    "Split big florets through the stem, so the thick and thin parts cook through together."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Make the bath before the pot boils. Once the greens are cooked, you only have seconds.",
+    "Use plenty of ice. It must stay icy while the hot greens go in, or it will not chill them fast enough."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Cover the pot to bring it to the boil faster, then take the lid off once it bubbles hard.",
+    "The water should taste pleasantly salty, like a well-seasoned soup, as in the pasta lesson. The greens take in only what the water holds."
+   ],
+   "ask": [
+    "Are large bubbles breaking across the whole surface?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Thick beans may need a minute more. Bite one to find out: it should be tender, with a little snap.",
+    "Cook one pile at a time. Too many greens at once cool the water and slow the boil."
+   ],
+   "ask": [
+    "Has the colour turned a vivid green?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Move fast. Every second the greens sit in the air, they keep on cooking.",
+    "A slotted spoon lets the boiling water drain away, so the ice bath stays cold."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Blanched greens keep in the fridge for a day. Dry them well and they will not go soggy.",
+    "Cold, crisp greens are ready for salads. Warm them in a hot pan with butter for a hot side dish."
+   ],
+   "ask": [
+    "When you touch the greens, do they feel cold?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "No steamer? Rest a metal sieve or a heatproof plate on balls of foil above the water.",
+    "A shallow pool is enough. Deep water takes longer to boil and may touch the greens."
+   ],
+   "ask": [
+    "Is steam streaming out around the edges of the lid?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Lift the lid away from your face. Steam burns fast, and the first rush is the hottest.",
+    "Do not let the pot boil dry. If it goes quiet, add a splash of hot water down the side."
+   ],
+   "ask": [
+    "Has the colour turned a vivid green?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "If it is still hard in the middle, cover the pot and steam for one more minute.",
+    "If the colour looks dull, they cooked too long. On a later batch, lift them out a little sooner."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Use medium heat. The butter should foam gently, not brown, since the greens carry the colour.",
+    "Keep them moving. A minute is only enough to warm them, not to cook them further."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Compare a blanched piece with a steamed piece. Blanching seasons them through, and steaming keeps more of the plain, sweet flavour.",
+    "Serve straight away. Even when cooked right, hot greens slowly lose their colour as they sit in a covered dish."
+   ]
+  }
+ }
+}

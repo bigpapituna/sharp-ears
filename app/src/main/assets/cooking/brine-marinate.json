@@ -1,0 +1,111 @@
+{
+  "id": "brine-marinate",
+  "title": "Brines, marinades and salting ahead",
+  "serves": 0,
+  "minutes": 85,
+  "ingredients": [
+    "4 boneless, skinless chicken breasts, about 800 g",
+    "4 g fine salt for dry salting, about three quarters of a level teaspoon",
+    "50 g fine salt and 1 litre cold water, for the brine",
+    "3 tablespoons olive oil",
+    "2 tablespoons lemon juice",
+    "2 cloves garlic, crushed",
+    "1 teaspoon dried oregano",
+    "black pepper",
+    "1 tablespoon oil, for the pan",
+    "a kitchen scale and an instant-read thermometer"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Weigh the chicken breasts and put two of them, about four hundred grams, on one plate and two on another.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt works by weight, not by the piece, and so does a brine. A scale makes the result consistent instead of a guess."
+    },
+    {
+      "text": "Pat the first two breasts dry, sprinkle four grams of fine salt evenly over them, and set them uncovered on a plate on the bottom shelf of the fridge.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt first draws water out of the meat, then dissolves into it, and the meat reabsorbs that salty liquid. That seasons it right through and lets it hold more moisture as it cooks.",
+      "ask": "Is the salt spread evenly, with no clumps?"
+    },
+    {
+      "text": "Whisk the oil, lemon juice, garlic, oregano and pepper in a bowl, with no salt.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A marinade flavours the surface only. The oil carries fat-soluble flavours, and the lemon adds acid. Leaving the salt out avoids doubling up on the salted chicken.",
+      "ask": "Does the marinade look cloudy and well mixed?"
+    },
+    {
+      "text": "Turn one of the salted breasts in the marinade in a small covered glass or ceramic dish, and put both salted breasts back in the fridge.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The salt keeps working while the marinade sits. The cold fridge keeps the chicken safe the whole time."
+    },
+    {
+      "text": "Stir fifty grams of fine salt into one litre of cold water until it dissolves, in a bowl big enough for two breasts.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fifty grams in a litre is a five per cent brine, a ratio easy to remember by weight. The salt must dissolve before the meat goes in.",
+      "ask": "Has all the salt dissolved, with none at the bottom?"
+    },
+    {
+      "text": "Lower the other two breasts into the brine so they are fully covered, cover the bowl, and put it in the fridge.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "In a brine the meat absorbs both salt and water, so it stays juicier when it cooks."
+    },
+    {
+      "text": "Wash your hands and everything the raw chicken touched in hot soapy water, then wait forty-five minutes.",
+      "seconds": 2700,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Raw chicken can carry bacteria such as salmonella and campylobacter, and they spread by touch. Hot soapy water removes them."
+    },
+    {
+      "text": "Lift the brined chicken out, pat it very dry with paper towels, and do not add any more salt.",
+      "seconds": 75,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The meat is already salted through. A dry surface lets it brown instead of steaming, and more salt would make it too salty.",
+      "ask": "Is the surface dry to the touch?"
+    },
+    {
+      "text": "Lift the marinated chicken out, wipe off the garlic pieces, and throw the used marinade away.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Garlic burns quickly in a hot pan and turns bitter. A marinade that touched raw chicken must never be served as a sauce."
+    },
+    {
+      "text": "Cook all four breasts in a little oil in a large heavy pan over medium heat for six to seven minutes on each side, until the thickest part reaches 74 degrees Celsius, or 165 Fahrenheit.",
+      "seconds": 780,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A thermometer is the only sure way to know chicken is safe. Both the brined and the salted chicken must reach the same temperature.",
+      "ask": "Is the outside golden brown?"
+    },
+    {
+      "text": "Rest the chicken for five minutes on a clean plate.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Resting lets the juices settle, so they stay in the meat instead of running out onto the board."
+    },
+    {
+      "text": "Cut into the plain salted breast, the marinated one and one brined breast, and compare how juicy and how well seasoned they are inside.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salting ahead seasons deep and browns well, and a brine gives the juiciest meat. The marinade flavours only the surface. Now you can choose for yourself.",
+      "ask": "Do the three breasts look different on the inside?"
+    }
+  ]
+}

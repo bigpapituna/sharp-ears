@@ -1,0 +1,100 @@
+{
+  "id": "custard",
+  "title": "A custard",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "3 egg yolks",
+    "40 g sugar",
+    "250 ml whole milk",
+    "1 teaspoon vanilla extract",
+    "ice and a large bowl",
+    "a fine sieve",
+    "baking paper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Set a clean bowl in a larger bowl of ice water, with a fine sieve across the top of the clean bowl.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Having the ice and the sieve ready lets you stop the cooking in one move. Custard goes from perfect to scrambled in seconds."
+    },
+    {
+      "text": "Warm the milk in a small pot over medium heat until it steams and tiny bubbles form at the edge, then take it off the heat.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Hot milk warms the yolks quickly, so the custard needs only a short time on the heat afterwards. A shorter cook means less risk of scrambling.",
+      "ask": "Is the milk steaming, with tiny bubbles at the edge?"
+    },
+    {
+      "text": "Whisk the yolks and sugar in a bowl for one minute, until pale and thick.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Whisking dissolves the sugar into the yolk, and the sugar helps protect the yolks from setting too fast. The mixture turns paler as it takes in air.",
+      "ask": "Is the mixture pale and thick, with no gritty sugar?"
+    },
+    {
+      "text": "Pour a ladle of the hot milk into the yolks in a thin stream, whisking all the time.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is tempering. It warms the yolks a little at a time, so they do not meet the full heat at once and set into lumps."
+    },
+    {
+      "text": "Whisk in the rest of the hot milk a little at a time, then pour everything back into the pot.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Once the yolks are warm, they can take the rest of the milk safely. Scrape the bowl, because the yolk is where all the richness is."
+    },
+    {
+      "text": "Cook over low heat, stirring all the time with a wooden spoon and scraping the bottom and corners, for about five minutes.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Yolks set as they heat. Slow heat thickens them into a smooth sauce. Fast heat squeezes them into hard curds, which is scrambled egg. Constant stirring keeps them gentle.",
+      "ask": "Is the custard thickening slightly, with steam but no bubbles?"
+    },
+    {
+      "text": "Lift the spoon and draw a finger across the back of it. If the line stays clean and the custard coats the spoon like thin cream, it is ready, at about 80 degrees Celsius, or 175 Fahrenheit.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Egg is safe from 71 degrees Celsius, or 160 Fahrenheit, and a custard that coats the spoon is already above that. Past about 85 degrees Celsius, or 185 Fahrenheit, it begins to scramble.",
+      "ask": "Does the line stay clean across the back of the spoon?"
+    },
+    {
+      "text": "Take the pot off the heat straight away and pour the custard through the sieve into the bowl over the ice.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The pot stays hot and keeps cooking the custard, so move it at once. The sieve catches any bits of cooked egg."
+    },
+    {
+      "text": "Stir the custard over the ice for a few minutes. If it looks lumpy, whisk it hard for a minute, or blend it smooth.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A few tiny lumps are bits of overcooked yolk. Whisking or blending breaks them up, though a badly scrambled custard cannot be undone."
+    },
+    {
+      "text": "Stir in the vanilla, then taste a spoonful and add a little more sugar or vanilla if it needs it.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Vanilla goes in at the end because heat drives off its aroma. A cold custard tastes less sweet, so aim a touch sweeter than you want.",
+      "taste": false
+    },
+    {
+      "text": "Press baking paper onto the surface so a skin does not form, and chill the custard in the fridge within two hours. Use it within two days.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Custard holds milk and egg, which spoil quickly, so cool it fast and keep it cold. The paper keeps the air off, so no skin forms."
+    }
+  ]
+}

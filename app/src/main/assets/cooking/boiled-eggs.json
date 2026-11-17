@@ -1,0 +1,103 @@
+{
+  "id": "boiled-eggs",
+  "title": "Boiled eggs, soft to hard",
+  "serves": 0,
+  "minutes": 40,
+  "ingredients": [
+    "6 eggs, straight from the fridge",
+    "a medium pot of water",
+    "a large bowl of ice and cold water",
+    "a slotted spoon"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Fill a medium pot with enough water to cover six eggs by two centimetres, and bring it to a full boil.",
+      "seconds": 420,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Starting the eggs in boiling water, not cold, makes the timing the same every time. The clock starts the moment they go in.",
+      "ask": "Is the water at a full, rolling boil?"
+    },
+    {
+      "text": "Fill a large bowl with cold water and plenty of ice, and set it beside the stove.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "An egg keeps cooking from its own heat after it leaves the pot, so the ice has to be waiting."
+    },
+    {
+      "text": "Lower the six eggs into the boiling water one at a time, using a spoon.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Eggs from the fridge all start equally cold, so they all cook at the same pace. Lower them gently so the shells do not crack.",
+      "ask": "Are all six eggs sitting under the water?"
+    },
+    {
+      "text": "Turn the heat down so the water keeps a lively simmer, and start a timer for six minutes.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A hard boil bangs the eggs about and can crack them, and too much heat toughens the white. A lively simmer is plenty.",
+      "ask": "Are small bubbles rising steadily, without a thrashing boil?"
+    },
+    {
+      "text": "At six minutes, lift out two eggs with the spoon and put them in the ice water. These are your soft eggs.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "At six minutes the white is just set and the yolk is still runny. This is the egg for dipping toast into."
+    },
+    {
+      "text": "Leave the other four eggs in the pot for one more minute, then move two of them to the ice water. These are your jammy eggs.",
+      "seconds": 60,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "One extra minute turns the runny yolk into a soft, sticky, jam-like centre that holds its shape on a spoon. The six and a half minute egg in the eggs three ways lesson sits between the two."
+    },
+    {
+      "text": "Leave the last two eggs in the pot for four more minutes, then move them to the ice water. These are your hard eggs.",
+      "seconds": 240,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Eleven minutes in all sets the yolk right through. A hard-boiled egg is fully cooked, which makes it the safe one for everyone."
+    },
+    {
+      "text": "Leave all the eggs in the ice water for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cold stops the cooking at once, which keeps a hard yolk from turning grey-green at the edge. It also shrinks the egg slightly from the shell."
+    },
+    {
+      "text": "Tap one egg of each kind gently all over on the counter, then roll it under your palm to crack the shell into small pieces.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Many small cracks let water slide in between the shell and the thin skin under it, so the shell comes away in larger pieces."
+    },
+    {
+      "text": "Peel each of those eggs from the wide end, where the air pocket is, holding it under a little cold running water.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The air pocket at the wide end gives you a gap to start in, and the water floats the thin skin off the white.",
+      "ask": "Is the shell coming away together with the thin skin beneath it?"
+    },
+    {
+      "text": "Cut one egg of each kind in half and compare the yolks. Keep the soft and jammy eggs away from anyone pregnant, very young, elderly or unwell.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Same pot, same water, only the minutes changed. Soft and jammy yolks are only lightly cooked, so they are not for everyone. The hard egg is safe for all."
+    },
+    {
+      "text": "Put any eggs you are not eating in the fridge in their shells. Eat the soft and jammy ones that day, and the hard ones within one week.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The shell keeps an egg from drying out and from picking up fridge smells. Peeled eggs spoil faster, so peel only when you are ready to eat."
+    }
+  ]
+}
