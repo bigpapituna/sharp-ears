@@ -624,6 +624,10 @@ chess-endgame step 2 PLAY scenes 0 text 1bbe0f64df14c3a1
 cook-knife-cuts step 0 READ scenes 1 text 805f1c34c9b556d3
 cook-knife-cuts step 0 scene 0 805f1c34c9b556d3 805f1c34c9b556d3 EXPLAIN
 cook-knife-cuts step 1 PLAY scenes 0 text 234902c346e49ede
+cook-garlic-ginger-herbs step 0 READ scenes 2 text ca8a324dd07dd3a7
+cook-garlic-ginger-herbs step 0 scene 0 2ef6562bf1c1f2e0 2ef6562bf1c1f2e0 EXPLAIN
+cook-garlic-ginger-herbs step 0 scene 1 b9561be4d5ee4e57 b9561be4d5ee4e57 EXPLAIN
+cook-garlic-ginger-herbs step 1 PLAY scenes 0 text 234902c346e49ede
 cook-pan-heat step 0 READ scenes 1 text 1a10bea9cd0e9e65
 cook-pan-heat step 0 scene 0 1a10bea9cd0e9e65 1a10bea9cd0e9e65 EXPLAIN
 cook-pan-heat step 1 PLAY scenes 0 text 234902c346e49ede
@@ -631,27 +635,122 @@ cook-season-to-taste step 0 READ scenes 2 text ed4874d8567828db
 cook-season-to-taste step 0 scene 0 23da8e0d980a9a42 23da8e0d980a9a42 EXPLAIN
 cook-season-to-taste step 0 scene 1 d458fe46d5ff09b4 d458fe46d5ff09b4 EXPLAIN
 cook-season-to-taste step 1 PLAY scenes 0 text 234902c346e49ede
-cook-eggs-three-ways step 0 READ scenes 1 text a85f6be4b2e91f78
-cook-eggs-three-ways step 0 scene 0 a85f6be4b2e91f78 a85f6be4b2e91f78 EXPLAIN
-cook-eggs-three-ways step 1 PLAY scenes 0 text 234902c346e49ede
-cook-roast-vegetables step 0 READ scenes 2 text d2978865ef0c84f7
-cook-roast-vegetables step 0 scene 0 4426730273f22aa1 4426730273f22aa1 EXPLAIN
-cook-roast-vegetables step 0 scene 1 83d79cbdc9c18877 83d79cbdc9c18877 EXPLAIN
-cook-roast-vegetables step 1 PLAY scenes 0 text 234902c346e49ede
+cook-saute-sweat step 0 READ scenes 2 text b32279a37ad87274
+cook-saute-sweat step 0 scene 0 def0e1ac9d9c9053 def0e1ac9d9c9053 EXPLAIN
+cook-saute-sweat step 0 scene 1 f9266ca6e9dde01f f9266ca6e9dde01f EXPLAIN
+cook-saute-sweat step 1 PLAY scenes 0 text 234902c346e49ede
 cook-caramelised-onions step 0 READ scenes 2 text 4af0f9c22db6d541
 cook-caramelised-onions step 0 scene 0 3a52d6966a7b3390 3a52d6966a7b3390 EXPLAIN
 cook-caramelised-onions step 0 scene 1 2024d9649ad39dc9 2024d9649ad39dc9 EXPLAIN
 cook-caramelised-onions step 1 PLAY scenes 0 text 234902c346e49ede
+cook-rice step 0 READ scenes 1 text 576072df9e1f7823
+cook-rice step 0 scene 0 576072df9e1f7823 576072df9e1f7823 EXPLAIN
+cook-rice step 1 PLAY scenes 0 text 234902c346e49ede
+cook-pasta-water step 0 READ scenes 2 text 045569a601467e43
+cook-pasta-water step 0 scene 0 fec06599ded0b0fd fec06599ded0b0fd EXPLAIN
+cook-pasta-water step 0 scene 1 711cf6fd791c58a4 711cf6fd791c58a4 EXPLAIN
+cook-pasta-water step 1 PLAY scenes 0 text 234902c346e49ede
+cook-blanch-steam step 0 READ scenes 2 text ca4352a3ed96fd1d
+cook-blanch-steam step 0 scene 0 f990d814c83c4da7 f990d814c83c4da7 EXPLAIN
+cook-blanch-steam step 0 scene 1 b182a7604ec350a3 b182a7604ec350a3 EXPLAIN
+cook-blanch-steam step 1 PLAY scenes 0 text 234902c346e49ede
+cook-mashed-potatoes step 0 READ scenes 1 text d3b32d955085d206
+cook-mashed-potatoes step 0 scene 0 d3b32d955085d206 d3b32d955085d206 EXPLAIN
+cook-mashed-potatoes step 1 PLAY scenes 0 text 234902c346e49ede
+cook-poach step 0 READ scenes 2 text eaa7d7f75538b72c
+cook-poach step 0 scene 0 d7fe514f6c5a3bf3 d7fe514f6c5a3bf3 EXPLAIN
+cook-poach step 0 scene 1 0d40e8cf498ac769 0d40e8cf498ac769 EXPLAIN
+cook-poach step 1 PLAY scenes 0 text 234902c346e49ede
+cook-beans-lentils step 0 READ scenes 2 text dd2ca750d67ad044
+cook-beans-lentils step 0 scene 0 6ebf84161488a95b 6ebf84161488a95b EXPLAIN
+cook-beans-lentils step 0 scene 1 7a8cf0f646809792 7a8cf0f646809792 EXPLAIN
+cook-beans-lentils step 1 PLAY scenes 0 text 234902c346e49ede
+cook-eggs-three-ways step 0 READ scenes 1 text a85f6be4b2e91f78
+cook-eggs-three-ways step 0 scene 0 a85f6be4b2e91f78 a85f6be4b2e91f78 EXPLAIN
+cook-eggs-three-ways step 1 PLAY scenes 0 text 234902c346e49ede
+cook-boiled-eggs step 0 READ scenes 1 text 00a768974edf233d
+cook-boiled-eggs step 0 scene 0 00a768974edf233d 00a768974edf233d EXPLAIN
+cook-boiled-eggs step 1 PLAY scenes 0 text 234902c346e49ede
+cook-omelette step 0 READ scenes 2 text 59b499f6bac07f08
+cook-omelette step 0 scene 0 c2ac738faf256d0b c2ac738faf256d0b EXPLAIN
+cook-omelette step 0 scene 1 bb329c55450e4da1 bb329c55450e4da1 EXPLAIN
+cook-omelette step 1 PLAY scenes 0 text 234902c346e49ede
+cook-pancake-batter step 0 READ scenes 2 text 8023c2248c28c327
+cook-pancake-batter step 0 scene 0 76e18b6f0fe894d1 76e18b6f0fe894d1 EXPLAIN
+cook-pancake-batter step 0 scene 1 80587457092e1b9a 80587457092e1b9a EXPLAIN
+cook-pancake-batter step 1 PLAY scenes 0 text 234902c346e49ede
+cook-simple-dough step 0 READ scenes 2 text 87cf57ff88a7a303
+cook-simple-dough step 0 scene 0 22a30b9d0df7def0 22a30b9d0df7def0 EXPLAIN
+cook-simple-dough step 0 scene 1 91853c34c21de97f 91853c34c21de97f EXPLAIN
+cook-simple-dough step 1 PLAY scenes 0 text 234902c346e49ede
+cook-brine-marinate step 0 READ scenes 2 text f0e48deb82916e8c
+cook-brine-marinate step 0 scene 0 7ad4fab2fd8e7146 7ad4fab2fd8e7146 EXPLAIN
+cook-brine-marinate step 0 scene 1 2b1f80dd262fc3e0 2b1f80dd262fc3e0 EXPLAIN
+cook-brine-marinate step 1 PLAY scenes 0 text 234902c346e49ede
+cook-searing step 0 READ scenes 1 text ebb552fabc530a8e
+cook-searing step 0 scene 0 ebb552fabc530a8e ebb552fabc530a8e EXPLAIN
+cook-searing step 1 PLAY scenes 0 text 234902c346e49ede
+cook-crisp-skin-fish step 0 READ scenes 2 text aca003260810be7c
+cook-crisp-skin-fish step 0 scene 0 63ba16655f1fbd46 63ba16655f1fbd46 EXPLAIN
+cook-crisp-skin-fish step 0 scene 1 c0c1959b9ce9fcfd c0c1959b9ce9fcfd EXPLAIN
+cook-crisp-skin-fish step 1 PLAY scenes 0 text 234902c346e49ede
+cook-breaded-cutlet step 0 READ scenes 2 text c0a2a0908543d191
+cook-breaded-cutlet step 0 scene 0 49d4b8f84e77bba2 49d4b8f84e77bba2 EXPLAIN
+cook-breaded-cutlet step 0 scene 1 e724ed6776ede153 e724ed6776ede153 EXPLAIN
+cook-breaded-cutlet step 1 PLAY scenes 0 text 234902c346e49ede
+cook-stir-fry step 0 READ scenes 3 text a862a9b987251c0d
+cook-stir-fry step 0 scene 0 10d700584e1c021a 10d700584e1c021a EXPLAIN
+cook-stir-fry step 0 scene 1 02feb895050fe3b5 02feb895050fe3b5 EXPLAIN
+cook-stir-fry step 0 scene 2 11a9cd9d9dbd7f9d 11a9cd9d9dbd7f9d EXPLAIN
+cook-stir-fry step 1 PLAY scenes 0 text 234902c346e49ede
+cook-roast-vegetables step 0 READ scenes 2 text d2978865ef0c84f7
+cook-roast-vegetables step 0 scene 0 4426730273f22aa1 4426730273f22aa1 EXPLAIN
+cook-roast-vegetables step 0 scene 1 83d79cbdc9c18877 83d79cbdc9c18877 EXPLAIN
+cook-roast-vegetables step 1 PLAY scenes 0 text 234902c346e49ede
+cook-roast-chicken step 0 READ scenes 2 text 282716a4e9f09b37
+cook-roast-chicken step 0 scene 0 b91af82750a482c3 b91af82750a482c3 EXPLAIN
+cook-roast-chicken step 0 scene 1 1779d613d869d95c 1779d613d869d95c EXPLAIN
+cook-roast-chicken step 1 PLAY scenes 0 text 234902c346e49ede
 cook-pan-sauce step 0 READ scenes 1 text 87d7a7e6630fc50e
 cook-pan-sauce step 0 scene 0 87d7a7e6630fc50e 87d7a7e6630fc50e EXPLAIN
 cook-pan-sauce step 1 PLAY scenes 0 text 234902c346e49ede
+cook-roux-white-sauce step 0 READ scenes 1 text 9dfee10d2d584717
+cook-roux-white-sauce step 0 scene 0 9dfee10d2d584717 9dfee10d2d584717 EXPLAIN
+cook-roux-white-sauce step 1 PLAY scenes 0 text 234902c346e49ede
+cook-cheese-sauce step 0 READ scenes 2 text 99d9f2671d2a0b09
+cook-cheese-sauce step 0 scene 0 a9e3447b36f3ab07 a9e3447b36f3ab07 EXPLAIN
+cook-cheese-sauce step 0 scene 1 fabd4103759ba5ec fabd4103759ba5ec EXPLAIN
+cook-cheese-sauce step 1 PLAY scenes 0 text 234902c346e49ede
+cook-gravy step 0 READ scenes 2 text ce756d5bb6c78dd6
+cook-gravy step 0 scene 0 4b69dfd9e77466d6 4b69dfd9e77466d6 EXPLAIN
+cook-gravy step 0 scene 1 f8c64010fe224bb2 f8c64010fe224bb2 EXPLAIN
+cook-gravy step 1 PLAY scenes 0 text 234902c346e49ede
 cook-tomato-sauce step 0 READ scenes 2 text 21b5712193754639
 cook-tomato-sauce step 0 scene 0 c29685d5e1edfc6d c29685d5e1edfc6d EXPLAIN
 cook-tomato-sauce step 0 scene 1 f0107a5e928db042 f0107a5e928db042 EXPLAIN
 cook-tomato-sauce step 1 PLAY scenes 0 text 234902c346e49ede
-cook-roux-white-sauce step 0 READ scenes 1 text 9dfee10d2d584717
-cook-roux-white-sauce step 0 scene 0 9dfee10d2d584717 9dfee10d2d584717 EXPLAIN
-cook-roux-white-sauce step 1 PLAY scenes 0 text 234902c346e49ede
+cook-brown-butter step 0 READ scenes 1 text a84b57d1778ac8b3
+cook-brown-butter step 0 scene 0 a84b57d1778ac8b3 a84b57d1778ac8b3 EXPLAIN
+cook-brown-butter step 1 PLAY scenes 0 text 234902c346e49ede
+cook-vinaigrette step 0 READ scenes 1 text c96c6997eb41e69a
+cook-vinaigrette step 0 scene 0 c96c6997eb41e69a c96c6997eb41e69a EXPLAIN
+cook-vinaigrette step 1 PLAY scenes 0 text 234902c346e49ede
+cook-mayonnaise step 0 READ scenes 2 text b5b75aca2e0bbc62
+cook-mayonnaise step 0 scene 0 95cef0fc54b8be30 95cef0fc54b8be30 EXPLAIN
+cook-mayonnaise step 0 scene 1 82b4d7bd2b9bcb36 82b4d7bd2b9bcb36 EXPLAIN
+cook-mayonnaise step 1 PLAY scenes 0 text 234902c346e49ede
+cook-hollandaise step 0 READ scenes 2 text 805739aaa641fc9a
+cook-hollandaise step 0 scene 0 0f297cc191048e5e 0f297cc191048e5e EXPLAIN
+cook-hollandaise step 0 scene 1 1d8584cb7d4fe668 1d8584cb7d4fe668 EXPLAIN
+cook-hollandaise step 1 PLAY scenes 0 text 234902c346e49ede
+cook-custard step 0 READ scenes 2 text 8f48c2a555d86139
+cook-custard step 0 scene 0 6d67ba420aae2ea9 6d67ba420aae2ea9 EXPLAIN
+cook-custard step 0 scene 1 0f8b16fb7dedcf5f 0f8b16fb7dedcf5f EXPLAIN
+cook-custard step 1 PLAY scenes 0 text 234902c346e49ede
+cook-pesto step 0 READ scenes 2 text 888353e78001cf98
+cook-pesto step 0 scene 0 aaa153028c5a4b7b aaa153028c5a4b7b EXPLAIN
+cook-pesto step 0 scene 1 6a5bf444d021029d 6a5bf444d021029d EXPLAIN
+cook-pesto step 1 PLAY scenes 0 text 234902c346e49ede
 cook-stock step 0 READ scenes 2 text b42f2d390d59a33a
 cook-stock step 0 scene 0 e66b40de64002c96 e66b40de64002c96 EXPLAIN
 cook-stock step 0 scene 1 ad2f8b31f96aec6e ad2f8b31f96aec6e EXPLAIN
@@ -660,23 +759,20 @@ cook-broth step 0 READ scenes 2 text e7c3ca46233b322c
 cook-broth step 0 scene 0 69e06a323cd6d64a 69e06a323cd6d64a EXPLAIN
 cook-broth step 0 scene 1 237bc8348f70d688 237bc8348f70d688 EXPLAIN
 cook-broth step 1 PLAY scenes 0 text 234902c346e49ede
-cook-vinaigrette step 0 READ scenes 1 text c96c6997eb41e69a
-cook-vinaigrette step 0 scene 0 c96c6997eb41e69a c96c6997eb41e69a EXPLAIN
-cook-vinaigrette step 1 PLAY scenes 0 text 234902c346e49ede
-cook-mayonnaise step 0 READ scenes 2 text b5b75aca2e0bbc62
-cook-mayonnaise step 0 scene 0 95cef0fc54b8be30 95cef0fc54b8be30 EXPLAIN
-cook-mayonnaise step 0 scene 1 82b4d7bd2b9bcb36 82b4d7bd2b9bcb36 EXPLAIN
-cook-mayonnaise step 1 PLAY scenes 0 text 234902c346e49ede
-cook-rice step 0 READ scenes 1 text 576072df9e1f7823
-cook-rice step 0 scene 0 576072df9e1f7823 576072df9e1f7823 EXPLAIN
-cook-rice step 1 PLAY scenes 0 text 234902c346e49ede
-cook-pasta-water step 0 READ scenes 2 text 045569a601467e43
-cook-pasta-water step 0 scene 0 fec06599ded0b0fd fec06599ded0b0fd EXPLAIN
-cook-pasta-water step 0 scene 1 711cf6fd791c58a4 711cf6fd791c58a4 EXPLAIN
-cook-pasta-water step 1 PLAY scenes 0 text 234902c346e49ede
-cook-searing step 0 READ scenes 1 text ebb552fabc530a8e
-cook-searing step 0 scene 0 ebb552fabc530a8e ebb552fabc530a8e EXPLAIN
-cook-searing step 1 PLAY scenes 0 text 234902c346e49ede
+cook-pureed-soup step 0 READ scenes 2 text aaa10cf3357b18a1
+cook-pureed-soup step 0 scene 0 7c6880adff3848a5 7c6880adff3848a5 EXPLAIN
+cook-pureed-soup step 0 scene 1 aef1f76ec3d63190 aef1f76ec3d63190 EXPLAIN
+cook-pureed-soup step 1 PLAY scenes 0 text 234902c346e49ede
+cook-curry-base step 0 READ scenes 3 text 691049084ba6532d
+cook-curry-base step 0 scene 0 9c21407d8a77bfc2 9c21407d8a77bfc2 EXPLAIN
+cook-curry-base step 0 scene 1 8bbae000cdac166b 8bbae000cdac166b EXPLAIN
+cook-curry-base step 0 scene 2 cd052965a28e12c6 cd052965a28e12c6 EXPLAIN
+cook-curry-base step 1 PLAY scenes 0 text 234902c346e49ede
+cook-braise step 0 READ scenes 3 text 90afc6fbd5b19ab9
+cook-braise step 0 scene 0 cf6cb90ab3c9c944 cf6cb90ab3c9c944 EXPLAIN
+cook-braise step 0 scene 1 8e4a99edf1ee5e6a 8e4a99edf1ee5e6a EXPLAIN
+cook-braise step 0 scene 2 db8230d5df5071ab db8230d5df5071ab EXPLAIN
+cook-braise step 1 PLAY scenes 0 text 234902c346e49ede
 cook-garlic-tomato-spaghetti step 0 READ scenes 2 text 14433f95c00406f4
 cook-garlic-tomato-spaghetti step 0 scene 0 7f7640489bce23af 7f7640489bce23af EXPLAIN
 cook-garlic-tomato-spaghetti step 0 scene 1 daf53f23bfcfc5f7 daf53f23bfcfc5f7 EXPLAIN
@@ -736,6 +832,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 007c48fcfa3be430
 0095934f0d767995
 009aee36bc0f7ede
+00a768974edf233d
 00b2dbeb7ec99771
 00b2f4ba54961777
 00c2bf8d088e6a1e
@@ -784,6 +881,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 02d3cb266a04c535
 02da76e87eda98c3
 02eab8a6b079d7b1
+02feb895050fe3b5
 030b420cdb30b5f1
 031bca69cbf1bebc
 03226800963c272d
@@ -797,6 +895,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 03afb14aadd59f72
 03d7687e8fa70053
 03de2ce1fff70cd9
+03e44df770abfe0d
 03e5ea9648fd0245
 03eaf0b39fb7f323
 03ff06f9b836a852
@@ -805,6 +904,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 044a3233b2996260
 045569a601467e43
 04569597fe0e624c
+0463b3cc3dda5758
 047073b99ee1f19f
 04724e3fad47b835
 0474be30cbe55fd7
@@ -877,6 +977,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 0939ebab1411a94e
 093c514c26c11eec
 0950baaee30966e8
+096b1e273a61a068
 098f0eb510581e45
 099b3bd058898b97
 09a3d1acf1b97212
@@ -936,6 +1037,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 0cc100ae0273798a
 0cd0f87f31a95c44
 0cd3be14898aee39
+0d40e8cf498ac769
 0d5aca1b7b76b471
 0d68963fdbb4b4c7
 0d6ea43701cc5b51
@@ -968,12 +1070,14 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 0ef20930ef14bd8e
 0f06295579a5e265
 0f225af97f7e9811
+0f297cc191048e5e
 0f4e8a791df70309
 0f4f38295272d8a1
 0f592b3367a18409
 0f5b880ab340c079
 0f72633c7fefcaff
 0f812198d31c7164
+0f8b16fb7dedcf5f
 0fa2f82a7a5d8ec1
 0fbe7cdbac2c4ae6
 0fbed95adb585573
@@ -992,6 +1096,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 10c88e2b7c409339
 10ca5614ae126704
 10cba91d90a5cba1
+10d700584e1c021a
 10ee22409d776d1a
 10f100066a3ec27c
 10fcd3d987070d14
@@ -1008,9 +1113,11 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 1177edaacf0857ae
 1180e78d30642733
 118dec310f231d6e
+118eff7a3835ee48
 118f85b80b7f75fe
 119572e924c870ee
 119bca17aba13485
+11a9cd9d9dbd7f9d
 11ad1652953d2376
 11b0c7d3a97bdfa2
 11b8433b06c69d65
@@ -1111,6 +1218,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 1735408640d520bf
 173909bd6cd62d29
 17673bb4e77cb5bf
+1779d613d869d95c
 1779ea8ffaceaa52
 1784e2c8bdc22bd1
 17871393965a6ce5
@@ -1226,6 +1334,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 1d5017c84a9a275c
 1d6c6be07bff12bc
 1d81b4d178f6cd8b
+1d8584cb7d4fe668
 1d94a7b42c0afa4f
 1da20475a2689648
 1daf0eb585155026
@@ -1318,6 +1427,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 22978fc103762e8c
 229e94216b4f51d5
 22a3037a417cf2b1
+22a30b9d0df7def0
 22a561e99b6d7103
 22b3ac345f9b778d
 22b5cf0dd004d2c1
@@ -1397,6 +1507,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 27e863a88850f293
 27f0d6711ae14084
 27f570649a5e0f9f
+282716a4e9f09b37
 28379f6a19bfe1ac
 2846ad407972b9c7
 284839a0422660bc
@@ -1446,6 +1557,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 2b160537aa250278
 2b1bc7f2d05374ac
 2b1cb5dd5d35947a
+2b1f80dd262fc3e0
 2b5d90422d379069
 2b7dc66cc522c41c
 2b8ff19555f9cb05
@@ -1476,6 +1588,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 2cf8069dece32d8a
 2d118db743b7ec20
 2d1bd212877bb009
+2d25dca08edbde6e
 2d2d20c14ede97a1
 2d2da4cf86257209
 2d353f36535e95b8
@@ -1506,6 +1619,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 2eefaff40702cd79
 2ef018f886ecd1e7
 2ef14fa76ebe5e45
+2ef6562bf1c1f2e0
 2efb0869aedb9866
 2f24cc57952ba396
 2f262ffac88bcad0
@@ -1566,6 +1680,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 322bbd1a0b2c04e0
 32339e40a0ee9184
 323719c4744a2c64
+323b2da74a149665
 323e59edae85e5c4
 323e83dd307767b9
 323edc22b7fc04eb
@@ -1603,6 +1718,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 3437be96899802dc
 3456b9d65603ed06
 345f38693904c0eb
+346736347de6cd50
 346e4c9a194d0fde
 3472321c0ae7160e
 3475061240571901
@@ -1635,6 +1751,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 3676b2ea2df6ae79
 3696f15c84381bb9
 36c8e35e7963ab33
+36e6561d812ad2db
 36f1908a1fa0a1c7
 3701027c7887766a
 3701cbb3b674a7e6
@@ -1953,6 +2070,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 49ab8c5d2ea13a20
 49cf1aeba16a066d
 49cf40a54fb9425b
+49d4b8f84e77bba2
 4a0848f8d71f7e32
 4a282c7af0e62331
 4a2c528dc1a8ed4f
@@ -1986,6 +2104,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 4b474aacd55e7b20
 4b4feefad1a393bb
 4b5fe37c7e7ad8eb
+4b69dfd9e77466d6
 4b6f669b1891ab70
 4b9c4571d907166c
 4bb3a155c8e256ce
@@ -2045,6 +2164,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 4e93dc1419b6a3a6
 4ea7a1fb56208944
 4eb6a4b5170f5591
+4eca937d2aa08bec
 4ecd23bef8c4ef3a
 4ed6bedffb0a0a74
 4ed80f2c3d52f974
@@ -2133,6 +2253,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 5419bc8b657c6478
 541ae3bd3d75b215
 542861bb9d4c966b
+544de92aaddb5609
 5455e7cf353db211
 545b0a2b43e40219
 5460c29e880df562
@@ -2197,6 +2318,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 57a798b6c97237d9
 57b4380724bab21d
 57b68889bd1f980b
+57bf1cbb4cfb2f3b
 57c79a079b86eeac
 57c85dae15d1164c
 57d2f3ec653653c7
@@ -2234,6 +2356,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 596749ed0499d5ac
 599fd618c9a0048c
 59a7765e7a45100d
+59b499f6bac07f08
 59d3a725125f9d42
 59ec71dc21a2d73b
 59fadab719a94464
@@ -2377,6 +2500,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 6359ce83c7cd3d1b
 6364b4c34bf0dba1
 639f69707112f967
+63ba16655f1fbd46
 641b644cc807a2c8
 641d0664ade1b2ec
 642c7e5cf224ff96
@@ -2458,6 +2582,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 68ee511828f27961
 690304cfc86016dd
 69083659e5967ebd
+691049084ba6532d
 69301ecc13a89742
 6938e931763f9542
 69405511802608a9
@@ -2470,6 +2595,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 6a23938ec90ae501
 6a371359ab60030d
 6a4bbf9942daf779
+6a5bf444d021029d
 6a6787c835e05c9d
 6a67c3c7d06ecc60
 6a81ce95d69652e6
@@ -2523,6 +2649,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 6cd7a9e1ad5fc020
 6d2e648e0260b8e7
 6d5fbcbcf86b06f0
+6d67ba420aae2ea9
 6d6b271a2d4ea3d0
 6d755aa62f84533c
 6d78f637c6de079e
@@ -2542,6 +2669,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 6ea3b8f3b360d070
 6ea9fef4249fe5c8
 6eaab02d9eea3300
+6ebf84161488a95b
 6ec1441b75205211
 6eff2ae9b99a1e67
 6f16869f409a19c7
@@ -2655,6 +2783,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 752f26900cc03edf
 753b31137b497f99
 753e26d3c645dbcf
+755498440d93a1ec
 7567bab2783d207e
 756ba3178d083771
 7579c41219c05733
@@ -2682,6 +2811,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 76c0fbb4a5f8fb3d
 76d21571a35de8bf
 76d614b949fbe655
+76e18b6f0fe894d1
 76e5ac480d484bf3
 76e91c5a02250c17
 76ef090198c04590
@@ -2713,6 +2843,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 782cbc006e31c8be
 78311e96f519845a
 78315c794ad06160
+7833044f5c669917
 783f3c553ee8c5c4
 7876e37cf3b319d3
 789c04e1a7742fee
@@ -2741,9 +2872,11 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 7a35018bd826bbdf
 7a4f9904fb3bf2f5
 7a6243decd22ffb5
+7a7426f3dea1da4e
 7a7944fd1ed25fd1
 7a857e0194519849
 7a8bcd243aece14d
+7a8cf0f646809792
 7a9e00a5580e164e
 7aa20b06695e7d36
 7aaa159d62c8bfc5
@@ -2753,6 +2886,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 7accf0fec0b3717a
 7ad1f7e45dae5b75
 7ad499c322c319b5
+7ad4fab2fd8e7146
 7ae01ec4d13ccbcd
 7aee7735b2cedf51
 7b0f01903945555e
@@ -2778,6 +2912,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 7c3336598ff246ea
 7c4c92c7cbfb02f5
 7c580a88722316d9
+7c6880adff3848a5
 7c76502e0d72ac3e
 7c8a5bfe261fe155
 7c90ab534e2f0e80
@@ -2830,7 +2965,10 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 800fdfbd50f4c421
 80101751be66792f
 801a68143f6b1031
+8023c2248c28c327
 804ba1c4e56cccd1
+805739aaa641fc9a
+80587457092e1b9a
 805f1c34c9b556d3
 8064d461f5acb0e6
 80716930fe488d98
@@ -2923,6 +3061,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 848fe3cd3d8cb817
 84b6557806bc3b77
 84ca7edd91a61095
+84e9d4998b592aef
 84f67d043d0a6413
 850b19e3b570fce1
 853ffdc44d43553e
@@ -2959,7 +3098,9 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 878af294c75f086d
 879fcac8e6c2ef57
 87ad7ee160248cff
+87baee70dd4a6925
 87bea3432096dda0
+87cf57ff88a7a303
 87d7a7e6630fc50e
 87ed5250814e5e00
 8806af3552a0d6ed
@@ -2972,6 +3113,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 8836bf2cd26bead7
 88626dbbea13eb1b
 8877c0bd1c95c099
+888353e78001cf98
 88858866c84b3c18
 88939119508626af
 88989d4bee561cf0
@@ -2997,6 +3139,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 8a15878ca19855b4
 8a190d1793eb1af4
 8a19481a9dc05327
+8a22d334c51b5482
 8a2b8a3580cc2ba9
 8a535ddcfa6ffdb0
 8a6f4d29b243c0be
@@ -3021,6 +3164,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 8b819fb125ffe946
 8b8e1729befa85ba
 8ba3bc4c39b084a3
+8bbae000cdac166b
 8bc5aab31a797569
 8bd8fa0780503d15
 8be2f07d2efc3e9f
@@ -3059,6 +3203,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 8e20095c99c16283
 8e3fd3a001838826
 8e449bf03dd4d9a3
+8e4a99edf1ee5e6a
 8e60ed9df0081fab
 8ea47ade8e589dd8
 8ea8179506c7ae45
@@ -3072,6 +3217,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 8f3115c4f04b66d6
 8f4447a10a6ac03b
 8f45137d287840e3
+8f48c2a555d86139
 8f52ab02053a3b5a
 8f53c127a1b1fb69
 8f8caada21b8c282
@@ -3088,6 +3234,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 907fa8369badfc05
 909b09344dbd23b2
 90a28a52e00adee9
+90afc6fbd5b19ab9
 90b14c4ed1664d3c
 90ba1de89e615431
 90cbf1bea6b3a2aa
@@ -3104,6 +3251,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 91492560c60ad174
 9154659bafea5737
 916c9484d486e180
+91853c34c21de97f
 919a950b3b3e77c1
 919acd40cbf29669
 91a475da7e057eb6
@@ -3231,6 +3379,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 999bfe204d0f0abf
 99c968b12754636e
 99d0eb88d84db72f
+99d9f2671d2a0b09
 99efb17addaa5f3b
 9a0572789d4a321e
 9a2f997099b9ecac
@@ -3269,6 +3418,7 @@ cook-turkey-lettuce-cups step 1 PLAY scenes 0 text 234902c346e49ede
 9bfd1d434d20893f
 9c099c7e74a4d6f1
 9c0f0477aaaeaac1
+9c21407d8a77bfc2
 9c30761f330399b6
 9c39a7f2a4f5c881
 9c3e2366d2363a5d
@@ -3450,8 +3600,10 @@ a7f31f88acc0545e
 a7f66699ff98a764
 a7fdeb70d0886998
 a817e5a2893d6ad6
+a84b57d1778ac8b3
 a85c7babcfb62b1f
 a85f6be4b2e91f78
+a862a9b987251c0d
 a86c694e4fdf8c80
 a86fc365f7021d9a
 a876aeca174fde2a
@@ -3486,6 +3638,7 @@ a9b4a4f67422b712
 a9c56742336b94e5
 a9d7e5c3e33a45ee
 a9dd84a933471333
+a9e3447b36f3ab07
 a9f189e3732bcbe2
 aa1d3c6018538e2f
 aa22643bc4676166
@@ -3497,6 +3650,8 @@ aa6c0db63f8fb6b7
 aa8b5912701b7236
 aa8d1f7f57d375ed
 aa919e8f12d56d11
+aaa10cf3357b18a1
+aaa153028c5a4b7b
 aac1ae2329dd6f5f
 aacb9eca6f398d13
 aad365355a9972b5
@@ -3534,6 +3689,7 @@ ac84551f1f8213a2
 ac9688504f53d2a7
 ac96901909d76eb4
 ac9c603e3d4afffd
+aca003260810be7c
 acac490efe8e47e8
 acaf8f7ea742cd8e
 acbece94027456f8
@@ -3565,6 +3721,7 @@ ae94d5f1c86c60d8
 aec9cd77cb9791f3
 aedbe7331448ecf1
 aee880aea9544bb8
+aef1f76ec3d63190
 aefa76bf88e1e926
 af15a150232402fe
 af259b7e7ffba3f1
@@ -3601,6 +3758,7 @@ b126ac13dc0f9be2
 b127b61811ad8db8
 b12adf19f8ca1faf
 b1655f539f406053
+b182a7604ec350a3
 b18305e75998557f
 b18d08c9a65e3424
 b18e24c5a3eb0bb1
@@ -3626,6 +3784,7 @@ b2a480f27e2beed4
 b2b8d39267b2ee2e
 b2f491db44231ba6
 b31d13bd057ed0ec
+b32279a37ad87274
 b33fb22cfe7de12d
 b340ffa4a7d8e7b7
 b341faf7e62db15e
@@ -3644,6 +3803,7 @@ b406563259c13e94
 b41918ba7e36294a
 b42630c4887ea4cd
 b42f2d390d59a33a
+b43763a8244e7d18
 b438fc87f292790e
 b460a2e26a3dbbac
 b469e66ab01e04c4
@@ -3721,8 +3881,10 @@ b8e4ad6fdf510532
 b8e510e7181569a5
 b8fea74b22f6f317
 b90a0a4d7f848ef8
+b91af82750a482c3
 b9317b31079fbbcd
 b94e806ca850f130
+b9561be4d5ee4e57
 b96d12ea22b52e1a
 b96d55019c34a029
 b974689216cbd484
@@ -3755,6 +3917,7 @@ bb204224e0d5bb4f
 bb23da3cc1563403
 bb25dd096e935512
 bb31706a944cfadc
+bb329c55450e4da1
 bb3dc922c6f8dfd3
 bb4440be94a869aa
 bb4867bb8c962c6b
@@ -3814,6 +3977,7 @@ be4d018002b5c225
 be53cdb1efd1cc2c
 be5bae7ffc86cfb3
 be6560d4826ad4b1
+be87d38bed1043c9
 be8a1799323cb546
 be9edb28ecac05ad
 beecaa5a3bb51179
@@ -3841,7 +4005,9 @@ c08a3d3cc24ae18c
 c0962bba8d29bf5d
 c096312b0c447fae
 c09aa66bbe513de8
+c0a2a0908543d191
 c0b20e21e50a7b54
+c0c1959b9ce9fcfd
 c0c4521a9e23fda4
 c0cc302ae735c67b
 c0d6102a3e458581
@@ -3871,6 +4037,7 @@ c2736aa9604f34b0
 c29685d5e1edfc6d
 c2a055d01e541a0f
 c2a5e8ebd7b05dae
+c2ac738faf256d0b
 c2b6ed7dd2b3dcef
 c2c790760c798208
 c2d31a2f1dfe09bb
@@ -3900,6 +4067,7 @@ c423858ca0712e2d
 c424258dc0e3f5ea
 c4304f7d3ec93905
 c43140a3e887e458
+c463fbc677a3d344
 c46b5be753db2e35
 c46c072a0ed04df3
 c48335c0ed7e14d5
@@ -3980,9 +4148,11 @@ c9e120b22ca644f4
 c9f32184b22e3fe9
 ca218999d6295c5d
 ca390d8f93cc1aa0
+ca4352a3ed96fd1d
 ca4440e7c06a862e
 ca47adefe7318545
 ca61d4960f6bbc97
+ca8a324dd07dd3a7
 ca8fa17d01d5eacf
 caaaf8bb7575a625
 caab093ca6c5dca3
@@ -4013,6 +4183,7 @@ ccdd28c812fa79c4
 ccec0de837f421b6
 ccf8e9330048377d
 cd03d419774dc272
+cd052965a28e12c6
 cd0d99ed0e839b46
 cd1638a88b0ce657
 cd1ee8d3ba09e281
@@ -4036,6 +4207,7 @@ ce536b6927368a71
 ce5707d799974eb7
 ce6a528d57e18a01
 ce6e2a06f09f83a7
+ce756d5bb6c78dd6
 ce991325bc1d3324
 cea347d9b74efbb5
 ceb23347414eaa20
@@ -4048,6 +4220,7 @@ cf463987e83f5908
 cf49c942bb5b462f
 cf4a9d583ef164f8
 cf661d21a3f9c489
+cf6cb90ab3c9c944
 cf748ac342485364
 cf932f815b40cea5
 cf9cd0da5f08a9e0
@@ -4105,6 +4278,7 @@ d31a9e664dbeaa0e
 d328a7b0f75149d5
 d3862ee49a11a67c
 d3adc80381c0d7d2
+d3b32d955085d206
 d3b67f25dc3f1470
 d3d2e65ddd0339ed
 d3d3219164bf3d0d
@@ -4187,6 +4361,7 @@ d7ea04ee417ee8d4
 d7ec0c6241df73b2
 d7f867b467f74511
 d7fa49c65f5c04ef
+d7fe514f6c5a3bf3
 d8001881dce2132f
 d808741a0f51e439
 d8531c36b2805839
@@ -4252,6 +4427,7 @@ db4633d73540c900
 db6dab68b8965326
 db769c2886f00b17
 db7a032ba4581e50
+db8230d5df5071ab
 dba7173b8e672a37
 dba97bb60c27f677
 dbb8236a67fa4418
@@ -4284,6 +4460,7 @@ dd1250ec73958bd7
 dd12f0e464fc7e6d
 dd2010092c98b34e
 dd2aee32c2894e2c
+dd2ca750d67ad044
 dd373e09a1e7377d
 dd3c07f64c5ba245
 dd3c721b6d34fe0f
@@ -4320,6 +4497,7 @@ decf0f3b00b45cb5
 ded7124a8a032dbd
 dee217b64f5814a9
 deecb1e0b3c3a7dc
+def0e1ac9d9c9053
 defc4cc9666bdca0
 defdc9251541a1d8
 df15ead20573cb1c
@@ -4386,6 +4564,7 @@ e27f716542c64ec2
 e285312c51368e33
 e2a04e0429a98c65
 e2d2073dd014c39b
+e2e4425c2ef90347
 e2e9bd6dc0b833d6
 e2ea331dc6374758
 e3076799cfd6152a
@@ -4442,6 +4621,7 @@ e54ba2f9fde851e6
 e5523dc018e4e379
 e55798a07a52e4b0
 e56d41d158f48bb1
+e575fa61924e2330
 e5b97250ddc7924d
 e5c071fa63351647
 e5c111a79b888015
@@ -4472,6 +4652,7 @@ e6e409782870c581
 e71506f371bd5bb4
 e71b9d28a613264a
 e71ee7259511aec0
+e724ed6776ede153
 e726609f6864e314
 e72cb9a042834a65
 e72feee23dcf57a5
@@ -4520,6 +4701,7 @@ ea3aac0f69150586
 ea7a1d5932ad2bed
 ea7a3b695f950854
 ea8ebb637897b46d
+eaa7d7f75538b72c
 eaaed5e2f7200f76
 eab91c239b2fa413
 eabcc4ba165f6553
@@ -4629,10 +4811,12 @@ f08b039989edac5b
 f090750773db0a3d
 f094dcb1daef4f7e
 f0a3b748713beabd
+f0bf8531c01eb20a
 f0c3152e48d8f4a9
 f0d2a35a9857f353
 f0dd49f9e15867f3
 f0e3677b1a4db79c
+f0e48deb82916e8c
 f0ec993f6475b681
 f0ff979418f9718f
 f10e022ac67fe406
@@ -4750,6 +4934,7 @@ f7feee27a7a3d62f
 f80772879f0d6ff7
 f80e226dcd01a3ee
 f8269f70f11b94c9
+f827f836d1d56db2
 f8532b7b707b3114
 f85f0eb4525f6045
 f86ff3345a35a9d9
@@ -4759,6 +4944,7 @@ f89bb18522d647ee
 f8b5c39ec53dd6a6
 f8bde5dd8b6ceb30
 f8c2717a4e510740
+f8c64010fe224bb2
 f8c6e161b0131671
 f8d1b7c77a9ea0e5
 f8d2dd73c660bd38
@@ -4766,12 +4952,14 @@ f8d393cd0b2b7bc3
 f8e21b6dbfb5c3ca
 f916f0f5e6a40f44
 f91c1d41e09e0298
+f9266ca6e9dde01f
 f927e5da23d7e4e8
 f94b63b8723731d8
 f94dd6853483947b
 f966fdaf8bc4be3f
 f9694f7fdb80e79d
 f96a5dfe0bfa1be5
+f990d814c83c4da7
 f999fc6f67ecdbb8
 f9b4e14eff16b4c4
 f9d065d82994d190
@@ -4790,6 +4978,7 @@ fa75b1a211f3b05d
 fa8c55b0737780a2
 fab36c8d6362e5d2
 fab818675c7901ae
+fabd4103759ba5ec
 fad12ab0923253e1
 fae008e02be1f09b
 faee36380d80c106

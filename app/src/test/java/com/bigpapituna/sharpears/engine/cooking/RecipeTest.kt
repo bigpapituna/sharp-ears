@@ -46,11 +46,13 @@ class RecipeTest {
 
     @Test fun theCourseIsSkillsThenDinnersEachTwoSteps() {
         val course = cookingCourse(Recipes.all)
-        assertEquals(listOf(COOK_SKILLS_ID, COOK_DINNERS_ID), course.map { it.id })
+        // 2.32.0: the skills in their seven levels (SKILL_GROUPS), then the dinners; no skill is left for "More skills".
+        assertEquals(SKILL_GROUPS.map { it.id } + COOK_DINNERS_ID, course.map { it.id })
         // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone); 2.23: four light dinners;
-        // cook-basics: eight more skills.
-        assertEquals(listOf(16, 12), course.map { it.lessons.size })
-        assertTrue(course[0].lessons.any { it.id == "cook-eggs-three-ways" })
+        // cook-basics: eight more skills; 2.32.0: 24 more (cook-basics2).
+        assertEquals(listOf(6, 6, 5, 7, 6, 5, 5, 12), course.map { it.lessons.size })
+        assertEquals(40, course.dropLast(1).sumOf { it.lessons.size })
+        assertTrue(course[2].lessons.any { it.id == "cook-eggs-three-ways" })
         for (lv in course) for (l in lv.lessons) {
             assertTrue(l.id.startsWith(COOK_PREFIX))
             assertEquals(2, l.steps.size)
@@ -60,7 +62,7 @@ class RecipeTest {
             assertTrue("2.20 merge: a game step carries no exercise (ui/Subjects.kt draws the session)", l.steps[1].exercise == null)
         }
         // Every ingredient is said in some scene.
-        val eggs = course[0].lessons.first { it.id == "cook-eggs-three-ways" }
+        val eggs = course[2].lessons.first { it.id == "cook-eggs-three-ways" }
         Recipes.of("eggs-three-ways").ingredients.forEach { ing -> assertTrue(ing, eggs.steps[0].text.contains(ing.replaceFirstChar(Char::lowercase))) }
     }
 

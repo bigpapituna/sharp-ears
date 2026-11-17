@@ -63,3 +63,34 @@ art/steps/steps-map.json and scripts/steps-map-basics.json (the borrowed ones no
 - roast-vegetables (`skill_roast_vegetables`): a heavy tray of golden-edged roasted carrots and cauliflower with a lemon half. Steps 4 (a single layer with gaps on the hot tray), 6 (undersides browned, a spatula lifting one), 7 (a fork sliding into a piece).
 - pasta-water (`skill_pasta_water`): glossy spaghetti in a wide pan, a mug of cloudy pasta water beside it. Steps 2 (salt going into the boiling pot), 7 (the mug of cloudy water and tongs lifting the pasta), 8 (tossing the pasta into a glossy sauce).
 - mayonnaise (`skill_mayonnaise`): a bowl of pale mayonnaise and a small bowl of aioli, a lemon half and a garlic clove. Steps 0 (a pasteurised egg carton and an egg), 3 (oil dripping into the yolk while whisking), 4 (the thick stream), 10 (a split sauce and the rescue).
+
+## cook-basics2: the 24 skills of 2.32.0 (no art yet; they borrow the closest existing picture)
+
+Same paths and steps as "cook-basics" above. Covers: `skill_<id with underscores>.webp`, then point `recipeArt` at them (today
+each borrows a technique, skill or dinner picture: PantryPicker.kt lists which). Step photos: today every step borrows a photo
+already on the host or a technique drawable, picked by the words of the step it was made for (scripts/steps-map-basics.json),
+so some are only near: a thermometer step shows an oven, a dough step a stock pot. The steps named here matter most.
+- garlic-ginger-herbs (`skill_garlic_ginger_herbs`): a board with crushed garlic, a knob of ginger half scraped with a spoon, a pile of chopped parsley. Steps 0 (a clove crushed under the knife), 2 (ginger skin scraped off with a spoon edge), 4 (ginger matchsticks).
+- saute-sweat (`skill_saute_sweat`): two pans side by side, pale glossy vegetables in one, golden ones in the other. Steps 4 (soft, see-through, no colour), 7 (browned edges).
+- blanch-steam (`skill_blanch_steam`): bright green beans and broccoli in a bowl of ice water, a steamer basket behind. Steps 4 (greens plunged into ice water), 6 (the steamer basket over two centimetres of water).
+- mashed-potatoes (`skill_mashed_potatoes`): a bowl of smooth mash with a pat of butter melting, a masher beside it. Steps 5 (a knife sliding into a chunk), 7 (mashing in the pot), 8 (warm milk folded in).
+- poach (`skill_poach`): sliced poached chicken breast on a board, a pot of barely shivering liquid behind. Steps 2 (the surface just shivering), 6 (a thermometer in the thickest part).
+- beans-lentils (`skill_beans_lentils`): a pot of creamy white beans and a small pot of green lentils. Steps 0 (picking over dried beans), 4 (a hard boil), 10 (a bean squashed between fingers).
+- boiled-eggs (`skill_boiled_eggs`): four halved eggs in a row, runny to firm. Steps 2 (eggs lowered in on a spoon), 8 (an egg rolled to crack its shell), 10 (the row of halves).
+- omelette (`skill_omelette`): a pale rolled French omelette on a warm plate. Steps 5 (small curds stirred while shaking the pan), 7 (the fold), 9 (rolled out onto the plate).
+- pancake-batter (`skill_pancake_batter`): a stack of thin crepes beside a stack of thick pancakes. Steps 2 (a well in the flour), 7 (a crepe swirled thin), 10 (bubbles on thick pancakes).
+- simple-dough (`skill_simple_dough`): four puffed, spotted flatbreads in a cloth. Steps 3 (kneading with the heel of the hand), 4 (the windowpane test), 6 (the dough doubled), 10 (a flatbread puffing in the pan).
+- brine-marinate (`skill_brine_marinate`): three cooked chicken breasts side by side, cut open, a bowl of brine and a dish of marinade behind. Steps 1 (salt sprinkled on), 5 (breasts in the brine), 11 (the three cut open).
+- crisp-skin-fish (`skill_crisp_skin_fish`): a fillet skin side up, the skin glassy and golden. Steps 1 (a knife back scraping the skin), 4 (pressing the fillet flat in the pan), 6 (the flesh turning pale up the side).
+- breaded-cutlet (`skill_breaded_cutlet`): golden breaded cutlets on a wire rack with a lemon wedge. Steps 2 (the three shallow dishes), 5 (pressing into the crumbs), 9 (the golden underside).
+- stir-fry (`skill_stir_fry`): chicken and vegetables tossed in a wok, glossy with sauce. Steps 4 (everything lined up by the stove), 6 (chicken in one layer in a smoking wok), 10 (the sauce going in).
+- roast-chicken (`skill_roast_chicken`): a golden whole roast chicken in its tin, carved legs beside it. Steps 0 (patting the bird dry), 7 (a thermometer in the thigh), 9 (taking off a leg).
+- cheese-sauce (`skill_cheese_sauce`): macaroni in a glossy cheese sauce in a pot. Steps 5 (cheese stirred in off the heat), 10 (pasta tipped into the sauce).
+- gravy (`skill_gravy`): dark glossy gravy poured from a jug, a roasting pan behind. Steps 0 (the fat rising in the jug), 4 (the roux in the roasting pan), 7 (gravy coating a spoon).
+- brown-butter (`skill_brown_butter`): a pale pan of nutty brown butter with dark flecks. Steps 3 (the hazelnut-brown flecks), 6 (burnt, too far, for comparison).
+- hollandaise (`skill_hollandaise`): a bowl of thick pale-yellow hollandaise over a pot, a whisk, asparagus beside. Steps 4 (whisking over the pot), 7 (the butter's thin stream).
+- custard (`skill_custard`): a jug of pouring custard, a wooden spoon with a clean finger line on its back. Steps 3 (hot milk into the yolks), 6 (the finger line on the spoon), 8 (the bowl over ice).
+- pesto (`skill_pesto`): a jar of green pesto, basil, pine nuts and Parmesan around it. Steps 0 (pine nuts toasting), 6 (oil poured in while it runs), 9 (oil over the jar's top).
+- pureed-soup (`skill_pureed_soup`): a bowl of smooth orange carrot soup with a swirl of cream. Steps 3 (onions sweating soft), 8 (blending, the jug half full, a towel on the lid).
+- curry-base (`skill_curry_base`): a pan of deep red-brown curry base with chickpeas, oil shining at the edge. Steps 2 (cumin seeds sizzling), 3 (onions deep golden), 7 (the paste thick with oil at its edges).
+- braise (`skill_braise`): beef pieces in a dark glossy sauce in a heavy pot. Steps 2 (browning beef in batches), 7 (the lidded pot going into the oven), 8 (a piece pulled apart with a fork).

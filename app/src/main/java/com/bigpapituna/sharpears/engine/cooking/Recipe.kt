@@ -42,10 +42,8 @@ object Recipes {
      * (the coach's rewrites, {"key","orig","coach"} rows) are not recipes and are never listed.
      */
     val BUNDLED: List<String> = listOf(
-        // Skills, in the plan's order (docs/PACKS-PLAN.md "Cooking"); cook-basics: eight more, where a learner meets them
-        // (seasoning right after pan heat, broth beside stock, the sauces after the pan sauce, pasta beside rice).
-        "knife-cuts", "pan-heat", "season-to-taste", "eggs-three-ways", "roast-vegetables", "caramelised-onions", "pan-sauce",
-        "tomato-sauce", "roux-white-sauce", "stock", "broth", "vinaigrette", "mayonnaise", "rice", "pasta-water", "searing",
+        // Skills, in the road's order: 2.32.0, the seven levels of SKILL_GROUPS (CourseCooking.kt, docs/basics-road.md).
+        *SKILL_GROUPS.flatMap { it.ids }.toTypedArray(),
         // Dinners, the quick and familiar first, the long simmer last.
         "garlic-tomato-spaghetti", "shakshuka", "potato-onion-frittata", "salmon-lemon-rice", "parmesan-risotto",
         "steak-pan-sauce-greens", "lemon-chicken-potatoes", "beef-bolognese",

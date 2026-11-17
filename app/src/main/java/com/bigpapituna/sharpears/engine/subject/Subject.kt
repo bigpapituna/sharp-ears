@@ -5,7 +5,7 @@ import com.bigpapituna.sharpears.engine.CourseLesson
 import com.bigpapituna.sharpears.engine.CourseLevel
 import com.bigpapituna.sharpears.engine.CoursePath
 import com.bigpapituna.sharpears.engine.chess.COURSE_CHESS
-import com.bigpapituna.sharpears.engine.cooking.COOK_SKILLS_ID
+import com.bigpapituna.sharpears.engine.cooking.COOK_DINNERS_ID
 import com.bigpapituna.sharpears.engine.cooking.COURSE_COOKING
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.cookLesson
@@ -92,8 +92,9 @@ object Courses {
     /**
      * The road of a subject other than piano: its course as written, every lesson counted, nothing an extra. Piano's road is the
      * person's own CoursePath (the kid pages, placement), which the caller keeps. 2.21: cooking's road is its Skills (the
-     * dinners are Tonight's menu, not stops), so a dinner leads on to nothing and the gallery counts the skills.
+     * dinners are Tonight's menu, not stops), so a dinner leads on to nothing and the gallery counts the skills. 2.32.0: the
+     * skills are seven levels (SKILL_GROUPS), all on the road in order; only Dinners is left off.
      */
     fun path(subject: Subject): CoursePath = CoursePath(firstUnitId = "",
-        course = of(subject).let { c -> if (subject == Subject.COOKING) c.filter { it.id == COOK_SKILLS_ID } else c })
+        course = of(subject).let { c -> if (subject == Subject.COOKING) c.filter { it.id != COOK_DINNERS_ID } else c })
 }

@@ -15,8 +15,12 @@ The course narrated in a coach's voice (2.16 hook, NaturalVoice via Extras.narra
 app/src/afterdark/assets/coach/<voice>/course/<key>[_w|_m].ogg (same settings). A voice with no such folder keeps an empty
 course folder: its lines fall back to the normal voice. 2.16.2: with app/build/voice-lines.txt there (SpokenCatalogTest writes
 it: run the tests first), only keys still in the catalog ship (orphans are skipped and named), the grown-up lines (speed 1.0)
-with no recording are listed (they fall back to the normal voice), and course .ogg files no longer wanted are removed. The
-course's files convert in parallel (about 2,600 for one voice).
+with no recording are listed (they fall back to the normal voice), and the course .ogg of an index row whose key left the
+catalog is removed. The course's files convert in parallel (about 2,600 for one voice).
+2.32.0: the course folder also holds files this script never made: Liam's Qwen3 renders of the cooking lines (<key>.ogg,
+<key>_w/_m), the heat dial's sweet and spicy takes (<key>_s.ogg, <key>_h.ogg) and other recorded gap lines. So it removes
+only a file it would make from one of its own index rows (a row whose key is no longer in the catalog); every other file in
+course/ is left alone. ponytail: a row taken out of an index altogether leaves its old .ogg behind; delete it by hand.
 
 Run from the repo root:  python scripts/coach_bank.py [bank] [ffmpeg.exe]
 """
@@ -153,7 +157,7 @@ def course(v: str, out: Path):
     cat = catalog()
     if cat is None:
         print(f"{v} course: no {CATALOG} (run SpokenCatalogTest first): converting every recording, orphans unchecked")
-    jobs, orphans, keys = [], [], set()
+    jobs, orphans, keys, dropped = [], [], set(), set()
     for folder, e in [(f, e) for f in folders for e in json.loads((f / "index.json").read_text(encoding="utf-8"))]:
         who = e.get("for", "any")
         if who not in ("any", "w", "m"):
@@ -161,6 +165,7 @@ def course(v: str, out: Path):
         stem = e["key"] if who == "any" else f"{e['key']}_{who}"
         if cat is not None and e["key"] not in cat:
             orphans.append(f"{stem}: {e.get('orig', '')}")
+            dropped.add(f"{stem}.ogg")
             continue
         src = folder / f"{stem}.mp3"
         if not src.exists():
@@ -175,7 +180,7 @@ def course(v: str, out: Path):
                 print(f"{v} course: {i}/{len(todo)} converted")
     keep = {d.name for _, d in jobs}
     for old in out.glob("*.ogg"):
-        if old.name not in keep:
+        if old.name in dropped and old.name not in keep:      # only its own rows' files (2.32.0)
             old.unlink()
     size = sum(d.stat().st_size for _, d in jobs)
     print(f"{v} course: {len(jobs)} narrated files for {len(keys)} lines, {size / 1e6:.2f} MB ({len(todo)} converted now)")

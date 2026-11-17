@@ -83,10 +83,12 @@ class SubjectTest {
         assertEquals("uke-2", road.after(lv.lessons[0])?.id)
         assertEquals("0 of 2 lessons", road.progressLine({ false }, { false }))
         for (s in Subject.entries - PIANO - COOKING) assertEquals(s.name, Courses.of(s).sumOf { it.lessons.size }, Courses.path(s).lessons.size)
-        // 2.21: cooking's road is its skills (eight, then 16 with cook-basics); the dinners are Tonight's menu, still found by id, leading on to nothing.
+        // 2.21: cooking's road is its skills (eight, then 16 with cook-basics, 40 in seven levels in 2.32.0); the dinners are
+        // Tonight's menu, still found by id, leading on to nothing.
         val cooking = Courses.path(COOKING)
-        assertEquals(listOf(com.bigpapituna.sharpears.engine.cooking.COOK_SKILLS_ID), cooking.levels.map { it.id })
-        assertEquals(16, cooking.lessons.size)
+        assertEquals(com.bigpapituna.sharpears.engine.cooking.SKILL_GROUPS.map { it.id }, cooking.levels.map { it.id })
+        assertEquals(40, cooking.lessons.size)
+        assertEquals(40, cooking.counted.size)
         val dinner = Courses.lesson("cook-shakshuka")!!
         assertNull(cooking.levelOf(dinner))
         assertNull(cooking.after(dinner))

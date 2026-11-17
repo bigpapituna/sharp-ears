@@ -3691,3 +3691,83 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   until the rest land the coach shows these lines and does not say them. 981 `_s` rows keep the screen's digits ("1 carrot",
   "220 degrees"), as the recorded takes did. coach_bank.py still deletes course .ogg files not in its indexes (it would take the
   `_s` / `_h` files). Roy's read of the spicy lines before the render is the real check.
+
+## 2.32.0 cook-basics2: 24 more skills, the Skills road in seven levels (2026-11-17, branch `cook-heat` from 2.31.0 a5984ede, versionCode 66)
+- Roy: the basics a home cook builds on, 24 more, so the Skills tab goes from 16 lessons to 40. Merged with merge commits:
+  cook-fun (89cddede, Liam's 733 recorded 2.30.0 kitchen lines, files only) as d32b4ab3, cook-basics2 (d27deafa, the 24
+  lessons as content files, reviewed: assets/cooking/<id>.json, talk/<id>.json, scripts/basics2/<id>.coach.json, and
+  docs/basics-road.md) as 593f15f3; both clean. Then this commit. Not pushed; main, cook-video and cook-fun untouched.
+- The road (engine/cooking/CourseCooking.kt `SKILL_GROUPS`, docs/basics-road.md's seven groups as proposed: the cross-references
+  and BasicsTest's old order rules held, so nothing moved): each group is a CourseLevel with its one line.
+  - First moves "Knife, heat and salt: the three things every dish starts with.": knife-cuts, garlic-ginger-herbs, pan-heat,
+    season-to-taste, saute-sweat, caramelised-onions.
+  - Water and steam "Boil, simmer, steam and poach: cooking with water.": rice, pasta-water, blanch-steam, mashed-potatoes,
+    poach, beans-lentils.
+  - Eggs, batter and dough "Eggs in every state, then what flour and eggs make together.": eggs-three-ways, boiled-eggs,
+    omelette, pancake-batter, simple-dough.
+  - Browning and crisping "Salt ahead, then high heat for a crust, crisp skin and colour.": brine-marinate, searing,
+    crisp-skin-fish, breaded-cutlet, stir-fry, roast-vegetables, roast-chicken.
+  - Pan and flour sauces "Sauces built in the pan, or thickened with a roux.": pan-sauce, roux-white-sauce, cheese-sauce, gravy,
+    tomato-sauce, brown-butter.
+  - Whisked and blended sauces "Emulsions, a custard and a green sauce: oil, yolks and patience.": vinaigrette, mayonnaise,
+    hollandaise, custard, pesto.
+  - Low and slow "Stocks, soups, a curry base and a braise: the long pots.": stock, broth, pureed-soup, curry-base, braise.
+  Recipes.BUNDLED takes its skills from SKILL_GROUPS (one list, so they cannot disagree). cookingCourse builds the seven levels,
+  then Dinners; a skill no group lists would land in a last "More skills" level (COOK_SKILLS_ID, kept for it; none does).
+  Courses.path(COOKING) now leaves out Dinners instead of keeping the one Skills level, so the road, the gallery and Today count
+  the 40 ("0 of 40 lessons"), Next lesson runs on from one level into the next, a dinner is on no level and leads on to nothing.
+  Unchanged and tested: the 16 old lesson ids (stored progress), a dinner's "New to ...?" link (Recipes.find + cookLesson, no
+  level), the first-skill voice note (category "skill", every new lesson has it). Level ids are new (nothing stores one).
+  The old line "No shopping." is gone with the single level (groups 4 and 7 need meat or fish).
+- Wired as 2.30.0 wired its eight: assets read by the real parsers (BasicsTest.eachIsReadByTheAppsOwnParsers: Recipes.parse,
+  Talks.parse; nothing failed, so no content changed); the spoken catalog (reads Courses; packs-spoken-keys.txt regenerated:
+  189 lines more, none of the old ones gone, the old 16 only moved); pictures: recipeArt (PantryPicker.kt) and
+  TECHNIQUE_PHOTOS (CourseCooking.kt) borrow the closest picture the app ships, step photos borrow one already on the host or a
+  technique drawable per step (scripts/steps-map-basics.json, picked by the words of the step each photo was made for;
+  scripts/step_photos.py regenerated StepPhotos.kt: 600 steps, still the same 159 host files, so nothing new to upload; it was
+  run without rewriting art/steps/upload-list.txt, which would come out identical). docs/ART-REQUESTS.md "cook-basics2" lists the
+  covers and the steps that matter most. Coach rows: the 273 rows of scripts/basics2 appended to coach_cooking.json in its shape
+  {key, orig, coach}, key = SpokenCatalog.key(orig) (no clash, every orig a step in order, one tag first, the plain words whole);
+  cooking_gap.py then added 1,179 clean-register rows (819 tips, 268 questions, 47 what you need, 45 lesson lines).
+- "Uses" chips (Kitchen.SKILLS), only where a step does the lesson's move: Crisp skin ("fillets in the pan, skin side down":
+  the salmon), Steaming ("blanch", "steam for": the chicken and green beans), Curry base ("curry powder", "garam masala",
+  "cumin seeds": the chickpea curry), Garlic and ginger ("the ginger": the curry and the turkey cups); Stir-fry, Marinating,
+  Poaching, Braising, Brown butter and Beans and lentils name moves no bundled dinner makes (library dishes may: "stir-fry
+  until", "the marinade", "poached egg", "brown butter", "the lentils"). No chip for gravy, custard, pesto (a dish pours them
+  in) or for words that mislead ("batter" and "mash" in a banana bread). Today's chips: BasicsTest prints them.
+- The kitchen's features in the new lessons (Basics2PlayTest): the taste card on 11 steps, each a "taste, then salt (or lemon,
+  or cayenne) if it needs it" (garlic-ginger-herbs 10, blanch-steam 10, mashed-potatoes 10, poach 8, cheese-sauce 6, gravy 8,
+  brown-butter 5, hollandaise 8, pesto 7, pureed-soup 10, braise 11); the content's own "taste": false keeps it off the
+  side-by-side tasting, the custard's sugar, the stir-fry's too salty or sweet, the curry's sugar for sharp tomatoes; a bite for
+  doneness never has it (28 bundled steps now, CookPlayTest's range 6..32). Wait moments: every timer of 150 s or more is due a
+  card in CHATTY (21 lessons; garlic, the omelette and brown butter have none that long). Cooking together: turns, handoffs and
+  the two-half checklist in every new lesson. Help and the heat dial need nothing per lesson. Hosted clips: HostedClipsTest
+  takes all 32 basics from a map; the dry run of stage_builtin_clips.plan (scratch output folder, D:\ai\sharp-ears-media read
+  only) gives the staged map exactly (98 steps in 20 recipes, version 3db11248): no pick exists for any new lesson, so their
+  steps show photos until clips are approved into D:\ai\sharp-ears-steps\picks as `<id>-<i>.mp4` and staged.
+- Scripts: coach_bank.py's course step now removes only the .ogg of one of its own index rows whose key left the catalog;
+  every other course file (the Qwen renders, the `_s` / `_h` takes, recorded gap lines) is left alone (not run). New
+  scripts/coach_heat.py (coach_tones.py's way): copies the recorded `<id>.ogg` of scripts/liam_heat_moments.json's 69 rows from
+  a folder (default D:\tts-liam\qwen_gap231a\app_opus) into male_us/ and replaces its rows in male_us/lines.json with {id,
+  moment, for, caption, ms, heat}; idempotent, a copy already in the bank counts, rerun after coach_bank.py and coach_tones.py.
+  Not run on real files; its row logic was checked on a scratch folder with fake files and a stub duration.
+- The recording list, the 2.30.0 way (CookingVoiceTest.exportTheLines with COOK_LINES_OUT and COOK_RECIPES =
+  `D:\ai\sharp-ears-media\recipes` plus Trending W45, then `python scripts/cooking_gap.py <export>`): 11,959 lines,
+  scripts/liam_cooking_gap.json 6,803 rows (the 733 of cook-fun are recorded now and gone from it; the 5,216 of liam_gap_231
+  stay). New: scripts/liam_gap_232.json, the 1,587 rows in neither liam_gap_231.json nor cook-fun's list as they stood at
+  a5984ede, all from the 24 lessons: 273 steps, 819 tips, 268 questions, 47 what you need, 45 lesson lines (24 "Next: the
+  lesson ..." and 21 reading steps' whole text), and 135 sweet `_s` takes of the steps whose take flirts ("file": <key>_s; the
+  tips, questions and the rest are one tag and the plain words, so they need none). Render by "file".
+- Version 2.32.0 (66); What's new in the afterdark door's map, as 2.30.0: the 24 skills and the seven levels.
+- Tests: afterdark (`-Psharpears.afterdark=true --max-workers=6 testDebugUnitTest`) 2,361, 2 failed, both allowed:
+  PopPrivateTest (no secrets.properties) and CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines ("... of 769 (769 of them
+  in scripts/liam_cooking_gap.json, not yet recorded; not listed: [])": 2.31's unrecorded lines and the 24 lessons' catalog
+  lines). CookingVoiceTest passes (every cooking line without Liam is in the list). Keyless (`-Psharpears.afterdark=false`)
+  2,287, only PopPrivateTest. 2.31.0 had 2,356 and 2,282. New: BasicsTest's parser, road and seven-level tests (it now covers
+  all 32 basics), Basics2PlayTest (3: taste, waits, Cooking together). Changed to the new counts, not loosened: RecipeTest
+  (seven levels then Dinners, 6/6/5/7/6/5/5 and 12), CourseContentTest (40 and 12), SubjectTest (the seven level ids, 40),
+  CookPlayTest (taste range 6..32), HostedClipsTest (all 32 basics), packs-spoken-keys.txt.
+- Open: Liam's render of liam_gap_232.json (1,587 rows; until then, with the coach on, these lines show and are not said),
+  besides 2.31's 5,216 + 69; the covers and step photos (docs/ART-REQUESTS.md "cook-basics2"; some borrowed step photos are
+  only near); clips for the 32 basics; Roy's read of the 273 step takes (the reviewer's pass is the only one); never run on an
+  emulator or a phone (seven banners on the Skills road, the new chips on a narrow card); not pushed.

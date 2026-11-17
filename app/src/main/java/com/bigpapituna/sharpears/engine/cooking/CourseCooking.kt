@@ -16,8 +16,35 @@ import com.bigpapituna.sharpears.engine.theory.Scene
  */
 
 const val COOK_PREFIX = "cook-"
+/** The Skills road was this one level until 2.32.0; now only a skill no group lists would land in it (none does). */
 const val COOK_SKILLS_ID = "cook-skills"
 const val COOK_DINNERS_ID = "cook-dinners"
+
+/** A level of the Skills road: its id, title, one-line description and its lessons' recipe ids in a learner's order. */
+data class SkillGroup(val id: String, val title: String, val about: String, val ids: List<String>)
+
+/**
+ * 2.32.0 (docs/basics-road.md): the 40 skills in seven levels, from knife and heat to the long pots. A lesson that names
+ * another ("as in the white sauce lesson") comes after it, but for two asides about leftovers (poach keeps its liquid as a
+ * broth, roast chicken its carcass for the stock). Recipes.BUNDLED lists the skills in this order. The 16 skills from before
+ * keep their ids, so their progress stands; the level ids are new (nothing stores a level id).
+ */
+val SKILL_GROUPS: List<SkillGroup> = listOf(
+    SkillGroup("cook-first-moves", "First moves", "Knife, heat and salt: the three things every dish starts with.",
+        listOf("knife-cuts", "garlic-ginger-herbs", "pan-heat", "season-to-taste", "saute-sweat", "caramelised-onions")),
+    SkillGroup("cook-water", "Water and steam", "Boil, simmer, steam and poach: cooking with water.",
+        listOf("rice", "pasta-water", "blanch-steam", "mashed-potatoes", "poach", "beans-lentils")),
+    SkillGroup("cook-eggs-dough", "Eggs, batter and dough", "Eggs in every state, then what flour and eggs make together.",
+        listOf("eggs-three-ways", "boiled-eggs", "omelette", "pancake-batter", "simple-dough")),
+    SkillGroup("cook-browning", "Browning and crisping", "Salt ahead, then high heat for a crust, crisp skin and colour.",
+        listOf("brine-marinate", "searing", "crisp-skin-fish", "breaded-cutlet", "stir-fry", "roast-vegetables", "roast-chicken")),
+    SkillGroup("cook-pan-sauces", "Pan and flour sauces", "Sauces built in the pan, or thickened with a roux.",
+        listOf("pan-sauce", "roux-white-sauce", "cheese-sauce", "gravy", "tomato-sauce", "brown-butter")),
+    SkillGroup("cook-whisked", "Whisked and blended sauces", "Emulsions, a custard and a green sauce: oil, yolks and patience.",
+        listOf("vinaigrette", "mayonnaise", "hollandaise", "custard", "pesto")),
+    SkillGroup("cook-low-slow", "Low and slow", "Stocks, soups, a curry base and a braise: the long pots.",
+        listOf("stock", "broth", "pureed-soup", "curry-base", "braise")),
+)
 
 /** The step the session runs under: said as the session opens, before the recipe's first step. */
 const val COOK_ALONG = "Cook along with me. Say next, or tap it, when a step is done."
@@ -52,6 +79,31 @@ internal val TECHNIQUE_PHOTOS: Map<String, List<List<String>>> = mapOf(
     "roast-vegetables" to listOf(listOf("technique_sear_crust")),
     "pasta-water" to listOf(listOf("technique_simmer_boil")),
     "mayonnaise" to listOf(listOf("technique_emulsion")),
+    // 2.32.0 (cook-basics2): the 24 more, the same way (a scene with no list shows the lesson's stand-in picture).
+    "garlic-ginger-herbs" to listOf(listOf("technique_mince", "technique_julienne", "technique_chiffonade"), listOf("technique_pan_hot")),
+    "saute-sweat" to listOf(listOf("technique_dice", "technique_pan_hot")),
+    "blanch-steam" to listOf(listOf("technique_simmer_boil")),
+    "mashed-potatoes" to listOf(listOf("technique_simmer_boil")),
+    "poach" to listOf(listOf("technique_simmer_boil"), listOf("technique_resting")),
+    "beans-lentils" to listOf(listOf("technique_simmer_boil"), listOf("technique_simmer_boil")),
+    "boiled-eggs" to listOf(listOf("technique_simmer_boil")),
+    "omelette" to listOf(listOf("technique_pan_hot")),
+    "pancake-batter" to listOf(listOf("technique_emulsion"), listOf("technique_pan_hot")),
+    "simple-dough" to listOf(listOf("technique_pan_hot"), listOf("technique_pan_hot")),
+    "brine-marinate" to listOf(listOf("technique_resting"), listOf("technique_sear_crust")),
+    "crisp-skin-fish" to listOf(listOf("technique_pan_hot", "technique_sear_crust")),
+    "breaded-cutlet" to listOf(listOf("technique_sear_crust"), listOf("technique_pan_hot")),
+    "stir-fry" to listOf(listOf("technique_julienne", "technique_pan_hot"), listOf("technique_mince"), listOf("technique_pan_hot")),
+    "roast-chicken" to listOf(listOf("technique_resting")),
+    "cheese-sauce" to listOf(listOf("technique_emulsion"), listOf("technique_simmer_boil")),
+    "gravy" to listOf(listOf("technique_fond"), listOf("technique_simmer_boil")),
+    "brown-butter" to listOf(listOf("technique_fond")),
+    "hollandaise" to listOf(listOf("technique_emulsion"), listOf("technique_emulsion")),
+    "custard" to listOf(listOf("technique_emulsion")),
+    "pesto" to listOf(listOf("technique_chiffonade", "technique_emulsion"), listOf("technique_chiffonade")),
+    "pureed-soup" to listOf(listOf("technique_dice", "technique_simmer_boil"), listOf("technique_simmer_boil")),
+    "curry-base" to listOf(listOf("technique_dice"), listOf("technique_mince"), listOf("technique_simmer_boil")),
+    "braise" to listOf(listOf("technique_sear_crust"), listOf("technique_dice"), listOf("technique_simmer_boil")),
     "garlic-tomato-spaghetti" to listOf(listOf("technique_mince"), listOf("technique_chiffonade")),
     "shakshuka" to listOf(listOf("technique_dice"), listOf("technique_simmer_boil")),
     "potato-onion-frittata" to listOf(listOf("technique_dice"), listOf("technique_emulsion")),
@@ -78,10 +130,18 @@ private fun needs(r: Recipe): Step {
     return Step(StepKind.READ, scenes.joinToString(" ") { it.caption }, scenes = scenes)
 }
 
-fun cookingCourse(recipes: List<Recipe>): List<CourseLevel> = listOf(
-    CourseLevel(COOK_SKILLS_ID, "Skills", "The moves every dinner is made of. No shopping.", recipes.filter { it.skill }.map(::cookLesson)),
-    CourseLevel(COOK_DINNERS_ID, "Dinners", "Whole meals, a step at a time.", recipes.filter { !it.skill }.map(::cookLesson)),
-)
+/**
+ * The skill levels ([SKILL_GROUPS], each with those of [recipes] it lists, an empty one left out), then Dinners. A skill no
+ * group lists (none bundled: RecipeTest holds that) is not lost: it goes in a last "More skills" level, [COOK_SKILLS_ID].
+ */
+fun cookingCourse(recipes: List<Recipe>): List<CourseLevel> {
+    val skills = recipes.filter { it.skill }.associateBy { it.id }
+    val listed = SKILL_GROUPS.flatMap { it.ids }.toSet()
+    val rest = skills.values.filter { it.id !in listed }.map(::cookLesson)
+    return SKILL_GROUPS.map { g -> CourseLevel(g.id, g.title, g.about, g.ids.mapNotNull(skills::get).map(::cookLesson)) }.filter { it.lessons.isNotEmpty() } +
+        listOfNotNull(CourseLevel(COOK_SKILLS_ID, "More skills", "The moves every dinner is made of.", rest).takeIf { rest.isNotEmpty() }) +
+        CourseLevel(COOK_DINNERS_ID, "Dinners", "Whole meals, a step at a time.", recipes.filter { !it.skill }.map(::cookLesson))
+}
 
 /** The recipe behind a cooking lesson id, or null for any other lesson. */
 fun recipeIdOf(lessonId: String): String? = lessonId.takeIf { it.startsWith(COOK_PREFIX) }?.removePrefix(COOK_PREFIX)

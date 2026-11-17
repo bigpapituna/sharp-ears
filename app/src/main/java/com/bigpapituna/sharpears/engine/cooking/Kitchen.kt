@@ -2,8 +2,9 @@ package com.bigpapituna.sharpears.engine.cooking
 
 /*
  * 2.21 kitchen (CLAUDE.md "2.21.0 kitchen"): cooking is three areas, not one road. Tonight is a menu of shelves, Skills the
- * eight skills as a short road, the Cookbook what you have cooked. The rules behind Tonight's cards and the recipe page live
- * here, Android-free (KitchenTest): the shelves, the skills a dish uses, its difficulty, servings and the week's grocery list.
+ * skills as a road (eight, 40 in seven levels since 2.32.0), the Cookbook what you have cooked. The rules behind Tonight's
+ * cards and the recipe page live here, Android-free (KitchenTest): the shelves, the skills a dish uses, its difficulty,
+ * servings and the week's grocery list.
  */
 
 /** Tonight's shelves, in the order they show. Trending is the media host's (Trending.kt); the pantry is "What have you got?". */
@@ -51,6 +52,21 @@ object Kitchen {
         SkillChip("caramelised-onions", "Caramelised onions") to listOf("caramelise", "caramelize"),
         SkillChip("roast-vegetables", "Roasting") to listOf("roast for", "roast the", "roast until"),
         SkillChip("mayonnaise", "Mayonnaise") to listOf("mayonnaise", "aioli"),
+        // 2.32.0 (cook-basics2): only words a step says when it does the lesson's move. Bundled dinners today: the salmon shows
+        // Crisp skin, the chicken and green beans Steaming, the chickpea curry Curry base, it and the turkey cups Garlic and
+        // ginger. The rest name moves no bundled dinner makes yet (a library dish may: "stir-fry until", "the marinade").
+        // No chip for a lesson a dish only borrows from (gravy, a custard, pesto stirred in) or whose words mislead ("batter",
+        // "mash" in a banana bread).
+        SkillChip("crisp-skin-fish", "Crisp skin") to listOf("fillets in the pan, skin side down", "skin side down in the pan"),
+        SkillChip("blanch-steam", "Steaming") to listOf("blanch", "steam for"),
+        SkillChip("curry-base", "Curry base") to listOf("curry powder", "garam masala", "cumin seeds"),
+        SkillChip("garlic-ginger-herbs", "Garlic and ginger") to listOf("the ginger"),
+        SkillChip("stir-fry", "Stir-fry") to listOf("stir-fry", "stir fry", "wok"),
+        SkillChip("brine-marinate", "Marinating") to listOf("marinade", "marinate", "brine"),
+        SkillChip("poach", "Poaching") to listOf("poach"),
+        SkillChip("braise", "Braising") to listOf("braise"),
+        SkillChip("brown-butter", "Brown butter") to listOf("brown butter"),
+        SkillChip("beans-lentils", "Beans and lentils") to listOf("the lentils", "dried beans", "soak the beans"),
         SkillChip("knife-cuts", "Knife work") to listOf("dice", "mince", "chop", "slice", "julienne", "halve"),
         SkillChip("pan-heat", "Pan heat") to listOf("shimmer", "heat the oil", "heat the olive oil", "heavy pan"),
     )

@@ -88,6 +88,31 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "roast-vegetables" -> R.drawable.technique_sear_crust
     "pasta-water" -> R.drawable.dinner_spaghetti
     "mayonnaise" -> R.drawable.technique_emulsion
+    // 2.32.0 (cook-basics2): the same, for the 24 more (docs/ART-REQUESTS.md "cook-basics2").
+    "garlic-ginger-herbs" -> R.drawable.technique_mince
+    "saute-sweat" -> R.drawable.technique_dice
+    "blanch-steam" -> R.drawable.technique_simmer_boil
+    "mashed-potatoes" -> R.drawable.dinner_lemon_chicken
+    "poach" -> R.drawable.technique_simmer_boil
+    "beans-lentils" -> R.drawable.dinner_curry
+    "boiled-eggs" -> R.drawable.skill_eggs
+    "omelette" -> R.drawable.dinner_frittata
+    "pancake-batter" -> R.drawable.technique_emulsion
+    "simple-dough" -> R.drawable.technique_pan_hot
+    "brine-marinate" -> R.drawable.technique_resting
+    "crisp-skin-fish" -> R.drawable.dinner_salmon
+    "breaded-cutlet" -> R.drawable.technique_sear_crust
+    "stir-fry" -> R.drawable.dinner_turkey_cups
+    "roast-chicken" -> R.drawable.dinner_lemon_chicken
+    "cheese-sauce" -> R.drawable.skill_pan_sauce
+    "gravy" -> R.drawable.technique_fond
+    "brown-butter" -> R.drawable.skill_pan_sauce
+    "hollandaise" -> R.drawable.technique_emulsion
+    "custard" -> R.drawable.technique_emulsion
+    "pesto" -> R.drawable.technique_chiffonade
+    "pureed-soup" -> R.drawable.skill_stock
+    "curry-base" -> R.drawable.dinner_curry
+    "braise" -> R.drawable.dinner_bolognese
     "garlic-tomato-spaghetti" -> R.drawable.dinner_spaghetti
     "shakshuka" -> R.drawable.dinner_shakshuka
     "potato-onion-frittata" -> R.drawable.dinner_frittata

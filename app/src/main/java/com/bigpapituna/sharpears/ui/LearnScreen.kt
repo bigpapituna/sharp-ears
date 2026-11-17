@@ -185,7 +185,7 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
             label = "learnTab") { t ->
             when (t) {
                 // 2.20: each subject's road is its own (scrolled to its own next lesson); one with no lessons yet says so.
-                // 2.21: cooking's Skills tab is its road (Courses.path: the eight skills), drawn the same way.
+                // 2.21: cooking's Skills tab is its road (Courses.path: its skills, seven levels since 2.32.0), drawn the same way.
                 LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> androidx.compose.runtime.key(subject) {
                     if (path.lessons.isEmpty()) SubjectSoon(subject) else Road(done, onOpen, path, grownUp, pinned, skipped, chords,
                     // Simple's "Show more" (2.7; a layout since 2.8) brings the other three tabs.
