@@ -25,9 +25,9 @@ class CourseContentTest {
         val steps get() = (map["steps"] as List<*>).map { it as Map<*, *> }
     }
 
-    /** Every recipe file; coach_cooking.json beside them is the coach rewrite, clips.json the streamed clips (2.20.2), neither a recipe. */
+    /** Every recipe file; coach_cooking.json beside them is the coach rewrite, not a recipe (cook-hosted: clips.json is on the host now). */
     private val recipes: List<Recipe> by lazy {
-        val files = cooking.listFiles { f -> f.extension == "json" && f.nameWithoutExtension !in setOf("coach_cooking", "clips") }!!.sortedBy { it.name }
+        val files = cooking.listFiles { f -> f.extension == "json" && f.nameWithoutExtension != "coach_cooking" }!!.sortedBy { it.name }
         files.map { Recipe(it.name, MiniJson.read(it.readText()) as Map<*, *>) }
     }
 

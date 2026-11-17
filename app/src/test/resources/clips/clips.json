@@ -1,0 +1,143 @@
+{
+ "clips": {
+  "beef-bolognese": {
+   "0": "cooking/clips/beef-bolognese/clip-0-35c3b126.mp4",
+   "1": "cooking/clips/beef-bolognese/clip-1-54694af8.mp4",
+   "10": "cooking/clips/beef-bolognese/clip-10-6e454923.mp4",
+   "2": "cooking/clips/beef-bolognese/clip-2-79f5ab13.mp4",
+   "7": "cooking/clips/beef-bolognese/clip-7-71adafa9.mp4",
+   "8": "cooking/clips/beef-bolognese/clip-8-62230e7e.mp4"
+  },
+  "chickpea-spinach-curry": {
+   "0": "cooking/clips/chickpea-spinach-curry/clip-0-35c3b126.mp4",
+   "1": "cooking/clips/chickpea-spinach-curry/clip-1-79f5ab13.mp4"
+  },
+  "cod-tomato-olive-beans": {
+   "0": "cooking/clips/cod-tomato-olive-beans/clip-0-a1ca621c.mp4",
+   "4": "cooking/clips/cod-tomato-olive-beans/clip-4-d5f53686.mp4",
+   "5": "cooking/clips/cod-tomato-olive-beans/clip-5-9eef40a7.mp4",
+   "7": "cooking/clips/cod-tomato-olive-beans/clip-7-95afe5c0.mp4",
+   "8": "cooking/clips/cod-tomato-olive-beans/clip-8-c1c4b315.mp4"
+  },
+  "eggs-three-ways": {
+   "1": "cooking/clips/eggs-three-ways/clip-1-e03294c5.mp4",
+   "10": "cooking/clips/eggs-three-ways/clip-10-03286b4e.mp4",
+   "2": "cooking/clips/eggs-three-ways/clip-2-ec38bf85.mp4",
+   "3": "cooking/clips/eggs-three-ways/clip-3-e63e13fa.mp4",
+   "6": "cooking/clips/eggs-three-ways/clip-6-6b03c83d.mp4"
+  },
+  "garlic-tomato-spaghetti": {
+   "6": "cooking/clips/garlic-tomato-spaghetti/clip-6-94509e84.mp4"
+  },
+  "knife-cuts": {
+   "0": "cooking/clips/knife-cuts/clip-0-804414bf.mp4",
+   "1": "cooking/clips/knife-cuts/clip-1-6a086d26.mp4",
+   "3": "cooking/clips/knife-cuts/clip-3-e415dd76.mp4",
+   "5": "cooking/clips/knife-cuts/clip-5-35c3b126.mp4",
+   "8": "cooking/clips/knife-cuts/clip-8-79f5ab13.mp4",
+   "9": "cooking/clips/knife-cuts/clip-9-63f76281.mp4"
+  },
+  "lemon-chicken-potatoes": {
+   "0": "cooking/clips/lemon-chicken-potatoes/clip-0-44a7dceb.mp4",
+   "12": "cooking/clips/lemon-chicken-potatoes/clip-12-de21f58e.mp4",
+   "2": "cooking/clips/lemon-chicken-potatoes/clip-2-eec8ef33.mp4",
+   "5": "cooking/clips/lemon-chicken-potatoes/clip-5-4fd0451a.mp4"
+  },
+  "lemon-garlic-chicken-beans": {
+   "0": "cooking/clips/lemon-garlic-chicken-beans/clip-0-9f5025f1.mp4",
+   "7": "cooking/clips/lemon-garlic-chicken-beans/clip-7-675323ce.mp4",
+   "8": "cooking/clips/lemon-garlic-chicken-beans/clip-8-281592cc.mp4"
+  },
+  "pan-heat": {
+   "0": "cooking/clips/pan-heat/clip-0-bc28c645.mp4",
+   "4": "cooking/clips/pan-heat/clip-4-f6c1a0c7.mp4",
+   "6": "cooking/clips/pan-heat/clip-6-d5d0cdf4.mp4",
+   "7": "cooking/clips/pan-heat/clip-7-3c41cd7b.mp4"
+  },
+  "pan-sauce": {
+   "0": "cooking/clips/pan-sauce/clip-0-adea097b.mp4",
+   "1": "cooking/clips/pan-sauce/clip-1-650b91cb.mp4",
+   "2": "cooking/clips/pan-sauce/clip-2-50fec0a1.mp4",
+   "9": "cooking/clips/pan-sauce/clip-9-237ed62f.mp4"
+  },
+  "parmesan-risotto": {
+   "0": "cooking/clips/parmesan-risotto/clip-0-5bf6c512.mp4",
+   "1": "cooking/clips/parmesan-risotto/clip-1-35c3b126.mp4",
+   "11": "cooking/clips/parmesan-risotto/clip-11-7f4c7c83.mp4",
+   "13": "cooking/clips/parmesan-risotto/clip-13-a0a67540.mp4",
+   "2": "cooking/clips/parmesan-risotto/clip-2-79f5ab13.mp4",
+   "7": "cooking/clips/parmesan-risotto/clip-7-e5653e74.mp4"
+  },
+  "potato-onion-frittata": {
+   "0": "cooking/clips/potato-onion-frittata/clip-0-ef040497.mp4",
+   "10": "cooking/clips/potato-onion-frittata/clip-10-c9b382d4.mp4",
+   "12": "cooking/clips/potato-onion-frittata/clip-12-523a2688.mp4",
+   "2": "cooking/clips/potato-onion-frittata/clip-2-36f0defd.mp4",
+   "3": "cooking/clips/potato-onion-frittata/clip-3-16bacbc5.mp4",
+   "6": "cooking/clips/potato-onion-frittata/clip-6-c1d91125.mp4",
+   "7": "cooking/clips/potato-onion-frittata/clip-7-727504b9.mp4",
+   "8": "cooking/clips/potato-onion-frittata/clip-8-4e4b9619.mp4",
+   "9": "cooking/clips/potato-onion-frittata/clip-9-f04d1e44.mp4"
+  },
+  "rice": {
+   "0": "cooking/clips/rice/clip-0-25b55c3c.mp4",
+   "2": "cooking/clips/rice/clip-2-5a911f3e.mp4",
+   "6": "cooking/clips/rice/clip-6-5ba806ec.mp4"
+  },
+  "salmon-lemon-rice": {
+   "10": "cooking/clips/salmon-lemon-rice/clip-10-d6a9944a.mp4",
+   "8": "cooking/clips/salmon-lemon-rice/clip-8-598f19a4.mp4"
+  },
+  "searing": {
+   "0": "cooking/clips/searing/clip-0-e7e20d5f.mp4",
+   "3": "cooking/clips/searing/clip-3-f6c1a0c7.mp4",
+   "6": "cooking/clips/searing/clip-6-2b3dd459.mp4",
+   "8": "cooking/clips/searing/clip-8-9f518c85.mp4"
+  },
+  "shakshuka": {
+   "0": "cooking/clips/shakshuka/clip-0-35c3b126.mp4",
+   "1": "cooking/clips/shakshuka/clip-1-79f5ab13.mp4",
+   "11": "cooking/clips/shakshuka/clip-11-e9068f48.mp4",
+   "8": "cooking/clips/shakshuka/clip-8-3a05b27d.mp4"
+  },
+  "steak-pan-sauce-greens": {
+   "1": "cooking/clips/steak-pan-sauce-greens/clip-1-3594e0c4.mp4",
+   "10": "cooking/clips/steak-pan-sauce-greens/clip-10-e4deb233.mp4",
+   "11": "cooking/clips/steak-pan-sauce-greens/clip-11-61d58d75.mp4",
+   "12": "cooking/clips/steak-pan-sauce-greens/clip-12-482b4d76.mp4",
+   "13": "cooking/clips/steak-pan-sauce-greens/clip-13-9d9c25a0.mp4",
+   "14": "cooking/clips/steak-pan-sauce-greens/clip-14-58e65c1e.mp4",
+   "2": "cooking/clips/steak-pan-sauce-greens/clip-2-d07ca1bb.mp4",
+   "3": "cooking/clips/steak-pan-sauce-greens/clip-3-ce89336c.mp4",
+   "6": "cooking/clips/steak-pan-sauce-greens/clip-6-aaf76df6.mp4",
+   "7": "cooking/clips/steak-pan-sauce-greens/clip-7-41675a1c.mp4",
+   "8": "cooking/clips/steak-pan-sauce-greens/clip-8-dc0bb03b.mp4",
+   "9": "cooking/clips/steak-pan-sauce-greens/clip-9-7ca6ba1f.mp4"
+  },
+  "stock": {
+   "0": "cooking/clips/stock/clip-0-74eff50e.mp4",
+   "1": "cooking/clips/stock/clip-1-94a1dc80.mp4",
+   "2": "cooking/clips/stock/clip-2-cdd0b62f.mp4",
+   "3": "cooking/clips/stock/clip-3-f623f7e1.mp4",
+   "4": "cooking/clips/stock/clip-4-c180d4af.mp4",
+   "6": "cooking/clips/stock/clip-6-ad4afd2c.mp4",
+   "9": "cooking/clips/stock/clip-9-fc611e6f.mp4"
+  },
+  "turkey-lettuce-cups": {
+   "0": "cooking/clips/turkey-lettuce-cups/clip-0-45db20b9.mp4",
+   "1": "cooking/clips/turkey-lettuce-cups/clip-1-3be83e98.mp4",
+   "10": "cooking/clips/turkey-lettuce-cups/clip-10-cf6f0095.mp4",
+   "2": "cooking/clips/turkey-lettuce-cups/clip-2-79f5ab13.mp4",
+   "4": "cooking/clips/turkey-lettuce-cups/clip-4-d24fdd43.mp4",
+   "7": "cooking/clips/turkey-lettuce-cups/clip-7-7101d244.mp4",
+   "9": "cooking/clips/turkey-lettuce-cups/clip-9-d5ae1818.mp4"
+  },
+  "vinaigrette": {
+   "0": "cooking/clips/vinaigrette/clip-0-0612f8b4.mp4",
+   "1": "cooking/clips/vinaigrette/clip-1-47595c5d.mp4",
+   "5": "cooking/clips/vinaigrette/clip-5-ecea937f.mp4",
+   "6": "cooking/clips/vinaigrette/clip-6-160e6562.mp4"
+  }
+ },
+ "version": "3db11248"
+}

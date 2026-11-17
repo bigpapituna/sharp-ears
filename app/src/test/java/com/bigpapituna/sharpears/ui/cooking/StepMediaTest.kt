@@ -1,14 +1,16 @@
 package com.bigpapituna.sharpears.ui.cooking
 
+import com.bigpapituna.sharpears.engine.cooking.ClipManifest
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Test
 import java.io.File
 
-/** 2.20.2: every recipe step has its photo; every clip names a real step; no media host, no stream. */
+/** 2.20.2: every recipe step has its photo; no media host, no stream. cook-hosted: the built-in clips are the host's. */
 class StepMediaTest {
     companion object {
         @BeforeClass @JvmStatic fun bind() { Recipes.read = { File("src/main/assets/cooking", it).readText() } }
@@ -28,19 +30,27 @@ class StepMediaTest {
         assertEquals("no step photo left in the APK", 0, File("src/main/res/drawable-nodpi").list()!!.count { it.startsWith("step_") })
     }
 
-    @Test fun everyClipIsOnARealStep() {
-        assertTrue(Recipes.clips.isNotEmpty())
-        for ((id, steps) in Recipes.clips) for ((i, file) in steps) {
-            assertTrue("$id step $i", i in Recipes.of(id).steps.indices)
-            assertTrue("$id step $i: $file", file.endsWith(".mp4") && '/' !in file)
-        }
+    /** cook-hosted: no clip and no clip map ship in the APK; the built-in recipes' clips come from the host's cooking/clips.json. */
+    @Test fun noClipShipsInTheApk() {
+        assertTrue("no clips.json in assets/cooking", !File("src/main/assets/cooking/clips.json").exists())
+        val mp4 = File("src").walkTopDown().filter { it.isFile && it.extension.equals("mp4", true) }.toList()
+        assertEquals("no mp4 under src", emptyList<File>(), mp4)
     }
 
-    @Test fun clipUrlNeedsAHost() {
-        val (id, steps) = Recipes.clips.entries.first()
-        val (i, file) = steps.entries.first()
-        assertEquals("http://h/cooking/$file", Recipes.clipUrl("http://h/", id, i))
-        assertNull(Recipes.clipUrl("", id, i))
-        assertNull(Recipes.clipUrl("http://h/", id, 999))
+    /** A built-in step with a clip in the host's map streams it from the host; one without keeps its photo (no url, 4:3). */
+    @Test fun aBuiltInStepWithAndWithoutAClip() {
+        val r = Recipes.of("shakshuka")
+        val before = Recipes.clips
+        try {
+            Recipes.clips = ClipManifest.parse("""{"version":"v1","clips":{"shakshuka":{"0":"cooking/clips/shakshuka/clip-0-0a1b2c3d.mp4"}}}""")!!.clips
+            assertEquals("http://h/cooking/clips/shakshuka/clip-0-0a1b2c3d.mp4", Recipes.clipUrl("http://h/", r.id, 0))
+            assertNull("no media host, no stream", Recipes.clipUrl("", r.id, 0))
+            assertNull("a step with no clip shows its photo", Recipes.clipUrl("http://h/", r.id, 1))
+            assertNotNull("and that photo is there", STEP_PHOTOS.getValue(r.id)[1])
+            assertNull("a step it does not have", Recipes.clipUrl("http://h/", r.id, 999))
+            assertNull("another built-in recipe has none", Recipes.clipUrl("http://h/", "rice", 0))
+            Recipes.clips = emptyMap()
+            assertNull("before the map is read (or offline with none kept): the photo", Recipes.clipUrl("http://h/", r.id, 0))
+        } finally { Recipes.clips = before }
     }
 }

@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.bigpapituna.sharpears.BuildConfig
 import com.bigpapituna.sharpears.TAG
+import com.bigpapituna.sharpears.engine.cooking.ClipManifest
+import com.bigpapituna.sharpears.engine.cooking.HostedClips
 import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.Talks
@@ -196,3 +198,31 @@ object TrendingFeed : RemoteFeed(TrendingManifest.PATH, "trending", everyStart =
 
 /** 2.26: the recipe library (recipes/library.json): on Tonight's shelves by category and tags, like a bundled dish. */
 object LibraryFeed : RemoteFeed(TrendingManifest.LIBRARY, "library", everyStart = false)
+
+/**
+ * cook-hosted: the built-in recipes' step clips (cooking/clips.json, engine/cooking/HostedClips.kt), in [Recipes.clips]: the kept
+ * copy at once, then the host's (one fetch per app start, the first time the kitchen or a cook step opens). A failure keeps
+ * what was kept, or none: every step shows its photo. [manifest] is the state a step's picture reads, so a clip map that arrives
+ * while a step is open brings its clip in.
+ */
+object ClipFeed {
+    val manifest = mutableStateOf<ClipManifest?>(null)
+    private var started = false
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.d(TAG, "clips: failed ($e)") })
+
+    fun start() {
+        val dir = MediaHost.root ?: return
+        if (started) return
+        started = true
+        scope.launch {
+            val cache = HostedClips(dir, MediaHost::fetch)
+            fun show(m: ClipManifest?, why: String) {
+                Recipes.clips = m?.clips.orEmpty()
+                manifest.value = m
+                Log.d(TAG, "clips: $why ${m?.version ?: "none"}, ${m?.clips?.values?.sumOf { it.size } ?: 0} steps in ${m?.clips?.size ?: 0} recipes")
+            }
+            cache.load()?.let { show(it, "kept") }
+            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let { if (cache.fetched && cache.changed) show(it, "fetched") }
+        }
+    }
+}

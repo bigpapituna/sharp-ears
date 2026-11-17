@@ -57,19 +57,22 @@ import java.io.File
 
 /**
  * 2.20.2: the cook session's picture of step [index]: its photo (STEP_PHOTOS) with a slow Ken Burns, cross-fading between
- * steps; on a step with a clip (Recipes.clips) and a media host (BuildConfig.MEDIA_BASE_URL), the clip streams muted and
- * looping in its place. The photo stays on top until the clip's first frame renders and comes back on any error, so a slow
- * or missing network never blocks the step. The next step's clip is cached while this one shows. The player is the
- * session's and goes with it; it takes no audio focus (no sound), so the recogniser keeps the mic.
+ * steps; on a step with a clip (Recipes.clipUrl: the host's clip map for a built-in recipe, a remote recipe's own) and a media
+ * host (BuildConfig.MEDIA_BASE_URL), the clip streams muted and looping in its place. The photo stays on top until the clip's
+ * first frame renders and comes back on any error, so a slow or missing network never blocks the step. The next step's clip is
+ * cached while this one shows. The player is the session's and goes with it; it takes no audio focus (no sound), so the recogniser keeps the mic.
  */
 @OptIn(UnstableApi::class)
 @Composable
 internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val base = BuildConfig.MEDIA_BASE_URL
+    // cook-hosted: a built-in recipe's clips come with the host's clip map (ClipFeed), which may arrive while the step is open.
+    LaunchedEffect(Unit) { ClipFeed.start() }
+    val hosted = ClipFeed.manifest.value?.clips?.get(recipeId)
     val url = Recipes.clipUrl(base, recipeId, index)
-    val player = remember(recipeId) {
-        if (base.isEmpty() || Recipes.clips[recipeId].isNullOrEmpty() && Recipes.remote[recipeId]?.clips.isNullOrEmpty()) null
+    val player = remember(recipeId, hosted) {
+        if (base.isEmpty() || hosted.isNullOrEmpty() && Recipes.remote[recipeId]?.clips.isNullOrEmpty()) null
         else ExoPlayer.Builder(context).setMediaSourceFactory(DefaultMediaSourceFactory(ClipCache.source(context))).build()
             .apply { volume = 0f; repeatMode = Player.REPEAT_MODE_ONE }
     }
@@ -92,7 +95,7 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
         player?.addListener(listener)
         onDispose { player?.run { release(); Log.d(TAG, "cook: clip player released") } }
     }
-    LaunchedEffect(player, index) {
+    LaunchedEffect(player, index, url) {
         player ?: return@LaunchedEffect
         showing = null
         if (url == null) player.clearMediaItems()
@@ -123,8 +126,10 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
 }
 
 /** The shape StepPicture draws step [index] in (width / height): 16:9 for a step with a clip, 4:3 for a photo. */
-internal fun stepAspect(recipeId: String, index: Int): Float =
-    if (Recipes.clipUrl(BuildConfig.MEDIA_BASE_URL, recipeId, index) != null) 16f / 9f else 4f / 3f
+internal fun stepAspect(recipeId: String, index: Int): Float {
+    ClipFeed.manifest.value   // cook-hosted: read in composition, so a clip map that arrives lays the step out again
+    return if (Recipes.clipUrl(BuildConfig.MEDIA_BASE_URL, recipeId, index) != null) 16f / 9f else 4f / 3f
+}
 
 /** 2.21: a step's photo, a drawable in the APK ([res]) or a file on the media host ([path]). */
 internal class StepPhoto(val res: Int = 0, val path: String? = null)

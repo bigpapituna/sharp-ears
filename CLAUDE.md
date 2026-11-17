@@ -3179,3 +3179,36 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Render about 15 h on the 5080 (the first run spilled the GPU cache into system RAM and slowed to 4x; full_render now empties it after each batch).
 - Known: 35 cooking lines say "1 4 teaspoon" for 1/4 (the app's spoken text drops the fraction; every voice has it). Not fixed here.
 - Tests: 2,269 JVM tests, 0 failed (2 skipped). Debug APK 347 MB. Not walked on an emulator or a phone; not pushed.
+
+## cook-hosted: the built-in recipes' clips from the media host (2026-11-16, branch `cook-hosted` from cook-video 2.29.0; version not bumped)
+- Roy: every video hosted, like the library's, so new step clips for the built-in recipes reach phones without a new APK. No mp4
+  was ever in the APK (2.20.2 streamed them from `<base>cooking/<file>.mp4`); what shipped was the map, assets/cooking/clips.json
+  (28 steps in 9 recipes). It is gone, with scripts/encode_clips.py (it wrote that map; its 28 steps are now `OLD` in the new script).
+- The map on the host: `cooking/clips.json` = {"version": "<8 hex>", "clips": {"<recipe id>": {"<step index>":
+  "cooking/clips/<id>/clip-<i>-<h>.mp4"}}}, <h> 8 hex of the source file's sha1 (a remade clip gets a new path: the step player's
+  cache keys by URL and never asks again). engine/cooking/HostedClips.kt: `ClipManifest.parse` (an id that is not a built-in
+  recipe, a step it lacks, a bad path, a value of the wrong type: that clip or recipe dropped, the rest kept; not JSON, no version,
+  "clips" not an object: null, the kept copy stands; ids are checked against this app's recipes each time it is read) and
+  `HostedClips` (the mirror at filesDir/media/cooking/clips.json through TrendingCache's file() and write(), never its refresh(),
+  which would prune cooking/steps; `fetched`, `changed`). ui/cooking/Media.kt `ClipFeed`: the kept copy into `Recipes.clips` at
+  once, then the host's (one fetch per app start, from Tonight or the first cook step; taken when it changed). `Recipes.clipUrl`
+  is base + the map's path; StepPicture reads `ClipFeed.manifest` (and so does stepAspect), so a map that arrives while a step is
+  open brings its clip in; the player and its cache are the library's (no second player). A step with no clip shows its photo.
+- Staging: scripts/stage_builtin_clips.py (run by stage_library.py, which now imports its `encode` and `newer`; alone it stages the
+  clips and the map but not UPLOAD.md): per built-in recipe (assets/cooking/<id>.json for the step counts), an approved pick
+  `<picks>/<id>-<i>.mp4`, else the clip 2.29 played there from `<art>/video/<name>.mp4`; encoded as the library's; any other file
+  under cooking/clips/ deleted. 2026-11-16 into D:\ai\sharp-ears-media: 98 steps in 20 recipes (73 picks, every one's step text
+  checked against shots.json; 25 of the old 28), 38 MB; steak-pan-sauce-greens 0, 4 and 5 skipped (their clips are in
+  art/video/rejected). UPLOAD.md has the line. dice-onion and mince-garlic are encoded once per recipe that uses them (13 copies).
+- A new clip for a built-in step: approve it into D:\ai\sharp-ears-steps\picks as `<id>-<i>.mp4`, run `python
+  scripts/stage_library.py`, upload cooking/clips.json and the new cooking/clips/<id>/clip-<i>-<h>.mp4; the next app start asks
+  for the map, sees it changed, and the step streams its clip. A new built-in recipe (the skill lessons) is picked up by staging
+  from its assets file; phones on an older APK ignore its id.
+- Tests: HostedClipsTest (the staged map in test/resources/clips, unknown ids and steps, bad paths, bad manifests, the kept copy
+  offline and after junk, a changed map taken, cooking/steps not pruned, a kept map read against newer recipes; with
+  SHARP_EARS_MEDIA, every clip it names is staged), StepMediaTest (no clips.json and no mp4 under src; a built-in step with and
+  without a clip), RecipeTest and CourseContentTest no longer skip clips.json.
+- Open: upload D:\ai\sharp-ears-media\cooking\ (clips.json and cooking/clips/, 99 files); keep the old `<base>cooking/*.mp4`
+  files for 2.29.0 and older. Until the upload, a build with this branch shows photos on every built-in step (2.29 showed 28
+  clips). Library clips keep clip-<i>.mp4 names, so a remade library clip does not reach a phone that cached it. Not run on an
+  emulator or a phone.
