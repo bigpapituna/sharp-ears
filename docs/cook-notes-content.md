@@ -17,9 +17,8 @@ You write two files. Keep them in step: the tests fail when they disagree.
   of the sequence.
 - A few notes with a version for a woman and a version for a man (see "For a woman, for a man" below).
 
-The file in the repo holds 3 samples for now: one `seq`, one `seq` with `w` and `m` versions, and the `first-cook`
-milestone. Replace or keep them as you like. `CookNotesTest.theWritersFileIsComplete` is skipped while the file holds 3
-notes or fewer. Once you add more, it checks for all 30 and all 11.
+The file in the repo is written: 30 `seq` notes (3 with `w` and `m` versions) and the 11 milestones, all for anyone.
+`CookNotesTest.theWritersFileIsComplete` checks for all 30 and all 11. Keep to it when you add or change notes.
 
 ## The milestones
 

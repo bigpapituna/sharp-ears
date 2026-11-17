@@ -3189,8 +3189,8 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   three-in-a-week, cooked-again, five-stars). key = SpokenCatalog.key(the any caption, or the w one). Read strictly by
   `CookNotes.parse` (CoachRules.kt); a bad file logs `coach: cook_notes.json: ...` and gives no notes. The recording list is
   `scripts/liam_cook_notes.json`, [{key, for, orig, coach}], coach = one tag + " " + caption. Recordings go where 2.24's do:
-  `coach/<voice>/course/<key>.ogg` or `<key>_w.ogg` / `<key>_m.ogg` (CoachGate.narrationOf, packs first). Only 3 samples now
-  (one seq, one seq with w and m, first-cook); the writer's guide is docs/cook-notes-content.md (30 seq + 11 milestones wanted).
+  `coach/<voice>/course/<key>.ogg` or `<key>_w.ogg` / `<key>_m.ogg` (CoachGate.narrationOf, packs first). The file now holds all
+  41 notes (30 seq, 3 of them with w and m versions, and the 11 milestones, all for anyone); the writer's guide is docs/cook-notes-content.md.
 - The log (src/main, every build, neutral): engine/cooking/Cookbook.kt `Cooked` {at, recipe, day, category, shelves, rating}
   under "cooks" in the kitchen file (500 newest), written by CookFinish when it opens (`cookAt` = rememberSaveable time, so a
   recreate is the same cook; `cooked()` is a no-op for a time already logged); Save to Cookbook also `rate(cookAt, stars)`.
@@ -3219,9 +3219,8 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   AfterdarkWallTest also checks no cook note caption is in src/main.
 - Tests: CookNotesTest (afterdark, 14: the file against the recording list, keys, collisions with notes.json /
   coach_cooking.json / coach_pace.json, the strict parser, titles, sequence order, milestones first, several at once, each
-  milestone's rule, once only, the gate, persistence, wiring; `theWritersFileIsComplete` is skipped while the file holds the
-  3 samples), CookbookTest (the log, rate, the plates standing in, extra), CoachRulesTest (cook_notes.json at the top, course
+  milestone's rule, once only, the gate, persistence, wiring; `theWritersFileIsComplete` runs now the 41 are in), CookbookTest (the log, rate, the plates standing in, extra), CoachRulesTest (cook_notes.json at the top, course
   files may be cook note keys), AfterdarkWallTest.
-- Open: the 41 notes (docs/cook-notes-content.md) and Liam's recordings of them (course_render.py does not read "for": flatten
+- Open: Liam's recordings of the 41 notes (44 rows in scripts/liam_cook_notes.json) (course_render.py does not read "for": flatten
   to key_w / key_m first); until recorded, no card and no section with Liam. Not walked on an emulator or a phone. The card
   sits above the coach's finish line and adds about 70 dp, so on a short screen Save may need a scroll. What's new not written.
