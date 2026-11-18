@@ -22,8 +22,8 @@ Writes, under <out> at exactly the media host's paths (upload <out> as it is to 
                                  2.29 played (<art>/video), and their map: scripts/stage_builtin_clips.py
   UPLOAD.md                      file count, total size, every path, and per recipe the stand-in photos to re-stage later
 and in the app: the library's coach rows appended to app/src/main/assets/cooking/coach_cooking.json (a key already there is
-kept) and Liam's recordings copied into app/src/afterdark/assets/coach/male_us/course/<key>.ogg (a batch with no render: its
-lines fall back to the normal voice). Re-run it as photos, clips and renders arrive; it only adds and refreshes.
+kept) and Liam's recordings copied into hosted/coach/male_us/course/<key>.ogg (2.33.0: out of the APK; then run
+scripts/stage_coach_audio.py, which stages them; a batch with no render: its lines are shown, not said, with the coach on). Re-run it as photos, clips and renders arrive; it only adds and refreshes.
 
     python scripts/stage_library.py [recipes] [out] [picks] [voices] [art]
 """
@@ -46,7 +46,9 @@ VOICES = Path(sys.argv[4] if len(sys.argv) > 4 else r"D:\tts-voices\liam")
 ART = Path(sys.argv[5] if len(sys.argv) > 5 else r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\art")
 APP = Path(__file__).resolve().parent.parent / "app" / "src"
 COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
-COURSE = APP / "afterdark" / "assets" / "coach" / "male_us" / "course"
+# cook-audio (2.33.0): a library step is a recipe's own line, so Liam's take of it is hosted, not bundled
+# (scripts/stage_coach_audio.py stages hosted/ for the media host; run it after this).
+COURSE = APP.parent.parent / "hosted" / "coach" / "male_us" / "course"
 
 
 def key(text: str) -> str:          # SpokenCatalog.key
@@ -187,7 +189,9 @@ COACH.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding
 unvoiced = sorted(set(unvoiced))
 
 # UPLOAD.md
-files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.name != "UPLOAD.md" and ".part" not in p.name)
+# cook-audio: coach/ is scripts/stage_coach_audio.py's (thousands of takes), counted on its own line, not listed path by path.
+coach = {p for p in (OUT / "coach").rglob("*") if p.is_file()} if (OUT / "coach").is_dir() else set()
+files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.name != "UPLOAD.md" and ".part" not in p.name and p not in coach)
 total = sum(p.stat().st_size for p in files)
 kinds = {}
 for p in files:
@@ -203,7 +207,9 @@ lines = [f"# Media host upload: recipe library {version}", "",
          f"- Talk files: {talks}" + (f"; skipped (not staged): {'; '.join(talk_skipped)}" if talk_skipped else ""),
          f"- Built-in recipes' clips ({builtin.MAP}, version {builtin_version}): {sum(len(v) for v in builtin_clips.values())}"
          f" steps in {len(builtin_clips)} recipes ({builtin_report['picks']} picks, {builtin_report['old']} that 2.29 played),"
-         f" under cooking/clips/<id>/" + (f"; skipped: {'; '.join(builtin_report['skipped'])}" if builtin_report["skipped"] else ""), "",
+         f" under cooking/clips/<id>/" + (f"; skipped: {'; '.join(builtin_report['skipped'])}" if builtin_report["skipped"] else ""),
+         f"- Coach audio (scripts/stage_coach_audio.py: coach/<voice>/audio.json, coach/<voice>/course/<stem>.<hash>.ogg): {len(coach)}"
+         f" files, {sum(p.stat().st_size for p in coach) / 1e6:.1f} MB; upload the takes first, then audio.json", "",
          "## Stand-ins to re-stage", "",
          "Each line is a step whose own photo is not made yet: its recipe.json shows another photo there. When the real file lands",
          "in the recipe folder, re-run the script: recipe.json then names the real path (a new path, so phones fetch it), the manifest's",

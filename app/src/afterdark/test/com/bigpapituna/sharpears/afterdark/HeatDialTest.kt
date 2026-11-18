@@ -61,7 +61,7 @@ class HeatDialTest {
         assertNull("not recorded: the normal voice", CoachGate.narrationOf("zzz", "w", files, Heat.SWEET))
         // The pack's course first, then the APK's, with the same order (VoicePacks).
         assertEquals("coach/male_us/course/abc_h.ogg", VoicePacks.narration(null, "abc", null, "male_us", files, heat = Heat.SPICY))
-        assertTrue("narration asks at the profile's setting" , "return VoicePacks.narration(key, forWho(), v, files, heatDial())" in src("afterdark/CoachHost.kt"))
+        assertTrue("narration asks at the profile's setting" , "return VoicePacks.narration(key, forWho(), v, files, heatDial(), CookAudioHost.local(v))" in src("afterdark/CoachHost.kt"))
     }
 
     @Test fun heatJsonIsStrictAndNamesBagLinesOnly() {
@@ -232,7 +232,8 @@ class HeatDialTest {
     /** The recording list (scripts/liam_cooking_gap.json, cooking_gap.py) carries the fixed lines' sweet and spicy takes. */
     @Test fun theRecordingListCarriesTheSweetAndSpicyTakes() {
         val gap = (MiniJson.read(File("../scripts/liam_cooking_gap.json").readText()) as List<*>).map { it as Map<*, *> }
-        val stems = File(root, "male_us/course").list()!!.filter { it.endsWith(".ogg") }.map { it.removeSuffix(".ogg") }.toSet()
+        val stems = listOf(File(root, "male_us/course"), File("../hosted/coach/male_us/course")).flatMap { it.list()!!.toList() }
+            .filter { it.endsWith(".ogg") }.map { it.removeSuffix(".ogg") }.toSet()
         for (r in gap) {
             val k = r["key"] as String
             // A woman's or a man's take of a voice note shares the key of the woman's words (cook-notes).

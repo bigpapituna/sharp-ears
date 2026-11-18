@@ -51,9 +51,13 @@ internal object VoicePacks {
     /** [path] ("coach/<voice>/...") as the downloaded file's absolute path when the voice's pack is complete and has it, else as it was (an asset). */
     fun path(path: String): String = root?.let { file(it, path) }?.path ?: path
 
-    /** The narration of [key] in [voice] (CoachGate.narrationOf): the pack's course first, then the APK's ([assets]), as a path ClipPlayer plays. */
-    fun narration(key: String, forWho: String?, voice: String, assets: Set<String>, heat: Int = com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT): String? =
-        narration(root, key, forWho, voice, assets, courses, heat)
+    /**
+     * The narration of [key] in [voice] (CoachGate.narrationOf): the pack's course first, then the APK's ([assets]), then
+     * cook-audio's downloaded recipe takes ([local]), as a path ClipPlayer plays.
+     */
+    fun narration(key: String, forWho: String?, voice: String, assets: Set<String>, heat: Int = com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT,
+                  local: Map<String, File> = emptyMap()): String? =
+        narration(root, key, forWho, voice, assets, courses, heat, local)
 
     /**
      * Downloads [voice]'s pack ([BuildConfig.VOICE_PACK_URL] + "<voice>.zip") into the files dir, then [done] on the main
@@ -102,15 +106,19 @@ internal object VoicePacks {
     /**
      * The lookup order, JVM-tested: the player's variant then the plain line in the complete pack's course folder (listed once
      * into [cache]), then the same in the APK's [assets] (the course files there, as CoachGate.narrationOf takes them).
+     * cook-audio (2.33.0): the APK's course and the recipe takes downloaded from the media host ([local], by course name) as
+     * one: the right take among both, the APK's when both have it (CookAudio.pick); null: neither (the line is shown, not said).
      */
     fun narration(root: File?, key: String, forWho: String?, voice: String, assets: Set<String>,
-                  cache: MutableMap<String, Set<String>> = HashMap(), heat: Int = com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT): String? {
+                  cache: MutableMap<String, Set<String>> = HashMap(), heat: Int = com.bigpapituna.sharpears.engine.praise.Heat.DEFAULT,
+                  local: Map<String, File> = emptyMap()): String? {
         if (root != null && ready(root, voice)) {
             val dir = File(root, "coach/$voice/course")
             val files = cache.getOrPut(voice) { dir.list().orEmpty().toSet() }
             CoachGate.narrationOf(key, forWho, files, heat)?.let { return File(dir, it).path }
         }
-        return CoachGate.narrationOf(key, forWho, assets, heat)?.let { "coach/$voice/course/$it" }
+        val (name, bundled) = CookAudio.pick(key, forWho, heat, assets, local.keys) ?: return null
+        return if (bundled) "coach/$voice/course/$name" else local[name]?.path
     }
 
     /**

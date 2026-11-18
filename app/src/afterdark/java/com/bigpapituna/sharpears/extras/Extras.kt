@@ -57,6 +57,8 @@ object Extras {
         // 2.31.0 (cook-heat): the heat dial and Cooking together, both the coach's (the app's own map has none for it).
         "2.31.0" to listOf("Choose how forward Liam is: Sweet, Flirty or Spicy. Find Heat on a recipe's page or in Settings. Spicy is never explicit.",
             "Cooking together: turn it on from a recipe's page and you and your date take the steps in turn. Liam hands each step over, and the dish is marked in your Cookbook."),
+        // 2.33.0 (cook-audio): Liam's recipe lines come from the media host, a recipe at a time (the app's own map has none for it).
+        "2.33.0" to listOf("The app is much smaller: Liam's lines for each recipe now download when you open it, and stay on your phone for next time."),
         // 2.32.0 (cook-basics2): 24 more skills, the Skills road in seven levels (the app's own map has none for it).
         "2.32.0" to listOf("Twenty-four new kitchen skills, from an omelette and a stir-fry to gravy and a braise. Skills now has seven levels, from First moves to Low and slow."),
     )
@@ -108,6 +110,16 @@ object Extras {
      * it (a grown-up, a voice chosen, the Plain look off), heard now or hushed by Only with headphones.
      */
     fun together(): Boolean = CoachHost.coachOn()
+
+    /**
+     * cook-audio (2.33.0): [recipe] is being cooked (the cook session opened): its lines in the coach's voice come from the
+     * media host now, for a grown-up with the coach on (CookAudioHost.want; the wall is CoachHost.fetchFor).
+     */
+    fun cooking(recipe: com.bigpapituna.sharpears.engine.cooking.Recipe) = com.bigpapituna.sharpears.afterdark.CookAudioHost.want(recipe)
+
+    /** cook-audio: the recipe page's part: [recipe]'s lines start coming as it opens, with a quiet line while they do. */
+    @Composable fun CookAudioPart(recipe: com.bigpapituna.sharpears.engine.cooking.Recipe, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) =
+        com.bigpapituna.sharpears.afterdark.CookAudioPart(recipe, modifier)
 
     /** A step, a try or a run began (a wrong key and a hint may have their line again). */
     fun stepBegan() = CoachHost.stepBegan()

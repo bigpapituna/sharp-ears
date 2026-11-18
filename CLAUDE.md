@@ -3805,3 +3805,52 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
     WalkFixWiringTest (5), VoicePolicyTest 1, CookNotesTest 1; CookTimersTest, CookNotesTest's several-milestones case (a skill
     counts toward no count), HeatDialTest, CookPlayWiringTest, CookTwoWiringTest and KitchenFixWiringTest changed to the new code.
   - Not verified: voice commands (no recogniser model on the emulators); a real phone's GPU; the line card's timing by ear.
+
+## 2.33.0 cook-audio: Liam's recipe lines from the media host (2026-11-17, branch `cook-audio` from cook-heat 72d4164a, versionCode 67)
+- Roy: Liam's cooking audio leaves the APK, is hosted on the media host, and comes down per recipe as people cook.
+- What moved (ddf5a1b1, git mv, R100): every course take whose line a recipe says itself (CookingVoiceTest.exportTheLines kinds
+  step, chat, ask, needs with a recipe: each step, its tips and questions, what you need), with its `_s`, `_h`, `_w`, `_m` takes:
+  9,792 files, 189.5 MB, from app/src/afterdark/assets/coach/male_us/course to hosted/coach/male_us/course (not packaged).
+  Bundled still (7,363 files, 151.8 MB): every other subject's lines (6,313 files, 130.5 MB: piano, guitar, ukulele, chess...),
+  and the kitchen's shared lines, 20.6 MB, under the 25 MB line so no shared pack: CookLines.fixed (pace bags 2.6 MB, play and
+  wait moments with Cooking together's 7.3, fixes and taste lines 3.1, how long 1.2, timers 0.1, fixed 0.2), the cooking road's
+  lesson lines 4.3, the kitchen's voice notes 1.8, and the 2.24 lesson notes. COOK_ALONG stays bundled, so narratesCooking (and
+  with it "shown, not said") holds before anything is downloaded. Roy's 334 MB estimate counted the other subjects' takes too.
+- Host (scripts/stage_coach_audio.py; `--sort <export>` does the move, then it stages): `coach/<voice>/audio.json` = {"version":
+  "<8 hex of files>", "path": "coach/<voice>/course/", "files": {"<stem>": [bytes, "<8 hex sha1>"]}} and
+  `coach/<voice>/course/<stem>.<h>.ogg` (a re-recorded take is a new path). The manifest is also written to
+  hosted/coach/<voice>/audio.json (CookAudioTest reads it). No recipe list: the app works out a recipe's lines itself
+  (CookLines.of with its talk file, the export's own list), so a library recipe added later needs only its takes staged.
+  Idempotent (a rerun copies nothing), deletes staged takes no longer listed, never uploads. 2026-11-17 into
+  D:\ai\sharp-ears-media: 9,792 takes, 189.5 MB, manifest 5c478df2 (375 KB). stage_library.py copies library renders into
+  hosted/ now and counts coach/ on one UPLOAD.md line; cooking_gap.py reads both folders.
+- App (src/afterdark only): CookAudio.kt (Android-free: AudioManifest.parse, strict, a bad take dropped; CookAudio.wanted: for
+  each line the one take it would play, CoachGate.narrationOf over the bundled and hosted names at the Heat and for the player,
+  minus bundled and already here; pick; nextSkill; AudioStore: filesDir/media/coach/<voice>/course/<stem>.<h>.ogg, bytes checked
+  for size and sha1, written to a .part then renamed, a leftover .part swept, the older take of a re-recorded line deleted).
+  CookAudioHost: `want(recipe)` from the recipe page (Extras.CookAudioPart, under Heat, a quiet "Downloading Liam's lines for this
+  recipe: N%" with a bar, or "Some of Liam's lines did not download..." when some failed) and the cook session's opening
+  (Extras.cooking, every way into a cook); the manifest from the host once a start (MediaHost.fetch, kept with TrendingCache.write),
+  else the kept copy; four takes at once; one recipe at a time (a new one cancels, what came is kept); again() when the Heat or
+  the woman / man / name answer changes; the next skill on the road (SKILL_GROUPS order) prefetched only on an unmetered network.
+  Lookup (VoicePacks.narration, `local`): a pack's course, then the APK's course and the downloaded takes as one set (the APK's
+  copy when both have it); not here: null, so with the coach on the line is shown, not said (2.27.2), and cooking never waits.
+  Settings > Coach voice: "Kitchen lines on this phone: N MB" and Clear, once there are some.
+- The wall: CoachHost.fetchFor (CookAudio.mayFetch = CoachGate.narrates: a grown-up, a voice chosen, the Plain look off) is asked
+  before a recipe and before each take; the store is read only inside course(), behind narrates. The empty door's cooking() and
+  CookAudioPart() do nothing; checkNoAfterdarkDebug passed (358 captions checked).
+- ponytail: resumable per take (a take is 5 to 100 KB; no byte ranges); a line dropped from the manifest stays on the phone until
+  Clear; the manifest (375 KB) is asked once a start that opens a recipe with the coach on.
+- What's new 2.33.0 (afterdark map): "The app is much smaller: Liam's lines for each recipe now download when you open it, and
+  stay on your phone for next time."
+- Tests: CookAudioTest (11: manifest parsing, the staged manifest is the hosted folder, nothing a recipe says is bundled and each
+  is hosted or in the render list at every heat for w and m (with SHARP_EARS_MEDIA the library's 100 too), the session's lines
+  bundled, the take per heat and player, the lookup order, no download for a kid or with the coach off, whole and checked writes,
+  resume, the prefetch); CoachRulesTest, HeatDialTest, CookingVoiceTest read both folders; HeatDialTest's source pin; ExtrasDoorTest.
+  Afterdark (`-Psharpears.afterdark=true`, SHARP_EARS_MEDIA set) 2,385, keyless 2,299: only PopPrivateTest fails in each (no
+  secrets.properties). APK (debug, packaged fresh): afterdark 295.5 MB (2.32.0: 489.5 MB), keyless 136.7 MB. A bundled recipe
+  at Flirty for a woman is 1.1 MB on average, 1.6 MB at most.
+- Open: upload D:\ai\sharp-ears-media\coach\ (the takes first, then audio.json); until then a build of this branch says only the
+  bundled lines and shows the recipes' own. Not run on an emulator or a phone: the download, the progress line, the Settings row.
+  scripts/liam_cooking_gap.json is stale (rerunning cooking_gap.py gives 86 rows, the sweet takes that never came out clean; not
+  rewritten here).

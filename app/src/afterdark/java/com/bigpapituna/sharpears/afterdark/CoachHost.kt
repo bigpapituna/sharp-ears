@@ -79,6 +79,7 @@ internal object CoachHost {
         hush()
         this.context = context.applicationContext
         VoicePacks.root = context.filesDir
+        CookAudioHost.open(context)
         this.who = who
         this.prefs = prefs
         this.mic = mic
@@ -391,16 +392,36 @@ internal object CoachHost {
         val pr = prefs ?: return null
         val v = voice() ?: return null
         if (!CoachGate.narrates(p, v, PlainLook.on(p.audience, pr.plainLook)) || (!evenHushed && speakerHushed(pr))) return null
-        val c = context ?: return null
+        if (context == null) return null
+        val files = bundled(v)
+        // 2.20: the downloaded pack's course first (filesDir/coach/<voice>/course, an absolute path), then the APK's.
+        // heat-dial: the line's sweet or spicy take at Sweet or Spicy, when the voice has it (CoachGate.narrationOf).
+        // cook-audio: then a recipe's takes downloaded from the media host (CookAudioHost: the APK's copy wins when both have it).
+        return VoicePacks.narration(key, forWho(), v, files, heatDial(), CookAudioHost.local(v))
+    }
+
+    /** [v]'s bundled course folder's names (assets/coach/<voice>/course), listed once; empty before the app's context is set. */
+    internal fun bundled(v: String): Set<String> {
+        val c = context ?: return emptySet()
         // 2.19.0 (B-02): a short listing is checked file by file (AssetIndex), never a line in the pup's voice by mistake.
-        val files = courseFiles.getOrPut(v) {
+        return courseFiles.getOrPut(v) {
             com.bigpapituna.sharpears.engine.voice.AssetIndex({ c.assets.list("coach/$v/course").orEmpty().toList() },
                 { n -> c.assets.open("coach/$v/course/$n").close(); true }, { Log.w(TAG, "coach: the $v listing missed $it; found on disk") })
                 .also { it.prime() }
         }
-        // 2.20: the downloaded pack's course first (filesDir/coach/<voice>/course, an absolute path), then the APK's.
-        // heat-dial: the line's sweet or spicy take at Sweet or Spicy, when the voice has it (CoachGate.narrationOf).
-        return VoicePacks.narration(key, forWho(), v, files, heatDial())
+    }
+
+    /**
+     * cook-audio: who a recipe's takes are fetched for now (the voice, how it talks to the player, the Heat), or null: the coach
+     * is not on for a grown-up (CookAudio.mayFetch, CoachGate.narrates: never for a kid or a big kid, Off or the Plain look). The
+     * only door to a download (CookAudioHost asks it before the first take and before each one after).
+     */
+    internal fun fetchFor(): AudioFor? {
+        val p = who?.invoke() ?: return null
+        val pr = prefs ?: return null
+        val v = voice()
+        if (v == null || !CookAudio.mayFetch(p, v, PlainLook.on(p.audience, pr.plainLook))) return null
+        return AudioFor(v, forWho(), heatDial())
     }
 
     /**

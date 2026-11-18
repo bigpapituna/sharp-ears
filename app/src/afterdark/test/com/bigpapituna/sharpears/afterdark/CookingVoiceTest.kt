@@ -19,8 +19,9 @@ import java.io.File
  * scripts/stage_library.py and scripts/cooking_gap.py).
  */
 class CookingVoiceTest {
-    private val course = File("src/afterdark/assets/coach/male_us/course").list()!!.filter { it.endsWith(".ogg") }
-        .map { it.removeSuffix(".ogg").substringBefore('_') }.toSet()
+    // cook-audio (2.33.0): the recipes' own lines are recorded in hosted/ (out of the APK, fetched per recipe), the rest bundled.
+    private val course = listOf("src/afterdark/assets/coach/male_us/course", "../hosted/coach/male_us/course").flatMap { File(it).list()!!.toList() }
+        .filter { it.endsWith(".ogg") }.map { it.removeSuffix(".ogg").substringBefore('_') }.toSet()
 
     /**
      * 2.30.0 (cook-fun): the cooking road's own lesson lines as LessonScreen says them (SpokenCatalog.all's lesson part for the

@@ -127,6 +127,8 @@ internal const val PREP_MIN = 3
 @Composable
 fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
     val recipe = remember(game.recipeId) { Recipes.of(game.recipeId) }
+    // 2.33.0: the build's extra fetches the recipe's lines when cooking starts from anywhere (a lesson, Cook again, a restore).
+    LaunchedEffect(recipe.id) { Extras.cooking(recipe) }
     val steps = recipe.steps
     val voice = deps.voice
     val context = LocalContext.current

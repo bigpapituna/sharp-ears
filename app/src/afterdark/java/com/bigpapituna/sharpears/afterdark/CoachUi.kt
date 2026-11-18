@@ -100,6 +100,13 @@ internal object CoachCopy {
     const val COOK_NOTES_PHONES = "Put your headphones in to listen."
     /** heat-dial: how forward the coach is, Sweet / Flirty / Spicy (CoachGate.HEATS, in order), one plain line each. */
     const val HEAT = "Heat"
+    /** cook-audio: the recipe page's quiet line while a recipe's lines come in, or when some did not. */
+    fun audioLoading(voice: String, pct: Int) = "Downloading $voice's lines for this recipe: $pct%"
+    fun audioFailed(voice: String) = "Some of $voice's lines did not download. They show on screen until they do."
+    /** cook-audio: Settings, under the voice: the recipe lines kept on the phone. */
+    fun audioKept(mb: String) = "Kitchen lines on this phone: $mb"
+    const val AUDIO_KEPT_LINE = "They download again as you open recipes."
+    const val AUDIO_CLEAR = "Clear"
     val HEAT_NAMES = listOf("Sweet", "Flirty", "Spicy")
     val HEAT_LINES = listOf("Warm and kind. No innuendo.", "Playful teasing and a little innuendo.",
         "Bolder innuendo and more wanting. Never explicit.")
@@ -114,7 +121,10 @@ internal object CoachCopy {
 private fun HeatChoice(prefs: Prefs, rows: Boolean, modifier: Modifier = Modifier, heading: (@Composable (String) -> Unit)? = null) {
     val me = LocalProfile.current
     var heat by remember(prefs) { mutableStateOf(CoachGate.heatOf(prefs.extraString(CoachGate.HEAT_KEY))) }
-    fun set(h: Int) { heat = h; prefs.setExtraString(CoachGate.HEAT_KEY, CoachGate.heatWord(h)); Log.d(TAG, "coach: heat ${CoachGate.heatWord(h)} for ${me.id}") }
+    fun set(h: Int) {
+        heat = h; prefs.setExtraString(CoachGate.HEAT_KEY, CoachGate.heatWord(h)); Log.d(TAG, "coach: heat ${CoachGate.heatWord(h)} for ${me.id}")
+        CookAudioHost.again()       // cook-audio: the recipe open's takes at the new heat
+    }
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
     if (rows) Column(modifier) {
         // 2.32.0 walk fix: Settings' own heading, as Coach voice above it (it was the small grey line of a question).
@@ -141,6 +151,27 @@ internal fun CoachHeatPart() {
     val prefs = CoachHost.prefs ?: return
     if (CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), remember { CoachHost.voices() }.map { it.id }) == null) return
     HeatChoice(prefs, rows = false)
+}
+
+/**
+ * cook-audio (2.33.0): the recipe page's part, under Heat: [r]'s lines start coming as the page opens (CookAudioHost.want, which
+ * asks the wall itself), with one quiet line while they do (a percentage) or when some did not (they come at the next open).
+ * Nothing for a kid, the Plain look, Off, or once they are all in.
+ */
+@Composable
+internal fun CookAudioPart(r: com.bigpapituna.sharpears.engine.cooking.Recipe, modifier: Modifier) {
+    if (!CoachGate.offered(LocalProfile.current) || LocalPlain.current.on) return
+    LaunchedEffect(r.id) { CookAudioHost.want(r) }
+    val p = CookAudioHost.progress.value?.takeIf { it.recipe == r.id && !it.prefetch && it.total > 0 } ?: return
+    val prefs = CoachHost.prefs ?: return
+    val voices = remember { CoachHost.voices() }
+    val name = CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), voices.map { it.id })?.let { v -> voices.firstOrNull { it.id == v }?.name } ?: return
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(if (p.failed) CoachCopy.audioFailed(name) else CoachCopy.audioLoading(name, p.done * 100 / p.total),
+            style = MaterialTheme.typography.bodySmall, color = dim)
+        if (!p.failed) androidx.compose.material3.LinearProgressIndicator(progress = { p.done / p.total.toFloat() }, modifier = Modifier.fillMaxWidth())
+    }
 }
 
 /**
@@ -183,7 +214,7 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
         VoicePacks.download(voice) { CoachHost.packIn(voice); if (switch && prefs.extraString(CoachGate.KEY) == before) set(voice) }
     }
     fun turnOn(voice: String) = if (CoachHost.ready(voice)) set(voice) else fetch(voice, switch = true)
-    fun setFor(w: String) { prefs.setExtraString(CoachGate.FOR_KEY, w); CoachHost.on(); Log.d(TAG, "coach: talks to ${me.id} as $w") }
+    fun setFor(w: String) { prefs.setExtraString(CoachGate.FOR_KEY, w); CoachHost.on(); Log.d(TAG, "coach: talks to ${me.id} as $w"); CookAudioHost.again() }
     /** After the gate: the notice once, the question once, then on. */
     fun proceed(voice: String) {
         when {
@@ -225,6 +256,15 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
         }
         // heat-dial: how forward the coach is, beside the voice and how it talks to you.
         HeatChoice(prefs, rows = true, heading = sub)
+        // cook-audio: the recipe lines downloaded so far, and Clear (shown once there are some).
+        val kept = CookAudioHost.bytes.longValue
+        if (kept > 0) Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(CoachCopy.audioKept("%.1f MB".format(kept / 1e6)), style = MaterialTheme.typography.bodyLarge)
+                Text(CoachCopy.AUDIO_KEPT_LINE, style = MaterialTheme.typography.bodySmall, color = dim)
+            }
+            TextButton(onClick = { CookAudioHost.clear() }) { Text(CoachCopy.AUDIO_CLEAR) }
+        }
         if (PlainLook.cheerFrequency(false, prefs.cheerFrequency) == CheerFrequency.OFF)
             Text(CoachCopy.QUIET, style = MaterialTheme.typography.bodySmall, color = dim)
         // 2.24: only through headphones (CoachHost.speakerHushed).

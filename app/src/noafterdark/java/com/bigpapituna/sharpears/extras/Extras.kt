@@ -54,6 +54,12 @@ object Extras {
     /** 2.31.0: the extra offers Cooking together for the profile open: never here. */
     fun together(): Boolean = false
 
+    /** A recipe is being cooked: nothing to fetch here. */
+    fun cooking(recipe: com.bigpapituna.sharpears.engine.cooking.Recipe) {}
+
+    /** Its part of the recipe page: nothing. */
+    @Composable fun CookAudioPart(recipe: com.bigpapituna.sharpears.engine.cooking.Recipe, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {}
+
     /** A step, a try or a run began. */
     fun stepBegan() {}
 

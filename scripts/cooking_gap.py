@@ -4,7 +4,8 @@ playing"; with the coach on, a cooking lesson says only his recorded lines and s
 Reads the export of every cooking line (CookingVoiceTest.exportTheLines: the fixed lines, the bundled recipes', the library's and
 a Trending week's, each [{key, text, kind, recipe}]; cook-talk: a recipe's tips and questions include its talk file's,
 assets/cooking/talk/<id>.json or the talk.json beside a COOK_RECIPES folder's recipe.json, as kinds chat and ask), Liam's
-course folder (app/src/afterdark/assets/coach/male_us/course) and the coach rows already written (coach_cooking.json, each
+course folders (app/src/afterdark/assets/coach/male_us/course, and since 2.33.0 hosted/coach/male_us/course, the recipe
+lines' takes the app downloads) and the coach rows already written (coach_cooking.json, each
 library recipe's coach.json, C:/dev/tools/elevenlabs/course/coach_*.json), whose "coach" text is kept for a line that has one. Writes:
   scripts/liam_cooking_gap.json   {key, orig, coach} rows of every line with no recording, the render's COACH_JSON input
                                   (a line with no row yet gets one: a delivery tag and its words as they are, the clean register)
@@ -48,6 +49,8 @@ ROWS = Path(sys.argv[3] if len(sys.argv) > 3 else r"C:\dev\tools\elevenlabs\cour
 APP = Path(__file__).resolve().parent.parent / "app" / "src"
 COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
 COURSE = APP / "afterdark" / "assets" / "coach" / "male_us" / "course"
+# cook-audio (2.33.0): the recipes' own lines are recorded here, out of the APK (scripts/stage_coach_audio.py stages them).
+HOSTED = APP.parent.parent / "hosted" / "coach" / "male_us" / "course"
 GAP = Path(__file__).resolve().parent / "liam_cooking_gap.json"
 PLAY = APP / "afterdark" / "coach" / "coach_play.json"
 NOTES = Path(__file__).resolve().parent / "liam_cook_notes.json"
@@ -68,7 +71,7 @@ def key(text: str) -> str:          # SpokenCatalog.key
 
 
 lines = json.loads(LINES.read_text(encoding="utf-8"))
-stems = {p.stem for p in COURSE.glob("*.ogg")}
+stems = {p.stem for d in (COURSE, HOSTED) for p in d.glob("*.ogg")}
 voiced = {s.split("_")[0] for s in stems}
 # cook-play: the play lines' takes by key, {"any" | "w" | "m": coach text}.
 play = {}

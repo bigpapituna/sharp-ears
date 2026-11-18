@@ -162,6 +162,8 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
             }
             // heat-dial: the build's extra's dial, beside the talk level (nothing without it, or where it is not offered).
             com.bigpapituna.sharpears.extras.Extras.HeatPart()
+            // 2.33.0: the build's extra fetches this recipe's lines as the page opens (nothing without it, or where it is not on).
+            com.bigpapituna.sharpears.extras.Extras.CookAudioPart(r)
             Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = {
                     shareText(context, "Share the shopping list", r.title + (if (r.serves > 0) " for $serves" else "") + "\n\n" + lines.joinToString("\n"))

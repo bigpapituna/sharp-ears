@@ -293,7 +293,9 @@ class CoachRulesTest {
         // a woman's and a man's) may be recorded; until they are they are shown, not said (CookingVoiceTest's gap list has them).
         val play = com.bigpapituna.sharpears.engine.cooking.CookLines.play().map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet()
         for (dir in voiceDirs) {
-            val stems = File(dir, "course").listFiles { f -> f.name.endsWith(".ogg") }!!.map { it.name.removeSuffix(".ogg") }
+            // cook-audio (2.33.0): Liam's recipe lines are hosted (hosted/coach/<voice>/course, fetched per recipe), the rest bundled.
+            val stems = listOfNotNull(File(dir, "course"), File("../hosted/coach/${dir.name}/course").takeIf { it.isDirectory })
+                .flatMap { it.listFiles { f -> f.name.endsWith(".ogg") }!!.toList() }.map { it.name.removeSuffix(".ogg") }
             val byKey = stems.groupBy { it.substringBefore('_') }
             for ((key, variants) in byKey) {
                 assertTrue("${dir.name}: $key is a grown-up line in the catalog, a voice note, a cook note, a library step or a play line", key in grown || key in notes || key in cookNotes || key in library || key in play)
