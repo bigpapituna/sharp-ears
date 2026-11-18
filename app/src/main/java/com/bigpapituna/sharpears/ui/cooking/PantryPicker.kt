@@ -80,20 +80,21 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "rice" -> R.drawable.skill_rice
     "searing" -> R.drawable.skill_searing
     // cook-basics: no covers made yet, the closest existing picture stands in (docs/ART-REQUESTS.md lists the covers wanted).
-    "season-to-taste" -> R.drawable.skill_vinaigrette
+    // 2.35.0: a lesson with its own step photos gets its cover from one of them (skill_*, scripts/step_photos.py COVERS).
+    "season-to-taste" -> R.drawable.skill_season_to_taste
     "broth" -> R.drawable.skill_stock
     "roux-white-sauce" -> R.drawable.skill_pan_sauce
     "tomato-sauce" -> R.drawable.dinner_shakshuka
-    "caramelised-onions" -> R.drawable.technique_dice
+    "caramelised-onions" -> R.drawable.skill_caramelised_onions
     "roast-vegetables" -> R.drawable.technique_sear_crust
-    "pasta-water" -> R.drawable.dinner_spaghetti
+    "pasta-water" -> R.drawable.skill_pasta_water
     "mayonnaise" -> R.drawable.technique_emulsion
     // 2.32.0 (cook-basics2): the same, for the 24 more (docs/ART-REQUESTS.md "cook-basics2").
-    "garlic-ginger-herbs" -> R.drawable.technique_mince
-    "saute-sweat" -> R.drawable.technique_dice
-    "blanch-steam" -> R.drawable.technique_simmer_boil
-    "mashed-potatoes" -> R.drawable.dinner_lemon_chicken
-    "poach" -> R.drawable.technique_simmer_boil
+    "garlic-ginger-herbs" -> R.drawable.skill_garlic_ginger_herbs
+    "saute-sweat" -> R.drawable.skill_saute_sweat
+    "blanch-steam" -> R.drawable.skill_blanch_steam
+    "mashed-potatoes" -> R.drawable.skill_mashed_potatoes
+    "poach" -> R.drawable.skill_poach
     "beans-lentils" -> R.drawable.dinner_curry
     "boiled-eggs" -> R.drawable.skill_eggs
     "omelette" -> R.drawable.dinner_frittata

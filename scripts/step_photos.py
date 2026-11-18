@@ -6,9 +6,14 @@ per step, in order. The technique-/skill-/dinner- pictures are drawables in the 
 (ui/cooking/Media.kt, kept on the phone after the first look), so this also writes <art>/steps/upload-list.txt, the host
 path of every one of them, for Roy to upload from <art>/steps. Rerun when the set changes.
 
+2.35.0: a step with its own photo, <art>/steps/step-<recipe>-<index>.webp, shows it whatever the maps say (so a new photo needs
+only a rerun), and each lesson in COVERS gets its cover, res/drawable-nodpi/skill_<id with underscores>.webp, copied from the
+step photo named there (recipeArt in ui/cooking/PantryPicker.kt points at it).
+
     python scripts/step_photos.py ["C:/Users/roy_y/OneDrive/Desktop/Claude Code/art"]
 """
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -17,6 +22,9 @@ APP = Path(__file__).resolve().parent.parent / "app" / "src" / "main"
 RES = APP / "res" / "drawable-nodpi"
 OUT = APP / "java" / "com" / "bigpapituna" / "sharpears" / "ui" / "cooking" / "StepPhotos.kt"
 HOST = "cooking/steps/"
+# 2.35.0: lesson -> the own step photo that is its cover (the finished dish or the lesson's signature moment).
+COVERS = {"garlic-ginger-herbs": 10, "season-to-taste": 9, "saute-sweat": 10, "caramelised-onions": 7, "pasta-water": 8,
+          "blanch-steam": 10, "mashed-potatoes": 10, "poach": 8}
 
 
 def drawable(path: str) -> str:
@@ -30,6 +38,8 @@ steps.update(json.loads((Path(__file__).with_name("steps-map-basics.json")).read
 lines, upload = [], []
 for recipe, by_index in steps.items():
     names = [by_index[str(i)] for i in range(len(by_index))]
+    names = [f"steps/step-{recipe}-{i}.webp" if (ART / "steps" / f"step-{recipe}-{i}.webp").is_file() else p
+             for i, p in enumerate(names)]
     photos = []
     for p in names:
         if p.startswith("steps/"):
@@ -52,5 +62,9 @@ OUT.write_text(
     "/** Each recipe's step photos, one per step in order (StepMediaTest holds the counts to the recipes). */\n"
     "internal val STEP_PHOTOS: Map<String, List<StepPhoto>> = mapOf(\n" + "\n".join(lines) + "\n)\n",
     encoding="utf-8", newline="\n")
+for recipe, i in COVERS.items():
+    src, dst = ART / "steps" / f"step-{recipe}-{i}.webp", RES / f"skill_{recipe.replace('-', '_')}.webp"
+    if not dst.exists() or dst.read_bytes() != src.read_bytes():
+        shutil.copyfile(src, dst)
 (ART / "steps" / "upload-list.txt").write_text("\n".join(upload) + "\n", encoding="utf-8", newline="\n")
 print(f"{sum(len(v) for v in steps.values())} steps, {len(upload)} photos on the host (upload-list.txt), {OUT.name} written")
