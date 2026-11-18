@@ -93,7 +93,8 @@ object Courses {
      * The road of a subject other than piano: its course as written, every lesson counted, nothing an extra. Piano's road is the
      * person's own CoursePath (the kid pages, placement), which the caller keeps. 2.21: cooking's road is its Skills (the
      * dinners are Tonight's menu, not stops), so a dinner leads on to nothing and the gallery counts the skills. 2.32.0: the
-     * skills are seven levels (SKILL_GROUPS), all on the road in order; only Dinners is left off.
+     * skills are seven levels (SKILL_GROUPS); only Dinners is left off. cook-shelves: cooking's Skills tab draws them as open
+     * shelves (ui/cooking/Skills.kt), not this road; it still counts them ("3 of 40 lessons") and names a lesson's section.
      */
     fun path(subject: Subject): CoursePath = CoursePath(firstUnitId = "",
         course = of(subject).let { c -> if (subject == Subject.COOKING) c.filter { it.id != COOK_DINNERS_ID } else c })

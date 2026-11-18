@@ -1410,6 +1410,9 @@ class MainActivity : ComponentActivity() {
                             val finaleAhead = profile.mapHome && remember(l.id) { Finale.trigger(l.id, kidStore.finales()) != null }
                             val next = if (finaleAhead) null else if (profile.mapHome) KidMap.next(path, { it == l.id || prefs.lessonDone(it) }, kidStore.finales(),
                                 pace = kidStore.pace().let { if (it.pin == l.id) it.copy(pin = null) else it }, stars = kidStore::stars)
+                                // cook-shelves: a cooking skill leads on to the Skills tab's pick, a dish to nothing (as before).
+                                else if (com.bigpapituna.sharpears.engine.subject.Subject.of(l.id) == com.bigpapituna.sharpears.engine.subject.Subject.COOKING)
+                                    com.bigpapituna.sharpears.engine.cooking.SkillShelves.after(l.id) { prefs.lessonDone(it) }?.let(com.bigpapituna.sharpears.engine.subject.Courses::lesson)
                                 // 2.20: another subject's lesson leads on along its own road.
                                 else com.bigpapituna.sharpears.engine.subject.Subject.of(l.id).let { sub ->
                                     if (sub == com.bigpapituna.sharpears.engine.subject.Subject.PIANO) path else com.bigpapituna.sharpears.engine.subject.Courses.path(sub)
@@ -2200,6 +2203,11 @@ class MainActivity : ComponentActivity() {
                                             cookbook = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else ({ toTonight ->
                                                 com.bigpapituna.sharpears.ui.cooking.KitchenCookbook(kitchen, done = { pv >= 0 && prefs.lessonDone(it) },
                                                     onCook = { screen = Screen.Lesson(it, s, step = 1) }, onLesson = { screen = Screen.Lesson(it, s) }, onTonight = toTonight)
+                                            }),
+                                            // cook-shelves: cooking's Skills, open shelves with Start here and one pick (ui/cooking/Skills.kt).
+                                            skills = if (subject != com.bigpapituna.sharpears.engine.subject.Subject.COOKING) null else ({
+                                                com.bigpapituna.sharpears.ui.cooking.KitchenSkills(kitchen, done = { pv >= 0 && prefs.lessonDone(it) },
+                                                    onLesson = { screen = Screen.Lesson(it, s) })
                                             }),
                                             // 2.7: the Chords tab's places, at the top of Learn (a kid's chords are on their own Songs; piano's only).
                                             chords = if (current.mapHome || !piano) null else ({

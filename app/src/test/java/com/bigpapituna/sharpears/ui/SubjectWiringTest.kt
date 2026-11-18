@@ -76,12 +76,17 @@ class SubjectWiringTest {
     }
 
     /**
-     * 2.21 kitchen: cooking's Learn is Tonight (the shelves, the pantry its last shelf), Skills (the road) and the Cookbook; a dish
-     * from Tonight opens at its session; every bundled recipe has its picture (a new one needs one).
+     * 2.21 kitchen: cooking's Learn is Tonight (the shelves, the pantry its last shelf), Skills and the Cookbook; a dish from
+     * Tonight opens at its session; every bundled recipe has its picture (a new one needs one). cook-shelves: Skills is open
+     * shelves (ui/cooking/Skills.kt), not the road, which stays piano's and the other subjects'.
      */
     @Test fun cookingIsTonightSkillsAndCookbookAndEveryRecipeHasItsPicture() {
         val learn = src("ui/LearnScreen.kt")
-        assertTrue("LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> androidx.compose.runtime.key(subject) {" in learn)
+        assertTrue("LearnTabs.Tab.ROAD -> androidx.compose.runtime.key(subject) {" in learn)
+        assertTrue("LearnTabs.Tab.SKILLS -> skills?.invoke()" in learn)
+        assertTrue("com.bigpapituna.sharpears.ui.cooking.KitchenSkills(kitchen, done = { pv >= 0 && prefs.lessonDone(it) }," in activity)
+        val skills = src("ui/cooking/Skills.kt")
+        assertTrue("no road on the shelves", listOf("Road(", "StopRow", "numberOf", "path.next").none { it in skills })
         assertTrue("LearnTabs.Tab.TONIGHT -> tonight?.invoke()" in learn)
         assertTrue("LearnTabs.Tab.COOKBOOK -> cookbook?.invoke { choose(LearnTabs.Tab.TONIGHT) }" in learn)
         assertTrue("PantryButton" !in learn && "levelExtra" !in learn)

@@ -99,10 +99,11 @@ class BasicsTest {
         assertEquals(listOf("poach names broth", "roast-chicken names stock"), ahead.sorted())
     }
 
-    @Test fun theSkillsRoadIsSevenNamedLevels() {
+    @Test fun theSkillsAreSevenNamedShelves() {
         val road = Courses.path(Subject.COOKING)
         assertEquals(7, road.levels.size)
-        assertEquals(listOf("First moves", "Water and steam", "Eggs, batter and dough", "Browning and crisping", "Pan and flour sauces",
+        // cook-shelves: titles say what a shelf holds, never a stage ("First moves" was one).
+        assertEquals(listOf("Knife, heat and salt", "Water and steam", "Eggs, batter and dough", "Browning and crisping", "Pan and flour sauces",
             "Whisked and blended sauces", "Low and slow"), road.levels.map { it.title })
         for (lv in road.levels) {
             assertTrue("${lv.title}: one line", lv.about.isNotBlank() && '\n' !in lv.about && lv.about.endsWith("."))
@@ -111,20 +112,17 @@ class BasicsTest {
         // The gallery and Today count the whole road, the dinners never.
         assertEquals("0 of 40 lessons", road.progressLine({ false }, { false }))
         assertEquals("16 of 40 lessons", road.progressLine({ it.removePrefix(COOK_PREFIX) in OLD16 }, { false }))
-        // Progress kept for the old 16: each id is on the road still, and Start goes to the first one not done.
+        // Progress kept for the old 16: each id is on a shelf still.
         for (id in OLD16) assertNotNull(id, road.lesson(COOK_PREFIX + id))
-        assertEquals("cook-knife-cuts", road.next { false }?.id)
-        assertEquals("with the old 16 done, Start is the first new lesson", "cook-garlic-ginger-herbs", road.next { it.removePrefix(COOK_PREFIX) in OLD16 }?.id)
-        // Next lesson runs on from one level into the next, and past the last skill there is none.
-        assertEquals("cook-rice", road.after(road.lesson("cook-caramelised-onions")!!)?.id)
-        assertEquals("cook-braise", road.levels.last().lessons.last().id)
-        assertNull(road.after(road.lesson("cook-braise")!!))
-        assertEquals("a replay passes over what is done", "cook-crisp-skin-fish",
-            road.after(road.lesson("cook-searing")!!) { it.removePrefix(COOK_PREFIX) in OLD16 }?.id)
-        // A dinner is on no level and leads on to nothing; its "New to ...?" link opens the skill's own lesson.
+        // cook-shelves: Next lesson at a skill's finish is the Skills tab's pick: its own shelf's first not done, then Start here.
+        assertEquals("cook-knife-cuts", SkillShelves.after("cook-caramelised-onions") { false })
+        assertEquals("its shelf done: Start here's next", "cook-eggs-three-ways", SkillShelves.after("cook-caramelised-onions") { it.removePrefix(COOK_PREFIX) in SKILL_GROUPS[0].ids })
+        assertEquals("the first not done on its shelf, before or after it", "cook-brine-marinate",
+            SkillShelves.after("cook-searing") { it.removePrefix(COOK_PREFIX) in OLD16 })
+        // A dinner is on no shelf and leads on to nothing; its "Learn this first" link opens the skill's own lesson.
         val dinner = Courses.lesson("cook-salmon-lemon-rice")!!
         assertNull(road.levelOf(dinner))
-        assertNull(road.after(dinner))
+        assertNull(SkillShelves.after(dinner.id) { false })
         for (chip in Kitchen.skillsOf(Recipes.of("salmon-lemon-rice"))) assertNotNull(chip.recipeId, road.lesson(COOK_PREFIX + chip.recipeId))
         // Every new lesson is found by id (a debug route, a screen restored after a fold).
         for (id in IDS2) assertEquals(id, "cook-$id", Courses.lesson("cook-$id")?.id)

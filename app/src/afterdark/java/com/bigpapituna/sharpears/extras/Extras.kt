@@ -111,6 +111,15 @@ object Extras {
      */
     fun together(): Boolean = CoachHost.coachOn()
 
+    /**
+     * cook-shelves: a short written line over the Skills tab's "Try this next" card, in the coach's voice, when the coach is on for
+     * the profile open (as [together]: a grown-up, a voice chosen, the Plain look off), else null and the card keeps its plain
+     * words. Shown only, never said: no recording, nothing in the spoken catalog. One per lesson, so it holds still on recompose.
+     */
+    fun tryNext(lessonId: String): String? =
+        if (!CoachHost.coachOn()) null else TRY_NEXT[Math.floorMod(lessonId.hashCode(), TRY_NEXT.size)]
+    private val TRY_NEXT = listOf("Make this one for me next.", "I picked this one for you. Humour me.", "This one next. I'll stay and watch.")
+
     /** A step, a try or a run began (a wrong key and a hint may have their line again). */
     fun stepBegan() = CoachHost.stepBegan()
 

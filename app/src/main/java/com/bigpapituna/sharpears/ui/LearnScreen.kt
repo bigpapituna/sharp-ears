@@ -145,14 +145,16 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
                 /** 2.21: cooking's Tonight (ui/cooking/Tonight.kt). */
                 tonight: (@Composable () -> Unit)? = null,
                 /** 2.21: cooking's Cookbook (ui/cooking/CookbookTab.kt); its empty state's button shows Tonight (the lambda's argument). */
-                cookbook: (@Composable (toTonight: () -> Unit) -> Unit)? = null) {
+                cookbook: (@Composable (toTonight: () -> Unit) -> Unit)? = null,
+                /** cook-shelves: cooking's Skills, open shelves (ui/cooking/Skills.kt), not a road. */
+                skills: (@Composable () -> Unit)? = null) {
     val kid = com.bigpapituna.sharpears.ui.family.isKid()
     val reader = com.bigpapituna.sharpears.ui.family.reader()
     val layout = LocalLayout.current.layout
     var more by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // The tabs this person has (the side rows' rule before 2.18.3: Simple.learnSideRows, readers only), less any not wired.
     val tabs = LearnTabs.tabs(kid, reader, com.bigpapituna.sharpears.engine.nav.Simple.shown(layout, more), subject).filter {
-        when (it) { LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> true; LearnTabs.Tab.THEORY -> theory != null; LearnTabs.Tab.EAR -> ear != null; LearnTabs.Tab.SIGHT -> sight != null
+        when (it) { LearnTabs.Tab.ROAD -> true; LearnTabs.Tab.SKILLS -> skills != null; LearnTabs.Tab.THEORY -> theory != null; LearnTabs.Tab.EAR -> ear != null; LearnTabs.Tab.SIGHT -> sight != null
             LearnTabs.Tab.TONIGHT -> tonight != null; LearnTabs.Tab.COOKBOOK -> cookbook != null }
     }
     var wanted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(startTab) }
@@ -185,12 +187,13 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
             label = "learnTab") { t ->
             when (t) {
                 // 2.20: each subject's road is its own (scrolled to its own next lesson); one with no lessons yet says so.
-                // 2.21: cooking's Skills tab is its road (Courses.path: its skills, seven levels since 2.32.0), drawn the same way.
-                LearnTabs.Tab.ROAD, LearnTabs.Tab.SKILLS -> androidx.compose.runtime.key(subject) {
+                LearnTabs.Tab.ROAD -> androidx.compose.runtime.key(subject) {
                     if (path.lessons.isEmpty()) SubjectSoon(subject) else Road(done, onOpen, path, grownUp, pinned, skipped, chords,
                     // Simple's "Show more" (2.7; a layout since 2.8) brings the other three tabs.
-                    more = if (kid || t == LearnTabs.Tab.SKILLS) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }))
+                    more = if (kid) null else ({ LayoutMore(com.bigpapituna.sharpears.engine.nav.Simple.Place.LEARN, more, { more = true }, edge = 0.dp) }))
                 }
+                // cook-shelves: cooking's Skills tab is shelves to pick from (its road, 2.21 to 2.33, read like school).
+                LearnTabs.Tab.SKILLS -> skills?.invoke()
                 LearnTabs.Tab.THEORY -> theory?.invoke()
                 LearnTabs.Tab.EAR -> ear?.invoke()
                 LearnTabs.Tab.SIGHT -> sight?.invoke()

@@ -3902,3 +3902,20 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Kids: the coach's source token is CoachHost.fetchFor, read live for the profile open at every unit and take: a kid gets none
   whatever voice the grown-up chose (NarrationQueueTest.aSourceWhoseWallSaysNoIsNeverAsked, CookAudioTest).
 - Tests: NarrationQueueTest (5). Not run on an emulator or a phone.
+
+## cook-shelves: Skills as open shelves, not a road (2026-11-18, branch `cook-shelves` from 2.33.0 e5e8f78b; version not bumped)
+- Roy: the Skills road read like school; people come for one thing ("show me hollandaise"). Cooking's Skills tab only; the
+  music subjects keep their road. For an emulator comparison against 2.33.0's road.
+- Skills tab (ui/cooking/Skills.kt KitchenSkills, LearnScreen's new `skills` slot, MainActivity passes it for cooking): a
+  "Try this next" card, "Start here", then the seven SKILL_GROUPS as Tonight's shelves (its `Shelf` and `RecipeCard`, now
+  internal / with a `done` tick), each with "N of M"; every card opens its lesson. No numbers, no path, no Start tag, no lock.
+  Group 1 retitled "Knife, heat and salt" (was "First moves", a stage); ids unchanged; the header still counts "N of 40 lessons".
+- Engine (CourseCooking.kt SkillShelves, SkillShelvesTest): START_HERE = knife-cuts, pan-heat, season-to-taste, saute-sweat,
+  eggs-three-ways, shown while not done; tryNext(cooked, done) = the first not done in the group of the skill cooked last
+  (Cookbook.cooks(), newest first), else Start here's, else any; after(lessonId) is the finish's Next lesson for a skill (a dish
+  still leads on to nothing). LessonScreen's header names a skill's shelf only (no "lesson N").
+- The card's words: "Try this next", or with the coach on (Extras.tryNext = CoachHost.coachOn(): a grown-up, a voice chosen,
+  Plain look off) one of three short written lines, shown only, never said, nothing recorded; the empty door returns null.
+- Recipe page: the old "New to X? A N-minute lesson" is "Learn this first: <lesson title>, N min", the same Kitchen.skillsOf
+  keyword map (bundled and library recipes alike), the first of the dish's skills not done.
+- Not changed: Courses.path(COOKING) (the count, a lesson's shelf name), Narration.nextSkill's prefetch (SKILL_GROUPS order).

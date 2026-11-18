@@ -20,21 +20,23 @@ const val COOK_PREFIX = "cook-"
 const val COOK_SKILLS_ID = "cook-skills"
 const val COOK_DINNERS_ID = "cook-dinners"
 
-/** A level of the Skills road: its id, title, one-line description and its lessons' recipe ids in a learner's order. */
+/** A section of the Skills shelves: its id, title, one-line description and its lessons' recipe ids. */
 data class SkillGroup(val id: String, val title: String, val about: String, val ids: List<String>)
 
 /**
- * 2.32.0 (docs/basics-road.md): the 40 skills in seven levels, from knife and heat to the long pots. A lesson that names
- * another ("as in the white sauce lesson") comes after it, but for two asides about leftovers (poach keeps its liquid as a
- * broth, roast chicken its carcass for the stock). Recipes.BUNDLED lists the skills in this order. The 16 skills from before
- * keep their ids, so their progress stands; the level ids are new (nothing stores a level id).
+ * 2.32.0 (docs/basics-road.md): the 40 skills in seven groups by kind, from knife and heat to the long pots. cook-shelves: shown
+ * as shelves, all open, in no order (ui/cooking/Skills.kt); the first group's title was "First moves", a stage, now what it
+ * holds. Within a group a lesson that names another ("as in the white sauce lesson") still comes after it, but for two asides
+ * about leftovers (poach keeps its liquid as a broth, roast chicken its carcass for the stock). Recipes.BUNDLED lists the
+ * skills in this order. The 16 skills from before keep their ids, so their progress stands; the group ids are kept too
+ * (nothing stores one).
  */
 val SKILL_GROUPS: List<SkillGroup> = listOf(
-    SkillGroup("cook-first-moves", "First moves", "Knife, heat and salt: the three things every dish starts with.",
+    SkillGroup("cook-first-moves", "Knife, heat and salt", "The three things nearly every dish starts with.",
         listOf("knife-cuts", "garlic-ginger-herbs", "pan-heat", "season-to-taste", "saute-sweat", "caramelised-onions")),
     SkillGroup("cook-water", "Water and steam", "Boil, simmer, steam and poach: cooking with water.",
         listOf("rice", "pasta-water", "blanch-steam", "mashed-potatoes", "poach", "beans-lentils")),
-    SkillGroup("cook-eggs-dough", "Eggs, batter and dough", "Eggs in every state, then what flour and eggs make together.",
+    SkillGroup("cook-eggs-dough", "Eggs, batter and dough", "Eggs in every state, and what flour and eggs make together.",
         listOf("eggs-three-ways", "boiled-eggs", "omelette", "pancake-batter", "simple-dough")),
     SkillGroup("cook-browning", "Browning and crisping", "Salt ahead, then high heat for a crust, crisp skin and colour.",
         listOf("brine-marinate", "searing", "crisp-skin-fish", "breaded-cutlet", "stir-fry", "roast-vegetables", "roast-chicken")),
@@ -45,6 +47,33 @@ val SKILL_GROUPS: List<SkillGroup> = listOf(
     SkillGroup("cook-low-slow", "Low and slow", "Stocks, soups, a curry base and a braise: the long pots.",
         listOf("stock", "broth", "pureed-soup", "curry-base", "braise")),
 )
+
+/**
+ * cook-shelves: the Skills tab's "Start here" shelf (the fundamentals, shown until each is done) and its one "try this next"
+ * pick. Android-free (SkillShelvesTest). Ids here are recipe ids; [done] takes a lesson id (`cook-<id>`), as Prefs keeps it.
+ */
+object SkillShelves {
+    val START_HERE = listOf("knife-cuts", "pan-heat", "season-to-taste", "saute-sweat", "eggs-three-ways")
+
+    /** Start here as it shows: the ones not done yet, so it shrinks and then goes. */
+    fun startHere(done: (String) -> Boolean): List<String> = START_HERE.filter { !done(COOK_PREFIX + it) }
+
+    /**
+     * The one pick: the first skill not done in the group of the skill cooked last ([cooked]: recipe ids, newest first, any
+     * dish), else the first of Start here not done, else the first skill not done anywhere; null once every skill is done.
+     */
+    fun tryNext(cooked: List<String>, done: (String) -> Boolean): String? {
+        fun open(ids: List<String>) = ids.firstOrNull { !done(COOK_PREFIX + it) }
+        val last = cooked.firstOrNull { id -> SKILL_GROUPS.any { id in it.ids } }
+        return SKILL_GROUPS.firstOrNull { last in it.ids }?.let { open(it.ids) } ?: open(START_HERE) ?: open(SKILL_GROUPS.flatMap { it.ids })
+    }
+
+    /** "Next lesson" at the finish of the skill [lessonId]: [tryNext] with it cooked last and done (a lesson id); null for a dish. */
+    fun after(lessonId: String, done: (String) -> Boolean): String? {
+        val id = recipeIdOf(lessonId)?.takeIf { r -> SKILL_GROUPS.any { r in it.ids } } ?: return null
+        return tryNext(listOf(id)) { it == lessonId || done(it) }?.let { COOK_PREFIX + it }
+    }
+}
 
 /** The step the session runs under: said as the session opens, before the recipe's first step. */
 const val COOK_ALONG = "Cook along with me. Say next, or tap it, when a step is done."
@@ -131,7 +160,7 @@ private fun needs(r: Recipe): Step {
 }
 
 /**
- * The skill levels ([SKILL_GROUPS], each with those of [recipes] it lists, an empty one left out), then Dinners. A skill no
+ * The skill groups ([SKILL_GROUPS], each with those of [recipes] it lists, an empty one left out), then Dinners. A skill no
  * group lists (none bundled: RecipeTest holds that) is not lost: it goes in a last "More skills" level, [COOK_SKILLS_ID].
  */
 fun cookingCourse(recipes: List<Recipe>): List<CourseLevel> {

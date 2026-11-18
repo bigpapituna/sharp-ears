@@ -422,7 +422,8 @@ fun LessonScreen(
                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = arrowLabel ?: if (kid) "Back to the map" else "Back to lessons")
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    if (!kid) Text(if (level == null) "Tonight" else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
+                    // cook-shelves: a cooking skill names its shelf only (no number: the shelves have no order).
+                    if (!kid) Text(if (level == null) "Tonight" else if (subject == com.bigpapituna.sharpears.engine.subject.Subject.COOKING) level.title else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
                     // 2.22.1 (QA K-07): a long Trending title ends in an ellipsis, not cut mid-word. 2.32.0 walk fix: a cook session's
                     // title wraps to a second line first ("Lemon garlic chicken with ..." on a phone).

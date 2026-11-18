@@ -64,8 +64,8 @@ import com.bigpapituna.sharpears.ui.Numeric
 
 /**
  * 2.21: a dish's recipe page, in a sheet over Tonight or the Cookbook: the photo, servings (the ingredient lines that start
- * with a number scale, Servings.scale; the choice is kept per dish), the ingredients, what it uses ("New to searing?" opens
- * that skill's lesson until it is learned), the coach's line and the pairing, then "Shopping list" (the share sheet, as text)
+ * with a number scale, Servings.scale; the choice is kept per dish), the ingredients, what it uses ("Learn this first: Searing,
+ * 10 min" opens that skill's lesson until it is learned), the coach's line and the pairing, then "Shopping list" (the share sheet, as text)
  * and "Start cooking" ([onStart] with its lesson). cook-two: "Cooking together", the session's steps taken in turn with your date.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -126,7 +126,8 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                 learn?.let { s ->
                     val lesson = Recipes.find(s.recipeId)?.let(::cookLesson)
                     if (lesson != null) TextButton(onClick = { Log.d(TAG, "tonight: ${r.id} opens the ${s.recipeId} lesson"); onLesson(lesson) }) {
-                        Text("New to ${s.label.lowercase()}? A ${Recipes.of(s.recipeId).minutes}-minute lesson")
+                        // cook-shelves: the skill lesson by its own title, the first of the dish's skills (Kitchen.skillsOf) not done yet.
+                        Text("Learn this first: ${lesson.title}, ${Recipes.of(s.recipeId).minutes} min")
                     }
                 }
             }

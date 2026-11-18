@@ -60,6 +60,9 @@ object Extras {
     /** 2.19.0: the player struck a key (nothing to do without the extra). */
     fun heard() {}
 
+    /** cook-shelves: the extra's own words over the Skills tab's "Try this next" card for [lessonId]: none, the card keeps its own. */
+    fun tryNext(lessonId: String): String? = null
+
     /** Runs [then] once no line of the extra plays: at once here. */
     fun afterLine(then: () -> Unit) = then()
 

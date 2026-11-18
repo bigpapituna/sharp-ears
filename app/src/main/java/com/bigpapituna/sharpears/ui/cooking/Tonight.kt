@@ -28,11 +28,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -55,6 +57,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.R
@@ -81,7 +84,7 @@ import com.bigpapituna.sharpears.ui.Numeric
 
 /**
  * Learn's Tonight tab for cooking. [onCook] opens a dish's session (its lesson), [onLesson] a skill's lesson from a recipe
- * page's "New to ...?" link; [done] tells which skills were learned.
+ * page's "Learn this first" link; [done] tells which skills were learned.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -163,10 +166,13 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     }
 }
 
-/** One shelf: its title (and [action] at the end of the header), a [note] under it, [extra] (Trending's chips), then the cards. */
+/**
+ * One shelf: its title (and [action] at the end of the header), a [note] under it, [extra] (Trending's chips), then the cards
+ * ([done]: a card wears a tick, the Skills shelves').
+ */
 @Composable
-private fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Unit, fresh: Boolean = false, action: (@Composable () -> Unit)? = null,
-                  note: String? = null, extra: (@Composable () -> Unit)? = null) {
+internal fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Unit, fresh: Boolean = false, action: (@Composable () -> Unit)? = null,
+                   note: String? = null, extra: (@Composable () -> Unit)? = null, done: (Recipe) -> Boolean = { false }) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
@@ -175,20 +181,25 @@ private fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Unit
         note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp)) }
         extra?.invoke()
         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(recipes, key = { it.id }) { r -> RecipeCard(r, fresh, onClick = { onOpen(r) }) }
+            items(recipes, key = { it.id }) { r -> RecipeCard(r, fresh, onClick = { onOpen(r) }, done = done(r)) }
         }
     }
 }
 
-/** A dish as a big photo card: the photo (with "New" and its kind on a Trending one), the title, time, difficulty, its skills. */
+/**
+ * A dish as a big photo card: the photo (with "New" and its kind on a Trending one), the title, time, difficulty, its skills.
+ * cook-shelves: a [done] skill wears a tick on its photo.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, done: Boolean = false) {
     val c = MaterialTheme.colorScheme
     Column(modifier.width(240.dp).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
-        .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick)) {
-        Box {
+        .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick)
+        .then(if (done) Modifier.semantics { stateDescription = "Done" } else Modifier)) {
+        Box(Modifier.fillMaxWidth()) {
             RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(4f / 3f))
+            if (done) DoneTick(Modifier.align(Alignment.TopEnd).padding(10.dp))
             if (fresh) Text("New", style = MaterialTheme.typography.labelMedium, color = c.onPrimary,
                 modifier = Modifier.padding(10.dp).clip(RoundedCornerShape(8.dp)).background(c.primary).padding(horizontal = 8.dp, vertical = 3.dp))
         }
@@ -206,6 +217,13 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
             }
         }
     }
+}
+
+/** A finished skill's tick: the check in the accent on a round of the surface, as the old road's done stop wore it. */
+@Composable
+internal fun DoneTick(modifier: Modifier = Modifier) = Box(modifier.size(28.dp).background(MaterialTheme.colorScheme.surface, CircleShape),
+    contentAlignment = Alignment.Center) {
+    Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
 }
 
 /** A skill's small label ("Searing"). */

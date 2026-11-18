@@ -1,5 +1,11 @@
 # The basics road: 40 skill lessons in seven groups
 
+> cook-shelves (after 2.33.0): the Skills tab no longer draws these groups as a road. They are open shelves, every lesson
+> tappable, no numbers and no order (ui/cooking/Skills.kt), with a "Start here" shelf of five fundamentals
+> (SkillShelves.START_HERE, gone once done) and one "Try this next" pick (SkillShelves.tryNext: the first lesson not done in
+> the group cooked from last, else Start here's). Group 1 is titled "Knife, heat and salt" now, not "First moves" (a stage).
+> The order below is kept inside each shelf and in Recipes.BUNDLED.
+
 This is a proposal for the wiring agent. Today the cooking course has one level, "Skills" (`COOK_SKILLS_ID` in
 engine/cooking/CourseCooking.kt), and it holds all 16 existing skill lessons. cook-basics2 adds 24 more. With 40 lessons
 the single level is too long to scan, so this splits it into seven levels. A learner works from knife and heat, through
