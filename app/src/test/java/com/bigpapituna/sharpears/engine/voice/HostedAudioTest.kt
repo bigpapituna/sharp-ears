@@ -139,7 +139,7 @@ class HostedAudioTest {
         val narration = File("src/main/java/com/bigpapituna/sharpears/audio/Narration.kt").readText()
         assertTrue("object PlainVoice : AudioHost(\"voice\")" in narration)
         // Every host is asked for its wall first, before a unit and before each take.
-        assertTrue("if (h.token() == null) continue" in narration)
+        assertTrue("if (s.token() == null) continue" in File("src/main/java/com/bigpapituna/sharpears/engine/voice/NarrationQueue.kt").readText())
         assertTrue("val ok = token() == token && store.fetch(" in narration)
         // The gates: a lesson and a Theory lesson wait a few seconds for their lines; the recipe page and the session ask.
         assertTrue("if (!com.bigpapituna.sharpears.ui.narrationReady(remember(lessonIn.id) { com.bigpapituna.sharpears.audio.Narration.lesson(lessonIn) })) return" in

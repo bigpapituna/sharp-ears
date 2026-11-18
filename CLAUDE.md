@@ -3886,3 +3886,19 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   plain folders, HeatDialTest's pin. Final numbers in the commit message.
 - Not changed: scripts/render_voice.py and coach_bank.py still write into the bundled folders; rerun the stage scripts with
   --sort after a render (the starter stays, the rest moves). Not run on an emulator or a phone.
+
+## 2.33.0 walk fixes (2026-11-18, branch cook-audio after d242dc40; version unchanged)
+- Crash offline on opening any lesson (Unsupported concurrent change during composition): the queue wrote a SnapshotStateMap from
+  IO threads and the gate wrote it during composition (want() inside remember). Now engine/voice/NarrationQueue.kt (Android-free)
+  holds the queue, its status is a StateFlow (collected with collectAsState), the byte total too, and the gate asks in a
+  LaunchedEffect; its latch is a plain field. A fetch that fails or throws marks the unit failed, which releases the gate.
+- The gate held 5 s at 0%: it now opens at once when Narration.missing says every line of the unit is bundled or downloaded
+  (kept manifests and download listings are read in the background at bind and profile open), and as soon as nothing of it is
+  coming in; the bar shows the StateFlow's progress.
+- Priority: two lanes. A lesson's, Theory lesson's or recipe's own lines are the foreground lane (newest first); packs and
+  prefetches the background lane, whose takes wait (yieldTo) while the foreground has work.
+- A host's manifest is asked again at most once a minute after a failed fetch (offline).
+- Settings: the Voice recordings row stays at 0 MB, Clear disabled.
+- Kids: the coach's source token is CoachHost.fetchFor, read live for the profile open at every unit and take: a kid gets none
+  whatever voice the grown-up chose (NarrationQueueTest.aSourceWhoseWallSaysNoIsNeverAsked, CookAudioTest).
+- Tests: NarrationQueueTest (5). Not run on an emulator or a phone.
