@@ -484,6 +484,7 @@ class MainActivity : ComponentActivity() {
         // Packs (cooking): the recipes are read from assets/cooking on first use.
         com.bigpapituna.sharpears.engine.cooking.Recipes.read = { name -> assets.open("cooking/$name").bufferedReader().use { it.readText() } }
         com.bigpapituna.sharpears.ui.cooking.MediaHost.bind(this)      // 2.21: step photos and Trending from the media host, kept in filesDir/media
+        com.bigpapituna.sharpears.audio.Narration.bind(this)           // 2.33.0: the recorded narration from the media host, a lesson at a time
         // Debug routes (security review 2026-10-22, finding 1): this launch's extras act only when DebugRoutes allows them
         // (a keyed build wants `--es dk <key>`); any other launch loses them here, before anything reads them.
         // 2.14 (persona walk, Theo: "profiles: switched to owner" at "One more"): a launch's extras act once. The activity's intent
@@ -670,6 +671,8 @@ class MainActivity : ComponentActivity() {
         val voice = Voice(this, prefs, mic).also { openVoice = it }   // the speech engine itself starts on the first line
         // 2.16: the build's extra (extras/Extras.kt; nothing on a build without it) follows the profile, read live at each moment.
         com.bigpapituna.sharpears.extras.Extras.open(this, { profiles.current }, prefs, mic, voice)
+        // 2.33.0: the profile's shared recordings (a kid's skin words, a grown-up's feedback lines) from the media host.
+        com.bigpapituna.sharpears.audio.Narration.open(kid = profile.isKid)
         voice.speed = com.bigpapituna.sharpears.engine.family.Ages.voiceSpeed(profile.audience)   // big and slow for little kids (KIDS-PLAN 3.8)
         // 2.15, the Plain look (engine/family/PlainLook.kt): spoken lines off by default, the plain bank's words; never a little kid's.
         voice.plain = { com.bigpapituna.sharpears.engine.family.PlainLook.on(profiles.current.audience, prefs.plainLook) }

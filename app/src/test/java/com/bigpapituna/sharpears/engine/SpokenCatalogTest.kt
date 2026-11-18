@@ -52,11 +52,18 @@ class SpokenCatalogTest {
      * me."), so a pre-reader's first words came in the phone's voice after a four second wait. The screen and the game now
      * say the one constant, which is recorded; a plain line handed to the screen's opening state is caught here too.
      */
+    /**
+     * 2.33.0: the plain narrator's recordings, the starter set in assets/voice and the rest in hosted/voice (on the media host,
+     * fetched a lesson at a time: audio/Narration.kt), by key; never in both (HostedAudioTest).
+     */
+    private fun recordings(): Set<String> = listOf(File("src/main/assets/voice"), File("../hosted/voice"))
+        .flatMap { it.listFiles { f -> f.extension == "ogg" }!!.toList() }.map { it.nameWithoutExtension }.toSet()
+
     @Test fun pupSaysOpensOnARecordedLine() {
         val all = SpokenCatalog.all().toSet()
         assertTrue(com.bigpapituna.sharpears.engine.play.PlayLines.LISTEN_FIRST in all)
         val dir = File("src/main/assets/voice")
-        assertTrue("recorded", File(dir, SpokenCatalog.key(com.bigpapituna.sharpears.engine.play.PlayLines.LISTEN_FIRST) + ".ogg").exists())
+        assertTrue("recorded", SpokenCatalog.key(com.bigpapituna.sharpears.engine.play.PlayLines.LISTEN_FIRST) in recordings())
         val screen = File("src/main/java/com/bigpapituna/sharpears/ui/play/PupSaysScreen.kt").readText()
         val opening = Regex("""var line by remember \{ mutableStateOf\((.*)\) \}""").find(screen)!!.groupValues[1]
         assertTrue(opening, "PlayLines.LISTEN_FIRST" in opening)
@@ -151,7 +158,7 @@ class SpokenCatalogTest {
      */
     @Test fun everyLineIsRecordedAndNoRecordingIsLeftOver() {
         val dir = File("src/main/assets/voice")
-        val files = dir.listFiles { f -> f.extension == "ogg" }!!.map { it.nameWithoutExtension }.toSet()
+        val files = recordings()
         // 2.20: the lessons recorded so far (piano's; Courses.recorded() says why and when that ends).
         val keys = SpokenCatalog.all(library(), com.bigpapituna.sharpears.engine.subject.Courses.recorded()).map(SpokenCatalog::key).toSet()
         assertEquals("3", File(dir, "speaker.txt").readText().trim())
@@ -167,7 +174,7 @@ class SpokenCatalogTest {
      * (CLAUDE.md "2.18 Stage sound and voice" lists them), so a new one fails.
      */
     @Test fun everyGrownUpAndKidLineHasItsNaturalRecording() {
-        val files = File("src/main/assets/voice").listFiles { f -> f.extension == "ogg" }!!.map { it.nameWithoutExtension }.toSet()
+        val files = recordings()
         val all = SpokenCatalog.all(library(), com.bigpapituna.sharpears.engine.subject.Courses.recorded())      // 2.20: Courses.recorded()
         val kid = SpokenCatalog.kidLines().map(SpokenCatalog::normalize).toSet()
         val grown = all.filter { it !in kid }

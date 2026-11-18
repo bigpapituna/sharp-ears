@@ -89,6 +89,8 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     LaunchedEffect(Unit) { TrendingFeed.start() }
     LaunchedEffect(Unit) { LibraryFeed.start() }
     LaunchedEffect(Unit) { ClipFeed.start() }       // cook-hosted: the built-in recipes' clip map, ready before a cook opens
+    // 2.33.0: the kitchen's shared recorded lines (pace, play, timers, notes) from the media host, once (a host that has them).
+    LaunchedEffect(Unit) { com.bigpapituna.sharpears.audio.Narration.want(com.bigpapituna.sharpears.audio.Narration.pack(com.bigpapituna.sharpears.audio.Narration.KITCHEN)) }
     val trending = TrendingFeed.shown()
     // 2.26: the library's recipes (recipes/library.json) are on the shelves below like a bundled dish, never on Trending's.
     val library = LibraryFeed.shown()

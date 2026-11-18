@@ -150,8 +150,10 @@ fun TheoryScreen(
             BackHandler { toPath() }
             val (unit, lesson) = theoryLesson(n.lessonId)!!
             androidx.compose.runtime.key(n.lessonId) {
-                Explainer(unit, lesson, sampler, clicks, voice, n.scene, onScene = {},
-                    onQuiz = { nav = Nav.Quiz(n.lessonId, n.openedAt) }, onClose = ::toPath)
+                // 2.33.0: the lesson's recorded lines from the media host first (a few seconds at most).
+                if (com.bigpapituna.sharpears.ui.narrationReady(remember(lesson.id) { com.bigpapituna.sharpears.audio.Narration.theory(lesson) }))
+                    Explainer(unit, lesson, sampler, clicks, voice, n.scene, onScene = {},
+                        onQuiz = { nav = Nav.Quiz(n.lessonId, n.openedAt) }, onClose = ::toPath)
             }
         }
         is Nav.Quiz -> {

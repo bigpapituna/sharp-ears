@@ -23,6 +23,10 @@ const val HIGH_FIVE = "High five! You stuck with it."
 val CHEER_TITLES = listOf("Nice work!", "Great job!", "That's it!", "Well played!", "You got it!", "Spot on!")
 
 object SpokenCatalog {
+    /** A lesson step's outcome lines, said by every lesson. */
+    val OUTCOMES = listOf("Lesson complete.", "Clean.", "Clean. On to the next step.", "Full speed. Lesson done.", "Full speed. On to the next step.",
+        "Passed.", "Passed. On to the next step.", "No notes were heard in time.")
+
     /** The same text the voice is handed, tidied: single spaces, trimmed. */
     fun normalize(text: String) = text.replace(Regex("\\s+"), " ").trim()
 
@@ -48,21 +52,14 @@ object SpokenCatalog {
         }
         // 2.17 (engine/nav/FirstRun.kt): a grown-up who never played hears middle C and plays it before the first lesson's posture.
         com.bigpapituna.sharpears.engine.nav.FirstRun.FIRST_NOTE_STEPS.forEach { add(it.text) }
-        listOf("Lesson complete.", "Clean.", "Clean. On to the next step.", "Full speed. Lesson done.", "Full speed. On to the next step.",
-            "Passed.", "Passed. On to the next step.", "No notes were heard in time.", "Next: chords").forEach(::add)
+        (OUTCOMES + "Next: chords").forEach(::add)
 
         // Tempo ramp and scores.
         for (p in 50..100 step 5) add("Faster: $p percent.")
         for (s in 0..10) { add("$s out of 10."); add("$s out of 10. A new best.") }
 
         // Chord games: the prompt and the answers for every chord the games can draw.
-        for (root in 0..11) for (type in ChordType.entries) {
-            val c = Chord(root, type)
-            add("Build ${chordSpoken(c)}")
-            add("${chordSpoken(c)}. Clean.")
-            add("That is ${chordSpoken(c)}.")
-            add("Yes, ${chordSpoken(c)}.")
-        }
+        chordLines().forEach(::add)
         add(HIGH_FIVE)
         // The sample line Settings plays when a voice is chosen.
         add("Ready when you are. Play the first note.")
@@ -120,7 +117,7 @@ object SpokenCatalog {
      * verdicts, the wrong keys that name no chord tone, and the scale-degree game's keys outside the key. Build it's
      * "D is not in C major" (504 of them) and the interval answers that name both notes stay generated on the phone.
      */
-    private fun gameLines(): List<String> = buildList {
+    internal fun gameLines(): List<String> = buildList {
         add(ChordGame(GameKind.HEAR, 0, seed = 0).prompt().spoken)
         for (level in GameKind.MAJOR_MINOR.levels.indices) add(ChordGame(GameKind.MAJOR_MINOR, level, seed = 0).prompt().spoken)
         add(IntervalGame(0, seed = 0).prompt().spoken)
@@ -147,6 +144,20 @@ object SpokenCatalog {
         }
     }
 
+    /** The chord games' prompt and answers for every chord they can draw (2.33.0: its own function, for the "games" pack). */
+    internal fun chordLines(): List<String> = buildList {
+        for (root in 0..11) for (type in ChordType.entries) {
+            val c = Chord(root, type)
+            add("Build ${chordSpoken(c)}")
+            add("${chordSpoken(c)}. Clean.")
+            add("That is ${chordSpoken(c)}.")
+            add("Yes, ${chordSpoken(c)}.")
+        }
+    }
+
+    /** 2.33.0: the games' and ear training's lines ([chordLines], [earLines], [gameLines]), the "games" pack of hosted narration. */
+    fun games(): List<String> = (chordLines() + earLines() + gameLines()).map(::normalize).distinct()
+
     /** How fast the kid lines are recorded (KIDS-PLAN 3.8: the pup speaks slower to kids). */
     const val KID_SPEED = 0.85
 
@@ -155,7 +166,7 @@ object SpokenCatalog {
      * a step of the scale or a progression rather than a timing. Rhythm verdicts with numbers past "spot on" stay
      * generated on the phone.
      */
-    private fun earLines(): List<String> = buildList {
+    internal fun earLines(): List<String> = buildList {
         add("Which note is it?"); add("Which step of the scale is this?"); add("Which progression is this?"); add("Listen, then tap the rhythm.")
         add("Yes, first time."); add("Yes.")
         // Melody memory: the keys each level draws from, and the melody's length as it grows over ten rounds.

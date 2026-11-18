@@ -85,7 +85,8 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
         override fun warmSystem() = system.warmUp()
         /** 2.16: the build's extra's own narration of the line (a grown-up's coach voice; null on a build without it). */
         override fun narration(key: String) = com.bigpapituna.sharpears.extras.Extras.narration(key)
-        override fun recording(key: String) = "voice/$key.ogg".takeIf { "$key.ogg" in recorded }
+        // 2.33.0: the APK's recording (the starter set), else the one downloaded from the media host (PlainVoice).
+        override fun recording(key: String) = PlainVoice.recording(key, recorded)
         override val modelReady get() = model.usable
         override val narratedOnly get() = this@Voice.narratedOnly && com.bigpapituna.sharpears.extras.Extras.narratesCooking()
         override fun lineStarts(owner: Any, lengthMs: Long?) = Stage.lineStarts(owner, lengthMs)
@@ -103,6 +104,7 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     val naturalModelInstalled get() = model.installed
 
     init {
+        PlainVoice.assets = recorded
         mic.onStopped = { onMain { policy.micStopped() } }
         // The recorded list and the coach's course list load in the background while the first screen opens.
         Thread({

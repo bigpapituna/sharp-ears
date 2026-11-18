@@ -72,6 +72,8 @@ data class GameStart(val game: GameKind? = null, val level: Int = 0, val inject:
 /** Games (Chords > Play before 2.7): the game picker with best scores, or the game being played. Simple shows Build it and Hear it, Advanced adds Major or minor. */
 @Composable
 fun ChordGamesScreen(sampler: Sampler, midi: MidiDevices, mic: MicInput, voice: Voice, prefs: Prefs, micDefault: Boolean, start: GameStart) {
+    // 2.33.0: the games' recorded lines from the media host (one pack, kept after).
+    androidx.compose.runtime.LaunchedEffect(Unit) { com.bigpapituna.sharpears.audio.Narration.want(com.bigpapituna.sharpears.audio.Narration.pack(com.bigpapituna.sharpears.audio.Narration.GAMES)) }
     var playing by remember { mutableStateOf(start.game?.let { it to start.level }) }
     val levels = remember { mutableStateMapOf<GameKind, Int>() }
     var session by remember { mutableIntStateOf(0) }

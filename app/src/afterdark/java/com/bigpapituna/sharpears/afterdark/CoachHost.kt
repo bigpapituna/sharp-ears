@@ -79,7 +79,7 @@ internal object CoachHost {
         hush()
         this.context = context.applicationContext
         VoicePacks.root = context.filesDir
-        CookAudioHost.open(context)
+        com.bigpapituna.sharpears.audio.Narration.register(CoachAudio)
         this.who = who
         this.prefs = prefs
         this.mic = mic
@@ -396,8 +396,8 @@ internal object CoachHost {
         val files = bundled(v)
         // 2.20: the downloaded pack's course first (filesDir/coach/<voice>/course, an absolute path), then the APK's.
         // heat-dial: the line's sweet or spicy take at Sweet or Spicy, when the voice has it (CoachGate.narrationOf).
-        // cook-audio: then a recipe's takes downloaded from the media host (CookAudioHost: the APK's copy wins when both have it).
-        return VoicePacks.narration(key, forWho(), v, files, heatDial(), CookAudioHost.local(v))
+        // cook-audio: then the takes downloaded from the media host (CoachAudio: the APK's copy wins when both have it).
+        return VoicePacks.narration(key, forWho(), v, files, heatDial(), CoachAudio.local(CookAudio.folder(v)))
     }
 
     /** [v]'s bundled course folder's names (assets/coach/<voice>/course), listed once; empty before the app's context is set. */
@@ -414,7 +414,7 @@ internal object CoachHost {
     /**
      * cook-audio: who a recipe's takes are fetched for now (the voice, how it talks to the player, the Heat), or null: the coach
      * is not on for a grown-up (CookAudio.mayFetch, CoachGate.narrates: never for a kid or a big kid, Off or the Plain look). The
-     * only door to a download (CookAudioHost asks it before the first take and before each one after).
+     * only door to a download (CoachAudio.token: the narration queue asks it before a unit and before each take).
      */
     internal fun fetchFor(): AudioFor? {
         val p = who?.invoke() ?: return null

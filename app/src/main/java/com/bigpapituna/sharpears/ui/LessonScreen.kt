@@ -144,6 +144,8 @@ fun LessonScreen(
      */
     onRetry: ((step: Int) -> Unit)? = null,
 ) {
+    // 2.33.0: the lesson's recorded lines from the media host (audio/Narration.kt): it waits a few seconds for them, then starts.
+    if (!com.bigpapituna.sharpears.ui.narrationReady(remember(lessonIn.id) { com.bigpapituna.sharpears.audio.Narration.lesson(lessonIn) })) return
     val who = profile()
     // 2.14: the kid skin (bites, the pup's words, one button) is a little kid's; bedtime and the brief's card are every kid's.
     val kid = who.kidSkin

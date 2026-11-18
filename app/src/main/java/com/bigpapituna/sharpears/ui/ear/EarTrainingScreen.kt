@@ -79,6 +79,8 @@ fun EarTrainingScreen(
     onBack: () -> Unit, onReport: (EarEvent) -> Unit = {},
     sound: () -> Boolean = { true }, start: EarStart? = null,
 ) {
+    // 2.33.0: the games' recorded lines from the media host (one pack, kept after).
+    androidx.compose.runtime.LaunchedEffect(Unit) { com.bigpapituna.sharpears.audio.Narration.want(com.bigpapituna.sharpears.audio.Narration.pack(com.bigpapituna.sharpears.audio.Narration.GAMES)) }
     val context = LocalContext.current
     val profileId = com.bigpapituna.sharpears.ui.family.LocalProfile.current.id
     val store = remember(profileId) { EarStore(context, profileId) }

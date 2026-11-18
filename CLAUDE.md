@@ -3854,3 +3854,35 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   bundled lines and shows the recipes' own. Not run on an emulator or a phone: the download, the progress line, the Settings row.
   scripts/liam_cooking_gap.json is stale (rerunning cooking_gap.py gives 86 rows, the sweet takes that never came out clean; not
   rewritten here).
+
+## 2.33.0 hosted narration: all of it, a lesson at a time (2026-11-17, branch `cook-audio`, after the cook-audio commits above; version unchanged)
+- Roy: all narration audio on the media host, loaded per recipe and per lesson; the APK keeps almost none. Supersedes the
+  section above where they differ (the coach's manifest moved, the door's cooking() and CookAudioPart() are gone).
+- Hosted now (scripts/stage_audio.py, run by scripts/stage_coach_audio.py and scripts/stage_voice_audio.py; `--sort <export>`
+  moves each take to its half with git mv, the export from SpokenGroupsTest.exportTheGroups with SPOKEN_GROUPS_OUT and
+  COOK_RECIPES): Liam's course 17,034 takes, 338.9 MB (hosted/coach/male_us/course, host coach/male_us/course/), the plain
+  narrator 3,774, 49.1 MB (hosted/voice, host voice/), both staged into D:\ai\sharp-ears-media (uploads nothing). Every
+  manifest is `<folder>audio.json` {version, path, files {stem: [bytes, sha1 8]}, packs {name: [key]}}, takes at
+  `<folder><stem>.<h>.ogg`. Packs (shared lines): plain common 205, games 1,460, kid 1,272; Liam common 235, games 1,460, kitchen
+  795. A lesson's, a Theory lesson's and a recipe's own lines are worked out by the app (engine/voice/SpokenGroups.kt, CookLines.of).
+- Bundled (the starter set: SpokenGroupsTest.starter): the first run's middle C, the first grown-up lesson "sit", playground-1,
+  the outcome lines (SpokenCatalog.OUTCOMES), the cheers, the Playground's call-outs, COOK_ALONG and the checklist line, and
+  knife-cuts (the first skill). Plain 200 files, 1.8 MB; Liam's course 121 files, 2.4 MB; Liam's praise bank (real time, 4.9 MB)
+  and the other voices' greetings (0.4 MB) as before. Coach APK narration 9.4 MB, keyless 1.8 MB (CookAudioTest, HostedAudioTest).
+- App: engine/voice/HostedAudio.kt (AudioManifest with packs, AudioStore, wanted, find; Android-free), audio/Narration.kt (one
+  queue, newest first, prefetch last and on unmetered networks only; AudioHost per folder: PlainVoice in both builds and every
+  profile, the coach's CoachAudio registered by CoachHost.open with CoachHost.fetchFor as its token, so never for a kid, Off or
+  the Plain look). When: a lesson (LessonScreen, narrationReady: waits up to 5 s with "Getting the voice ready: N%" and Start
+  now, then starts while the download goes on), a Theory lesson (TheoryScreen, the same), the recipe page (NarrationLine) and
+  the cook session (its recipe and the kitchen pack), Tonight (the kitchen pack), the chord games and ear training (games pack),
+  the profile's open (kid pack for a kid, common for a grown-up; games on unmetered). Next lesson on its road / next skill
+  prefetched on unmetered networks. Narration.again() on a Heat or woman / man / name change. Lookup: the APK's file first, then
+  the downloaded one (Voice.recording through PlainVoice.recording; VoicePacks.narration with CoachAudio.local); not here: the
+  existing fallback (a grown-up hears the Kokoro model or the phone's voice, a kid reads, the kitchen with the coach shows it).
+  No lesson needs its audio to work, so none waits past the 5 s. Settings > Sound > Voice: "Voice recordings on this phone: N MB"
+  and Clear (every host). What's new 2.33.0 (afterdark map) names lessons and recipes.
+- The wall: src/main names no coach folder and registers only PlainVoice (HostedAudioTest); checkNoAfterdarkDebug passed.
+- Tests: HostedAudioTest (6, both builds), SpokenGroupsTest (2), CookAudioTest (8, rewritten), SpokenCatalogTest reads both
+  plain folders, HeatDialTest's pin. Final numbers in the commit message.
+- Not changed: scripts/render_voice.py and coach_bank.py still write into the bundled folders; rerun the stage scripts with
+  --sort after a render (the starter stays, the rest moves). Not run on an emulator or a phone.

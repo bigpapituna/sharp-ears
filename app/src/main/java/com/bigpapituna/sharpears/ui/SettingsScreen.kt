@@ -283,6 +283,15 @@ fun SettingsScreen(prefs: Prefs, songs: List<SongMeta>, versionName: String,
                         if (voice?.naturalModelInstalled == false) " Lines that name notes and times use the phone's voice until the voice model is installed." else "",
                     prefs.naturalVoice && v >= 0) { prefs.naturalVoice = it; com.bigpapituna.sharpears.data.Briefs.setting("naturalVoice", it) }
                 if (voice != null && voiceOn && !prefs.naturalVoice) VoicePicker(voice, v)
+                // 2.33.0: every recording downloaded from the media host, one total, and Clear (shown once there are some).
+                val kept = com.bigpapituna.sharpears.audio.Narration.bytes.longValue
+                if (kept > 0) Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(NarrationCopy.kept("%.1f MB".format(kept / 1e6)), style = MaterialTheme.typography.bodyLarge)
+                        Text(NarrationCopy.KEPT_LINE, style = MaterialTheme.typography.bodySmall, color = dim)
+                    }
+                    TextButton(onClick = { com.bigpapituna.sharpears.audio.Narration.clear() }) { Text(NarrationCopy.CLEAR) }
+                }
             }
             if (on(SettingsTabs.Item.MICROPHONE)) {
                 Sub("Microphone")

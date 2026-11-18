@@ -61,7 +61,7 @@ class HeatDialTest {
         assertNull("not recorded: the normal voice", CoachGate.narrationOf("zzz", "w", files, Heat.SWEET))
         // The pack's course first, then the APK's, with the same order (VoicePacks).
         assertEquals("coach/male_us/course/abc_h.ogg", VoicePacks.narration(null, "abc", null, "male_us", files, heat = Heat.SPICY))
-        assertTrue("narration asks at the profile's setting" , "return VoicePacks.narration(key, forWho(), v, files, heatDial(), CookAudioHost.local(v))" in src("afterdark/CoachHost.kt"))
+        assertTrue("narration asks at the profile's setting" , "return VoicePacks.narration(key, forWho(), v, files, heatDial(), CoachAudio.local(CookAudio.folder(v)))" in src("afterdark/CoachHost.kt"))
     }
 
     @Test fun heatJsonIsStrictAndNamesBagLinesOnly() {

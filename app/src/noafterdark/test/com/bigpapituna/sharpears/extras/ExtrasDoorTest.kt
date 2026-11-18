@@ -21,8 +21,6 @@ class ExtrasDoorTest {
         assertNull(Extras.heat("run_03"))
         // 2.31.0: no Cooking together without the extra.
         assertFalse(Extras.together())
-        // 2.33.0: a recipe being cooked fetches nothing without the extra (the call is empty; no code path to the host).
-        Extras.cooking(com.bigpapituna.sharpears.engine.cooking.Recipes.all.first())
         var ran = false
         Extras.afterLine { ran = true }
         assertTrue(ran)
