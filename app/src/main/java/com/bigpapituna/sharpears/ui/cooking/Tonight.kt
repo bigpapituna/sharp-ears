@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
@@ -50,6 +49,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -188,7 +188,7 @@ internal fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Uni
 
 /**
  * A dish as a big photo card: the photo (with "New" and its kind on a Trending one), the title, time, difficulty, its skills.
- * cook-shelves: a [done] skill wears a tick on its photo.
+ * cook-shelves (2.34.0): a [done] skill's photo is dimmed and "Done" with a tick takes the place of its time.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -198,15 +198,18 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
         .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick)
         .then(if (done) Modifier.semantics { stateDescription = "Done" } else Modifier)) {
         Box(Modifier.fillMaxWidth()) {
-            RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(4f / 3f))
-            if (done) DoneTick(Modifier.align(Alignment.TopEnd).padding(10.dp))
+            // 2.34.0: a done skill's photo dimmed, and "Done" in the accent where its time sits (the corner tick was easy to miss).
+            RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(4f / 3f).alpha(if (done) 0.45f else 1f))
             if (fresh) Text("New", style = MaterialTheme.typography.labelMedium, color = c.onPrimary,
                 modifier = Modifier.padding(10.dp).clip(RoundedCornerShape(8.dp)).background(c.primary).padding(horizontal = 8.dp, vertical = 3.dp))
         }
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (fresh) Text(Kitchen.categoryLabel(r.category), style = MaterialTheme.typography.labelMedium, color = c.primary)
             Text(r.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (done) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = c.primary, modifier = Modifier.size(20.dp))
+                Text("Done", style = MaterialTheme.typography.labelLarge, color = c.primary)
+            } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = c.onSurfaceVariant)
                 Text(Kitchen.difficulty(r), style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
                 if (r.calories > 0) Text("${r.calories} cal", style = Numeric.merge(MaterialTheme.typography.labelLarge), color = c.onSurfaceVariant)
@@ -217,13 +220,6 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
             }
         }
     }
-}
-
-/** A finished skill's tick: the check in the accent on a round of the surface, as the old road's done stop wore it. */
-@Composable
-internal fun DoneTick(modifier: Modifier = Modifier) = Box(modifier.size(28.dp).background(MaterialTheme.colorScheme.surface, CircleShape),
-    contentAlignment = Alignment.Center) {
-    Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
 }
 
 /** A skill's small label ("Searing"). */

@@ -57,6 +57,8 @@ object Extras {
         // 2.31.0 (cook-heat): the heat dial and Cooking together, both the coach's (the app's own map has none for it).
         "2.31.0" to listOf("Choose how forward Liam is: Sweet, Flirty or Spicy. Find Heat on a recipe's page or in Settings. Spicy is never explicit.",
             "Cooking together: turn it on from a recipe's page and you and your date take the steps in turn. Liam hands each step over, and the dish is marked in your Cookbook."),
+        // 2.34.0 (cook-shelves): the Skills tab as open shelves, not a road (ui/cooking/Skills.kt).
+        "2.34.0" to listOf("Skills are open shelves now: pick any lesson, in any order."),
         // 2.33.0 (cook-audio): Liam's recipe lines come from the media host, a recipe at a time (the app's own map has none for it).
         "2.33.0" to listOf("The app is much smaller: Liam's lines for each lesson and recipe now download when you open it, and stay on your phone for next time."),
         // 2.32.0 (cook-basics2): 24 more skills, the Skills road in seven levels (the app's own map has none for it).

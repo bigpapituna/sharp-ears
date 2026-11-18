@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
@@ -176,11 +177,12 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     }
 }
 
-/** The coach's line beside a short accent bar (the recipe page, the finish). */
+/** The coach's line beside a short accent bar (the recipe page, the finish). [lines]: held to exactly that many (the Skills card). */
 @Composable
-internal fun CoachLine(line: String, modifier: Modifier = Modifier) {
+internal fun CoachLine(line: String, modifier: Modifier = Modifier, lines: Int? = null) {
     Row(modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(3.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp)))
-        Text(line, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 2.dp))
+        Text(line, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 2.dp),
+            minLines = lines ?: 1, maxLines = lines ?: Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
     }
 }

@@ -2,7 +2,7 @@
 
 > cook-shelves (after 2.33.0): the Skills tab no longer draws these groups as a road. They are open shelves, every lesson
 > tappable, no numbers and no order (ui/cooking/Skills.kt), with a "Start here" shelf of five fundamentals
-> (SkillShelves.START_HERE, gone once done) and one "Try this next" pick (SkillShelves.tryNext: the first lesson not done in
+> (SkillShelves.START_HERE, gone once done; 2.34.0: without the pick, which shows right above it) and one "Try this next" pick (SkillShelves.tryNext: the first lesson not done in
 > the group cooked from last, else Start here's). Group 1 is titled "Knife, heat and salt" now, not "First moves" (a stage).
 > The order below is kept inside each shelf and in Recipes.BUNDLED.
 

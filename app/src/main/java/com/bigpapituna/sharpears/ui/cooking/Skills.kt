@@ -46,8 +46,9 @@ fun KitchenSkills(kitchen: KitchenStore, done: (String) -> Boolean, onLesson: (C
     val skills = remember { Recipes.all.filter { it.skill }.associateBy { it.id } }
     val cooked = remember(kitchen.version.intValue) { kitchen.book.cooks().map { it.recipeId } }
     val isDone = { r: Recipe -> done(COOK_PREFIX + r.id) }
-    val pick = SkillShelves.tryNext(cooked, done)?.let(skills::get)
-    val start = SkillShelves.startHere(done).mapNotNull(skills::get)
+    val pickId = SkillShelves.tryNext(cooked, done)
+    val pick = pickId?.let(skills::get)
+    val start = SkillShelves.startHere(done, pickId).mapNotNull(skills::get)
     fun open(r: Recipe, from: String) { Log.d(TAG, "skills: ${r.id} opened from $from"); onLesson(cookLesson(r)) }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 4.dp, bottom = 48.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -78,7 +79,8 @@ private fun TryNext(r: Recipe, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         RecipeImage(r.id, Modifier.size(88.dp).clip(MaterialTheme.shapes.medium))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (coach != null) CoachLine(coach) else Text("Try this next", style = MaterialTheme.typography.labelLarge, color = c.primary)
+            // 2.34.0: the coach's line held to two lines (one or two, the card keeps its height), with room above the title.
+            if (coach != null) CoachLine(coach, Modifier.padding(bottom = 6.dp), lines = 2) else Text("Try this next", style = MaterialTheme.typography.labelLarge, color = c.primary)
             Text(r.title, style = MaterialTheme.typography.titleLarge)
             Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
         }

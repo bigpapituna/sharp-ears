@@ -55,8 +55,11 @@ val SKILL_GROUPS: List<SkillGroup> = listOf(
 object SkillShelves {
     val START_HERE = listOf("knife-cuts", "pan-heat", "season-to-taste", "saute-sweat", "eggs-three-ways")
 
-    /** Start here as it shows: the ones not done yet, so it shrinks and then goes. */
-    fun startHere(done: (String) -> Boolean): List<String> = START_HERE.filter { !done(COOK_PREFIX + it) }
+    /**
+     * Start here as it shows: the ones not done yet, so it shrinks and then goes. 2.34.0: without [pick] (tryNext's), the big card
+     * right above it, so a lesson is not shown three times on one screen (it keeps its own shelf).
+     */
+    fun startHere(done: (String) -> Boolean, pick: String? = null): List<String> = START_HERE.filter { it != pick && !done(COOK_PREFIX + it) }
 
     /**
      * The one pick: the first skill not done in the group of the skill cooked last ([cooked]: recipe ids, newest first, any

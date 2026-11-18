@@ -13,9 +13,22 @@ class SkillShelvesTest {
     @Test fun startHereIsFiveFundamentalsAndShrinksAwayAsTheyAreDone() {
         assertEquals(5, SkillShelves.START_HERE.size)
         assertTrue("each is a skill on a shelf", SkillShelves.START_HERE.all { it in all })
-        assertEquals(SkillShelves.START_HERE, SkillShelves.startHere { false })
+        assertEquals(SkillShelves.START_HERE, SkillShelves.startHere({ false }))
         assertEquals(listOf("knife-cuts", "season-to-taste", "eggs-three-ways"), SkillShelves.startHere(doneOf("pan-heat", "saute-sweat", "rice")))
         assertEquals(emptyList<String>(), SkillShelves.startHere(doneOf(*SkillShelves.START_HERE.toTypedArray())))
+    }
+
+    @Test fun startHereLeavesOutThePickShownRightAboveIt() {
+        // Nothing done: the pick is knife-cuts, the big card, so Start here shows the other four (its own shelf still has it).
+        val pick = SkillShelves.tryNext(emptyList()) { false }
+        assertEquals(listOf("pan-heat", "season-to-taste", "saute-sweat", "eggs-three-ways"), SkillShelves.startHere({ false }, pick))
+        assertTrue(SKILL_GROUPS.any { pick in it.ids })
+        // A pick from another shelf leaves Start here whole.
+        assertEquals(SkillShelves.START_HERE, SkillShelves.startHere({ false }, "mayonnaise"))
+        // The last one left is the pick: Start here is empty (the screen hides it).
+        val four = doneOf(*SkillShelves.START_HERE.drop(1).toTypedArray())
+        assertEquals("knife-cuts", SkillShelves.tryNext(emptyList(), four))
+        assertEquals(emptyList<String>(), SkillShelves.startHere(four, "knife-cuts"))
     }
 
     @Test fun thePickIsTheLastCookedShelfsFirstOpenSkillThenStartHere() {
