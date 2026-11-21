@@ -60,7 +60,8 @@ SPICY = APP / "afterdark" / "coach" / "coach_spicy.json"
 RECORDED = [Path(r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\tts-bakeoff\elevenlabs\course_male_us\index.json"),
             Path(r"D:\tts-liam\qwen_full\lines.json")]
 # The kinds whose lines a bag draws (the dial picks among them), so they have no sweet or spicy take.
-BAGS = {"bag", "play", "note"}
+# cook-variety: "opener", a dish's own openers (assets/cooking/openers/openers.json, CookOpeners), drawn from the dish's bag.
+BAGS = {"bag", "play", "note", "opener"}
 TAG = re.compile(r"^\[(warmly|low voice|seductive|chuckles softly)\] ")
 # The clean register (recipes/FORMAT.md "Chat"): calm tags only, by turns; a time or a timer is said warmly.
 TAGS = ["[warmly]", "[low voice]"]

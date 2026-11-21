@@ -43,11 +43,13 @@ object CookLines {
         (listOf(CookPlay.TASTE_ASK, CookPlay.LAST_STEP) + content.lines()).map(SpokenCatalog::normalize).distinct()
 
     /**
-     * [r]'s lines: its lesson's (what you need, scene by scene as the lesson reads it), then each step's text, its tips and its
+     * [r]'s lines: its openers (cook-variety, [CookOpeners.of]), its lesson's (what you need, scene by scene as the lesson reads it), then each step's text, its tips and its
      * questions (its own chat and ask, then [talk]'s). [talk] is the recipe's talk file ([Talks.of]: a bundled one's from
      * assets/cooking/talk; a library recipe read from a folder is handed its talk.json, CookingVoiceTest.exportTheLines).
      */
     fun of(r: Recipe, talk: RecipeTalk = Talks.of(r)): List<String> = buildList {
+        // cook-variety: the dish's own openers (CookOpeners, assets/cooking/openers/openers.json), recorded with its lines.
+        addAll(CookOpeners.of(r.id))
         for (s in cookLesson(r).steps) if (s.scenes.isEmpty()) add(s.text.replace("\n\n", " ")) else s.scenes.forEach { add(spokenTheory(it.say)) }
         r.steps.forEachIndexed { i, s ->
             add(s.text); addAll(talk.tips(r, i)); addAll(talk.asks(r, i))

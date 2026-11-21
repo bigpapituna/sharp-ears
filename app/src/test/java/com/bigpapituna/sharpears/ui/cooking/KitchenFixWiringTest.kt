@@ -60,7 +60,10 @@ class KitchenFixWiringTest {
         assertTrue("maxLines = if (cookWide) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis" in lesson)
         assertTrue("if (cooked != null) emptyList() else listOf(Stat(\"\$retries\"" in lesson)
         // K-09: the dinner line and Plan my week are for dinners only.
-        assertTrue("if (r.category != \"dinner\") null else Heated.next(PaceBag.DINNER_START)" in src("ui/cooking/RecipePage.kt"))
+        // cook-variety: still a dinner's only, the opener drawn in DINNER_START's place.
+        assertTrue("if (r.category != \"dinner\") null else Heated.opener(r, PaceBag.DINNER_START, kitchen.book.cooks(), page = true)" in src("ui/cooking/RecipePage.kt"))
+        // cook-variety: the first step's opener in CHAT_START's place, Chatty only, not the page's kind again.
+        assertTrue("if (talk == CookTalk.CHATTY && at == 0) say(Heated.opener(recipe, PaceBag.CHAT_START, kitchen.book.cooks(), page = false))" in src("ui/cooking/CookSession.kt"))
         assertTrue("PlanSheet(Kitchen.dinners(dinners), kitchen, week" in src("ui/cooking/Tonight.kt"))
         // cook-two: a dinner cooked together has the pair's finish line in its place (CookTwoWiringTest); still a dinner's only.
         val session = src("ui/cooking/CookSession.kt")

@@ -94,9 +94,9 @@ class CookingVoiceTest {
             l.startsWith("About ") || l.startsWith("This step takes") || l.startsWith("Another timer") || l == "The timer is up." || l == "Take as long as you need." -> "how long"
             else -> "fixed"
         }, "")
-        fun kinds(r: Recipe, t: RecipeTalk) = r.steps.indices.flatMap { i ->
-            listOf(r.steps[i].text to "step") + t.tips(r, i).map { it to "chat" } + t.asks(r, i).map { it to "ask" }
-        }.toMap()
+        // cook-variety: a dish's own openers (CookOpeners) are kind "opener": drawn from the dish's bag, so no sweet or spicy take.
+        fun kinds(r: Recipe, t: RecipeTalk) = (com.bigpapituna.sharpears.engine.cooking.CookOpeners.of(r.id).map { it to "opener" } +
+            r.steps.indices.flatMap { i -> listOf(r.steps[i].text to "step") + t.tips(r, i).map { it to "chat" } + t.asks(r, i).map { it to "ask" } }).toMap()
         for ((r, t) in Recipes.all.map { it to Talks.of(it) { m -> println("cooking: $m") } } + more) {
             val of = kinds(r, t).mapKeys { SpokenCatalog.normalize(it.key) }
             for (l in CookLines.of(r, t)) add(l, of[l] ?: if (l.startsWith("Time's up on step")) "timer" else "needs", r.id)
