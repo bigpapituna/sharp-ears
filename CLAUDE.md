@@ -3104,8 +3104,9 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   (Chicken incl. turkey, Beef, pork or lamb, Fish or seafood, Vegetarian, Anything; never for dessert or drink), What mood?
   (Something light = 1..500 cal, Comfort food, Date night, Impress someone, Anything). `Picker.next` shows only choices that leave
   at least one dish and narrow something; a question with none is skipped (counts as Anything), so the flow cannot dead-end.
-- Result: up to three picks (`Picker.picks`, shuffled by a seed per opening, "Show me others" is the next page, wrapping), cards
-  like the shelves when the window is 600 dp or wider, else photo rows; one line of what it matched ("Dinner, up to 30 minutes,
+- Result: every match (`Picker.picks`, shuffled by a seed per opening; cook-pick, Roy 2026-11-20 "All available options should
+  be shown": 2.27's cap of three and its "Show me others" paging are gone), in a LazyColumn, "Start over" beside the count at the
+  top; cards like the shelves, three to a row, when the window is 600 dp or wider, else photo rows; one line of what it matched ("Dinner, up to 30 minutes,
   chicken: 8 dishes"); a tap opens the recipe page (logged "tonight: <id> opened from picker"). Dishes: bundled + Trending + library.
 - Protein (`Picker.protein`, ponytail): the first ingredient line naming poultry, fish or meat words (stock, broth, fish sauce,
   Worcestershire left out, but they make a dish not vegetarian). Kitchen of 112 (bundled + library): dinners chicken 15, meat 14,

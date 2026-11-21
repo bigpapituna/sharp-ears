@@ -116,12 +116,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
             }
         }
-        // 2.27: a few questions, then three dishes (WhatToEat.kt), for when the shelves are too many to choose from.
+        // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
         item(key = "picker") {
             Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
-                Text("A few quick taps, then three ideas", style = MaterialTheme.typography.bodyMedium,
+                Text("A few quick taps, then every dish that fits", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
             }
         }

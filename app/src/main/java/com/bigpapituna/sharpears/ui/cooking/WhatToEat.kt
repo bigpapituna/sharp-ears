@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -18,8 +19,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,11 +31,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.window.Dialog
@@ -60,9 +61,10 @@ import com.bigpapituna.sharpears.ui.Numeric
 
 /*
  * 2.27 "What should I eat?" (engine/cooking/Picker.kt has the rules): a full-screen flow over Tonight, one question per screen,
- * one tap answers and moves on, Back (the button or the system's) undoes the last answer, the cross closes. Then up to three
- * picks; a tap opens the recipe page as a shelf card does. The column is 1200 dp at most (as 2.26.1's cook step), the choices
- * 520 dp, so a landscape tablet never stretches them edge to edge.
+ * one tap answers and moves on, Back (the button or the system's) undoes the last answer, the cross closes. Then every dish
+ * that fits, in one lazy list (cook-pick, Roy 2026-11-20: "All available options should be shown"; 2.27 showed three and paged
+ * with "Show me others"); a tap opens the recipe page as a shelf card does. The column is 1200 dp at most (as 2.26.1's cook
+ * step), the choices 520 dp, so a landscape tablet never stretches them edge to edge.
  */
 
 /** The flow over [dishes] (every dish the kitchen knows, no skills); [onOpen] a pick's recipe page, [onClose] back to Tonight. */
@@ -70,10 +72,11 @@ import com.bigpapituna.sharpears.ui.Numeric
 fun WhatToEat(dishes: List<Recipe>, onOpen: (Recipe) -> Unit, onClose: () -> Unit) {
     val answers = remember { mutableStateListOf<Pair<Ask, String>>() }
     val seed = remember { System.nanoTime() }
-    var page by remember { mutableIntStateOf(0) }
     val given = answers.toMap()
     val question = remember(dishes, given) { Picker.next(dishes, given) }
-    fun back() { if (answers.isEmpty()) onClose() else { answers.removeAt(answers.lastIndex); page = 0 } }
+    // Each screen (a question, the picks) opens at its top: a long list scrolled down does not carry over to the question Back opens.
+    val list = remember(given) { LazyListState() }
+    fun back() { if (answers.isEmpty()) onClose() else answers.removeAt(answers.lastIndex) }
 
     Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         // The dialog's own window: dark clock and icons on a light screen, as under it.
@@ -94,59 +97,65 @@ fun WhatToEat(dishes: List<Recipe>, onOpen: (Recipe) -> Unit, onClose: () -> Uni
                         Icon(painterResource(R.drawable.ic_close), contentDescription = "Close")
                     }
                 }
-                Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (question != null) Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("What should I eat?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                        Text(question.title, style = MaterialTheme.typography.headlineMedium,
-                            modifier = Modifier.padding(bottom = 12.dp).semantics { heading() })
-                        for (c in question.choices) OutlinedButton(onClick = {
-                            answers += question.ask to c.key; page = 0
-                            Log.d(TAG, "picker: ${question.ask} = ${c.key} -> ${Picker.matches(dishes, answers.toMap()).size} dishes")
-                        }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
-                            Text(c.label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                        }
-                    } else Results(Picker.matches(dishes, given), Picker.summary(given), seed, page,
-                        onOthers = { page++; Log.d(TAG, "picker: show me others, page $page") },
-                        onAgain = { answers.clear(); page = 0; Log.d(TAG, "picker: start over") }, onOpen = onOpen)
+                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                    // Wide (600 dp or more): the shelf's cards, three to a row, up to 320 dp each, centred; else photo rows.
+                    val wide = maxWidth >= 600.dp
+                    val cardWidth = min((maxWidth - 32.dp) / COLUMNS, 320.dp)
+                    LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = 32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (wide) 16.dp else 12.dp)) {
+                        // Every live choice of the question, all on the screen (Picker.next leaves out only those that lead nowhere).
+                        if (question != null) item(key = "question-${question.ask}") {
+                            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text("What should I eat?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                Text(question.title, style = MaterialTheme.typography.headlineMedium,
+                                    modifier = Modifier.padding(bottom = 12.dp).semantics { heading() })
+                                for (c in question.choices) OutlinedButton(onClick = {
+                                    answers += question.ask to c.key
+                                    Log.d(TAG, "picker: ${question.ask} = ${c.key} -> ${Picker.matches(dishes, answers.toMap()).size} dishes")
+                                }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
+                                    Text(c.label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                                }
+                            }
+                        } else results(Picker.picks(Picker.matches(dishes, given), seed), Picker.summary(given), wide, cardWidth,
+                            onAgain = { answers.clear(); Log.d(TAG, "picker: start over") }, onOpen = onOpen)
+                    }
                 }
             }
         }
     }
 }
 
-/** The picks: a heading, what they matched, up to three cards, "Show me others" when there are more, "Start over". */
-@Composable
-private fun Results(matches: List<Recipe>, summary: String, seed: Long, page: Int, onOthers: () -> Unit, onAgain: () -> Unit, onOpen: (Recipe) -> Unit) {
-    val picks = Picker.picks(matches, seed, page)
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+/** Cards to a row on a wide window. */
+private const val COLUMNS = 3
+
+/**
+ * The picks, every one ([picks], already in order): a heading, what they matched with "Start over" beside it (at the top, so a
+ * long list never hides it), then the cards ([wide]: rows of [COLUMNS] cards [cardWidth] wide, a short last row lined up under
+ * the first) or the photo rows.
+ */
+private fun LazyListScope.results(picks: List<Recipe>, summary: String, wide: Boolean, cardWidth: Dp, onAgain: () -> Unit, onOpen: (Recipe) -> Unit) {
+    item(key = "head") {
         Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(if (picks.size == 1) "How about this?" else "How about one of these?", style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() })
-            Text("$summary: ${plural(matches.size, "dish", "dishes")}", style = Numeric.merge(MaterialTheme.typography.bodyLarge),
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            if (maxWidth >= 600.dp) {
-                // Wide: the shelf's cards side by side, up to 320 dp each, centred.
-                val w = min((maxWidth - 32.dp) / 3, 320.dp)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
-                    picks.forEach { r -> RecipeCard(r, fresh = false, onClick = { onOpen(r) }, modifier = Modifier.width(w)) }
-                }
-            } else Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                picks.forEach { r -> PickRow(r) { onOpen(r) } }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("$summary: ${plural(picks.size, "dish", "dishes")}", style = Numeric.merge(MaterialTheme.typography.bodyLarge),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                TextButton(onClick = onAgain) { Text("Start over") }
             }
         }
-        Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onAgain) { Text("Start over") }
-            Spacer(Modifier.weight(1f))
-            if (matches.size > Picker.SHOWN) OutlinedButton(onClick = onOthers, Modifier.heightIn(min = 52.dp)) { Text("Show me others") }
-        }
     }
+    if (wide) {
+        val across = minOf(picks.size, COLUMNS)
+        items(picks.chunked(COLUMNS), key = { "row-${it.first().id}" }) { row ->
+            Row(Modifier.width(cardWidth * across + 16.dp * (across - 1)), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                row.forEach { r -> RecipeCard(r, fresh = false, onClick = { onOpen(r) }, modifier = Modifier.width(cardWidth)) }
+            }
+        }
+    } else items(picks, key = { "pick-${it.id}" }) { r -> PickRow(r) { onOpen(r) } }
 }
 
-/** A pick on a phone: the photo on the left, the title, time and calories beside it (three fit on the screen at once). */
+/** A pick on a phone: the photo on the left, the title, time and calories beside it. */
 @Composable
 private fun PickRow(r: Recipe, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme

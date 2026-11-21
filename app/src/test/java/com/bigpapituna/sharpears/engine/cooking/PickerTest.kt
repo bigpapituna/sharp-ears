@@ -54,19 +54,35 @@ class PickerTest {
         assertEquals(Protein.CHICKEN, Picker.protein(listOf("2 chicken breasts", "2 anchovy fillets in oil")))
     }
 
-    @Test fun picksAreThreeAtATimeAndShowMeOthersGoesRound() {
-        val p0 = Picker.picks(bundled, 7)
-        assertEquals(3, p0.size)
-        assertEquals("the same seed, the same picks", p0, Picker.picks(bundled, 7))
-        val seen = (0 until 4).flatMap { Picker.picks(bundled, 7, it) }
-        assertEquals("every dish before a repeat", bundled.size, seen.distinctBy { it.id }.size)
-        assertEquals(bundled.take(2), Picker.picks(bundled.take(2), 7, 5))
-        assertEquals("four: the second page is three too, wrapping round", 3, Picker.picks(bundled.take(4), 7, 1).distinctBy { it.id }.size)
+    // cook-pick (Roy, 2026-11-20: "All available options should be shown"): the picks are every match, no cap of three, no paging.
+    @Test fun picksAreEveryMatchOnceInASteadyOrder() {
+        val all = Picker.picks(bundled, 7)
+        assertTrue("more than the old three", all.size > 3)
+        assertEquals("every dish, each once", bundled.map { it.id }.sorted(), all.map { it.id }.sorted())
+        assertEquals("the same seed, the same order (the list holds still while open)", all, Picker.picks(bundled, 7))
+        assertTrue("another opening, another order", Picker.picks(bundled, 8) != all)
+        // Anything at all: the whole kitchen, however many.
+        val many = (1..150).map { bundled[0].copy(id = "dish-$it") }
+        assertEquals(150, Picker.picks(Picker.matches(many, Ask.entries.associateWith { Picker.ANY }), 7).size)
+        assertEquals(bundled.take(2).toSet(), Picker.picks(bundled.take(2), 7).toSet())
+        assertTrue(Picker.picks(emptyList(), 7).isEmpty())
     }
 
-    /** Every path through the questions ends on at least one dish (and every choice shown leads to one). */
+    @Test fun aQuestionShowsEveryChoiceThatLeadsSomewhere() {
+        // One dish of each kind: every kind and Surprise me on the first screen, nothing kept back behind a "more".
+        val kinds = Recipes.CATEGORIES.mapIndexed { i, c -> bundled[0].copy(id = "k$i", category = c) }
+        val first = Picker.next(kinds, emptyMap())!!
+        assertEquals(Ask.KIND, first.ask)
+        assertEquals(Recipes.CATEGORIES + Picker.ANY, first.choices.map { it.key })
+    }
+
+    /** Every path through the questions ends on at least one dish, all of them picked (and every choice shown leads to one). */
     private fun walk(dishes: List<Recipe>, answers: Map<Ask, String> = emptyMap()): Int {
-        val q = Picker.next(dishes, answers) ?: return 1.also { assertTrue("$answers: no dish", Picker.matches(dishes, answers).isNotEmpty()) }
+        val q = Picker.next(dishes, answers) ?: return 1.also {
+            val m = Picker.matches(dishes, answers)
+            assertTrue("$answers: no dish", m.isNotEmpty())
+            assertEquals("$answers: every match is shown", m.size, Picker.picks(m, 7).size)
+        }
         assertTrue("${q.ask}: a choice besides Anything", q.choices.size >= 2)
         return q.choices.sumOf { walk(dishes, answers + (q.ask to it.key)) }
     }

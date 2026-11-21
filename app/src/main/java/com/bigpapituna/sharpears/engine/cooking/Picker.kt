@@ -6,7 +6,8 @@ import kotlin.random.Random
  * 2.27 "What should I eat?" (Roy, 2026-11-12: "very simple questions ... so they're not lost searching through hundreds of
  * recipes"). Up to four questions, one at a time: the kind of dish, the time, the main thing in it, the mood. Each question shows
  * only the choices that still lead to a dish, and a question whose every choice gives the same dishes is not asked, so the flow
- * never dead-ends. Then up to three picks, reshuffled on "Show me others". Android-free (PickerTest); ui/cooking/Picker.kt draws it.
+ * never dead-ends. Then every dish that fits (cook-pick: no cap of three and no "Show me others"). Android-free (PickerTest);
+ * ui/cooking/WhatToEat.kt draws it.
  */
 
 /** What a question asks; the flow asks them in this order. */
@@ -24,8 +25,6 @@ enum class Protein { CHICKEN, MEAT, FISH, VEGETARIAN, OTHER }
 object Picker {
     /** The key of every question's "Anything" / "Surprise me". */
     const val ANY = "any"
-    /** How many picks show at once. */
-    const val SHOWN = 3
 
     private val TITLES = mapOf(Ask.KIND to "What are you after?", Ask.TIME to "How much time do you have?",
         Ask.PROTEIN to "What sounds good?", Ask.MOOD to "What mood?")
@@ -87,14 +86,11 @@ object Picker {
     }.joinToString(", ").ifEmpty { "Anything at all" }.replaceFirstChar(Char::uppercase)
 
     /**
-     * Page [page] of [matches] shuffled by [seed]: [SHOWN] at a time, wrapping round (all of them when there are no more). The same seed
-     * gives the same order, so "Show me others" is the next page and every dish comes up before one repeats.
+     * Every one of [matches], in the order the result shows them: shuffled by [seed] (one seed per opening, so a new look each
+     * time and a list that holds still while it is open). cook-pick (Roy, 2026-11-20: "All available options should be shown"):
+     * no cap of three and no "Show me others" paging; the first three are the three 2.27 showed first.
      */
-    fun picks(matches: List<Recipe>, seed: Long, page: Int = 0): List<Recipe> {
-        if (matches.size <= SHOWN) return matches
-        val order = matches.shuffled(Random(seed))
-        return (0 until SHOWN).map { order[(page.mod(order.size) * SHOWN + it) % order.size] }
-    }
+    fun picks(matches: List<Recipe>, seed: Long): List<Recipe> = matches.shuffled(Random(seed))
 
     // ponytail: words in the ingredient lines, not a tagged protein per recipe. Misses a meat the list names by a cut alone
     // ("2 chops") and calls a dish vegetarian when its stock cube or cheese is not (Parmesan's rennet, a "chicken" stock powder
