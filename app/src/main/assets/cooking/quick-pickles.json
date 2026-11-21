@@ -73,7 +73,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Recipes vary with taste. A quick adjustment makes the pickles your own.",
-      "ask": "Do the pickles taste sharp, sweet and crunchy?"
+      "ask": "Do the pickles taste sharp, sweet and crunchy?",
+      "taste": false
     },
     {
       "text": "Pile the pickles on tacos, burgers, rice bowls or grilled meat, for a bright, sharp bite.",

@@ -64,7 +64,8 @@
       "seconds": 60,
       "timer": false,
       "checkIn": 0,
-      "chat": "A wide bowl spreads the rice, so it cools fast and does not steam into a lump."
+      "chat": "A wide bowl spreads the rice, so it cools fast and does not steam into a lump.",
+      "taste": false
     },
     {
       "text": "Fold the rice with a wooden spoon in a slicing, cutting motion, to coat each grain without mashing it, for about two minutes.",

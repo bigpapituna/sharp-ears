@@ -69,7 +69,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Good dashi tastes subtle on its own. It is a base, and the other ingredients carry it further.",
-      "ask": "Does it taste savoury and clean, with a gentle smoke?"
+      "ask": "Does it taste savoury and clean, with a gentle smoke?",
+      "taste": false
     },
     {
       "text": "Use the dashi for miso soup, noodle broth or simmered vegetables, and keep what is left in the fridge for three days.",

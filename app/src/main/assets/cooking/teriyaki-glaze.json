@@ -66,7 +66,8 @@
       "timer": false,
       "checkIn": 0,
       "chat": "Soy brands differ in saltiness. A quick taste tells you whether the glaze needs water or sweetness.",
-      "ask": "Does it taste salty and sweet, in balance?"
+      "ask": "Does it taste salty and sweet, in balance?",
+      "taste": false
     },
     {
       "text": "Brush the glaze over salmon, chicken or tofu during the last few minutes of cooking, and once more at serving.",

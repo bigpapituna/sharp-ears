@@ -11,8 +11,10 @@ os.makedirs(os.path.join(COOK, "talk"), exist_ok=True)
 AUTO = ["warmly", "low voice", "warmly"]
 
 
-def S(text, sec, chat=None, ask=None, tc=None, ta=None, p="", f=None, timer=False):
-    return dict(text=text, sec=sec, chat=chat, ask=ask, tc=tc, ta=ta, p=p, f=f, timer=timer)
+def S(text, sec, chat=None, ask=None, tc=None, ta=None, p="", f=None, timer=False, taste=None):
+    # 2.36.0: taste=False turns the taste card off on a step whose words ask to taste (the bundled step's "taste",
+    # Recipes.parse / CookStep.taste); None leaves it to the words (CookPlay.asksToTaste).
+    return dict(text=text, sec=sec, chat=chat, ask=ask, tc=tc, ta=ta, p=p, f=f, timer=timer, taste=taste)
 
 
 def write(path, obj, indent):
@@ -37,6 +39,8 @@ def main():
                     st["chat"] = s["chat"]
                 if s["ask"]:
                     st["ask"] = s["ask"]
+                if s["taste"] is not None:
+                    st["taste"] = s["taste"]
                 steps.append(st)
                 total += s["sec"]
                 e = {}

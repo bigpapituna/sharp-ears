@@ -52,15 +52,14 @@ class Basics3PlayTest {
     }
 
     /**
-     * The steps with the card, as the content has them (CookPlay.asksToTaste on the words; no lesson sets "taste": false).
-     * Some ask a decision the card's answers (salt, something sharp, heat, nothing) do not fit: the vegetable stock's "if it is
-     * weak, simmer it" and "season only when you use it", the dashi's smell test, the sushi rice's "sprinkle the seasoning", the
-     * teriyaki's water or sugar and the pickles' vinegar or sugar. Pinned as they are; turning one off is the content's call.
+     * The steps with the card. 2.36.0: the content turns it off ("taste": false, scripts/basics3/gen.py's taste=False) where
+     * the decision is not one the card's answers (salt, something sharp, heat, nothing) fit: the vegetable stock's "if it is
+     * weak, simmer it" (6) and "season only when you use it" (8), the dashi's smell test (7), the sushi rice's "sprinkle the
+     * seasoning" (6), the teriyaki's water or sugar (6) and the pickles' vinegar or sugar (7).
      */
     private val TASTE = mapOf("veloute" to listOf(7), "brown-sauce" to listOf(9), "red-wine-reduction" to listOf(4),
         "mushroom-cream-sauce" to listOf(6), "peppercorn-sauce" to listOf(8), "beurre-blanc" to listOf(6), "bearnaise" to listOf(7),
-        "vegetable-stock" to listOf(6, 8), "dashi" to listOf(7), "fresh-salsa" to listOf(6), "chimichurri" to listOf(6),
-        "yogurt-sauce" to listOf(6), "tahini-sauce" to listOf(5), "peanut-satay-sauce" to listOf(7), "teriyaki-glaze" to listOf(6),
-        "nuoc-cham" to listOf(4), "tadka" to listOf(7), "sushi-rice" to listOf(6), "quick-pickles" to listOf(7),
-        "compound-butter" to listOf(4), "ground-meat-shaping" to listOf(5))
+        "fresh-salsa" to listOf(6), "chimichurri" to listOf(6), "yogurt-sauce" to listOf(6), "tahini-sauce" to listOf(5),
+        "peanut-satay-sauce" to listOf(7), "nuoc-cham" to listOf(4), "tadka" to listOf(7), "compound-butter" to listOf(4),
+        "ground-meat-shaping" to listOf(5))
 }

@@ -67,7 +67,8 @@
       "timer": true,
       "checkIn": 120,
       "chat": "A stock that tastes thin is not at fault. It just needs to reduce, because water boils away and flavour stays.",
-      "ask": "Does it taste savoury, sweet and rounded?"
+      "ask": "Does it taste savoury, sweet and rounded?",
+      "taste": false
     },
     {
       "text": "Strain the stock through a sieve, pressing the vegetables lightly, then discard them.",
@@ -81,7 +82,8 @@
       "seconds": 600,
       "timer": false,
       "checkIn": 120,
-      "chat": "Unsalted stock is more flexible. Salt it in the dish, once you know how much it needs."
+      "chat": "Unsalted stock is more flexible. Salt it in the dish, once you know how much it needs.",
+      "taste": false
     }
   ]
 }
