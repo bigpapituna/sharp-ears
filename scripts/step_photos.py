@@ -9,6 +9,10 @@ path of every one of them, for Roy to upload from <art>/steps. Rerun when the se
 2.35.0: a step with its own photo, <art>/steps/step-<recipe>-<index>.webp, shows it whatever the maps say (so a new photo needs
 only a rerun), and each lesson in COVERS gets its cover, res/drawable-nodpi/skill_<id with underscores>.webp, copied from the
 step photo named there (recipeArt in ui/cooking/PantryPicker.kt points at it).
+2.36.0: the basics3 lessons' own covers, <art>/covers-basics3/skill_<id with underscores>.webp (800x600), are copied to
+res/drawable-nodpi the same way; a cover in res that recipeArt does not name yet is printed (add its line there, then build).
+A redone photo under a name already on the host is not fetched again by a phone that has it (Media.kt keeps a host file by
+its path); see CLAUDE.md 2.36.0.
 
     python scripts/step_photos.py ["C:/Users/roy_y/OneDrive/Desktop/Claude Code/art"]
 """
@@ -66,5 +70,15 @@ for recipe, i in COVERS.items():
     src, dst = ART / "steps" / f"step-{recipe}-{i}.webp", RES / f"skill_{recipe.replace('-', '_')}.webp"
     if not dst.exists() or dst.read_bytes() != src.read_bytes():
         shutil.copyfile(src, dst)
+# 2.36.0: the basics3 covers made for the lesson itself.
+for src in sorted((ART / "covers-basics3").glob("skill_*.webp")):
+    dst = RES / src.name
+    if not dst.exists() or dst.read_bytes() != src.read_bytes():
+        shutil.copyfile(src, dst)
+art = (APP / "java" / "com" / "bigpapituna" / "sharpears" / "ui" / "cooking" / "PantryPicker.kt").read_text(encoding="utf-8")
+for recipe in steps:
+    cover = f"skill_{recipe.replace('-', '_')}"
+    if (RES / f"{cover}.webp").exists() and f'"{recipe}" -> R.drawable.{cover}' not in art:
+        print(f"{recipe}: res/drawable-nodpi/{cover}.webp is not its recipeArt yet (ui/cooking/PantryPicker.kt)")
 (ART / "steps" / "upload-list.txt").write_text("\n".join(upload) + "\n", encoding="utf-8", newline="\n")
 print(f"{sum(len(v) for v in steps.values())} steps, {len(upload)} photos on the host (upload-list.txt), {OUT.name} written")

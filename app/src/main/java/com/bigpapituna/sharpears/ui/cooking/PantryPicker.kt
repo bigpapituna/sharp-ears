@@ -119,8 +119,8 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "brown-sauce" -> R.drawable.technique_fond
     "red-wine-reduction" -> R.drawable.dinner_steak
     "mushroom-cream-sauce" -> R.drawable.skill_saute_sweat
-    "peppercorn-sauce" -> R.drawable.dinner_steak
-    "beurre-blanc" -> R.drawable.dinner_cod
+    "peppercorn-sauce" -> R.drawable.skill_peppercorn_sauce  // 2.36.0: its own cover (art/covers-basics3)
+    "beurre-blanc" -> R.drawable.skill_beurre_blanc  // 2.36.0: its own cover
     "bearnaise" -> R.drawable.technique_emulsion
     "vegetable-stock" -> R.drawable.skill_stock
     "fish-stock" -> R.drawable.skill_stock
