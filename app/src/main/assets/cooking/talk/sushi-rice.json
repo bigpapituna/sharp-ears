@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a gentle, sweeping stir. Hard rubbing breaks the grains.",
+    "Use cold water. Warm water starts to cook the surface of the grains."
+   ]
+  },
+  "1": {
+   "chat": [
+    "It will never be completely clear. Pale and slightly milky is fine.",
+    "Swirl and drain quickly. Long soaking at this stage is not needed."
+   ],
+   "ask": [
+    "Is the water pale and nearly clear?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Use the same pot you will cook in. There is one less pot to wash.",
+    "Drain well before measuring in the water."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Listen for a faint crackling near the end. That means the water has gone.",
+    "Use a lid that fits tightly. A heavy lid helps."
+   ],
+   "ask": [
+    "Is it covered and cooking on the lowest heat?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Stay away. Opening the lid early lets the heat out.",
+    "Rest the pot on a folded cloth, so the base does not scorch further."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Do not boil it. A gentle warm is enough.",
+    "Seasoning is ready to use warm or cold."
+   ],
+   "ask": [
+    "Are the sugar and salt gone?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Wood is best, because it soaks up extra moisture. A big glass dish works well.",
+    "Spread the rice evenly before you sprinkle."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Cut through the rice and lift it, as if you were folding cream into a batter.",
+    "A fan helps the rice cool and turn glossy, but is not essential."
+   ],
+   "ask": [
+    "Are the grains shiny and whole?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Keep it covered until you use it. Uncovered rice dries out.",
+    "Use it the same day. Sushi rice goes hard in the fridge."
+   ],
+   "ask": [
+    "Is it about as warm as your hand?"
+   ]
+  }
+ }
+}

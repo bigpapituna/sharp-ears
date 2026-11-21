@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "A deep pot gives room for the bubbling. Shallow pots are riskier.",
+    "Sunflower, rapeseed and vegetable oil are good choices. Olive oil smokes at lower heat."
+   ],
+   "ask": [
+    "Is there plenty of space between the oil and the rim?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Keep the lid beside the stove. If oil catches fire, cover the pot and turn off the heat.",
+    "Keep children and pets out of the kitchen while you fry."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Moisture is the enemy. Take food out of the fridge and dry it well.",
+    "Cut potatoes should be soaked, drained and dried for the crispest results."
+   ],
+   "ask": [
+    "Does the food feel dry, with no wet patches?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Heat slowly. It can take ten minutes, and rushing leads to overshoot.",
+    "If the oil starts to smoke, turn the heat down at once."
+   ],
+   "ask": [
+    "Is the thermometer steady at the right temperature?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "A cube of bread should brown in about forty seconds at the right heat.",
+    "If the bubbles are slow, the oil is too cool. If they are wild, it is too hot."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Never drop food from a height. Lower it until it touches the oil.",
+    "Do not crowd the pot. Fill it to half the surface at most."
+   ],
+   "ask": [
+    "Is the oil bubbling around every piece?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Turn the pieces with the spoon so they colour evenly.",
+    "The bubbling slows as the food dries out. That is a good sign."
+   ],
+   "ask": [
+    "Is it a deep golden colour?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Paper towel works, but a rack keeps the underside crisp.",
+    "Season at once. Cold food does not hold salt."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Check the thermometer between batches.",
+    "Turn the heat down for a moment if the oil climbs past 190 degrees."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Keep a damp tea towel and the lid nearby. A fire blanket is useful.",
+    "Never carry a burning pot. Leave it in place, covered, until it is cool."
+   ]
+  },
+  "10": {
+   "chat": [
+    "Pour only when the oil is cold. Hot oil can burn you.",
+    "Throw away oil that smells bitter, or has turned dark."
+   ]
+  }
+ }
+}

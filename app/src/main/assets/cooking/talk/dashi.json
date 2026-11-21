@@ -1,0 +1,70 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Kombu is dried kelp, and it carries the savoury taste called umami.",
+    "A clean cloth removes grit. Leave the white bloom alone."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Longer soaking gives a deeper flavour. An overnight soak in the fridge works well.",
+    "You may score the kombu with a knife, so it releases more."
+   ],
+   "ask": [
+    "Is the kombu soft and slightly swollen?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Keep the heat low. Slow heat gives a clean, subtle flavour.",
+    "If bubbles break the surface in the middle, the water is too hot."
+   ],
+   "ask": [
+    "Are only tiny bubbles clinging to the kombu?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "You can keep the kombu to make a second, weaker dashi.",
+    "Slice used kombu and simmer it in soy sauce for a quick side dish."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Add the flakes all at once, so they steep evenly.",
+    "Katsuobushi is dried, smoked and shaved tuna. It adds a deep, smoky savour."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Two minutes is enough. Longer steeping adds bitterness.",
+    "The water takes on a pale amber colour as the flavour moves in."
+   ],
+   "ask": [
+    "Have most of the flakes settled?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pour slowly through the paper. A clear dashi looks pale gold.",
+    "Save the flakes for a second, lighter dashi or for rice seasoning."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Add a pinch of salt to taste it better. A little salt shows the flavour.",
+    "If it is weak, simmer a spoonful of the flakes more. If it is too fishy, you steeped too long."
+   ],
+   "ask": [
+    "Is it clean, savoury and gentle?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Freeze it in an ice cube tray for quick soup bases.",
+    "Warm it gently. Boiling dashi dulls its flavour."
+   ]
+  }
+ }
+}

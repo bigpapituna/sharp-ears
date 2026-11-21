@@ -1,0 +1,90 @@
+{
+  "id": "peanut-satay-sauce",
+  "title": "Peanut satay sauce",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "a handful of roasted peanuts, for topping",
+    "1 tablespoon neutral oil",
+    "2 cloves garlic, minced",
+    "a 2 cm piece of ginger, grated",
+    "1 tablespoon red curry paste",
+    "150 g smooth peanut butter",
+    "200 ml coconut milk",
+    "2 tablespoons soy sauce",
+    "1 tablespoon brown sugar",
+    "juice of 1 lime",
+    "a little water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Toast the peanuts in a dry pan over medium heat for three minutes, shaking, then chop them roughly and set aside.",
+      "seconds": 200,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Toasting wakes up the oils and makes them crunchy. They go on top of the sauce for texture."
+    },
+    {
+      "text": "Mince the garlic and grate the ginger, and keep them together.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "These two flavours go into the pan at the same moment, so prepare them together."
+    },
+    {
+      "text": "Heat the oil in a small pan over medium heat, then fry the garlic, ginger and curry paste for one minute, until fragrant.",
+      "seconds": 80,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Frying the paste in oil blooms its spices, so the sauce has depth instead of tasting raw.",
+      "ask": "Does it smell warm and fragrant?"
+    },
+    {
+      "text": "Stir in the peanut butter. It will clump and stiffen, which is fine.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Peanut butter is thick and tight at first. It loosens as soon as the liquid goes in."
+    },
+    {
+      "text": "Pour in the coconut milk a splash at a time, stirring until smooth after each.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Adding it slowly turns a stiff paste into a smooth sauce, without lumps.",
+      "ask": "Is the sauce smooth, with no lumps of peanut butter?"
+    },
+    {
+      "text": "Add the soy sauce and sugar, then simmer gently for five minutes, stirring often.",
+      "seconds": 330,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Simmering melds the flavours and thickens the sauce. Peanut sauce sticks easily, so keep it moving.",
+      "ask": "Is it thick and bubbling gently, with no sticking?"
+    },
+    {
+      "text": "Loosen the sauce with a little warm water, until it pours from the spoon in a slow ribbon.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The sauce thickens as it cools, so make it a little looser than you want it.",
+      "ask": "Does it fall from a spoon in a slow ribbon?"
+    },
+    {
+      "text": "Take it off the heat, stir in the lime juice, then taste and balance the salt, sweet, sour and heat.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A good peanut sauce balances four things. Lime brightens it at the end, because heat dulls it.",
+      "ask": "Does it taste rich, salty, sweet and sharp, with a little heat?"
+    },
+    {
+      "text": "Spoon it into a bowl, scatter over the toasted peanuts, and serve warm with skewers, noodles or vegetables.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It is a dip, a noodle sauce and a dressing for cold vegetables. It keeps for five days in the fridge."
+    }
+  ]
+}

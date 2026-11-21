@@ -1,0 +1,67 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "A salad spinner is quick. Otherwise pat the leaves between two clean cloths.",
+    "Thin stems are fine to keep. Only the thick lower stems taste bitter."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Rock the knife through the pile, then gather it and chop once more.",
+    "A sharp knife cuts cleanly. A dull one crushes the leaves and turns them dark."
+   ],
+   "ask": [
+    "Is it finely chopped, with a clear green colour?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Salt will not dissolve in oil, so it needs the vinegar first.",
+    "Sitting in vinegar mellows the garlic. Raw garlic alone can be harsh."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Crush the oregano between your fingers as it goes in, to wake it up.",
+    "Chilli flakes soften and spread their warmth in the acid. Add more if you like heat."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Fold gently. You want a loose pile of herbs, not a paste.",
+    "The mixture will look dry. The oil will fix that."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Add the oil slowly and stop when the herbs are well coated and a little oil pools.",
+    "Extra virgin olive oil adds a peppery flavour. Use one you like."
+   ],
+   "ask": [
+    "Does the sauce look glossy and loose?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "If it is too harsh, a little more oil softens it. If it is too flat, add vinegar.",
+    "Taste on a piece of bread or meat. A sauce can taste different when it meets food."
+   ],
+   "ask": [
+    "Is it balanced and lively?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Stir before serving, as the oil rises to the top.",
+    "It keeps in the fridge for five days. Pour a thin layer of oil on top to protect the colour."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Spoon it at the table. A cold sauce on hot meat is the point.",
+    "Roasted potatoes or eggs love this sauce too."
+   ]
+  }
+ }
+}

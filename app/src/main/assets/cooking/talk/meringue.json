@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a clean, dry tray. A little grease can stop the meringue holding its shape.",
+    "A low oven takes a while to heat. Start it before you begin."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Rinse in very hot water, and dry with a clean cloth.",
+    "Do not use a bowl that has held butter or oil."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Cold eggs separate more cleanly, but whites whip better warm.",
+    "If yolk gets in, scoop it out with a piece of shell, or start over with that egg."
+   ],
+   "ask": [
+    "Are the whites clear, with no yellow?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Cream of tartar is an acid that makes the foam steadier. Lemon juice works too.",
+    "Keep the whisk moving through the whole bowl."
+   ],
+   "ask": [
+    "Is it a soft, white foam?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Lift the whisk and look at the tip. It should curl over like a soft hook.",
+    "Do not add sugar earlier. It can slow the whipping."
+   ],
+   "ask": [
+    "Do the tips curl over softly?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Scatter the sugar slowly down the side of the bowl.",
+    "Take your time. This is the step that makes it strong and shiny."
+   ],
+   "ask": [
+    "Is the mixture getting glossier?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "The peaks should stand straight up on the whisk, and hold firm.",
+    "A properly whipped meringue stays in the bowl even when it is tipped, but do not test it over your head."
+   ],
+   "ask": [
+    "Are the peaks tall and firm?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use two spoons or a piping bag. Rustic and swirled is lovely.",
+    "Keep the mounds roughly the same size, so they bake evenly."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Do not open the oven door during baking. A draught can crack them.",
+    "They should be pale ivory, not brown."
+   ],
+   "ask": [
+    "Are they dry, with a pale ivory colour?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Stored in an airtight tin, meringue keeps for a week.",
+    "Add the cream and fruit just before serving, so it stays crisp."
+   ]
+  }
+ }
+}

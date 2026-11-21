@@ -1,0 +1,58 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a wide, dry pan. A crowded pan toasts unevenly.",
+    "A cold plate stops the cooking the moment you tip the spices onto it."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Medium-low is the right heat. Higher heat burns the outside before the middle warms.",
+    "Use a pan you do not mind smelling of spice."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Smell is your timer. When the whole kitchen smells of them, they are ready.",
+    "Shake the pan so the seeds toast evenly and none stick."
+   ],
+   "ask": [
+    "Are they fragrant and a little darker?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Pull the pan off the heat the moment the fennel smells sweet.",
+    "Dried chilli can go in now too. It needs only a few seconds."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Never leave toasted spices in the pan. They burn from the leftover heat.",
+    "Let them cool for five minutes, so they grind to a dry powder."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Grind in short bursts if you use a grinder, to avoid heating them.",
+    "In a mortar, press and twist rather than pounding. Work the spices against the sides."
+   ],
+   "ask": [
+    "Are they cool enough to snap?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Husks from coriander are hard and woody. Re-grind them, or discard them.",
+    "A fine tea strainer works as well as a sieve."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Grind only what you will use in a month. The flavour fades fast.",
+    "Add a pinch to a curry, a chilli or a rub, in the first stage of cooking."
+   ]
+  }
+ }
+}

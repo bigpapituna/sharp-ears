@@ -1,0 +1,67 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Ask the fishmonger for bones from white fish such as sole, cod or haddock. Oily fish make a strong stock.",
+    "A clean, sea-fresh smell tells you the bones are good. Fishy bones make a fishy stock."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use only the white part of the leek. The green part can turn the stock bitter.",
+    "Fennel makes a fine addition if you have it. It adds a faint aniseed note."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stir now and then, so nothing catches on the base.",
+    "A lid slightly ajar traps steam, so the vegetables cook gently."
+   ],
+   "ask": [
+    "Are they soft, glossy and still pale?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Keep the heat moderate. You are not browning the bones, only warming them.",
+    "Press the bones down so they touch the base of the pot."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Boil the wine briefly, so the alcohol cooks away before the water goes in.",
+    "Parsley stems carry more flavour than leaves and are cheap. Save them in the freezer."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Do not stir once the water is in. Stirring clouds the stock.",
+    "Skim with a flat spoon in slow strokes, so the foam gathers and lifts away."
+   ],
+   "ask": [
+    "Is the surface barely trembling?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Set a timer. This is a stock that punishes wandering off.",
+    "The stock should smell sweet and of the sea. A sharp or sour smell means it has gone too far."
+   ],
+   "ask": [
+    "Does it smell fresh and sweet?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use a ladle to lift the stock out gently, so the bottom sediment stays behind.",
+    "A clean, damp cloth works as well as muslin."
+   ]
+  },
+  "8": {
+   "chat": [
+    "It is a base for chowder, seafood risotto and white wine fish sauces.",
+    "Freeze it in small tubs so you can thaw just what you need."
+   ]
+  }
+ }
+}

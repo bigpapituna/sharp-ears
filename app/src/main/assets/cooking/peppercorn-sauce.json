@@ -1,0 +1,95 @@
+{
+  "id": "peppercorn-sauce",
+  "title": "Peppercorn sauce",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "2 tablespoons black or mixed peppercorns",
+    "1 shallot, finely chopped",
+    "3 tablespoons brandy or cognac",
+    "200 ml beef stock",
+    "150 ml double cream",
+    "1 teaspoon Dijon mustard",
+    "a small knob of butter, optional",
+    "salt"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Crush the peppercorns coarsely with the bottom of a heavy pan or in a mortar, leaving most of them in cracked pieces.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Coarse pieces give hot bursts of flavour. Pepper ground to powder tastes harsh and disappears into the sauce."
+    },
+    {
+      "text": "Chop the shallot finely, and have the brandy, stock, cream and mustard measured and beside the stove.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This sauce goes fast once the pan is hot, so everything needs to be ready before you start."
+    },
+    {
+      "text": "After you have cooked a steak and set it aside to rest, pour off most of the fat from the pan, leaving a thin film and the browned bits.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Those browned bits are concentrated flavour. This sauce is built on them, so do not wash the pan.",
+      "ask": "Is there only a thin film of fat, with browned bits left?"
+    },
+    {
+      "text": "Return the pan to medium heat, add the shallot, and stir for one minute until soft.",
+      "seconds": 70,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Shallots add sweetness and soften the pepper bite. They need only a minute in the hot fat."
+    },
+    {
+      "text": "Add the crushed pepper and stir for thirty seconds, until you can smell it.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Heating pepper in fat wakes up its oils and mellows the raw heat. It becomes aromatic instead of just sharp.",
+      "ask": "Can you smell the pepper warming in the pan?"
+    },
+    {
+      "text": "Take the pan off the heat, pour in the brandy, then return it to the heat and let it bubble for one minute, scraping up the browned bits.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The alcohol lifts the browned bits and cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite.",
+      "ask": "Has the brandy mostly cooked off, leaving a syrupy glaze?"
+    },
+    {
+      "text": "Add the stock and simmer for about four minutes, until it has reduced by half.",
+      "seconds": 270,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Boiling off the water concentrates the stock. Reducing before the cream goes in keeps the cream from splitting later.",
+      "ask": "Has the liquid shrunk to about half of what you poured in?"
+    },
+    {
+      "text": "Pour in the cream and simmer for about three minutes, until the sauce coats the back of a spoon.",
+      "seconds": 200,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Cream turns the stock into a smooth, rich sauce. As it simmers, it thickens and the flavours join.",
+      "ask": "Does the sauce leave a clear line when you draw a finger across the spoon?"
+    },
+    {
+      "text": "Take the pan off the heat and stir in the mustard, any juices from the resting steak, and the butter, then taste and add salt.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mustard adds a gentle tang, and the steak juices put the meat's flavour back into the sauce. Butter at the end gives it a gloss.",
+      "ask": "Does it taste peppery, creamy and balanced?"
+    },
+    {
+      "text": "Spoon the sauce over the steak and serve at once.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The sauce is at its best hot and freshly made. A spoonful over each plate is enough."
+    }
+  ]
+}

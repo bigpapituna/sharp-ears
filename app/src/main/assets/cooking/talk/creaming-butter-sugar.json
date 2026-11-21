@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "The right temperature is about 18 degrees Celsius, cool to the touch.",
+    "Cut it into cubes if you are in a hurry. It softens faster."
+   ],
+   "ask": [
+    "Is it soft, but still cool?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Whisking also breaks up lumps.",
+    "Sift the flour if it looks lumpy."
+   ]
+  },
+  "2": {
+   "chat": [
+    "It should lighten from yellow to a pale cream, and increase in volume.",
+    "A wooden spoon works, but a hand mixer saves a lot of effort."
+   ],
+   "ask": [
+    "Is it pale, fluffy and nearly doubled in volume?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Scrape the beater too.",
+    "Do this every time you add an ingredient."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Beat each egg in fully before adding another.",
+    "Cold eggs can make the batter curdle. Warm them in a bowl of warm water."
+   ],
+   "ask": [
+    "Is it smooth and glossy?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "The final bake will still be good, though a little denser.",
+    "Make sure the butter is soft enough on the day."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Fold from the bottom upward, turning the bowl as you go.",
+    "Fold gently, like folding a letter."
+   ],
+   "ask": [
+    "Is it just combined, soft and thick?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Chill longer, up to a day, for deeper flavour.",
+    "Dough that is too soft spreads into flat discs."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Cookies keep cooking on the tray for a few minutes, so take them out slightly early.",
+    "Leave room for spreading."
+   ],
+   "ask": [
+    "Are the edges lightly golden?"
+   ]
+  }
+ }
+}

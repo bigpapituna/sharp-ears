@@ -1,0 +1,95 @@
+{
+  "id": "veloute",
+  "title": "Veloute",
+  "serves": 0,
+  "minutes": 40,
+  "ingredients": [
+    "30 g butter",
+    "30 g plain flour",
+    "500 ml chicken, fish or vegetable stock, kept warm",
+    "a squeeze of lemon juice",
+    "salt and white pepper",
+    "a splash of cream, optional",
+    "a fine sieve"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Warm the stock in a pot over low heat, until it is steaming but not boiling.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Hot stock goes into the roux smoothly. Cold stock would clump the flour and make the sauce slow to thicken.",
+      "ask": "Is the stock steaming gently, without boiling?"
+    },
+    {
+      "text": "Melt the butter in a heavy pot over medium-low heat, until it foams but has not browned.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter is the fat that coats the flour grains so they swell evenly. Browning would colour and flavour the sauce.",
+      "ask": "Is the butter foaming, with no colour?"
+    },
+    {
+      "text": "Whisk in the flour and cook for about two minutes, stirring, until the paste smells like warm biscuits and is only just blond.",
+      "seconds": 140,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cooking the flour removes the raw, floury taste. For a velouté, stop before it colours, so the sauce stays pale.",
+      "ask": "Is the roux a smooth paste, pale blond, smelling like biscuits?"
+    },
+    {
+      "text": "Ladle in a little hot stock and whisk hard until the roux is a thick, smooth paste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A small amount of liquid makes a thick paste that is easy to beat smooth. Lumps are easy to whisk out at this stage."
+    },
+    {
+      "text": "Add the rest of the stock a ladleful at a time, whisking smooth between additions.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Adding the stock gradually keeps the sauce lump-free. By the end the sauce should be like thin cream.",
+      "ask": "Is the sauce smooth, with no lumps?"
+    },
+    {
+      "text": "Bring the sauce to a gentle simmer, then turn the heat low and cook for about twenty minutes, stirring now and then.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The flour swells and cooks through, and the sauce turns glossy and clear. The long simmer also pulls out any floury taste.",
+      "ask": "Is the sauce bubbling slowly, with a little skin forming at the edges?"
+    },
+    {
+      "text": "Check that the sauce coats the back of a spoon and leaves a clean line when you draw a finger across it.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "This is the proper test for thickness. If it runs back together, simmer a little longer.",
+      "ask": "Does the line stay clean when you draw a finger across?"
+    },
+    {
+      "text": "Season with salt, white pepper and a little lemon juice, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt wakes up the stock's flavour. Lemon lifts it. White pepper keeps the sauce pale and free of specks.",
+      "ask": "Does it taste savoury and clean?"
+    },
+    {
+      "text": "Pour the sauce through a fine sieve for a perfectly smooth finish, and stir in a splash of cream if you want it richer.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Straining catches any stray lumps. Cream turns velouté into a suprême, a richer, softer sauce."
+    },
+    {
+      "text": "Keep the sauce warm with a few dots of butter on top or a sheet of baking paper pressed on the surface, to stop a skin forming.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A skin forms as the surface dries. Butter or paper seals it, and the sauce stays smooth for an hour."
+    }
+  ]
+}

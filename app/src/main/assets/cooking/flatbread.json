@@ -1,0 +1,92 @@
+{
+  "id": "flatbread",
+  "title": "A quick flatbread",
+  "serves": 0,
+  "minutes": 40,
+  "ingredients": [
+    "250 g plain flour, plus more for rolling",
+    "1 teaspoon baking powder",
+    "half a teaspoon salt",
+    "200 g thick plain yogurt",
+    "1 tablespoon olive oil",
+    "melted butter and garlic, for brushing, optional",
+    "a heavy dry frying pan"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Mix the flour, baking powder and salt together in a large bowl.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mixing the dry ingredients first spreads the raising agent through the flour evenly."
+    },
+    {
+      "text": "Add the yogurt and oil, and stir until the mix forms a shaggy dough.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Yogurt gives the bread softness and a faint tang. Its acid also helps the baking powder lift the dough.",
+      "ask": "Is it a shaggy dough, with no dry flour left?"
+    },
+    {
+      "text": "Knead the dough on a floured counter for about three minutes, until smooth and soft.",
+      "seconds": 190,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A short knead is enough. Overworking a quick dough makes the flatbreads tough.",
+      "ask": "Is the dough smooth and soft, and no longer sticky?"
+    },
+    {
+      "text": "Cover the dough with a cloth and let it rest for twenty minutes.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Resting relaxes the dough so it rolls out thin without springing back."
+    },
+    {
+      "text": "Divide the dough into six equal pieces, and roll each into a ball.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Equal pieces cook at the same speed. Rolling them into balls gives round flatbreads."
+    },
+    {
+      "text": "Heat a heavy dry frying pan over medium-high heat for three minutes.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A very hot, dry pan blisters the dough fast. A cool pan would dry it out and leave it stiff.",
+      "ask": "Is the pan hot enough that a pinch of flour browns in seconds?"
+    },
+    {
+      "text": "Roll one ball out on a floured counter into a thin round, about three millimetres thick.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin dough puffs and cooks through quickly. Keep rolling the others while one cooks."
+    },
+    {
+      "text": "Cook the flatbread for about a minute and a half, until bubbles form, then flip and cook for one minute more, until brown spots appear.",
+      "seconds": 150,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Steam inside the bread puffs it up, and the dry heat leaves brown spots. Flip once.",
+      "ask": "Are there bubbles on top and brown spots underneath?"
+    },
+    {
+      "text": "Stack the cooked flatbreads in a cloth to keep them soft, and brush them with melted butter and garlic if you like.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Steam trapped in the cloth keeps the bread soft and pliable. Butter adds flavour and shine."
+    },
+    {
+      "text": "Serve them warm with curry, dips, grilled meat or yogurt sauce, and eat them within the day.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "They are best fresh. They dry out by morning, though a quick warm-up in a pan restores them."
+    }
+  ]
+}

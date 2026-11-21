@@ -1,0 +1,82 @@
+{
+  "id": "mushroom-cream-sauce",
+  "title": "A mushroom cream sauce",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "300 g mushrooms, such as chestnut or button",
+    "30 g butter",
+    "1 shallot, finely chopped",
+    "2 cloves garlic, finely chopped",
+    "a sprig of thyme",
+    "100 ml white wine or stock",
+    "150 ml double cream",
+    "a squeeze of lemon juice",
+    "chopped parsley",
+    "salt and black pepper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Wipe the mushrooms clean with a damp cloth or paper, and slice them about half a centimetre thick.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mushrooms soak up water like sponges. Wiping, not washing, keeps them dry enough to brown."
+    },
+    {
+      "text": "Heat a wide pan over medium-high heat and add the mushrooms in a single layer, working in batches if needed, with no oil yet.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dry mushrooms in a hot pan lose their water first, then brown. Oil at the start makes them soak it up and turn soggy.",
+      "ask": "Is the pan hot, with the mushrooms in a single layer?"
+    },
+    {
+      "text": "Leave them alone for three minutes, then stir and cook for four minutes more, until the water has gone and they are golden brown.",
+      "seconds": 420,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Leaving them still lets them release water and then brown. Stirring too early stops the browning.",
+      "ask": "Are the mushrooms golden brown and dry, with no liquid left in the pan?"
+    },
+    {
+      "text": "Add the butter, shallot, garlic and thyme, and stir for one minute until soft and fragrant.",
+      "seconds": 80,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter adds richness and the dry mushrooms soak it up. Shallot and garlic go in late so they do not burn."
+    },
+    {
+      "text": "Pour in the wine and boil for two minutes, scraping up the browned bits, until it has almost gone.",
+      "seconds": 130,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The wine dissolves the flavour stuck to the pan and adds sharpness that balances the cream.",
+      "ask": "Has the wine nearly boiled away, leaving a moist glaze?"
+    },
+    {
+      "text": "Pour in the cream and simmer for about four minutes, until the sauce coats the back of a spoon.",
+      "seconds": 250,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Cream thickens as it reduces, and it carries the mushroom flavour. A gentle simmer keeps it smooth.",
+      "ask": "Does the sauce coat the spoon in a smooth layer?"
+    },
+    {
+      "text": "Take out the thyme, add a squeeze of lemon, the parsley, salt and pepper, and taste.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lemon cuts through the cream. Parsley adds freshness. Season now, once the sauce has reduced.",
+      "ask": "Does it taste creamy, earthy and bright?"
+    },
+    {
+      "text": "Spoon it over steak, chicken or toast, or stir it through pasta with a splash of the cooking water.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It is a sauce for many things. Pasta water loosens it and helps it cling."
+    }
+  ]
+}

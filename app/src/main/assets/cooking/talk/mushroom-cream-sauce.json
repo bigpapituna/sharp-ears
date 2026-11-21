@@ -1,0 +1,67 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Trim any dry stem ends. Leave small mushrooms whole or halved.",
+    "Even slices cook at the same speed, so every piece browns together."
+   ]
+  },
+  "1": {
+   "chat": [
+    "A crowded pan steams the mushrooms instead of browning them. Cook in two batches if you must.",
+    "The pan should be hot enough that a drop of water sizzles away at once."
+   ],
+   "ask": [
+    "Are the mushrooms lying in one layer, with room between?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Listen. A wet sizzle becomes a dry crackle when the water has gone.",
+    "Golden edges are the aim. Pale mushrooms taste flat in the sauce."
+   ],
+   "ask": [
+    "Is the pan dry, with golden mushrooms?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Keep the heat moderate so the garlic softens without browning.",
+    "The smell should turn sweet and savoury. If it smells sharp, the garlic is catching."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Scrape with a wooden spoon, so the browned bits melt into the sauce.",
+    "Let the alcohol cook off. You should smell fruit rather than spirit."
+   ],
+   "ask": [
+    "Is the pan nearly dry?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Do not let it boil hard. Boiling cream can split and turn grainy.",
+    "A sauce thickens as it cools, so stop when it looks slightly loose."
+   ],
+   "ask": [
+    "Does it leave a clean line on the spoon?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "A squeeze of lemon should be barely noticeable. Its job is to lift, not to add sour.",
+    "Season at the end, because reducing concentrates the salt."
+   ],
+   "ask": [
+    "Is it rich, with a clean finish?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Warm the plates, so the cream sauce does not set on a cold surface.",
+    "Leftover sauce keeps for two days in the fridge. Reheat it gently with a splash of milk."
+   ]
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "creaming-butter-sugar",
+  "title": "Creaming butter and sugar",
+  "serves": 0,
+  "minutes": 85,
+  "ingredients": [
+    "150 g unsalted butter, softened",
+    "150 g caster or light brown sugar",
+    "2 eggs, at room temperature",
+    "1 teaspoon vanilla extract",
+    "250 g plain flour",
+    "1 teaspoon baking powder",
+    "a pinch of salt"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Take the butter out of the fridge and leave it for thirty minutes, until it dents under a finger but does not look oily.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Butter at the right softness holds air when beaten. Cold butter will not blend, and melted butter will not hold air.",
+      "ask": "Does the butter dent easily, without shining or looking oily?"
+    },
+    {
+      "text": "Whisk the flour, baking powder and salt together in a separate bowl, and set it aside.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mixing the dry ingredients first spreads the raising agent through the flour, so the bake is even."
+    },
+    {
+      "text": "Beat the butter and sugar together for three to four minutes, until pale, light and fluffy.",
+      "seconds": 240,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Sugar crystals cut tiny air pockets into the butter. These pockets expand in the oven and give the cake or cookie its lift.",
+      "ask": "Is the mixture noticeably paler and fluffy?"
+    },
+    {
+      "text": "Stop, scrape down the sides and the base of the bowl with a spatula, and beat for ten seconds more.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Unmixed butter hides on the sides of the bowl. Scraping makes sure all of it is creamed."
+    },
+    {
+      "text": "Add one egg and half the vanilla, beat until smooth, then add the second egg and beat once more.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Adding eggs one at a time keeps the batter from separating. Eggs at room temperature blend more easily.",
+      "ask": "Is the mixture smooth, with no curdled look?"
+    },
+    {
+      "text": "If it looks curdled, beat in a spoonful of the flour until it comes back together.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A curdled batter is not ruined. A spoonful of flour soaks up extra moisture and brings it together."
+    },
+    {
+      "text": "Add the flour mixture in two goes, folding with a spatula until just combined, with no streaks of flour.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Stirring too much builds gluten, which makes cookies tough and cakes dense. Stop as soon as the flour disappears.",
+      "ask": "Is the flour just mixed in, with no dry streaks?"
+    },
+    {
+      "text": "Cover the dough and chill it for thirty minutes.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cold dough holds its shape in the oven. It spreads less, and the flavour deepens."
+    },
+    {
+      "text": "Scoop the dough onto a lined tray, spaced apart, and bake at 180 degrees Celsius, or 350 Fahrenheit, for eleven minutes, until the edges are golden.",
+      "seconds": 660,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The centres stay soft while the edges set. They firm up as they cool.",
+      "ask": "Are the edges golden, with soft centres?"
+    }
+  ]
+}

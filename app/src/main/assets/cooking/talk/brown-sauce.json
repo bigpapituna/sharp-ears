@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Keep a ladle in the pot so you can add stock a little at a time.",
+    "A brown sauce is only as good as its stock. Homemade is best, but a decent carton will do."
+   ]
+  },
+  "1": {
+   "chat": [
+    "The classic mix is two parts onion to one each of carrot and celery.",
+    "Do not worry about neat knife work. The vegetables are strained out at the end."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stir only now and then. Constant stirring stops them sitting on the hot pan and browning.",
+    "Dark, not burnt. Burnt edges taste bitter, so lower the heat if any blacken."
+   ],
+   "ask": [
+    "Are they deep golden, not blackened?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Press the paste against the hot pan base so it fries rather than steams.",
+    "A dark red, almost rust colour means the sugars are cooking. Stop before it blackens."
+   ],
+   "ask": [
+    "Is the paste darker and sticking slightly?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Stir constantly and scrape the base. Flour scorches fast, and a burnt roux ruins the sauce.",
+    "The darker the flour, the less it thickens, so stop at toast brown."
+   ],
+   "ask": [
+    "Is it toast brown and smelling nutty?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Use a whisk for the first few ladles, then a spoon. Flour clumps hide in corners.",
+    "The sauce will look thin at this point. Do not worry. The simmer thickens it."
+   ],
+   "ask": [
+    "Is it smooth and dark brown?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Skim with a flat spoon, tilting the pot to gather the foam at one side.",
+    "Tilt the lid so steam escapes. The sauce needs to reduce, not stay watery."
+   ],
+   "ask": [
+    "Are there only small lazy bubbles?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Press with the back of a ladle and scrape the underside of the sieve to collect what clings.",
+    "Throw away the pressed vegetables. They are spent."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Stand by the pot. A thick sauce can catch on the base without warning.",
+    "If it gets too thick, loosen it with a splash of stock or water."
+   ],
+   "ask": [
+    "Does a finger line stay clear on the spoon?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Salt lightly. When it is used in other dishes, it will reduce and taste saltier.",
+    "Cool it quickly before freezing. Standing the pan in cold water speeds things up."
+   ]
+  }
+ }
+}

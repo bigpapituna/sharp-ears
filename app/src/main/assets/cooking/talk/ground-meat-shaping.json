@@ -1,0 +1,79 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Wash hands, boards and bowls in hot soapy water after raw meat.",
+    "Do not leave raw meat out on the counter."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Bread torn into small pieces works as well as crumbs.",
+    "It should look like thick porridge."
+   ],
+   "ask": [
+    "Is it a soft, thick paste?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Grate the onion directly into the bowl, and drain the extra juice.",
+    "Fine pieces keep the meatballs smooth."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Break the meat up into small pieces as you add it.",
+    "A little grated Parmesan adds extra savour."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Use a light, lifting motion rather than a squeezing one.",
+    "Stop as soon as the mixture looks even."
+   ],
+   "ask": [
+    "Is it evenly mixed, but still loose?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Wash your hands and the spoon after touching raw meat.",
+    "Salt and pepper are the main adjustments. A pinch of chilli adds interest."
+   ],
+   "ask": [
+    "Is it savoury, with enough salt?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Use a spoon or a scoop for even portions.",
+    "Press the patty edges neat, so they hold together when cooked."
+   ],
+   "ask": [
+    "Are the balls even and smooth?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Cover with cling film to stop the meat drying out.",
+    "You can chill them for several hours."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Do not crowd the pan. Cook in two batches if needed.",
+    "Cut one open. There should be no pink in the centre."
+   ],
+   "ask": [
+    "Are they browned and cooked through?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Finish meatballs in a tomato sauce for the last ten minutes of cooking, for extra tenderness.",
+    "Burgers rest on a plate for two minutes before going into buns."
+   ]
+  }
+ }
+}

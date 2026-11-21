@@ -1,0 +1,70 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Do not microwave it. Butter that melts will not whip into a creamy, spreadable mix.",
+    "Cut it into cubes to soften faster."
+   ],
+   "ask": [
+    "Is it soft, but still holding its shape?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Dry the parsley well. Wet herbs make the butter watery.",
+    "Zest only the yellow part of the lemon. The white pith is bitter."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Use the back of a fork and press the butter against the side of the bowl.",
+    "A wooden spoon works as well."
+   ],
+   "ask": [
+    "Is it smooth and light?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Mix until the green is evenly spread. Streaks mean pockets of strong garlic.",
+    "A tiny pinch of salt lifts all the flavours."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Garlic gets stronger as the butter rests. Go gently.",
+    "Chilli flakes, anchovy or grated Parmesan make good variations."
+   ],
+   "ask": [
+    "Is it balanced, with the garlic in the background?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Spoon it into a rough sausage, about three centimetres across.",
+    "Use cold, clean hands or a spatula to shape it."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Press out air bubbles by squeezing the paper along the log.",
+    "Use a ruler or the edge of a board to tighten the roll."
+   ],
+   "ask": [
+    "Is the roll firm and even?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Slice with a warm knife, if the butter is very cold.",
+    "Freeze slices on a tray, then bag them to use straight from the freezer."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Place the butter on food just off the heat, so it melts slowly.",
+    "Rest a slice on a baked potato. It does the same."
+   ]
+  }
+ }
+}

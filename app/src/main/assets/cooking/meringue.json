@@ -1,0 +1,93 @@
+{
+  "id": "meringue",
+  "title": "Meringue",
+  "serves": 0,
+  "minutes": 105,
+  "ingredients": [
+    "3 egg whites, at room temperature",
+    "170 g caster sugar",
+    "a pinch of cream of tartar, or a few drops of lemon juice",
+    "a pinch of salt",
+    "a very clean metal or glass bowl",
+    "an electric whisk"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Heat the oven to 100 degrees Celsius, or 210 Fahrenheit, and line a tray with baking paper.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Meringue dries in a very low oven. A high oven would brown it and leave it chewy."
+    },
+    {
+      "text": "Wipe the mixing bowl and whisk with a little lemon juice or vinegar on a paper towel, to remove every trace of grease.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Even a thin film of fat stops egg whites from whipping up. Plastic bowls hold grease, so use metal or glass."
+    },
+    {
+      "text": "Separate the eggs carefully, one at a time, letting the whites fall into a small bowl before tipping them into the mixing bowl.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A single speck of yolk can stop the whites whipping. Using a small bowl first lets you rescue a bad egg.",
+      "ask": "Are the whites completely clear, with no yolk?"
+    },
+    {
+      "text": "Whisk the whites on low speed for one minute, with the salt and cream of tartar, until foamy.",
+      "seconds": 70,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Starting slowly breaks the whites into many small bubbles, which makes a strong, fine foam.",
+      "ask": "Are the whites foamy and white, like bubble bath?"
+    },
+    {
+      "text": "Raise the speed to medium-high and whisk for two minutes more, until the whites hold soft peaks that flop over at the tip.",
+      "seconds": 130,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Soft peaks mean enough air is trapped. The sugar goes in at this stage, not before.",
+      "ask": "Do the peaks fold over softly when you lift the whisk?"
+    },
+    {
+      "text": "Add the sugar a spoonful at a time, whisking for fifteen seconds between each, until all the sugar is in.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Adding sugar slowly lets it dissolve into the foam. Too fast and it sinks, and the meringue weeps later.",
+      "ask": "Is the foam thick and glossy as the sugar goes in?"
+    },
+    {
+      "text": "Whisk for four to five minutes more, until the meringue is stiff and glossy and you cannot feel any sugar grains when you rub a little between your fingers.",
+      "seconds": 270,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Fully dissolved sugar gives smooth, shiny meringue. Gritty meringue will weep drops of syrup as it bakes.",
+      "ask": "Is it stiff and shiny, with no gritty sugar?"
+    },
+    {
+      "text": "Spoon the meringue onto the tray in large mounds, and make a shallow dip in the middle of each.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A dip makes a nest for cream and fruit. Space the mounds apart, as they spread slightly."
+    },
+    {
+      "text": "Bake for one hour and fifteen minutes, then turn off the oven and leave the meringues inside for an hour to cool.",
+      "seconds": 4500,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Slow drying makes them crisp outside and a little marshmallowy inside. A slow cool-down stops cracks.",
+      "ask": "Do they lift cleanly from the paper and sound crisp?"
+    },
+    {
+      "text": "Break the cooled meringue into pieces, or fill the nests with whipped cream and fruit, and store the rest in an airtight tin.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Humidity softens meringue fast, so keep it dry. It makes the classic base for Eton mess."
+    }
+  ]
+}

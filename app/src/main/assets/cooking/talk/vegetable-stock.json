@@ -1,0 +1,67 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Peelings and trimmings you have saved in the freezer work well here.",
+    "Onion skins add a lovely golden colour, so leave them on."
+   ]
+  },
+  "1": {
+   "chat": [
+    "There is no need to peel carrots, but wash them well.",
+    "Halve the onions so the skins stay on and add colour."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Place the onions cut side down. They brown without stirring.",
+    "Brown, but do not blacken. Burnt vegetables turn a stock bitter."
+   ],
+   "ask": [
+    "Do they have golden brown edges?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Dried mushrooms add even more flavour. Use a few, with their soaking water.",
+    "Cook them in the same pot, so the flavour on the base is not wasted."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Cover by about five centimetres. The vegetables must stay under the water.",
+    "Leave the garlic in its skin and crush it lightly. It will flavour the stock more mildly."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Keep the heat low. A rolling boil will turn the stock cloudy.",
+    "Taste a spoonful after half an hour. If it tastes of vegetables, it is ready."
+   ],
+   "ask": [
+    "Is it golden, with a few lazy bubbles?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Do not add salt. Season the dish you cook with it.",
+    "A splash of soy sauce can add depth if the stock still tastes flat."
+   ],
+   "ask": [
+    "Is the flavour full, not watery?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Pour slowly, so the sediment stays behind.",
+    "Add the spent vegetables to compost, never to the pot of stock."
+   ]
+  },
+  "8": {
+   "chat": [
+    "It keeps for five days in the fridge or three months in the freezer.",
+    "Freeze some in an ice cube tray for small amounts."
+   ]
+  }
+ }
+}

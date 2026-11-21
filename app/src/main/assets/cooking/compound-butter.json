@@ -1,0 +1,84 @@
+{
+  "id": "compound-butter",
+  "title": "Compound butter",
+  "serves": 0,
+  "minutes": 105,
+  "ingredients": [
+    "125 g unsalted butter, softened",
+    "2 cloves garlic, finely grated",
+    "a small handful of parsley, finely chopped",
+    "zest of half a lemon",
+    "a pinch of salt",
+    "a sheet of baking paper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Take the butter out of the fridge and leave it on the counter until it is soft enough to dent with a finger, about thirty minutes.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Soft butter blends easily. Cold butter stays in lumps, and melted butter loses its texture.",
+      "ask": "Does the butter dent easily under a finger?"
+    },
+    {
+      "text": "Chop the parsley finely and grate the garlic and the lemon zest.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fine pieces mix into the butter without leaving harsh lumps. Garlic is strong, so use a fine grater."
+    },
+    {
+      "text": "Mash the butter in a bowl with a fork until it is smooth and creamy.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Beating the butter first makes it light, so the flavourings mix in more evenly.",
+      "ask": "Is the butter smooth and creamy?"
+    },
+    {
+      "text": "Add the garlic, parsley, zest and salt, and stir until evenly mixed.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salted butter varies. Taste, and add salt a little at a time."
+    },
+    {
+      "text": "Taste a little on a piece of bread, and adjust with more salt, lemon or herbs.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Butter tastes milder on its own than it will on hot food. A taste on bread tells you if it needs more.",
+      "ask": "Does it taste rich, herby and a little bright?"
+    },
+    {
+      "text": "Spoon the butter in a line onto a sheet of baking paper.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A line shapes the butter into a log you can slice later."
+    },
+    {
+      "text": "Roll the paper around the butter, twist the ends like a sweet wrapper, and roll it back and forth on the counter to make a smooth log.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A tight log gives neat, round slices. The paper stops the butter from sticking.",
+      "ask": "Is it a smooth, even log, with no air gaps?"
+    },
+    {
+      "text": "Chill the log for at least one hour, until firm, then slice off rounds as you need them.",
+      "seconds": 3600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Chilled, it slices cleanly and melts slowly on hot food. It keeps a week in the fridge or three months in the freezer."
+    },
+    {
+      "text": "Lay a slice on hot steak, fish, corn or vegetables, or spread it on bread for garlic bread.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "As it melts, it turns into a sauce on the plate. It is the easiest way to finish a dish."
+    }
+  ]
+}

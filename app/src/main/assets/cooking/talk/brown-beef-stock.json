@@ -1,0 +1,79 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a tin big enough for a single layer. Crowded bones steam instead of browning.",
+    "Ask the butcher for knuckle and marrow bones. They give the most body."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Dark brown is the aim, but black is not. Burnt bones make the stock bitter.",
+    "Turn the bones halfway, so they colour evenly."
+   ],
+   "ask": [
+    "Are they browned all over?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Cut the onions in half with the skin on. The skin adds a deep amber colour.",
+    "The tomato paste should darken, not burn. Lower the oven if it darkens too fast."
+   ],
+   "ask": [
+    "Do the vegetables have dark, caramelised edges?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Use tongs, and tilt the tin so the fat stays behind.",
+    "A stockpot with two handles is best, tall and narrow, which lets the stock stay clear."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Use a wooden spoon to scrape the tin. Metal can scratch some roasting tins.",
+    "Hot water loosens the bits fastest. Pour it through a sieve, if the bits are burnt."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Do not salt the stock. It will be reduced later, and any salt would concentrate.",
+    "Leave a gap at the top of the pot. The water will bubble up as it heats."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Skim with a flat spoon, tilting the pot so the foam gathers at one side.",
+    "Turn the heat down as soon as the pot begins to simmer."
+   ],
+   "ask": [
+    "Is it simmering gently, not boiling?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Keep the bones submerged. Bones above the water do not give up anything.",
+    "The liquid should lose about a third by the end. That is the flavour concentrating."
+   ],
+   "ask": [
+    "Is the surface only trembling, with no rolling boil?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Use a ladle, not a pour, so that the cloudy sediment at the bottom stays behind.",
+    "Line the sieve with a clean cloth for an even clearer result."
+   ]
+  },
+  "9": {
+   "chat": [
+    "A cold stock should wobble like loose jelly. That is the gelatin, and it means the stock is rich.",
+    "Freeze the stock in small tubs or a tray. It keeps for three months."
+   ],
+   "ask": [
+    "Does the stock wobble when you tilt the tub?"
+   ]
+  }
+ }
+}

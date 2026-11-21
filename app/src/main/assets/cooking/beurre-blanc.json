@@ -1,0 +1,101 @@
+{
+  "id": "beurre-blanc",
+  "title": "Beurre blanc",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "3 shallots, about 60 g, very finely chopped",
+    "100 ml dry white wine",
+    "2 tablespoons white wine vinegar",
+    "1 tablespoon double cream, optional but forgiving",
+    "200 g cold unsalted butter, cut into 1 cm cubes",
+    "a few drops of lemon juice",
+    "salt and white pepper",
+    "a small whisk"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Cut the cold butter into small cubes and put it back in the fridge until you need it.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The sauce is butter held in suspension. Cold cubes melt slowly, and that slow melting is what keeps it creamy."
+    },
+    {
+      "text": "Chop the shallots as finely as you can.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fine pieces dissolve into the sauce and leave no raw bite. Large pieces stay crunchy."
+    },
+    {
+      "text": "Put the shallots, wine and vinegar in a small saucepan over medium heat and simmer until the pan looks almost dry and the shallots sit in a syrupy glaze.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Boiling away the liquid concentrates the acid and flavour. This reduction is the whole backbone of the sauce.",
+      "ask": "Are the shallots barely wet, with only a syrupy glaze left?"
+    },
+    {
+      "text": "Stir in the cream, simmer for twenty seconds, then turn the heat to its lowest setting.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A little cream helps the sauce hold together, so it is less likely to split. Traditional versions leave it out, but it forgives mistakes."
+    },
+    {
+      "text": "Whisk in two or three cubes of cold butter, and let them melt before you add more.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The butter and the shallot liquid form an emulsion as the butter melts. Adding cold butter slowly lets the sauce thicken without separating.",
+      "ask": "Are the cubes melting into a creamy, pale sauce?"
+    },
+    {
+      "text": "Keep adding the butter a few cubes at a time, lifting the pan off the heat whenever it feels hot, until all of it is in.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The sauce must stay warm, never hot. Above about 60 degrees Celsius, or 140 Fahrenheit, the butter melts into oil and the sauce splits.",
+      "ask": "Is the sauce thick, pale and creamy?"
+    },
+    {
+      "text": "Stir in a few drops of lemon juice, a pinch of salt and white pepper, and taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lemon lifts the richness and balances the butter. White pepper keeps the sauce pale and free of black specks.",
+      "ask": "Does it taste rich, with a clear tang at the end?"
+    },
+    {
+      "text": "Pour the sauce through a fine sieve into a warm bowl, pressing the shallots lightly, or leave them in for a rustic sauce.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Straining gives a smooth restaurant finish. Leaving the shallots in gives more texture and a bit more flavour. Both are right."
+    },
+    {
+      "text": "Keep the bowl in a warm place, such as over a pot of just-warm water, and serve within twenty minutes.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Beurre blanc cannot be reheated or held hot. A warm place, rather than a hot one, keeps it creamy until you need it."
+    },
+    {
+      "text": "If the sauce splits, whisk in a spoonful of cold cream or cold water, or one more cold cube of butter, off the heat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The cold liquid lowers the temperature and gives the broken fat something to bind to. Act at the first sign of oil.",
+      "ask": "Is the sauce smooth, with no oil on the surface?"
+    },
+    {
+      "text": "Spoon it over fish or vegetables at the last moment and serve straight away.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It is at its best just after it is made, glossy and light. Over steamed fish or asparagus it is hard to beat."
+    }
+  ]
+}

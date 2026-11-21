@@ -1,0 +1,70 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Keep the butter in the fridge until the last step. It must be cold to thicken the sauce.",
+    "Cut it small, so it melts quickly and evenly."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Keep them pale. Browned shallots would turn the sauce bitter.",
+    "Stir now and then, so they cook evenly in the fat."
+   ],
+   "ask": [
+    "Are they translucent and soft?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "A wide pan reduces faster than a deep one, so use the widest pan you have.",
+    "Use wine you would be happy to drink. Reducing concentrates its flaws as well as its flavour."
+   ],
+   "ask": [
+    "Has the liquid shrunk to about a third of what you started with?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "A good stock gives a rich body. A weak or very salty one can make the sauce thin or harsh.",
+    "Keep the heat high. The sauce should boil hard, not just bubble."
+   ],
+   "ask": [
+    "Does it coat a spoon thinly?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Add sweetness a pinch at a time. The goal is balance, not a sweet sauce.",
+    "A drop of vinegar can add depth if the sauce is too sweet, but add it slowly."
+   ],
+   "ask": [
+    "Is it balanced, neither sour nor sweet?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "If the sauce gets too hot, the butter will melt into oil instead of blending in.",
+    "Swirl the pan gently, or whisk slowly. The butter needs time to melt and blend."
+   ],
+   "ask": [
+    "Is it smooth and shiny, with no oily streaks?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pour it around the meat, not over it, if you want to keep a crisp crust.",
+    "It keeps for three days in the fridge. Warm it gently, and whisk in a cube of butter."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Fix it while it is hot. A sauce that has cooled and thickened is harder to judge.",
+    "Add a splash at a time. It is easy to add, and hard to take away."
+   ],
+   "ask": [
+    "Is the thickness right for pouring?"
+   ]
+  }
+ }
+}

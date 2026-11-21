@@ -1,0 +1,78 @@
+{
+  "id": "fresh-salsa",
+  "title": "Fresh tomato salsa",
+  "serves": 0,
+  "minutes": 40,
+  "ingredients": [
+    "4 ripe tomatoes, about 500 g",
+    "half a teaspoon salt, plus more to taste",
+    "half a white onion",
+    "1 jalapeno or green chilli",
+    "a small handful of fresh coriander",
+    "juice of 1 lime",
+    "1 clove garlic, optional"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Cut the tomatoes in half, scoop out the watery seeds with a spoon, and dice the flesh evenly.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The seeds and jelly make salsa watery. Dicing the firm flesh keeps it chunky and bright."
+    },
+    {
+      "text": "Put the tomato in a sieve, toss it with the salt, and leave it to drain for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Salt draws out the extra water. Drained tomatoes keep the salsa from pooling at the bottom of the bowl.",
+      "ask": "Has water dripped into the bowl under the sieve?"
+    },
+    {
+      "text": "Dice the onion finely, then rinse it under cold water for thirty seconds and drain it well.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Rinsing washes away the sharp sulphur that makes raw onion burn. It leaves the crunch and sweetness.",
+      "ask": "Is the onion finely diced and rinsed?"
+    },
+    {
+      "text": "Finely chop the chilli, removing the seeds if you want less heat, and chop the coriander, stems and all.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Most of a chilli's heat sits in the seeds and the white ribs. Remove them to turn the heat down."
+    },
+    {
+      "text": "Shake the drained tomatoes into a bowl, and add the onion, chilli, coriander and the lime juice.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lime juice adds the sharpness that holds the salsa together. It also keeps the tomato looking fresh."
+    },
+    {
+      "text": "Stir everything together gently, and leave it for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A short rest lets the lime, salt and onion soak into the tomato. The flavours join.",
+      "ask": "Are the pieces coated, and the bowl looking fresh and glossy?"
+    },
+    {
+      "text": "Taste a spoonful on a tortilla chip and add salt, lime or chilli until it tastes lively.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salsa is seasoned for dipping, so test it on a chip, which is how you will eat it.",
+      "ask": "Does it taste fresh, salty, sharp and a little hot?"
+    },
+    {
+      "text": "Serve it within a few hours, with chips, tacos or grilled meat, and keep any leftovers in the fridge for two days.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fresh salsa is at its best on the day it is made. It softens and releases water by tomorrow."
+    }
+  ]
+}

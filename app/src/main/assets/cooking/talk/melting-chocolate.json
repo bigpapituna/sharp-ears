@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a serrated knife for a hard bar. It cuts without crumbling.",
+    "Good chocolate, with a high cocoa content, melts smoother and tastes richer."
+   ]
+  },
+  "1": {
+   "chat": [
+    "The bowl must sit above the water, never touching it.",
+    "Dry the bowl well before you start. A drop of water can make chocolate seize."
+   ],
+   "ask": [
+    "Is the water barely trembling?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stir slowly and scrape the sides. Steam can drip into the chocolate, so keep the bowl dry.",
+    "Keep the heat low. Chocolate overheats at around 50 degrees."
+   ],
+   "ask": [
+    "Is it mostly melted and glossy?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Wipe the base of the bowl dry, so no water drips into the chocolate.",
+    "Stir until no lumps remain. Warm it a moment more if needed."
+   ],
+   "ask": [
+    "Is it smooth, with no lumps?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Seized chocolate no longer suits dipping, but works well as a sauce.",
+    "Add the liquid a teaspoon at a time and stir well."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Dip about two thirds of the berry, so the red shows.",
+    "Let the chocolate set for twenty minutes in a cool place."
+   ],
+   "ask": [
+    "Is the coating smooth and even?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Boiling cream can split the ganache. Take it off the heat at the first bubbles.",
+    "Use a ratio of one to one by weight for a soft ganache, and two to one for a firm one."
+   ],
+   "ask": [
+    "Is the cream steaming, but not boiling?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Cover the bowl with a plate if you want to keep the heat in.",
+    "Do not stir. Just let the cream sink and settle."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Add a pinch of salt. It lifts the chocolate flavour.",
+    "A smooth ganache has no streaks or oily patches."
+   ],
+   "ask": [
+    "Is it glossy, with no streaks?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "It keeps in the fridge for a week, or the freezer for three months.",
+    "Gently warm it to loosen it, in short bursts, and stir between."
+   ]
+  }
+ }
+}

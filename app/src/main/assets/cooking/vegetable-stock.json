@@ -1,0 +1,87 @@
+{
+  "id": "vegetable-stock",
+  "title": "A vegetable stock",
+  "serves": 0,
+  "minutes": 90,
+  "ingredients": [
+    "2 onions, halved, skins on",
+    "3 carrots, in big chunks",
+    "3 celery stalks, in big chunks",
+    "1 leek, green part too, well washed",
+    "200 g mushrooms or mushroom trimmings",
+    "1 tomato",
+    "4 cloves garlic, bruised",
+    "a few parsley stems, 2 bay leaves, 8 peppercorns",
+    "a little oil",
+    "about 2 litres cold water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Gather the vegetables: onions, carrots, celery, leek, mushrooms, tomato and garlic, and leave out cabbage, broccoli, beetroot and potato.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cabbage and its relatives turn bitter and sulphurous. Beetroot stains the stock, and potato clouds it."
+    },
+    {
+      "text": "Cut the vegetables into big chunks.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Big pieces hold their shape during the simmer. Small pieces would break down and cloud the stock."
+    },
+    {
+      "text": "Heat a little oil in a large pot, and brown the onions and carrots over medium-high heat for about eight minutes, until golden at the edges.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Browning gives the stock sweetness and depth. A stock made from raw vegetables tastes thin and grassy.",
+      "ask": "Are the onions and carrots golden brown at the edges?"
+    },
+    {
+      "text": "Add the mushrooms and cook for three minutes, until they soften and darken.",
+      "seconds": 200,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mushrooms are rich in savoury, meaty flavour, which a vegetable stock otherwise lacks."
+    },
+    {
+      "text": "Add the tomato, garlic, celery, leek, parsley stems, bay leaves and peppercorns, then cover with cold water.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold water extracts flavour slowly and keeps the stock clear. Tomato adds acidity and umami."
+    },
+    {
+      "text": "Bring to a bare simmer and cook gently, uncovered, for about 45 minutes.",
+      "seconds": 2700,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Vegetables give up their flavour faster than bones, so a short simmer is enough. Longer can turn the stock bitter or sweet.",
+      "ask": "Is the stock barely simmering, with a golden colour?"
+    },
+    {
+      "text": "Taste the stock, and if it is weak, simmer it uncovered for ten minutes more to concentrate it.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A stock that tastes thin is not at fault. It just needs to reduce, because water boils away and flavour stays.",
+      "ask": "Does it taste savoury, sweet and rounded?"
+    },
+    {
+      "text": "Strain the stock through a sieve, pressing the vegetables lightly, then discard them.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The vegetables have given all they have, so they can go. A light press keeps the stock clear."
+    },
+    {
+      "text": "Cool the stock, then chill or freeze it in tubs, and season only when you use it.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Unsalted stock is more flexible. Salt it in the dish, once you know how much it needs."
+    }
+  ]
+}

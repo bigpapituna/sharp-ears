@@ -1,0 +1,76 @@
+{
+  "id": "nuoc-cham",
+  "title": "Nuoc cham dipping sauce",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "3 tablespoons warm water",
+    "2 tablespoons sugar",
+    "3 tablespoons lime juice",
+    "3 tablespoons fish sauce",
+    "1 clove garlic, finely chopped",
+    "1 red chilli, finely chopped",
+    "a few thin carrot strips, optional"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Stir the sugar into the warm water until it fully dissolves.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sugar dissolves better in warm water. A grainy sauce tastes uneven, and the sweetness should be even throughout.",
+      "ask": "Has all the sugar dissolved, with the liquid clear?"
+    },
+    {
+      "text": "Stir in the lime juice.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lime brings the sour. Fresh juice tastes bright, while bottled juice tastes flat."
+    },
+    {
+      "text": "Add the fish sauce and stir.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fish sauce brings the salt and deep savour. It smells strong, but it softens into the sauce."
+    },
+    {
+      "text": "Add the garlic and chilli, and stir.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raw garlic and chilli give the sauce its sharp edge. They float, so you can see the heat."
+    },
+    {
+      "text": "Taste and balance it: add lime if it is too salty, sugar if it is too sharp, and water if it is too strong.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The sauce works when sweet, sour, salty and hot are in balance. No single flavour should win.",
+      "ask": "Does it taste sweet, sour, salty and a little hot, all at once?"
+    },
+    {
+      "text": "Let the sauce stand for ten minutes, so the garlic and chilli soften and spread their flavour.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Resting lets the flavours join and the raw garlic edge mellow slightly."
+    },
+    {
+      "text": "Add thin strips of carrot if you like, and serve it as a dip with spring rolls, grilled meat or rice noodles.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It is the classic dipping sauce of Vietnam. It cuts through fried and grilled food."
+    },
+    {
+      "text": "Keep leftover sauce in a jar in the fridge for up to a week, and thin it with a little water if it tastes too strong.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The garlic grows stronger over time. A splash of water softens it, if needed."
+    }
+  ]
+}

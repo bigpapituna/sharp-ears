@@ -1,0 +1,95 @@
+{
+  "id": "brown-beef-stock",
+  "title": "A brown beef stock",
+  "serves": 0,
+  "minutes": 410,
+  "ingredients": [
+    "1.5 kg beef bones, such as knuckle, marrow and short rib",
+    "2 onions, halved",
+    "2 carrots, in big chunks",
+    "2 celery stalks, in big chunks",
+    "2 tablespoons tomato paste",
+    "2 bay leaves",
+    "a few sprigs of thyme",
+    "10 peppercorns",
+    "about 4 litres cold water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Heat the oven to 220 degrees Celsius, or 425 Fahrenheit, and spread the bones in one layer in a roasting tin.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Roasting browns the bones and the meat clinging to them. That browning is where a brown stock gets its colour and savoury flavour."
+    },
+    {
+      "text": "Roast the bones for about 30 minutes, turning them once, until they are deeply brown.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Deep brown colour equals deep flavour. Pale bones make a pale, bland stock.",
+      "ask": "Are the bones a rich, deep brown on all sides?"
+    },
+    {
+      "text": "Add the onions, carrots and celery to the tin, smear the tomato paste over everything, and roast for 25 minutes more.",
+      "seconds": 1500,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Roasting the vegetables with the tomato paste adds colour and sweetness that a simple simmer would not.",
+      "ask": "Are the vegetables caramelised and the paste a dark red?"
+    },
+    {
+      "text": "Lift the bones and vegetables into a large stockpot, and leave the fat in the tin.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The fat does not belong in the stock. Leaving it behind gives a cleaner, clearer result."
+    },
+    {
+      "text": "Pour a little hot water into the tin, scrape up the browned bits, and add this liquid to the pot.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The browned bits stuck to the tin are the most concentrated flavour. Do not leave them behind."
+    },
+    {
+      "text": "Add the bay, thyme and peppercorns, then cover everything with cold water, about five centimetres above the bones.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold water draws out flavour slowly and keeps the stock clear. Hot water would seal in the proteins."
+    },
+    {
+      "text": "Bring slowly to a bare simmer over medium heat, and skim off the foam for the first twenty minutes.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Foam is protein and impurities. Skimming it early keeps the stock clear. Boiling would break it into the liquid.",
+      "ask": "Are only a few bubbles breaking the surface?"
+    },
+    {
+      "text": "Simmer gently, uncovered, for about five hours, topping up with hot water if the bones show.",
+      "seconds": 18000,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A long, gentle simmer pulls out the gelatin that gives the stock body. A hard boil would cloud it.",
+      "ask": "Is it barely moving, with only a few slow bubbles?"
+    },
+    {
+      "text": "Strain the stock through a fine sieve into a clean pot without pressing, then discard the bones and vegetables.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pressing pushes cloudy bits through. Letting it drain gives the clearest stock."
+    },
+    {
+      "text": "Cool the stock quickly in a sink of cold water, then chill it overnight and lift off the fat that sets on top.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Quick cooling keeps bacteria out of the danger zone. Chilled fat lifts off in one piece, leaving a clean stock.",
+      "ask": "Has the fat set into a solid layer on top?"
+    }
+  ]
+}

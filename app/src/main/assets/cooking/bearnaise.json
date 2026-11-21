@@ -1,0 +1,97 @@
+{
+  "id": "bearnaise",
+  "title": "Bearnaise",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "3 egg yolks, from very fresh eggs",
+    "150 g unsalted butter",
+    "2 shallots, finely chopped",
+    "3 tablespoons white wine vinegar",
+    "3 tablespoons dry white wine",
+    "a small handful of fresh tarragon, leaves and stems separated",
+    "6 black peppercorns, lightly crushed",
+    "salt and a tiny pinch of cayenne",
+    "an instant-read thermometer"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Melt the butter in a small pot over low heat and keep it warm, then use very fresh eggs, pasteurised if you can.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Bearnaise is hollandaise with a flavoured reduction. The yolks are lightly cooked, so use fresh eggs. Skip it for anyone pregnant, very young or unwell.",
+      "ask": "Is the butter fully melted and warm, not smoking?"
+    },
+    {
+      "text": "Chop the tarragon leaves finely and set them aside, keeping the stems.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The stems hold plenty of flavour for the reduction. The leaves go in at the end, so they stay bright and green."
+    },
+    {
+      "text": "Put the shallots, vinegar, wine, tarragon stems and peppercorns in a small pan and simmer until only a few spoonfuls of liquid remain.",
+      "seconds": 360,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "This reduction gives the sauce its sharp, herby flavour. It replaces the plain lemon juice of hollandaise.",
+      "ask": "Is the pan nearly dry, with only a little syrupy liquid left?"
+    },
+    {
+      "text": "Strain the reduction through a sieve into the bowl you will whisk in, pressing the shallots, then let it cool for a minute.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Straining leaves a smooth liquid. Letting it cool a little stops it scrambling the yolks when they meet."
+    },
+    {
+      "text": "Add the yolks and a spoonful of water to the bowl, and whisk until smooth and pale.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A little water thins the yolks so they thicken rather than curdle over the heat.",
+      "ask": "Is the mixture smooth, with no streaks of white?"
+    },
+    {
+      "text": "Set the bowl over barely simmering water, bottom clear of it. Whisk for three minutes, until thick and pale and 71 degrees Celsius, or 160 Fahrenheit.",
+      "seconds": 200,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius they are cooked enough to be much safer.",
+      "ask": "Do the yolks leave a ribbon trail when you lift the whisk?"
+    },
+    {
+      "text": "Stand the bowl on a damp cloth. Whisk in the warm butter drop by drop, then in a thin stream, leaving the milky liquid behind.",
+      "seconds": 270,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Slow butter lets the yolks form a stable emulsion. The milky liquid at the bottom is water and milk solids, which would thin the sauce.",
+      "ask": "Is the sauce thick, glossy and pale?"
+    },
+    {
+      "text": "Fold in the chopped tarragon, a pinch of salt and a tiny pinch of cayenne, then taste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tarragon goes in at the end so it stays bright. Taste for balance: rich, sharp and herby, with no one flavour shouting.",
+      "ask": "Does it taste rich, sharp and herby?"
+    },
+    {
+      "text": "If it is too thick, whisk in a little warm water. If it splits, whisk in a little cold water, or whisk it into a fresh yolk.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Water thins a thick sauce and cools an overheated one. A fresh yolk gives a split sauce a new base to hold onto.",
+      "ask": "Is the sauce smooth and pourable?"
+    },
+    {
+      "text": "Serve within one hour, keeping the bowl somewhere warm, and throw away what is left.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A warm sauce of egg and butter is a good place for bacteria to grow, so it is not worth keeping."
+    }
+  ]
+}

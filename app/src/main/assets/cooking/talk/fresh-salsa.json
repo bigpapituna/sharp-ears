@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Keep the pieces about the size of a pea or a little bigger, so each scoop has a mix of colours.",
+    "Ripe, heavy tomatoes taste best. Pale, hard winter tomatoes give a bland salsa."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Save the tomato juice. It is a nice drink, or a base for a soup.",
+    "Salt now also seasons the tomato all the way through, which sprinkling at the end cannot do."
+   ],
+   "ask": [
+    "Is there liquid collecting under the tomatoes?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Pat the onion dry after rinsing. Wet onion would water down the salsa.",
+    "Soaking the onion in cold water for a few minutes gives a milder bite still."
+   ],
+   "ask": [
+    "Is it finely diced, with the sharp smell gone?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Wash your hands after cutting chillies. Do not touch your eyes.",
+    "Coriander stems have more flavour than the leaves. Chop them finely and use them."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Add the lime juice in two stages. Taste after the first.",
+    "A grated clove of garlic gives a deeper background, but use only a little."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Fold with a spoon rather than stirring hard, so the tomato holds its shape.",
+    "Salsa tastes better after ten minutes than after one."
+   ],
+   "ask": [
+    "Does it look juicy, not watery?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "If it tastes flat, add salt. If it tastes dull, add lime.",
+    "If it tastes too sharp, a pinch of sugar rounds it out."
+   ],
+   "ask": [
+    "Does it taste bright and balanced?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Drain off any liquid that gathers before serving leftover salsa.",
+    "Spoon it over eggs, grilled fish or a baked potato."
+   ]
+  }
+ }
+}
