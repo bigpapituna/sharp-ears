@@ -1,5 +1,11 @@
 package com.bigpapituna.sharpears.ui.cooking
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.animateColorAsState
+import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +33,22 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import com.bigpapituna.sharpears.ui.reducedMotion
+import com.bigpapituna.sharpears.ui.motion.shaking
+import com.bigpapituna.sharpears.ui.motion.shakeOnce
+import com.bigpapituna.sharpears.ui.motion.Haptics
+import com.bigpapituna.sharpears.ui.Good
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -58,23 +80,81 @@ internal fun playCardRoom(card: PlayCard?): Dp = if (card != null && card.kind =
 
 /**
  * A card waiting for an answer: its question and two buttons (a quiz's or a tease's answers, a dare's Done and Skip) or the taste
- * card's four; answered, the line said for it in their place.
+ * card's four; answered, the line said for it in their place. [hint]: what to say (CookPlay.earsHint) while the mic listens, on the
+ * card itself as well as in the header chip.
+ * cook-motion: the answer shows on the buttons first, for [ANSWER_SHOWN_MS] before they go: a quiz's right answer turns green and
+ * pops (a spring 1 to 1.06 and back, dampingRatio 0.5); a wrong one shakes (ParentGate's shake) while the right one is outlined
+ * green; a tease's, a dare's or the taste card's pick (no right answer) pops in the accent. With reduced motion, the colours alone.
  */
 @Composable
-internal fun PlayCardView(card: PlayCard, play: PlayContent, modifier: Modifier = Modifier, onPick: (Int) -> Unit) {
+internal fun PlayCardView(card: PlayCard, play: PlayContent, haptics: Haptics? = null, modifier: Modifier = Modifier, hint: String? = null, onPick: (Int) -> Unit) {
     val question = when (card.kind) { CardKind.TASTE -> CookPlay.TASTE_ASK; else -> play.wait(card.id)?.say ?: return }
     val answers = when (card.kind) { CardKind.TASTE -> Taste.entries.map { it.label }; else -> play.wait(card.id)?.answers ?: return }
+    val right = if (card.kind == CardKind.QUIZ) play.wait(card.id)?.right?.takeIf { it >= 0 } else null
+    val still = reducedMotion()
+    // The buttons stay a moment after the pick, showing it (a recreate within the moment shows the rest of it).
+    val buttons = remember(card.id, card.step, card.picked) {
+        mutableStateOf(card.picked < 0 || SystemClock.elapsedRealtime() - card.since < ANSWER_SHOWN_MS) }
+    val pop = remember(card.id, card.step) { Animatable(1f) }
+    val shake = remember(card.id, card.step) { Animatable(0f) }
+    val shakePx = with(LocalDensity.current) { 10.dp.toPx() }
+    LaunchedEffect(card.id, card.step, card.picked) {
+        if (card.picked < 0) return@LaunchedEffect
+        if (SystemClock.elapsedRealtime() - card.since < 300) {
+            val wrong = right != null && card.picked != right
+            if (wrong) haptics?.miss() else haptics?.tick()
+            if (!still) {
+                if (wrong) launch { shake.shakeOnce() }
+                else launch { pop.animateTo(1.06f, spring(dampingRatio = 0.5f, stiffness = 1200f)); pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f)) }
+            }
+        }
+        delay((ANSWER_SHOWN_MS - (SystemClock.elapsedRealtime() - card.since)).coerceAtLeast(0))
+        buttons.value = false
+    }
     PlayBox(modifier) {
         // 2.32.0 walk fix: the whole question (it was cut at three lines on the Fold with room to spare); short of room, it scrolls.
         Text(if (card.picked < 0) question else card.reply, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite })
-        if (card.picked < 0) answers.chunked(2).forEachIndexed { row, pair ->
+        if (hint != null && card.picked < 0) Text(hint, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        if (buttons.value) answers.chunked(2).forEachIndexed { row, pair ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                pair.forEachIndexed { i, label ->
-                    OutlinedButton(onClick = { onPick(row * 2 + i) }, Modifier.weight(1f)) { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                pair.forEachIndexed { j, label ->
+                    val i = row * 2 + j
+                    val look = when {
+                        card.picked == i && (right == null || right == i) -> AnswerLook.CHOSEN_RIGHT
+                        card.picked == i -> AnswerLook.CHOSEN_WRONG
+                        right == i && card.picked >= 0 -> AnswerLook.RIGHT_SHOWN
+                        else -> AnswerLook.PLAIN
+                    }
+                    AnswerButton(label, look, neutral = right == null, enabled = card.picked < 0, onClick = { onPick(i) },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).then(when (look) {
+                            AnswerLook.CHOSEN_RIGHT -> Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }
+                            AnswerLook.CHOSEN_WRONG -> Modifier.shaking(shake, shakePx)
+                            else -> Modifier
+                        }))
                 }
             }
         }
+    }
+}
+
+/** cook-motion: how long a picked card keeps its buttons, showing the answer, before its line takes their place. */
+internal const val ANSWER_SHOWN_MS = 1000L
+
+private enum class AnswerLook { PLAIN, CHOSEN_RIGHT, CHOSEN_WRONG, RIGHT_SHOWN }
+
+/** One answer: outlined; picked and right, green (the accent when there is no right answer, [neutral]); the right one shown, outlined green. */
+@Composable
+private fun AnswerButton(label: String, look: AnswerLook, neutral: Boolean, enabled: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val c = MaterialTheme.colorScheme
+    val win = if (neutral) c.primary else Good
+    val fill by animateColorAsState(if (look == AnswerLook.CHOSEN_RIGHT) win else Color.Transparent, tween(150), label = "answer")
+    val ink = when (look) { AnswerLook.CHOSEN_RIGHT -> if (neutral) c.onPrimary else Color.Black; AnswerLook.CHOSEN_WRONG -> c.onSurfaceVariant; else -> c.onSurface }
+    val edge = when (look) { AnswerLook.RIGHT_SHOWN -> BorderStroke(2.dp, Good); AnswerLook.CHOSEN_RIGHT -> BorderStroke(1.dp, win); else -> BorderStroke(1.dp, c.outline) }
+    // Not "enabled = false" once picked: a disabled button greys out the answer it is showing.
+    OutlinedButton(onClick = { if (enabled) onClick() }, modifier, border = edge,
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = fill, contentColor = ink)) {
+        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

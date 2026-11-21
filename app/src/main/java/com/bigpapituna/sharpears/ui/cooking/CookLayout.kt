@@ -1,5 +1,9 @@
 package com.bigpapituna.sharpears.ui.cooking
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -12,6 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CoroutineScope
+import com.bigpapituna.sharpears.ui.reducedMotion
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.unit.Constraints
@@ -80,10 +90,18 @@ internal fun CookStepLayout(
     }
 }
 
-/** One column: [picture] (null in two panes) over the words, the clock, the extras and the buttons, its height shared by [StepRoom]. */
+/**
+ * One column: [picture] (null in two panes) over the words, the clock, the extras and the buttons, its height shared by [StepRoom].
+ * cook-motion: the picture's and the extras' shares ease to a new split over 220 ms (a card coming in, a timer row going) instead of
+ * jumping on the frame; with reduced motion they jump as before.
+ */
 @Composable
 private fun StepColumn(modifier: Modifier, aspect: Float, picture: (@Composable (Modifier) -> Unit)?, text: @Composable (Modifier) -> Unit,
                        clock: @Composable () -> Unit, extras: @Composable ColumnScope.() -> Unit, buttons: @Composable () -> Unit) {
+    val still = reducedMotion()
+    val scope = rememberCoroutineScope()
+    val pictureH = remember { Eased() }
+    val extrasH = remember { Eased() }
     Layout(contents = listOf(
         { picture?.invoke(Modifier.fillMaxSize()) },
         { text(Modifier) },
@@ -100,10 +118,13 @@ private fun StepColumn(modifier: Modifier, aspect: Float, picture: (@Composable 
         val room = StepRoom.of(h, if (picture == null || aspect <= 0f) 0 else (w / aspect).toInt(),
             texts.sumOf { it.maxIntrinsicHeight(w) }, clockP.sumOf { it.height }, extraSlot.sumOf { it.maxIntrinsicHeight(w) },
             rowP.sumOf { it.height }, gap, PICTURE_MIN.roundToPx())
+        val extH = extrasH.at(room.extras, still, scope)
+        // Never more than the split leaves: words that grew at once take their room from the picture at once.
+        val picH = pictureH.at(room.picture, still, scope).coerceAtMost(room.picture + room.extras - extH).coerceAtLeast(0)
         // The picture is measured even when it goes (a slot's content is measured once a pass), at no height.
-        val picP = pics.map { it.measure(Constraints.fixed(w, room.picture)) }
+        val picP = pics.map { it.measure(Constraints.fixed(w, picH)) }
         val textP = texts.map { it.measure(Constraints(minWidth = w, maxWidth = w, maxHeight = room.words)) }
-        val extraP = extraSlot.map { it.measure(Constraints(maxWidth = w, maxHeight = room.extras)) }
+        val extraP = extraSlot.map { it.measure(Constraints(maxWidth = w, maxHeight = extH)) }
         layout(w, h) {
             var y = 0
             fun put(ps: List<Placeable>, slot: Int) {
@@ -111,11 +132,31 @@ private fun StepColumn(modifier: Modifier, aspect: Float, picture: (@Composable 
                 ps.forEach { it.placeRelative(0, y) }
                 y += slot + gap
             }
-            put(picP, room.picture)
+            put(picP, picH)
             put(textP, room.words)
             put(clockP, clockP.sumOf { it.height })
-            put(extraP, room.extras)
+            put(extraP, extH)
             rowP.forEach { it.placeRelative(0, h - it.height) }
         }
+    }
+}
+
+/**
+ * cook-motion: a height the layout eases to (read in measure, so the column lays out again each frame of it): the first one is
+ * taken as it is, a new one is reached over 220 ms, FastOutSlowIn. [at] returns the height for this pass.
+ */
+private class Eased {
+    private var anim: Animatable<Float, AnimationVector1D>? = null
+    private var aim = -1
+
+    fun at(target: Int, still: Boolean, scope: CoroutineScope): Int {
+        val a = anim
+        if (still) return target
+        if (a == null) { anim = Animatable(target.toFloat()); aim = target; return target }
+        if (target != aim) {
+            aim = target
+            scope.launch { a.animateTo(target.toFloat(), tween(220, easing = FastOutSlowInEasing)) }
+        }
+        return a.value.roundToInt()
     }
 }

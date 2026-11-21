@@ -129,6 +129,23 @@ fun Modifier.pressScale(pressed: Float = 0.97f): Modifier = composed {
 }
 
 /**
+ * cook-motion: "this is done and waiting for you" (a kitchen timer that is up and not yet seen): a gentle scale 1 to [to] and
+ * back, 500 ms each way, while [on]. Read in the draw layer only, so nothing recomposes. Still with animations off.
+ */
+fun Modifier.pulse(on: Boolean, to: Float = 1.08f): Modifier = composed {
+    if (!on || reducedMotion()) return@composed Modifier
+    val s = rememberInfiniteTransition(label = "pulse")
+        .animateFloat(1f, to, infiniteRepeatable(tween(500, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "pulse")
+    Modifier.graphicsLayer { scaleX = s.value; scaleY = s.value }
+}
+
+/** cook-motion: a wrong answer's shake (ParentGate's SumPad's): [shake] at 1 moves the thing [px] sideways; see [shakeOnce]. */
+fun Modifier.shaking(shake: Animatable<Float, *>, px: Float): Modifier = graphicsLayer { translationX = shake.value * px }
+
+/** Runs the shake: a snap to one side, then a loose stiff spring home (dampingRatio 0.25, stiffness 900). */
+suspend fun Animatable<Float, *>.shakeOnce() { snapTo(1f); animateTo(0f, spring(dampingRatio = 0.25f, stiffness = 900f)) }
+
+/**
  * A placeholder block for content that is still loading: a soft surface with a light sweeping across it every
  * 1.3 s. Static with animations off. Invisible to screen readers (say "Loading" next to it if it matters).
  */

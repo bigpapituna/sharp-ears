@@ -111,8 +111,10 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
                 val w = maxOf(maxWidth, maxHeight * 16 / 9)
                 AndroidView({ TextureView(it).also(player::setVideoTextureView) }, Modifier.requiredSize(w, w * 9 / 16))
             }
-            val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, tween(400), label = "photo")
-            Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, tween(600), label = "step photo") { i ->
+            // cook-motion: 250 ms at most (the photo's 600 and the clip's 400 outlasted the step's words); a cut with reduced motion.
+            val still = com.bigpapituna.sharpears.ui.reducedMotion()
+            val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, if (still) androidx.compose.animation.core.snap() else tween(250), label = "photo")
+            Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, if (still) androidx.compose.animation.core.snap() else tween(250), label = "step photo") { i ->
                 // 2.21: a photo on the media host shows the dish's own picture until it is here (and offline, if it never comes).
                 val p = stepPhoto(recipeId, i)
                 val hero = heroBitmap(recipeId)

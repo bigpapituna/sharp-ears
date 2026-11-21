@@ -2,7 +2,42 @@ package com.bigpapituna.sharpears.ui.cooking
 
 import android.os.SystemClock
 import android.util.Log
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextDecoration
+import com.bigpapituna.sharpears.ui.Good
+import com.bigpapituna.sharpears.ui.motion.pulse
+import com.bigpapituna.sharpears.ui.motion.rememberHaptics
+import com.bigpapituna.sharpears.ui.reducedMotion
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -184,6 +219,23 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     // on screen already, each with when it leaves (CookPlay.readMs); shown on a card under the step (ShownCard). Not saved: a
     // recreate says nothing again, so it has nothing new to show.
     val shownLines = remember { mutableStateListOf<Pair<String, Long>>() }
+    // cook-motion: a heard command flashes on the ear chip ("Heard: next", green, HEARD_MS) with a tick, so a voice command is
+    // answered within a beat even before the step changes; "next" also presses the Next button, so voice and touch look alike.
+    val caught = remember { mutableStateOf<Pair<String, Long>?>(null) }
+    val nextPress = remember { MutableInteractionSource() }
+    val prefs = deps.prefs
+    val haptics = rememberHaptics().also { it.enabled = prefs.haptics }
+    val scope = rememberCoroutineScope()
+    val still = reducedMotion()
+    fun heardFlash(c: CookCommand) {
+        val answer = card?.takeIf { c.pick >= 0 }?.let { k -> if (k.kind == CardKind.TASTE) Taste.entries.getOrNull(c.pick)?.label else play.wait(k.id)?.answers?.getOrNull(c.pick) }
+        caught.value = heardWords(c, answer) to SystemClock.elapsedRealtime()
+        haptics.tick()
+        if (c == CookCommand.NEXT && phase == Phase.COOK) scope.launch {
+            val press = PressInteraction.Press(Offset.Zero)
+            nextPress.emit(press); delay(140); nextPress.emit(PressInteraction.Release(press))
+        }
+    }
 
     /** Says [line]; one the voice cannot say is shown on a card for its reading time, unless [onScreen] (the step's words, a card's). */
     fun say(line: String, interrupt: Boolean = false, onScreen: Boolean = false) {
@@ -332,7 +384,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     // The mic is the session's: the note matcher must not hold it too.
     // cook-play: the card's answers are heard while it waits for one (CookPlay.ears), never otherwise.
     val picks by rememberUpdatedState(CookPlay.ears(card, play))
-    val ears = remember { CookListener(context, { h -> CookCommand.of(h, picks) }) { c, heard -> onCommand(c, "voice (\"$heard\")") } }
+    val onHeard by rememberUpdatedState(::heardFlash)
+    val ears = remember { CookListener(context, { h -> CookCommand.of(h, picks) }) { c, heard -> onHeard(c); onCommand(c, "voice (\"$heard\")") } }
     val view0 = LocalView.current
     DisposableEffect(ears) {
         if (deps.mic.source.value != null) { deps.mic.stop(); Log.d(TAG, "cook: piano mic stopped, the session owns the mic") }
@@ -394,6 +447,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 if (due.isNotEmpty() && !voice.extraTalking.value) {
                     voiceAt = now
                     timers = CookTimers.said(timers, due)
+                    haptics.success()        // cook-motion: once as a timer ends (its chip and clock pulse until seen)
                     due.forEach { t -> CookTimers.line(t).let { Log.d(TAG, "cook: step ${t.step + 1} timer up: \"$it\""); say(it) } }
                     if (talk == CookTalk.CHATTY && phase == Phase.COOK && asks == 0 && due.any { it.step == at }) ask("its timer ended")
                 }
@@ -430,8 +484,14 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> "Dinner's ready"
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
-            if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (asking) "Say yes or not yet"
-                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null)
+            if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (asking) ASK_HINT
+                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value)
+        }
+        // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
+        if (phase == Phase.COOK) StepBar(steps, at, view, timers, now, still) { t ->
+            Log.d(TAG, "cook: step bar, step ${t.step + 1}'s timer tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
+            view = t.step
+            timers = CookTimers.clear(timers, t.step, now)
         }
         // 2.32.0: on the checklist and the finish, what the voice could not say shows over them (the pair's start, the dinner's stars line).
         if (phase != Phase.COOK && shownLines.isNotEmpty()) ShownCard(shownLines.map { it.first }, Modifier.heightIn(max = 160.dp))
@@ -450,30 +510,69 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                     timers = CookTimers.clear(timers, t.step, now)
                 }
                 val shown = card?.takeIf { it.step == view }
+                // cook-motion: what an extra showed last, so it can leave with its words (they empty before it has gone).
+                val last = remember { arrayOfNulls<Any>(3) }
+                val lines = shownLines.map { it.first }.also { if (it.isNotEmpty()) last[0] = it }
+                shown?.let { last[1] = it }
+                if (peek >= 0) last[2] = peek
+                val rise = with(LocalDensity.current) { 24.dp.roundToPx() }
                 // 2.20.2: the step's photo, or its streamed clip (StepClip.kt); 2.26.1: arranged by CookLayout.kt.
                 CookStepLayout(stepAspect(recipe.id, view), Modifier.weight(1f), extra = (if (shown != null || peek >= 0) playCardRoom(shown) else 0.dp) + if (together) TURN_ROOM else 0.dp,
                     picture = { StepPicture(recipe.id, view, it) },
-                    text = { m, small -> Text(step.text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = m.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite }) },
+                    // cook-motion: the step's words move with it (they swapped with nothing while the photo faded): up and in going
+                    // on, down and in going back (a timer's step, then back to the step being cooked).
+                    text = { m, small -> AnimatedContent(view, m.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                        transitionSpec = { stepWords(still, targetState > initialState, rise) }, label = "step words") { v ->
+                        Text(steps[v].text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
+                            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
+                    } },
                     clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) },
                     extras = {
                         // cook-two: whose step it is; a tap gives the step being cooked to the other cook (a timer's step shown: just whose).
                         if (together) TurnChip(CookTwo.whose(view, swapped), view == at) { command(CookCommand.SWAP, "button") }
                         // 2.32.0: what the voice could not say (a handoff, a tip, a pace line...), for its reading time. Weighted, so
                         // it gives way to the card below (measured first) and scrolls when the room is short.
-                        if (shownLines.isNotEmpty()) ShownCard(shownLines.map { it.first }, Modifier.weight(1f, fill = false))
+                        // cook-motion: each extra comes and goes with a short fade and grows its room (CookLayout eases the picture).
+                        @Suppress("UNCHECKED_CAST")
+                        AnimatedVisibility(lines.isNotEmpty(), Modifier.weight(1f, fill = false), enter = EXTRA_IN, exit = EXTRA_OUT) {
+                            ShownCard((last[0] as? List<String>).orEmpty())
+                        }
+                        // CHATTY's question waits for a yes: what to say, on the step as well as in the header chip.
+                        AnimatedVisibility(asking && shown == null && ears.state == EarState.LISTENING, enter = EXTRA_IN, exit = EXTRA_OUT) {
+                            Text(ASK_HINT, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        }
                         // cook-play: the card under the step (a wait moment's or the taste card), else "what's next"'s peek.
-                        if (shown != null) PlayCardView(shown, play) { i -> command(CookCommand.entries[CookCommand.PICK_1.ordinal + i], "button") }
-                        else if (peek >= 0) PeekCard(if (peek < steps.size) peek + 1 else null, steps.getOrNull(peek)?.text ?: CookPlay.LAST_STEP) { peek = -1 }
+                        AnimatedVisibility(shown != null, enter = EXTRA_IN, exit = EXTRA_OUT) {
+                            (shown ?: last[1] as? PlayCard)?.let { k ->
+                                PlayCardView(k, play, haptics, hint = CookPlay.earsHint(k).takeIf { ears.state == EarState.LISTENING }) { i -> command(CookCommand.entries[CookCommand.PICK_1.ordinal + i], "button") }
+                            }
+                        }
+                        AnimatedVisibility(shown == null && peek >= 0, enter = EXTRA_IN, exit = EXTRA_OUT) {
+                            val p = if (peek >= 0) peek else (last[2] as? Int ?: 0)
+                            PeekCard(if (p < steps.size) p + 1 else null, steps.getOrNull(p)?.text ?: CookPlay.LAST_STEP) { peek = -1 }
+                        }
                     },
                     buttons = {
                         // 2.32.0 walk fix: Help is an outlined button like Repeat (it was plain text between two buttons).
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }, contentPadding = SMALL_BUTTON) { Text("Repeat") }
-                            if (play.rescue.isNotEmpty()) OutlinedButton(onClick = { command(CookCommand.HELP, "button") }, contentPadding = SMALL_BUTTON) { Text("Help") }
-                            ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, Modifier.weight(1f)) {
-                                Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
+                        // cook-motion: all three at least 56 dp (wet hands); under 380 dp Next has a row of its own, about 64 dp tall.
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val narrow = maxWidth < NARROW_BUTTONS
+                            val side = Modifier.heightIn(min = MID_COOK_BUTTON)
+                            val pair: @Composable (Modifier) -> Unit = { m ->
+                                OutlinedButton(onClick = { command(CookCommand.REPEAT, "button") }, m.then(side), contentPadding = SMALL_BUTTON) { Text("Repeat") }
+                                if (play.rescue.isNotEmpty()) OutlinedButton(onClick = { command(CookCommand.HELP, "button") }, m.then(side), contentPadding = SMALL_BUTTON) { Text("Help") }
+                            }
+                            val next: @Composable (Modifier) -> Unit = { m ->
+                                ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, m, interactionSource = nextPress) {
+                                    Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
+                                }
+                            }
+                            if (narrow) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { pair(Modifier.weight(1f)) }
+                                next(Modifier.fillMaxWidth().heightIn(min = NEXT_ALONE))
+                            } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                pair(Modifier)
+                                next(Modifier.weight(1f).heightIn(min = MID_COOK_BUTTON))
                             }
                         }
                     })
@@ -496,11 +595,13 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
  */
 @Composable
 private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Boolean = false) {
+    // cook-motion: a timer that is up and not seen yet pulses (CookTimers.clear marks it seen); still with reduced motion.
+    val up = mine != null && step.timer && !mine.cleared && CookTimers.leftMs(mine, now) == 0L
     if (step.timer && mine != null && slim) {
         val left = CookTimers.leftMs(mine, now)
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Text(CookPace.clock(left), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
+            Text(CookPace.clock(left), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.pulse(up),
                 color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
             Spacer(Modifier.size(12.dp))
             Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -509,7 +610,7 @@ private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Bool
         val left = CookTimers.leftMs(mine, now)
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(CookPace.clock(left), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold,
+            Text(CookPace.clock(left), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, modifier = Modifier.pulse(up),
                 color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
             Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -524,6 +625,11 @@ private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Bool
  */
 @Composable
 private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifier, together: Boolean, onReady: () -> Unit, onSkip: () -> Unit) {
+    // cook-motion: once the last thing is ticked, Ready pops once (1 to 1.06 and back, a settled spring): your turn to start.
+    val all = needs.isNotEmpty() && ticked.size >= needs.size
+    val ready = remember { Animatable(1f) }
+    val still = reducedMotion()
+    LaunchedEffect(all) { if (all && !still) { ready.animateTo(1.06f, tween(140, easing = FastOutSlowInEasing)); ready.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 500f)) } }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Get everything out", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         Text("${ticked.size} of ${needs.size} on the counter", style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -533,7 +639,10 @@ private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifi
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Checkbox) { if (on) ticked -= i else ticked += i }
                     .padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = on, onCheckedChange = null, modifier = Modifier.padding(12.dp))
-                    Text(needs[i], style = MaterialTheme.typography.bodyLarge, color = if (on) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+                    // cook-motion: a ticked thing steps back, muted and struck through, so what is still to get stands out.
+                    val ink by animateColorAsState(if (on) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f) else MaterialTheme.colorScheme.onSurface,
+                        if (still) snap() else tween(150), label = "ticked")
+                    Text(needs[i], style = MaterialTheme.typography.bodyLarge.copy(textDecoration = if (on) TextDecoration.LineThrough else null), color = ink)
                 }
             }
             if (!together) needs.indices.forEach { item(it) }
@@ -545,7 +654,9 @@ private fun Prep(needs: List<String>, ticked: MutableList<Int>, modifier: Modifi
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onSkip) { Text("Skip") }
-            ChunkyButton(onClick = onReady, Modifier.weight(1f)) { Text("Ready", style = MaterialTheme.typography.titleMedium) }
+            ChunkyButton(onClick = onReady, Modifier.weight(1f).heightIn(min = MID_COOK_BUTTON).graphicsLayer { scaleX = ready.value; scaleY = ready.value }) {
+                Text("Ready", style = MaterialTheme.typography.titleMedium)
+            }
         }
     }
 }
@@ -556,14 +667,75 @@ private const val SHOWN_AT_ONCE = 2
 /** 2.32.0: Repeat and Help, a little narrower than an OutlinedButton's own padding, so Next keeps its width on a phone. */
 private val SMALL_BUTTON = PaddingValues(horizontal = 18.dp, vertical = 8.dp)
 
-/** cook-two: the room [TurnChip] takes above the step's buttons (CookStepLayout's extra). */
-private val TURN_ROOM = 44.dp
+/** cook-two: the room [TurnChip] takes above the step's buttons (CookStepLayout's extra). cook-motion: the chip is 48 dp now. */
+private val TURN_ROOM = 52.dp
+
+/** cook-motion: a button used mid-cook (Repeat, Help, Next, Ready), floury hands: 56 dp at least. */
+internal val MID_COOK_BUTTON = 56.dp
+/** cook-motion: under this width Next has a row of its own, [NEXT_ALONE] tall. */
+private val NARROW_BUTTONS = 380.dp
+private val NEXT_ALONE = 64.dp
+
+/** cook-motion: CHATTY's question's answers, in the header chip and on the step. */
+internal const val ASK_HINT = "Say yes or not yet"
+
+/** cook-motion: how long a heard command shows on the ear chip ("Heard: next"). */
+internal const val HEARD_MS = 900L
+
+/** cook-motion: an extra under the step (a card, a peek, a shown line) comes in with a fade as its room grows, and leaves the same way. */
+private val EXTRA_IN = fadeIn(tween(150)) + expandVertically(tween(220, easing = FastOutSlowInEasing))
+private val EXTRA_OUT = fadeOut(tween(120)) + shrinkVertically(tween(220, easing = FastOutSlowInEasing))
+
+/** cook-motion: a step's words, [rise] px up and in going on (down and in going back), 220 ms; a cut with reduced motion. */
+private fun stepWords(still: Boolean, forward: Boolean, rise: Int): ContentTransform =
+    if (still) EnterTransition.None togetherWith ExitTransition.None
+    else ContentTransform(
+        slideInVertically(tween(220, easing = FastOutSlowInEasing)) { if (forward) rise else -rise } + fadeIn(tween(220, easing = FastOutSlowInEasing)),
+        slideOutVertically(tween(220, easing = FastOutSlowInEasing)) { if (forward) -rise else rise } + fadeOut(tween(150)),
+        sizeTransform = SizeTransform(clip = true) { _, _ -> tween(220, easing = FastOutSlowInEasing) })
+
+/** cook-motion: what the ear chip says it heard ("next", "yes chef", a card's answer as its words). */
+internal fun heardWords(c: CookCommand, answer: String?): String = when {
+    c.pick >= 0 -> answer?.lowercase() ?: "answer ${c.pick + 1}"
+    c == CookCommand.WHATS_NEXT -> "what's next"
+    else -> c.name.lowercase().replace('_', ' ')
+}
+
+/**
+ * cook-motion: the dish's progress under the header, one segment a step: the steps done and the one being cooked filled (the fill
+ * grows in 250 ms as a step is reached), the one on screen when it is not the one being cooked outlined, a small dot over a
+ * step with a timer (the accent while it runs or is up). A segment whose timer has not been put away is a tap target that shows
+ * its step, as its chip in the timer bar does. Hidden from TalkBack but for those targets: the header says "Step 3 of 8".
+ */
+@Composable
+private fun StepBar(steps: List<CookStep>, at: Int, view: Int, timers: List<KitchenTimer>, now: Long, still: Boolean, onTap: (KitchenTimer) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().height(20.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        steps.forEachIndexed { i, s ->
+            val t = timers.firstOrNull { it.step == i && !it.cleared }
+            val fill by animateFloatAsState(if (i <= at) 1f else 0f, if (still) snap() else tween(250, easing = FastOutSlowInEasing), label = "step fill")
+            val tap = if (t != null && i != view) Modifier.clickable(role = Role.Button, onClickLabel = "Show step ${i + 1}, ${CookTimers.label(t)} timer") { onTap(t) } else Modifier
+            Column(Modifier.weight(1f).fillMaxSize().then(tap), verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.size(5.dp).clip(CircleShape).background(when {
+                    !s.timer -> Color.Transparent
+                    t != null -> if (CookTimers.leftMs(t, now) == 0L) c.primary else c.secondary
+                    else -> c.outlineVariant
+                }))
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(c.surfaceContainerHighest)
+                    .then(if (i == view && view != at) Modifier.background(c.secondary.copy(alpha = 0.5f), CircleShape) else Modifier)) {
+                    Box(Modifier.fillMaxWidth(fill).fillMaxSize().background(if (i == at) c.primary else c.primary.copy(alpha = 0.55f), CircleShape))
+                }
+            }
+        }
+    }
+}
 
 /** cook-two: whose step it is; [canSwap] (the step being cooked is on screen), a tap gives it to the other cook. */
 @Composable
 private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    Row(Modifier.clip(CircleShape).background(if (who == Cook.YOU) c.primaryContainer else c.secondaryContainer)
+    Row(Modifier.heightIn(min = 48.dp).clip(CircleShape).background(if (who == Cook.YOU) c.primaryContainer else c.secondaryContainer)
         .then(if (canSwap) Modifier.clickable(role = Role.Button, onClickLabel = if (who == Cook.YOU) "Give this step to your date" else "Take this step yourself") { onSwap() } else Modifier)
         .padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(who.label, style = MaterialTheme.typography.labelLarge, color = if (who == Cook.YOU) c.onPrimaryContainer else c.onSecondaryContainer)
@@ -574,7 +746,10 @@ private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
     }
 }
 
-/** The running timers, slim: each one's name and time left (ended ones in the accent), the one on screen marked; a tap shows its step. */
+/**
+ * The running timers, slim: each one's name and time left (ended ones in the accent), the one on screen marked; a tap shows its step.
+ * cook-motion: each chip 48 dp tall (it was about 32); one that is up pulses until it is tapped (put away).
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap: (KitchenTimer) -> Unit) {
@@ -586,9 +761,9 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
             val up = left == 0L
             val bg = when { up -> c.primary; t.step == showing -> c.secondaryContainer; else -> c.surfaceContainerHigh }
             val ink = if (up) c.onPrimary else c.onSurface
-            Row(Modifier.clip(CircleShape).background(bg).clickable(role = Role.Button, onClickLabel = "Show step ${t.step + 1}") { onTap(t) }
-                .padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(painterResource(R.drawable.ic_timer), contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
+            Row(Modifier.heightIn(min = 48.dp).pulse(up).clip(CircleShape).background(bg).clickable(role = Role.Button, onClickLabel = "Show step ${t.step + 1}") { onTap(t) }
+                .padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_timer), contentDescription = null, tint = ink, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(6.dp))
                 Text(CookTimers.label(t), style = MaterialTheme.typography.labelLarge, color = ink)
                 Spacer(Modifier.size(8.dp))
@@ -598,19 +773,26 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
     }
 }
 
-/** The mic's state in words: what you can say ([hint]: a question's or a card's answers), waiting for the voice, or off (the buttons). */
+/**
+ * The mic's state in words: what you can say ([hint]: a question's or a card's answers), waiting for the voice, or off (the buttons).
+ * cook-motion: [heard] (its words and when) turns it green for [HEARD_MS]: "Heard: next".
+ */
 @Composable
-private fun EarChip(state: EarState, hint: String?) {
+private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? = null) {
     val (dot, words) = when (state) {
         EarState.LISTENING -> Color(0xFF4CAF50) to (hint ?: "Say next, repeat, how long")
         EarState.PAUSED -> Color(0xFFFFB300) to "Paused while I talk"
         EarState.STARTING -> Color(0xFFFFB300) to "Starting the mic"
         EarState.OFF -> MaterialTheme.colorScheme.outline to "Voice off, use the buttons"
     }
-    Row(Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 10.dp, vertical = 4.dp),
+    val flash = remember(heard) { mutableStateOf(heard != null && SystemClock.elapsedRealtime() - heard.second < HEARD_MS) }
+    LaunchedEffect(heard) { if (heard != null) { delay((HEARD_MS - (SystemClock.elapsedRealtime() - heard.second)).coerceAtLeast(0)); flash.value = false } }
+    val on = flash.value && heard != null
+    val bg by animateColorAsState(if (on) Good.copy(alpha = 0.28f) else MaterialTheme.colorScheme.surfaceContainerHigh, tween(150), label = "heard")
+    Row(Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
+        Box(Modifier.size(8.dp).clip(CircleShape).background(if (on) Good else dot))
         Spacer(Modifier.size(6.dp))
-        Text(words, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
+        Text(if (on) "Heard: ${heard!!.first}" else words, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
     }
 }
