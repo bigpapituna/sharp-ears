@@ -4074,3 +4074,33 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Open: Liam's render of needs_recording_236.json; openers for the 30 basics3 lessons (none written; CookOpenersTest leaves them
   out, they draw the moment's bags); the 61 sweet takes; the 4 re-record candidates; the remaining basics3 photos and covers
   (rerun step_photos.py); the voice-pack version.
+
+## 2.36.0 follow-ups: pack versions, hashed step photos, the basics3 openers (2026-11-21, branch `cook-236`; version unchanged, APK not rebuilt)
+- Voice-pack versions (supersedes "Voice packs" above). VOICE_PACK_URL is `<MEDIA_BASE_URL>voices/` (the r2.dev host). Until
+  now a phone kept a pack for good once its `.ok` marker was written. scripts/voice_packs.py now writes, beside `<voice>.zip`,
+  `<voice>.<h>.zip` (h = 8 hex of the zip's sha1) and `packs.json` {"packs": {"<voice>": "<h>"}}. VoicePacks (afterdark):
+  `download` reads packs.json first and fetches `<voice>.<h>.zip`, keeping h in `coach/<voice>/.version`; `checkForUpdates`
+  (CoachHost.open, once a start, unmetered only) fetches packs.json and downloads again every complete pack whose version is
+  not the host's (a pack from before has no .version, so it updates once); `install` unzips into `coach/<voice>.part` and swaps
+  it in whole (old pack to `.old`, deleted after), so the old pack talks until the new one is in and a bad download changes
+  nothing; `recover` puts back a swap cut short. Safe both ways: an app from before 2.36.0 never asks for packs.json and still
+  downloads `<voice>.zip`, which the script keeps writing as the newest pack; this app on a host without packs.json (404) falls
+  back to `<voice>.zip` and updates nothing. Upload the zips first, packs.json last. Test: VoicePackVersionTest (4).
+- Step photos under hashed names when redone (supersedes the "redone photo" note above). A phone keeps a host file by its path
+  and never asks again (Media.kt), so step_photos.py names a photo `step-<id>-<i>.<h>.webp` (h = 8 hex of its sha1, as
+  cooking/clips does) when its bytes are not the ones its plain name was first published with. scripts/step_photos_hosted.json
+  keeps that first hash per plain name: seeded with the 252 on the host (220 hashed from art/steps, their ETags matched; the
+  32 redone ones downloaded from the host and hashed), and a photo new to it is entered at its current bytes (it goes up
+  under its plain name). So an unchanged photo keeps its name, and any later redo gets a new one with a rerun. The 32 redone
+  photos are now hashed names; an old app keeps the plain names and the old bytes there (not overwritten). StepMediaTest
+  allows the optional `.<h>`. upload/cooking/steps: 389 files (357 plain new, 32 hashed), none to overwrite.
+- Openers for the 30 basics3 lessons, four each (120), in openers.json, to cook-variety's rules (name the dish, no time of day,
+  no exclamation, no "first time"); facts checked against each lesson's ingredients and steps. CookOpenersTest again covers
+  every bundled and library id (182). Their coach rows (120, cooking_gap.py's clean register) appended to coach_cooking.json.
+- scripts/needs_recording_236.json, one render for everything still wanted: 187 rows in the gap-file shape (render by "file",
+  else key): the 120 openers, bearnaise's reworded step and its `_s`, the 61 sweet takes skipped at install, and the 4 takes
+  that drop or reword a phrase (720947aa79023803, 2447fda14ccc1627, 3b1a13dcdfad7c60, 969a74897869743a; marked "redo").
+  scripts/liam_cooking_gap.json: 183 rows (all but the 4 redos, which are recorded).
+- Tests: keyless 2,334, only PopPrivateTest fails; afterdark 2,421 (VoicePackVersionTest's 4 new), 2 failed, both allowed:
+  PopPrivateTest and CoachRulesTest's "Liam narrates every grown-up line" (the bearnaise step). One opener first read "...
+  dinner is halfway done", which the recogniser takes for "done" (CookOpenersTest); reworded before its row was kept.
