@@ -5,6 +5,9 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,10 +52,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.RectangleShape
+import com.bigpapituna.sharpears.ui.motion.pressScale
+import com.bigpapituna.sharpears.ui.reducedMotion
+import com.bigpapituna.sharpears.ui.motion.Shimmer
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -102,7 +112,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     var planning by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }          // 2.27: "What should I eat?"
-    var have by remember { mutableStateOf(emptySet<String>()) }
+    var have by remember { mutableStateOf(kitchen.pantry) }     // cook-motion: kept, so the pantry shelf opens as it was left
     var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
     val week = Cookbook.week(AppClock.today())
     val planned = remember(kitchen.version.intValue, week) { kitchen.book.plan(week) }
@@ -116,12 +126,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
             }
         }
-        // 2.27: a few questions, then three dishes (WhatToEat.kt), for when the shelves are too many to choose from.
+        // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
         item(key = "picker") {
             Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
-                Text("A few quick taps, then three ideas", style = MaterialTheme.typography.bodyMedium,
+                Text("A few quick taps, then every dish that fits", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
             }
         }
@@ -155,10 +165,10 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null },
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
-    if (choosing) WhatToEat(dinners, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
+    if (choosing) WhatToEat(dinners, kitchen, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
     if (planning) PlanSheet(Kitchen.dinners(dinners), kitchen, week, onDismiss = { planning = false })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        PantryChips(have, { have = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
+        PantryChips(have, { have = it; kitchen.pantry = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
             Modifier.padding(horizontal = 20.dp))
         ChunkyButton(onClick = { picking = false }, Modifier.fillMaxWidth().padding(20.dp).navigationBarsPadding()) {
             Text(Pantry.filter(dinners, have).size.let { if (have.isEmpty()) "Show every dinner" else "Show ${plural(it, "dish", "dishes")}" })
@@ -180,8 +190,12 @@ internal fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Uni
         }
         note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp)) }
         extra?.invoke()
+        // cook-motion: a card about 0.8 of the row (the window less the 20 dp edges), so 15 to 20% of the next one shows and says
+        // "more this way"; 220 to 300 dp, so a phone gets a bigger photo and the unfolded Fold still shows three or more.
+        val windowW = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+        val cardW = ((windowW - 40.dp) * 0.8f).coerceIn(220.dp, 300.dp)
         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(recipes, key = { it.id }) { r -> RecipeCard(r, fresh, onClick = { onOpen(r) }, done = done(r)) }
+            items(recipes, key = { it.id }) { r -> RecipeCard(r, fresh, onClick = { onOpen(r) }, Modifier.width(cardW), done = done(r)) }
         }
     }
 }
@@ -194,7 +208,7 @@ internal fun Shelf(title: String, recipes: List<Recipe>, onOpen: (Recipe) -> Uni
 @Composable
 fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, done: Boolean = false) {
     val c = MaterialTheme.colorScheme
-    Column(modifier.width(240.dp).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
+    Column(modifier.width(240.dp).pressScale(0.97f).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
         .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick)
         .then(if (done) Modifier.semantics { stateDescription = "Done" } else Modifier)) {
         Box(Modifier.fillMaxWidth()) {
@@ -227,15 +241,27 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
 internal fun SkillTag(label: String) = Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
     modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 3.dp))
 
-/** A dish's photo, cropped: the bundled art, a Trending card's photo once here, the cooking tile until then. */
+/**
+ * A dish's photo, cropped: the bundled art, a Trending card's photo once here, the cooking tile when it has neither.
+ * cook-motion: the bundled art is decoded off the main thread too (rememberArt, into Media.kt's cache, at about [maxPx] on its
+ * long side: 480 for a 240 dp card), so a shelf scrolling in never decodes on the frame; a Shimmer holds its place while it
+ * loads and the photo fades in over 150 ms (at once with reduced motion, or when it was decoded before).
+ */
 @Composable
-fun RecipeImage(recipeId: String, modifier: Modifier = Modifier) {
+fun RecipeImage(recipeId: String, modifier: Modifier = Modifier, maxPx: Int = 480) {
     val art = recipeArt(recipeId)
-    val img = if (art == null) rememberMedia(trendingPhoto(recipeId), 900) else null
-    when {
-        art != null -> Image(painterResource(art), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
-        img != null -> Image(img, contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
-        else -> Image(painterResource(R.drawable.tile_cooking), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
+    val trending = if (art == null) trendingPhoto(recipeId) else null
+    val img = if (art != null) rememberArt(art, maxPx) else rememberMedia(trending, maxOf(maxPx, 900))
+    if (art == null && trending == null) {
+        Image(painterResource(R.drawable.tile_cooking), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier); return
+    }
+    val still = reducedMotion()
+    // Already decoded when first drawn: no fade (a shelf scrolled back shows its cards as they were).
+    val shown = remember(recipeId) { Animatable(if (img != null || still) 1f else 0f) }
+    LaunchedEffect(img != null) { if (img != null && shown.value < 1f) shown.animateTo(1f, tween(150, easing = FastOutSlowInEasing)) }
+    Box(modifier) {
+        if (shown.value < 1f) Shimmer(Modifier.matchParentSize(), RectangleShape)
+        img?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = shown.value }) }
     }
 }
 

@@ -46,7 +46,7 @@ class CookPlayWiringTest {
         assertTrue("praise != null -> { asking = false; say(praise, interrupt = true); next(by, react = false) }" in s)
         assertTrue("CookCommand.NEXT, CookCommand.YES, CookCommand.YES_CHEF -> start(by)" in s)
         assertTrue("val line = steps.getOrNull(peek)?.text ?: CookPlay.LAST_STEP" in s)
-        assertTrue("if (play.rescue.isNotEmpty()) OutlinedButton(onClick = { command(CookCommand.HELP, \"button\") }, contentPadding = SMALL_BUTTON) { Text(\"Help\") }" in s)
+        assertTrue("if (play.rescue.isNotEmpty()) OutlinedButton(onClick = { command(CookCommand.HELP, \"button\") }, m.then(side), contentPadding = SMALL_BUTTON) { Text(\"Help\") }" in s)
         assertTrue("rescueFix = CookPlay.turn(deps.prefs.praiseStore, \"fix.\${r.id}\", r.fixes)" in s)
         // A woman's or a man's take the player has no voice for is passed over (the coach on, nothing recorded: the line is shown).
         // heat-dial: the yes chef praise is a bag now, drawn at the coach's dial among the lines voiced for this player.

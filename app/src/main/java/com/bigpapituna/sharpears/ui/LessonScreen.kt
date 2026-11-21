@@ -753,8 +753,13 @@ fun LessonScreen(
                         Modifier.widthIn(max = 420.dp).padding(top = 4.dp), daysPlayed = { progress?.practiceLog()?.size ?: 0 })
                 })
             // A big kid (grown-up skin) still gets the pup's card for the brief after the button (levels-ages: cardStep).
+            // cook-motion: after a dish, its finish (plate, rating, share card) was the peak: this one says what was made, shows the
+            // plate in the pup's place and runs quicker.
+            val dish = lesson.steps.firstNotNullOfOrNull { it.game as? com.bigpapituna.sharpears.engine.playground.Game.CookSession }
+                ?.let { com.bigpapituna.sharpears.engine.cooking.Recipes.find(it.recipeId) }
+            val kitchen = remember(deps.prefs.profileId) { com.bigpapituna.sharpears.data.KitchenStore(context, deps.prefs.profileId) }
             Celebration(
-                if (neutral) com.bigpapituna.sharpears.engine.kid.LessonStars.NEUTRAL_TITLE else "Lesson complete!", lesson.summary,
+                if (neutral) com.bigpapituna.sharpears.engine.kid.LessonStars.NEUTRAL_TITLE else dish?.let { com.bigpapituna.sharpears.ui.cooking.dishFinishTitle(it) } ?: "Lesson complete!", lesson.summary,
                 // 2.22.1 (QA K-10): a dish counts its recipe's steps and has no Retries ("2 Steps, 0 Retries" after an 8-step mug cake).
                 (lesson.steps.firstNotNullOfOrNull { it.game as? com.bigpapituna.sharpears.engine.playground.Game.CookSession }
                     ?.let { com.bigpapituna.sharpears.engine.cooking.Recipes.find(it.recipeId)?.steps?.size }).let { cooked ->
@@ -772,6 +777,8 @@ fun LessonScreen(
                 clip = if (neutral) null else com.bigpapituna.sharpears.ui.pup.PupClips.CELEBRATE, calm = calm,
                 pose = if (neutral) Pose.STANDING else Pose.LEVEL_UP,      // 2.14: no trophy for a skip
                 stars = finishStars,
+                short = dish != null,
+                hero = dish?.takeIf { !neutral }?.let { r -> { size -> com.bigpapituna.sharpears.ui.cooking.DishHero(r, kitchen, size) } },
             )
         }
         if (anyKid) com.bigpapituna.sharpears.ui.brief.KidCardStepHost(cardStep, who, say = { voice.speak(it, interrupt = true) })

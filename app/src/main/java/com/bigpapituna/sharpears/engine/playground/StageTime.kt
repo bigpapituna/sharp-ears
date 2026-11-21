@@ -24,6 +24,9 @@ object StageTime {
 object SettleTaps {
     const val MS = 900L
 
-    /** True once a button shown at [shownAtMs] may take a tap at [nowMs] (a monotonic clock). */
-    fun settled(shownAtMs: Long, nowMs: Long): Boolean = nowMs - shownAtMs >= MS
+    /** cook-motion: after a cook (no keys under the finish, its share card's Done just tapped): a shorter settle. */
+    const val SHORT_MS = 450L
+
+    /** True once a button shown at [shownAtMs] may take a tap at [nowMs] (a monotonic clock), [ms] after it showed. */
+    fun settled(shownAtMs: Long, nowMs: Long, ms: Long = MS): Boolean = nowMs - shownAtMs >= ms
 }

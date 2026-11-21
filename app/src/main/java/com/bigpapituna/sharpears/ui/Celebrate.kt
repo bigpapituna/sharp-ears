@@ -145,6 +145,13 @@ fun Celebration(
     picture: Boolean = false,
     /** 2.14 levels-ages: the stars' part of a lesson's finish (see [FinishStars]); null: as before. */
     stars: FinishStars? = null,
+    /**
+     * cook-motion: a finish that follows one of its own (a dish's, after its plate and share card): the same moves, quicker (about
+     * half the time to the buttons), and its buttons take a tap sooner (SettleTaps.SHORT_MS: no keys were being tapped).
+     */
+    short: Boolean = false,
+    /** cook-motion: in the pup's place (a dish's plate photo), drawn at the size given; null: the pup. */
+    hero: (@Composable (androidx.compose.ui.unit.Dp) -> Unit)? = null,
 ) {
     BackHandler { (onSecondary ?: onPrimary)() }
     // 2.15, the Plain look: no pup (the app's mark in his place), no confetti, sunburst or fanfare, plain words, no XP line.
@@ -154,8 +161,9 @@ fun Celebration(
     @Suppress("NAME_SHADOWING") val newBest = newBest && !plain
     @Suppress("NAME_SHADOWING") val xpGained = xpGained.takeIf { !plain }       // XP and level on You only
     // The buttons fade in where the keys were: a tap meant for the keys does nothing (SettleTaps).
-    val primaryTap = settledTap(action = onPrimary)
-    val secondaryTap = settledTap { onSecondary?.invoke() }
+    val settle = if (short) com.bigpapituna.sharpears.engine.playground.SettleTaps.SHORT_MS else com.bigpapituna.sharpears.engine.playground.SettleTaps.MS
+    val primaryTap = settledTap(ms = settle, action = onPrimary)
+    val secondaryTap = settledTap(ms = settle) { onSecondary?.invoke() }
     val compact = reward != null || oneMore != null
     val pupSize = if (compact) 120.dp else 200.dp
     val calmNow = androidx.compose.runtime.rememberUpdatedState(calm)
@@ -190,22 +198,32 @@ fun Celebration(
             pup.mood = PupMood.CHEER
         }
     }
+    // cook-motion: the count-ups run 600 ms (900 and 1200 before; CountUpText eases them out), [short] halves the lead-in, and a
+    // tap anywhere puts everything at its end at once (the pup keeps his own beat).
+    val pace = if (short) 0.5f else 1f
+    fun ms(full: Int) = (full * pace).toLong()
     LaunchedEffect(Unit) {
         if (stars?.neutral != true && !plain) sampler?.let { launch { fanfare(it) } }      // 2.14 levels-ages: no fanfare for a skip; 2.15 none in Plain
         if (still) return@LaunchedEffect
-        launch { rise.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 180f)) }
+        launch { rise.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = if (short) 420f else 180f)) }
         launch { snapshotFlow { rise.value }.first { it >= 0.97f }; puff.animateTo(1f, tween(750, easing = LinearEasing)) }
         if (newBest) launch { delay(260); burst.animateTo(1f, tween(950, easing = FastOutSlowInEasing)) }
-        delay(320); haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        delay(ms(320)); haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         launch { pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 380f)) }
-        delay(180)
-        launch { rest.animateTo(1f, tween(650, easing = FastOutSlowInEasing)) }
-        delay(200)
-        count.animateTo(1f, tween(900, easing = LinearEasing))
+        delay(ms(180))
+        launch { rest.animateTo(1f, tween(ms(650).toInt(), easing = FastOutSlowInEasing)) }
+        delay(ms(200))
+        count.animateTo(1f, tween(COUNT_UP_MS, easing = LinearEasing))
         if (xpGained != null) {
-            xp.animateTo(1f, tween(1200, easing = LinearEasing))
+            xp.animateTo(1f, tween(COUNT_UP_MS, easing = LinearEasing))
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         }
+    }
+    val skipScope = androidx.compose.runtime.rememberCoroutineScope()
+    fun skipToEnd() {
+        if (still) return
+        skipScope.launch { listOf(rise, pop, rest, count, xp, burst, puff).forEach { it.snapTo(1f) } }
+        android.util.Log.d(com.bigpapituna.sharpears.TAG, "celebration: tapped, skipped to its end")
     }
     // The new-best sunburst turns slowly (one turn in 45 s), read only while drawing.
     val spin = if (newBest && !still) rememberInfiniteTransition(label = "spin")
@@ -213,6 +231,11 @@ fun Celebration(
     val px = with(LocalDensity.current) { 320.dp.toPx() }
     val head: @Composable ColumnScope.(pupSize: androidx.compose.ui.unit.Dp) -> Unit = { pupSize ->
         if (plain) PlainMark(minOf(pupSize * 0.45f, 88.dp), Modifier.graphicsLayer { alpha = rise.value.coerceIn(0f, 1f) })
+        // cook-motion: a dish's plate in the pup's place, rising and settling as he would.
+        else if (hero != null) Box(Modifier.size(pupSize).graphicsLayer {
+            val s = 0.85f + 0.15f * rise.value; scaleX = s; scaleY = s; alpha = rise.value.coerceIn(0f, 1f)
+            translationY = (1 - rise.value) * px * 0.25f
+        }, contentAlignment = Alignment.Center) { hero(pupSize) }
         else Box(Modifier.size(pupSize).landing(newBest, spin, rise, burst, puff), contentAlignment = Alignment.Center) {
             com.bigpapituna.sharpears.ui.pup.ReplayPup(pose, replay, pup, pupSize, mood = PupMood.IDLE, clips = clip != null, modifier = Modifier.graphicsLayer {
                 translationY = (1 - rise.value) * px
@@ -284,7 +307,7 @@ fun Celebration(
     val bottomMotion = Modifier.graphicsLayer { val k = ((rest.value - 0.5f) * 2).coerceIn(0f, 1f); alpha = k; translationY = (1 - k) * 60f }
     // A pane of its own: it takes the taps and, as a pane, hides the screen under it from TalkBack (its buttons were
     // still reachable and could be activated through the celebration).
-    Box(Modifier.fillMaxSize().paper().pointerInput(Unit) { detectTapGestures { } }.semantics { paneTitle = title }
+    Box(Modifier.fillMaxSize().paper().pointerInput(Unit) { detectTapGestures { skipToEnd() } }.semantics { paneTitle = title }
         .windowInsetsPadding(WindowInsets.safeDrawing)) {
         if (stars?.neutral != true) Confetti(title, Modifier.fillMaxSize())      // 2.14 levels-ages: none for a skip
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -320,6 +343,9 @@ fun Celebration(
         }
     }
 }
+
+/** cook-motion: how long a finish's numbers take to count up (eased out by CountUpText). */
+internal const val COUNT_UP_MS = 600
 
 /** While more of a scrolling middle waits below, its last line fades out instead of being cut off flat. */
 private fun Modifier.fadeBottom(scroll: androidx.compose.foundation.ScrollState) =
@@ -443,11 +469,11 @@ private suspend fun fanfare(sampler: Sampler) {
  * changed): a tap meant for the keys under it, as a stage or a check ends, does nothing.
  */
 @Composable
-internal fun settledTap(vararg keys: Any?, action: () -> Unit): () -> Unit {
+internal fun settledTap(vararg keys: Any?, ms: Long = com.bigpapituna.sharpears.engine.playground.SettleTaps.MS, action: () -> Unit): () -> Unit {
     val shownAt = remember(*keys) { android.os.SystemClock.uptimeMillis() }
     val latest = androidx.compose.runtime.rememberUpdatedState(action)
     return {
-        if (com.bigpapituna.sharpears.engine.playground.SettleTaps.settled(shownAt, android.os.SystemClock.uptimeMillis())) latest.value()
+        if (com.bigpapituna.sharpears.engine.playground.SettleTaps.settled(shownAt, android.os.SystemClock.uptimeMillis(), ms)) latest.value()
         else android.util.Log.d(com.bigpapituna.sharpears.TAG, "tap: ignored, the button had just appeared")
     }
 }

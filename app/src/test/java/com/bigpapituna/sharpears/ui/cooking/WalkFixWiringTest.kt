@@ -27,7 +27,9 @@ class WalkFixWiringTest {
         assertTrue("if (!onScreen && voice.silent(line)) {" in s)
         assertTrue("shownLines += line to SystemClock.elapsedRealtime() + CookPlay.readMs(line)" in s)
         assertTrue("shownLines.removeAll { it.second <= now }" in s)
-        assertTrue("ShownCard(shownLines.map { it.first }, Modifier.weight(1f, fill = false))" in s)
+        // cook-motion: it comes and goes (AnimatedVisibility), still weighted so it gives way to the card below.
+        assertTrue("AnimatedVisibility(lines.isNotEmpty(), Modifier.weight(1f, fill = false), enter = EXTRA_IN, exit = EXTRA_OUT) {" in s)
+        assertTrue("val lines = shownLines.map { it.first }" in s)
         assertTrue("checklist and finish too", "if (phase != Phase.COOK && shownLines.isNotEmpty()) ShownCard(" in s)
         // What is on screen already is not shown twice: the step, its card's question and reply, the taste ask, a fix, the peek.
         for (onScreen in listOf("say(step.text, onScreen = true)", "say(m.say, onScreen = true)", "say(CookPlay.TASTE_ASK, onScreen = true)",
@@ -47,7 +49,7 @@ class WalkFixWiringTest {
 
     @Test fun theTimerBarWrapsAndHelpIsAButton() {
         assertTrue("FlowRow(Modifier.fillMaxWidth()" in s && "LazyRow(" !in s)
-        assertTrue("OutlinedButton(onClick = { command(CookCommand.HELP, \"button\") }, contentPadding = SMALL_BUTTON) { Text(\"Help\") }" in s)
+        assertTrue("OutlinedButton(onClick = { command(CookCommand.HELP, \"button\") }, m.then(side), contentPadding = SMALL_BUTTON) { Text(\"Help\") }" in s)
         assertTrue("every taste answer is one short word", Taste.entries.all { ' ' !in it.label && it.label.length <= 7 })
     }
 

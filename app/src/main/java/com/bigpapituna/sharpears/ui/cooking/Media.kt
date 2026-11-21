@@ -137,6 +137,32 @@ fun rememberMedia(path: String?, maxPx: Int = 1280): ImageBitmap? {
     return img
 }
 
+/**
+ * cook-motion: a bundled drawable ([res], the dishes' and skills' art) decoded off the main thread at about [maxPx] on its long
+ * side, into the same cache as the host's pictures (keyed by resource and size); null while it decodes. painterResource decoded
+ * the full-size art on the frame each time a card came into view.
+ */
+@Composable
+fun rememberArt(res: Int, maxPx: Int = 480): ImageBitmap? {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val key = "res:$res@$maxPx"
+    val img by produceState(decoded.get(key), key) {
+        value = decoded.get(key)
+        if (value != null) return@produceState
+        value = withContext(Dispatchers.IO) { decodeRes(context.resources, res, maxPx) }?.also { decoded.put(key, it) }
+    }
+    return img
+}
+
+/** [res] decoded at most about [maxPx] on its long side (a power-of-two sample, as [decodeFile]). */
+internal fun decodeRes(resources: android.content.res.Resources, res: Int, maxPx: Int): ImageBitmap? = runCatching {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true; inScaled = false }
+    BitmapFactory.decodeResource(resources, res, bounds)
+    var sample = 1
+    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxPx) sample *= 2
+    BitmapFactory.decodeResource(resources, res, BitmapFactory.Options().apply { inSampleSize = sample; inScaled = false })?.asImageBitmap()
+}.getOrNull()
+
 /** A local photo (a plate in filesDir/cookbook): null while it decodes and when it is gone. */
 @Composable
 fun rememberPhoto(file: File?, maxPx: Int = 1280): ImageBitmap? {

@@ -23,11 +23,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -86,9 +88,12 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     val coach = remember(r.id) { if (r.category != "dinner") null else Heated.next(PaceBag.DINNER_START) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp,
         containerColor = c.surfaceContainerLow) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
+        // cook-motion: the page scrolls above a bar that stays (Start cooking was under the coach dial, the talk chips and the
+        // together switch, off screen as the page opened).
+        Column(Modifier.fillMaxWidth()) {
+        Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(MaterialTheme.shapes.large))
+            RecipeImage(r.id, Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(MaterialTheme.shapes.large), maxPx = 1280)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (r.category != "dinner") Text(Kitchen.categoryLabel(r.category), style = MaterialTheme.typography.labelLarge, color = c.primary)
                 Text(r.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
@@ -166,13 +171,16 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
             com.bigpapituna.sharpears.extras.Extras.HeatPart()
             // 2.33.0: this recipe's recorded lines come from the media host as the page opens (audio/Narration.kt), a quiet line meanwhile.
             com.bigpapituna.sharpears.ui.NarrationLine(remember(r.id) { com.bigpapituna.sharpears.audio.Narration.recipe(r) })
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = {
-                    shareText(context, "Share the shopping list", r.title + (if (r.serves > 0) " for $serves" else "") + "\n\n" + lines.joinToString("\n"))
-                }) { Text("Shopping list") }
-                Spacer(Modifier.weight(1f))
-                ChunkyButton(onClick = { onStart(cookLesson(r)) }) { Text("Start cooking") }
-            }
+        }
+        // The bar: Start cooking across, the shopping list as an outlined icon beside it.
+        HorizontalDivider(color = c.outlineVariant)
+        Row(Modifier.fillMaxWidth().background(c.surfaceContainerLow).padding(horizontal = 20.dp, vertical = 12.dp).navigationBarsPadding(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedIconButton(onClick = {
+                shareText(context, "Share the shopping list", r.title + (if (r.serves > 0) " for $serves" else "") + "\n\n" + lines.joinToString("\n"))
+            }, Modifier.size(52.dp)) { Icon(painterResource(R.drawable.ic_shopping_cart), contentDescription = "Shopping list") }
+            ChunkyButton(onClick = { onStart(cookLesson(r)) }, Modifier.weight(1f)) { Text("Start cooking") }
+        }
         }
     }
 }
