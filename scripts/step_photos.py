@@ -11,11 +11,15 @@ only a rerun), and each lesson in COVERS gets its cover, res/drawable-nodpi/skil
 step photo named there (recipeArt in ui/cooking/PantryPicker.kt points at it).
 2.36.0: the basics3 lessons' own covers, <art>/covers-basics3/skill_<id with underscores>.webp (800x600), are copied to
 res/drawable-nodpi the same way; a cover in res that recipeArt does not name yet is printed (add its line there, then build).
-A redone photo under a name already on the host is not fetched again by a phone that has it (Media.kt keeps a host file by
-its path); see CLAUDE.md 2.36.0.
+2.36.0, a redone photo: a phone keeps a host file by its path and never asks again (Media.kt), so a photo whose bytes are not
+the ones its plain name was first published with goes up as step-<recipe>-<index>.<h>.webp (h = the first 8 hex of its sha1,
+cooking/clips' way). scripts/step_photos_hosted.json keeps, for each plain name, the hash it was first published with (a photo
+new to it is taken as published under its plain name, the upload list has it), so an unchanged photo keeps its name. Upload
+what upload-list.txt names that the host does not have yet.
 
     python scripts/step_photos.py ["C:/Users/roy_y/OneDrive/Desktop/Claude Code/art"]
 """
+import hashlib
 import json
 import shutil
 import sys
@@ -35,6 +39,18 @@ def drawable(path: str) -> str:
     return Path(path).stem.replace("-", "_")
 
 
+# 2.36.0: plain name -> the sha1 (8 hex) of the bytes first published under it.
+HOSTED = Path(__file__).with_name("step_photos_hosted.json")
+published = json.loads(HOSTED.read_text(encoding="utf-8")) if HOSTED.is_file() else {}
+
+
+def host_name(name: str) -> str:
+    """The host's name for art/steps/<name>: its plain name while its bytes are the ones published there, else hashed."""
+    h = hashlib.sha1((ART / "steps" / name).read_bytes()).hexdigest()[:8]
+    first = published.setdefault(name, h)
+    return name if first == h else f"{Path(name).stem}.{h}.webp"
+
+
 steps = json.loads((ART / "steps" / "steps-map.json").read_text(encoding="utf-8"))
 # cook-basics: the basics lessons (8, then 32 with 2.32.0's cook-basics2) borrow existing photos; their map lives here, in the
 # repo (art/ is outside it).
@@ -49,7 +65,7 @@ for recipe, by_index in steps.items():
         if p.startswith("steps/"):
             if not (ART / p).is_file():
                 sys.exit(f"{recipe}: {p} is not in {ART / 'steps'}")
-            name = Path(p).name
+            name = host_name(Path(p).name)
             photos.append(f'host("{name}")')
             if HOST + name not in upload:
                 upload.append(HOST + name)
@@ -80,5 +96,6 @@ for recipe in steps:
     cover = f"skill_{recipe.replace('-', '_')}"
     if (RES / f"{cover}.webp").exists() and f'"{recipe}" -> R.drawable.{cover}' not in art:
         print(f"{recipe}: res/drawable-nodpi/{cover}.webp is not its recipeArt yet (ui/cooking/PantryPicker.kt)")
+HOSTED.write_text(json.dumps(dict(sorted(published.items())), indent=1) + "\n", encoding="utf-8", newline="\n")
 (ART / "steps" / "upload-list.txt").write_text("\n".join(upload) + "\n", encoding="utf-8", newline="\n")
 print(f"{sum(len(v) for v in steps.values())} steps, {len(upload)} photos on the host (upload-list.txt), {OUT.name} written")

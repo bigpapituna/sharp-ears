@@ -25,7 +25,8 @@ class StepMediaTest {
     @Test fun theStepPhotosAreOnTheHost() {
         val hosted = STEP_PHOTOS.values.flatten().mapNotNull { it.path }.toSet()
         assertEquals(609, hosted.size)  // 2.23: 25 more for the four light dinners; 2.35.0: 93 lessons' own; 2.36.0: every own photo in art/steps
-        for (p in hosted) assertTrue(p, Recipes.safePath(p) && Regex("""cooking/steps/step-[a-z0-9-]+\.webp""").matches(p))
+        // 2.36.0: a photo redone after its name went up is hosted under a hashed name (scripts/step_photos.py), so phones fetch it.
+        for (p in hosted) assertTrue(p, Recipes.safePath(p) && Regex("""cooking/steps/step-[a-z0-9-]+(\.[0-9a-f]{8})?\.webp""").matches(p))
         assertTrue("every step is a drawable or a hosted file", STEP_PHOTOS.values.flatten().all { (it.res != 0) != (it.path != null) })
         assertEquals("no step photo left in the APK", 0, File("src/main/res/drawable-nodpi").list()!!.count { it.startsWith("step_") })
     }
