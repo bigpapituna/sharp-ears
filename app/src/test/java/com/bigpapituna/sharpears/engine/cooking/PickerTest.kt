@@ -160,6 +160,9 @@ class PickerTest {
     @Test fun sameAsLastTimeReplaysWhatStillLeadsSomewhere() {
         val last = listOf(Ask.KIND to "dinner", Ask.TIME to "30", Ask.PROTEIN to "chicken")
         assertEquals(last, Picker.decode(Picker.encode(last)))
+        assertEquals(listOf("Dinner", "Up to 30 minutes", "Any main thing", "Any mood", "No rush"),
+            listOf(Picker.trailLabel(Ask.KIND, "dinner"), Picker.trailLabel(Ask.TIME, "30"), Picker.trailLabel(Ask.PROTEIN, Picker.ANY),
+                Picker.trailLabel(Ask.MOOD, Picker.ANY), Picker.trailLabel(Ask.TIME, Picker.ANY)))
         assertEquals(emptyList<Pair<Ask, String>>(), Picker.decode(null))
         assertEquals(listOf(Ask.KIND to "dinner"), Picker.decode("KIND=dinner;NOPE=x;TIME=30"))
         assertEquals(last, Picker.replay(bundled, last))

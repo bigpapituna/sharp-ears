@@ -140,7 +140,7 @@ fun WhatToEat(dishes: List<Recipe>, kitchen: KitchenStore, onOpen: (Recipe) -> U
                 if (answers.isNotEmpty()) LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     itemsIndexed(answers.toList(), key = { _, a -> a.first.name }) { i, (ask, key) ->
                         AssistChip(onClick = { Log.d(TAG, "picker: back to ${ask.name.lowercase()} from the trail"); backTo(i) },
-                            label = { Text(Picker.label(ask, key)) })
+                            label = { Text(Picker.trailLabel(ask, key)) })
                     }
                 }
                 AnimatedContent(answers.toList(), Modifier.fillMaxWidth().weight(1f), label = "picker",

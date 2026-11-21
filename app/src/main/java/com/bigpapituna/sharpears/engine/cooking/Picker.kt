@@ -106,6 +106,14 @@ object Picker {
     /** cook-motion: the button words of [key] for [ask] ("Dinner", "Up to 30 minutes", "Surprise me"), for the answers' trail. */
     fun label(ask: Ask, key: String): String = choices(ask).firstOrNull { it.key == key }?.label ?: key
 
+    /** [label], with the main thing's and the mood's "Anything" told apart ("Any main thing", "Any mood") on the trail. */
+    fun trailLabel(ask: Ask, key: String): String = when {
+        key != ANY -> label(ask, key)
+        ask == Ask.PROTEIN -> "Any main thing"
+        ask == Ask.MOOD -> "Any mood"
+        else -> label(ask, key)
+    }
+
     /** The kind the time of day suggests: breakfast before 11:00, dinner from 16:00, none in between. */
     fun suggestedKind(hour: Int): String? = when { hour < 11 -> "breakfast"; hour >= 16 -> "dinner"; else -> null }
 

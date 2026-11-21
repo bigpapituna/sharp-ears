@@ -222,10 +222,13 @@ private fun LearnTabRow(tabs: List<LearnTabs.Tab>, selected: LearnTabs.Tab, onSe
     Box(modifier.widthIn(max = 720.dp).fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).clip(RoundedCornerShape(24.dp))
         .background(c.surfaceContainerHigh).padding(gap)) {
     Box(Modifier.matchParentSize().layout { m, k ->
+        // Asked for its intrinsic size (the row's IntrinsicSize.Min), the box is unbounded: it takes no room then.
+        val w = if (k.hasBoundedWidth) k.maxWidth else 0
+        val h = if (k.hasBoundedHeight) k.maxHeight else 0
         val gapPx = gap.roundToPx()
-        val seg = ((k.maxWidth - gapPx * (tabs.size - 1)) / tabs.size.coerceAtLeast(1)).coerceAtLeast(0)
-        val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(seg, k.maxHeight))
-        layout(k.maxWidth, k.maxHeight) { p.place((at * (seg + gapPx)).toInt(), 0) }
+        val seg = ((w - gapPx * (tabs.size - 1)) / tabs.size.coerceAtLeast(1)).coerceAtLeast(0)
+        val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(seg, h))
+        layout(w, h) { p.place((at * (seg + gapPx)).toInt(), 0) }
     }.clip(RoundedCornerShape(21.dp)).background(c.primary))
     Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(gap)) {
         tabs.forEach { t ->
