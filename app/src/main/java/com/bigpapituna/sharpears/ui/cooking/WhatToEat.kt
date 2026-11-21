@@ -103,17 +103,24 @@ fun WhatToEat(dishes: List<Recipe>, onOpen: (Recipe) -> Unit, onClose: () -> Uni
                     val cardWidth = min((maxWidth - 32.dp) / COLUMNS, 320.dp)
                     LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = 32.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (wide) 16.dp else 12.dp)) {
-                        // Every live choice of the question, all on the screen (Picker.next leaves out only those that lead nowhere).
+                        // cook-pick: every choice of the question, in order; one that would leave no dish is greyed out, not tappable.
                         if (question != null) item(key = "question-${question.ask}") {
                             Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Text("What should I eat?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                                 Text(question.title, style = MaterialTheme.typography.headlineMedium,
                                     modifier = Modifier.padding(bottom = 12.dp).semantics { heading() })
-                                for (c in question.choices) OutlinedButton(onClick = {
-                                    answers += question.ask to c.key
-                                    Log.d(TAG, "picker: ${question.ask} = ${c.key} -> ${Picker.matches(dishes, answers.toMap()).size} dishes")
-                                }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
-                                    Text(c.label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                                for (c in question.choices) {
+                                    val open = question.open(c)
+                                    val ink = MaterialTheme.colorScheme.onSurface.let { if (open) it else it.copy(alpha = 0.38f) }
+                                    OutlinedButton(onClick = {
+                                        answers += question.ask to c.key
+                                        Log.d(TAG, "picker: ${question.ask} = ${c.key} -> ${Picker.matches(dishes, answers.toMap()).size} dishes")
+                                    }, Modifier.fillMaxWidth().heightIn(min = 60.dp), enabled = open) {
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(c.label, style = MaterialTheme.typography.titleMedium, color = ink)
+                                            if (!open) Text(NO_DISHES, style = MaterialTheme.typography.labelMedium, color = ink)
+                                        }
+                                    }
                                 }
                             }
                         } else results(Picker.picks(Picker.matches(dishes, given), seed), Picker.summary(given), wide, cardWidth,
@@ -127,6 +134,9 @@ fun WhatToEat(dishes: List<Recipe>, onOpen: (Recipe) -> Unit, onClose: () -> Uni
 
 /** Cards to a row on a wide window. */
 private const val COLUMNS = 3
+
+/** Under a choice that would leave no dish (greyed out, not tappable). */
+private const val NO_DISHES = "No dishes yet"
 
 /**
  * The picks, every one ([picks], already in order): a heading, what they matched with "Start over" beside it (at the top, so a

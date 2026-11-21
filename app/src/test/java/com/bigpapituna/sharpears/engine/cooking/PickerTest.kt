@@ -24,21 +24,52 @@ class PickerTest {
         assertEquals("every bundled dish for all Anything", bundled.size, Picker.matches(Recipes.all, mapOf(Ask.TIME to Picker.ANY)).size)
     }
 
-    @Test fun aChoiceThatLeadsNowhereIsHiddenAndAQuestionThatNarrowsNothingIsSkipped() {
-        // The bundled dishes are all dinners: the kind is not asked; nothing takes 15 minutes or less, so that choice is hidden.
+    // cook-pick (Roy, 2026-11-20): every answer listed in order, one that leaves no dish greyed out, no question skipped for
+    // narrowing nothing; skipped only when every answer but Anything leaves no dish.
+    @Test fun everyChoiceIsListedAndOneThatLeadsNowhereIsGreyedOut() {
+        // The bundled dishes are all dinners: the kind is still asked, every kind listed, only Dinner and Surprise me open.
         val first = Picker.next(bundled, emptyMap())!!
-        assertEquals(Ask.TIME, first.ask)
-        assertEquals(listOf("30", "60", Picker.ANY), first.choices.map { it.key })
-        // Up to 30 leaves two poultry dishes: only Chicken would not narrow, so the main thing is skipped too.
-        val q = Picker.next(bundled, mapOf(Ask.TIME to "30"))!!
-        assertEquals(Ask.MOOD, q.ask)
-        for (c in q.choices) assertTrue(c.key, Picker.matches(bundled, mapOf(Ask.TIME to "30", q.ask to c.key)).isNotEmpty())
-        assertNull("one dish left: the picks", Picker.next(bundled, mapOf(Ask.TIME to "30", Ask.MOOD to "impress")))
-        // A dessert is never asked for its main thing.
-        val sweet = bundled[0].copy(id = "a", category = "dessert", minutes = 10)
+        assertEquals(Ask.KIND, first.ask)
+        assertEquals(Recipes.CATEGORIES + Picker.ANY, first.choices.map { it.key })
+        assertEquals(Recipes.CATEGORIES.toSet() - "dinner", first.empty)
+        assertTrue("Dinner gives what Surprise me gives and still shows, open", first.open(first.choices[0]))
+        assertTrue(first.open(first.choices.last()))
+        // Nothing takes 20 minutes or less: About 15 minutes shows, greyed out.
+        val time = Picker.next(bundled, mapOf(Ask.KIND to "dinner"))!!
+        assertEquals(Ask.TIME, time.ask)
+        assertEquals(listOf("15", "30", "60", Picker.ANY), time.choices.map { it.key })
+        assertEquals(setOf("15"), time.empty)
+        // Up to 30 leaves two poultry dishes: the main thing is asked anyway, all five answers listed, open only where a dish is.
+        val a = mapOf(Ask.KIND to "dinner", Ask.TIME to "30")
+        val main = Picker.next(bundled, a)!!
+        assertEquals(Ask.PROTEIN, main.ask)
+        assertEquals(listOf("chicken", "meat", "fish", "veg", Picker.ANY), main.choices.map { it.key })
+        for (c in main.choices) assertEquals(c.key, Picker.matches(bundled, a + (main.ask to c.key)).isNotEmpty(), main.open(c))
+        // Down to one dish, the mood is still asked; after it there is nothing left: the picks.
+        val one = a + (Ask.PROTEIN to "chicken") + (Ask.MOOD to "impress")
+        assertEquals(1, Picker.matches(bundled, one).size)
+        assertEquals(Ask.MOOD, Picker.next(bundled, a + (Ask.PROTEIN to "chicken"))!!.ask)
+        assertNull(Picker.next(bundled, one))
+    }
+
+    @Test fun aQuestionIsSkippedOnlyWhenNothingButAnythingLeadsAnywhere() {
+        // Two desserts of 10 and 50 minutes, no calories, no shelves: the time is asked; the main thing never is for a dessert;
+        // the mood is skipped (every mood but Anything leaves none).
+        val sweet = bundled[0].copy(id = "a", category = "dessert", minutes = 10, calories = 0, shelves = emptyList(), ingredients = listOf("200 g flour"))
         val sweet2 = sweet.copy(id = "b", minutes = 50, ingredients = listOf("200 g salmon"))
-        assertEquals(Ask.TIME, Picker.next(listOf(sweet, sweet2), mapOf(Ask.KIND to "dessert"))!!.ask)
-        assertNull(Picker.next(listOf(sweet, sweet2), mapOf(Ask.KIND to "dessert", Ask.TIME to Picker.ANY)))
+        val two = listOf(sweet, sweet2)
+        assertEquals(Ask.TIME, Picker.next(two, mapOf(Ask.KIND to "dessert"))!!.ask)
+        assertNull(Picker.next(two, mapOf(Ask.KIND to "dessert", Ask.TIME to Picker.ANY)))
+        // The same two dinners: the main thing is asked (vegetarian and fish open, chicken and meat greyed out).
+        val dinners = two.map { it.copy(category = "dinner") }
+        val main = Picker.next(dinners, mapOf(Ask.KIND to "dinner", Ask.TIME to Picker.ANY))!!
+        assertEquals(Ask.PROTEIN, main.ask)
+        assertEquals(setOf("chicken", "meat"), main.empty)
+        // A question where only one answer leads anywhere, and it gives what Anything gives, is still asked.
+        val both = dinners.map { it.copy(minutes = 50) }
+        val t = Picker.next(both, mapOf(Ask.KIND to "dinner"))!!
+        assertEquals(Ask.TIME, t.ask)
+        assertEquals(setOf("15", "30"), t.empty)
     }
 
     @Test fun theMainThingComesFromTheIngredientLines() {
@@ -74,17 +105,26 @@ class PickerTest {
         val first = Picker.next(kinds, emptyMap())!!
         assertEquals(Ask.KIND, first.ask)
         assertEquals(Recipes.CATEGORIES + Picker.ANY, first.choices.map { it.key })
+        assertTrue("every kind open", first.empty.isEmpty())
     }
 
-    /** Every path through the questions ends on at least one dish, all of them picked (and every choice shown leads to one). */
+    /**
+     * Every path through the questions ends on at least one dish, all of them picked: each question lists every answer, at
+     * least one besides Anything is open, an open one leads to a dish and a greyed-out one to none (and cannot be taken).
+     */
     private fun walk(dishes: List<Recipe>, answers: Map<Ask, String> = emptyMap()): Int {
         val q = Picker.next(dishes, answers) ?: return 1.also {
             val m = Picker.matches(dishes, answers)
             assertTrue("$answers: no dish", m.isNotEmpty())
             assertEquals("$answers: every match is shown", m.size, Picker.picks(m, 7).size)
         }
-        assertTrue("${q.ask}: a choice besides Anything", q.choices.size >= 2)
-        return q.choices.sumOf { walk(dishes, answers + (q.ask to it.key)) }
+        val every = mapOf(Ask.KIND to Recipes.CATEGORIES.size + 1, Ask.TIME to 4, Ask.PROTEIN to 5, Ask.MOOD to 5)
+        assertEquals("${q.ask}: every answer listed", every.getValue(q.ask), q.choices.size)
+        assertEquals("${q.ask}: Anything last and open", Picker.ANY, q.choices.last().key)
+        assertTrue(q.open(q.choices.last()))
+        assertTrue("${q.ask}: an open choice besides Anything", q.choices.any { it.key != Picker.ANY && q.open(it) })
+        for (c in q.choices) assertEquals("$answers ${q.ask}=${c.key}", q.open(c), Picker.matches(dishes, answers + (q.ask to c.key)).isNotEmpty())
+        return q.choices.filter(q::open).sumOf { walk(dishes, answers + (q.ask to it.key)) }
     }
 
     @Test fun theBundledRecipesNeverDeadEnd() {

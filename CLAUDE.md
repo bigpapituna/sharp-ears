@@ -3102,8 +3102,10 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   answer, the cross closes. Up to four questions (engine/cooking/Picker.kt, Ask): What are you after? (the kinds there are, Surprise
   me), How much time do you have? (About 15 minutes = 20 or less, Up to 30 minutes, Up to an hour, No rush), What sounds good?
   (Chicken incl. turkey, Beef, pork or lamb, Fish or seafood, Vegetarian, Anything; never for dessert or drink), What mood?
-  (Something light = 1..500 cal, Comfort food, Date night, Impress someone, Anything). `Picker.next` shows only choices that leave
-  at least one dish and narrow something; a question with none is skipped (counts as Anything), so the flow cannot dead-end.
+  (Something light = 1..500 cal, Comfort food, Date night, Impress someone, Anything). `Picker.next` lists every choice in order
+  (cook-pick, Roy 2026-11-20; 2.27 hid the ones that led nowhere or gave what Anything gives, and skipped questions that narrowed
+  nothing); one that would leave no dish is in `PickQuestion.empty`, drawn greyed out with "No dishes yet" and not tappable. A
+  question is skipped (counts as Anything) only when every choice but Anything would leave no dish, so the flow cannot dead-end.
 - Result: every match (`Picker.picks`, shuffled by a seed per opening; cook-pick, Roy 2026-11-20 "All available options should
   be shown": 2.27's cap of three and its "Show me others" paging are gone), in a LazyColumn, "Start over" beside the count at the
   top; cards like the shelves, three to a row, when the window is 600 dp or wider, else photo rows; one line of what it matched ("Dinner, up to 30 minutes,

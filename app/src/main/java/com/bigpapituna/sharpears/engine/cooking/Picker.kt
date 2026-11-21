@@ -4,9 +4,9 @@ import kotlin.random.Random
 
 /*
  * 2.27 "What should I eat?" (Roy, 2026-11-12: "very simple questions ... so they're not lost searching through hundreds of
- * recipes"). Up to four questions, one at a time: the kind of dish, the time, the main thing in it, the mood. Each question shows
- * only the choices that still lead to a dish, and a question whose every choice gives the same dishes is not asked, so the flow
- * never dead-ends. Then every dish that fits (cook-pick: no cap of three and no "Show me others"). Android-free (PickerTest);
+ * recipes"). Up to four questions, one at a time: the kind of dish, the time, the main thing in it, the mood. cook-pick (Roy,
+ * 2026-11-20): each question lists every choice in its usual order; one that would leave no dish shows greyed out and cannot be
+ * tapped, and a question is skipped only when every choice but "Anything" would leave none, so the flow never dead-ends. Then every dish that fits (cook-pick: no cap of three and no "Show me others"). Android-free (PickerTest);
  * ui/cooking/WhatToEat.kt draws it.
  */
 
@@ -16,8 +16,14 @@ enum class Ask { KIND, TIME, PROTEIN, MOOD }
 /** One choice: [key] is what is kept in the answers, [label] its button, [phrase] its words in the summary ("up to 30 minutes"). */
 class PickChoice(val key: String, val label: String, val phrase: String, val test: (Recipe) -> Boolean)
 
-/** A question as shown: its words and the choices still alive (the last is always [Picker.ANY]'s). */
-data class PickQuestion(val ask: Ask, val title: String, val choices: List<PickChoice>)
+/**
+ * A question as shown: its words and every choice in order (the last is always [Picker.ANY]'s); [empty] the keys of those that
+ * would leave no dish (shown greyed out, not tappable). "Anything" is never empty.
+ */
+data class PickQuestion(val ask: Ask, val title: String, val choices: List<PickChoice>, val empty: Set<String> = emptySet()) {
+    /** Whether [c] can be tapped: it leads to at least one dish. */
+    fun open(c: PickChoice): Boolean = c.key !in empty
+}
 
 /** What a dish is mostly about, from its ingredient lines ([Picker.protein]). */
 enum class Protein { CHICKEN, MEAT, FISH, VEGETARIAN, OTHER }
@@ -64,18 +70,20 @@ object Picker {
     }
 
     /**
-     * The next question worth asking after [answers], with only its live choices (each leads to at least one dish, and one that
-     * gives exactly what "Anything" gives is left out); null when there is none left: show the picks. A question is not asked
-     * when no choice but "Anything" is left, nor the main thing for a dessert or a drink. A question not asked is "Anything".
+     * The next question after [answers], with every one of its choices; those that would leave no dish are in [PickQuestion.empty].
+     * Null when there is none left: show the picks. cook-pick (Roy, 2026-11-20): every question is asked, even one that would not
+     * narrow anything (2.27 skipped those, stopped at one dish left, and hid choices that gave what "Anything" gives); it is
+     * skipped only when every choice but "Anything" would leave no dish (nothing to choose), and the main thing is never asked
+     * for a dessert or a drink. A question not asked is "Anything".
      */
     fun next(dishes: List<Recipe>, answers: Map<Ask, String>): PickQuestion? {
         val now = matches(dishes, answers)
-        if (now.size <= 1) return null
         for (ask in Ask.entries) {
             if (ask in answers) continue
             if (ask == Ask.PROTEIN && answers[Ask.KIND] in setOf("dessert", "drink")) continue
-            val live = choices(ask).filter { c -> c.key != ANY && now.count(c.test).let { it in 1 until now.size } }
-            if (live.isNotEmpty()) return PickQuestion(ask, TITLES.getValue(ask), live + choices(ask).last())
+            val all = choices(ask)
+            val empty = all.filter { c -> c.key != ANY && now.none(c.test) }.mapTo(mutableSetOf()) { it.key }
+            if (all.any { it.key != ANY && it.key !in empty }) return PickQuestion(ask, TITLES.getValue(ask), all, empty)
         }
         return null
     }
