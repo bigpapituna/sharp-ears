@@ -29,6 +29,12 @@ internal object VoicePacks {
     const val OK = ".ok"
     /** What the picker says for a voice with no pack and no course in the APK (the three packs are 53 to 63 MB). */
     const val SIZE = "60 MB"
+    /** 2.36.0: the hosted pack versions, beside the zips. */
+    const val MANIFEST = "packs.json"
+    /** 2.36.0: the installed pack's version, written after its unzip ([install]). */
+    const val VERSION = ".version"
+    private val NAME = Regex("[a-z_]{1,32}")
+    private val HEX = Regex("[0-9a-f]{8}")
 
     sealed interface State {
         /** Downloading: [fraction] 0..1, or null while the size is not known. */
@@ -60,37 +66,127 @@ internal object VoicePacks {
         narration(root, key, forWho, voice, assets, courses, heat, local)
 
     /**
-     * Downloads [voice]'s pack ([BuildConfig.VOICE_PACK_URL] + "<voice>.zip") into the files dir, then [done] on the main
-     * thread. One at a time per voice; a failure leaves [State.Failed] (the picker's retry) and no marker.
+     * Downloads [voice]'s pack into the files dir, then [done] on the main thread. One at a time per voice; a failure leaves
+     * [State.Failed] (the picker's retry) and the pack there before (if any) as it was.
+     * 2.36.0: the host's [MANIFEST] names each pack's version; the zip of that version is `<voice>.<version>.zip` and the version
+     * is kept beside the pack ([VERSION]), so [checkForUpdates] can tell an older pack. With no manifest (a host from before
+     * 2.36.0) it is `<voice>.zip` as before, with no version kept.
      * `// ponytail: no range requests (a broken download starts again) and no WorkManager (the app's own coroutine): packs are ~60 MB.`
      */
     fun download(voice: String, done: () -> Unit) {
-        val into = root?.let { File(it, "coach/$voice") } ?: return
+        val root = root ?: return
         if (states[voice] is State.Loading) return
         states[voice] = State.Loading(null)
-        val url = BuildConfig.VOICE_PACK_URL.trimEnd('/') + "/$voice.zip"
-        Log.d(TAG, "coach: pack $voice downloading from $url")
         scope.launch {
             val ok = runCatching {
-                val c = URL(url).openConnection() as HttpURLConnection
-                c.connectTimeout = 15_000
-                c.readTimeout = 30_000
-                try {
-                    if (c.responseCode != HttpURLConnection.HTTP_OK) error("HTTP ${c.responseCode}")
-                    val total = c.contentLengthLong
-                    var last = -1
-                    val files = extract(c.inputStream, into) { read ->
-                        val pct = if (total > 0) (read * 100 / total).toInt() else -1
-                        if (pct != last) { last = pct; states[voice] = State.Loading(if (pct >= 0) pct / 100f else null) }
-                    }
-                    Log.d(TAG, "coach: pack $voice in, $files files, ${into.walkTopDown().sumOf { it.length() } / 1_000_000} MB")
-                } finally { c.disconnect() }
+                fetch(root, voice, manifest()?.get(voice)) { states[voice] = State.Loading(it) }
             }.onFailure { Log.w(TAG, "coach: pack $voice did not download: $it") }.isSuccess
             courses.remove(voice)
             main.post {
                 if (ok) { states.remove(voice); done() } else states[voice] = State.Failed
             }
         }
+    }
+
+    /** One pack's download and install ([install]); [progress] gets 0..1, or null while the size is not known. */
+    private fun fetch(root: File, voice: String, version: String?, progress: (Float?) -> Unit) {
+        val url = BuildConfig.VOICE_PACK_URL.trimEnd('/') + "/" + zipName(voice, version)
+        Log.d(TAG, "coach: pack $voice downloading from $url")
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.connectTimeout = 15_000
+        c.readTimeout = 30_000
+        try {
+            if (c.responseCode != HttpURLConnection.HTTP_OK) error("HTTP ${c.responseCode}")
+            val total = c.contentLengthLong
+            var last = -1
+            val files = install(c.inputStream, root, voice, version) { read ->
+                val pct = if (total > 0) (read * 100 / total).toInt() else -1
+                if (pct != last) { last = pct; progress(if (pct >= 0) pct / 100f else null) }
+            }
+            Log.d(TAG, "coach: pack $voice${version?.let { " $it" } ?: ""} in, $files files")
+        } finally { c.disconnect() }
+    }
+
+    /** 2.36.0: the host's pack versions ([parseManifest] of `<VOICE_PACK_URL>packs.json`), or null when it has none or is not reached. */
+    private fun manifest(): Map<String, String>? = runCatching {
+        val c = URL(BuildConfig.VOICE_PACK_URL.trimEnd('/') + "/" + MANIFEST).openConnection() as HttpURLConnection
+        c.connectTimeout = 15_000
+        c.readTimeout = 30_000
+        try {
+            if (c.responseCode != HttpURLConnection.HTTP_OK) null
+            else parseManifest(c.inputStream.use { it.readBytes().decodeToString() })
+        } finally { c.disconnect() }
+    }.getOrNull()
+
+    @Volatile private var checked = false
+    private val updating = java.util.Collections.synchronizedSet(HashSet<String>())
+
+    /**
+     * 2.36.0: once a start (CoachHost.open), on an unmetered network only: every complete pack on the phone whose version is not
+     * the host's ([stale]: a pack from before 2.36.0 has none) is downloaded again, quietly, into a folder beside it and swapped
+     * in whole ([install]), so the old pack keeps talking until the new one is in. A host with no manifest updates nothing.
+     */
+    fun checkForUpdates(unmetered: () -> Boolean) {
+        val root = root ?: return
+        if (checked) return
+        checked = true
+        scope.launch {
+            val have = File(root, "coach").listFiles().orEmpty().filter { it.isDirectory }.map { it.name.removeSuffix(".old") }
+                .filter { !it.contains('.') }.distinct().onEach { recover(root, it) }.filter { ready(root, it) }
+            if (have.isEmpty() || !unmetered()) return@launch
+            val hosted = manifest() ?: return@launch
+            for (voice in have) {
+                if (!stale(root, voice, hosted) || states[voice] is State.Loading || !updating.add(voice)) continue
+                runCatching { fetch(root, voice, hosted[voice]) {} }
+                    .onSuccess { courses.remove(voice); main.post { CoachHost.packIn(voice) } }
+                    .onFailure { Log.w(TAG, "coach: pack $voice did not update: $it") }
+                updating.remove(voice)
+            }
+        }
+    }
+
+    /** 2.36.0: the hosted pack versions, `{"packs": {"<voice>": "<8 hex>"}}` (scripts/voice_packs.py); null when unreadable. */
+    fun parseManifest(json: String): Map<String, String>? = runCatching {
+        val packs = (com.bigpapituna.sharpears.engine.MiniJson.read(json) as Map<*, *>)["packs"] as Map<*, *>
+        packs.entries.mapNotNull { (k, v) ->
+            val voice = (k as? String)?.takeIf { NAME.matches(it) } ?: return@mapNotNull null
+            val version = (v as? String)?.takeIf { HEX.matches(it) } ?: return@mapNotNull null
+            voice to version
+        }.toMap()
+    }.getOrNull()
+
+    /** The zip to fetch: the version's own name when the host names one, else the name every app version knows. */
+    fun zipName(voice: String, version: String?): String = if (version == null) "$voice.zip" else "$voice.$version.zip"
+
+    /** The version of [voice]'s pack on the phone, or null (none, or one from before 2.36.0). */
+    fun installed(root: File, voice: String): String? = File(root, "coach/$voice/$VERSION").takeIf { it.isFile }?.readText()?.trim()?.ifEmpty { null }
+
+    /** A complete pack the host has another version of. */
+    fun stale(root: File, voice: String, hosted: Map<String, String>): Boolean =
+        ready(root, voice) && hosted[voice]?.let { it != installed(root, voice) } == true
+
+    /**
+     * Unzips [zip] beside [voice]'s pack (`coach/<voice>.part`, [extract]'s checks), keeps [version], then swaps it in: the old
+     * pack to `coach/<voice>.old`, the new one into place, the old one deleted. A bad zip leaves the old pack as it was.
+     */
+    fun install(zip: InputStream, root: File, voice: String, version: String?, progress: (Long) -> Unit = {}): Int {
+        val dest = File(root, "coach/$voice")
+        val part = File(root, "coach/$voice.part")
+        val old = File(root, "coach/$voice.old")
+        val count = try { extract(zip, part, progress) } catch (e: Exception) { part.deleteRecursively(); throw e }
+        if (version != null) File(part, VERSION).writeText(version)
+        old.deleteRecursively()
+        if (dest.exists()) check(dest.renameTo(old)) { "could not move the old pack aside" }
+        check(part.renameTo(dest)) { "could not move the new pack in" }
+        old.deleteRecursively()
+        return count
+    }
+
+    /** A swap cut short between its two renames: the old pack is put back. */
+    fun recover(root: File, voice: String) {
+        val dest = File(root, "coach/$voice")
+        val old = File(root, "coach/$voice.old")
+        if (!ready(root, voice) && File(old, OK).isFile) { dest.deleteRecursively(); old.renameTo(dest) }
     }
 
     /** A complete pack of [voice] under [root] (the files dir). */

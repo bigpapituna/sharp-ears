@@ -79,6 +79,9 @@ internal object CoachHost {
         hush()
         this.context = context.applicationContext
         VoicePacks.root = context.filesDir
+        // 2.36.0: a pack the host has a newer version of comes down again on Wi-Fi (the breath-fixed voices), once a start.
+        val app = context.applicationContext
+        VoicePacks.checkForUpdates { com.bigpapituna.sharpears.data.Network.unmetered(app) }
         com.bigpapituna.sharpears.audio.Narration.register(CoachAudio)
         this.who = who
         this.prefs = prefs

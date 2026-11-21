@@ -9,8 +9,17 @@ that folder, stored (Opus is compressed already). Upload the zips to the release
 
     python scripts/voice_packs.py            # every voice in PACKS
     python scripts/voice_packs.py female_us  # one
+
+2.36.0, pack versions: each pack is also written as <voice>.<h>.zip (h = the first 8 hex of the zip's sha1) and listed in
+app/build/voicepacks/packs.json, {"packs": {"<voice>": "<h>"}} (the voices already there kept). The app from 2.36.0 reads
+packs.json, downloads <voice>.<h>.zip and keeps h beside the pack, and on Wi-Fi fetches a pack again when the host's h is not
+the phone's (VoicePacks.checkForUpdates). Older apps know only <voice>.zip, which stays the newest pack. Upload every file
+here, the zips first and packs.json last.
 """
+import hashlib
+import json
 import os
+import shutil
 import sys
 import zipfile
 
@@ -41,7 +50,16 @@ def pack(voice: str) -> str:
                 z.write(full, os.path.relpath(full, src).replace(os.sep, "/"))
                 n += 1
     os.replace(tmp, dest)
-    print(f"{voice}: {n} files ({len(oggs)} course lines), {os.path.getsize(dest) / 1e6:.1f} MB -> {dest}")
+    with open(dest, "rb") as fh:
+        h = hashlib.sha1(fh.read()).hexdigest()[:8]
+    shutil.copyfile(dest, os.path.join(OUT, f"{voice}.{h}.zip"))
+    manifest = os.path.join(OUT, "packs.json")
+    packs = json.load(open(manifest, encoding="utf-8"))["packs"] if os.path.isfile(manifest) else {}
+    packs[voice] = h
+    with open(manifest, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"packs": dict(sorted(packs.items()))}, fh, indent=1)
+        fh.write("\n")
+    print(f"{voice}: {n} files ({len(oggs)} course lines), {os.path.getsize(dest) / 1e6:.1f} MB -> {dest} (version {h})")
     return dest
 
 
