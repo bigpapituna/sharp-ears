@@ -112,7 +112,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     var planning by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }          // 2.27: "What should I eat?"
-    var have by remember { mutableStateOf(emptySet<String>()) }
+    var have by remember { mutableStateOf(kitchen.pantry) }     // cook-motion: kept, so the pantry shelf opens as it was left
     var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
     val week = Cookbook.week(AppClock.today())
     val planned = remember(kitchen.version.intValue, week) { kitchen.book.plan(week) }
@@ -165,10 +165,10 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null },
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
-    if (choosing) WhatToEat(dinners, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
+    if (choosing) WhatToEat(dinners, kitchen, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
     if (planning) PlanSheet(Kitchen.dinners(dinners), kitchen, week, onDismiss = { planning = false })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        PantryChips(have, { have = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
+        PantryChips(have, { have = it; kitchen.pantry = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
             Modifier.padding(horizontal = 20.dp))
         ChunkyButton(onClick = { picking = false }, Modifier.fillMaxWidth().padding(20.dp).navigationBarsPadding()) {
             Text(Pantry.filter(dinners, have).size.let { if (have.isEmpty()) "Show every dinner" else "Show ${plural(it, "dish", "dishes")}" })

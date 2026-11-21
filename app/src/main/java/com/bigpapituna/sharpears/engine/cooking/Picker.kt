@@ -101,6 +101,75 @@ object Picker {
      */
     fun picks(matches: List<Recipe>, seed: Long): List<Recipe> = matches.shuffled(Random(seed))
 
+    // ---- cook-motion: the flow's prefill and the results' shape ----------------------------------------------------------------
+
+    /** cook-motion: the button words of [key] for [ask] ("Dinner", "Up to 30 minutes", "Surprise me"), for the answers' trail. */
+    fun label(ask: Ask, key: String): String = choices(ask).firstOrNull { it.key == key }?.label ?: key
+
+    /** The kind the time of day suggests: breakfast before 11:00, dinner from 16:00, none in between. */
+    fun suggestedKind(hour: Int): String? = when { hour < 11 -> "breakfast"; hour >= 16 -> "dinner"; else -> null }
+
+    /**
+     * [q]'s choices in the order shown at [hour]: for the kind, the suggested one (when it leads to a dish) first, the rest in
+     * their usual order, "Surprise me" last; any other question as it is. The suggested key, when it moved, is the second value.
+     */
+    fun ordered(q: PickQuestion, hour: Int): Pair<List<PickChoice>, String?> {
+        val k = suggestedKind(hour)?.takeIf { q.ask == Ask.KIND && q.choices.any { c -> c.key == it && q.open(c) } } ?: return q.choices to null
+        return (q.choices.filter { it.key == k } + q.choices.filter { it.key != k }) to k
+    }
+
+    /** [answers] kept as one string ("KIND=dinner;TIME=30"), for "Same as last time". */
+    fun encode(answers: List<Pair<Ask, String>>): String = answers.joinToString(";") { (a, k) -> "${a.name}=$k" }
+
+    /** [s] read back; an unknown question or a broken pair is left out, and so is everything after it (the order matters). */
+    fun decode(s: String?): List<Pair<Ask, String>> {
+        val out = mutableListOf<Pair<Ask, String>>()
+        for (part in s.orEmpty().split(';').filter { it.isNotBlank() }) {
+            val (a, k) = part.split('=', limit = 2).takeIf { it.size == 2 && it[1].isNotBlank() } ?: break
+            out += (Ask.entries.firstOrNull { it.name == a } ?: break) to k
+        }
+        return out
+    }
+
+    /**
+     * The longest start of [last] that still leads somewhere in [dishes] (each answer a question would ask now, in turn, and
+     * leaving a dish), for "Same as last time": a dish gone from the shelves, or a choice greyed out now, stops the replay there.
+     */
+    fun replay(dishes: List<Recipe>, last: List<Pair<Ask, String>>): List<Pair<Ask, String>> {
+        val out = mutableListOf<Pair<Ask, String>>()
+        for ((ask, key) in last) {
+            val q = next(dishes, out.toMap()) ?: break
+            if (q.ask != ask || q.choices.none { it.key == key && q.open(it) }) break
+            out += ask to key
+        }
+        return out
+    }
+
+    /** The results' time bands, quickest first. */
+    enum class Band(val title: String, val upTo: Int) { QUICK("Ready in 20 min", QUICK_MINUTES), MID("Up to 40 min", 40), LONG("Longer", Int.MAX_VALUE) }
+
+    fun band(r: Recipe): Band = Band.entries.first { r.minutes <= it.upTo }
+
+    /** How the results are ordered: as picked (the seed's), quickest first, lightest first (dishes with no calories last). */
+    enum class Sort(val label: String) { PICKS("Our picks"), QUICKEST("Quickest"), LIGHTEST("Lightest") }
+
+    /** Lightest is offered only when at least half of [picks] say their calories. */
+    fun sorts(picks: List<Recipe>): List<Sort> =
+        if (picks.count { it.calories > 0 } * 2 >= picks.size && picks.any { it.calories > 0 }) Sort.entries else listOf(Sort.PICKS, Sort.QUICKEST)
+
+    fun sorted(picks: List<Recipe>, by: Sort): List<Recipe> = when (by) {
+        Sort.PICKS -> picks
+        Sort.QUICKEST -> picks.sortedBy { it.minutes }
+        Sort.LIGHTEST -> picks.sortedBy { if (it.calories > 0) it.calories else Int.MAX_VALUE }
+    }
+
+    /**
+     * The one to lead with ("Best match"): a dish this profile rated 4 or 5 ([ratings], by recipe id) and has not cooked in the
+     * last week ([recent]); else one it has not cooked lately; else the first pick. Null for no picks.
+     */
+    fun best(picks: List<Recipe>, ratings: Map<String, Int>, recent: Set<String>): Recipe? =
+        picks.firstOrNull { (ratings[it.id] ?: 0) >= 4 && it.id !in recent } ?: picks.firstOrNull { it.id !in recent } ?: picks.firstOrNull()
+
     // ponytail: words in the ingredient lines, not a tagged protein per recipe. Misses a meat the list names by a cut alone
     // ("2 chops") and calls a dish vegetarian when its stock cube or cheese is not (Parmesan's rennet, a "chicken" stock powder
     // named only as "stock"). Upgrade: a "protein" field in the recipe JSON, filled by the content agent.

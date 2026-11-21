@@ -141,4 +141,45 @@ class PickerTest {
                 all.filter { kind == null || it.category == kind }.groupingBy { Picker.protein(it.ingredients) }.eachCount())
         }
     }
+
+    // cook-motion: the flow's prefill (time of day, "Same as last time") and the results' bands, sorts and lead dish.
+    @Test fun theKindFollowsTheTimeOfDay() {
+        val all = Recipes.CATEGORIES.mapIndexed { i, c -> bundled[0].copy(id = "d$i", category = c) }
+        val q = Picker.next(all, emptyMap())!!
+        assertEquals("breakfast" to "breakfast", Picker.ordered(q, 8).let { it.first.first().key to it.second })
+        assertEquals("dinner" to "dinner", Picker.ordered(q, 19).let { it.first.first().key to it.second })
+        assertEquals("midday keeps the usual order", q.choices to null, Picker.ordered(q, 13))
+        assertEquals("Surprise me stays last", Picker.ANY, Picker.ordered(q, 8).first.last().key)
+        // A suggested kind with no dish is not moved (it would be greyed out at the top).
+        val q2 = Picker.next(bundled, emptyMap())!!
+        assertEquals(q2.choices to null, Picker.ordered(q2, 8))
+        assertEquals("time is never reordered", Picker.next(bundled, mapOf(Ask.KIND to "dinner"))!!.choices.map { it.key },
+            Picker.ordered(Picker.next(bundled, mapOf(Ask.KIND to "dinner"))!!, 8).first.map { it.key })
+    }
+
+    @Test fun sameAsLastTimeReplaysWhatStillLeadsSomewhere() {
+        val last = listOf(Ask.KIND to "dinner", Ask.TIME to "30", Ask.PROTEIN to "chicken")
+        assertEquals(last, Picker.decode(Picker.encode(last)))
+        assertEquals(emptyList<Pair<Ask, String>>(), Picker.decode(null))
+        assertEquals(listOf(Ask.KIND to "dinner"), Picker.decode("KIND=dinner;NOPE=x;TIME=30"))
+        assertEquals(last, Picker.replay(bundled, last))
+        // About 15 minutes leaves no bundled dinner now: the replay stops before it.
+        assertEquals(listOf(Ask.KIND to "dinner"), Picker.replay(bundled, listOf(Ask.KIND to "dinner", Ask.TIME to "15", Ask.PROTEIN to "chicken")))
+    }
+
+    @Test fun theResultsAreBandedSortedAndLed() {
+        val r = bundled[0]
+        assertEquals(Picker.Band.QUICK, Picker.band(r.copy(minutes = 20)))
+        assertEquals(Picker.Band.MID, Picker.band(r.copy(minutes = 21)))
+        assertEquals(Picker.Band.MID, Picker.band(r.copy(minutes = 40)))
+        assertEquals(Picker.Band.LONG, Picker.band(r.copy(minutes = 41)))
+        val a = r.copy(id = "a", minutes = 45, calories = 300); val b = r.copy(id = "b", minutes = 15, calories = 0); val c = r.copy(id = "c", minutes = 30, calories = 500)
+        assertEquals(listOf("b", "c", "a"), Picker.sorted(listOf(a, b, c), Picker.Sort.QUICKEST).map { it.id })
+        assertEquals("no calories goes last", listOf("a", "c", "b"), Picker.sorted(listOf(a, b, c), Picker.Sort.LIGHTEST).map { it.id })
+        assertEquals(Picker.Sort.entries, Picker.sorts(listOf(a, b, c)))
+        assertEquals("Lightest only when most say their calories", listOf(Picker.Sort.PICKS, Picker.Sort.QUICKEST), Picker.sorts(listOf(a, b, b.copy(id = "d"))))
+        assertEquals("a rated favourite not cooked this week leads", "c", Picker.best(listOf(a, b, c), mapOf("c" to 5, "b" to 4), recent = setOf("b"))?.id)
+        assertEquals("else one not cooked lately", "b", Picker.best(listOf(a, b, c), emptyMap(), recent = setOf("a"))?.id)
+        assertEquals(null, Picker.best(emptyList(), emptyMap(), emptySet()))
+    }
 }

@@ -32,6 +32,14 @@ class KitchenStore(context: Context, val profileId: String) {
     var together: Boolean
         get() = p.getString("together", null) == "on"
         set(v) { p.edit { if (v) putString("together", "on") else remove("together") }; version.intValue++ }
+    /** cook-motion: the pantry's chips last picked on Tonight ("What have you got?"), so the shelf opens as it was left. */
+    var pantry: Set<String>
+        get() = p.getString("pantry", null)?.split('|')?.filter { it.isNotBlank() }?.toSet().orEmpty()
+        set(v) { p.edit { if (v.isEmpty()) remove("pantry") else putString("pantry", v.sorted().joinToString("|")) }; version.intValue++ }
+    /** cook-motion: "What should I eat?"'s answers the last time it reached its dishes (Picker.encode), for "Same as last time". */
+    var lastPick: String?
+        get() = p.getString("pick", null)
+        set(v) { p.edit { if (v.isNullOrEmpty()) remove("pick") else putString("pick", v) } }
     /** Where the plates' photos are kept (the camera writes there through the FileProvider, res/xml/file_paths.xml). */
     val photos: File = File(context.filesDir, "cookbook").apply { mkdirs() }
 
