@@ -1,0 +1,82 @@
+{
+  "id": "dashi",
+  "title": "Dashi",
+  "serves": 0,
+  "minutes": 50,
+  "ingredients": [
+    "10 g dried kombu, about a 10 cm piece",
+    "20 g katsuobushi, dried bonito flakes",
+    "1 litre cold water",
+    "a fine sieve and kitchen paper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Wipe the kombu with a damp cloth, but do not wash it.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The pale powder on its surface is full of flavour. Washing would take it away."
+    },
+    {
+      "text": "Put the kombu and cold water in a saucepan and let it soak for thirty minutes.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A cold soak draws out the umami slowly and gently. Heat comes later.",
+      "ask": "Has the kombu softened and the water turned a little cloudy?"
+    },
+    {
+      "text": "Heat the pan over medium-low heat, until tiny bubbles appear at the edges of the kombu, about ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius. Boiling makes it bitter and slimy.",
+      "ask": "Are tiny bubbles forming at the edges, with the water just below simmering?"
+    },
+    {
+      "text": "Lift out the kombu with tongs, just before the water boils, and set it aside.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Left in a boiling pot, kombu turns slimy and bitter. Lifting it out keeps the stock clean."
+    },
+    {
+      "text": "Bring the water to a simmer, turn the heat off, and scatter in the bonito flakes.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Bonito flakes need only a brief steep. Boiling them would give a fishy, bitter taste."
+    },
+    {
+      "text": "Leave the flakes to sink and steep for two minutes, without stirring.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Stirring clouds the stock. The flakes sink on their own as they take up the water.",
+      "ask": "Have the flakes sunk to the bottom of the pan?"
+    },
+    {
+      "text": "Strain the dashi through a sieve lined with kitchen paper, without pressing.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pressing the flakes makes the dashi cloudy and fishy. Let it drain in its own time."
+    },
+    {
+      "text": "Taste the dashi. It should be clean, savoury and smell faintly of the sea.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Good dashi tastes subtle on its own. It is a base, and the other ingredients carry it further.",
+      "ask": "Does it taste savoury and clean, with a gentle smoke?"
+    },
+    {
+      "text": "Use the dashi for miso soup, noodle broth or simmered vegetables, and keep what is left in the fridge for three days.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dashi is the base of Japanese cooking. It does not keep long, so freeze what you will not use."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a knife or a sturdy spoon to reach the base of the jar.",
+    "A good tahini is pale, smooth and pourable. A dark, bitter one makes a bitter sauce."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Use a fine grater, so the garlic melts into the liquid.",
+    "Garlic mellows in acid. Raw garlic alone can be harsh in a cold sauce."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Do not worry when it looks ruined. It is meant to go thick before it goes smooth.",
+    "Keep stirring and scrape the sides of the bowl."
+   ],
+   "ask": [
+    "Is it a thick, stiff paste?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Ice water helps the sauce become light and fluffy. Warm water would leave it heavy.",
+    "It may look curdled for a moment. Keep whisking, and it comes together."
+   ],
+   "ask": [
+    "Is it getting paler and smoother?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Tahini sauce thickens in the fridge, so make it a little looser than you want.",
+    "Add water a teaspoon at a time near the end. It loosens fast."
+   ],
+   "ask": [
+    "Is it smooth, with a slow ribbon?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "If it tastes bitter, add more lemon and a pinch of salt before adding anything else.",
+    "A pinch of ground cumin gives a warmer, earthier sauce."
+   ],
+   "ask": [
+    "Is it balanced, with no bitter edge?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Spoon a thick pool on the plate and set the food on top.",
+    "A drizzle of olive oil and a pinch of paprika make it pretty."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Let the jar stand at room temperature for ten minutes before using.",
+    "Whisk in the water slowly, as you did when you first made it."
+   ]
+  }
+ }
+}

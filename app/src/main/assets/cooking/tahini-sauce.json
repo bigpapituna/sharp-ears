@@ -1,0 +1,77 @@
+{
+  "id": "tahini-sauce",
+  "title": "Tahini sauce",
+  "serves": 0,
+  "minutes": 20,
+  "ingredients": [
+    "4 tablespoons tahini, stirred well",
+    "1 clove garlic",
+    "juice of 1 lemon",
+    "about 5 tablespoons ice-cold water",
+    "half a teaspoon salt",
+    "a pinch of ground cumin, optional"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Stir the jar of tahini very well, until the oil and paste are one smooth mix.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tahini separates in the jar, with oil on top and a stiff paste below. Mixing it gives a smooth sauce."
+    },
+    {
+      "text": "Grate the garlic into a bowl, add the lemon juice and salt, and let it sit for five minutes.",
+      "seconds": 330,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The lemon softens the garlic's sharp edge, and the salt dissolves. Both blend better before the tahini goes in."
+    },
+    {
+      "text": "Add the tahini to the bowl and stir. It will seize into a thick, stiff paste.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tahini tightens when it meets lemon juice. This is normal, and it is the step before it loosens.",
+      "ask": "Has it turned thick and stiff, like a paste?"
+    },
+    {
+      "text": "Add the cold water a splash at a time, whisking, until the paste turns pale and smooth.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold water loosens the paste and also makes it creamy and pale. Each splash needs a thorough whisk.",
+      "ask": "Is it turning paler and creamier with each splash?"
+    },
+    {
+      "text": "Keep adding water until the sauce falls from the spoon in a slow, thick ribbon.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thick sauce suits a dip. A thinner one suits drizzling and dressings. Pick the texture you need.",
+      "ask": "Does it fall from a spoon in a thick ribbon?"
+    },
+    {
+      "text": "Taste, and add a pinch of salt or a little more lemon until it is nutty, tangy and balanced.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tahini is rich and slightly bitter. Lemon and salt sharpen and balance it.",
+      "ask": "Does it taste nutty, tangy and gently salty?"
+    },
+    {
+      "text": "Spoon it over roasted cauliflower, falafel, grilled meat or salad, or thin it with water for a dressing.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It is a dip, a drizzle and a dressing in one. The more you use it, the more you find to do with it."
+    },
+    {
+      "text": "Keep it in a covered jar in the fridge for five days, and loosen it with a splash of water when it thickens.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Tahini sets firm when cold. A splash of water and a quick stir bring it back."
+    }
+  ]
+}

@@ -42,7 +42,8 @@ object Recipes {
      * (the coach's rewrites, {"key","orig","coach"} rows) are not recipes and are never listed.
      */
     val BUNDLED: List<String> = listOf(
-        // Skills, in the road's order: 2.32.0, the seven levels of SKILL_GROUPS (CourseCooking.kt, docs/basics-road.md).
+        // Skills, in the road's order: 2.32.0, the seven levels of SKILL_GROUPS (CourseCooking.kt, docs/basics-road.md); cook-basics3,
+        // five more groups after them (docs/basics-road-3.md).
         *SKILL_GROUPS.flatMap { it.ids }.toTypedArray(),
         // Dinners, the quick and familiar first, the long simmer last.
         "garlic-tomato-spaghetti", "shakshuka", "potato-onion-frittata", "salmon-lemon-rice", "parmesan-risotto",

@@ -1,0 +1,93 @@
+{
+  "id": "fresh-pasta",
+  "title": "Fresh egg pasta",
+  "serves": 0,
+  "minutes": 70,
+  "ingredients": [
+    "300 g Italian 00 flour, or plain flour",
+    "3 large eggs",
+    "a pinch of salt",
+    "a little semolina or flour, for dusting",
+    "a rolling pin or pasta machine",
+    "salted water, for cooking"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Pile the flour on a clean counter and make a wide well in the middle with your fingers.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The well holds the eggs while you mix. Its walls must be thick enough to keep the egg from running out."
+    },
+    {
+      "text": "Crack the eggs into the well and add the salt.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Eggs and flour are the whole dough. Eggs at room temperature blend more easily than cold ones."
+    },
+    {
+      "text": "Beat the eggs gently with a fork, pulling in a little flour from the inner walls, until the mixture is thick and shaggy.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Working from the inside, the eggs take up flour gradually. This keeps the egg from escaping over the wall.",
+      "ask": "Is the mixture a thick, sticky paste, with the walls still holding?"
+    },
+    {
+      "text": "Bring everything together with your hands into a rough dough, and add a few drops of water if there is loose flour.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Humidity and flour vary. A few drops of water, or a pinch of flour, fix a dough that is too dry or too wet.",
+      "ask": "Does the dough hold together, with no dry crumbs?"
+    },
+    {
+      "text": "Knead the dough for eight to ten minutes, pushing it away with the heel of your hand, until it is smooth and springy.",
+      "seconds": 540,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Kneading builds the gluten, which gives pasta its bite. The dough turns from rough and shaggy to smooth like silk.",
+      "ask": "Is the dough smooth, and does it spring back when you press it?"
+    },
+    {
+      "text": "Wrap the dough tightly in cling film and let it rest for thirty minutes at room temperature.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Resting relaxes the gluten, so the dough rolls out thin instead of springing back."
+    },
+    {
+      "text": "Cut the dough into quarters, and roll one piece out thinly, covering the others, until you can see your hand through it.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Thin pasta cooks quickly and feels delicate. Cover the unused dough, because it dries out fast.",
+      "ask": "Is the sheet thin enough to see the counter through it?"
+    },
+    {
+      "text": "Dust the sheet with flour, roll it loosely into a flat roll, and cut it into strips about six millimetres wide.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Flour stops the layers sticking together. Strips of this width are tagliatelle."
+    },
+    {
+      "text": "Shake the strips loose, toss them with a little semolina, and curl them into loose nests on a floured tray.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Semolina stops the strands from sticking and glues the nests loosely so they hold their shape.",
+      "ask": "Are the strands separate, with no sticking?"
+    },
+    {
+      "text": "Drop the pasta into a large pot of boiling salted water, and cook for two to three minutes, until tender with a little bite.",
+      "seconds": 180,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Fresh pasta cooks much faster than dried. Taste it at two minutes, as it overcooks quickly.",
+      "ask": "Does a strand taste tender, with a little bite?"
+    }
+  ]
+}

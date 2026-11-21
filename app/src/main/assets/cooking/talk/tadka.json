@@ -1,0 +1,67 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Slice the garlic thinly, so it fries evenly and quickly.",
+    "A lid that fits the small pan is useful, because mustard seeds can pop out."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Test with a single mustard seed. It should sizzle and pop in a few seconds.",
+    "Ghee has a higher smoke point than butter, so it is a good choice."
+   ],
+   "ask": [
+    "Does a test seed sizzle at once?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stand back a little. Popping seeds can jump.",
+    "Black mustard seeds turn grey and nutty when they are ready."
+   ],
+   "ask": [
+    "Has the popping slowed to a few pops?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Stir constantly now. There is no margin for error.",
+    "Chillies darken in seconds. A deep red is right, black is too far."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Lift the pan off the heat if the garlic colours fast. The oil is hot enough to finish the job.",
+    "Asafoetida smells strong, but it softens into an onion-like savour."
+   ],
+   "ask": [
+    "Is the garlic only just golden?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Stand back. Curry leaves spit when they hit the hot oil.",
+    "Pour from close to the surface to avoid splashing."
+   ]
+  },
+  "6": {
+   "chat": [
+    "The smell should be warm, nutty and a little smoky.",
+    "Do not stir at once. Let the oil sit on the surface for a moment."
+   ],
+   "ask": [
+    "Can you smell cumin and garlic?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "A squeeze of lemon at the end brightens the whole pot.",
+    "The same technique works on yogurt, vegetables and a bowl of plain rice."
+   ],
+   "ask": [
+    "Is it rich and aromatic?"
+   ]
+  }
+ }
+}

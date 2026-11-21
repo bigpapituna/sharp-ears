@@ -219,8 +219,8 @@ class CookPlayTest {
         assertTrue(CookPlay.asksToTaste(CookStep("Stir it through.", taste = true)))
         val tasting = Recipes.all.flatMap { r -> r.steps.filter { CookPlay.asksToTaste(it) }.map { "${r.id}: ${it.text}" } }
         println("play: ${tasting.size} bundled steps get the taste card")
-        // 2.32.0: 17, then 28 with cook-basics2 (Basics2PlayTest names its eleven).
-        assertTrue(tasting.size in 6..32)
+        // 2.32.0: 17, then 28 with cook-basics2 (Basics2PlayTest names its eleven); cook-basics3: 50 (Basics3PlayTest, 22 more).
+        assertTrue(tasting.size in 6..54)
     }
 
     /**

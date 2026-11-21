@@ -1,0 +1,70 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a fine grater, such as a microplane, for a smooth glaze.",
+    "Ginger and garlic give the glaze its warm, savoury background."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Mirin is a sweet rice wine. It gives teriyaki its shine and mellow sweetness.",
+    "If you have no sake, water is fine."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Keep the heat low at first. Soy sauce can boil over fast when sugar is in it.",
+    "A little steam and a few tiny bubbles are enough to dissolve the sugar."
+   ],
+   "ask": [
+    "Is the sugar dissolved, with no grains at the bottom?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Watch the bubbles. When they get big and slow, the glaze is close.",
+    "Keep the heat moderate. Sugar burns fast near the end."
+   ],
+   "ask": [
+    "Do the bubbles look thick and slow?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "A cold plate cools the spoonful quickly, so you can see the final thickness.",
+    "If it is too thin, simmer a little longer. If it is too thick, add a splash of water."
+   ],
+   "ask": [
+    "Does it coat the spoon smoothly?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Stir the cornflour into cold water first. Added dry, it forms lumps.",
+    "The glaze looks cloudy at first and turns clear as it cooks."
+   ]
+  },
+  "6": {
+   "chat": [
+    "The glaze is stronger than a sauce. A small amount is plenty.",
+    "Taste it on rice. It will seem milder with food."
+   ],
+   "ask": [
+    "Is it balanced and savoury-sweet?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Brush on two thin coats rather than one thick one.",
+    "Spoon extra glaze over rice, so nothing is wasted."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Toast the sesame seeds in a dry pan for a minute to bring out the flavour.",
+    "Warm the jar in hot water to loosen the glaze before using."
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "deep-frying",
+  "title": "Deep frying safely",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed",
+    "500 g potatoes, cut into wedges, or other food to fry",
+    "salt, for seasoning",
+    "a deep heavy pot",
+    "a thermometer",
+    "a wire rack over a tray",
+    "a slotted spoon, and a lid that fits the pot"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Choose a deep, heavy pot, and fill it no more than one third full with oil.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Oil bubbles up when food goes in. A pot more than a third full can boil over, which is how kitchen fires start.",
+      "ask": "Is the oil no more than a third of the way up the pot?"
+    },
+    {
+      "text": "Clip a thermometer to the side of the pot, and set up a wire rack on a tray and a lid within reach.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Heat control matters. The rack drains the food, and the lid is your fire safety. Never use water on an oil fire."
+    },
+    {
+      "text": "Pat the food completely dry with a clean cloth or paper towels.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Water and hot oil spit violently. Dry food fries crisp, and wet food splatters and steams.",
+      "ask": "Is the food dry to the touch?"
+    },
+    {
+      "text": "Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "At this temperature, food crisps quickly without burning outside and staying raw in the middle. Do not walk away.",
+      "ask": "Does the thermometer read about 175 degrees?"
+    },
+    {
+      "text": "Test the oil with a wooden spoon handle: a steady stream of small bubbles around it means it is ready.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A wooden spoon is a simple check if you have no thermometer. Big violent bubbles mean the oil is too hot."
+    },
+    {
+      "text": "Lower a small batch of food into the oil gently with a slotted spoon, moving it away from you.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Lowering gently stops splashes. A small batch keeps the oil hot, because every piece you add cools it.",
+      "ask": "Is the food sizzling and the oil bubbling steadily?"
+    },
+    {
+      "text": "Fry for about five minutes, adjusting the heat to keep the oil between 170 degrees and 180 degrees, until golden and crisp.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Oil that is too cool makes greasy food. Oil that is too hot browns the outside before the inside cooks.",
+      "ask": "Is the food golden brown?"
+    },
+    {
+      "text": "Lift the food out with the slotted spoon, drain it on the wire rack, and salt it at once.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A rack lets the oil drip away without steaming the crust. Salt sticks best while the food is still hot and glossy."
+    },
+    {
+      "text": "Let the oil climb back to temperature before the following batch, and skim out any crumbs with the spoon.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Each batch cools the oil. Burnt crumbs make it smoke and taste bitter."
+    },
+    {
+      "text": "If the oil catches fire, turn off the heat and slide the lid over the pot, and never use water.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Smothering cuts off the air. Water would turn to steam and spread burning oil across the kitchen."
+    },
+    {
+      "text": "Let the oil cool completely, strain it through a fine sieve into a jar, and keep it for one more use or throw it away in a sealed container.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Used oil can be reused once or twice if strained. Never pour it down the sink, where it blocks the pipes."
+    }
+  ]
+}

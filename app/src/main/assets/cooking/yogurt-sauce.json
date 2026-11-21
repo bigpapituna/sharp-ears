@@ -1,0 +1,86 @@
+{
+  "id": "yogurt-sauce",
+  "title": "Yogurt sauces: tzatziki and raita",
+  "serves": 0,
+  "minutes": 55,
+  "ingredients": [
+    "half a cucumber, about 200 g",
+    "half a teaspoon salt",
+    "300 g thick Greek yogurt",
+    "1 clove garlic",
+    "1 tablespoon olive oil",
+    "2 teaspoons lemon juice",
+    "a small handful of dill or mint, chopped",
+    "a pinch of ground cumin, for raita"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Grate the cucumber on the coarse side of a grater.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cucumber is mostly water. Grating gives small pieces that blend into the yogurt rather than sit in chunks."
+    },
+    {
+      "text": "Toss the cucumber with the salt in a sieve, and let it drain for ten minutes.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Salt draws out the water. Without this step the sauce turns thin and runny within an hour.",
+      "ask": "Has water dripped into the bowl underneath?"
+    },
+    {
+      "text": "Squeeze the cucumber hard in a clean cloth, until it is as dry as you can get it.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dry cucumber keeps the sauce thick. This one step makes the difference between a good tzatziki and a watery one.",
+      "ask": "Is the cucumber damp, with no more liquid coming out?"
+    },
+    {
+      "text": "Spoon the yogurt into a bowl and stir until smooth.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thick yogurt is the base. Stirring loosens it and makes it creamy before the other ingredients go in."
+    },
+    {
+      "text": "Grate the garlic into the yogurt with a pinch of salt and stir.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raw garlic is strong, so grate it fine and use a little. It spreads evenly through the yogurt."
+    },
+    {
+      "text": "Fold in the dry cucumber and the chopped herbs.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fold gently, so the cucumber stays in light, separate pieces and the sauce stays thick.",
+      "ask": "Are the cucumber and herbs spread through the yogurt?"
+    },
+    {
+      "text": "Stir in the oil and lemon juice, then taste and add salt if it needs it.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Oil adds richness, and lemon adds a clean, fresh edge. Taste once everything is in.",
+      "ask": "Does it taste cool, tangy and fresh?"
+    },
+    {
+      "text": "For raita, skip the garlic and dill, and stir in toasted ground cumin, mint and a pinch of chilli instead.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raita is the Indian cousin, cooling and mild, made to calm spicy food."
+    },
+    {
+      "text": "Chill the sauce for thirty minutes, then serve it with grilled meat, flatbread, curry or roasted vegetables.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Chilling lets the flavours join. It will keep in the fridge for three days."
+    }
+  ]
+}

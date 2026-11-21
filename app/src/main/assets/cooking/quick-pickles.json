@@ -1,0 +1,86 @@
+{
+  "id": "quick-pickles",
+  "title": "Quick pickles",
+  "serves": 0,
+  "minutes": 110,
+  "ingredients": [
+    "1 red onion, or 2 cucumbers, or 3 carrots",
+    "150 ml white wine vinegar or rice vinegar",
+    "150 ml water",
+    "1 tablespoon sugar",
+    "1 teaspoon salt",
+    "a few peppercorns or a pinch of chilli flakes",
+    "a clean jar with a lid"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Wash a jar and its lid in hot water, and leave them to drain.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A clean jar keeps the pickles fresh for longer. It does not need to be sterilised for a quick pickle."
+    },
+    {
+      "text": "Slice the vegetables thinly and evenly, about two millimetres thick.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin slices soak up the brine fast. Thick ones take hours and stay raw in the middle.",
+      "ask": "Are the slices thin and even?"
+    },
+    {
+      "text": "Pack the vegetables into the jar, adding the peppercorns or chilli.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pack firmly, but do not crush them. The brine needs to flow between the slices."
+    },
+    {
+      "text": "Warm the vinegar, water, sugar and salt in a small pan over medium heat, stirring just until the sugar and salt dissolve.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Warm brine dissolves the sugar and salt, and softens the vegetables a little faster than cold brine.",
+      "ask": "Are the sugar and salt dissolved?"
+    },
+    {
+      "text": "Pour the warm brine over the vegetables until they are fully covered.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Vegetables above the brine will spoil, so keep them submerged.",
+      "ask": "Are all the slices under the brine?"
+    },
+    {
+      "text": "Leave the jar to cool on the counter for thirty minutes.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Letting it cool slowly gives the vegetables time to take up the brine. Red onions turn bright pink.",
+      "ask": "Has the brine cooled and the onion turned pink?"
+    },
+    {
+      "text": "Put the lid on and chill the jar, then taste a piece after one hour.",
+      "seconds": 3600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The pickles improve over a few hours. After one hour they are good, and after a day they are better."
+    },
+    {
+      "text": "Taste a slice and adjust: add more vinegar for sharper pickles, or more sugar for sweeter ones.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Recipes vary with taste. A quick adjustment makes the pickles your own.",
+      "ask": "Do the pickles taste sharp, sweet and crunchy?"
+    },
+    {
+      "text": "Pile the pickles on tacos, burgers, rice bowls or grilled meat, for a bright, sharp bite.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pickles cut through rich food and add crunch. A small spoonful changes the whole plate."
+    }
+  ]
+}

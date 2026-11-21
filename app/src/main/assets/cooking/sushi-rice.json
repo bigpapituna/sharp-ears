@@ -1,0 +1,86 @@
+{
+  "id": "sushi-rice",
+  "title": "Sushi rice",
+  "serves": 0,
+  "minutes": 80,
+  "ingredients": [
+    "300 g sushi rice or short-grain rice",
+    "360 ml water, plus water for rinsing",
+    "3 tablespoons rice vinegar",
+    "1 tablespoon sugar",
+    "1 teaspoon salt",
+    "a piece of kombu, optional",
+    "a wide shallow bowl and a wooden spoon"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Put the rice in a bowl, cover it with cold water, swirl it with your hand, and pour off the cloudy water.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Surface starch makes cooked rice gluey and heavy. Rinsing leaves each grain separate but still sticky."
+    },
+    {
+      "text": "Rinse the rice three or four more times, until the water runs almost clear.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Clear water means the starch is gone. The rice cooks to clean, separate, glossy grains.",
+      "ask": "Is the water almost clear?"
+    },
+    {
+      "text": "Drain the rice well, then leave it to soak in the measured water for thirty minutes.",
+      "seconds": 1800,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Soaking lets the grains take up water, so they cook evenly from outside to middle."
+    },
+    {
+      "text": "Bring the rice and water to a boil over high heat, then cover, turn the heat to its lowest setting, and cook for twelve minutes without lifting the lid.",
+      "seconds": 840,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The steam cooks the rice. Lifting the lid lets it escape and leaves the grains hard.",
+      "ask": "Is the lid on, with steam escaping around the edge?"
+    },
+    {
+      "text": "Take the pot off the heat and leave it covered for ten minutes to rest.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The steam finishes cooking the grains and the moisture spreads through the pot. This step makes the rice tender."
+    },
+    {
+      "text": "Warm the vinegar, sugar and salt in a small pan or the microwave, stirring until the sugar and salt dissolve.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A dissolved seasoning mixes through the rice evenly. Grains of sugar would stay behind.",
+      "ask": "Is the seasoning clear, with no grains?"
+    },
+    {
+      "text": "Tip the hot rice into a wide, shallow bowl, and sprinkle the seasoning over it.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A wide bowl spreads the rice, so it cools fast and does not steam into a lump."
+    },
+    {
+      "text": "Fold the rice with a wooden spoon in a slicing, cutting motion, to coat each grain without mashing it, for about two minutes.",
+      "seconds": 130,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Slicing keeps the grains whole. Stirring would crush them into paste.",
+      "ask": "Are the grains glossy and separate, not mashed?"
+    },
+    {
+      "text": "Cover the rice with a damp cloth, and let it cool to body temperature before using it.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cooled rice is easier to shape, and it tastes better. Hot rice is too soft, and cold rice is too hard.",
+      "ask": "Is the rice only just warm to the touch?"
+    }
+  ]
+}

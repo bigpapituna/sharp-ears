@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Keep a ladle in the stock. You will use it for every addition.",
+    "A pot of simmering stock beside the stove is the French cook's first move for any sauce."
+   ],
+   "ask": [
+    "Is the stock hot all through, with a little steam rising?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "A heavy base spreads the heat, so the roux cooks evenly and does not scorch.",
+    "Keep the heat gentle. This is a pale, blond sauce, and browned butter would change its character."
+   ],
+   "ask": [
+    "Is it foaming softly, still pale yellow?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "A blond roux is only a shade darker than the raw flour, a pale straw colour.",
+    "Stir constantly. Roux can catch in seconds, and a scorched one cannot be rescued."
+   ],
+   "ask": [
+    "Does it smell nutty and look pale gold?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Whisk in all directions, into the corners where flour hides.",
+    "The paste will look stiff. That is right. More stock will loosen it."
+   ]
+  },
+  "4": {
+   "chat": [
+    "If a lump appears, whisk fast in that spot or press it against the pan with a spoon.",
+    "Keep the heat low while you add the stock, so the sauce stays calm."
+   ],
+   "ask": [
+    "Is it smooth and pourable?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Stir from the bottom corners. Thick sauce sticks there first.",
+    "A heavy skin at the surface can be lifted off with a spoon. Skimming it gives a cleaner sauce."
+   ],
+   "ask": [
+    "Is it simmering lazily, with the odd slow bubble?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "A thicker sauce turns heavy on the plate. A thinner one pools too fast. Aim for light cream.",
+    "Add a splash of stock if the sauce has become too thick."
+   ],
+   "ask": [
+    "Is the line sharp and clear?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Taste before you add salt. The stock may already be salty.",
+    "A few drops of lemon are enough. You want freshness, not a sour sauce."
+   ],
+   "ask": [
+    "Is it savoury with a faint brightness?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Press the sauce through with a ladle, using a circular motion.",
+    "Cream goes in off the heat so it does not split."
+   ]
+  },
+  "9": {
+   "chat": [
+    "This sauce is a base. Add mushrooms, herbs, cheese or cream for a new sauce each time.",
+    "It freezes well. Cool it, pour it into a small container, and thaw it overnight."
+   ]
+  }
+ }
+}

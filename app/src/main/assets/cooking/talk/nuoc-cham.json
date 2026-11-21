@@ -1,0 +1,58 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use water that is warm, not boiling. A small whisk or fork helps.",
+    "This sauce balances sweet, sour, salty and hot. Sugar is the foundation."
+   ],
+   "ask": [
+    "Is the liquid clear, with no grains?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Roll the limes on the counter before cutting. They give more juice.",
+    "Strain out the seeds, so none fall in the bowl."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Pour it a little at a time. Brands vary a lot in strength.",
+    "Good fish sauce tastes savoury and rounded, not harsh."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Use less chilli for a milder sauce, and remove the seeds if you wish.",
+    "Crush the garlic with a pinch of sugar for a smoother sauce."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Taste it on a piece of rice or noodle. It will taste milder with food.",
+    "Adjust one thing at a time, and taste after each change."
+   ],
+   "ask": [
+    "Do all four flavours meet evenly?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Stir it once before serving, as the chilli and garlic float to the top.",
+    "It will be even better after an hour in the fridge."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pour it over cold noodles, herbs and grilled pork for a classic bowl.",
+    "Use it to dress a crunchy slaw for fish tacos."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use a clean spoon each time, so the jar keeps well.",
+    "A jar of this sauce turns plain rice and cooked vegetables into a meal."
+   ]
+  }
+ }
+}

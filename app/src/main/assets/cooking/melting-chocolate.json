@@ -1,0 +1,93 @@
+{
+  "id": "melting-chocolate",
+  "title": "Melting chocolate and a ganache",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "200 g good dark chocolate, chopped",
+    "150 ml double cream, for the ganache",
+    "a pinch of salt",
+    "strawberries, for dipping, dry",
+    "a heatproof glass bowl",
+    "a saucepan"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Chop the chocolate into small, even pieces with a sharp knife.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Small even pieces melt gently and evenly. Large lumps melt unevenly, so the outside can scorch before the middle softens."
+    },
+    {
+      "text": "Pour two centimetres of water into a saucepan, bring it to a bare simmer, then turn the heat to low.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Steam warms the bowl gently. Direct heat would scorch chocolate in seconds.",
+      "ask": "Are only a few bubbles rising?"
+    },
+    {
+      "text": "Put two thirds of the chocolate in the dry bowl, set it over the pan, and stir slowly until nearly melted.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Melt most of the chocolate, and then use the rest to cool and set it with a smooth finish.",
+      "ask": "Is most of the chocolate melted, with a few small lumps?"
+    },
+    {
+      "text": "Take the bowl off the heat, add the rest of the chocolate and stir until completely smooth.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The cooler, unmelted chocolate lowers the temperature and helps it set glossy and snappy.",
+      "ask": "Is the chocolate completely smooth and shiny?"
+    },
+    {
+      "text": "If the chocolate turns thick and grainy, stir in a spoonful of warm cream or hot water until it smooths out.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A drop of water can make chocolate seize. A little more liquid, stirred in, brings it back to a sauce."
+    },
+    {
+      "text": "To dip, hold a dry strawberry by its stem, roll it in the chocolate, let the extra drip off, and set it on baking paper.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dry fruit is vital. Water on a strawberry makes the chocolate seize and slide off.",
+      "ask": "Is the fruit coated, with the extra chocolate dripped away?"
+    },
+    {
+      "text": "For ganache, heat the cream in a small pan until it steams and tiny bubbles show at the edge, but do not let it boil.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Ganache is just chocolate and cream. Hot cream melts the chocolate gently without scorching it.",
+      "ask": "Is the cream steaming, with tiny bubbles at the edge?"
+    },
+    {
+      "text": "Pour the cream over fresh chopped chocolate in a bowl, and leave it alone for two minutes.",
+      "seconds": 120,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "The cream's heat melts the chocolate. Waiting avoids stirring too early, which can leave streaks and lumps."
+    },
+    {
+      "text": "Stir from the middle outward, in small circles, until the ganache is smooth, shiny and glossy.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Small circles from the middle build a strong emulsion. It becomes thick, silky and dark.",
+      "ask": "Is it smooth, dark and glossy?"
+    },
+    {
+      "text": "Pour it warm as a sauce, or cool it and whip it into truffles or spread it as a filling.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Ganache changes with temperature. Warm it is a sauce, cool it is a spread, and chilled it is a truffle."
+    }
+  ]
+}

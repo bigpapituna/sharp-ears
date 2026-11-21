@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Warm, liquid butter blends in smoothly. Cold butter would chill the yolks and stop them thickening.",
+    "Pour the butter into a jug with a lip. It is much easier to dribble from a jug."
+   ],
+   "ask": [
+    "Is the butter clear and liquid?"
+   ]
+  },
+  "1": {
+   "chat": [
+    "Pick the leaves by pinching the stem and running your fingers down it.",
+    "Tarragon tastes of aniseed, so it is the heart of this sauce. Chop it just before using, as it darkens."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Keep the heat medium. Too high and the vinegar fumes sting your eyes.",
+    "The liquid should shrink to a glossy, concentrated spoonful or two. That is where the flavour is."
+   ],
+   "ask": [
+    "Is the liquid nearly gone, with the shallots soft and glossy?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Press the shallots with the back of a spoon to squeeze out every drop of flavour.",
+    "The bowl should sit comfortably over a pot later, so choose a heatproof one with a rounded base."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Whisk off the heat first. The yolks are cool and loose, ready to go over the steam.",
+    "Warm the bowl slightly with your hands if the kitchen is cold, so the yolks stay loose."
+   ],
+   "ask": [
+    "Is it pale and evenly mixed?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "If the edges of the bowl start to set, lift it off the heat and keep whisking.",
+    "Whisk in a figure of eight across the whole base, scraping the edges."
+   ],
+   "ask": [
+    "Is the mixture thick enough to hold a trail?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "The sauce is stronger once it holds its shape. After the first few drops, you can add butter faster.",
+    "Stop pouring whenever the sauce looks thin or oily, and let it catch up."
+   ],
+   "ask": [
+    "Is it thick and glossy, with no oily patches?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "A few drops of lemon juice can brighten a heavy sauce that tastes flat.",
+    "Cayenne is a warm background, not a heat. Use only a tiny pinch."
+   ],
+   "ask": [
+    "Is the tarragon clear and the sauce balanced?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Add the water a few drops at a time. It is easy to overcorrect.",
+    "A split sauce looks oily and grainy. Act at the first sign, not when it is a puddle."
+   ],
+   "ask": [
+    "Does it pour in a smooth, glossy ribbon?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Spoon it over steak, asparagus or salmon at the last moment, while it is warm and glossy.",
+    "A small jug of warm, not hot, water to stand the bowl in will hold it for the meal."
+   ]
+  }
+ }
+}

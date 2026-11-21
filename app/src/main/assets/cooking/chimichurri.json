@@ -1,0 +1,85 @@
+{
+  "id": "chimichurri",
+  "title": "Chimichurri and salsa verde",
+  "serves": 0,
+  "minutes": 45,
+  "ingredients": [
+    "1 big bunch flat-leaf parsley",
+    "3 cloves garlic",
+    "3 tablespoons red wine vinegar",
+    "half a teaspoon dried oregano",
+    "half a teaspoon chilli flakes",
+    "100 ml olive oil",
+    "half a teaspoon salt",
+    "a little black pepper"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Pick the parsley leaves from the thick stems, then wash them and dry them very well.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wet leaves would water down the sauce and turn it dull. Dry herbs chop cleanly and keep their colour."
+    },
+    {
+      "text": "Chop the parsley finely with a sharp knife, not a blender.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A blender bruises the leaves and makes a wet, dark purée. A sharp knife leaves bright, separate flecks.",
+      "ask": "Is the parsley chopped finely, with the pieces still separate?"
+    },
+    {
+      "text": "Grate or mince the garlic into a bowl, add the vinegar and salt, and leave it for five minutes.",
+      "seconds": 330,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The acid softens raw garlic's sharp bite. The salt dissolves into the vinegar before the oil goes in."
+    },
+    {
+      "text": "Stir in the oregano and chilli flakes.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dried herbs and chilli soften in the vinegar and release their flavour. Chimichurri leans on them."
+    },
+    {
+      "text": "Add the chopped parsley and stir to mix.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The herb goes in before the oil, so the vinegar can reach the leaves and flavour them."
+    },
+    {
+      "text": "Pour in the oil and stir until the sauce is loose and glossy.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The oil carries the flavour and gives the sauce its gloss. It should be a spoonable sauce, not a thick pile.",
+      "ask": "Is it loose and glossy, with oil around the herbs?"
+    },
+    {
+      "text": "Taste, and adjust with a pinch of salt, a splash of vinegar or a little more chilli.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Chimichurri should be sharp, salty and herby. Tasting tells you what it needs.",
+      "ask": "Does it taste sharp, salty and herby, with a warm finish?"
+    },
+    {
+      "text": "Leave it for twenty minutes before serving, so the flavours join.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "The garlic and herbs soften and mingle as it rests. It tastes more rounded than at the start."
+    },
+    {
+      "text": "Spoon it over steak, grilled chicken, fish or roasted vegetables, and for a salsa verde stir in chopped capers and anchovy.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Chimichurri cuts through rich, fatty meat. Capers and anchovy make the Italian cousin, salsa verde."
+    }
+  ]
+}

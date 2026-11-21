@@ -2,9 +2,9 @@ package com.bigpapituna.sharpears.engine.cooking
 
 /*
  * 2.21 kitchen (CLAUDE.md "2.21.0 kitchen"): cooking is three areas, not one road. Tonight is a menu of shelves, Skills the
- * skills as a road (eight, 40 in seven levels since 2.32.0), the Cookbook what you have cooked. The rules behind Tonight's
- * cards and the recipe page live here, Android-free (KitchenTest): the shelves, the skills a dish uses, its difficulty,
- * servings and the week's grocery list.
+ * skills as a road (eight, 40 in seven levels since 2.32.0, shelves since cook-shelves, 70 in twelve with cook-basics3), the
+ * Cookbook what you have cooked. The rules behind Tonight's cards and the recipe page live here, Android-free (KitchenTest):
+ * the shelves, the skills a dish uses, its difficulty, servings and the week's grocery list.
  */
 
 /** Tonight's shelves, in the order they show. Trending is the media host's (Trending.kt); the pantry is "What have you got?". */
@@ -67,6 +67,42 @@ object Kitchen {
         SkillChip("braise", "Braising") to listOf("braise"),
         SkillChip("brown-butter", "Brown butter") to listOf("brown butter"),
         SkillChip("beans-lentils", "Beans and lentils") to listOf("the lentils", "dried beans", "soak the beans"),
+        // cook-basics3: the same rule; no bundled dinner makes one of these moves. Library dishes today: the salsa shows Fresh
+        // salsa; the tzatziki dip, Greek bowls, fish tacos and lamb chops Yogurt sauce; the hummus and cauliflower Tahini; the
+        // peanut noodles Peanut sauce; the miso and spicy salmon Glaze; the lemon loaf Creaming; the eton mess Meringue; the
+        // brownies and berry clusters Melting chocolate; the meatballs and smash burgers Meatballs and patties; the garlic bread,
+        // green beans and roast chicken Flavoured butter. No chip for a stock a dish pours in (vegetable or fish stock, as with
+        // broth and Stock: "fish bones" and "beef bones" are making one), for bought pickles on a burger, or "deep fry", which a
+        // "deep frying pan" holds.
+        SkillChip("veloute", "Veloute") to listOf("veloute", "velout\u00e9"),
+        SkillChip("brown-sauce", "Brown sauce") to listOf("espagnole", "demi-glace", "brown sauce"),
+        SkillChip("red-wine-reduction", "Red wine reduction") to listOf("reduce the wine", "red wine sauce", "red wine reduction"),
+        SkillChip("mushroom-cream-sauce", "Mushroom sauce") to listOf("mushroom sauce", "creamy mushroom"),
+        SkillChip("peppercorn-sauce", "Peppercorn sauce") to listOf("peppercorn sauce", "pepper sauce"),
+        SkillChip("beurre-blanc", "Beurre blanc") to listOf("beurre blanc"),
+        SkillChip("bearnaise", "Bearnaise") to listOf("bearnaise", "b\u00e9arnaise"),
+        SkillChip("fish-stock", "Fish stock") to listOf("fish bones", "fish heads", "fish frames"),
+        SkillChip("dashi", "Dashi") to listOf("dashi", "kombu", "bonito"),
+        SkillChip("brown-beef-stock", "Brown stock") to listOf("beef bones", "roast the bones", "roasted bones"),
+        SkillChip("fresh-salsa", "Fresh salsa") to listOf("the salsa", "pico de gallo"),
+        SkillChip("chimichurri", "Chimichurri") to listOf("chimichurri"),
+        SkillChip("yogurt-sauce", "Yogurt sauce") to listOf("tzatziki", "raita", "wring out the water", "into the yogurt", "stir the yogurt"),
+        SkillChip("tahini-sauce", "Tahini") to listOf("tahini"),
+        SkillChip("peanut-satay-sauce", "Peanut sauce") to listOf("peanut sauce", "satay", "whisk the peanut butter"),
+        SkillChip("teriyaki-glaze", "Glaze") to listOf("teriyaki", "mirin", "glaze"),
+        SkillChip("nuoc-cham", "Nuoc cham") to listOf("nuoc cham"),
+        SkillChip("toast-grind-spices", "Toasting spices") to listOf("toast the spices", "toast the cumin", "whole spices", "mortar"),
+        SkillChip("tadka", "Tadka") to listOf("tadka", "tarka"),
+        SkillChip("sushi-rice", "Sushi rice") to listOf("sushi rice", "short-grain rice"),
+        SkillChip("quick-pickles", "Quick pickles") to listOf("quick pickle", "quick-pickle", "pickle the", "pickling"),
+        SkillChip("flatbread", "Flatbread") to listOf("flatbread dough", "roll out the flatbread"),
+        SkillChip("fresh-pasta", "Fresh pasta") to listOf("fresh pasta", "pasta dough", "pasta machine"),
+        SkillChip("deep-frying", "Deep frying") to listOf("deep-fry", "deep-fried", "deep-fat"),
+        SkillChip("compound-butter", "Flavoured butter") to listOf("compound butter", "garlic butter", "herb butter"),
+        SkillChip("creaming-butter-sugar", "Creaming") to listOf("cream the butter", "pale and fluffy", "light and fluffy"),
+        SkillChip("meringue", "Meringue") to listOf("meringue", "stiff peaks"),
+        SkillChip("melting-chocolate", "Melting chocolate") to listOf("melt the chocolate", "melted chocolate", "ganache"),
+        SkillChip("ground-meat-shaping", "Meatballs and patties") to listOf("meatball", "patties", "panade"),
         SkillChip("knife-cuts", "Knife work") to listOf("dice", "mince", "chop", "slice", "julienne", "halve"),
         SkillChip("pan-heat", "Pan heat") to listOf("shimmer", "heat the oil", "heat the olive oil", "heavy pan"),
     )

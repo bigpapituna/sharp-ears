@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Make the walls high and thick, like a volcano.",
+    "A large board or clean counter gives you room to work."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Crack the eggs into a cup first, to catch any shell.",
+    "Large eggs give the right amount of liquid. Small eggs can leave the dough too dry."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Go slowly. Rushing breaks the walls and the egg runs out.",
+    "Keep a hand or a scraper to catch any escaping egg."
+   ],
+   "ask": [
+    "Are the walls holding, with a thick paste in the middle?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "The dough should feel stiff, not sticky. Pasta dough is much firmer than bread dough.",
+    "Scrape the counter clean with a knife, so no dry bits are left."
+   ],
+   "ask": [
+    "Is it a rough ball, with no loose flour?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Push, fold and turn the dough a quarter turn. Keep a steady rhythm.",
+    "It will feel tough at first. Keep going. It softens after five minutes."
+   ],
+   "ask": [
+    "Is it smooth, firm and springy?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Wrap it well. A dry skin on the dough will leave hard bits in the pasta.",
+    "Resting longer, up to two hours, is fine."
+   ]
+  },
+  "6": {
+   "chat": [
+    "Roll from the centre outward, and turn the sheet a quarter turn each time.",
+    "With a machine, pass the dough through the rollers, narrowing the gap each time."
+   ],
+   "ask": [
+    "Can you see the grain of the counter through it?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Use a sharp knife. A dull knife drags and squashes the layers.",
+    "Cut straight across the roll, using the full length of the blade."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Do not leave them damp or piled up, or they will stick into a block.",
+    "They can dry for up to an hour, or be frozen on a tray."
+   ],
+   "ask": [
+    "Are they separate and lightly floured?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Keep a cup of the pasta water. Its starch helps a sauce cling.",
+    "Stir gently once, so the strands do not stick together."
+   ],
+   "ask": [
+    "Is it tender, with a hint of chew?"
+   ]
+  }
+ }
+}

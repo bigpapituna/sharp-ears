@@ -1,0 +1,87 @@
+{
+  "id": "fish-stock",
+  "title": "A fish stock",
+  "serves": 0,
+  "minutes": 65,
+  "ingredients": [
+    "1 kg white fish bones and heads, gills removed",
+    "1 onion, thinly sliced",
+    "1 leek, white part only, sliced",
+    "1 celery stalk, sliced",
+    "a little butter",
+    "150 ml dry white wine",
+    "a few parsley stems",
+    "1 bay leaf",
+    "6 peppercorns",
+    "about 1.5 litres cold water"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Rinse the fish bones and heads under cold water, cut out any gills, and chop the bones into pieces that fit your pot.",
+      "seconds": 300,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Gills and blood make a stock bitter and muddy. Rinsing and trimming gives a clean flavour."
+    },
+    {
+      "text": "Slice the onion, leek and celery thinly.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Thin slices give up their flavour fast, which matters here because the stock only simmers for twenty minutes."
+    },
+    {
+      "text": "Melt a little butter in a large pot over medium heat, add the vegetables, cover with a lid ajar and cook for about five minutes, until soft but not coloured.",
+      "seconds": 330,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Sweating the vegetables softens them without browning, so the stock stays pale and delicate.",
+      "ask": "Are the vegetables soft and see-through, with no colour?"
+    },
+    {
+      "text": "Add the fish bones and stir for two minutes, until the bones turn opaque and white.",
+      "seconds": 130,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A short stir on the heat firms the bones slightly. It also draws out the first of their flavour."
+    },
+    {
+      "text": "Pour in the wine and let it bubble for one minute, then add the parsley stems, bay leaf and peppercorns.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Wine adds a gentle acidity that brightens the stock. The herbs are light, because fish stock is delicate."
+    },
+    {
+      "text": "Pour in just enough cold water to cover the bones, then bring slowly to a bare simmer, skimming off any foam.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cold water draws out the flavour gently. Skimming keeps the stock clear, and a hard boil would cloud it.",
+      "ask": "Are only a few small bubbles breaking the surface?"
+    },
+    {
+      "text": "Simmer very gently for twenty minutes and no longer.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Fish bones are fragile. Longer than twenty or thirty minutes and the stock turns bitter and cloudy.",
+      "ask": "Is the stock barely moving, with only the odd bubble?"
+    },
+    {
+      "text": "Strain the stock through a fine sieve lined with a clean cloth, without pressing.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Pressing pushes out cloudy sediment. Letting it drip gives a clear stock."
+    },
+    {
+      "text": "Cool the stock quickly in a sink of cold water, then chill it, and use it within two days or freeze it.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Fish stock spoils quicker than meat stock, so cool it fast. It freezes well for three months."
+    }
+  ]
+}

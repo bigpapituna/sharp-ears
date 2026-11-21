@@ -32,8 +32,9 @@ class ColourWordsTest {
             pairs.findAll(line).forEach { m -> checked++; assertEquals(line, NoteColours.WHITE.first { it.name == m.groupValues[1] }.animal.word, m.groupValues[2]) }
             letterFirst.findAll(line).forEach { m -> assertEquals(line, byLetter(m.groupValues[1][0]).name to byLetter(m.groupValues[1][0]).animal.word, m.groupValues[2] to m.groupValues[3]) }
             colourLetter.findAll(line).forEach { m -> assertEquals(line, byLetter(m.groupValues[2][0]).name, m.groupValues[1]) }
-            // Settings and the skin's own words list the table: "C red, D orange, E yellow ...".
-            Regex("\\b([A-G]) ($colour)\\b").findAll(line).forEach { m -> assertEquals(line, byLetter(m.groupValues[1][0]).name, m.groupValues[2]) }
+            // Settings and the skin's own words list the table: "C red, D orange, E yellow ...". cook-basics3: a pair is never followed
+            // by another word ("Next: the lesson A red wine reduction" is an article, not the key A).
+            Regex("\\b([A-G]) ($colour)\\b(?! [a-z])").findAll(line).forEach { m -> assertEquals(line, byLetter(m.groupValues[1][0]).name, m.groupValues[2]) }
         }
         assertTrue("found the pairs: $checked", checked >= 10)
     }

@@ -1,0 +1,76 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Use a whisk or fork to break up any lumps.",
+    "The baking powder does the work that yeast would, so this bread needs no rise."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Thick yogurt works best. Thin yogurt makes a sticky dough.",
+    "If it is too dry, add a spoonful of water. If too wet, add a spoonful of flour."
+   ],
+   "ask": [
+    "Does it hold together in a rough mass?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Add a dusting of flour if it sticks, but only a little.",
+    "It should feel like soft clay or an earlobe."
+   ],
+   "ask": [
+    "Is it smooth and a little tacky?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Cover it so a dry skin does not form.",
+    "Rest it longer, up to an hour, if you are not ready."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Cut the dough in half, then halve them once more and split two pieces into three.",
+    "Keep the balls covered while you work."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Do not oil the pan. Dry heat gives the best bubbles and brown spots.",
+    "A cast-iron pan holds heat well and gives the best result."
+   ],
+   "ask": [
+    "Does a pinch of flour brown at once?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Roll from the centre outward, and turn the dough often.",
+    "Do not worry about a perfect circle. Rustic is right."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Press down on any large bubbles with a folded cloth if you wish.",
+    "Cook for the shortest time that gives brown spots. Overcooked bread turns crisp."
+   ],
+   "ask": [
+    "Is it puffed, with golden brown spots?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Wrap the stack in a clean cloth. Foil would make the bread soggy.",
+    "Chopped herbs and salt on the butter make them extra good."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Tear and scoop. Flatbread is a spoon and a plate in one.",
+    "Use them as wraps for leftover meat and salad."
+   ]
+  }
+ }
+}

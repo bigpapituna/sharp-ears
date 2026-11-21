@@ -1,0 +1,95 @@
+{
+  "id": "ground-meat-shaping",
+  "title": "Shaping meatballs and burgers",
+  "serves": 0,
+  "minutes": 55,
+  "ingredients": [
+    "500 g minced beef or pork, or a mix",
+    "3 tablespoons dried breadcrumbs",
+    "3 tablespoons milk",
+    "1 small onion, finely grated",
+    "1 clove garlic, grated",
+    "1 egg",
+    "a small handful of chopped parsley",
+    "1 teaspoon salt and black pepper",
+    "a little oil, for the pan"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Keep the minced meat in the fridge until you are ready to work, and wash your hands well after touching it.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold meat stays firm and the fat stays solid, so the meatballs stay juicy. Raw meat also carries bacteria."
+    },
+    {
+      "text": "Stir the breadcrumbs and milk together in a large bowl, and leave them for five minutes to make a paste.",
+      "seconds": 330,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "This paste, called a panade, holds moisture in the meat. It keeps the meatballs tender and not rubbery.",
+      "ask": "Has the paste soaked up the milk and turned soft?"
+    },
+    {
+      "text": "Grate the onion and garlic, and chop the parsley.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Grated onion melts into the meat, so it adds moisture and flavour without crunchy bits."
+    },
+    {
+      "text": "Add the meat, the onion, garlic, parsley, egg, salt and pepper to the bowl of paste.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Salt in the mix seasons the meat all the way through. The egg and the paste bind it."
+    },
+    {
+      "text": "Mix with your fingertips for about thirty seconds, just until everything is combined.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Overworking the meat makes the mixture tight and rubbery. A light touch keeps meatballs tender.",
+      "ask": "Is it just combined, with no pools of egg?"
+    },
+    {
+      "text": "Fry a small spoonful in a little oil until cooked through, then taste it and adjust the seasoning.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Raw meat cannot be tasted. A small test fry tells you whether the mix needs more salt or herbs before you shape it.",
+      "ask": "Does the test piece taste well seasoned?"
+    },
+    {
+      "text": "Wet your hands and roll the mixture into balls of equal size, or flatten it into patties with a shallow dip in the middle.",
+      "seconds": 420,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "Wet hands stop the meat sticking. Equal sizes cook at the same speed. A dip stops patties puffing up in the middle.",
+      "ask": "Are they all about the same size?"
+    },
+    {
+      "text": "Chill the shaped meat on the tray for twenty minutes.",
+      "seconds": 1200,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Cold, firm meat holds its shape in the pan and does not fall apart when turned."
+    },
+    {
+      "text": "Brown them in a hot pan with a little oil for about eight minutes, turning, until they reach 71 degrees Celsius, or 160 Fahrenheit, inside.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Ground meat must be cooked right through, because bacteria spread through the mix. A thermometer is the surest check.",
+      "ask": "Are they brown all over and firm to the touch?"
+    },
+    {
+      "text": "Rest them for two minutes, then serve them in sauce or in a bun.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Resting lets the juices settle, so each bite stays juicy."
+    }
+  ]
+}

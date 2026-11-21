@@ -1,0 +1,97 @@
+{
+  "id": "brown-sauce",
+  "title": "A brown sauce",
+  "serves": 0,
+  "minutes": 90,
+  "ingredients": [
+    "1 litre beef or chicken stock, kept warm",
+    "30 g butter or 2 tablespoons oil",
+    "1 onion, finely diced",
+    "1 carrot, finely diced",
+    "1 celery stalk, finely diced",
+    "2 tablespoons tomato paste",
+    "30 g plain flour",
+    "1 bay leaf and a sprig of thyme",
+    "a few peppercorns",
+    "salt"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Warm the stock in a pot over low heat, so it is hot when you need it.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Hot stock goes into the browned flour without clumping. Cold stock would lump and stall the sauce."
+    },
+    {
+      "text": "Dice the onion, carrot and celery finely and evenly.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Small, even pieces brown at the same speed and give up their flavour quickly into the sauce."
+    },
+    {
+      "text": "Heat the butter in a heavy pot over medium-high heat and cook the vegetables, stirring, for about eight minutes, until deeply golden brown.",
+      "seconds": 480,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Browning the vegetables builds the dark, savoury flavour. Pale vegetables will give a pale, flat sauce.",
+      "ask": "Are the vegetables a deep golden brown, with a few dark edges?"
+    },
+    {
+      "text": "Stir in the tomato paste and cook for two minutes, until it darkens to a brick red.",
+      "seconds": 130,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cooking the paste takes away its raw tinny taste and turns it deep and sweet.",
+      "ask": "Has the paste turned from bright red to a dark brick colour?"
+    },
+    {
+      "text": "Sprinkle over the flour and stir for about four minutes, until it turns the colour of toast.",
+      "seconds": 250,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Browning the flour in the fat makes a brown roux. It thickens the sauce and adds a nutty, toasty flavour.",
+      "ask": "Does the flour smell toasty, and has it turned light brown?"
+    },
+    {
+      "text": "Add the warm stock a ladleful at a time, stirring until smooth after each, then add the bay leaf, thyme and peppercorns.",
+      "seconds": 240,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Adding stock slowly lets the flour swell evenly. All at once, and the sauce lumps.",
+      "ask": "Is the sauce smooth, with no floury lumps?"
+    },
+    {
+      "text": "Bring to a boil, then turn the heat low and simmer gently, partly covered, for about forty-five minutes, skimming off any foam and fat.",
+      "seconds": 2700,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "A slow simmer cooks out the floury taste and concentrates the flavour. Skimming gives a clear, glossy sauce.",
+      "ask": "Is it barely bubbling, with the sauce slowly reducing?"
+    },
+    {
+      "text": "Strain the sauce through a fine sieve into a clean pan, pressing the vegetables to squeeze out all the flavour.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The vegetables have given everything. Pressing them leaves a smooth sauce with all their flavour."
+    },
+    {
+      "text": "Simmer the strained sauce for ten minutes more, until it is glossy and coats the back of a spoon.",
+      "seconds": 600,
+      "timer": false,
+      "checkIn": 120,
+      "chat": "This last reduction makes it a home version of demi-glace: darker, glossier and more concentrated.",
+      "ask": "Does it coat the spoon, with a glossy shine?"
+    },
+    {
+      "text": "Taste, season with salt, and pour into small tubs or an ice cube tray to freeze in portions.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A spoonful of this sauce lifts a pan sauce, a gravy or a stew. Frozen cubes keep for three months."
+    }
+  ]
+}

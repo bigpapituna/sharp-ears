@@ -1,0 +1,86 @@
+{
+  "id": "teriyaki-glaze",
+  "title": "A teriyaki glaze",
+  "serves": 0,
+  "minutes": 25,
+  "ingredients": [
+    "4 tablespoons soy sauce",
+    "4 tablespoons mirin",
+    "2 tablespoons sake or water",
+    "1 tablespoon sugar",
+    "1 clove garlic, grated",
+    "a 2 cm piece of ginger, grated",
+    "1 teaspoon cornflour mixed with 1 tablespoon cold water, optional",
+    "sesame seeds, to finish"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Grate the garlic and ginger finely.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Finely grated aromatics dissolve into the glaze, so you do not need to strain it."
+    },
+    {
+      "text": "Put the soy sauce, mirin, sake, sugar, garlic and ginger in a small pan and stir.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Teriyaki is simple: salty soy, sweet mirin and a little sugar, thickened by simmering. Balance is the aim."
+    },
+    {
+      "text": "Warm the pan over medium-low heat, stirring until the sugar dissolves.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Dissolving the sugar before boiling gives a smooth glaze with no gritty sugar at the bottom.",
+      "ask": "Has the sugar dissolved and the sauce started to steam?"
+    },
+    {
+      "text": "Simmer for six to eight minutes, until the glaze has reduced by about a third and is glossy.",
+      "seconds": 420,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Reducing concentrates the sugars and the soy. The glaze turns syrupy and sticks to food.",
+      "ask": "Has the glaze reduced and turned syrupy, with large glossy bubbles?"
+    },
+    {
+      "text": "Check that the glaze coats the back of a spoon, remembering that it thickens as it cools.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A hot glaze looks thinner than it will be on the food. Test a spoonful on a cold plate.",
+      "ask": "Does it coat the spoon, with a clean line when you draw a finger across?"
+    },
+    {
+      "text": "For a thicker glaze, stir in the cornflour mixture and simmer for one minute, until it turns glossy.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cornflour thickens without more reduction. Add it a little at a time, as it is easy to overdo."
+    },
+    {
+      "text": "Taste, and adjust with a splash of water if it is too salty, or a little more sugar if it is too sharp.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Soy brands differ in saltiness. A quick taste tells you whether the glaze needs water or sweetness.",
+      "ask": "Does it taste salty and sweet, in balance?"
+    },
+    {
+      "text": "Brush the glaze over salmon, chicken or tofu during the last few minutes of cooking, and once more at serving.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sugar burns, so glaze late. A thin coat, brushed on near the end, caramelises into a shiny finish."
+    },
+    {
+      "text": "Scatter on sesame seeds, and keep any spare glaze in a jar in the fridge for up to two weeks.",
+      "seconds": 45,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "It keeps well, since the soy and sugar preserve it. It makes a fast dinner on a weeknight."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "toast-grind-spices",
+  "title": "Toasting and grinding spices",
+  "serves": 0,
+  "minutes": 15,
+  "ingredients": [
+    "2 tablespoons cumin seeds",
+    "2 tablespoons coriander seeds",
+    "1 teaspoon fennel seeds",
+    "1 teaspoon black peppercorns",
+    "1 dried chilli, optional",
+    "a mortar and pestle or spice grinder",
+    "a small airtight jar"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Measure the whole spices onto a small plate, and have a cold plate ready beside the stove.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Spices toast in seconds. Have everything laid out first, so none of them burn while you hunt for a plate."
+    },
+    {
+      "text": "Heat a dry pan over medium-low heat for one minute, with no oil.",
+      "seconds": 70,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Oil is not needed. Dry heat brings out the oils inside the seeds, which is where the flavour is."
+    },
+    {
+      "text": "Add the cumin and coriander seeds, and shake the pan often for about two minutes, until fragrant and a shade darker.",
+      "seconds": 130,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Toasting deepens the flavour and takes away the raw, dusty taste of dried spices.",
+      "ask": "Can you smell the spices, warm and nutty?"
+    },
+    {
+      "text": "Add the fennel seeds and peppercorns and toast for thirty seconds more.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Fennel and pepper are smaller and toast faster. They go in later so everything finishes together."
+    },
+    {
+      "text": "Tip the spices onto the cold plate at once and spread them out.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A hot pan keeps cooking the spices. The cold plate stops them going bitter."
+    },
+    {
+      "text": "Let the spices cool completely, then grind them in a mortar or spice grinder until fine.",
+      "seconds": 300,
+      "timer": true,
+      "checkIn": 0,
+      "chat": "Warm spices grind into a paste because their oils are still soft. Cool ones turn to a dry, fragrant powder.",
+      "ask": "Are the spices cool and brittle?"
+    },
+    {
+      "text": "Sift the ground spice through a sieve and return any coarse bits to the mortar.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sifting keeps the texture even. Coarse husks make a gritty mix."
+    },
+    {
+      "text": "Pour the ground spice into a small jar, close the lid, and keep it in a dark cupboard for up to three months.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Ground spices lose their flavour within weeks. Small batches, freshly made, taste far better than a jar from the shop."
+    }
+  ]
+}

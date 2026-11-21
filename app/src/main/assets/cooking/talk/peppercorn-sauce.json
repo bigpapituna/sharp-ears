@@ -1,0 +1,82 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Rock the pan edge over the pepper on the board and press down. A rolling pin works as well.",
+    "Cracked pepper smells sharper than whole peppercorns. Stand back a little to avoid the dust."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Open the brandy and the mustard before the pan is hot. Fumbling with a lid mid-sauce is how things catch.",
+    "Measure the stock into a jug. It pours more neatly than from a carton."
+   ]
+  },
+  "2": {
+   "chat": [
+    "A pale, thin film of fat is plenty. Too much fat makes the sauce greasy.",
+    "Keep the steak somewhere warm, loosely covered, while you work. It needs the rest anyway."
+   ],
+   "ask": [
+    "Are the dark browned bits still stuck to the pan?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Stir often so the shallot softens in the fat, not browns.",
+    "The cooked-on bits begin to lift as the shallot gives off moisture."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Do not walk away. Pepper scorches quickly and turns bitter.",
+    "A fragrant, slightly sneezy smell tells you the oils are waking."
+   ],
+   "ask": [
+    "Does the pan smell warm and peppery?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Pour the brandy off the heat. Brandy near a flame can flare up and singe your sleeve.",
+    "Stand back a little. The fumes are strong, and you do not want to breathe them straight in."
+   ],
+   "ask": [
+    "Do you see the bubbles slowing and the smell turning milder?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "A wider pan reduces faster. This is one reason sauces are made in a frying pan.",
+    "Keep the simmer lively but steady. A weak simmer takes twice as long."
+   ],
+   "ask": [
+    "Is the sauce visibly lower and darker?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Simmer gently and stir now and then. A hard boil can make cream split and turn grainy.",
+    "A sauce thickens more as it cools. Stop while it still looks a little loose."
+   ],
+   "ask": [
+    "Does it coat the spoon smoothly?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Add salt only after tasting. The stock and the steak juices are already salty.",
+    "If the pepper is too fierce, a spoonful more cream calms it."
+   ],
+   "ask": [
+    "Does the pepper hum rather than burn?"
+   ]
+  },
+  "9": {
+   "chat": [
+    "Spoon the sauce around the steak as well as over it, so the crust stays crisp.",
+    "Leftover sauce keeps for two days in the fridge and reheats gently over low heat."
+   ]
+  }
+ }
+}

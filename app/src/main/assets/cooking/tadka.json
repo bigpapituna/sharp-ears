@@ -1,0 +1,80 @@
+{
+  "id": "tadka",
+  "title": "Tadka: tempering spices",
+  "serves": 0,
+  "minutes": 10,
+  "ingredients": [
+    "2 tablespoons ghee or neutral oil",
+    "1 teaspoon cumin seeds",
+    "1 teaspoon black mustard seeds",
+    "2 dried red chillies",
+    "3 cloves garlic, thinly sliced",
+    "a pinch of asafoetida, optional",
+    "a few curry leaves, optional",
+    "a pot of cooked dal or plain lentils to finish"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Have the spices, garlic, chillies and the pot of dal beside the stove, with a lid within reach.",
+      "seconds": 180,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A tadka takes under a minute. Once the oil is hot, there is no time to measure or hunt."
+    },
+    {
+      "text": "Heat the ghee in a small pan over medium heat, until it shimmers.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The oil must be hot enough to make the seeds pop, but not smoking. This is the heart of the technique.",
+      "ask": "Is the ghee hot, with a thin shimmer on the surface?"
+    },
+    {
+      "text": "Add the mustard seeds and cover the pan, then wait until the popping slows, about thirty seconds.",
+      "seconds": 40,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Mustard seeds pop open and release a nutty flavour. The lid keeps them from jumping out.",
+      "ask": "Is the popping slowing down?"
+    },
+    {
+      "text": "Add the cumin seeds and the dried chillies, and stir for ten seconds.",
+      "seconds": 20,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cumin seeds brown very fast. A few seconds in hot oil releases their aroma and turns them a deeper brown."
+    },
+    {
+      "text": "Add the garlic and the asafoetida, and stir until the garlic is just golden, about fifteen seconds.",
+      "seconds": 25,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Garlic goes in last because it burns first. Golden is the aim. Browner turns it bitter.",
+      "ask": "Is the garlic pale golden?"
+    },
+    {
+      "text": "Pour the sizzling mixture over the dal at once, and add the curry leaves if you have them.",
+      "seconds": 30,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The oil and spices hit the dal while still hot. The sizzle carries the flavour into the dish."
+    },
+    {
+      "text": "Cover the pot for one minute, so the aroma settles into the dal, then stir.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Covering traps the steam and the perfume. Stirring after a minute spreads it evenly.",
+      "ask": "Does the dal smell fragrant and toasty?"
+    },
+    {
+      "text": "Taste the dal and add salt or lemon juice if it needs it, then serve with rice or flatbread.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "The tadka should lift the dal, not dominate it. Taste before you add anything else.",
+      "ask": "Does it taste savoury, nutty and fragrant?"
+    }
+  ]
+}

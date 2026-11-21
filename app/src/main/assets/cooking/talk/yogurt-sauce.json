@@ -1,0 +1,70 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Leave the skin on for colour, but wash it well. Peel it if it is waxed or bitter.",
+    "Remove the seeds first if they are large and watery."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Leave the sieve over a bowl so you can see how much water comes out.",
+    "Do not add more salt now. Some will stay on the cucumber, and that is enough."
+   ],
+   "ask": [
+    "Is there liquid collecting under the sieve?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Twist the cloth, and press from all sides.",
+    "A handful of cucumber should feel like soft crumble, not wet pulp."
+   ],
+   "ask": [
+    "Is it dry enough to crumble?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Greek yogurt gives the best body. Ordinary yogurt can be strained through a cloth for an hour.",
+    "Full-fat yogurt tastes rich and stays creamy. Low-fat can taste thin."
+   ]
+  },
+  "4": {
+   "chat": [
+    "The salt helps the garlic mellow and dissolve into the yogurt.",
+    "Let the bowl stand for a few minutes. The garlic gets milder in the yogurt."
+   ]
+  },
+  "5": {
+   "chat": [
+    "Dill gives a Greek style. Mint gives a lighter, fresher one.",
+    "Reserve a little herb for the top."
+   ],
+   "ask": [
+    "Is it evenly mixed?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Yogurt can taste flat when cold. A little more salt and lemon wake it up.",
+    "Add lemon a drop at a time, until the sauce tastes bright."
+   ],
+   "ask": [
+    "Is it fresh, creamy and balanced?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Toast whole cumin seeds in a dry pan for a minute, then crush them.",
+    "A little grated tomato or finely sliced onion makes a good variation."
+   ]
+  },
+  "8": {
+   "chat": [
+    "Stir before serving, since it may weep a little liquid.",
+    "Serve it cold alongside hot, spicy food. The contrast is the whole point."
+   ]
+  }
+ }
+}

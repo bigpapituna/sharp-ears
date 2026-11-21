@@ -1,0 +1,81 @@
+{
+  "id": "red-wine-reduction",
+  "title": "A red wine reduction",
+  "serves": 0,
+  "minutes": 30,
+  "ingredients": [
+    "2 shallots, finely chopped",
+    "300 ml red wine, a bold one you would drink",
+    "150 ml beef or chicken stock",
+    "1 sprig of thyme",
+    "1 teaspoon sugar or balsamic vinegar, if needed",
+    "30 g cold butter, cubed",
+    "salt and black pepper",
+    "a little oil or butter, for the pan"
+  ],
+  "skill": true,
+  "steps": [
+    {
+      "text": "Chop the shallots finely and cut the cold butter into small cubes.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Shallots melt into the sauce and add sweetness. Cold butter at the end adds gloss."
+    },
+    {
+      "text": "Soften the shallots in a little butter or oil in a small pan over medium heat for about three minutes.",
+      "seconds": 200,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "A short sweat takes the rawness off the shallot and brings out its sweetness, which will balance the wine's acid.",
+      "ask": "Are the shallots soft and see-through, with no colour?"
+    },
+    {
+      "text": "Pour in the wine, add the thyme, and boil hard for about ten minutes, until the wine has reduced by about two thirds and looks syrupy.",
+      "seconds": 600,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Reducing boils off alcohol and water, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down.",
+      "ask": "Is the wine visibly lower, dark and syrupy?"
+    },
+    {
+      "text": "Add the stock and boil for about six minutes, until it has reduced by half and is a little syrupy.",
+      "seconds": 380,
+      "timer": true,
+      "checkIn": 120,
+      "chat": "Stock adds body and savoury depth, so the sauce does not taste of wine alone.",
+      "ask": "Is the sauce dark, glossy and about half its volume?"
+    },
+    {
+      "text": "Taste, and add a pinch of sugar or a little balsamic if the sauce is sharp, and a pinch of salt if it is flat.",
+      "seconds": 90,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Different wines vary in sweetness and acid, so tasting at this point decides what the sauce needs.",
+      "ask": "Does it taste deep and fruity, without any harsh sourness?"
+    },
+    {
+      "text": "Take out the thyme, take the pan off the heat, and whisk in the cold butter a cube at a time until the sauce is glossy.",
+      "seconds": 150,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Cold butter, swirled in off the heat, thickens and polishes the sauce. This technique is called mounting with butter.",
+      "ask": "Is the sauce glossy and a little thicker?"
+    },
+    {
+      "text": "Spoon the sauce over steak, roast beef, duck or mashed potato at once.",
+      "seconds": 60,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Red wine reduction belongs with rich, savoury meat, which balances its sharp fruit."
+    },
+    {
+      "text": "If the sauce is too thin, boil it a little longer. If it is too thick or too sharp, loosen it with a splash of stock.",
+      "seconds": 120,
+      "timer": false,
+      "checkIn": 0,
+      "chat": "Sauces change as they cool, so aim for slightly thinner than you want. A quick fix with stock keeps it smooth.",
+      "ask": "Does it coat the spoon, with a clean line when you draw a finger across?"
+    }
+  ]
+}

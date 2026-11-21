@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Pick a jar that the vegetables fill snugly. Too much empty space lets pieces float.",
+    "Wide-mouthed jars are easier to fill and to clean."
+   ]
+  },
+  "1": {
+   "chat": [
+    "A sharp knife or a mandoline gives the thinnest slices. Mind your fingers.",
+    "Cut cucumbers into rounds, carrots into ribbons and red onions into half moons."
+   ],
+   "ask": [
+    "Are they thin enough to bend?"
+   ]
+  },
+  "2": {
+   "chat": [
+    "Tap the jar on the counter to settle the pieces.",
+    "Garlic, dill seeds or a bay leaf make good extras."
+   ]
+  },
+  "3": {
+   "chat": [
+    "Do not boil it hard. Boiling drives off the vinegar's sharpness.",
+    "The brine should taste sharp and a little sweet, like a sweet-and-sour sauce."
+   ],
+   "ask": [
+    "Is the liquid clear, with no grains?"
+   ]
+  },
+  "4": {
+   "chat": [
+    "Press the vegetables down with a clean spoon to release air bubbles.",
+    "If they float, put a small piece of baking paper on top."
+   ],
+   "ask": [
+    "Is everything under the liquid?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Do not put a hot jar straight into the fridge. It can crack, and it will warm everything else.",
+    "The pink colour comes from the acid reacting with the onion's natural pigment."
+   ],
+   "ask": [
+    "Is the jar cool and the colour bright?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Pickles keep for two weeks in the fridge.",
+    "Reuse the brine to pickle a second batch of vegetables."
+   ]
+  },
+  "7": {
+   "chat": [
+    "Take a piece out with a clean fork each time. Fingers spoil the jar.",
+    "A sharper pickle suits rich food. A sweeter one suits spicy food."
+   ],
+   "ask": [
+    "Are they tangy, with a little sweetness?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Leftover brine keeps in the jar. Add fresh slices to it.",
+    "Chop pickled onion into a salsa or a potato salad."
+   ]
+  }
+ }
+}

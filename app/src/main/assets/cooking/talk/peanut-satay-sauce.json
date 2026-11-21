@@ -1,0 +1,73 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Shake the pan often. Nuts go from golden to burnt in seconds.",
+    "Tip them onto a cool plate, so they stop cooking."
+   ]
+  },
+  "1": {
+   "chat": [
+    "A spoon edge peels ginger fast, with less waste than a knife.",
+    "A fine grater gives pieces small enough to melt into the sauce."
+   ]
+  },
+  "2": {
+   "chat": [
+    "Stir constantly. Garlic and paste can scorch fast in a small pan.",
+    "A slight darkening of the paste means it is ready."
+   ],
+   "ask": [
+    "Is it fragrant, with no burnt smell?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Use smooth peanut butter without added sugar, so you control the sweetness.",
+    "Stir until the paste coats the pan."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Whisk if lumps remain. A small whisk works well here.",
+    "Use the cream from the top of the tin first. It is the richest part."
+   ],
+   "ask": [
+    "Is it smooth and creamy?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "Keep the heat low. A hard boil splits the oil from the peanut butter.",
+    "Scrape the corners of the pan. That is where the sauce sticks first."
+   ],
+   "ask": [
+    "Is it thick, with slow bubbles?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Add the water a splash at a time. It is easy to thin, and hard to thicken.",
+    "For noodles, make it looser. For dipping, keep it thicker."
+   ],
+   "ask": [
+    "Is it pourable but still thick?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Too sweet needs lime. Too salty needs sugar or water. Too flat needs soy.",
+    "Add chilli flakes if you want more heat."
+   ],
+   "ask": [
+    "Is it balanced, with a bright finish?"
+   ]
+  },
+  "8": {
+   "chat": [
+    "Loosen cold sauce with a splash of hot water before using.",
+    "Toss it through cold noodles with cucumber and spring onion for a quick meal."
+   ]
+  }
+ }
+}

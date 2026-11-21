@@ -1,0 +1,85 @@
+{
+ "steps": {
+  "0": {
+   "chat": [
+    "Small cubes melt faster than a block, so the sauce never has to wait for a big piece to give way.",
+    "Cold butter also keeps the pan cool. Warm butter would melt in a rush and the sauce would turn oily."
+   ]
+  },
+  "1": {
+   "chat": [
+    "Shallots are milder and sweeter than onion, which suits a delicate sauce.",
+    "Cut them small enough that nobody notices them in the sauce."
+   ]
+  },
+  "2": {
+   "chat": [
+    "The vinegar and wine give the sharpness that cuts through all that butter later.",
+    "Watch the last minute closely. Once the liquid is nearly gone, the shallots can catch and scorch quickly."
+   ],
+   "ask": [
+    "Do the shallots look glossy, with almost no liquid left?"
+   ]
+  },
+  "3": {
+   "chat": [
+    "Cream adds a little protein that helps bind the butter. It is a safety net.",
+    "Heat this low is deliberate. Everything from here on happens at a gentle warmth."
+   ]
+  },
+  "4": {
+   "chat": [
+    "Whisk steadily rather than fast. The aim is to combine, not to beat in air.",
+    "If the first cubes seem slow to melt, the heat is fine. Patience at the start sets the pace for the rest."
+   ],
+   "ask": [
+    "Has the first butter blended in, with no oily streaks?"
+   ]
+  },
+  "5": {
+   "chat": [
+    "If the base of the pan feels hot to your hand, lift it off the heat and keep whisking.",
+    "Put the pan on and off the heat in short turns, like a slow dance."
+   ],
+   "ask": [
+    "Does it coat the whisk like thin cream, without looking oily?"
+   ]
+  },
+  "6": {
+   "chat": [
+    "Add the lemon a drop at a time. Too much thins the sauce and turns it sour.",
+    "Butter masks salt. Taste once after seasoning, wait a moment and taste once more."
+   ],
+   "ask": [
+    "Is it buttery and bright, with no sharp acid on its own?"
+   ]
+  },
+  "7": {
+   "chat": [
+    "Warm the bowl first with hot water. A cold bowl would chill the sauce and make it stiff.",
+    "Press lightly with the back of a spoon. Hard pressing pushes through small bitter bits."
+   ]
+  },
+  "8": {
+   "chat": [
+    "A thermos, pre-warmed, is a useful way to hold this sauce if you have one.",
+    "If it cools and thickens, whisk it over barely warm water until it loosens."
+   ]
+  },
+  "9": {
+   "chat": [
+    "Whisk from the middle of the bowl outward in small circles, as if you were coaxing it back together.",
+    "If the sauce will not come back, start a fresh spoonful of cream in a clean pan and whisk the broken sauce into it."
+   ],
+   "ask": [
+    "Is it creamy and even, with no shiny pools?"
+   ]
+  },
+  "10": {
+   "chat": [
+    "A little goes a long way. A spoonful over each plate is plenty.",
+    "Pour it around the food, not over the crispy parts, so the crust stays crisp."
+   ]
+  }
+ }
+}
