@@ -3919,3 +3919,35 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Recipe page: the old "New to X? A N-minute lesson" is "Learn this first: <lesson title>, N min", the same Kitchen.skillsOf
   keyword map (bundled and library recipes alike), the first of the dish's skills not done.
 - Not changed: Courses.path(COOKING) (the count, a lesson's shelf name), Narration.nextSkill's prefetch (SKILL_GROUPS order).
+
+## cook-variety: a different opener every time (2026-11-20, branch `cook-variety` from cook-video 2.35.0 521b3e0e; version not bumped)
+- Roy: "I don't want it to be repetitive each time they start a recipe; I want something different every time."
+- Bags (engine/praise/PaceBags.kt): DINNER_START (the recipe page, shown), CHAT_START (the first step, Chatty, said) and
+  DINNER_DONE (a dinner's finish) 15 -> 60 lines. Six new bags for the moment: OPEN_FIRST 30, OPEN_REPEAT 25, OPEN_LATE 25,
+  OPEN_WEEKEND 25, OPEN_QUICK 25, OPEN_SLOW 25 (keys open.*). Shuffle-bag rules as before (PraiseBags, per profile). The new
+  start lines and the openers name no dinner (they are said for skills and desserts too) and no time of day (only OPEN_LATE).
+- Per recipe: 3 or 4 openers that name the dish for each of the 52 bundled recipes and lessons and the 100 library recipes
+  (608 lines) in app/src/main/assets/cooking/openers/openers.json, {"openers": {"<id>": [lines]}}, read by
+  engine/cooking/CookOpeners.kt (strict parse; a missing or bad file is logged and the bags play). Not recipe.json or
+  talk.json: installed older versions parse both strictly (Recipes.parse, Talks.parse fail on an unknown key) and would drop the
+  recipe or its talk. A library recipe staged later has none until the asset lists it. A subfolder, because RecipeTest takes
+  every top-level assets/cooking/*.json but coach_* for a recipe.
+- Choice (CookOpeners.kinds / pick): GENERIC (the moment's own bag) always; RECIPE when the dish has openers; FIRST when this
+  profile never finished it (Cookbook.cooks(), every cook that reached its finish, no new record), else REPEAT; LATE 21:00 to
+  03:59; WEEKEND Saturday and Sunday; QUICK at 25 minutes or less, SLOW at 75 or more. Weighted draw: FIRST 5, RECIPE 4,
+  GENERIC 4, LATE 3, REPEAT 2, WEEKEND 2, QUICK 2, SLOW 2 (GENERIC is at least a fifth of any draw). The page's kind is not
+  drawn at the first step within 30 minutes (CookOpeners.echo, in memory). ui/cooking/Heated.opener draws the kind, then its
+  bag through Heated.next (the heat dial as before); logs "cook: <id> opener <kind> of <kinds>: ...". Kids: cooking is
+  grown-ups only, nothing changed there. The recipe page line is still shown only, never said (as before).
+- Voice: the bag lines are in CookLines.fixed (kitchen pack), a dish's openers in CookLines.of (its recipe unit, hosted with
+  its lines; knife-cuts' stay in the starter). The export marks them kind "opener" (cooking_gap.py: a bag kind, no sweet take).
+  2026-11-20 run (COOK_RECIPES = the library and trending/2026-W45): 12,857 lines, 984 takes without Liam = 290 bag + 608
+  opener + 86 old _s rows; 898 new rows in scripts/liam_cooking_gap.json and appended to coach_cooking.json. Until the render
+  lands, with the coach on they are shown on a card, not said (Voice.silent); at a heat dial a bag draws its recorded lines.
+- Tests: PaceBagsTest (sizes, rules, the new lines' words, rounds across a restart), CookOpenersTest (kinds by time, day,
+  minutes and history, the echo, the weights, every bundled and library id covered, the lines' rules, CookLines.of, the strict
+  parse), KitchenFixWiringTest and HeatDialTest pins. Keyless 2,326, afterdark 2,409: PopPrivateTest fails (no
+  secrets.properties) and, afterdark, CoachRulesTest's "Liam narrates every grown-up line" (the 290 bag lines, all in the gap
+  list) until the render. assembleDebug passed. Not run on an emulator or a phone; not pushed.
+- Content: drafted by Sonnet agents to the bags' rules, then reviewed and edited (contractions, articles, nothing that only
+  fits some recipes). The lines live only in PaceBags.kt and openers.json; edit them there.

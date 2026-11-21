@@ -220,7 +220,10 @@ class HeatDialTest {
         assertTrue("play.heat[it] ?: Extras.heat(it) ?: Extras.heat(spoken(it)) ?: Heat.DEFAULT" in heated)
         assertTrue("return Praise.bags.heated(bag, said, dial, ::heat)" in heated)
         val session = main("ui/cooking/CookSession.kt")
-        for (b in listOf("CHAT_ASK", "DINNER_DONE", "CHAT_YES", "CHAT_NOT_YET", "CHAT_START", "CHECK_IN")) assertTrue(b, "Heated.next(PaceBag.$b)" in session)
+        for (b in listOf("CHAT_ASK", "DINNER_DONE", "CHAT_YES", "CHAT_NOT_YET", "CHECK_IN")) assertTrue(b, "Heated.next(PaceBag.$b)" in session)
+        // cook-variety: the first step's line is the moment's opener, every kind of it drawn through Heated.next at the dial too.
+        assertTrue("Heated.opener(recipe, PaceBag.CHAT_START" in session)
+        assertTrue("Opener.GENERIC -> next(generic)" in heated && "Opener.RECIPE -> next(CookOpeners.bag(r.id), own)" in heated && "else -> next(kind.bag!!)" in heated)
         assertTrue("pace?.bag?.let(Heated::next)" in session && "Heated.next(\"cook.chef\", play.yesChef)" in session)
         // cook-two: the wait moments are the pair's set while cooking together (CookTwo.waits, CookTwo.waitBag: "cook.wait" alone).
         assertTrue("Heated.next(CookTwo.waitBag(together), CookTwo.waits(play, together).map { it.id }" in session && "Heated.next(\"cook.react.\${w.id}.\$i\", r)" in session)

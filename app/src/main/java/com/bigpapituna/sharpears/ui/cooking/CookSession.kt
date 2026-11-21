@@ -362,7 +362,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             if (at == 0) greetTwo()
             CookTwo.handoffAt(at, swapped, handed, talk)?.let { handOff(it) }
         }
-        if (talk == CookTalk.CHATTY && at == 0) say(Heated.next(PaceBag.CHAT_START))
+        // cook-variety: the opener for the moment (Heated.opener), CHAT_START's place; the page's kind is not drawn again so soon.
+        if (talk == CookTalk.CHATTY && at == 0) say(Heated.opener(recipe, PaceBag.CHAT_START, kitchen.book.cooks(), page = false))
         say(step.text, onScreen = true)
         // cook-talk: the step's next tip in turn (its chat, then its talk file's), never one this cook has heard; none once all are.
         if (talk == CookTalk.CHATTY) turns.tip(recipe, at, talkLines, heard)?.let { tip ->
