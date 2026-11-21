@@ -24,7 +24,8 @@ const val COOK_DINNERS_ID = "cook-dinners"
 data class SkillGroup(val id: String, val title: String, val about: String, val ids: List<String>)
 
 /**
- * 2.32.0 (docs/basics-road.md): the 40 skills in seven groups by kind, from knife and heat to the long pots. cook-shelves: shown
+ * 2.32.0 (docs/basics-road.md): the 40 skills in seven groups by kind, from knife and heat to the long pots; cook-basics3
+ * (docs/basics-road-3.md): 30 more in five groups after them, 70 in twelve. cook-shelves: shown
  * as shelves, all open, in no order (ui/cooking/Skills.kt); the first group's title was "First moves", a stage, now what it
  * holds. Within a group a lesson that names another ("as in the white sauce lesson") still comes after it, but for two asides
  * about leftovers (poach keeps its liquid as a broth, roast chicken its carcass for the stock). Recipes.BUNDLED lists the
@@ -46,6 +47,22 @@ val SKILL_GROUPS: List<SkillGroup> = listOf(
         listOf("vinaigrette", "mayonnaise", "hollandaise", "custard", "pesto")),
     SkillGroup("cook-low-slow", "Low and slow", "Stocks, soups, a curry base and a braise: the long pots.",
         listOf("stock", "broth", "pureed-soup", "curry-base", "braise")),
+    // cook-basics3 (docs/basics-road-3.md): 30 more in five groups, after the seven. A lesson that builds on another comes after
+    // it: veloute after the white sauce, bearnaise after hollandaise, tadka after the spices, fresh pasta after its water.
+    SkillGroup("cook-french-sauces", "French sauces", "Butter, cream, wine and stock: the sauces a restaurant kitchen is built on.",
+        listOf("veloute", "brown-sauce", "red-wine-reduction", "mushroom-cream-sauce", "peppercorn-sauce", "beurre-blanc", "bearnaise")),
+    SkillGroup("cook-stocks", "Stocks", "Vegetable, fish, dashi and brown beef: the liquids that sit under everything.",
+        listOf("vegetable-stock", "fish-stock", "dashi", "brown-beef-stock")),
+    SkillGroup("cook-world-sauces", "Sauces and spice from around the table",
+        "Herbs, yogurt, tahini, peanut, soy and lime: the sauces of the other cuisines in the library.",
+        listOf("fresh-salsa", "chimichurri", "yogurt-sauce", "tahini-sauce", "peanut-satay-sauce", "teriyaki-glaze", "nuoc-cham",
+            "toast-grind-spices", "tadka")),
+    SkillGroup("cook-rice-dough-fryer", "Rice, dough and the fryer",
+        "Rice for the bowls, flatbread and pasta from flour, pickles, and hot oil used safely.",
+        listOf("sushi-rice", "quick-pickles", "flatbread", "fresh-pasta", "deep-frying")),
+    SkillGroup("cook-butter-sugar-meat", "Butter, sugar and meat",
+        "Shaping and mixing: the butter and sugar behind baking, the chocolate and egg whites of dessert, and ground meat.",
+        listOf("compound-butter", "creaming-butter-sugar", "meringue", "melting-chocolate", "ground-meat-shaping")),
 )
 
 /**
@@ -136,6 +153,37 @@ internal val TECHNIQUE_PHOTOS: Map<String, List<List<String>>> = mapOf(
     "pureed-soup" to listOf(listOf("technique_dice", "technique_simmer_boil"), listOf("technique_simmer_boil")),
     "curry-base" to listOf(listOf("technique_dice"), listOf("technique_mince"), listOf("technique_simmer_boil")),
     "braise" to listOf(listOf("technique_sear_crust"), listOf("technique_dice"), listOf("technique_simmer_boil")),
+    // cook-basics3: the 30 more, the same way until their own photos come (scripts/basics3/photos.json has the briefs).
+    "veloute" to listOf(listOf("technique_emulsion"), listOf("technique_simmer_boil")),
+    "brown-sauce" to listOf(listOf("technique_dice", "technique_fond"), listOf("technique_simmer_boil")),
+    "red-wine-reduction" to listOf(listOf("technique_fond"), listOf("technique_simmer_boil")),
+    "mushroom-cream-sauce" to listOf(listOf("technique_pan_hot", "technique_sear_crust"), listOf("technique_fond")),
+    "peppercorn-sauce" to listOf(listOf("technique_fond"), listOf("technique_simmer_boil")),
+    "beurre-blanc" to listOf(listOf("technique_mince", "technique_simmer_boil"), listOf("technique_emulsion")),
+    "bearnaise" to listOf(listOf("technique_emulsion"), listOf("technique_chiffonade")),
+    "vegetable-stock" to listOf(listOf("technique_dice"), listOf("technique_simmer_boil")),
+    "fish-stock" to listOf(listOf("technique_simmer_boil"), listOf("technique_dice")),
+    "dashi" to listOf(listOf("technique_simmer_boil")),
+    "brown-beef-stock" to listOf(listOf("technique_sear_crust"), listOf("technique_simmer_boil")),
+    "fresh-salsa" to listOf(listOf("technique_dice", "technique_mince"), listOf("technique_chiffonade")),
+    "chimichurri" to listOf(listOf("technique_chiffonade", "technique_mince"), listOf("technique_emulsion")),
+    "yogurt-sauce" to listOf(listOf("technique_julienne", "technique_mince"), listOf("technique_chiffonade")),
+    "tahini-sauce" to listOf(listOf("technique_emulsion", "technique_mince"), listOf("technique_emulsion")),
+    "peanut-satay-sauce" to listOf(listOf("technique_mince", "technique_emulsion"), listOf("technique_simmer_boil"), listOf("technique_emulsion")),
+    "teriyaki-glaze" to listOf(listOf("technique_simmer_boil"), listOf("technique_pan_hot")),
+    "nuoc-cham" to listOf(listOf("technique_mince"), listOf("technique_emulsion")),
+    "toast-grind-spices" to listOf(listOf("technique_pan_hot"), listOf("technique_pan_hot")),
+    "tadka" to listOf(listOf("technique_pan_hot", "technique_mince"), listOf("technique_pan_hot")),
+    "sushi-rice" to listOf(listOf("technique_rice_ratio"), listOf("technique_resting")),
+    "quick-pickles" to listOf(listOf("technique_julienne"), listOf("technique_simmer_boil")),
+    "flatbread" to listOf(listOf("technique_pan_hot"), listOf("technique_pan_hot")),
+    "fresh-pasta" to listOf(listOf("technique_resting"), listOf("technique_simmer_boil")),
+    "deep-frying" to listOf(listOf("technique_pan_hot"), listOf("technique_resting")),
+    "compound-butter" to listOf(listOf("technique_mince", "technique_chiffonade"), listOf("technique_resting")),
+    "creaming-butter-sugar" to listOf(listOf("technique_emulsion"), listOf("technique_emulsion")),
+    "meringue" to listOf(listOf("technique_emulsion"), listOf("technique_emulsion")),
+    "melting-chocolate" to listOf(listOf("technique_simmer_boil"), listOf("technique_emulsion")),
+    "ground-meat-shaping" to listOf(listOf("technique_dice", "technique_mince"), listOf("technique_pan_hot")),
     "garlic-tomato-spaghetti" to listOf(listOf("technique_mince"), listOf("technique_chiffonade")),
     "shakshuka" to listOf(listOf("technique_dice"), listOf("technique_simmer_boil")),
     "potato-onion-frittata" to listOf(listOf("technique_dice"), listOf("technique_emulsion")),

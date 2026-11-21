@@ -114,6 +114,37 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "pureed-soup" -> R.drawable.skill_stock
     "curry-base" -> R.drawable.dinner_curry
     "braise" -> R.drawable.dinner_bolognese
+    // cook-basics3: the 30 more borrow the same way until their covers come (scripts/basics3/photos.json `<id>__cover`).
+    "veloute" -> R.drawable.skill_pan_sauce
+    "brown-sauce" -> R.drawable.technique_fond
+    "red-wine-reduction" -> R.drawable.dinner_steak
+    "mushroom-cream-sauce" -> R.drawable.skill_saute_sweat
+    "peppercorn-sauce" -> R.drawable.dinner_steak
+    "beurre-blanc" -> R.drawable.dinner_cod
+    "bearnaise" -> R.drawable.technique_emulsion
+    "vegetable-stock" -> R.drawable.skill_stock
+    "fish-stock" -> R.drawable.skill_stock
+    "dashi" -> R.drawable.skill_stock
+    "brown-beef-stock" -> R.drawable.skill_stock
+    "fresh-salsa" -> R.drawable.technique_dice
+    "chimichurri" -> R.drawable.technique_chiffonade
+    "yogurt-sauce" -> R.drawable.technique_mince
+    "tahini-sauce" -> R.drawable.technique_emulsion
+    "peanut-satay-sauce" -> R.drawable.dinner_turkey_cups
+    "teriyaki-glaze" -> R.drawable.dinner_salmon
+    "nuoc-cham" -> R.drawable.technique_mince
+    "toast-grind-spices" -> R.drawable.dinner_curry
+    "tadka" -> R.drawable.dinner_curry
+    "sushi-rice" -> R.drawable.skill_rice
+    "quick-pickles" -> R.drawable.technique_julienne
+    "flatbread" -> R.drawable.technique_pan_hot
+    "fresh-pasta" -> R.drawable.dinner_spaghetti
+    "deep-frying" -> R.drawable.technique_pan_hot
+    "compound-butter" -> R.drawable.skill_garlic_ginger_herbs
+    "creaming-butter-sugar" -> R.drawable.technique_emulsion
+    "meringue" -> R.drawable.technique_emulsion
+    "melting-chocolate" -> R.drawable.technique_simmer_boil
+    "ground-meat-shaping" -> R.drawable.dinner_bolognese
     "garlic-tomato-spaghetti" -> R.drawable.dinner_spaghetti
     "shakshuka" -> R.drawable.dinner_shakshuka
     "potato-onion-frittata" -> R.drawable.dinner_frittata

@@ -94,3 +94,16 @@ so some are only near: a thermometer step shows an oven, a dough step a stock po
 - pureed-soup (`skill_pureed_soup`): a bowl of smooth orange carrot soup with a swirl of cream. Steps 3 (onions sweating soft), 8 (blending, the jug half full, a towel on the lid).
 - curry-base (`skill_curry_base`): a pan of deep red-brown curry base with chickpeas, oil shining at the edge. Steps 2 (cumin seeds sizzling), 3 (onions deep golden), 7 (the paste thick with oil at its edges).
 - braise (`skill_braise`): beef pieces in a dark glossy sauce in a heavy pot. Steps 2 (browning beef in batches), 7 (the lidded pot going into the oven), 8 (a piece pulled apart with a fork).
+
+## cook-basics3: the 30 skills of the five new shelves (photos being made; they borrow the closest existing picture until then)
+
+The briefs are in scripts/basics3/photos.json: `<id>__cover` (30) and `<id>__step-<i>` (277, one per step), subject only (style,
+lighting and setting are added at generation). When they land:
+- Step photos: save each as art/steps/step-<id>-<i>.webp and rerun scripts/step_photos.py; a step with its own photo shows it
+  whatever scripts/steps-map-basics.json says (that map holds today's borrowed ones), then upload the new host files.
+- Covers: either a separate cover saved as res/drawable-nodpi/skill_<id with underscores>.webp, or a step photo named in
+  step_photos.py COVERS; then point `recipeArt` (ui/cooking/PantryPicker.kt) at it. Today each borrows a technique, skill or
+  dinner picture (PantryPicker.kt lists which), and the "what you need" scenes borrow technique photos (TECHNIQUE_PHOTOS).
+- Careful: art/steps already holds about 326 own step photos for older lessons that StepPhotos.kt does not use yet (2.35.0
+  wired 252 host files; a full rerun of step_photos.py today gives 578). The cook-basics3 wiring added only the 30 new
+  lessons' lines, so a rerun will switch those older steps over too, and their files need uploading first.

@@ -100,7 +100,7 @@ class HostedClipsTest {
      * clips in (staging finds them by their assets file): every step they have is taken, one past the last is not.
      */
     @Test fun theBasicsLessonsTakeTheirClipsFromTheMap() {
-        val ids = BasicsTest.IDS + BasicsTest.IDS2   // 2.32.0: and cook-basics2's 24
+        val ids = BasicsTest.IDS + BasicsTest.IDS2 + BasicsTest.IDS3   // 2.32.0: and cook-basics2's 24; cook-basics3's 30
         val body = ids.joinToString(",") { id ->
             val n = Recipes.of(id).steps.size
             "\"$id\":{\"0\":\"cooking/clips/$id/clip-0-0000abcd.mp4\",\"${n - 1}\":\"cooking/clips/$id/clip-${n - 1}-0000abcd.mp4\",\"$n\":\"cooking/clips/$id/clip-$n-0000abcd.mp4\"}"

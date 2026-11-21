@@ -87,8 +87,8 @@ class SubjectTest {
         // Tonight's menu, still found by id, leading on to nothing.
         val cooking = Courses.path(COOKING)
         assertEquals(com.bigpapituna.sharpears.engine.cooking.SKILL_GROUPS.map { it.id }, cooking.levels.map { it.id })
-        assertEquals(40, cooking.lessons.size)
-        assertEquals(40, cooking.counted.size)
+        assertEquals(70, cooking.lessons.size)   // cook-basics3: 30 more in five more groups
+        assertEquals(70, cooking.counted.size)
         val dinner = Courses.lesson("cook-shakshuka")!!
         assertNull(cooking.levelOf(dinner))
         assertNull(cooking.after(dinner))

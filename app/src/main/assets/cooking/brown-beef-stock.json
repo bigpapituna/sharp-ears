@@ -24,7 +24,7 @@
       "chat": "Roasting browns the bones and the meat clinging to them. That browning is where a brown stock gets its colour and savoury flavour."
     },
     {
-      "text": "Roast the bones for about 30 minutes, turning them once, until they are deeply brown.",
+      "text": "Roast the bones for about thirty minutes, turning them once, until they are deeply brown.",
       "seconds": 1800,
       "timer": true,
       "checkIn": 120,
@@ -32,7 +32,7 @@
       "ask": "Are the bones a rich, deep brown on all sides?"
     },
     {
-      "text": "Add the onions, carrots and celery to the tin, smear the tomato paste over everything, and roast for 25 minutes more.",
+      "text": "Add the onions, carrots and celery to the tin, smear the tomato paste over everything, and roast for twenty-five minutes more.",
       "seconds": 1500,
       "timer": true,
       "checkIn": 120,

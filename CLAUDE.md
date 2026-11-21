@@ -3919,3 +3919,67 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Recipe page: the old "New to X? A N-minute lesson" is "Learn this first: <lesson title>, N min", the same Kitchen.skillsOf
   keyword map (bundled and library recipes alike), the first of the dish's skills not done.
 - Not changed: Courses.path(COOKING) (the count, a lesson's shelf name), Narration.nextSkill's prefetch (SKILL_GROUPS order).
+
+## cook-basics3 wiring: 30 more skills, shelves 8 to 12 (2026-11-20, branch `cook-basics3` from cook-shelves 2.35.0 521b3e0e; version not bumped)
+- Roy: wire the 30 lessons of 68bfe412 (French sauces, stocks, world sauces, pantry skills) the way 2.32.0 wired cook-basics2's
+  24. Skills goes from 40 lessons to 70. Not pushed, not merged.
+- Shelves (engine/cooking/CourseCooking.kt `SKILL_GROUPS`, docs/basics-road-3.md as proposed; the cross-references hold, so
+  nothing moved): five more SkillGroups after the seven, each a shelf on the Skills tab with its one line.
+  - French sauces (`cook-french-sauces`) "Butter, cream, wine and stock: the sauces a restaurant kitchen is built on.": veloute,
+    brown-sauce, red-wine-reduction, mushroom-cream-sauce, peppercorn-sauce, beurre-blanc, bearnaise.
+  - Stocks (`cook-stocks`) "Vegetable, fish, dashi and brown beef: the liquids that sit under everything.": vegetable-stock,
+    fish-stock, dashi, brown-beef-stock.
+  - Sauces and spice from around the table (`cook-world-sauces`) "Herbs, yogurt, tahini, peanut, soy and lime: the sauces of the
+    other cuisines in the library.": fresh-salsa, chimichurri, yogurt-sauce, tahini-sauce, peanut-satay-sauce, teriyaki-glaze,
+    nuoc-cham, toast-grind-spices, tadka.
+  - Rice, dough and the fryer (`cook-rice-dough-fryer`) "Rice for the bowls, flatbread and pasta from flour, pickles, and hot oil
+    used safely.": sushi-rice, quick-pickles, flatbread, fresh-pasta, deep-frying.
+  - Butter, sugar and meat (`cook-butter-sugar-meat`) "Shaping and mixing: the butter and sugar behind baking, the chocolate and
+    egg whites of dessert, and ground meat.": compound-butter, creaming-butter-sugar, meringue, melting-chocolate,
+    ground-meat-shaping.
+  Recipes.BUNDLED takes them from SKILL_GROUPS (after the 40); Courses.path(COOKING) counts "N of 70 lessons"; SkillShelves'
+  tryNext / after and Narration's next-skill prefetch read the same list. Start here is unchanged (the five fundamentals).
+- Content fixes (only what the tests rejected; in scripts/basics3/src, then `python scripts/basics3/gen.py`, which rewrote only
+  these four lessons and their coach files; check.py and photo_lint.py pass): five step texts had digits the voice would read
+  as figures: brown-sauce 6 and vegetable-stock 5 "forty-five minutes", brown-beef-stock 1 "thirty minutes" and 2 "twenty-five
+  minutes more", deep-frying 6 "between 170 degrees and 180 degrees". Every lesson parses with Recipes.parse and Talks.parse.
+- Pictures, borrowed until the photos land (docs/ART-REQUESTS.md "cook-basics3"): recipeArt (PantryPicker.kt) and
+  TECHNIQUE_PHOTOS (CourseCooking.kt) the closest existing picture; step photos: scripts/steps-map-basics.json gains the 30
+  lessons (277 steps), each step the hosted photo whose own step reads most like it (tf-idf over its text and its brief in
+  scripts/basics3/photos.json), a technique drawable for 8. Only the 30 lessons' lines were added to StepPhotos.kt (same
+  format as step_photos.py writes; still the same 252 host files, nothing to upload). A full rerun of step_photos.py now
+  would also switch about 326 older lesson steps to own photos already in art/steps (578 host files), so it was not run.
+- "Uses" / "Learn this first" chips (Kitchen.SKILLS), only words a step says when it does the move. No bundled dinner makes
+  one; library dishes do (listed in the comment): Fresh salsa, Yogurt sauce, Tahini, Peanut sauce, Glaze, Creaming, Meringue,
+  Melting chocolate, Meatballs and patties, Flavoured butter. Chips with no dish yet: Veloute, Brown sauce, Red wine
+  reduction, Mushroom sauce, Peppercorn sauce, Beurre blanc, Bearnaise (and béarnaise), Fish stock, Dashi (kombu, bonito),
+  Brown stock, Chimichurri, Nuoc cham, Toasting spices, Tadka, Sushi rice, Quick pickles, Flatbread, Fresh pasta, Deep frying.
+  No chip for vegetable stock, and no plain "stock" word: a dish pours a stock in (the 2.22.1 rule the Stock chip keeps).
+- Coach rows (2.32.0's way): the 277 rows of scripts/basics3 appended to coach_cooking.json as {key, orig, coach} (every orig a
+  step in order, one tag first, the plain words whole), 276 of them: bearnaise's last step has hollandaise's exact words, so it
+  keeps hollandaise's row and recorded take ("Over the eggs, while it's warm"), not its own ("Over the steak..."). Then
+  CookingVoiceTest.exportTheLines (COOK_RECIPES = D:\ai\sharp-ears-media\recipes plus Trending W45; 13,400 lines) and
+  `python scripts/cooking_gap.py <export>`: 1,222 clean-register rows added to coach_cooking.json (831 tips, 272 questions,
+  60 what you need, 59 lesson lines). scripts/liam_cooking_gap.json rewritten (it was stale since 2.33.0): 1,649 rows for 1,584
+  lines; the 86 rows of before are the sweet takes that never came out clean. New: scripts/liam_gap_basics3.json, the 1,563
+  rows (1,498 lines) for the 30 lessons: 276 steps, 831 tips, 272 questions, 60 what you need, 59 lesson lines (30 "Next: the
+  lesson ..." and 29 reading steps' whole text) and 65 sweet `_s` takes of the steps whose take flirts. Render by "file"
+  (not rendered). Until then, with the coach on, these lines show and are not said.
+- packs-spoken-keys.txt regenerated: 239 lines more, none gone.
+- The kitchen's features (Basics3PlayTest): the taste card on 22 steps in 21 lessons, as the content's words give it (no
+  lesson sets "taste": false; gen.py has no field for it); wait moments on every timer of 150 s or more (28 lessons, none in
+  the tadka or melting chocolate); Cooking together in every lesson. 50 bundled steps get the taste card (CookPlayTest 6..54).
+- Tests: keyless (`testDebugUnitTest`, no secrets.properties) 2,318, only PopPrivateTest fails; afterdark
+  (`-Psharpears.afterdark=true --max-workers=6`) 2,401, 2 failed, both allowed: PopPrivateTest and
+  CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines ("... of 808 (808 of them in scripts/liam_cooking_gap.json, not yet
+  recorded; not listed: [])"). CookingVoiceTest and CookAudioTest pass. assembleDebug passes (checkNoAfterdarkDebug: 371
+  captions). New: Basics3PlayTest (3); BasicsTest covers all 62 basics (IDS3, OLD40; twelve shelves, 4 to 9 lessons each,
+  "N of 70 lessons", the new shelves' order and picks, the bearnaise, fryer and minced-meat safety lines). Changed to the new
+  counts: RecipeTest (6/6/5/7/6/5/5/7/4/9/5/5 and 12), CourseContentTest (70 and 12), SubjectTest (70), CookPlayTest (taste
+  6..54), HostedClipsTest (all 62 basics), packs-spoken-keys.txt. ColourWordsTest: its "C red, D orange" list rule now skips
+  a letter and colour followed by another word, so the lesson line "Next: the lesson A red wine reduction" is not read as the
+  key A (it said A should be blue).
+- Open: Liam's render of liam_gap_basics3.json; the photos (briefs in scripts/basics3/photos.json) and covers; the taste card
+  on steps it does not fit (vegetable-stock 6 and 8, dashi 7, sushi-rice 6, teriyaki-glaze 6, quick-pickles 7: a `taste:
+  false` in the content would turn each off); bearnaise's shared last step; clips for the 30; never run on an emulator or a
+  phone (twelve shelves on the Skills tab).

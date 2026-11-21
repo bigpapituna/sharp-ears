@@ -50,8 +50,9 @@ class RecipeTest {
         assertEquals(SKILL_GROUPS.map { it.id } + COOK_DINNERS_ID, course.map { it.id })
         // 2.20 merge: the content agent's 16, eight skills then eight dinners (the proof recipes are gone); 2.23: four light dinners;
         // cook-basics: eight more skills; 2.32.0: 24 more (cook-basics2).
-        assertEquals(listOf(6, 6, 5, 7, 6, 5, 5, 12), course.map { it.lessons.size })
-        assertEquals(40, course.dropLast(1).sumOf { it.lessons.size })
+        // cook-basics3: five more groups after the seven, 30 more skills.
+        assertEquals(listOf(6, 6, 5, 7, 6, 5, 5, 7, 4, 9, 5, 5, 12), course.map { it.lessons.size })
+        assertEquals(70, course.dropLast(1).sumOf { it.lessons.size })
         assertTrue(course[2].lessons.any { it.id == "cook-eggs-three-ways" })
         for (lv in course) for (l in lv.lessons) {
             assertTrue(l.id.startsWith(COOK_PREFIX))

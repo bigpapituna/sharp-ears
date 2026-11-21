@@ -1,6 +1,7 @@
 # The basics road, part 3: 30 more skill lessons in five groups
 
-This is a proposal for the wiring agent. cook-basics3 adds 30 skill lessons to the 40 on the basics road
+Wired as proposed on branch cook-basics3 (CLAUDE.md "cook-basics3 wiring"): the five groups are shelves 8 to 12 of the
+Skills tab, in this order. It was a proposal for the wiring agent. cook-basics3 adds 30 skill lessons to the 40 on the basics road
 (`docs/basics-road.md`). The first batch taught the grammar: knife, heat, eggs, a roux, a stock. This batch teaches the
 vocabulary the recipe library actually uses: the French mother sauces and their children, a full shelf of stocks, the
 sauces and spice work of the other cuisines in the library, and a handful of pantry skills (rice, dough, pickles, a
