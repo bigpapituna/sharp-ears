@@ -7,6 +7,10 @@ import android.net.Uri
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,6 +48,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.bigpapituna.sharpears.ui.reducedMotion
+import com.bigpapituna.sharpears.ui.motion.Haptics
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -85,8 +92,13 @@ import java.time.format.DateTimeFormatter
  * cook-two: [together], cooked with Cooking together on: logged and saved with the cook, so the Cookbook marks it.
  */
 @Composable
-fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean, onDone: () -> Unit, modifier: Modifier = Modifier) {
+fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean, onDone: () -> Unit, modifier: Modifier = Modifier,
+               haptics: Haptics? = null) {
     val context = LocalContext.current
+    val still = reducedMotion()
+    val scope = rememberCoroutineScope()
+    // cook-motion: each star pops as the rating reaches it, 40 ms apart (a settled spring), so a 5 reads as five, not one.
+    val starPop = remember { List(5) { Animatable(1f) } }
     var photo by rememberSaveable { mutableStateOf<String?>(null) }     // the plate's file name, once taken
     var pending by rememberSaveable { mutableStateOf<String?>(null) }   // the file the camera is writing
     var rating by rememberSaveable { mutableIntStateOf(0) }
@@ -151,8 +163,16 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean
                 for (n in 1..5) Icon(painterResource(R.drawable.ic_star), contentDescription = null,
                     // 2.22.1 (QA K-11): an unpicked star in outline, not outlineVariant (faint beige on cream, grey on black).
                     tint = if (n <= rating) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.RadioButton, onClickLabel = "$n of 5") { rating = n }
-                        .semantics { contentDescription = "$n of 5 stars" }.padding(6.dp))
+                    modifier = Modifier.size(48.dp).graphicsLayer { scaleX = starPop[n - 1].value; scaleY = starPop[n - 1].value }.clip(CircleShape)
+                        .clickable(role = Role.RadioButton, onClickLabel = "$n of 5") {
+                            rating = n
+                            if (!still) for (k in 0 until n) scope.launch {
+                                delay(k * 40L)
+                                starPop[k].animateTo(1.25f, tween(90, easing = FastOutSlowInEasing))
+                                starPop[k].animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f))
+                            }
+                        }
+                        .semantics { contentDescription = "$n of 5 stars" }.padding(8.dp))
             }
             OutlinedTextField(notes, { notes = it.take(280) }, Modifier.widthIn(max = 520.dp).fillMaxWidth(), label = { Text("A note for next time") }, maxLines = 3)
             Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -163,12 +183,44 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean
                     kitchen.book.add(CookbookEntry(System.currentTimeMillis(), r.id, r.title, r.category, AppClock.today(), rating, notes.trim(), photo, together))
                     kitchen.book.rate(cookAt, rating)
                     saved = true
+                    haptics?.success()       // cook-motion: the plate goes into the book: the finish's peak
                     Log.d(TAG, "cook: ${r.id} saved to the cookbook, $rating stars, photo ${photo ?: "none"}")
                 }) { Text("Save to Cookbook") }
             }
         } else ShareStep(r, plate, onDone)
     }
+    // cook-motion: confetti once, as the plate is saved (none in the Plain look, Candlelight or with reduced motion).
+    if (saved) com.bigpapituna.sharpears.ui.Confetti("plate-$cookAt", Modifier.matchParentSize())
     }
+}
+
+/**
+ * cook-motion: the lesson's own finish after a dish says what was made, not "Lesson complete!": a dinner's "Dinner's ready", a
+ * breakfast's, a dessert's, a drink's "Drinks are up", a side's or a snack's "Ready to eat", a skill's "Skill learned".
+ */
+fun dishFinishTitle(r: Recipe): String = when {
+    r.skill -> "Skill learned"
+    r.category == "dinner" -> "Dinner's ready"
+    r.category == "breakfast" -> "Breakfast's ready"
+    r.category == "dessert" -> "Dessert's ready"
+    r.category == "drink" -> "Drinks are up"
+    else -> "Ready to eat"
+}
+
+/** How long ago a plate may have been saved and still be this cook's (the lesson's finish follows its own within minutes). */
+private const val PLATE_FRESH_MS = 3 * 60 * 60 * 1000L
+
+/**
+ * cook-motion: the lesson finish's picture for a dish, in the pup's place: the plate just saved (its photo), else the dish's own
+ * picture, as a rounded square [size] wide.
+ */
+@Composable
+fun DishHero(r: Recipe, kitchen: KitchenStore, size: androidx.compose.ui.unit.Dp) {
+    val entry = remember(r.id) { kitchen.book.entries().firstOrNull { it.recipeId == r.id && System.currentTimeMillis() - it.at < PLATE_FRESH_MS } }
+    val plate = rememberPhoto(entry?.photo?.let { File(kitchen.photos, it) }, 900)
+    val m = Modifier.size(size).clip(MaterialTheme.shapes.extraLarge)
+    if (plate != null) Image(plate, contentDescription = "Your plate of ${r.title}", contentScale = ContentScale.Crop, modifier = m)
+    else RecipeImage(r.id, m, maxPx = 900)
 }
 
 /** How long the finish waits before it takes a tap (QA K-03). */
@@ -180,8 +232,13 @@ private fun ShareStep(r: Recipe, plate: androidx.compose.ui.graphics.ImageBitmap
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val layer = rememberGraphicsLayer()
+    // cook-motion: the plate settles into its card (a spring from 0.9, dampingRatio 0.7); the image shared is drawn unscaled.
+    val still = reducedMotion()
+    val grow = remember { Animatable(if (still) 1f else 0.9f) }
+    LaunchedEffect(Unit) { grow.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 300f)) }
     Text("In your cookbook. Share it?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
     ShareCard(r, plate, AppClock.today(), Modifier.widthIn(max = 360.dp).fillMaxWidth()
+        .graphicsLayer { scaleX = grow.value; scaleY = grow.value; alpha = ((grow.value - 0.9f) * 20f).coerceIn(0f, 1f) }
         .drawWithContent { layer.record { this@drawWithContent.drawContent() }; drawLayer(layer) })
     Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(onClick = onDone) { Text("Done") }

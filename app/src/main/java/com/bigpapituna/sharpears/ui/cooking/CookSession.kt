@@ -498,7 +498,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         when (phase) {
             Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), together, onReady = { start("button") }, onSkip = { start("skip") })
             Phase.FINISH -> {
-                CookFinish(recipe, kitchen, doneLine.value, together, onDone = { onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)) }, Modifier.weight(1f))
+                CookFinish(recipe, kitchen, doneLine.value, together, onDone = { onEnded(Report(emptyList(), 0, 0, null, extraScore = CookPace.score(stars), rounds = steps.size)) }, Modifier.weight(1f), haptics)
             }
             Phase.COOK -> {
                 val step = steps[view]
