@@ -3105,7 +3105,8 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   (Something light = 1..500 cal, Comfort food, Date night, Impress someone, Anything). `Picker.next` lists every choice in order
   (cook-pick, Roy 2026-11-20; 2.27 hid the ones that led nowhere or gave what Anything gives, and skipped questions that narrowed
   nothing); one that would leave no dish is in `PickQuestion.empty`, drawn greyed out with "No dishes yet" and not tappable. A
-  question is skipped (counts as Anything) only when every choice but Anything would leave no dish, so the flow cannot dead-end.
+  question is skipped (counts as Anything) only when every choice but Anything would leave no dish, so the flow cannot dead-end;
+  one dish left goes straight to the result.
 - Result: every match (`Picker.picks`, shuffled by a seed per opening; cook-pick, Roy 2026-11-20 "All available options should
   be shown": 2.27's cap of three and its "Show me others" paging are gone), in a LazyColumn, "Start over" beside the count at the
   top; cards like the shelves, three to a row, when the window is 600 dp or wider, else photo rows; one line of what it matched ("Dinner, up to 30 minutes,

@@ -72,12 +72,13 @@ object Picker {
     /**
      * The next question after [answers], with every one of its choices; those that would leave no dish are in [PickQuestion.empty].
      * Null when there is none left: show the picks. cook-pick (Roy, 2026-11-20): every question is asked, even one that would not
-     * narrow anything (2.27 skipped those, stopped at one dish left, and hid choices that gave what "Anything" gives); it is
-     * skipped only when every choice but "Anything" would leave no dish (nothing to choose), and the main thing is never asked
-     * for a dessert or a drink. A question not asked is "Anything".
+     * narrow anything (2.27 skipped those and hid choices that gave what "Anything" gives); it is skipped only when every
+     * choice but "Anything" would leave no dish (nothing to choose), and the main thing is never asked for a dessert or a
+     * drink. One dish left (or none) goes straight to the picks. A question not asked is "Anything".
      */
     fun next(dishes: List<Recipe>, answers: Map<Ask, String>): PickQuestion? {
         val now = matches(dishes, answers)
+        if (now.size <= 1) return null      // one dish left: straight to it (more questions would be one tap each)
         for (ask in Ask.entries) {
             if (ask in answers) continue
             if (ask == Ask.PROTEIN && answers[Ask.KIND] in setOf("dessert", "drink")) continue

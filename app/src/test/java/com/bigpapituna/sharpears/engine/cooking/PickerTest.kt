@@ -45,7 +45,7 @@ class PickerTest {
         assertEquals(Ask.PROTEIN, main.ask)
         assertEquals(listOf("chicken", "meat", "fish", "veg", Picker.ANY), main.choices.map { it.key })
         for (c in main.choices) assertEquals(c.key, Picker.matches(bundled, a + (main.ask to c.key)).isNotEmpty(), main.open(c))
-        // Down to one dish, the mood is still asked; after it there is nothing left: the picks.
+        // Two dishes left: the mood is still asked; after it there is nothing left: the picks.
         val one = a + (Ask.PROTEIN to "chicken") + (Ask.MOOD to "impress")
         assertEquals(1, Picker.matches(bundled, one).size)
         assertEquals(Ask.MOOD, Picker.next(bundled, a + (Ask.PROTEIN to "chicken"))!!.ask)
@@ -65,6 +65,9 @@ class PickerTest {
         val main = Picker.next(dinners, mapOf(Ask.KIND to "dinner", Ask.TIME to Picker.ANY))!!
         assertEquals(Ask.PROTEIN, main.ask)
         assertEquals(setOf("chicken", "meat"), main.empty)
+        // One dish left (About 15 minutes keeps the 10-minute one): straight to it, though the main thing would still have a choice.
+        assertEquals(1, Picker.matches(dinners, mapOf(Ask.KIND to "dinner", Ask.TIME to "15")).size)
+        assertNull("one dish left: the picks", Picker.next(dinners, mapOf(Ask.KIND to "dinner", Ask.TIME to "15")))
         // A question where only one answer leads anywhere, and it gives what Anything gives, is still asked.
         val both = dinners.map { it.copy(minutes = 50) }
         val t = Picker.next(both, mapOf(Ask.KIND to "dinner"))!!
