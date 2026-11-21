@@ -51,6 +51,7 @@ import androidx.compose.foundation.gestures.scrollBy
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
@@ -213,12 +214,23 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
 private fun LearnTabRow(tabs: List<LearnTabs.Tab>, selected: LearnTabs.Tab, onSelect: (LearnTabs.Tab) -> Unit, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
     val style = MaterialTheme.typography.labelLarge
-    Row(modifier.widthIn(max = 720.dp).fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).clip(RoundedCornerShape(24.dp))
-        .background(c.surfaceContainerHigh).padding(3.dp).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+    // cook-motion: one accent pill behind the labels that slides to the chosen tab (a spring with a little settle), not a fill
+    // that jumps from one segment to the next; with reduced motion it moves at once.
+    val gap = 3.dp
+    val at by androidx.compose.animation.core.animateFloatAsState(tabs.indexOf(selected).coerceAtLeast(0).toFloat(),
+        if (reducedMotion()) androidx.compose.animation.core.snap() else androidx.compose.animation.core.spring(dampingRatio = 0.8f, stiffness = 500f), label = "tab pill")
+    Box(modifier.widthIn(max = 720.dp).fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).clip(RoundedCornerShape(24.dp))
+        .background(c.surfaceContainerHigh).padding(gap)) {
+    Box(Modifier.matchParentSize().layout { m, k ->
+        val gapPx = gap.roundToPx()
+        val seg = ((k.maxWidth - gapPx * (tabs.size - 1)) / tabs.size.coerceAtLeast(1)).coerceAtLeast(0)
+        val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(seg, k.maxHeight))
+        layout(k.maxWidth, k.maxHeight) { p.place((at * (seg + gapPx)).toInt(), 0) }
+    }.clip(RoundedCornerShape(21.dp)).background(c.primary))
+    Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(gap)) {
         tabs.forEach { t ->
             val on = t == selected
-            Box(Modifier.weight(1f).fillMaxHeight().heightIn(min = 46.dp).clip(RoundedCornerShape(21.dp)).background(if (on) c.primary else Color.Transparent)
+            Box(Modifier.weight(1f).fillMaxHeight().heightIn(min = 46.dp).clip(RoundedCornerShape(21.dp))
                 .selectable(on, role = Role.Tab) { onSelect(t) }.padding(horizontal = 4.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center) {
                 androidx.compose.foundation.text.BasicText(t.label,
@@ -227,6 +239,7 @@ private fun LearnTabRow(tabs: List<LearnTabs.Tab>, selected: LearnTabs.Tab, onSe
                     maxLines = 2, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize))
             }
         }
+    }
     }
 }
 

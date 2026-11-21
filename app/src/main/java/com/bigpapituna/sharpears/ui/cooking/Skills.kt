@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.bigpapituna.sharpears.ui.motion.pressScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -74,7 +75,7 @@ fun KitchenSkills(kitchen: KitchenStore, done: (String) -> Boolean, onLesson: (C
 private fun TryNext(r: Recipe, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val coach = Extras.tryNext(COOK_PREFIX + r.id)
-    Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
+    Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp).pressScale(0.97f).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
         .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         RecipeImage(r.id, Modifier.size(88.dp).clip(MaterialTheme.shapes.medium))

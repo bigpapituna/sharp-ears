@@ -27,6 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.clickable
+import com.bigpapituna.sharpears.ui.motion.pressScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -79,11 +82,15 @@ private val DAY = DateTimeFormatter.ofPattern("d MMM yyyy")
 /** cook-two: the Cookbook's mark on a dish cooked together. */
 internal const val COOKED_TOGETHER = "Cooked together"
 
-/** One dish in the grid: its plate, title, day and kind, the stars given, the note, "Cook again" (null: the recipe is gone). */
+/**
+ * One dish in the grid: its plate, title, day and kind, the stars given, the note, "Cook again" (null: the recipe is gone).
+ * cook-motion: the whole plate is a tap target for Cook again too (it pressed only on the small text button), with a press scale.
+ */
 @Composable
 private fun Plate(e: CookbookEntry, kitchen: KitchenStore, onCookAgain: (() -> Unit)?) {
     val c = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)) {
+    Column(Modifier.fillMaxWidth().then(if (onCookAgain != null) Modifier.pressScale(0.97f) else Modifier).clip(MaterialTheme.shapes.large).background(c.surfaceContainerHigh)
+        .then(if (onCookAgain != null) Modifier.clickable(role = Role.Button, onClickLabel = "Cook ${e.title} again", onClick = onCookAgain) else Modifier)) {
         val photo = rememberPhoto(e.photo?.let { File(kitchen.photos, it) }, 720)
         val square = Modifier.fillMaxWidth().aspectRatio(1f)
         if (photo != null) Image(photo, contentDescription = "Your plate of ${e.title}", contentScale = ContentScale.Crop, modifier = square)

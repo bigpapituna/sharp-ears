@@ -26,7 +26,9 @@ class KitchenFixWiringTest {
         // K-01: the Cookbook, "Cook again" and a session drew a Trending dish as the cooking tile until Tonight had opened.
         val clip = src("ui/cooking/StepClip.kt")
         assertTrue("@Composable\ninternal fun trendingPhoto(recipeId: String): String? {\n    LaunchedEffect(Unit) { TrendingFeed.start() }" in clip)
-        assertTrue("rememberMedia(trendingPhoto(recipeId), 900)" in src("ui/cooking/Tonight.kt"))
+        // cook-motion: the art decodes off the main thread (rememberArt); a Trending photo still starts the feed.
+        val tonight = src("ui/cooking/Tonight.kt")
+        assertTrue("val trending = if (art == null) trendingPhoto(recipeId) else null" in tonight && "rememberMedia(trending, maxOf(maxPx, 900))" in tonight)
     }
 
     @Test fun aNewPathShowsItsOwnPicture() {

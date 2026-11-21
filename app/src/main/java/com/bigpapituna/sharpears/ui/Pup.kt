@@ -103,14 +103,16 @@ fun PupSays(pose: Pose, line: String, modifier: Modifier = Modifier, size: Dp = 
 
 /**
  * The main action on a screen: a pill that sits on a darker lip and sinks into it when pressed, then springs back,
- * the same bounce the pup has. Secondary actions stay plain outlined or text buttons.
+ * a settled spring (cook-motion: 0.65, it wobbled at 0.45). Secondary actions stay plain outlined or text buttons.
  */
 @Composable
-fun ChunkyButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) {
-    val source = remember { MutableInteractionSource() }
+fun ChunkyButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+                 /** cook-motion: a source of its own, so something else (a heard "next") can press it as a finger does. */
+                 interactionSource: MutableInteractionSource? = null, content: @Composable RowScope.() -> Unit) {
+    val source = interactionSource ?: remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val lip = 4.dp
-    val sink by animateDpAsState(if (pressed && enabled) lip else 0.dp, spring(dampingRatio = 0.45f, stiffness = 1100f), label = "sink")
+    val sink by animateDpAsState(if (pressed && enabled) lip else 0.dp, spring(dampingRatio = 0.65f, stiffness = 1100f), label = "sink")   // cook-motion: 0.45 wobbled
     val c = MaterialTheme.colorScheme
     val face = if (enabled) c.primary else c.surfaceContainerHighest
     val edge = if (enabled) lerp(c.primary, Color.Black, 0.3f) else c.outlineVariant
