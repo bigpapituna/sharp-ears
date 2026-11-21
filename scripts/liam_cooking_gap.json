@@ -1,5 +1,145 @@
 [
  {
+  "key": "3c9fdc51a6e30622",
+  "orig": "A veloute is a white sauce made with stock instead of milk, and it's smoother than it sounds.",
+  "coach": "[warmly] A veloute is a white sauce made with stock instead of milk, and it's smoother than it sounds."
+ },
+ {
+  "key": "b3396f0bb7d978a6",
+  "orig": "Butter and flour cook together first, then warm stock goes in a little at a time.",
+  "coach": "[low voice] Butter and flour cook together first, then warm stock goes in a little at a time."
+ },
+ {
+  "key": "d198f2608fee3a38",
+  "orig": "Veloute is one of the old French mother sauces, and plenty of others start from it.",
+  "coach": "[warmly] Veloute is one of the old French mother sauces, and plenty of others start from it."
+ },
+ {
+  "key": "182f541cd51afcf5",
+  "orig": "Keep whisking as the stock goes in, and the veloute stays silky, with no lumps.",
+  "coach": "[low voice] Keep whisking as the stock goes in, and the veloute stays silky, with no lumps."
+ },
+ {
+  "key": "cb5ffac782f484c5",
+  "orig": "A brown sauce starts with a roux cooked until it smells nutty, then good hot stock.",
+  "coach": "[warmly] A brown sauce starts with a roux cooked until it smells nutty, then good hot stock."
+ },
+ {
+  "key": "4995e46169645884",
+  "orig": "This sauce gets its colour from patience, so the roux goes a shade darker than you'd think.",
+  "coach": "[low voice] This sauce gets its colour from patience, so the roux goes a shade darker than you'd think."
+ },
+ {
+  "key": "99922f8e06d8b131",
+  "orig": "A proper brown sauce turns a plain roast or a pie into a real dinner.",
+  "coach": "[warmly] A proper brown sauce turns a plain roast or a pie into a real dinner."
+ },
+ {
+  "key": "53df229b6924a921",
+  "orig": "Tomato, stock and a slow simmer give a brown sauce its deep, glossy finish.",
+  "coach": "[low voice] Tomato, stock and a slow simmer give a brown sauce its deep, glossy finish."
+ },
+ {
+  "key": "97ec7d28c19d499a",
+  "orig": "A red wine reduction is wine, shallot and stock, boiled down until it coats a spoon.",
+  "coach": "[warmly] A red wine reduction is wine, shallot and stock, boiled down until it coats a spoon."
+ },
+ {
+  "key": "7d042ec54cc2bd67",
+  "orig": "Use a red you'd happily drink, because the reduction keeps every bit of its flavour.",
+  "coach": "[low voice] Use a red you'd happily drink, because the reduction keeps every bit of its flavour."
+ },
+ {
+  "key": "009f229abb3e3b90",
+  "orig": "Reducing boils the water away and leaves the flavour behind, rich and glossy.",
+  "coach": "[warmly] Reducing boils the water away and leaves the flavour behind, rich and glossy."
+ },
+ {
+  "key": "da5dc27302c03acb",
+  "orig": "A spoonful of red wine sauce makes a steak look and taste like a restaurant plate.",
+  "coach": "[low voice] A spoonful of red wine sauce makes a steak look and taste like a restaurant plate."
+ },
+ {
+  "key": "443ccd1233afd827",
+  "orig": "Mushrooms, a splash of cream and a hot pan make a sauce that goes with almost anything.",
+  "coach": "[warmly] Mushrooms, a splash of cream and a hot pan make a sauce that goes with almost anything."
+ },
+ {
+  "key": "c9edba0a3d1b9cd3",
+  "orig": "Give the mushrooms room in the pan and they'll brown instead of steaming.",
+  "coach": "[low voice] Give the mushrooms room in the pan and they'll brown instead of steaming."
+ },
+ {
+  "key": "5a8e335a1525c303",
+  "orig": "This mushroom sauce is lovely over chicken, pork or a bowl of pasta.",
+  "coach": "[warmly] This mushroom sauce is lovely over chicken, pork or a bowl of pasta."
+ },
+ {
+  "key": "ca7774ae4341110c",
+  "orig": "Golden mushrooms first, then the cream, and the sauce takes on all their flavour.",
+  "coach": "[low voice] Golden mushrooms first, then the cream, and the sauce takes on all their flavour."
+ },
+ {
+  "key": "e7f7263d06be4b95",
+  "orig": "Peppercorn sauce is a steakhouse classic, made in the same pan the steak came out of.",
+  "coach": "[warmly] Peppercorn sauce is a steakhouse classic, made in the same pan the steak came out of."
+ },
+ {
+  "key": "f3ceb36869629b05",
+  "orig": "Crush the peppercorns coarsely, so the sauce has warmth without too much bite.",
+  "coach": "[low voice] Crush the peppercorns coarsely, so the sauce has warmth without too much bite."
+ },
+ {
+  "key": "dfa0ccb2b8609efd",
+  "orig": "Brandy, stock and cream turn the browned bits in the pan into a peppercorn sauce.",
+  "coach": "[warmly] Brandy, stock and cream turn the browned bits in the pan into a peppercorn sauce."
+ },
+ {
+  "key": "9de3ba3e52fcc79e",
+  "orig": "A good steak with a spoonful of peppercorn sauce is very hard to beat.",
+  "coach": "[low voice] A good steak with a spoonful of peppercorn sauce is very hard to beat."
+ },
+ {
+  "key": "e541510b01805d71",
+  "orig": "Beurre blanc is wine, shallot and cold butter, whisked into something silky.",
+  "coach": "[warmly] Beurre blanc is wine, shallot and cold butter, whisked into something silky."
+ },
+ {
+  "key": "52efeb217e5a3441",
+  "orig": "Cold butter, low heat and steady whisking are what hold a beurre blanc together.",
+  "coach": "[low voice] Cold butter, low heat and steady whisking are what hold a beurre blanc together."
+ },
+ {
+  "key": "a1d3f7a520f0cb9a",
+  "orig": "This is the butter sauce French cooks pour over a piece of white fish.",
+  "coach": "[warmly] This is the butter sauce French cooks pour over a piece of white fish."
+ },
+ {
+  "key": "ddef7f5341619cbb",
+  "orig": "A beurre blanc waits for no one, so everything is ready before the butter goes in.",
+  "coach": "[low voice] A beurre blanc waits for no one, so everything is ready before the butter goes in."
+ },
+ {
+  "key": "96cdaeafa400ebcd",
+  "orig": "Bearnaise is hollandaise's cousin, sharpened with tarragon, shallot and vinegar.",
+  "coach": "[warmly] Bearnaise is hollandaise's cousin, sharpened with tarragon, shallot and vinegar."
+ },
+ {
+  "key": "361472798fc3cf17",
+  "orig": "Steak and bearnaise is one of the great pairings, and the sauce is kinder than its reputation.",
+  "coach": "[low voice] Steak and bearnaise is one of the great pairings, and the sauce is kinder than its reputation."
+ },
+ {
+  "key": "b574b7f52a4f4ff0",
+  "orig": "A little tarragon reduction gives a bearnaise its flavour, so that's where we begin.",
+  "coach": "[warmly] A little tarragon reduction gives a bearnaise its flavour, so that's where we begin."
+ },
+ {
+  "key": "dd302362aedf9f69",
+  "orig": "Gentle heat and butter added slowly are all a bearnaise really asks of you.",
+  "coach": "[low voice] Gentle heat and butter added slowly are all a bearnaise really asks of you."
+ },
+ {
   "key": "fecf74027570d96a",
   "orig": "Spoon it over the sliced steak, keep the bowl somewhere warm, and serve within one hour. Throw away what is left.",
   "coach": "[warmly] Spoon it over the sliced steak, keep the bowl somewhere warm, and serve within one hour. Throw away what is left.",
@@ -9,6 +149,466 @@
   "key": "fecf74027570d96a",
   "orig": "Spoon it over the sliced steak, keep the bowl somewhere warm, and serve within one hour. Throw away what is left.",
   "coach": "[seductive] Spoon it over the sliced steak, keep the bowl somewhere warm, and serve within one hour. Throw away what is left. Look at that shine. I will wait."
+ },
+ {
+  "key": "e3e60b44f2ae4986",
+  "orig": "A vegetable stock asks very little of you and makes every soup and risotto better.",
+  "coach": "[warmly] A vegetable stock asks very little of you and makes every soup and risotto better."
+ },
+ {
+  "key": "27f476f6ac86ad7f",
+  "orig": "Browning the onions and carrots first gives this stock a deeper, sweeter flavour.",
+  "coach": "[low voice] Browning the onions and carrots first gives this stock a deeper, sweeter flavour."
+ },
+ {
+  "key": "ac4828ffe886046f",
+  "orig": "A good vegetable stock is light and golden, and it smells of everything that went in.",
+  "coach": "[warmly] A good vegetable stock is light and golden, and it smells of everything that went in."
+ },
+ {
+  "key": "c12ffda8b1fbe16f",
+  "orig": "Keep the simmer gentle and the vegetable stock stays clear instead of cloudy.",
+  "coach": "[low voice] Keep the simmer gentle and the vegetable stock stays clear instead of cloudy."
+ },
+ {
+  "key": "b937989ddbf9394d",
+  "orig": "Fish stock is the quickest stock of all, and it should taste clean, never fishy.",
+  "coach": "[warmly] Fish stock is the quickest stock of all, and it should taste clean, never fishy."
+ },
+ {
+  "key": "ada3d65eef5a0ae0",
+  "orig": "White fish bones, a few soft vegetables and a gentle simmer are all this stock needs.",
+  "coach": "[low voice] White fish bones, a few soft vegetables and a gentle simmer are all this stock needs."
+ },
+ {
+  "key": "8087333952180206",
+  "orig": "A fish stock cooks briefly on purpose, because longer turns it bitter.",
+  "coach": "[warmly] A fish stock cooks briefly on purpose, because longer turns it bitter."
+ },
+ {
+  "key": "f90ec0e6addbde52",
+  "orig": "With a good fish stock in the freezer, a chowder or a risotto is never far away.",
+  "coach": "[low voice] With a good fish stock in the freezer, a chowder or a risotto is never far away."
+ },
+ {
+  "key": "ee4c94624ec1f7be",
+  "orig": "Dashi is the Japanese stock behind miso soup, made from kombu and bonito flakes.",
+  "coach": "[warmly] Dashi is the Japanese stock behind miso soup, made from kombu and bonito flakes."
+ },
+ {
+  "key": "c2ed2b7dbf3dbaa4",
+  "orig": "Kombu goes in cold and comes out just before the water boils, and that's the secret of dashi.",
+  "coach": "[low voice] Kombu goes in cold and comes out just before the water boils, and that's the secret of dashi."
+ },
+ {
+  "key": "c0807956fe5d0695",
+  "orig": "A good dashi smells of the sea, light and savoury, with nothing muddy about it.",
+  "coach": "[warmly] A good dashi smells of the sea, light and savoury, with nothing muddy about it."
+ },
+ {
+  "key": "2e75f9c05781e11d",
+  "orig": "Dashi is quick to make, and it gives a noodle broth real depth.",
+  "coach": "[low voice] Dashi is quick to make, and it gives a noodle broth real depth."
+ },
+ {
+  "key": "b425ac4af284d3e6",
+  "orig": "A brown beef stock starts with roasting the bones, and that's where the colour comes from.",
+  "coach": "[warmly] A brown beef stock starts with roasting the bones, and that's where the colour comes from."
+ },
+ {
+  "key": "f1026d9b4f59af2e",
+  "orig": "Roasted bones, browned vegetables and a long, lazy simmer make a stock worth the wait.",
+  "coach": "[low voice] Roasted bones, browned vegetables and a long, lazy simmer make a stock worth the wait."
+ },
+ {
+  "key": "b22b8a30816fb1e6",
+  "orig": "This is the stock behind a proper gravy or a rich French onion soup.",
+  "coach": "[warmly] This is the stock behind a proper gravy or a rich French onion soup."
+ },
+ {
+  "key": "36a85aa75f7f8e5b",
+  "orig": "A brown stock asks for patience, not effort, so the pot does most of the work.",
+  "coach": "[low voice] A brown stock asks for patience, not effort, so the pot does most of the work."
+ },
+ {
+  "key": "7498588ac5e5dcc3",
+  "orig": "A fresh tomato salsa is chopping and seasoning, and good tomatoes do the rest.",
+  "coach": "[warmly] A fresh tomato salsa is chopping and seasoning, and good tomatoes do the rest."
+ },
+ {
+  "key": "e6a17064ed07e8a7",
+  "orig": "Ripe tomatoes, onion, chilli, coriander and lime make a salsa that tastes of summer.",
+  "coach": "[low voice] Ripe tomatoes, onion, chilli, coriander and lime make a salsa that tastes of summer."
+ },
+ {
+  "key": "9212b0685acd6d0d",
+  "orig": "Salting the tomatoes and draining them keeps the salsa bright instead of watery.",
+  "coach": "[warmly] Salting the tomatoes and draining them keeps the salsa bright instead of watery."
+ },
+ {
+  "key": "e481195dde72ebdc",
+  "orig": "Spoon this salsa onto tacos, eggs or grilled chicken, and it lifts the whole plate.",
+  "coach": "[low voice] Spoon this salsa onto tacos, eggs or grilled chicken, and it lifts the whole plate."
+ },
+ {
+  "key": "f19c8e42ea277e36",
+  "orig": "Chimichurri is Argentina's green sauce, all parsley, garlic, vinegar and good oil.",
+  "coach": "[warmly] Chimichurri is Argentina's green sauce, all parsley, garlic, vinegar and good oil."
+ },
+ {
+  "key": "25e621d6d61378c1",
+  "orig": "Chop the herbs by hand and the chimichurri keeps its texture and its colour.",
+  "coach": "[low voice] Chop the herbs by hand and the chimichurri keeps its texture and its colour."
+ },
+ {
+  "key": "7fc6df53db712f17",
+  "orig": "A sharp, garlicky chimichurri is made for grilled meat, but it's good on almost anything.",
+  "coach": "[warmly] A sharp, garlicky chimichurri is made for grilled meat, but it's good on almost anything."
+ },
+ {
+  "key": "8b904662401b3c37",
+  "orig": "Salsa verde is chimichurri's Italian cousin, and you'll learn both from the same moves.",
+  "coach": "[low voice] Salsa verde is chimichurri's Italian cousin, and you'll learn both from the same moves."
+ },
+ {
+  "key": "69b2ec7953955f30",
+  "orig": "Tzatziki and raita are cool yogurt sauces, and both start with grated cucumber.",
+  "coach": "[warmly] Tzatziki and raita are cool yogurt sauces, and both start with grated cucumber."
+ },
+ {
+  "key": "1dd6b0f93b83bf99",
+  "orig": "Squeeze the cucumber dry and the yogurt sauce stays thick instead of runny.",
+  "coach": "[low voice] Squeeze the cucumber dry and the yogurt sauce stays thick instead of runny."
+ },
+ {
+  "key": "0ea1ecba3f9feb36",
+  "orig": "A spoonful of cool yogurt sauce beside something spicy or grilled is a gift.",
+  "coach": "[warmly] A spoonful of cool yogurt sauce beside something spicy or grilled is a gift."
+ },
+ {
+  "key": "c8b07cc107748ed0",
+  "orig": "Garlic and dill take this one to Greece, cumin and mint take it to India.",
+  "coach": "[low voice] Garlic and dill take this one to Greece, cumin and mint take it to India."
+ },
+ {
+  "key": "291ec77771817775",
+  "orig": "Tahini sauce is sesame paste, lemon, garlic and water, and it changes as you whisk.",
+  "coach": "[warmly] Tahini sauce is sesame paste, lemon, garlic and water, and it changes as you whisk."
+ },
+ {
+  "key": "1047af96ede28d98",
+  "orig": "Tahini seizes up when the lemon goes in, then turns smooth and pale with a little water.",
+  "coach": "[low voice] Tahini seizes up when the lemon goes in, then turns smooth and pale with a little water."
+ },
+ {
+  "key": "c7576b0ff1cfdb5d",
+  "orig": "Drizzle this tahini sauce over roast vegetables, falafel or a grain bowl.",
+  "coach": "[warmly] Drizzle this tahini sauce over roast vegetables, falafel or a grain bowl."
+ },
+ {
+  "key": "437a23c609318568",
+  "orig": "A good tahini sauce is nutty, bright and pourable, like thin cream.",
+  "coach": "[low voice] A good tahini sauce is nutty, bright and pourable, like thin cream."
+ },
+ {
+  "key": "6e42ce74d40c5e99",
+  "orig": "Peanut satay sauce is sweet, salty, sour and a little hot, all in one spoonful.",
+  "coach": "[warmly] Peanut satay sauce is sweet, salty, sour and a little hot, all in one spoonful."
+ },
+ {
+  "key": "0995882975b89b06",
+  "orig": "Peanut butter, coconut milk, soy and lime come together in a small pan in minutes.",
+  "coach": "[low voice] Peanut butter, coconut milk, soy and lime come together in a small pan in minutes."
+ },
+ {
+  "key": "b103841f9d7098cc",
+  "orig": "This satay sauce is made for grilled skewers, but noodles love it just as much.",
+  "coach": "[warmly] This satay sauce is made for grilled skewers, but noodles love it just as much."
+ },
+ {
+  "key": "2be2db23d74524fc",
+  "orig": "Taste the satay sauce as it warms, because the balance is the whole point.",
+  "coach": "[low voice] Taste the satay sauce as it warms, because the balance is the whole point."
+ },
+ {
+  "key": "4d294e5eb9dc8bec",
+  "orig": "A teriyaki glaze is soy, mirin and a little sugar, simmered until it shines.",
+  "coach": "[warmly] A teriyaki glaze is soy, mirin and a little sugar, simmered until it shines."
+ },
+ {
+  "key": "dcb6638273c4a4fc",
+  "orig": "This teriyaki glaze tastes of soy, ginger and garlic, not only of sugar.",
+  "coach": "[low voice] This teriyaki glaze tastes of soy, ginger and garlic, not only of sugar."
+ },
+ {
+  "key": "706380c9347bf6b6",
+  "orig": "Brush this glaze over salmon or chicken at the end, so it turns sticky and glossy.",
+  "coach": "[warmly] Brush this glaze over salmon or chicken at the end, so it turns sticky and glossy."
+ },
+ {
+  "key": "951640065718e5d4",
+  "orig": "A teriyaki glaze thickens as it cools, so we stop it while it still looks loose.",
+  "coach": "[low voice] A teriyaki glaze thickens as it cools, so we stop it while it still looks loose."
+ },
+ {
+  "key": "2c9d74637e60fd1b",
+  "orig": "Nuoc cham is Vietnam's dipping sauce, fish sauce, lime, sugar and chilli in balance.",
+  "coach": "[warmly] Nuoc cham is Vietnam's dipping sauce, fish sauce, lime, sugar and chilli in balance."
+ },
+ {
+  "key": "fdd63194bd3fcbe2",
+  "orig": "Dissolve the sugar first and the nuoc cham comes together smooth and clear.",
+  "coach": "[low voice] Dissolve the sugar first and the nuoc cham comes together smooth and clear."
+ },
+ {
+  "key": "876ec90861218cda",
+  "orig": "Spoon nuoc cham over a noodle salad or dip spring rolls in it, and it wakes everything up.",
+  "coach": "[warmly] Spoon nuoc cham over a noodle salad or dip spring rolls in it, and it wakes everything up."
+ },
+ {
+  "key": "157165a778c91c35",
+  "orig": "This is a sauce you balance by taste, salty, sour, sweet and hot.",
+  "coach": "[low voice] This is a sauce you balance by taste, salty, sour, sweet and hot."
+ },
+ {
+  "key": "e396399b2bc9ddf7",
+  "orig": "Toasting whole spices wakes them up, and the kitchen will tell you when they're ready.",
+  "coach": "[warmly] Toasting whole spices wakes them up, and the kitchen will tell you when they're ready."
+ },
+ {
+  "key": "cebd33812c3a45bf",
+  "orig": "A dry pan, whole cumin and coriander, and a minute of shaking is all this takes.",
+  "coach": "[low voice] A dry pan, whole cumin and coriander, and a minute of shaking is all this takes."
+ },
+ {
+  "key": "dd4ce23230440463",
+  "orig": "Ground right after toasting, spices taste far brighter than anything from a jar.",
+  "coach": "[warmly] Ground right after toasting, spices taste far brighter than anything from a jar."
+ },
+ {
+  "key": "afea4fa347beb002",
+  "orig": "Watch the pan closely, because toasted spices turn to burnt in a matter of seconds.",
+  "coach": "[low voice] Watch the pan closely, because toasted spices turn to burnt in a matter of seconds."
+ },
+ {
+  "key": "3631e4010712fbc2",
+  "orig": "A tadka is spices bloomed in hot fat, poured over a dal right at the end.",
+  "coach": "[warmly] A tadka is spices bloomed in hot fat, poured over a dal right at the end."
+ },
+ {
+  "key": "823e73b5ee6e008e",
+  "orig": "Mustard seeds pop, cumin sizzles, and that sound is how you know the tadka's ready.",
+  "coach": "[low voice] Mustard seeds pop, cumin sizzles, and that sound is how you know the tadka's ready."
+ },
+ {
+  "key": "afbd722720e4519b",
+  "orig": "The tadka is where a plain pot of lentils gets its whole personality.",
+  "coach": "[warmly] The tadka is where a plain pot of lentils gets its whole personality."
+ },
+ {
+  "key": "14b0cbd3a8ba4f2f",
+  "orig": "Have everything measured before the oil heats, because a tadka moves quickly.",
+  "coach": "[low voice] Have everything measured before the oil heats, because a tadka moves quickly."
+ },
+ {
+  "key": "c857524608f11703",
+  "orig": "Sushi rice is short-grain rice, rinsed well and seasoned with vinegar, sugar and salt.",
+  "coach": "[warmly] Sushi rice is short-grain rice, rinsed well and seasoned with vinegar, sugar and salt."
+ },
+ {
+  "key": "522eebe0d87bb95f",
+  "orig": "Rinse the rice until the water runs clear, and the grains will stay separate and glossy.",
+  "coach": "[low voice] Rinse the rice until the water runs clear, and the grains will stay separate and glossy."
+ },
+ {
+  "key": "b51446d5294fdf61",
+  "orig": "Fold the seasoning in gently while the rice is hot, so every grain takes it up.",
+  "coach": "[warmly] Fold the seasoning in gently while the rice is hot, so every grain takes it up."
+ },
+ {
+  "key": "7e40fff831275a2b",
+  "orig": "Good sushi rice is what makes a poke bowl or a homemade roll taste right.",
+  "coach": "[low voice] Good sushi rice is what makes a poke bowl or a homemade roll taste right."
+ },
+ {
+  "key": "cf9e2df6d0488430",
+  "orig": "Quick pickles are vegetables in a warm brine of vinegar, sugar and salt, ready the same day.",
+  "coach": "[warmly] Quick pickles are vegetables in a warm brine of vinegar, sugar and salt, ready the same day."
+ },
+ {
+  "key": "bdcbfdc79b13bc75",
+  "orig": "Thin slices pickle fastest, so the knife work matters more than the recipe here.",
+  "coach": "[low voice] Thin slices pickle fastest, so the knife work matters more than the recipe here."
+ },
+ {
+  "key": "63aeb39915f8ab5f",
+  "orig": "A jar of quick pickles in the fridge makes a sandwich or a rice bowl sing.",
+  "coach": "[warmly] A jar of quick pickles in the fridge makes a sandwich or a rice bowl sing."
+ },
+ {
+  "key": "c58d6f6c22ed5257",
+  "orig": "Cucumber, red onion or carrot all work, so use whatever is in the drawer.",
+  "coach": "[low voice] Cucumber, red onion or carrot all work, so use whatever is in the drawer."
+ },
+ {
+  "key": "59956dcaf538ed8e",
+  "orig": "This flatbread is flour, yogurt and a pinch of salt, cooked in a hot dry pan.",
+  "coach": "[warmly] This flatbread is flour, yogurt and a pinch of salt, cooked in a hot dry pan."
+ },
+ {
+  "key": "2ef615ee6d638c42",
+  "orig": "No yeast and no waiting for a rise, just a soft dough and a hot pan.",
+  "coach": "[low voice] No yeast and no waiting for a rise, just a soft dough and a hot pan."
+ },
+ {
+  "key": "acaa4cd6ad7644ae",
+  "orig": "Watch the flatbread puff and blister in the pan, that's when you turn it.",
+  "coach": "[warmly] Watch the flatbread puff and blister in the pan, that's when you turn it."
+ },
+ {
+  "key": "2186832cf9d0a986",
+  "orig": "Warm flatbread is made for scooping up curry, dips or anything with a sauce.",
+  "coach": "[low voice] Warm flatbread is made for scooping up curry, dips or anything with a sauce."
+ },
+ {
+  "key": "0cafe30b0fcb0043",
+  "orig": "Fresh egg pasta is flour and eggs, and your hands do the rest.",
+  "coach": "[warmly] Fresh egg pasta is flour and eggs, and your hands do the rest."
+ },
+ {
+  "key": "582a9ac1147b05cc",
+  "orig": "Knead the pasta dough until it's smooth, then let it rest before rolling.",
+  "coach": "[low voice] Knead the pasta dough until it's smooth, then let it rest before rolling."
+ },
+ {
+  "key": "2583a911274d956f",
+  "orig": "Fresh pasta cooks in a couple of minutes and has a silkiness dried pasta can't match.",
+  "coach": "[warmly] Fresh pasta cooks in a couple of minutes and has a silkiness dried pasta can't match."
+ },
+ {
+  "key": "9d6e89e5b667b9ad",
+  "orig": "Once you can roll fresh pasta, ribbons, sheets and filled shapes all open up.",
+  "coach": "[low voice] Once you can roll fresh pasta, ribbons, sheets and filled shapes all open up."
+ },
+ {
+  "key": "2f71f1859a755ea8",
+  "orig": "Deep frying safely comes down to a steady oil temperature and a pan that's never too full.",
+  "coach": "[warmly] Deep frying safely comes down to a steady oil temperature and a pan that's never too full."
+ },
+ {
+  "key": "53ecaf07874ffa68",
+  "orig": "A thermometer clipped to the pot takes the guesswork out of deep frying.",
+  "coach": "[low voice] A thermometer clipped to the pot takes the guesswork out of deep frying."
+ },
+ {
+  "key": "06607342300f8b16",
+  "orig": "Fried food goes greasy when the oil is too cool, so we'll watch the heat closely.",
+  "coach": "[warmly] Fried food goes greasy when the oil is too cool, so we'll watch the heat closely."
+ },
+ {
+  "key": "c24250dc54dc4bfb",
+  "orig": "Small batches, a slotted spoon and a lid nearby, and deep frying is calm work.",
+  "coach": "[low voice] Small batches, a slotted spoon and a lid nearby, and deep frying is calm work."
+ },
+ {
+  "key": "c34252f0c6f7bef9",
+  "orig": "Compound butter is soft butter mixed with herbs, garlic or zest, then rolled and chilled.",
+  "coach": "[warmly] Compound butter is soft butter mixed with herbs, garlic or zest, then rolled and chilled."
+ },
+ {
+  "key": "a1bfbab9d6dc63d5",
+  "orig": "A slice of compound butter melting over a hot steak does the work of a sauce.",
+  "coach": "[low voice] A slice of compound butter melting over a hot steak does the work of a sauce."
+ },
+ {
+  "key": "a49ed4b97dafcda3",
+  "orig": "Keep a roll of herb butter in the freezer, and a plain piece of fish turns into dinner.",
+  "coach": "[warmly] Keep a roll of herb butter in the freezer, and a plain piece of fish turns into dinner."
+ },
+ {
+  "key": "05299c994c407008",
+  "orig": "Soft butter mixes easily, so take it out of the fridge before you start.",
+  "coach": "[low voice] Soft butter mixes easily, so take it out of the fridge before you start."
+ },
+ {
+  "key": "09a963a72e8a713c",
+  "orig": "Creaming butter and sugar beats air into the mix, and that air is what makes cakes light.",
+  "coach": "[warmly] Creaming butter and sugar beats air into the mix, and that air is what makes cakes light."
+ },
+ {
+  "key": "15cc01ceb3d22ee6",
+  "orig": "Soft butter and a few minutes of beating turn yellow and gritty into pale and fluffy.",
+  "coach": "[low voice] Soft butter and a few minutes of beating turn yellow and gritty into pale and fluffy."
+ },
+ {
+  "key": "b829c7010deef4ad",
+  "orig": "Most cakes and cookies begin with butter and sugar creamed together.",
+  "coach": "[warmly] Most cakes and cookies begin with butter and sugar creamed together."
+ },
+ {
+  "key": "de98c230bf9d0242",
+  "orig": "Scrape down the bowl as you go, so every bit of the butter gets creamed.",
+  "coach": "[low voice] Scrape down the bowl as you go, so every bit of the butter gets creamed."
+ },
+ {
+  "key": "6b37803ca9916ec6",
+  "orig": "Meringue is egg whites and sugar, whisked until the peaks stand up on their own.",
+  "coach": "[warmly] Meringue is egg whites and sugar, whisked until the peaks stand up on their own."
+ },
+ {
+  "key": "22d4f36596112d64",
+  "orig": "A clean bowl with no trace of yolk or grease is what lets meringue whisk up tall.",
+  "coach": "[low voice] A clean bowl with no trace of yolk or grease is what lets meringue whisk up tall."
+ },
+ {
+  "key": "a62f9fa7c64eb184",
+  "orig": "Add the sugar a spoonful at a time and the meringue turns thick and glossy.",
+  "coach": "[warmly] Add the sugar a spoonful at a time and the meringue turns thick and glossy."
+ },
+ {
+  "key": "b0656b177d6c4a2e",
+  "orig": "Crisp outside and a little chewy in the middle, that's the meringue we're after.",
+  "coach": "[low voice] Crisp outside and a little chewy in the middle, that's the meringue we're after."
+ },
+ {
+  "key": "447757290547db11",
+  "orig": "Melting chocolate is all about gentle heat, because chocolate scorches easily.",
+  "coach": "[warmly] Melting chocolate is all about gentle heat, because chocolate scorches easily."
+ },
+ {
+  "key": "3b956d810740df14",
+  "orig": "A bowl over barely simmering water melts chocolate slowly and evenly.",
+  "coach": "[low voice] A bowl over barely simmering water melts chocolate slowly and evenly."
+ },
+ {
+  "key": "9664439c490eb4b0",
+  "orig": "Warm cream poured over chopped chocolate makes ganache, and you'll make that too.",
+  "coach": "[warmly] Warm cream poured over chopped chocolate makes ganache, and you'll make that too."
+ },
+ {
+  "key": "70e345f4581fe44c",
+  "orig": "Keep every drop of water away from melting chocolate, or it turns thick and grainy.",
+  "coach": "[low voice] Keep every drop of water away from melting chocolate, or it turns thick and grainy."
+ },
+ {
+  "key": "b0a84f04fb635cb7",
+  "orig": "Meatballs and burgers come out tender when the mixing is light and the hands are cold.",
+  "coach": "[warmly] Meatballs and burgers come out tender when the mixing is light and the hands are cold."
+ },
+ {
+  "key": "0667b96c2b1d883c",
+  "orig": "Handle the minced meat as little as you can, so it stays juicy instead of tough.",
+  "coach": "[low voice] Handle the minced meat as little as you can, so it stays juicy instead of tough."
+ },
+ {
+  "key": "30fa09f1812cf653",
+  "orig": "A thumbprint in the middle of each burger keeps it flat as it cooks.",
+  "coach": "[warmly] A thumbprint in the middle of each burger keeps it flat as it cooks."
+ },
+ {
+  "key": "4182696bf5b2f0ce",
+  "orig": "Wet hands roll meatballs that are smooth and all the same size, so they cook evenly.",
+  "coach": "[low voice] Wet hands roll meatballs that are smooth and all the same size, so they cook evenly."
  },
  {
   "key": "edeb2d10c9ad424c",

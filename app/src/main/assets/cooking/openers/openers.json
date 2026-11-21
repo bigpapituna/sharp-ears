@@ -36,6 +36,12 @@
    "Why do some beans stay stubborn? We'll sort that out, and the lentils are the easy part.",
    "Beans and lentils cook very differently, and you'll see exactly where they part ways."
   ],
+  "bearnaise": [
+   "Bearnaise is hollandaise's cousin, sharpened with tarragon, shallot and vinegar.",
+   "Steak and bearnaise is one of the great pairings, and the sauce is kinder than its reputation.",
+   "A little tarragon reduction gives a bearnaise its flavour, so that's where we begin.",
+   "Gentle heat and butter added slowly are all a bearnaise really asks of you."
+  ],
   "beef-bolognese": [
    "This bolognese is slow on purpose, because the sauce needs time to turn rich and deep.",
    "Small dice, patient browning, and a long gentle simmer is all a good bolognese really asks for.",
@@ -59,6 +65,12 @@
    "Cumin and smoked paprika toast in the pan with the garlic, and that's where the filling gets its character.",
    "Chop the toppings first and these tacos come together fast.",
    "Tacos are better when everyone builds their own, so leave the toppings out on the board."
+  ],
+  "beurre-blanc": [
+   "Beurre blanc is wine, shallot and cold butter, whisked into something silky.",
+   "Cold butter, low heat and steady whisking are what hold a beurre blanc together.",
+   "This is the butter sauce French cooks pour over a piece of white fish.",
+   "A beurre blanc waits for no one, so everything is ready before the butter goes in."
   ],
   "black-bean-burrito-bowls": [
    "These bowls are rice, spiced black beans, fresh salsa and avocado, all piled up together.",
@@ -108,11 +120,23 @@
    "Keep this one at a gentle bubble and you get a clear, golden broth.",
    "Sip it, cook with it, freeze some. A pot of broth earns its keep."
   ],
+  "brown-beef-stock": [
+   "A brown beef stock starts with roasting the bones, and that's where the colour comes from.",
+   "Roasted bones, browned vegetables and a long, lazy simmer make a stock worth the wait.",
+   "This is the stock behind a proper gravy or a rich French onion soup.",
+   "A brown stock asks for patience, not effort, so the pot does most of the work."
+  ],
   "brown-butter": [
    "Brown butter is regular butter taken just far enough that it smells like toasted nuts.",
    "Watch the colour of the butter in a pale pan, because that's how you catch it.",
    "Brown butter goes from perfect to burnt quickly, so we'll stay close and listen to it.",
    "A few drops of lemon, a pinch of salt, and plain pasta suddenly has a lot to say."
+  ],
+  "brown-sauce": [
+   "A brown sauce starts with a roux cooked until it smells nutty, then good hot stock.",
+   "This sauce gets its colour from patience, so the roux goes a shade darker than you'd think.",
+   "A proper brown sauce turns a plain roast or a pie into a real dinner.",
+   "Tomato, stock and a slow simmer give a brown sauce its deep, glossy finish."
   ],
   "butter-chicken": [
    "Marinated chicken thighs in a rich, gently spiced tomato and cream sauce.",
@@ -198,6 +222,12 @@
    "Chili is forgiving, so you can tweak the heat to suit whoever is eating.",
    "One pot, plenty of leftovers, and it only improves on the second day."
   ],
+  "chimichurri": [
+   "Chimichurri is Argentina's green sauce, all parsley, garlic, vinegar and good oil.",
+   "Chop the herbs by hand and the chimichurri keeps its texture and its colour.",
+   "A sharp, garlicky chimichurri is made for grilled meat, but it's good on almost anything.",
+   "Salsa verde is chimichurri's Italian cousin, and you'll learn both from the same moves."
+  ],
   "chocolate-chip-cookies": [
    "Soft butter, two sugars and chocolate chips, which is all a good cookie needs.",
    "Brown sugar is why these cookies stay chewy in the middle.",
@@ -228,6 +258,12 @@
    "Baked cod stays tender and flaky when you give it a bed of tomatoes and olives.",
    "Cod supper with hardly any washing up? It's mostly one dish, and the oven does the work."
   ],
+  "compound-butter": [
+   "Compound butter is soft butter mixed with herbs, garlic or zest, then rolled and chilled.",
+   "A slice of compound butter melting over a hot steak does the work of a sauce.",
+   "Keep a roll of herb butter in the freezer, and a plain piece of fish turns into dinner.",
+   "Soft butter mixes easily, so take it out of the fridge before you start."
+  ],
   "cottage-cheese-egg-bites": [
    "These egg bites are baked in a muffin tin, so they come out neat and portable.",
    "Cottage cheese makes them soft and fluffy, with spinach and cheddar tucked inside.",
@@ -239,6 +275,12 @@
    "A proper cottage pie has a rich filling, with tomato paste and Worcestershire sauce doing the work.",
    "Floury potatoes make the best mash, so the top comes out fluffy and golden.",
    "This is a pie to make when you want the house to feel warm."
+  ],
+  "creaming-butter-sugar": [
+   "Creaming butter and sugar beats air into the mix, and that air is what makes cakes light.",
+   "Soft butter and a few minutes of beating turn yellow and gritty into pale and fluffy.",
+   "Most cakes and cookies begin with butter and sugar creamed together.",
+   "Scrape down the bowl as you go, so every bit of the butter gets creamed."
   ],
   "creamy-coleslaw": [
    "Crunchy cabbage and carrot in a creamy dressing with a little mustard and a touch of sweetness.",
@@ -300,6 +342,18 @@
    "Smooth custard comes from gentle heat and constant stirring.",
    "Pour it over anything, or eat it with a spoon. A good custard works both ways."
   ],
+  "dashi": [
+   "Dashi is the Japanese stock behind miso soup, made from kombu and bonito flakes.",
+   "Kombu goes in cold and comes out just before the water boils, and that's the secret of dashi.",
+   "A good dashi smells of the sea, light and savoury, with nothing muddy about it.",
+   "Dashi is quick to make, and it gives a noodle broth real depth."
+  ],
+  "deep-frying": [
+   "Deep frying safely comes down to a steady oil temperature and a pan that's never too full.",
+   "A thermometer clipped to the pot takes the guesswork out of deep frying.",
+   "Fried food goes greasy when the oil is too cool, so we'll watch the heat closely.",
+   "Small batches, a slotted spoon and a lid nearby, and deep frying is calm work."
+  ],
   "deviled-eggs": [
    "Soft yolk filling piped back into the whites, with paprika and chives on top.",
    "Greek yogurt and mayonnaise make the filling creamy, with mustard and lemon to keep it sharp.",
@@ -336,11 +390,23 @@
    "Brown butter smells nutty, which is your sign that the sauce is ready.",
    "Cod or haddock, pan fried gently, is a simple dinner that feels like a treat."
   ],
+  "fish-stock": [
+   "Fish stock is the quickest stock of all, and it should taste clean, never fishy.",
+   "White fish bones, a few soft vegetables and a gentle simmer are all this stock needs.",
+   "A fish stock cooks briefly on purpose, because longer turns it bitter.",
+   "With a good fish stock in the freezer, a chowder or a risotto is never far away."
+  ],
   "fish-tacos-slaw": [
    "Spiced white fish in a corn tortilla with a tangy lime cabbage slaw.",
    "The slaw adds crunch, and the yogurt sauce on top cools everything down.",
    "Cumin and smoked paprika on the fish are all the seasoning these tacos need.",
    "Thick fillets hold together in the pan, so you get nice flaky chunks."
+  ],
+  "flatbread": [
+   "This flatbread is flour, yogurt and a pinch of salt, cooked in a hot dry pan.",
+   "No yeast and no waiting for a rise, just a soft dough and a hot pan.",
+   "Watch the flatbread puff and blister in the pan, that's when you turn it.",
+   "Warm flatbread is made for scooping up curry, dips or anything with a sauce."
   ],
   "fluffy-pancakes": [
    "Fold the batter gently and leave a few lumps, and these pancakes puff up tall.",
@@ -353,6 +419,18 @@
    "Day old bread works best, because it soaks up the custard without falling apart.",
    "Brioche or plain, the custard turns slices of bread into something more.",
    "Soak quickly and let the extra drip off, and the toast stays crisp at the edges."
+  ],
+  "fresh-pasta": [
+   "Fresh egg pasta is flour and eggs, and your hands do the rest.",
+   "Knead the pasta dough until it's smooth, then let it rest before rolling.",
+   "Fresh pasta cooks in a couple of minutes and has a silkiness dried pasta can't match.",
+   "Once you can roll fresh pasta, ribbons, sheets and filled shapes all open up."
+  ],
+  "fresh-salsa": [
+   "A fresh tomato salsa is chopping and seasoning, and good tomatoes do the rest.",
+   "Ripe tomatoes, onion, chilli, coriander and lime make a salsa that tastes of summer.",
+   "Salting the tomatoes and draining them keeps the salsa bright instead of watery.",
+   "Spoon this salsa onto tacos, eggs or grilled chicken, and it lifts the whole plate."
   ],
   "fresh-tomato-salsa": [
    "Ripe tomatoes matter most here, since there's nothing to hide behind.",
@@ -431,6 +509,12 @@
    "Use your ripest tomatoes, because this salad lives or dies on them.",
    "Chunky cuts, no lettuce, and a block of feta on top. That's the whole idea.",
    "Why does this taste so much better than it should? Oregano and a splash of red wine vinegar."
+  ],
+  "ground-meat-shaping": [
+   "Meatballs and burgers come out tender when the mixing is light and the hands are cold.",
+   "Handle the minced meat as little as you can, so it stays juicy instead of tough.",
+   "A thumbprint in the middle of each burger keeps it flat as it cooks.",
+   "Wet hands roll meatballs that are smooth and all the same size, so they cook evenly."
   ],
   "guacamole": [
    "Good guacamole starts with avocados that give just slightly when you press them.",
@@ -546,6 +630,18 @@
    "Breadcrumbs soaked in milk are the secret to tender meatballs.",
    "The sauce takes on flavour from the pan the meatballs browned in, so keep that pan going."
   ],
+  "melting-chocolate": [
+   "Melting chocolate is all about gentle heat, because chocolate scorches easily.",
+   "A bowl over barely simmering water melts chocolate slowly and evenly.",
+   "Warm cream poured over chopped chocolate makes ganache, and you'll make that too.",
+   "Keep every drop of water away from melting chocolate, or it turns thick and grainy."
+  ],
+  "meringue": [
+   "Meringue is egg whites and sugar, whisked until the peaks stand up on their own.",
+   "A clean bowl with no trace of yolk or grease is what lets meringue whisk up tall.",
+   "Add the sugar a spoonful at a time and the meringue turns thick and glossy.",
+   "Crisp outside and a little chewy in the middle, that's the meringue we're after."
+  ],
   "minestrone": [
    "Minestrone is mostly patience and chopping, and that's part of the charm.",
    "This soup is forgiving, since almost any vegetable at the bottom of the drawer is welcome.",
@@ -564,6 +660,12 @@
    "These little cakes are fiddly only at the very end, when you decide to take them out.",
    "Cut into one and the middle runs out. That's the whole reason for the recipe."
   ],
+  "mushroom-cream-sauce": [
+   "Mushrooms, a splash of cream and a hot pan make a sauce that goes with almost anything.",
+   "Give the mushrooms room in the pan and they'll brown instead of steaming.",
+   "This mushroom sauce is lovely over chicken, pork or a bowl of pasta.",
+   "Golden mushrooms first, then the cream, and the sauce takes on all their flavour."
+  ],
   "mushroom-stroganoff": [
    "Mushrooms stand in for the beef, and the smoked paprika gives them depth.",
    "Let the mushrooms brown properly. Pale mushrooms make a flat stroganoff.",
@@ -581,6 +683,12 @@
    "Crushed biscuit, creamy filling and fruit on top, all layered in a glass.",
    "Squeeze in some lemon, or the filling is too sweet.",
    "They look like something from a cafe, and the work is mostly stirring."
+  ],
+  "nuoc-cham": [
+   "Nuoc cham is Vietnam's dipping sauce, fish sauce, lime, sugar and chilli in balance.",
+   "Dissolve the sugar first and the nuoc cham comes together smooth and clear.",
+   "Spoon nuoc cham over a noodle salad or dip spring rolls in it, and it wakes everything up.",
+   "This is a sauce you balance by taste, salty, sour, sweet and hot."
   ],
   "omelette": [
    "An omelette takes three eggs and a minute of attention, and then it's on the plate.",
@@ -636,6 +744,18 @@
    "Cut the vegetables thin, because the crunch is half of what makes this good.",
    "This noodle dinner is served cold, which makes it lovely on a warm day."
   ],
+  "peanut-satay-sauce": [
+   "Peanut satay sauce is sweet, salty, sour and a little hot, all in one spoonful.",
+   "Peanut butter, coconut milk, soy and lime come together in a small pan in minutes.",
+   "This satay sauce is made for grilled skewers, but noodles love it just as much.",
+   "Taste the satay sauce as it warms, because the balance is the whole point."
+  ],
+  "peppercorn-sauce": [
+   "Peppercorn sauce is a steakhouse classic, made in the same pan the steak came out of.",
+   "Crush the peppercorns coarsely, so the sauce has warmth without too much bite.",
+   "Brandy, stock and cream turn the browned bits in the pan into a peppercorn sauce.",
+   "A good steak with a spoonful of peppercorn sauce is very hard to beat."
+  ],
   "pesto": [
    "Fresh pesto is basil, nuts, garlic, cheese and oil, and it tastes nothing like the jar.",
    "Toast the pine nuts, let them cool, and the pesto will taste warm and nutty.",
@@ -678,11 +798,23 @@
    "Soften the onion slowly and the soup will taste sweeter and rounder.",
    "You'll need a blender, and some care with the hot soup when you use it."
   ],
+  "quick-pickles": [
+   "Quick pickles are vegetables in a warm brine of vinegar, sugar and salt, ready the same day.",
+   "Thin slices pickle fastest, so the knife work matters more than the recipe here.",
+   "A jar of quick pickles in the fridge makes a sandwich or a rice bowl sing.",
+   "Cucumber, red onion or carrot all work, so use whatever is in the drawer."
+  ],
   "red-lentil-dal": [
    "Red lentils fall apart as they cook, which is just what a good dal wants.",
    "Dal is humble food, but ginger, garlic and curry powder make it taste like more.",
    "Spinach goes in at the end, and the lemon at the very last moment.",
    "It's cheap, filling and warming, and the lentils need almost no attention."
+  ],
+  "red-wine-reduction": [
+   "A red wine reduction is wine, shallot and stock, boiled down until it coats a spoon.",
+   "Use a red you'd happily drink, because the reduction keeps every bit of its flavour.",
+   "Reducing boils the water away and leaves the flavour behind, rich and glossy.",
+   "A spoonful of red wine sauce makes a steak look and taste like a restaurant plate."
   ],
   "rice": [
    "Rice is easy once you know it needs rinsing, a tight lid and being left alone.",
@@ -846,6 +978,12 @@
    "Smoked paprika gives the filling a warmth you'll notice.",
    "Cheddar on top melts into the beans, which is a nice touch."
   ],
+  "sushi-rice": [
+   "Sushi rice is short-grain rice, rinsed well and seasoned with vinegar, sugar and salt.",
+   "Rinse the rice until the water runs clear, and the grains will stay separate and glossy.",
+   "Fold the seasoning in gently while the rice is hot, so every grain takes it up.",
+   "Good sushi rice is what makes a poke bowl or a homemade roll taste right."
+  ],
   "sweet-potato-black-bean-chili": [
    "Sweet potato makes this chili thick and a little sweet, and the beans keep it hearty.",
    "No meat in this chili, and you'll not miss it.",
@@ -858,11 +996,35 @@
    "Lime yogurt on the side is cool and tangy against the sweetness.",
    "Give the wedges room on the tray, or they steam instead of crisping."
   ],
+  "tadka": [
+   "A tadka is spices bloomed in hot fat, poured over a dal right at the end.",
+   "Mustard seeds pop, cumin sizzles, and that sound is how you know the tadka's ready.",
+   "The tadka is where a plain pot of lentils gets its whole personality.",
+   "Have everything measured before the oil heats, because a tadka moves quickly."
+  ],
+  "tahini-sauce": [
+   "Tahini sauce is sesame paste, lemon, garlic and water, and it changes as you whisk.",
+   "Tahini seizes up when the lemon goes in, then turns smooth and pale with a little water.",
+   "Drizzle this tahini sauce over roast vegetables, falafel or a grain bowl.",
+   "A good tahini sauce is nutty, bright and pourable, like thin cream."
+  ],
+  "teriyaki-glaze": [
+   "A teriyaki glaze is soy, mirin and a little sugar, simmered until it shines.",
+   "This teriyaki glaze tastes of soy, ginger and garlic, not only of sugar.",
+   "Brush this glaze over salmon or chicken at the end, so it turns sticky and glossy.",
+   "A teriyaki glaze thickens as it cools, so we stop it while it still looks loose."
+  ],
   "thai-green-vegetable-curry": [
    "Fragrant, creamy and ready sooner than you think. That's a Thai green curry.",
    "Frying the paste briefly in oil is what wakes up its flavour.",
    "Coconut milk softens the heat, and the lime brightens it at the end.",
    "Peppers, courgette and green beans stay a little crisp, which is how I like them."
+  ],
+  "toast-grind-spices": [
+   "Toasting whole spices wakes them up, and the kitchen will tell you when they're ready.",
+   "A dry pan, whole cumin and coriander, and a minute of shaking is all this takes.",
+   "Ground right after toasting, spices taste far brighter than anything from a jar.",
+   "Watch the pan closely, because toasted spices turn to burnt in a matter of seconds."
   ],
   "tomato-bruschetta": [
    "Bruschetta is only as good as its tomatoes, so pick the ripest ones.",
@@ -906,11 +1068,29 @@
    "Cream, milk and vanilla make it silky, and the berries give a sharp contrast.",
    "It looks elegant, but the work is small and the fridge does the rest."
   ],
+  "vegetable-stock": [
+   "A vegetable stock asks very little of you and makes every soup and risotto better.",
+   "Browning the onions and carrots first gives this stock a deeper, sweeter flavour.",
+   "A good vegetable stock is light and golden, and it smells of everything that went in.",
+   "Keep the simmer gentle and the vegetable stock stays clear instead of cloudy."
+  ],
+  "veloute": [
+   "A veloute is a white sauce made with stock instead of milk, and it's smoother than it sounds.",
+   "Butter and flour cook together first, then warm stock goes in a little at a time.",
+   "Veloute is one of the old French mother sauces, and plenty of others start from it.",
+   "Keep whisking as the stock goes in, and the veloute stays silky, with no lumps."
+  ],
   "vinaigrette": [
    "Oil, acid and a spoon of mustard make a vinaigrette that beats anything in a bottle.",
    "Mustard helps the dressing hold together, so it doesn't split.",
    "Taste the dressing on a lettuce leaf, not off the spoon, because that tells the truth.",
    "Once you know the ratio, you can make a dressing in a minute with whatever you have."
+  ],
+  "yogurt-sauce": [
+   "Tzatziki and raita are cool yogurt sauces, and both start with grated cucumber.",
+   "Squeeze the cucumber dry and the yogurt sauce stays thick instead of runny.",
+   "A spoonful of cool yogurt sauce beside something spicy or grilled is a gift.",
+   "Garlic and dill take this one to Greece, cumin and mint take it to India."
   ]
  }
 }
