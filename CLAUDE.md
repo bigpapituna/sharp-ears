@@ -4104,3 +4104,31 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Tests: keyless 2,334, only PopPrivateTest fails; afterdark 2,421 (VoicePackVersionTest's 4 new), 2 failed, both allowed:
   PopPrivateTest and CoachRulesTest's "Liam narrates every grown-up line" (the bearnaise step). One opener first read "...
   dinner is halfway done", which the recogniser takes for "done" (CookOpenersTest); reworded before its row was kept.
+
+## 2.36.0 release prep: re-recorded lines, the 236c render, the last basics3 photos (2026-11-22, branch `cook-236`; cook-video fast-forwarded to it; version 2.36.0 (70))
+- Re-recorded breathy lines (D:\tts-fix manifest.json entries with source "rerecord", 226, made 2026-11-21 06:44; the earlier
+  fixed copies in D:\tts-fix\rerecord\backup) copied over the repo: Claire 14, Sienna 11, Rory 8 (afterdark course), Liam 193
+  (run_h08 bundled; 192 hosted: 133 re-records of fixed takes, 59 of the 2.36 new lines). Voice packs rebuilt (voice_packs.py):
+  female_us 6bb748da, female_au 1c950b2f, male_irish b9463462 (the build's dc912f1c, e12de359, b0d43053 never went up; dropped).
+- Liam's render of needs_recording_236.json (D:\tts-liam\qwen_gap236c, 187 lines, old post processing) through the breath fix:
+  D:\tts-fix\scripts choose.py and process.py now take `--new236c` (process.py: only that render); choose.py switched 68 of 187
+  takes (fixlib's rule with the veto); process.py ran with `--cpu` (the GPU was in use) into D:\tts-fix\new\qwen_gap236c.
+  Installed by the 2.32 rule (scratchpad w/install_236c.py): 132 new (the 120 basics3 openers, bearnaise's reworded step and its
+  `_s`, 10 more sweet takes) and the 4 redo takes replaced; 51 sweet takes skipped (unclean, Whisper never heard them exactly).
+  `stage_coach_audio.py --sort` (a fresh SpokenGroupsTest export): all 132 hosted; manifest 0e1fdc02 -> 63ebdaab, 19,648 takes,
+  380.4 MB, kitchen pack 1,085. cooking_gap.py: 14,476 lines, 0 missing; liam_cooking_gap.json 51 rows (the skipped `_s`).
+- Whisper checks: faster-whisper's BatchedInferencePipeline with int8 on the CPU drops opening words of these short clips (it
+  heard "with no trace of yolk..." for "A clean bowl with no trace..." in both the old post and the breath-fixed copy of the same
+  take). Unbatched float32 heard every one of the 187 outputs whole, the 4 redos and the 4 takes they replace whole too ("tray bake" aside):
+  the 2.36 "drops a phrase" flags came from the batched check. Listen candidates (not phrase drops): 582a9ac1147b05cc "Knead" is
+  heard as "Can eat"/"Add", 2c9d74637e60fd1b "Nuoc cham", 27f476f6ac86ad7f and c12ffda8b1fbe16f "stock" as "stalk".
+- Step photos: step_photos.py rerun, 652 host photos (43 new: bearnaise 3 more, veloute 7 more, brown-sauce 9,
+  mushroom-cream-sauce 8, red-wine-reduction 8, brown-beef-stock 8); covers for veloute, brown-sauce, red-wine-reduction,
+  mushroom-cream-sauce and bearnaise in res/drawable-nodpi and recipeArt (brown-beef-stock has no cover yet). StepMediaTest 652.
+- Upload folder (upload/, checked against the live host 2026-11-22; nothing from 2.36 was up yet): cooking/steps 432 (12.6 MB),
+  coach/male_us/course 17,045 takes (323.4 MB) and audio.json, voices 6 zips (334.4 MB) and packs.json; UPLOAD.md has the order,
+  RELEASE-NOTES.md the notes.
+- Build in cook-video (its own secrets.properties): `assembleDebug`, 99,103,959 bytes, 125 male_us course takes bundled, no other
+  voice's course. Tests there: keyless (`-Psharpears.afterdark=false`) 2,334, all pass; afterdark (`-Psharpears.afterdark=true
+  --max-workers=6`, SHARP_EARS_MEDIA set) 2,421, all pass (2 skipped each).
+- Open: the 51 skipped sweet takes (scratchpad w/install_236c.json), a brown-beef-stock cover, the rest of the basics3 photos.
