@@ -115,13 +115,13 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "curry-base" -> R.drawable.dinner_curry
     "braise" -> R.drawable.dinner_bolognese
     // cook-basics3: the 30 more borrow the same way until their covers come (scripts/basics3/photos.json `<id>__cover`).
-    "veloute" -> R.drawable.skill_pan_sauce
-    "brown-sauce" -> R.drawable.technique_fond
-    "red-wine-reduction" -> R.drawable.dinner_steak
-    "mushroom-cream-sauce" -> R.drawable.skill_saute_sweat
+    "veloute" -> R.drawable.skill_veloute  // 2.36.0: its own cover
+    "brown-sauce" -> R.drawable.skill_brown_sauce  // 2.36.0: its own cover
+    "red-wine-reduction" -> R.drawable.skill_red_wine_reduction  // 2.36.0: its own cover
+    "mushroom-cream-sauce" -> R.drawable.skill_mushroom_cream_sauce  // 2.36.0: its own cover
     "peppercorn-sauce" -> R.drawable.skill_peppercorn_sauce  // 2.36.0: its own cover (art/covers-basics3)
     "beurre-blanc" -> R.drawable.skill_beurre_blanc  // 2.36.0: its own cover
-    "bearnaise" -> R.drawable.technique_emulsion
+    "bearnaise" -> R.drawable.skill_bearnaise  // 2.36.0: its own cover
     "vegetable-stock" -> R.drawable.skill_stock
     "fish-stock" -> R.drawable.skill_stock
     "dashi" -> R.drawable.skill_stock
