@@ -221,6 +221,25 @@ class CookNotesTest {
         assertTrue(real.filter { it.trigger in listOf("first-cook", "cook-3", "cook-5", "cook-10", "cook-20", "three-in-a-week") }.all(CookNotes::aboutDinner))
     }
 
+    /**
+     * cook-lunch: a lunch counts as a dish (first-cook, cook-3...) but a note that speaks of dinner waits for a dinner, as after
+     * a skill lesson: a lunch hears the next note that does not, and the milestone stays due.
+     */
+    @Test fun aLunchNeverHearsOfDinner() {
+        val first = CookNote("first", "first-cook", mapOf("any" to "Your first dinner with me."))
+        val dinnerSeq = CookNote("d1", CookNotes.SEQ, mapOf("any" to "Dinner looked gorgeous."))
+        val plainSeq = CookNote("p1", CookNotes.SEQ, mapOf("any" to "Leave the dishes for later."))
+        val notes = listOf(first, dinnerSeq, plainSeq)
+        val k = Kitchen()
+        assertEquals("a lunch first: the plain note, first-cook waits", "p1", k.cook(notes, day, category = "lunch"))
+        assertEquals(listOf("first-cook"), k.notes.due())
+        assertNull("nothing left that fits a lunch", k.cook(notes, day.plusDays(8), category = "lunch"))
+        assertEquals("the dinner hears it", "first", k.cook(notes, day.plusDays(16)))
+        assertEquals("d1", k.cook(notes, day.plusDays(24)))
+        assertEquals("first-cook is met by the first dish, a lunch", listOf("first-cook"),
+            CookNotes.met(listOf(Cooked(1, "r", day, "lunch"))))
+    }
+
     @Test fun eachMilestoneIsMetAsItSays() {
         fun log(vararg c: Cooked) = c.toList()
         fun cooked(at: Long, recipe: String = "r$at", d: LocalDate = day, category: String = "dinner", shelves: List<String> = emptyList(), rating: Int = 0) =

@@ -32,7 +32,9 @@ class PickerTest {
         assertEquals(Ask.KIND, first.ask)
         assertEquals(Recipes.CATEGORIES + Picker.ANY, first.choices.map { it.key })
         assertEquals(Recipes.CATEGORIES.toSet() - "dinner", first.empty)
-        assertTrue("Dinner gives what Surprise me gives and still shows, open", first.open(first.choices[0]))
+        assertTrue("Dinner gives what Surprise me gives and still shows, open", first.open(first.choices.first { it.key == "dinner" }))
+        assertEquals("cook-lunch: the day's meals first", listOf("Breakfast", "Lunch", "Dinner", "A side", "A snack", "Dessert", "A drink", "Surprise me"),
+            first.choices.map { it.label })
         assertTrue(first.open(first.choices.last()))
         // Nothing takes 20 minutes or less: About 15 minutes shows, greyed out.
         val time = Picker.next(bundled, mapOf(Ask.KIND to "dinner"))!!
@@ -148,13 +150,30 @@ class PickerTest {
         val q = Picker.next(all, emptyMap())!!
         assertEquals("breakfast" to "breakfast", Picker.ordered(q, 8).let { it.first.first().key to it.second })
         assertEquals("dinner" to "dinner", Picker.ordered(q, 19).let { it.first.first().key to it.second })
-        assertEquals("midday keeps the usual order", q.choices to null, Picker.ordered(q, 13))
+        // cook-lunch: lunch from 11:00 to 15:59 (2.27 suggested none at midday).
+        assertEquals("lunch" to "lunch", Picker.ordered(q, 13).let { it.first.first().key to it.second })
+        assertEquals(listOf("breakfast", "lunch", "lunch", "dinner"), listOf(10, 11, 15, 16).map(Picker::suggestedKind))
+        assertEquals("lunch moves ahead of breakfast, the rest as they were", listOf("lunch", "breakfast") + q.choices.map { it.key }.drop(2),
+            Picker.ordered(q, 12).first.map { it.key })
         assertEquals("Surprise me stays last", Picker.ANY, Picker.ordered(q, 8).first.last().key)
         // A suggested kind with no dish is not moved (it would be greyed out at the top).
         val q2 = Picker.next(bundled, emptyMap())!!
         assertEquals(q2.choices to null, Picker.ordered(q2, 8))
         assertEquals("time is never reordered", Picker.next(bundled, mapOf(Ask.KIND to "dinner"))!!.choices.map { it.key },
             Picker.ordered(Picker.next(bundled, mapOf(Ask.KIND to "dinner"))!!, 8).first.map { it.key })
+    }
+
+    /** cook-lunch: a lunch is asked the main thing, as a dinner is (only a dessert or a drink never is). */
+    @Test fun aLunchIsAskedTheMainThing() {
+        val lunches = bundled.map { it.copy(category = "lunch") }
+        assertEquals(Ask.TIME, Picker.next(lunches, mapOf(Ask.KIND to "lunch"))!!.ask)
+        assertEquals(Ask.PROTEIN, Picker.next(lunches, mapOf(Ask.KIND to "lunch", Ask.TIME to Picker.ANY))!!.ask)
+        assertEquals("Lunch, up to 30 minutes", Picker.summary(mapOf(Ask.KIND to "lunch", Ask.TIME to "30")))
+        assertEquals("Lunch", Picker.trailLabel(Ask.KIND, "lunch"))
+        // Breakfast, lunch, dinner among the dishes: each meal's own, Surprise me all of them.
+        val day = listOf(bundled[0].copy(id = "b", category = "breakfast"), bundled[1].copy(id = "l", category = "lunch"), bundled[2].copy(id = "d"))
+        assertEquals(listOf("l"), Picker.matches(day, mapOf(Ask.KIND to "lunch")).map { it.id })
+        assertEquals(3, Picker.matches(day, mapOf(Ask.KIND to Picker.ANY)).size)
     }
 
     @Test fun sameAsLastTimeReplaysWhatStillLeadsSomewhere() {

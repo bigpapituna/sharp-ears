@@ -93,7 +93,7 @@ import kotlinx.coroutines.launch
  * step), the choices 520 dp, so a landscape tablet never stretches them edge to edge.
  * cook-motion: the questions slide on and back (ScreenMotion), their choices rise in one after another (30 ms apart); the
  * answers so far are a trail of chips under the top bar ("Dinner", "Up to 30 minutes"), a tap goes back to that question; the
- * kind follows the time of day (Breakfast first before 11:00, Dinner from 16:00, outlined as the one to tap) and "Same as last
+ * kind follows the time of day (Breakfast first before 11:00, Lunch from 11:00, Dinner from 16:00, outlined as the one to tap) and "Same as last
  * time" replays the answers that reached the dishes last time (KitchenStore.lastPick). The dishes, every one still: one "Best
  * match" first, then the rest under sticky time bands with their counts, as compact rows, sorted as picked, quickest or lightest.
  */

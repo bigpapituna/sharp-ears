@@ -4150,3 +4150,23 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   upload-2361, then D:\ai\sharp-ears-media, then live; D:\ai\sharp-ears-walk-2361): What's new 2.36.1; Skills shelves 8 to 12,
   every card on its own cover; Dashi and Fresh egg pasta, steps 1 to 3 (and 4 fetched) from their own photos off the local
   host. No crash.
+
+## cook-lunch: a "lunch" kind of dish (2026-11-23, branch `cook-lunch` from cook-video 2.36.1 f79b500fe; version not bumped)
+- Roy asked for 15 lunch recipes; this branch is the app side (the recipes go on the media host's library). `Recipes.CATEGORIES`
+  is now `breakfast, lunch, dinner, side, snack, dessert, drink` (the day's meals in order, then the rest): Recipes.parse and
+  TrendingManifest.parse accept "lunch"; the order drives Trending's chips, Tonight's kind shelves and the picker's kinds.
+- Where it shows: Tonight's kind shelves "Breakfast", "Lunch", "Dinners", "Sides"... (`Kitchen.shelfTitle`); card, recipe page
+  and Cookbook label "Lunch" (`categoryLabel`); "What should I eat?" kind "Lunch" (Picker KIND_LABELS), the main-thing question
+  asked as for a dinner (only a dessert or a drink skips it), and the time of day suggests (outlined, moved first) breakfast
+  before 11:00, lunch 11:00 to 15:59, dinner from 16:00 (`Picker.suggestedKind`; 2.27 suggested none at midday); the finish
+  "Lunch's ready" (`dishFinishTitle`). Plan my week offers lunches after the dinners (`Kitchen.plannable`, PLAN_KINDS; a lunch
+  row says "Lunch, 20 min"), and Tonight's line says "N meals planned" once a lunch is among them (`Kitchen.planWord`).
+- Coach: a lunch is handled as a breakfast or a dessert is (K-09): no DINNER_START opener on its page, the stars line at the
+  finish in place of DINNER_DONE, no "Dinner's ready" status row. No new recordings needed. Afterdark cook notes: a note that
+  speaks of dinner (16 of 60, among them first-cook and every cook-N) now waits for a dinner after any cook that is not one
+  (2.32.0 did this for skill lessons only; `CookNotes.pick(notDinner)`), so a lunch, breakfast or dessert hears the next plain
+  note and the milestone stays due.
+- Older versions: TrendingManifest.parse reads each entry in its own runCatching and leaves out one whose category it does not
+  know; the others stand (TrendingTest). So a "lunch" entry in recipes/library.json (or trending.json) is dropped alone on
+  2.36.1 and earlier, never the whole library. Its recipe.json is never asked for (it would fail Recipes.parse alone if it
+  were), and TrendingCache.refresh prunes its folder as one not in the manifest. Safe to stage lunch recipes before 2.37.0 ships.

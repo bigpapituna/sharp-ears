@@ -128,10 +128,27 @@ class KitchenTest {
             Servings.groceries(listOf(listOf("400 g ripe tomatoes, or one tin of tomatoes"), listOf("400 g ripe tomatoes, or one tin of tomatoes"))))
     }
 
-    /** 2.22.1 (QA K-09, review R-13): Plan my week offers dinners only, and keeps a Trending dinner the feed has not read yet. */
-    @Test fun planMyWeekIsDinnersAndKeepsWhatIsStillLoading() {
+    /**
+     * 2.22.1 (QA K-09, review R-13): Plan my week offers dinners (cook-lunch: and lunches, after them), no snack or skill, and
+     * keeps a Trending dinner the feed has not read yet.
+     */
+    /** 2.26 + cook-lunch: Tonight's kind shelves, the day's meals first (Breakfast, Lunch, Dinners), then the rest. */
+    @Test fun theKindShelvesGoBreakfastLunchDinners() {
+        val base = Recipes.of("shakshuka")
+        val dishes = listOf("drink", "dinner", "side", "lunch", "breakfast", "dessert", "snack").map { base.copy(id = it, category = it) } + Recipes.of("searing")
+        assertEquals(listOf("breakfast", "lunch", "dinner", "side", "snack", "dessert", "drink"), Kitchen.byCategory(dishes).map { it.first })
+        assertEquals(listOf("Breakfast", "Lunch", "Dinners", "Sides", "Snacks", "Desserts", "Drinks"), Kitchen.byCategory(dishes).map { Kitchen.shelfTitle(it.first) })
+        assertEquals("Lunch", Kitchen.categoryLabel("lunch"))
+    }
+
+    @Test fun planMyWeekIsDinnersAndLunchesAndKeepsWhatIsStillLoading() {
         val snack = Recipes.of("shakshuka").copy(id = "dip", category = "snack")
-        assertEquals(listOf("shakshuka"), Kitchen.dinners(listOf(Recipes.of("shakshuka"), snack, Recipes.of("searing"))).map { it.id })
+        val lunch = Recipes.of("shakshuka").copy(id = "wrap", category = "lunch")
+        assertEquals(listOf("shakshuka", "wrap"), Kitchen.plannable(listOf(lunch, Recipes.of("shakshuka"), snack, Recipes.of("searing"))).map { it.id })
+        val all = listOf(Recipes.of("shakshuka"), lunch)
+        assertEquals("dinner", Kitchen.planWord(listOf("shakshuka"), all))
+        assertEquals("dinner", Kitchen.planWord(listOf("shakshuka", "still-loading"), all))
+        assertEquals("meal", Kitchen.planWord(listOf("shakshuka", "wrap"), all))
         val saved = listOf("shakshuka", "ginger-broth-salmon-rice", "gone")
         assertEquals("the feed not in yet: all kept", saved, Kitchen.planKept(saved, setOf("shakshuka"), null))
         assertEquals("the feed in, its recipe still loading", listOf("shakshuka", "ginger-broth-salmon-rice"),

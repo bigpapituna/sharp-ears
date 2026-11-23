@@ -88,7 +88,7 @@ import com.bigpapituna.sharpears.ui.Numeric
 
 /*
  * 2.21 kitchen, Tonight (CLAUDE.md "2.21.0 kitchen"): cooking's menu. Shelves of big photo cards, each a dish with its time,
- * difficulty and the skills it uses; a tap opens its recipe page (RecipePage.kt). "Plan my week" picks up to five dinners
+ * difficulty and the skills it uses; a tap opens its recipe page (RecipePage.kt). "Plan my week" picks up to five dinners and lunches
  * and makes one grocery list. Skills are not on it: they are their own tab.
  */
 
@@ -121,7 +121,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         item(key = "plan") {
             Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, "dinner")} planned",
+                Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, Kitchen.planWord(planned, dinners))} planned",
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).clickable(enabled = planned.isNotEmpty()) { planning = true })
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
             }
@@ -151,7 +151,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
             val on = Kitchen.shelf(dinners, s)
             if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
         }
-        // 2.26: one shelf per kind of dish (Dinners, Breakfast, ...), so every dish has a place whatever its time or tags.
+        // 2.26: one shelf per kind of dish (cook-lunch: Breakfast, Lunch, Dinners, ...), so every dish has a place whatever its time or tags.
         for ((kind, on) in Kitchen.byCategory(dinners)) item(key = "kind-$kind") { Shelf(Kitchen.shelfTitle(kind), on, onOpen = { show(it, kind) }) }
         item(key = "pantry") {
             val shown = Pantry.filter(dinners, have)
@@ -166,7 +166,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
     if (choosing) WhatToEat(dinners, kitchen, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
-    if (planning) PlanSheet(Kitchen.dinners(dinners), kitchen, week, onDismiss = { planning = false })
+    if (planning) PlanSheet(Kitchen.plannable(dinners), kitchen, week, onDismiss = { planning = false })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         PantryChips(have, { have = it; kitchen.pantry = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
             Modifier.padding(horizontal = 20.dp))
@@ -291,7 +291,7 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
     val picked = remember { mutableStateListOf<String>().apply {
         addAll(Kitchen.planKept(kitchen.book.plan(week), dinners.map { it.id }.toSet(),
             // 2.26: a feed not in yet keeps every saved pick (as Trending alone did).
-            listOf(TrendingFeed, LibraryFeed).map { f -> f.manifest.value?.entries?.filter { it.category == "dinner" }?.map { it.id } }
+            listOf(TrendingFeed, LibraryFeed).map { f -> f.manifest.value?.entries?.filter { it.category in Kitchen.PLAN_KINDS }?.map { it.id } }
                 .let { ids -> if (null in ids) null else ids.flatMap { it.orEmpty() }.toSet() }))
     } }
     var listing by remember { mutableStateOf(picked.isNotEmpty()) }
@@ -310,7 +310,9 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
                         RecipeImage(r.id, Modifier.size(56.dp).clip(RoundedCornerShape(10.dp)))
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                             Text(r.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Text(Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.bodySmall), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            // cook-lunch: a lunch says so (the dinners above it say nothing, as before).
+                            Text(if (r.category == "dinner") Kitchen.time(r) else Kitchen.categoryLabel(r.category) + ", " + Kitchen.time(r),
+                                style = Numeric.merge(MaterialTheme.typography.bodySmall), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Checkbox(checked = on, onCheckedChange = null, enabled = can)
                     }

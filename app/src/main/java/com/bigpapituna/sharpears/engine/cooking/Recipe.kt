@@ -93,8 +93,13 @@ object Recipes {
 
     /** 2.21: Tonight's tagged shelves (engine/cooking/Kitchen.kt Shelf); a Trending recipe's unknown ones are dropped. */
     val SHELVES = listOf("date-night", "comfort", "impress")
-    /** 2.21: what a dish is (a skill's category is "skill"), in the order Trending's chips show them. */
-    val CATEGORIES = listOf("dinner", "breakfast", "side", "snack", "dessert", "drink")
+    /**
+     * 2.21: what a dish is (a skill's category is "skill"), in the order Trending's chips, Tonight's kind shelves and the
+     * picker's kinds show them. cook-lunch: "lunch" added (Roy, 2026-11-23), and the meals in the day's order (Breakfast, Lunch,
+     * Dinners, then the rest). An older version drops a library or Trending entry whose category it does not know, that entry
+     * alone (TrendingManifest.parse), so a "lunch" recipe on the host never costs an older phone the rest of the library.
+     */
+    val CATEGORIES = listOf("breakfast", "lunch", "dinner", "side", "snack", "dessert", "drink")
 
     /** A path on the media host read from a remote file: relative, plain characters, no way out of the folder it is kept in. */
     fun safePath(p: String): Boolean = Regex("[a-z0-9][a-z0-9/_.-]*").matches(p) && ".." !in p && "//" !in p

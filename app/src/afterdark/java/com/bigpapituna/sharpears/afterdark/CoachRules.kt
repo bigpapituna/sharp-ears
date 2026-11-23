@@ -522,12 +522,13 @@ object CookNotes {
      * heats, so the nearest heat when none is allowed); they stay unearned for another dial. A milestone is its one note: 2.31.0
      * gate, it is given only when no hotter than the dial ([fits]; Sweet promises no innuendo), else it passes unheard
      * (CookNoteBook.earn drops it from the due ones). A note's heat ([heatOf]): its own, else [heats]' (heat.json), else 2.
+     * [notDinner]: the cook was not a dinner (a skill lesson, a lunch, a breakfast, a dessert...).
      */
     fun pick(notes: List<CookNote>, earned: Set<String>, due: List<String>, recorded: (String) -> Boolean,
-             dial: Int? = null, heats: Map<String, Int> = emptyMap(), skill: Boolean = false): CookNote? {
+             dial: Int? = null, heats: Map<String, Int> = emptyMap(), notDinner: Boolean = false): CookNote? {
         // 2.32.0 walk fix: after a skill lesson, a note that speaks of dinner is passed over (it stays for a dish; a milestone due
-        // stays due). ponytail: a word test on the captions, as the taste card's; a field in cook_notes.json if words mislead it.
-        fun open(n: CookNote) = n.key !in earned && recorded(n.key) && !(skill && aboutDinner(n))
+        // stays due). cook-lunch: after any cook that is not a dinner too ("Your first dinner with me" over a lunch); it waits for one. ponytail: a word test on the captions, as the taste card's; a field in cook_notes.json if words mislead it.
+        fun open(n: CookNote) = n.key !in earned && recorded(n.key) && !(notDinner && aboutDinner(n))
         due.firstNotNullOfOrNull { t -> notes.firstOrNull { it.trigger == t && open(it) && fits(it, dial, heats) } }?.let { return it }
         val seq = notes.filter { it.trigger == SEQ && open(it) }
         if (dial == null) return seq.firstOrNull()
@@ -593,7 +594,7 @@ class CookNoteBook(private val book: Cookbook) {
         // 2.31.0 gate: a milestone whose note is hotter than the dial passes unheard, as one met with the coach off would.
         val due = (due() + CookNotes.met(history)).distinct()
             .filter { t -> t !in given && notes.any { it.trigger == t && it.key !in keys && recorded(it.key) && CookNotes.fits(it, dial, heats) } }
-        val note = CookNotes.pick(notes, keys, due, recorded, dial, heats, skill = history.first().category == CookNotes.SKILL)
+        val note = CookNotes.pick(notes, keys, due, recorded, dial, heats, notDinner = history.first().category != "dinner")
         book.setExtra(HEARD, at.toString())
         book.setExtra(DUE, due.filter { it != note?.trigger }.joinToString(",").ifEmpty { null })
         if (note != null) book.setExtra(EARNED, MiniJson.write((listOf(EarnedNote(note.key, at, history.first().day)) + earned).map {

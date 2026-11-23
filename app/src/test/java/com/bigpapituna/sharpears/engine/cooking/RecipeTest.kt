@@ -91,7 +91,11 @@ class RecipeTest {
         assertEquals(listOf("milk"), full.allergens)
         assertEquals("dinner", Recipes.parse("x.json", ok).category)
         starts("cooking/x.json: shelves: \"trending\" is not a shelf", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"shelves\":[\"trending\"]")))
-        starts("cooking/x.json: category: \"lunch\" is not one of", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"category\":\"lunch\"")))
+        starts("cooking/x.json: category: \"brunch\" is not one of", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"category\":\"brunch\"")))
+        // cook-lunch: lunch is a kind of dish, bundled or remote.
+        assertEquals("lunch", Recipes.parse("x.json", ok.replace("\"minutes\":10", "\"minutes\":10,\"category\":\"lunch\"")).category)
+        assertEquals("lunch", Recipes.parse("r", ok.replace("\"minutes\":10", "\"minutes\":10,\"category\":\"lunch\""), remote = true, id = "x").category)
+        assertEquals(listOf("breakfast", "lunch", "dinner", "side", "snack", "dessert", "drink"), Recipes.CATEGORIES)
         starts("cooking/x.json: category: a skill's category is skill", bad(ok.replace("\"serves\":2,", "\"skill\":true,\"category\":\"snack\",")))
         assertEquals(390, Recipes.parse("x.json", ok.replace("\"minutes\":10", "\"minutes\":10,\"calories\":390")).calories)
         starts("cooking/x.json: photos: unknown field", bad(ok.replace("\"minutes\":10", "\"minutes\":10,\"photos\":{}")))

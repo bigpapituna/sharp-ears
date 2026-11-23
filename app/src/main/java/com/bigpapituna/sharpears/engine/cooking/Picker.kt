@@ -35,8 +35,8 @@ object Picker {
     private val TITLES = mapOf(Ask.KIND to "What are you after?", Ask.TIME to "How much time do you have?",
         Ask.PROTEIN to "What sounds good?", Ask.MOOD to "What mood?")
 
-    private val KIND_LABELS = mapOf("dinner" to "Dinner", "breakfast" to "Breakfast", "side" to "A side", "snack" to "A snack",
-        "dessert" to "Dessert", "drink" to "A drink")
+    private val KIND_LABELS = mapOf("breakfast" to "Breakfast", "lunch" to "Lunch", "dinner" to "Dinner", "side" to "A side",
+        "snack" to "A snack", "dessert" to "Dessert", "drink" to "A drink")
 
     /** Every choice of [ask], "Anything" last; the kinds are those of [Recipes.CATEGORIES]. */
     private fun choices(ask: Ask): List<PickChoice> = when (ask) {
@@ -74,7 +74,7 @@ object Picker {
      * Null when there is none left: show the picks. cook-pick (Roy, 2026-11-20): every question is asked, even one that would not
      * narrow anything (2.27 skipped those and hid choices that gave what "Anything" gives); it is skipped only when every
      * choice but "Anything" would leave no dish (nothing to choose), and the main thing is never asked for a dessert or a
-     * drink. One dish left (or none) goes straight to the picks. A question not asked is "Anything".
+     * drink (a lunch is asked it, as a dinner is). One dish left (or none) goes straight to the picks. A question not asked is "Anything".
      */
     fun next(dishes: List<Recipe>, answers: Map<Ask, String>): PickQuestion? {
         val now = matches(dishes, answers)
@@ -114,15 +114,15 @@ object Picker {
         else -> label(ask, key)
     }
 
-    /** The kind the time of day suggests: breakfast before 11:00, dinner from 16:00, none in between. */
-    fun suggestedKind(hour: Int): String? = when { hour < 11 -> "breakfast"; hour >= 16 -> "dinner"; else -> null }
+    /** The kind the time of day suggests: breakfast before 11:00, lunch from 11:00 to 15:59 (cook-lunch), dinner from 16:00. */
+    fun suggestedKind(hour: Int): String = when { hour < 11 -> "breakfast"; hour < 16 -> "lunch"; else -> "dinner" }
 
     /**
      * [q]'s choices in the order shown at [hour]: for the kind, the suggested one (when it leads to a dish) first, the rest in
      * their usual order, "Surprise me" last; any other question as it is. The suggested key, when it moved, is the second value.
      */
     fun ordered(q: PickQuestion, hour: Int): Pair<List<PickChoice>, String?> {
-        val k = suggestedKind(hour)?.takeIf { q.ask == Ask.KIND && q.choices.any { c -> c.key == it && q.open(c) } } ?: return q.choices to null
+        val k = suggestedKind(hour).takeIf { q.ask == Ask.KIND && q.choices.any { c -> c.key == it && q.open(c) } } ?: return q.choices to null
         return (q.choices.filter { it.key == k } + q.choices.filter { it.key != k }) to k
     }
 

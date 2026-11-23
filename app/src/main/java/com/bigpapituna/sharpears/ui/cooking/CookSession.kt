@@ -303,7 +303,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             stars = CookPace.stars(paces)
             Log.d(TAG, "cook: ${recipe.id} finished, ${paces.count { it == Pace.LATE }} step(s) over double time, $stars stars")
             val finish = CookPace.finish(stars, CookPace.rushed(paces))
-            // 2.22.1 (QA K-09): the dinner bag's lines are for a dinner; a snack, side or dessert gets the stars line, as a skill does.
+            // 2.22.1 (QA K-09): the dinner bag's lines are for a dinner; a snack, side or dessert gets the stars line, as a skill does
+            // (cook-lunch: a lunch and a breakfast too; DINNER_DONE says "dinner" all through).
             val dinner = recipe.category == "dinner"
             // cook-two: cooked together, the pair's finish line in place of the dinner's.
             doneLine.value = if (!dinner) finish else if (together && play.two.finish.isNotEmpty()) Heated.next(CookTwo.FINISH_BAG, play.two.finish)

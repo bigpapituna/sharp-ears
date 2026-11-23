@@ -196,12 +196,14 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean
 
 /**
  * cook-motion: the lesson's own finish after a dish says what was made, not "Lesson complete!": a dinner's "Dinner's ready", a
- * breakfast's, a dessert's, a drink's "Drinks are up", a side's or a snack's "Ready to eat", a skill's "Skill learned".
+ * breakfast's, a lunch's (cook-lunch), a dessert's, a drink's "Drinks are up", a side's or a snack's "Ready to eat", a skill's
+ * "Skill learned".
  */
 fun dishFinishTitle(r: Recipe): String = when {
     r.skill -> "Skill learned"
     r.category == "dinner" -> "Dinner's ready"
     r.category == "breakfast" -> "Breakfast's ready"
+    r.category == "lunch" -> "Lunch's ready"
     r.category == "dessert" -> "Dessert's ready"
     r.category == "drink" -> "Drinks are up"
     else -> "Ready to eat"

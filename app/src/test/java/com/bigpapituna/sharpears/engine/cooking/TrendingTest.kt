@@ -32,7 +32,14 @@ class TrendingTest {
         assertNull(TrendingManifest.parse("""{"recipes":[]}"""))
         val ok = """{"id":"a","title":"A","category":"snack","photo":"trending/a/hero.webp","json":"trending/a/recipe.json","shelves":[]}"""
         fun one(entry: String) = TrendingManifest.parse("""{"week":"2026-W45","recipes":[$ok,$entry]}""")!!.entries.map { it.id }
-        assertEquals(listOf("a"), one(ok.replace("\"a\"", "\"b\"").replace("snack", "lunch")))           // unknown category
+        assertEquals(listOf("a"), one(ok.replace("\"a\"", "\"b\"").replace("snack", "brunch")))          // unknown category
+        // cook-lunch: a lunch stands. An older version (no "lunch" in its CATEGORIES) drops that entry as it drops "brunch"
+        // here: that one alone, the rest of the manifest (the library) still shown.
+        assertEquals(listOf("a", "b"), one(ok.replace("\"a\"", "\"b\"").replace("snack", "lunch")))
+        assertEquals("lunch", TrendingManifest.parse("""{"week":"w","recipes":[${ok.replace("snack", "lunch")}]}""")!!.entries.single().category)
+        val many = (1..5).joinToString(",") { ok.replace("\"a\"", "\"x$it\"") }
+        assertEquals("one unknown kind among many: only it goes", (1..5).map { "x$it" },
+            TrendingManifest.parse("""{"version":"v","recipes":[$many,${ok.replace("\"a\"", "\"y\"").replace("snack", "brunch")}]}""")!!.entries.map { it.id })
         assertEquals(listOf("a"), one(ok.replace("\"a\"", "\"b\"").replace("trending/a/hero", "../a/hero")))   // a way out
         assertEquals(listOf("a"), one(ok.replace("\"a\"", "\"b\"").replace("trending/a/recipe", "https://x/recipe")))
         assertEquals(listOf("a"), one(ok.replace("\"a\"", "\"shakshuka\"")))                              // a bundled id

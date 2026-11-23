@@ -1,5 +1,8 @@
 package com.bigpapituna.sharpears.ui.cooking
 
+import com.bigpapituna.sharpears.engine.cooking.CookStep
+import com.bigpapituna.sharpears.engine.cooking.Recipe
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -64,10 +67,20 @@ class KitchenFixWiringTest {
         assertTrue("if (r.category != \"dinner\") null else Heated.opener(r, PaceBag.DINNER_START, kitchen.book.cooks(), page = true)" in src("ui/cooking/RecipePage.kt"))
         // cook-variety: the first step's opener in CHAT_START's place, Chatty only, not the page's kind again.
         assertTrue("if (talk == CookTalk.CHATTY && at == 0) say(Heated.opener(recipe, PaceBag.CHAT_START, kitchen.book.cooks(), page = false))" in src("ui/cooking/CookSession.kt"))
-        assertTrue("PlanSheet(Kitchen.dinners(dinners), kitchen, week" in src("ui/cooking/Tonight.kt"))
+        assertTrue("PlanSheet(Kitchen.plannable(dinners), kitchen, week" in src("ui/cooking/Tonight.kt"))
         // cook-two: a dinner cooked together has the pair's finish line in its place (CookTwoWiringTest); still a dinner's only.
         val session = src("ui/cooking/CookSession.kt")
         assertTrue("doneLine.value = if (!dinner) finish else if (together && play.two.finish.isNotEmpty())" in session)
         assertTrue("                else Heated.next(PaceBag.DINNER_DONE)" in session)
+    }
+
+    /** cook-motion + cook-lunch: the finish says what was made; a lunch's "Lunch's ready", as a breakfast's and a dinner's. */
+    @Test fun theFinishSaysWhatWasMade() {
+        fun dish(category: String) = Recipe("x", "X", 1, 5, listOf("1 egg"), listOf(CookStep("Eat it.", 30)), category = category)
+        assertEquals(listOf("Breakfast's ready", "Lunch's ready", "Dinner's ready", "Ready to eat", "Ready to eat", "Dessert's ready", "Drinks are up"),
+            com.bigpapituna.sharpears.engine.cooking.Recipes.CATEGORIES.map { dishFinishTitle(dish(it)) })
+        // A lunch's page has no DINNER_START opener and shows its kind; its finish says the stars line, not DINNER_DONE (K-09).
+        assertTrue("if (r.category != \"dinner\") Text(Kitchen.categoryLabel(r.category)" in src("ui/cooking/RecipePage.kt"))
+        assertTrue("val dinner = recipe.category == \"dinner\"" in src("ui/cooking/CookSession.kt"))
     }
 }

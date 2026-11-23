@@ -138,8 +138,18 @@ object Kitchen {
         return if (wait == 0 || wait >= r.minutes) t(r.minutes) else "${t(r.minutes - wait)} + ${t(wait)} wait"
     }
 
-    /** 2.22.1 (QA K-09): what Plan my week offers: the dinners, not a Trending snack, side, dessert or drink. */
-    fun dinners(recipes: List<Recipe>): List<Recipe> = recipes.filter { !it.skill && it.category == "dinner" }
+    /** cook-lunch: the kinds Plan my week offers, the week's meals: lunches and dinners. */
+    val PLAN_KINDS = setOf("lunch", "dinner")
+
+    /**
+     * 2.22.1 (QA K-09): what Plan my week offers: the dinners, not a Trending snack, side, dessert or drink. cook-lunch: the
+     * lunches too (a week's groceries are for its lunches as much as its dinners), after the dinners, each kind in its order.
+     */
+    fun plannable(recipes: List<Recipe>): List<Recipe> = recipes.filter { !it.skill && it.category in PLAN_KINDS }.sortedBy { it.category != "dinner" }
+
+    /** cook-lunch: what Tonight's line calls [ids] planned: "dinner" while every one is a dinner, else "meal" (a lunch among them). */
+    fun planWord(ids: List<String>, recipes: List<Recipe>): String =
+        if (ids.any { id -> recipes.firstOrNull { it.id == id }?.category.let { it != null && it != "dinner" } }) "meal" else "dinner"
 
     /**
      * 2.22.1 (review R-13): the saved plan as Plan my week opens: each dish it [offered], and each one the Trending feed names
@@ -156,9 +166,10 @@ object Kitchen {
     fun byCategory(recipes: List<Recipe>): List<Pair<String, List<Recipe>>> = Recipes.CATEGORIES
         .map { c -> c to recipes.filter { !it.skill && it.category == c } }.filter { it.second.isNotEmpty() }
 
-    /** 2.26: a kind's shelf title ("Dinners", "Breakfast", "Desserts"). */
+    /** 2.26: a kind's shelf title ("Dinners", "Breakfast", "Desserts"); cook-lunch: "Lunch", as Breakfast is. */
     fun shelfTitle(category: String): String = when (category) {
         "breakfast" -> "Breakfast"
+        "lunch" -> "Lunch"
         else -> categoryLabel(category) + "s"
     }
 }
