@@ -82,8 +82,9 @@ class CookOpenersTest {
     @Test fun everyRecipeHasItsOwnOpeners() {
         val all = CookOpeners.lines()
         // 2.36.0: with cook-basics3's 30 lessons (four openers each), every bundled recipe and lesson and every library recipe.
+        // 2.37.0: and the library's 98 new recipes (batches 5 to 8, four each).
         val ids = Recipes.BUNDLED + libraryIds()
-        assertEquals(182, ids.toSet().size)
+        assertEquals(280, ids.toSet().size)
         assertEquals(ids.toSet(), all.keys)
         for ((id, lines) in all) {
             assertTrue("$id: ${lines.size}", lines.size in 3..4)

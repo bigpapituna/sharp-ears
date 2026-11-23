@@ -57,6 +57,9 @@ object Extras {
         // 2.31.0 (cook-heat): the heat dial and Cooking together, both the coach's (the app's own map has none for it).
         "2.31.0" to listOf("Choose how forward Liam is: Sweet, Flirty or Spicy. Find Heat on a recipe's page or in Settings. Spicy is never explicit.",
             "Cooking together: turn it on from a recipe's page and you and your date take the steps in turn. Liam hands each step over, and the dish is marked in your Cookbook."),
+        // 2.37.0 (cook-video): cook-lunch's "lunch" kind and the library's batches 5 to 8 (scripts/stage_library.py).
+        "2.37.0" to listOf("98 new recipes: 15 lunches, 25 drinks, and more dinners, breakfasts, sides, snacks and desserts.",
+            "Lunch is a new kind of dish: it has its own shelf on Tonight, What should I eat? suggests one around midday, and Plan my week takes lunches too."),
         // 2.36.1 (cook-video): basics3's own step photos and covers (scripts/step_photos.py).
         "2.36.1" to listOf("All 30 new Skills lessons now have their own step photos and covers."),
         // 2.36.0 (cook-236): cook-motion, cook-pick, cook-variety and cook-basics3 merged, the voices' breath fix, the step photos.

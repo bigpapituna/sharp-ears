@@ -1,5 +1,5 @@
 {
- "version": "2026-11-11-60556c39",
+ "version": "2026-11-23-f7cc824e",
  "recipes": [
   {
    "id": "crispy-chicken-thighs",
@@ -9,7 +9,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/crispy-chicken-thighs/talk.json"
   },
   {
    "id": "chicken-fajitas-sheet-pan",
@@ -19,7 +20,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-fajitas-sheet-pan/talk.json"
   },
   {
    "id": "chicken-broccoli-stir-fry",
@@ -27,7 +29,8 @@
    "photo": "recipes/chicken-broccoli-stir-fry/cover.webp",
    "json": "recipes/chicken-broccoli-stir-fry/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-broccoli-stir-fry/talk.json"
   },
   {
    "id": "butter-chicken",
@@ -38,7 +41,8 @@
     "comfort",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/butter-chicken/talk.json"
   },
   {
    "id": "chicken-parmesan",
@@ -49,7 +53,8 @@
     "comfort",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-parmesan/talk.json"
   },
   {
    "id": "roast-chicken-lemon",
@@ -60,7 +65,8 @@
     "impress",
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/roast-chicken-lemon/talk.json"
   },
   {
    "id": "chicken-noodle-soup",
@@ -70,7 +76,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-noodle-soup/talk.json"
   },
   {
    "id": "honey-garlic-chicken-rice",
@@ -80,7 +87,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/honey-garlic-chicken-rice/talk.json"
   },
   {
    "id": "greek-chicken-bowls",
@@ -88,7 +96,8 @@
    "photo": "recipes/greek-chicken-bowls/cover.webp",
    "json": "recipes/greek-chicken-bowls/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/greek-chicken-bowls/talk.json"
   },
   {
    "id": "chicken-piccata",
@@ -99,7 +108,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-piccata/talk.json"
   },
   {
    "id": "chicken-fried-rice",
@@ -109,7 +119,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-fried-rice/talk.json"
   },
   {
    "id": "chicken-caesar-salad",
@@ -117,7 +128,8 @@
    "photo": "recipes/chicken-caesar-salad/cover.webp",
    "json": "recipes/chicken-caesar-salad/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chicken-caesar-salad/talk.json"
   },
   {
    "id": "smash-burgers",
@@ -127,7 +139,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/smash-burgers/talk.json"
   },
   {
    "id": "fluffy-pancakes",
@@ -137,7 +150,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/fluffy-pancakes/talk.json"
   },
   {
    "id": "french-toast",
@@ -147,7 +161,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/french-toast/talk.json"
   },
   {
    "id": "breakfast-burrito",
@@ -155,7 +170,8 @@
    "photo": "recipes/breakfast-burrito/cover.webp",
    "json": "recipes/breakfast-burrito/recipe.json",
    "shelves": [],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/breakfast-burrito/talk.json"
   },
   {
    "id": "crispy-roast-potatoes",
@@ -165,7 +181,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/crispy-roast-potatoes/talk.json"
   },
   {
    "id": "creamy-mashed-potatoes",
@@ -175,7 +192,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/creamy-mashed-potatoes/talk.json"
   },
   {
    "id": "roasted-broccoli-parmesan",
@@ -183,7 +201,8 @@
    "photo": "recipes/roasted-broccoli-parmesan/cover.webp",
    "json": "recipes/roasted-broccoli-parmesan/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/roasted-broccoli-parmesan/talk.json"
   },
   {
    "id": "chocolate-chip-cookies",
@@ -193,7 +212,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/chocolate-chip-cookies/talk.json"
   },
   {
    "id": "fudgy-brownies",
@@ -203,7 +223,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/fudgy-brownies/talk.json"
   },
   {
    "id": "banana-bread",
@@ -213,7 +234,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/banana-bread/talk.json"
   },
   {
    "id": "classic-hummus",
@@ -221,7 +243,8 @@
    "photo": "recipes/classic-hummus/cover.webp",
    "json": "recipes/classic-hummus/recipe.json",
    "shelves": [],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/classic-hummus/talk.json"
   },
   {
    "id": "guacamole",
@@ -229,7 +252,8 @@
    "photo": "recipes/guacamole/cover.webp",
    "json": "recipes/guacamole/recipe.json",
    "shelves": [],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/guacamole/talk.json"
   },
   {
    "id": "tomato-bruschetta",
@@ -239,7 +263,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/tomato-bruschetta/talk.json"
   },
   {
    "id": "beef-tacos",
@@ -249,7 +274,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/beef-tacos/talk.json"
   },
   {
    "id": "beef-broccoli-stir-fry",
@@ -257,7 +283,8 @@
    "photo": "recipes/beef-broccoli-stir-fry/cover.webp",
    "json": "recipes/beef-broccoli-stir-fry/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/beef-broccoli-stir-fry/talk.json"
   },
   {
    "id": "chili-con-carne",
@@ -267,7 +294,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/chili-con-carne/talk.json"
   },
   {
    "id": "meatballs-tomato-sauce",
@@ -277,7 +305,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/meatballs-tomato-sauce/talk.json"
   },
   {
    "id": "pork-chops-mustard-sauce",
@@ -288,7 +317,8 @@
     "impress",
     "date-night"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/pork-chops-mustard-sauce/talk.json"
   },
   {
    "id": "sausage-peppers-sheet-pan",
@@ -298,7 +328,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/sausage-peppers-sheet-pan/talk.json"
   },
   {
    "id": "spaghetti-carbonara",
@@ -309,7 +340,8 @@
     "date-night",
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/spaghetti-carbonara/talk.json"
   },
   {
    "id": "korean-beef-rice-bowls",
@@ -317,7 +349,8 @@
    "photo": "recipes/korean-beef-rice-bowls/cover.webp",
    "json": "recipes/korean-beef-rice-bowls/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/korean-beef-rice-bowls/talk.json"
   },
   {
    "id": "cottage-pie",
@@ -327,7 +360,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/cottage-pie/talk.json"
   },
   {
    "id": "lamb-chops-mint-yogurt",
@@ -338,7 +372,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/lamb-chops-mint-yogurt/talk.json"
   },
   {
    "id": "beef-stew",
@@ -349,7 +384,8 @@
     "comfort",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/beef-stew/talk.json"
   },
   {
    "id": "garlic-shrimp-linguine",
@@ -359,7 +395,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/garlic-shrimp-linguine/talk.json"
   },
   {
    "id": "fish-tacos-slaw",
@@ -367,7 +404,8 @@
    "photo": "recipes/fish-tacos-slaw/cover.webp",
    "json": "recipes/fish-tacos-slaw/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/fish-tacos-slaw/talk.json"
   },
   {
    "id": "avocado-toast-poached-egg",
@@ -375,7 +413,8 @@
    "photo": "recipes/avocado-toast-poached-egg/cover.webp",
    "json": "recipes/avocado-toast-poached-egg/recipe.json",
    "shelves": [],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/avocado-toast-poached-egg/talk.json"
   },
   {
    "id": "overnight-oats",
@@ -383,7 +422,8 @@
    "photo": "recipes/overnight-oats/cover.webp",
    "json": "recipes/overnight-oats/recipe.json",
    "shelves": [],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/overnight-oats/talk.json"
   },
   {
    "id": "greek-salad",
@@ -391,7 +431,8 @@
    "photo": "recipes/greek-salad/cover.webp",
    "json": "recipes/greek-salad/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/greek-salad/talk.json"
   },
   {
    "id": "creamy-coleslaw",
@@ -399,7 +440,8 @@
    "photo": "recipes/creamy-coleslaw/cover.webp",
    "json": "recipes/creamy-coleslaw/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/creamy-coleslaw/talk.json"
   },
   {
    "id": "garlic-bread",
@@ -409,7 +451,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/garlic-bread/talk.json"
   },
   {
    "id": "chocolate-mousse",
@@ -419,7 +462,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/chocolate-mousse/talk.json"
   },
   {
    "id": "apple-crumble",
@@ -429,7 +473,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/apple-crumble/talk.json"
   },
   {
    "id": "vanilla-panna-cotta",
@@ -440,7 +485,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/vanilla-panna-cotta/talk.json"
   },
   {
    "id": "lemon-posset",
@@ -451,7 +497,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/lemon-posset/talk.json"
   },
   {
    "id": "peanut-butter-energy-bites",
@@ -459,7 +506,8 @@
    "photo": "recipes/peanut-butter-energy-bites/cover.webp",
    "json": "recipes/peanut-butter-energy-bites/recipe.json",
    "shelves": [],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/peanut-butter-energy-bites/talk.json"
   },
   {
    "id": "crispy-roasted-chickpeas",
@@ -467,7 +515,8 @@
    "photo": "recipes/crispy-roasted-chickpeas/cover.webp",
    "json": "recipes/crispy-roasted-chickpeas/recipe.json",
    "shelves": [],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/crispy-roasted-chickpeas/talk.json"
   },
   {
    "id": "cheese-quesadillas",
@@ -477,7 +526,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/cheese-quesadillas/talk.json"
   },
   {
    "id": "miso-salmon-greens",
@@ -487,7 +537,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/miso-salmon-greens/talk.json"
   },
   {
    "id": "tuna-nicoise-salad",
@@ -497,7 +548,8 @@
    "shelves": [
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/tuna-nicoise-salad/talk.json"
   },
   {
    "id": "lemon-shrimp-orzo",
@@ -507,7 +559,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/lemon-shrimp-orzo/talk.json"
   },
   {
    "id": "fish-brown-butter-capers",
@@ -518,7 +571,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/fish-brown-butter-capers/talk.json"
   },
   {
    "id": "mussels-white-wine",
@@ -529,7 +583,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/mussels-white-wine/talk.json"
   },
   {
    "id": "spicy-salmon-rice-bowls",
@@ -537,7 +592,8 @@
    "photo": "recipes/spicy-salmon-rice-bowls/cover.webp",
    "json": "recipes/spicy-salmon-rice-bowls/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/spicy-salmon-rice-bowls/talk.json"
   },
   {
    "id": "mushroom-stroganoff",
@@ -547,7 +603,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/mushroom-stroganoff/talk.json"
   },
   {
    "id": "crispy-tofu-stir-fry",
@@ -555,7 +612,8 @@
    "photo": "recipes/crispy-tofu-stir-fry/cover.webp",
    "json": "recipes/crispy-tofu-stir-fry/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/crispy-tofu-stir-fry/talk.json"
   },
   {
    "id": "black-bean-burrito-bowls",
@@ -563,7 +621,8 @@
    "photo": "recipes/black-bean-burrito-bowls/cover.webp",
    "json": "recipes/black-bean-burrito-bowls/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/black-bean-burrito-bowls/talk.json"
   },
   {
    "id": "roasted-cauliflower-tahini",
@@ -573,7 +632,8 @@
    "shelves": [
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/roasted-cauliflower-tahini/talk.json"
   },
   {
    "id": "pesto-pasta-green-beans",
@@ -583,7 +643,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/pesto-pasta-green-beans/talk.json"
   },
   {
    "id": "stovetop-mac-cheese",
@@ -593,7 +654,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/stovetop-mac-cheese/talk.json"
   },
   {
    "id": "cottage-cheese-egg-bites",
@@ -601,7 +663,8 @@
    "photo": "recipes/cottage-cheese-egg-bites/cover.webp",
    "json": "recipes/cottage-cheese-egg-bites/recipe.json",
    "shelves": [],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/cottage-cheese-egg-bites/talk.json"
   },
   {
    "id": "banana-oat-pancakes",
@@ -609,7 +672,8 @@
    "photo": "recipes/banana-oat-pancakes/cover.webp",
    "json": "recipes/banana-oat-pancakes/recipe.json",
    "shelves": [],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/banana-oat-pancakes/talk.json"
   },
   {
    "id": "granola-yogurt-bowls",
@@ -617,7 +681,8 @@
    "photo": "recipes/granola-yogurt-bowls/cover.webp",
    "json": "recipes/granola-yogurt-bowls/recipe.json",
    "shelves": [],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/granola-yogurt-bowls/talk.json"
   },
   {
    "id": "honey-roasted-carrots",
@@ -625,7 +690,8 @@
    "photo": "recipes/honey-roasted-carrots/cover.webp",
    "json": "recipes/honey-roasted-carrots/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/honey-roasted-carrots/talk.json"
   },
   {
    "id": "herby-couscous-salad",
@@ -633,7 +699,8 @@
    "photo": "recipes/herby-couscous-salad/cover.webp",
    "json": "recipes/herby-couscous-salad/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/herby-couscous-salad/talk.json"
   },
   {
    "id": "garlic-green-beans",
@@ -641,7 +708,8 @@
    "photo": "recipes/garlic-green-beans/cover.webp",
    "json": "recipes/garlic-green-beans/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/garlic-green-beans/talk.json"
   },
   {
    "id": "no-bake-cheesecake-cups",
@@ -649,7 +717,8 @@
    "photo": "recipes/no-bake-cheesecake-cups/cover.webp",
    "json": "recipes/no-bake-cheesecake-cups/recipe.json",
    "shelves": [],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/no-bake-cheesecake-cups/talk.json"
   },
   {
    "id": "molten-chocolate-cakes",
@@ -660,7 +729,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/molten-chocolate-cakes/talk.json"
   },
   {
    "id": "chocolate-dipped-strawberries",
@@ -670,7 +740,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/chocolate-dipped-strawberries/talk.json"
   },
   {
    "id": "rice-pudding",
@@ -680,7 +751,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/rice-pudding/talk.json"
   },
   {
    "id": "tzatziki-pita-chips",
@@ -688,7 +760,8 @@
    "photo": "recipes/tzatziki-pita-chips/cover.webp",
    "json": "recipes/tzatziki-pita-chips/recipe.json",
    "shelves": [],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/tzatziki-pita-chips/talk.json"
   },
   {
    "id": "stovetop-popcorn",
@@ -698,7 +771,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/stovetop-popcorn/talk.json"
   },
   {
    "id": "deviled-eggs",
@@ -708,7 +782,8 @@
    "shelves": [
     "impress"
    ],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/deviled-eggs/talk.json"
   },
   {
    "id": "egg-vegetable-fried-rice",
@@ -716,7 +791,8 @@
    "photo": "recipes/egg-vegetable-fried-rice/cover.webp",
    "json": "recipes/egg-vegetable-fried-rice/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/egg-vegetable-fried-rice/talk.json"
   },
   {
    "id": "red-lentil-dal",
@@ -726,7 +802,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/red-lentil-dal/talk.json"
   },
   {
    "id": "minestrone",
@@ -736,7 +813,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/minestrone/talk.json"
   },
   {
    "id": "tomato-soup-grilled-cheese",
@@ -746,7 +824,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/tomato-soup-grilled-cheese/talk.json"
   },
   {
    "id": "gnocchi-brown-butter-sage",
@@ -756,7 +835,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/gnocchi-brown-butter-sage/talk.json"
   },
   {
    "id": "halloumi-veg-traybake",
@@ -764,7 +844,8 @@
    "photo": "recipes/halloumi-veg-traybake/cover.webp",
    "json": "recipes/halloumi-veg-traybake/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/halloumi-veg-traybake/talk.json"
   },
   {
    "id": "cacio-e-pepe",
@@ -775,7 +856,8 @@
     "date-night",
     "impress"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/cacio-e-pepe/talk.json"
   },
   {
    "id": "thai-green-vegetable-curry",
@@ -785,7 +867,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/thai-green-vegetable-curry/talk.json"
   },
   {
    "id": "peanut-noodles",
@@ -793,7 +876,8 @@
    "photo": "recipes/peanut-noodles/cover.webp",
    "json": "recipes/peanut-noodles/recipe.json",
    "shelves": [],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/peanut-noodles/talk.json"
   },
   {
    "id": "sweet-potato-black-bean-chili",
@@ -803,7 +887,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/sweet-potato-black-bean-chili/talk.json"
   },
   {
    "id": "creamy-tomato-rigatoni",
@@ -814,7 +899,8 @@
     "comfort",
     "date-night"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/creamy-tomato-rigatoni/talk.json"
   },
   {
    "id": "stuffed-peppers",
@@ -824,7 +910,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dinner"
+   "category": "dinner",
+   "talk": "recipes/stuffed-peppers/talk.json"
   },
   {
    "id": "egg-cheese-breakfast-sandwich",
@@ -834,7 +921,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/egg-cheese-breakfast-sandwich/talk.json"
   },
   {
    "id": "baked-oatmeal-berries",
@@ -844,7 +932,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/baked-oatmeal-berries/talk.json"
   },
   {
    "id": "huevos-rancheros",
@@ -854,7 +943,8 @@
    "shelves": [
     "impress"
    ],
-   "category": "breakfast"
+   "category": "breakfast",
+   "talk": "recipes/huevos-rancheros/talk.json"
   },
   {
    "id": "garlic-butter-mushrooms",
@@ -864,7 +954,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/garlic-butter-mushrooms/talk.json"
   },
   {
    "id": "sweet-potato-wedges",
@@ -874,7 +965,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/sweet-potato-wedges/talk.json"
   },
   {
    "id": "skillet-street-corn",
@@ -882,7 +974,8 @@
    "photo": "recipes/skillet-street-corn/cover.webp",
    "json": "recipes/skillet-street-corn/recipe.json",
    "shelves": [],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/skillet-street-corn/talk.json"
   },
   {
    "id": "potato-salad",
@@ -892,7 +985,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "side"
+   "category": "side",
+   "talk": "recipes/potato-salad/talk.json"
   },
   {
    "id": "eton-mess",
@@ -902,7 +996,8 @@
    "shelves": [
     "impress"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/eton-mess/talk.json"
   },
   {
    "id": "lemon-drizzle-loaf",
@@ -912,7 +1007,8 @@
    "shelves": [
     "comfort"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/lemon-drizzle-loaf/talk.json"
   },
   {
    "id": "honey-roasted-pears",
@@ -922,7 +1018,8 @@
    "shelves": [
     "date-night"
    ],
-   "category": "dessert"
+   "category": "dessert",
+   "talk": "recipes/honey-roasted-pears/talk.json"
   },
   {
    "id": "spinach-artichoke-dip",
@@ -933,7 +1030,8 @@
     "comfort",
     "impress"
    ],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/spinach-artichoke-dip/talk.json"
   },
   {
    "id": "fresh-tomato-salsa",
@@ -941,7 +1039,8 @@
    "photo": "recipes/fresh-tomato-salsa/cover.webp",
    "json": "recipes/fresh-tomato-salsa/recipe.json",
    "shelves": [],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/fresh-tomato-salsa/talk.json"
   },
   {
    "id": "stuffed-dates",
@@ -952,7 +1051,1033 @@
     "date-night",
     "impress"
    ],
-   "category": "snack"
+   "category": "snack",
+   "talk": "recipes/stuffed-dates/talk.json"
+  },
+  {
+   "id": "coq-au-vin",
+   "title": "Coq au vin",
+   "photo": "recipes/coq-au-vin/cover.webp",
+   "json": "recipes/coq-au-vin/recipe.json",
+   "shelves": [
+    "impress",
+    "comfort"
+   ],
+   "category": "dinner",
+   "talk": "recipes/coq-au-vin/talk.json"
+  },
+  {
+   "id": "shrimp-pad-thai",
+   "title": "Shrimp pad thai",
+   "photo": "recipes/shrimp-pad-thai/cover.webp",
+   "json": "recipes/shrimp-pad-thai/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dinner",
+   "talk": "recipes/shrimp-pad-thai/talk.json"
+  },
+  {
+   "id": "banh-mi-pork-meatballs",
+   "title": "Bánh mì with lemongrass pork meatballs",
+   "photo": "recipes/banh-mi-pork-meatballs/cover.webp",
+   "json": "recipes/banh-mi-pork-meatballs/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/banh-mi-pork-meatballs/talk.json"
+  },
+  {
+   "id": "falafel-wraps-tahini",
+   "title": "Falafel wraps with tahini sauce",
+   "photo": "recipes/falafel-wraps-tahini/cover.webp",
+   "json": "recipes/falafel-wraps-tahini/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/falafel-wraps-tahini/talk.json"
+  },
+  {
+   "id": "tom-kha-tofu",
+   "title": "Tom kha soup with mushrooms and tofu",
+   "photo": "recipes/tom-kha-tofu/cover.webp",
+   "json": "recipes/tom-kha-tofu/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/tom-kha-tofu/talk.json"
+  },
+  {
+   "id": "french-lentil-salad",
+   "title": "French lentil salad with goat cheese",
+   "photo": "recipes/french-lentil-salad/cover.webp",
+   "json": "recipes/french-lentil-salad/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/french-lentil-salad/talk.json"
+  },
+  {
+   "id": "eggs-benedict",
+   "title": "Eggs Benedict with hollandaise",
+   "photo": "recipes/eggs-benedict/cover.webp",
+   "json": "recipes/eggs-benedict/recipe.json",
+   "shelves": [
+    "impress",
+    "date-night"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/eggs-benedict/talk.json"
+  },
+  {
+   "id": "kanda-poha",
+   "title": "Kanda poha with peanuts and curry leaves",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/kanda-poha/recipe.json",
+   "shelves": [],
+   "category": "breakfast",
+   "talk": "recipes/kanda-poha/talk.json"
+  },
+  {
+   "id": "jamaican-cornmeal-porridge",
+   "title": "Jamaican cornmeal porridge",
+   "photo": "recipes/jamaican-cornmeal-porridge/cover.webp",
+   "json": "recipes/jamaican-cornmeal-porridge/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/jamaican-cornmeal-porridge/talk.json"
+  },
+  {
+   "id": "garlic-butter-naan",
+   "title": "Garlic butter naan",
+   "photo": "recipes/garlic-butter-naan/cover.webp",
+   "json": "recipes/garlic-butter-naan/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side",
+   "talk": "recipes/garlic-butter-naan/talk.json"
+  },
+  {
+   "id": "do-chua-pickles",
+   "title": "Vietnamese pickled carrot and daikon",
+   "photo": "recipes/do-chua-pickles/cover.webp",
+   "json": "recipes/do-chua-pickles/recipe.json",
+   "shelves": [],
+   "category": "side",
+   "talk": "recipes/do-chua-pickles/talk.json"
+  },
+  {
+   "id": "spinach-namul",
+   "title": "Korean sesame spinach",
+   "photo": "recipes/spinach-namul/cover.webp",
+   "json": "recipes/spinach-namul/recipe.json",
+   "shelves": [],
+   "category": "side",
+   "talk": "recipes/spinach-namul/talk.json"
+  },
+  {
+   "id": "smoky-baba-ganoush",
+   "title": "Smoky baba ganoush",
+   "photo": "recipes/smoky-baba-ganoush/cover.webp",
+   "json": "recipes/smoky-baba-ganoush/recipe.json",
+   "shelves": [],
+   "category": "snack",
+   "talk": "recipes/smoky-baba-ganoush/talk.json"
+  },
+  {
+   "id": "chicken-karaage",
+   "title": "Japanese fried chicken (karaage)",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/chicken-karaage/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "snack",
+   "talk": "recipes/chicken-karaage/talk.json"
+  },
+  {
+   "id": "patatas-bravas",
+   "title": "Patatas bravas with garlic aioli",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/patatas-bravas/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "snack",
+   "talk": "recipes/patatas-bravas/talk.json"
+  },
+  {
+   "id": "pavlova-passion-fruit",
+   "title": "Pavlova with passion fruit and cream",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/pavlova-passion-fruit/recipe.json",
+   "shelves": [
+    "impress",
+    "date-night"
+   ],
+   "category": "dessert",
+   "talk": "recipes/pavlova-passion-fruit/talk.json"
+  },
+  {
+   "id": "churros-chocolate",
+   "title": "Churros with chocolate dipping sauce",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/churros-chocolate/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert",
+   "talk": "recipes/churros-chocolate/talk.json"
+  },
+  {
+   "id": "dorayaki",
+   "title": "Dorayaki pancakes with sweet red bean",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/dorayaki/recipe.json",
+   "shelves": [],
+   "category": "dessert",
+   "talk": "recipes/dorayaki/talk.json"
+  },
+  {
+   "id": "masala-chai",
+   "title": "Masala chai",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/masala-chai/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "drink",
+   "talk": "recipes/masala-chai/talk.json"
+  },
+  {
+   "id": "horchata",
+   "title": "Horchata",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/horchata/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/horchata/talk.json"
+  },
+  {
+   "id": "iced-matcha-latte",
+   "title": "Iced matcha latte",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/iced-matcha-latte/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/iced-matcha-latte/talk.json"
+  },
+  {
+   "id": "strawberry-basil-lemonade",
+   "title": "Strawberry basil lemonade",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/strawberry-basil-lemonade/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/strawberry-basil-lemonade/talk.json"
+  },
+  {
+   "id": "green-smoothie",
+   "title": "Green smoothie with mango and ginger",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/green-smoothie/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/green-smoothie/talk.json"
+  },
+  {
+   "id": "margarita-cocktail",
+   "title": "Classic margarita cocktail",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/margarita-cocktail/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/margarita-cocktail/talk.json"
+  },
+  {
+   "id": "mojito-cocktail",
+   "title": "Mojito cocktail",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mojito-cocktail/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/mojito-cocktail/talk.json"
+  },
+  {
+   "id": "nigerian-jollof-rice",
+   "title": "Nigerian jollof rice",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/nigerian-jollof-rice/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner",
+   "talk": "recipes/nigerian-jollof-rice/talk.json"
+  },
+  {
+   "id": "goan-fish-curry",
+   "title": "Goan fish curry with coconut",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/goan-fish-curry/recipe.json",
+   "shelves": [],
+   "category": "dinner",
+   "talk": "recipes/goan-fish-curry/talk.json"
+  },
+  {
+   "id": "vegetable-bibimbap",
+   "title": "Vegetable bibimbap with a fried egg",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/vegetable-bibimbap/recipe.json",
+   "shelves": [],
+   "category": "dinner",
+   "talk": "recipes/vegetable-bibimbap/talk.json"
+  },
+  {
+   "id": "teriyaki-chicken-bento",
+   "title": "Teriyaki chicken bento with onigiri and pickles",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/teriyaki-chicken-bento/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/teriyaki-chicken-bento/talk.json"
+  },
+  {
+   "id": "dan-dan-noodles",
+   "title": "Dan dan noodles",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/dan-dan-noodles/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "lunch",
+   "talk": "recipes/dan-dan-noodles/talk.json"
+  },
+  {
+   "id": "caprese-pesto-panini",
+   "title": "Mozzarella, tomato and pesto panini",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/caprese-pesto-panini/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "lunch",
+   "talk": "recipes/caprese-pesto-panini/talk.json"
+  },
+  {
+   "id": "quinoa-chimichurri-bowl",
+   "title": "Quinoa bowl with roasted sweet potato and chimichurri",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/quinoa-chimichurri-bowl/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/quinoa-chimichurri-bowl/talk.json"
+  },
+  {
+   "id": "tamagoyaki-miso-soup",
+   "title": "Tamagoyaki with miso soup and rice",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/tamagoyaki-miso-soup/recipe.json",
+   "shelves": [],
+   "category": "breakfast",
+   "talk": "recipes/tamagoyaki-miso-soup/talk.json"
+  },
+  {
+   "id": "cilbir-turkish-eggs",
+   "title": "Çılbır, Turkish eggs on garlic yogurt",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/cilbir-turkish-eggs/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/cilbir-turkish-eggs/talk.json"
+  },
+  {
+   "id": "blueberry-muffins",
+   "title": "Blueberry muffins",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/blueberry-muffins/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/blueberry-muffins/talk.json"
+  },
+  {
+   "id": "jeera-rice",
+   "title": "Jeera rice with a cumin tadka",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/jeera-rice/recipe.json",
+   "shelves": [],
+   "category": "side",
+   "talk": "recipes/jeera-rice/talk.json"
+  },
+  {
+   "id": "ratatouille",
+   "title": "Ratatouille",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/ratatouille/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side",
+   "talk": "recipes/ratatouille/talk.json"
+  },
+  {
+   "id": "fried-sweet-plantains",
+   "title": "Fried sweet plantains",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/fried-sweet-plantains/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side",
+   "talk": "recipes/fried-sweet-plantains/talk.json"
+  },
+  {
+   "id": "chicken-satay-skewers",
+   "title": "Chicken satay skewers with peanut sauce",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/chicken-satay-skewers/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "snack",
+   "talk": "recipes/chicken-satay-skewers/talk.json"
+  },
+  {
+   "id": "kimchi-pancake",
+   "title": "Kimchi pancake",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/kimchi-pancake/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "snack",
+   "talk": "recipes/kimchi-pancake/talk.json"
+  },
+  {
+   "id": "gruyere-gougeres",
+   "title": "Gruyère gougères",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/gruyere-gougeres/recipe.json",
+   "shelves": [
+    "impress",
+    "date-night"
+   ],
+   "category": "snack",
+   "talk": "recipes/gruyere-gougeres/talk.json"
+  },
+  {
+   "id": "creme-brulee",
+   "title": "Crème brûlée",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/creme-brulee/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dessert",
+   "talk": "recipes/creme-brulee/talk.json"
+  },
+  {
+   "id": "victoria-sponge",
+   "title": "Victoria sponge with jam and cream",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/victoria-sponge/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert",
+   "talk": "recipes/victoria-sponge/talk.json"
+  },
+  {
+   "id": "gulab-jamun",
+   "title": "Gulab jamun in cardamom syrup",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/gulab-jamun/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "dessert",
+   "talk": "recipes/gulab-jamun/talk.json"
+  },
+  {
+   "id": "mango-lassi",
+   "title": "Mango lassi with cardamom",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mango-lassi/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/mango-lassi/talk.json"
+  },
+  {
+   "id": "vietnamese-iced-coffee",
+   "title": "Vietnamese iced coffee with condensed milk",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/vietnamese-iced-coffee/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/vietnamese-iced-coffee/talk.json"
+  },
+  {
+   "id": "mexican-hot-chocolate",
+   "title": "Mexican hot chocolate with cinnamon and chili",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mexican-hot-chocolate/recipe.json",
+   "shelves": [
+    "comfort",
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/mexican-hot-chocolate/talk.json"
+  },
+  {
+   "id": "kombucha-berry-spritz",
+   "title": "Berry and rosemary kombucha spritz",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/kombucha-berry-spritz/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/kombucha-berry-spritz/talk.json"
+  },
+  {
+   "id": "espresso-martini-cocktail",
+   "title": "Espresso martini cocktail",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/espresso-martini-cocktail/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "drink",
+   "talk": "recipes/espresso-martini-cocktail/talk.json"
+  },
+  {
+   "id": "negroni-spritz-cocktail",
+   "title": "Negroni spritz cocktail",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/negroni-spritz-cocktail/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "drink",
+   "talk": "recipes/negroni-spritz-cocktail/talk.json"
+  },
+  {
+   "id": "mapo-tofu",
+   "title": "Mapo tofu",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mapo-tofu/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner",
+   "talk": "recipes/mapo-tofu/talk.json"
+  },
+  {
+   "id": "scallops-beurre-blanc",
+   "title": "Seared scallops with beurre blanc",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/scallops-beurre-blanc/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner",
+   "talk": "recipes/scallops-beurre-blanc/talk.json"
+  },
+  {
+   "id": "shrimp-bun-noodle-bowl",
+   "title": "Shrimp bún noodle bowls with nuoc cham",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/shrimp-bun-noodle-bowl/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/shrimp-bun-noodle-bowl/talk.json"
+  },
+  {
+   "id": "chicken-kathi-rolls",
+   "title": "Chicken kathi rolls with mint chutney",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/chicken-kathi-rolls/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/chicken-kathi-rolls/talk.json"
+  },
+  {
+   "id": "mujadara",
+   "title": "Mujadara, lentils and rice with crispy onions",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mujadara/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "lunch",
+   "talk": "recipes/mujadara/talk.json"
+  },
+  {
+   "id": "chicken-tortilla-soup",
+   "title": "Chicken tortilla soup",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/chicken-tortilla-soup/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "lunch",
+   "talk": "recipes/chicken-tortilla-soup/talk.json"
+  },
+  {
+   "id": "ginger-chicken-congee",
+   "title": "Ginger chicken congee",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/ginger-chicken-congee/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/ginger-chicken-congee/talk.json"
+  },
+  {
+   "id": "croque-madame",
+   "title": "Croque madame",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/croque-madame/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/croque-madame/talk.json"
+  },
+  {
+   "id": "ful-medames",
+   "title": "Ful medames",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/ful-medames/recipe.json",
+   "shelves": [],
+   "category": "breakfast",
+   "talk": "recipes/ful-medames/talk.json"
+  },
+  {
+   "id": "fattoush",
+   "title": "Fattoush with sumac and crisp pita",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/fattoush/recipe.json",
+   "shelves": [],
+   "category": "side",
+   "talk": "recipes/fattoush/talk.json"
+  },
+  {
+   "id": "jamaican-rice-and-peas",
+   "title": "Jamaican rice and peas",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/jamaican-rice-and-peas/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side",
+   "talk": "recipes/jamaican-rice-and-peas/talk.json"
+  },
+  {
+   "id": "buttermilk-biscuits",
+   "title": "Buttermilk biscuits",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/buttermilk-biscuits/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side",
+   "talk": "recipes/buttermilk-biscuits/talk.json"
+  },
+  {
+   "id": "paneer-tikka",
+   "title": "Paneer tikka skewers",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/paneer-tikka/recipe.json",
+   "shelves": [],
+   "category": "snack",
+   "talk": "recipes/paneer-tikka/talk.json"
+  },
+  {
+   "id": "pork-potstickers",
+   "title": "Pan-fried pork potstickers",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/pork-potstickers/recipe.json",
+   "shelves": [
+    "impress",
+    "comfort"
+   ],
+   "category": "snack",
+   "talk": "recipes/pork-potstickers/talk.json"
+  },
+  {
+   "id": "akara-fritters",
+   "title": "Akara, black-eyed pea fritters",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/akara-fritters/recipe.json",
+   "shelves": [],
+   "category": "snack",
+   "talk": "recipes/akara-fritters/talk.json"
+  },
+  {
+   "id": "mango-sticky-rice",
+   "title": "Mango sticky rice",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mango-sticky-rice/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "dessert",
+   "talk": "recipes/mango-sticky-rice/talk.json"
+  },
+  {
+   "id": "walnut-pistachio-baklava",
+   "title": "Walnut and pistachio baklava",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/walnut-pistachio-baklava/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "dessert",
+   "talk": "recipes/walnut-pistachio-baklava/talk.json"
+  },
+  {
+   "id": "key-lime-pie",
+   "title": "Key lime pie",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/key-lime-pie/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "dessert",
+   "talk": "recipes/key-lime-pie/talk.json"
+  },
+  {
+   "id": "watermelon-agua-fresca",
+   "title": "Watermelon agua fresca with lime and mint",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/watermelon-agua-fresca/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/watermelon-agua-fresca/talk.json"
+  },
+  {
+   "id": "zobo-hibiscus-drink",
+   "title": "Zobo, hibiscus drink with ginger and pineapple",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/zobo-hibiscus-drink/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/zobo-hibiscus-drink/talk.json"
+  },
+  {
+   "id": "turkish-coffee",
+   "title": "Turkish coffee",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/turkish-coffee/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/turkish-coffee/talk.json"
+  },
+  {
+   "id": "pb-banana-protein-smoothie",
+   "title": "Peanut butter banana protein smoothie",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/pb-banana-protein-smoothie/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/pb-banana-protein-smoothie/talk.json"
+  },
+  {
+   "id": "pomegranate-rosemary-mocktail",
+   "title": "Pomegranate and rosemary mocktail",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/pomegranate-rosemary-mocktail/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/pomegranate-rosemary-mocktail/talk.json"
+  },
+  {
+   "id": "whiskey-sour-cocktail",
+   "title": "Whiskey sour cocktail with aquafaba foam",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/whiskey-sour-cocktail/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "drink",
+   "talk": "recipes/whiskey-sour-cocktail/talk.json"
+  },
+  {
+   "id": "spinach-ricotta-ravioli",
+   "title": "Spinach and ricotta ravioli with sage butter",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/spinach-ricotta-ravioli/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dinner",
+   "talk": "recipes/spinach-ricotta-ravioli/talk.json"
+  },
+  {
+   "id": "moussaka",
+   "title": "Moussaka",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/moussaka/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress"
+   ],
+   "category": "dinner",
+   "talk": "recipes/moussaka/talk.json"
+  },
+  {
+   "id": "jerk-chicken-mango-salsa",
+   "title": "Jerk chicken thighs with mango salsa",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/jerk-chicken-mango-salsa/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dinner",
+   "talk": "recipes/jerk-chicken-mango-salsa/talk.json"
+  },
+  {
+   "id": "vegetable-kimbap",
+   "title": "Vegetable kimbap rolls",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/vegetable-kimbap/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/vegetable-kimbap/talk.json"
+  },
+  {
+   "id": "cobb-salad",
+   "title": "Cobb salad",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/cobb-salad/recipe.json",
+   "shelves": [],
+   "category": "lunch",
+   "talk": "recipes/cobb-salad/talk.json"
+  },
+  {
+   "id": "welsh-rarebit",
+   "title": "Welsh rarebit",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/welsh-rarebit/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "lunch",
+   "talk": "recipes/welsh-rarebit/talk.json"
+  },
+  {
+   "id": "kaya-toast-soft-eggs",
+   "title": "Kaya toast with soft-boiled eggs",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/kaya-toast-soft-eggs/recipe.json",
+   "shelves": [],
+   "category": "breakfast",
+   "talk": "recipes/kaya-toast-soft-eggs/talk.json"
+  },
+  {
+   "id": "crispy-hash-browns-eggs",
+   "title": "Crispy hash browns with fried eggs",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/crispy-hash-browns-eggs/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/crispy-hash-browns-eggs/talk.json"
+  },
+  {
+   "id": "scrambled-eggs-smoked-salmon",
+   "title": "Soft scrambled eggs with smoked salmon on rye",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/scrambled-eggs-smoked-salmon/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "breakfast",
+   "talk": "recipes/scrambled-eggs-smoked-salmon/talk.json"
+  },
+  {
+   "id": "gratin-dauphinois",
+   "title": "Gratin dauphinois",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/gratin-dauphinois/recipe.json",
+   "shelves": [
+    "comfort",
+    "impress",
+    "date-night"
+   ],
+   "category": "side",
+   "talk": "recipes/gratin-dauphinois/talk.json"
+  },
+  {
+   "id": "refried-black-beans",
+   "title": "Refried black beans",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/refried-black-beans/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "side",
+   "talk": "recipes/refried-black-beans/talk.json"
+  },
+  {
+   "id": "miso-glazed-aubergine",
+   "title": "Miso-glazed aubergine (nasu dengaku)",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/miso-glazed-aubergine/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "side",
+   "talk": "recipes/miso-glazed-aubergine/talk.json"
+  },
+  {
+   "id": "spinach-feta-filo-triangles",
+   "title": "Spinach and feta filo triangles",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/spinach-feta-filo-triangles/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "snack",
+   "talk": "recipes/spinach-feta-filo-triangles/talk.json"
+  },
+  {
+   "id": "arancini",
+   "title": "Arancini with mozzarella",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/arancini/recipe.json",
+   "shelves": [
+    "impress",
+    "comfort"
+   ],
+   "category": "snack",
+   "talk": "recipes/arancini/talk.json"
+  },
+  {
+   "id": "soft-pretzel-bites",
+   "title": "Soft pretzel bites with honey mustard",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/soft-pretzel-bites/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "snack",
+   "talk": "recipes/soft-pretzel-bites/talk.json"
+  },
+  {
+   "id": "cherry-clafoutis",
+   "title": "Cherry clafoutis",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/cherry-clafoutis/recipe.json",
+   "shelves": [
+    "impress"
+   ],
+   "category": "dessert",
+   "talk": "recipes/cherry-clafoutis/talk.json"
+  },
+  {
+   "id": "salted-chocolate-ganache-tart",
+   "title": "Salted chocolate ganache tart",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/salted-chocolate-ganache-tart/recipe.json",
+   "shelves": [
+    "date-night",
+    "impress"
+   ],
+   "category": "dessert",
+   "talk": "recipes/salted-chocolate-ganache-tart/talk.json"
+  },
+  {
+   "id": "tres-leches-cake",
+   "title": "Tres leches cake",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/tres-leches-cake/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "dessert",
+   "talk": "recipes/tres-leches-cake/talk.json"
+  },
+  {
+   "id": "thai-iced-tea",
+   "title": "Thai iced tea",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/thai-iced-tea/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/thai-iced-tea/talk.json"
+  },
+  {
+   "id": "moroccan-mint-tea",
+   "title": "Moroccan mint tea",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/moroccan-mint-tea/recipe.json",
+   "shelves": [
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/moroccan-mint-tea/talk.json"
+  },
+  {
+   "id": "jamaican-ginger-beer",
+   "title": "Jamaican-style ginger beer",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/jamaican-ginger-beer/recipe.json",
+   "shelves": [],
+   "category": "drink",
+   "talk": "recipes/jamaican-ginger-beer/talk.json"
+  },
+  {
+   "id": "brown-sugar-boba",
+   "title": "Brown sugar boba milk tea",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/brown-sugar-boba/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "drink",
+   "talk": "recipes/brown-sugar-boba/talk.json"
+  },
+  {
+   "id": "pina-colada-cocktail",
+   "title": "Piña colada cocktail",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/pina-colada-cocktail/recipe.json",
+   "shelves": [
+    "comfort"
+   ],
+   "category": "drink",
+   "talk": "recipes/pina-colada-cocktail/talk.json"
+  },
+  {
+   "id": "mulled-wine",
+   "title": "Mulled red wine",
+   "photo": "recipes/stand-in.webp",
+   "json": "recipes/mulled-wine/recipe.json",
+   "shelves": [
+    "comfort",
+    "date-night"
+   ],
+   "category": "drink",
+   "talk": "recipes/mulled-wine/talk.json"
   }
  ]
 }

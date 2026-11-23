@@ -4170,3 +4170,36 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   know; the others stand (TrendingTest). So a "lunch" entry in recipes/library.json (or trending.json) is dropped alone on
   2.36.1 and earlier, never the whole library. Its recipe.json is never asked for (it would fail Recipes.parse alone if it
   were), and TrendingCache.refresh prunes its folder as one not in the manifest. Safe to stage lunch recipes before 2.37.0 ships.
+
+## 2.37.0: Lunch and the library's batches 5 to 8 (2026-11-23, branch `cook-video` from 2.36.1 f79b500fe, versionCode 72; pre-release)
+- cook-lunch (378bec6d6) fast-forwarded in (cook-video had no commits past its base).
+- Library: the 98 recipes of `Claude Code\recipes\batches.json` lists 5 to 8 (PLAN-b5-b8.md: 15 lunches, 25 drinks, 12 each of
+  desserts, sides, snacks and breakfasts, 10 dinners). Their manifest entries (list.json entries 101 to 198, in list order, which
+  is batch order) appended to recipes.json (198). `python scripts/stage_library.py` (from cook-video, no -I) staged
+  D:\ai\sharp-ears-media: 198 recipes, 198 talk files, 1,097 clips (none for the new 98: no picks yet); library version
+  2026-11-23-f7cc824e (7,242 files, 736.4 MB). Photos were still arriving (photos.py accept): at the last run 12 of the 98
+  covers were in, so 86 cards show the stand-in below, and 910 of the new recipes' 1,022 steps show a stand-in photo.
+- No cover yet (new in stage_library.py): a recipe folder without cover.webp no longer stops the script. Its manifest "photo" and
+  every step that would show the cover name `recipes/stand-in.webp`, a copy of res/drawable-nodpi/tile_cooking.webp (the tile
+  Tonight draws for a dish with no photo). Never staged as cover.webp: Media.kt keeps a host photo by its path and never asks
+  again, so a stand-in under the real name would stick on phones. When the cover lands (photos.py accept), a rerun names
+  recipes/<id>/cover.webp, a new path. UPLOAD.md lists the recipes with no cover. LibraryTest takes either photo.
+- Coach rows: stage_library.py appended the 992 new step rows; cooking_gap.py (below) appended 4,237 more (the new recipes' chat,
+  ask and needs lines and the 392 openers, its clean register): coach_cooking.json 10,451 -> 15,680 rows. Kept; they ship.
+- Openers: four per new recipe (392) in openers.json (280 ids, 1,120 lines), drafted by Sonnet agents per batch against each
+  recipe.json and cook-variety's rules (a checker on top of CookOpenersTest's: no meal or time-of-day word, no command word such
+  as next/done/again/help, ASCII, no digits), then read through and one line reworded. CookOpenersTest covers every bundled and
+  library id again (280); test/resources/library/library.json is the staged 198-entry manifest (LibraryTest: 198 entries, 15
+  lunches).
+- Recording list: CookingVoiceTest.exportTheLines (COOK_RECIPES = the library and trending/2026-W45) and cooking_gap.py: 19,705
+  lines and notes, 14,425 voiced. scripts/liam_cooking_gap.json 51 -> 6,272 rows (the 51 old skipped `_s` takes kept).
+  scripts/needs_recording_237.json: the 6,221 rows the new content needs, gap-file shape (render by "file", else key), every
+  one from a batch 5 to 8 recipe: 992 steps and their 992 `_s` takes, 3,046 chat, 582 ask, 217 needs (the "This serves..."
+  lines), 392 openers. Until Liam's render lands, these lines are shown, not said, with the coach on.
+- Version 2.37.0 (72); What's new in Extras.WHATS_NEW (two lines).
+- Tests: keyless (`-Psharpears.afterdark=false`) 2,338, all pass; afterdark (`-Psharpears.afterdark=true --max-workers=6`,
+  SHARP_EARS_MEDIA set: 198 staged recipes read, every photo there) 2,426, all pass (2 skipped each). APK `assembleDebug`,
+  100,049,606 bytes; pre-release (Liam's lines and most photos to come). Not pushed, not uploaded.
+- Open: Liam's render of needs_recording_237.json (and the 51 old `_s`), then stage_library.py and stage_coach_audio.py --sort;
+  the new recipes' photos (accept, rerun stage_library.py, upload what changed) and step clips; the upload of
+  D:\ai\sharp-ears-media.

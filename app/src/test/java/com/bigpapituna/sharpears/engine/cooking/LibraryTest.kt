@@ -9,7 +9,8 @@ import java.io.File
 
 /**
  * 2.26: the recipe library (recipes/library.json, staged by scripts/stage_library.py; a copy and one recipe in test resources)
- * reads with Trending's code: the hundred entries, and a recipe.json with "clips" through the mirror. With SHARP_EARS_MEDIA set
+ * reads with Trending's code: the entries (2.37.0: 198, a recipe with no cover yet on the stand-in card photo), and a recipe.json
+ * with "clips" through the mirror. With SHARP_EARS_MEDIA set
  * to the staging folder, every staged recipe.json is read too, and every talk.json the manifest names (cook-talk).
  */
 class LibraryTest {
@@ -20,8 +21,9 @@ class LibraryTest {
         val manifest = File(drop, "library.json").readText()
         val m = TrendingManifest.parse(manifest)!!
         assertTrue("a version, not a week: ${m.week}", m.week.matches(Regex("\\d{4}-\\d\\d-\\d\\d-[0-9a-f]{8}")))
-        assertEquals("every entry kept (no bad one, no bundled id)", 100, m.entries.size)
-        assertTrue(m.entries.all { it.photo == "recipes/${it.id}/cover.webp" && it.json == "recipes/${it.id}/recipe.json" })
+        assertEquals("every entry kept (no bad one, no bundled id)", 198, m.entries.size)
+        assertEquals("2.37.0: lunch is a kind", 15, m.entries.count { it.category == "lunch" })
+        assertTrue(m.entries.all { it.photo in setOf("recipes/${it.id}/cover.webp", "recipes/stand-in.webp") && it.json == "recipes/${it.id}/recipe.json" })
 
         val e = m.entries.first { it.id == "miso-salmon-greens" }
         val files = mapOf(TrendingManifest.LIBRARY to manifest, e.json to File(drop, "miso-salmon-greens/recipe.json").readText())

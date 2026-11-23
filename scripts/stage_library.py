@@ -14,6 +14,11 @@ Writes, under <out> at exactly the media host's paths (upload <out> as it is to 
                                  checked first like the app reads it; its entry's "talk" names it. A recipe without one, or with
                                  one that does not check (printed, the staged copy removed), has no "talk": recipe.json never
                                  changes for it, since older versions read recipe.json strictly and never ask for talk.json
+  recipes/stand-in.webp          2.37.0: the card photo of a recipe whose cover is not made yet (the app's own cooking tile,
+                                 res/drawable-nodpi/tile_cooking.webp, as Tonight shows a dish with no photo), and its steps'
+                                 photo where they would show the cover. A phone keeps a host photo by its path and never asks
+                                 again (Media.kt), so a stand-in never goes up as cover.webp: when the real cover lands, the
+                                 entry's "photo" names recipes/<id>/cover.webp, a new path, and phones fetch it
   recipes/<id>/cover.webp, step-<n>.webp (copied), clip-<i>.mp4 (stage_builtin_clips.encode: 960x540 H.264 High, CRF 26
                                  capped near 1.5 Mbps, no audio, +faststart, the first 8 s; 24 fps kept, the 1280x704 source
                                  cropped to 16:9, not stretched; CPU libx264). An output newer than its source is kept.
@@ -49,6 +54,8 @@ COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
 # cook-audio (2.33.0): a library step is a recipe's own line, so Liam's take of it is hosted, not bundled
 # (scripts/stage_coach_audio.py stages hosted/ for the media host; run it after this).
 COURSE = APP.parent.parent / "hosted" / "coach" / "male_us" / "course"
+# 2.37.0: the card and step photo of a recipe with no cover yet (see recipes/stand-in.webp above).
+STAND_IN, STAND_IN_SRC = "recipes/stand-in.webp", APP / "main" / "res" / "drawable-nodpi" / "tile_cooking.webp"
 
 
 def key(text: str) -> str:          # SpokenCatalog.key
@@ -89,6 +96,7 @@ def talk_problem(t, steps: int) -> str | None:
 batches = json.loads((RECIPES / "batches.json").read_text(encoding="utf-8"))["batches"]
 entries = {e["id"]: e for e in json.loads((RECIPES / "recipes.json").read_text(encoding="utf-8"))["recipes"]}
 stand_ins, clip_count, manifest, staged_json, encodes = {}, {}, [], [], []
+no_cover = []
 talks, talk_skipped = 0, []
 
 for ids in batches:
@@ -97,11 +105,17 @@ for ids in batches:
         r = json.loads((src / "recipe.json").read_text(encoding="utf-8"))
         assert r["id"] == rid and "clips" not in r, rid
         cover = f"recipes/{rid}/cover.webp"
-        assert (src / "cover.webp").is_file(), f"{rid}: no cover"
-        photos, last, missing = {}, cover, []
+        # 2.37.0: no cover yet: the stand-in shows on the card and wherever a step would show the cover.
+        shown = cover if (src / "cover.webp").is_file() else STAND_IN
+        if shown != cover:
+            no_cover.append(rid)
+        photos, last, missing = {}, shown, []
         for i in range(len(r["steps"])):
             want = r["photos"].get(str(i), cover)
-            if want != cover and (src / Path(want).name).is_file():
+            if want == cover and shown != cover:
+                missing.append((i, "cover.webp", STAND_IN))
+                want = STAND_IN
+            elif want != cover and (src / Path(want).name).is_file():
                 last = want
             elif want != cover:
                 missing.append((i, Path(want).name, last))
@@ -123,11 +137,12 @@ for ids in batches:
         if not dst.is_file() or dst.read_text(encoding="utf-8") != text:
             dst.write_text(text, encoding="utf-8", newline="\n")
         staged_json.append(text)
-        for f in {cover} | set(photos.values()):
-            copy(src / Path(f).name, OUT / f)
+        for f in {shown} | set(photos.values()):
+            copy(STAND_IN_SRC if f == STAND_IN else src / Path(f).name, OUT / f)
         e = entries[rid]
         assert e["photo"] == cover and e["json"] == f"recipes/{rid}/recipe.json", rid
         item = {k: e[k] for k in ("id", "title", "photo", "json", "shelves", "category")}
+        item["photo"] = shown
         # cook-talk: the talk file beside recipe.json, staged as it is when it checks; the manifest entry names it.
         talk_dst = OUT / "recipes" / rid / "talk.json"
         if (src / "talk.json").is_file():
@@ -203,7 +218,7 @@ lines = [f"# Media host upload: recipe library {version}", "",
          f"- Total size: {total:,} bytes ({total / 1e6:.1f} MB)",
          f"- Recipes: {len(manifest)} (batches {', '.join(f'{i}: {len(b)}' for i, b in enumerate(batches, 1))})",
          f"- Step clips: {sum(clip_count.values())}; stand-in photo steps: {sum(len(v) for v in stand_ins.values())}"
-         f" in {sum(1 for v in stand_ins.values() if v)} recipes",
+         f" in {sum(1 for v in stand_ins.values() if v)} recipes; no cover yet (card on {STAND_IN}): {len(no_cover)} recipes",
          f"- Talk files: {talks}" + (f"; skipped (not staged): {'; '.join(talk_skipped)}" if talk_skipped else ""),
          f"- Built-in recipes' clips ({builtin.MAP}, version {builtin_version}): {sum(len(v) for v in builtin_clips.values())}"
          f" steps in {len(builtin_clips)} recipes ({builtin_report['picks']} picks, {builtin_report['old']} that 2.29 played),"
@@ -214,25 +229,27 @@ lines = [f"# Media host upload: recipe library {version}", "",
          "Each line is a step whose own photo is not made yet: its recipe.json shows another photo there. When the real file lands",
          "in the recipe folder, re-run the script: recipe.json then names the real path (a new path, so phones fetch it), the manifest's",
          "version changes, and the new step photo, recipe.json and recipes/library.json are the files to upload. No clip is a stand-in:",
-         "a step without an approved pick has no \"clips\" key and shows its photo.", ""]
+         "a step without an approved pick has no \"clips\" key and shows its photo. 2.37.0: a recipe with no cover yet shows",
+         f"{STAND_IN} (the app's cooking tile) on its card; when cover.webp lands, its entry names recipes/<id>/cover.webp.", ""]
 for n, ids in enumerate(batches, 1):
     lines.append(f"### Batch {n}")
     lines.append("")
     for rid in ids:
         miss = stand_ins[rid]
-        if not miss:
+        if not miss and rid not in no_cover:
             lines.append(f"- {rid}: none ({clip_count[rid]} clips)")
             continue
         waits = {}
         for i, f, shown in miss:
             waits.setdefault(f, []).append((i, shown))
         parts = [f"recipes/{rid}/{f} (steps {', '.join(str(i) for i, _ in v)}, showing {Path(v[0][1]).name})" for f, v in waits.items()]
-        lines.append(f"- {rid} ({clip_count[rid]} clips): " + "; ".join(parts))
+        lines.append(f"- {rid} ({clip_count[rid]} clips): " + ("no cover yet; " if rid in no_cover else "") + "; ".join(parts))
     lines.append("")
 lines += ["## Every path", "", "```"] + [p.relative_to(OUT).as_posix() for p in files] + ["```", ""]
 (OUT / "UPLOAD.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
-print(f"{len(manifest)} recipes, {sum(clip_count.values())} clips, {sum(len(v) for v in stand_ins.values())} stand-in steps;"
+print(f"{len(manifest)} recipes, {sum(clip_count.values())} clips, {sum(len(v) for v in stand_ins.values())} stand-in steps,"
+      f" {len(no_cover)} recipes with no cover yet (card on {STAND_IN});"
       f" {len(files)} files, {total / 1e6:.1f} MB in {OUT}; version {version}")
 print(builtin.summary(builtin_clips, builtin_report, builtin_version) + "".join(f"\n  skipped {w}" for w in builtin_report["skipped"]))
 print(f"talk: {talks} talk files staged, {len(talk_skipped)} skipped" + "".join(f"\n  skipped {t}" for t in talk_skipped))

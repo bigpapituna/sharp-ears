@@ -1,10 +1,22 @@
 {
  "openers": {
+  "akara-fritters": [
+   "Akara are crisp little fritters of black-eyed peas, with a soft, fluffy middle.",
+   "Beat the batter hard for a full minute, and the fritters come out light instead of dense.",
+   "Peas, onion, pepper and a little Scotch bonnet blend into a batter with real heat.",
+   "Eat them hot, while the crust still crackles."
+  ],
   "apple-crumble": [
    "Crumble lives or dies by its topping, and this one is cold butter rubbed into flour.",
    "Firm apples under a buttery lid, with cream or custard poured over the top.",
    "The crumble goes on loose, not pressed down, so it bakes up crisp and clumpy.",
    "Lemon and cinnamon keep these apples tasting like apples and not just sugar."
+  ],
+  "arancini": [
+   "Arancini are crisp golden balls of risotto with a molten piece of mozzarella hidden in the middle.",
+   "Cool the risotto completely before you shape it, or the balls will not hold together.",
+   "Flour, then egg, then breadcrumbs, and press the crumbs on so they stay on in the hot oil.",
+   "Fry in small batches at a steady heat, and the oil stays hot enough to crisp rather than soak."
   ],
   "avocado-toast-poached-egg": [
    "Mashed avocado on crisp toast, a poached egg on top, and a little chilli for a bite.",
@@ -29,6 +41,12 @@
    "Give the batter a rest so the oats can swell, and the pancakes will hold together.",
    "Small rounds are the trick, because oat pancakes are easier to flip when they're petite.",
    "No flour here, just oats, and you'd hardly guess it."
+  ],
+  "banh-mi-pork-meatballs": [
+   "A banh mi is a crisp baguette packed with lemongrass pork meatballs, quick pickle and fresh herbs.",
+   "Lemongrass and fish sauce give these pork meatballs a fragrant, savoury punch.",
+   "Pickle the carrot first, and by the time the meatballs are cooked it will be sharp and crunchy.",
+   "Mayonnaise on the bread, coriander and cucumber on top, and every bite has something soft, crisp and tangy."
   ],
   "beans-lentils": [
    "Dried beans and lentils are cheap, and cooked properly they beat anything from a tin.",
@@ -84,6 +102,12 @@
    "Blanching comes down to the cold bowl waiting by the stove.",
    "Salted boiling water, a short swim, and a plunge in ice, and the greens stay properly green."
   ],
+  "blueberry-muffins": [
+   "Stir the batter only until the flour disappears, because a few lumps are what keep muffins tender.",
+   "Lemon zest in the butter and sugar gives these muffins a bright edge against the sweet berries.",
+   "Five minutes in a hot oven, then lower the heat, is how you get a tall dome on each muffin.",
+   "Fill the cases right to the top and sprinkle on demerara sugar, and you get that crunchy bakery crown."
+  ],
   "boiled-eggs": [
    "Boiled eggs sound simple, but soft, jammy and hard are all a matter of just a few minutes.",
    "You'll end up knowing exactly how you like your egg, and how to get it every time.",
@@ -138,17 +162,35 @@
    "A proper brown sauce turns a plain roast or a pie into a real dinner.",
    "Tomato, stock and a slow simmer give a brown sauce its deep, glossy finish."
   ],
+  "brown-sugar-boba": [
+   "Brown sugar boba is chewy tapioca pearls soaking in dark syrup, under cold milk and strong black tea.",
+   "Coat the warm pearls in syrup and tilt the glass, so the syrup streaks up the sides.",
+   "Cook the pearls until they are soft all the way through, then rest them off the heat, covered.",
+   "You will need a wide straw for the pearls, and a stir before the first sip."
+  ],
   "butter-chicken": [
    "Marinated chicken thighs in a rich, gently spiced tomato and cream sauce.",
    "The yogurt marinade is what keeps the chicken tender, so give it a proper rest.",
    "Garam masala goes in twice, once in the marinade and once in the sauce.",
    "Butter chicken is mild and comforting, and it's meant to be mopped up with rice or bread."
   ],
+  "buttermilk-biscuits": [
+   "Tall, flaky biscuits with a buttery crumb, and they take about half an hour.",
+   "Keep the butter cold and leave a few pea-size lumps, because those make the layers.",
+   "Fold the dough over itself three times, and the biscuits rise in flaky layers.",
+   "Press the cutter straight down without twisting, and the edges stay open so the biscuits can rise."
+  ],
   "cacio-e-pepe": [
    "Just pasta, cheese and a lot of black pepper, which leaves nowhere to hide.",
    "The sauce is only pasta water and cheese, and the trick isn't letting the cheese clump.",
    "Toasting the pepper in the pan is what gives this its warm, floral bite.",
    "Cacio e pepe comes together quickly, but it asks for your full attention at the end."
+  ],
+  "caprese-pesto-panini": [
+   "Mozzarella, tomato and basil, pressed hot between crisp bread with homemade pesto.",
+   "Pat the tomato and mozzarella dry, or the panini will go soggy from the inside.",
+   "Toasting the pine nuts first gives the pesto a warm, nutty edge.",
+   "A heavy plate on top does the job of a panini press, and it gets the outside properly golden."
   ],
   "caramelised-onions": [
    "Caramelised onions take their time, and they pay you back with a sweetness raw onion never hints at.",
@@ -167,6 +209,12 @@
    "Grating your own cheddar from the block is what keeps this sauce smooth.",
    "Get the base right and the cheese goes in easily. Get it wrong and you get lumps.",
    "Macaroni and cheese from scratch is easier than the box suggests, and a lot better."
+  ],
+  "cherry-clafoutis": [
+   "Clafoutis is cherries baked in a soft, eggy batter, somewhere between a pancake and a custard.",
+   "Take the stones out of the cherries first, and nobody has to hunt for them at the table.",
+   "Pour the batter in slowly so the cherries stay spread out, and the clafoutis will puff up golden.",
+   "It sinks a little as it cools, which is normal, then a dusting of icing sugar and it is ready."
   ],
   "chicken-broccoli-stir-fry": [
    "Chicken breast is easy to dry out, but thin strips with a cornflour coat stay juicy here.",
@@ -192,6 +240,18 @@
    "Cold, dry rice fries up in separate grains instead of going soggy.",
    "This is the dinner that turns leftover rice into something worth making on purpose."
   ],
+  "chicken-karaage": [
+   "Karaage is Japanese fried chicken, marinated in soy, ginger and garlic, in a crisp starch crust.",
+   "Potato starch gives karaage its light, crackly coat, which is not quite like flour.",
+   "Fry it twice, once pale and once deep golden, and the crust stays crisp.",
+   "Pat the chicken dry, keep the oil steady, and fry in two batches so the pot does not cool down."
+  ],
+  "chicken-kathi-rolls": [
+   "Spiced yogurt chicken, quick pickled onion and mint chutney, rolled in a flatbread with a layer of egg.",
+   "The egg cooks onto the flatbread, which is what makes a kathi roll different from a plain wrap.",
+   "Marinate the chicken in garam masala and yogurt while you make the dough, and both will be ready together.",
+   "Rest the dough for ten minutes and the flatbreads roll out thin without fighting you."
+  ],
   "chicken-noodle-soup": [
    "Chicken noodle soup is about the most comforting thing you can make.",
    "Soften the onion, carrot and celery gently, and the broth tastes of something.",
@@ -209,6 +269,18 @@
    "Piccata is quick, and the sauce is built right in the same pan as the chicken.",
    "A light dusting of flour browns the cutlets and thickens the sauce a little.",
    "Lemon is the star here, so taste the sauce before you serve it."
+  ],
+  "chicken-satay-skewers": [
+   "Chicken satay is marinated in lemongrass, turmeric and coriander, then charred under the grill and dipped in peanut sauce.",
+   "Soak the wooden skewers in water first, and they will not scorch under the grill.",
+   "Thighs stay juicy under a fierce grill, which is why they suit satay better than breast.",
+   "The peanut sauce is peanut butter, coconut milk, soy and lime, stirred together while the chicken cooks."
+  ],
+  "chicken-tortilla-soup": [
+   "Chicken simmered in a tomato broth with chili and cumin, and crisp tortilla strips, avocado and lime on top.",
+   "Baking the tortilla strips in the oven gives you crunch without a pan of oil.",
+   "Chili powder and cumin go into the pot with the garlic, and the whole kitchen wakes up.",
+   "Shred the cooked chicken with two forks, and the soup will feel properly hearty."
   ],
   "chickpea-spinach-curry": [
    "This chickpea and spinach curry comes together from tins and a bag of greens, and still tastes properly spiced.",
@@ -246,11 +318,29 @@
    "Raspberries and a pinch of flaky salt set off all that rich chocolate.",
    "Fold the cream in gently, and the mousse stays airy instead of heavy."
   ],
+  "churros-chocolate": [
+   "Churros are choux dough piped into hot oil, rolled in cinnamon sugar and dipped in dark chocolate.",
+   "Beat the dough hard until it is a smooth ball, then cool it before the egg goes in.",
+   "A star nozzle gives churros their ridges, and the ridges give them their crunch.",
+   "Warm cream over dark chocolate makes a dipping sauce in about a minute, with no fuss."
+  ],
+  "cilbir-turkish-eggs": [
+   "Cilbir is poached eggs on cold garlic yogurt, topped with butter turned red by Aleppo pepper.",
+   "A splash of vinegar in the water helps the egg whites stay together as they poach.",
+   "Warm eggs on cool yogurt, with a pour of sizzling chilli butter, is the contrast that makes it.",
+   "Brown the butter until it smells nutty, then add the pepper off the heat and watch it bloom."
+  ],
   "classic-hummus": [
    "Ice cold water is the little trick that makes hummus light and creamy.",
    "Chickpeas, tahini and lemon, blended until the whole thing is pale and smooth.",
    "A small clove of garlic is plenty, since raw garlic gets loud in hummus.",
    "Homemade hummus is smoother than anything from a tub, and all it takes is a food processor and patience."
+  ],
+  "cobb-salad": [
+   "A Cobb salad is a big plate of chicken, bacon, egg, avocado and blue cheese, laid out in tidy rows.",
+   "Nine minutes for the eggs, crisp bacon, and a sharp mustard dressing to pull it together.",
+   "Slicing the chicken breasts in half through the middle means they cook quickly and stay juicy.",
+   "Dress it at the last moment, or bring the dressing to the table in a jug, so the lettuce stays crisp."
   ],
   "cod-tomato-olive-beans": [
    "Everything for this cod bakes together, and the tomatoes make their own sauce around the fish.",
@@ -263,6 +353,12 @@
    "A slice of compound butter melting over a hot steak does the work of a sauce.",
    "Keep a roll of herb butter in the freezer, and a plain piece of fish turns into dinner.",
    "Soft butter mixes easily, so take it out of the fridge before you start."
+  ],
+  "coq-au-vin": [
+   "Coq au vin is chicken braised in red wine with bacon, shallots and mushrooms, and the slow time is what makes it.",
+   "Sear the thighs skin side down and leave them alone, because that deep golden skin flavours the whole sauce.",
+   "Two hours is long, but nearly all of it is the pot quietly simmering while you do something else.",
+   "A spoonful of tomato paste, a little flour, then the wine, and the sauce turns glossy and dark."
   ],
   "cottage-cheese-egg-bites": [
    "These egg bites are baked in a muffin tin, so they come out neat and portable.",
@@ -300,6 +396,12 @@
    "Tubes of rigatoni catch the sauce, so each bite is full.",
    "Cook the onion until it melts away, and the sauce will taste smooth."
   ],
+  "creme-brulee": [
+   "Creme brulee is a baked vanilla custard with a thin glass lid of burnt sugar on top.",
+   "The ramekins bake in a water bath, which keeps the custard silky instead of grainy.",
+   "Pull the custards while the centres still wobble like jelly, and they set up as they cool.",
+   "Chilling takes hours, so this is a dessert you start early, and the blowtorch is the fun part."
+  ],
   "crisp-skin-fish": [
    "Crisp skin on a piece of fish comes down to one thing, and it's getting the skin dry.",
    "Fish skin can be as crisp as a cracker, and I'll show you how to get it there.",
@@ -311,6 +413,12 @@
    "Salt pressed into the skin is what makes these thighs so crisp.",
    "Garlic, thyme and lemon go in the pan, and they make a quick sauce too.",
    "Thighs are forgiving, and the skin is where the best part lives."
+  ],
+  "crispy-hash-browns-eggs": [
+   "Crispy hash browns are all about getting the water out of the potato, so squeeze harder than you think you need to.",
+   "Pack the grated potato into the pan, press it flat, and then leave it alone until it is deep golden.",
+   "A floury potato crisps up best, with a soft middle and a crunchy crust on both sides.",
+   "Fried eggs with lacy edges go on top, with chives, and the yolk makes its own sauce."
   ],
   "crispy-roast-potatoes": [
    "Bicarbonate of soda is the secret that gives these potatoes a craggy, crunchy shell.",
@@ -330,6 +438,12 @@
    "This stir fry is full of colour, and it happens to be meat free.",
    "Whisk the sauce before you start, because things move fast once the pan is hot."
   ],
+  "croque-madame": [
+   "A ham and Gruyere sandwich under a blanket of bubbling cheese sauce, with a fried egg on top.",
+   "The sauce is a simple white sauce with mustard and a little nutmeg, and it makes the sandwich.",
+   "Fry the egg so the white sets and the yolk stays soft, then let it run over the cheese.",
+   "Grill the sandwich on both sides before the sauce goes on, and the bread keeps its crunch."
+  ],
   "curry-base": [
    "Every curry stands on a good base, and onions are the star of this one.",
    "Whole spices go in first, and you'll hear the cumin seeds tell you when the oil is ready.",
@@ -341,6 +455,12 @@
    "That bowl set over ice is there for a reason, and I'll tell you when it matters.",
    "Smooth custard comes from gentle heat and constant stirring.",
    "Pour it over anything, or eat it with a spoon. A good custard works both ways."
+  ],
+  "dan-dan-noodles": [
+   "Dan dan noodles are tossed in a sauce of tahini, chilli oil and Sichuan pepper, with crisp pork on top.",
+   "The sauce is made in the serving bowl, so the hot noodles go straight in and pick it up.",
+   "Crushed Sichuan peppercorns give a tingle on the lips, and that is the whole idea.",
+   "A splash of the noodle cooking water loosens the sauce so it clings instead of pooling."
   ],
   "dashi": [
    "Dashi is the Japanese stock behind miso soup, made from kombu and bonito flakes.",
@@ -360,6 +480,18 @@
    "Peeling the eggs gently is the most delicate job here.",
    "Deviled eggs vanish from a plate quicker than almost anything else."
   ],
+  "do-chua-pickles": [
+   "Do chua is the sweet and sour carrot and daikon pickle that lives inside a banh mi.",
+   "Salt and massage the matchsticks first, and they stay crunchy in the brine.",
+   "These pickles need a little under an hour, which makes them quick as pickles go.",
+   "Keep the jar in the fridge and you will have crunchy, tangy pickles for up to two weeks."
+  ],
+  "dorayaki": [
+   "Dorayaki is two fluffy little pancakes sandwiching sweet red bean paste.",
+   "Whisk the eggs, sugar and honey until pale and thick, and the pancakes turn out light and springy.",
+   "Cook over low heat, and the pancakes brown evenly and stay soft in the middle.",
+   "Stack the warm pancakes under a tea towel so they stay soft until you fill them."
+  ],
   "egg-cheese-breakfast-sandwich": [
    "Toasted English muffin with a soft egg, melted cheddar and a little spinach.",
    "Break the yolk in the pan and the egg cooks flat enough to fit the muffin.",
@@ -372,17 +504,41 @@
    "Scrambled egg goes in early and comes back at the end, so it stays tender.",
    "This is a good use for leftover rice and whatever vegetables you have in the drawer."
   ],
+  "eggs-benedict": [
+   "Eggs Benedict is a poached egg and ham on a toasted muffin, under warm hollandaise.",
+   "Hollandaise is only egg yolks, lemon and butter, and the trick is gentle heat and a patient whisk.",
+   "Keep the poaching water at a bare simmer, with a splash of vinegar, and the whites stay neat.",
+   "Add the melted butter a little at a time and the sauce goes thick and glossy instead of splitting."
+  ],
   "eggs-three-ways": [
    "Six eggs, one pot, and three ways of cooking them, so you can compare them right on your plate.",
    "Boiled, fried and soft scrambled all start from the same carton, and a minute changes each one.",
    "Scrambled eggs come off the heat while they still look wet, and that's the whole secret.",
    "Eggs reward attention, and this is a good lesson in how much a minute matters."
   ],
+  "espresso-martini-cocktail": [
+   "An espresso martini is vodka, coffee liqueur and strong coffee, shaken hard until a foam forms on top.",
+   "Chill the coffee before it goes in the shaker, or the ice melts and the drink goes thin.",
+   "Fifteen seconds of hard shaking is what makes the foam, so give it some effort.",
+   "Three coffee beans on the foam is the classic finish, and it is a drink to sip slowly."
+  ],
   "eton-mess": [
    "Whipped cream, crushed meringue and strawberries, loosely mixed so it looks a bit messy.",
    "The mess is on purpose, so there's no need to be tidy.",
    "Half the strawberries are chopped and half crushed into a rough sauce.",
    "Meringue gives crunch and sweetness, while the strawberries keep it fresh."
+  ],
+  "falafel-wraps-tahini": [
+   "Falafel from a tin of chickpeas, fried until crunchy outside and soft within.",
+   "Pat the chickpeas very dry and chill the patties, and they will hold together in the pan.",
+   "Pulse the mix coarse, not smooth, so the falafel stays crumbly and light rather than pasty.",
+   "A lemony tahini sauce, a tomato and some cucumber turn the falafel into a proper wrap."
+  ],
+  "fattoush": [
+   "A Levantine salad of crunchy vegetables and herbs, with crisp pita pieces and a sharp sumac dressing.",
+   "Sumac and pomegranate molasses give the dressing a sour, fruity tang that lettuce alone never has.",
+   "Bake the pita until it crackles, but add it at the last moment so it stays crisp.",
+   "Tear the mint and parsley into the bowl by the handful, because the herbs are half the salad."
   ],
   "fish-brown-butter-capers": [
    "White fish with a brown butter sauce, capers and a squeeze of lemon.",
@@ -414,6 +570,12 @@
    "A proper pancake is thick, soft and golden, and ready for maple syrup.",
    "Lumps in the batter are fine, since overmixing is what makes them tough."
   ],
+  "french-lentil-salad": [
+   "Puy lentils keep a little bite, which makes them the right lentil for a salad.",
+   "Dress the lentils while they are still warm, and they drink up the mustardy vinaigrette.",
+   "Soft goat cheese on peppery rocket and earthy lentils is a simple plate with plenty going on.",
+   "Cook the lentils gently until tender with some bite, since mushy lentils make a sad salad."
+  ],
   "french-toast": [
    "Thick bread soaked in cinnamon custard and fried in butter until golden.",
    "Day old bread works best, because it soaks up the custard without falling apart.",
@@ -438,11 +600,23 @@
    "The seeds in the chilli decide the heat, so scrape them out for a milder salsa.",
    "Fresh salsa and a bowl of tortilla chips is a good way to start."
   ],
+  "fried-sweet-plantains": [
+   "Fried plantains need to be very ripe, with skins that are mostly black, so they turn sweet and caramelised.",
+   "Medium heat and a single layer give you dark golden edges and a soft middle.",
+   "A pinch of flaky salt, a hint of cayenne and a squeeze of lime make a simple side taste complete.",
+   "Slice them on a slant for more surface, and more of those sticky, caramelised edges."
+  ],
   "fudgy-brownies": [
    "Melted chocolate and butter give these brownies a dense, fudgy middle.",
    "Cool the chocolate a little before the eggs go in, or they may scramble.",
    "Brownies are best slightly underbaked, so the centre stays soft.",
    "Cocoa and dark chocolate together give a deep, grown up flavour."
+  ],
+  "ful-medames": [
+   "Warm fava beans, lightly crushed, with garlic, cumin and lemon, and almost nothing else.",
+   "Mash about half the beans and leave the rest whole, so you get creamy and chunky together.",
+   "A tin of beans, a few pantry spices and some pita make a very good meal in twenty-five minutes.",
+   "Fresh tomato and parsley on top, with a drizzle of olive oil, brighten the plain beans."
   ],
   "garlic-bread": [
    "Soft garlic butter with parsley and Parmesan, spread over a split baguette.",
@@ -455,6 +629,12 @@
    "Leave them alone while they brown, and they turn savoury and a bit meaty.",
    "Garlic, parsley and a squeeze of lemon finish these mushrooms in the butter.",
    "A simple side, and it goes with steak, chicken or toast."
+  ],
+  "garlic-butter-naan": [
+   "Naan with no yeast, made with yogurt and baking powder, and cooked in an ordinary frying pan.",
+   "A hot dry pan puffs the naan up in bubbles, and golden spots underneath mean it is ready.",
+   "Brush the naan with garlic and coriander butter the moment it leaves the pan.",
+   "Yogurt keeps the dough soft, and a short rest means it rolls out without a fight."
   ],
   "garlic-ginger-herbs": [
    "Garlic, ginger and fresh herbs go into half of what you'll ever cook, so it pays to prep them well.",
@@ -480,17 +660,35 @@
    "Tomatoes, oil and pasta are about all this one needs, with a little Parmesan to finish.",
    "This is the kind of pasta you can cook without looking at a recipe after a few goes."
   ],
+  "ginger-chicken-congee": [
+   "Congee is rice cooked down into a soft, creamy porridge, and ginger and chicken make it comforting.",
+   "Low and slow is the whole method, so stir now and then and let the rice break down.",
+   "Ginger goes in the pot and on top, so you get a mellow note and a sharp one.",
+   "A little sesame oil and white pepper at the end are all the seasoning this bowl needs."
+  ],
   "gnocchi-brown-butter-sage": [
    "Brown butter with crisp sage leaves, spooned over pillowy gnocchi.",
    "Butter turns golden and smells nutty, and that's what you're listening for.",
    "Gnocchi from a packet is a quick route to a dinner that feels special.",
    "Sage crisps in the butter, and the lemon at the end cuts through the richness."
   ],
+  "goan-fish-curry": [
+   "Coconut milk, tamarind and a handful of spices make a curry that is rich and sharp at once.",
+   "Mustard seeds go into the hot oil first, and the pop tells you they are ready.",
+   "The fish needs only a few minutes in the sauce, and it is ready when it flakes at the touch of a fork.",
+   "Big chunks of firm white fish hold together in the simmer, so be gentle with the spoon."
+  ],
   "granola-yogurt-bowls": [
    "Toast the oats in a dry pan and you get crunchy granola with very little effort.",
    "Thick Greek yogurt, fresh fruit and warm cinnamon granola, all in one bowl.",
    "Cinnamon and a little sweetener coat the oats, and a pinch of salt keeps it from being too sweet.",
    "Make a little extra granola and it keeps well for the rest of the week."
+  ],
+  "gratin-dauphinois": [
+   "Gratin dauphinois is potatoes and cream with a hint of garlic, and not much else is needed.",
+   "Slice the potatoes very thin, about two millimetres, so they melt together into soft layers.",
+   "A cut clove of garlic rubbed round the dish gives a gentle background flavour without any harshness.",
+   "Let it rest for ten minutes after baking, and the cream settles so it cuts cleanly."
   ],
   "gravy": [
    "Gravy is the roasting pan's last gift, and it would be a shame to let it go to waste.",
@@ -510,17 +708,35 @@
    "Chunky cuts, no lettuce, and a block of feta on top. That's the whole idea.",
    "Why does this taste so much better than it should? Oregano and a splash of red wine vinegar."
   ],
+  "green-smoothie": [
+   "A green smoothie with spinach, banana, frozen mango and a little fresh ginger, ready in ten minutes.",
+   "Liquid goes in the blender first and the frozen mango goes on top, which keeps the blades turning.",
+   "Fresh ginger adds a gentle warmth, and the mango covers the spinach so you taste the fruit.",
+   "Blend low and then high, and add a splash of coconut water if it comes out too thick."
+  ],
   "ground-meat-shaping": [
    "Meatballs and burgers come out tender when the mixing is light and the hands are cold.",
    "Handle the minced meat as little as you can, so it stays juicy instead of tough.",
    "A thumbprint in the middle of each burger keeps it flat as it cooks.",
    "Wet hands roll meatballs that are smooth and all the same size, so they cook evenly."
   ],
+  "gruyere-gougeres": [
+   "Gougeres are cheesy choux puffs, light and hollow inside, and good with a drink before a meal.",
+   "Beat the flour in hard once the water is boiling, and it forms a smooth paste that pulls from the pan.",
+   "Let the paste cool a little before the eggs go in, or they will scramble.",
+   "A pierce with a skewer and a rest in the warm oven lets the steam out and keeps them crisp."
+  ],
   "guacamole": [
    "Good guacamole starts with avocados that give just slightly when you press them.",
    "We'll keep this guacamole a bit chunky, because smooth is how it goes dull.",
    "Lime does two jobs here, flavour and keeping the green from turning brown.",
    "Fair warning, the chilli is the only thing in this bowl that can surprise you."
+  ],
+  "gulab-jamun": [
+   "Gulab jamun are soft milk dumplings, fried gently until deep brown and soaked in cardamom and rose syrup.",
+   "The balls swell as they fry, so roll them small, about the size of a large grape.",
+   "Keep the oil on low to medium, and they brown evenly and cook right through.",
+   "The syrup should be warm, not hot, when the jamuns go in, and they will drink it up."
   ],
   "halloumi-veg-traybake": [
    "One tray, a handful of vegetables and halloumi that goes golden at the edges.",
@@ -558,17 +774,89 @@
    "Pears make their own syrup as they roast, and you spoon it over everything.",
    "Walnuts on top give the soft pears something to crunch against."
   ],
+  "horchata": [
+   "Horchata is a cold, sweet, cinnamon drink made from soaked rice, and it is milky without being heavy.",
+   "The long soak is what softens the rice, so most of the time here is simply waiting.",
+   "Strain it through a cloth twice and squeeze, so the horchata comes out smooth with no grit.",
+   "Pour it over ice and dust it with cinnamon, and it makes a proper cooler for a warm day."
+  ],
   "huevos-rancheros": [
    "Huevos rancheros is eggs on crisp tortillas under a warm, spicy tomato sauce.",
    "One small pan makes the sauce, and the beans make it hearty.",
    "Go easy on the eggs, because a runny yolk is the point of this breakfast.",
    "Feta on top is a small, salty finish, and it works with the beans."
   ],
+  "iced-matcha-latte": [
+   "An iced matcha latte is green tea powder, cold milk and ice, ready in about ten minutes.",
+   "Sift the matcha first, so there are no lumps in the glass.",
+   "Use hot water that is steaming but not boiling, or the matcha turns bitter.",
+   "Pour the matcha slowly over the milk and it swirls into green ribbons."
+  ],
+  "jamaican-cornmeal-porridge": [
+   "Cornmeal porridge is thick, smooth and sweet, spiced with cinnamon, nutmeg and vanilla.",
+   "Mix the cornmeal into a paste with cold water first, and the porridge will not go lumpy.",
+   "Pour the paste into the simmering coconut milk in a slow stream, whisking as you go.",
+   "Stir it gently and constantly, because cornmeal catches on the bottom of the pan if you walk away."
+  ],
+  "jamaican-ginger-beer": [
+   "This is a ginger beer with a real bite, made from fresh ginger, brown sugar, cinnamon and cloves, with lime and soda to finish.",
+   "Grate the ginger skin and all, and let it steep off the heat, so the flavour goes deep.",
+   "Make the ginger base ahead and chill it, then top up with soda water when you are ready to pour.",
+   "Lime juice goes in after the simmer, so it stays sharp and fresh against the warm spice."
+  ],
+  "jamaican-rice-and-peas": [
+   "Rice cooked in coconut milk with kidney beans, thyme and allspice, and a whole Scotch bonnet for fragrance.",
+   "Drop the Scotch bonnet in whole and lift it out at the end, and you get perfume without fire.",
+   "Rinse the rice until the water runs mostly clear, and the grains stay separate and fluffy.",
+   "Keep the lid on and the heat low, and the coconut milk soaks into every grain."
+  ],
+  "jeera-rice": [
+   "Jeera is cumin, and here it is fried in ghee until it sizzles, then the rice goes in to take it all up.",
+   "Soaking the basmati for ten minutes helps the grains cook long and separate.",
+   "Once the lid is on, leave it alone, and the rice will steam through by itself.",
+   "A couple of cardamom pods and a bay leaf make plain rice smell like something special."
+  ],
+  "jerk-chicken-mango-salsa": [
+   "Jerk chicken is hot, smoky and sweet with allspice, and the cool mango salsa is there to balance it.",
+   "Scotch bonnet is fierce, so scrape out the seeds if you like, and wash your hands afterwards.",
+   "Slash the thighs to the bone so the paste gets in, and the skin crisps up dark in the oven.",
+   "Mango, red onion, coriander and lime take a few minutes and make the whole plate feel bright."
+  ],
+  "kanda-poha": [
+   "Kanda poha is flattened rice with onion, peanuts and curry leaves, and it is on the table in twenty minutes.",
+   "Rinse the poha just until it softens, because it keeps steaming in the pan and can turn mushy.",
+   "Mustard seeds pop, curry leaves crackle, and a squeeze of lemon at the end brightens the lot.",
+   "Turmeric turns the rice golden, and the fried peanuts on top add the crunch."
+  ],
+  "kaya-toast-soft-eggs": [
+   "Kaya toast is crisp white bread, cold butter and a sweet coconut jam, with runny eggs to dip it in.",
+   "Kaya is eggs, sugar and coconut milk, stirred patiently over barely simmering water until it thickens like custard.",
+   "Six minutes for the eggs, then a drop of soy sauce and white pepper, and you dip toast fingers straight in.",
+   "Pandan gives the kaya its green fragrance, so squeeze the leaves out before you lift them away."
+  ],
+  "key-lime-pie": [
+   "A tart lime filling in a buttery biscuit crust, topped with soft whipped cream.",
+   "Condensed milk, egg yolks and lime juice are all the filling needs, and it sets in the oven.",
+   "Take the pie out when the middle still wobbles like jelly, because it firms up as it cools.",
+   "Be patient and chill it for at least two hours, since a warm slice just slumps."
+  ],
+  "kimchi-pancake": [
+   "A kimchi pancake works best with ripe, properly sour kimchi, and the juice from the jar goes in too.",
+   "Cornflour in the batter is what makes the edges crisp and lacy.",
+   "Keep the batter thin, like pancake batter, and spread it flat so it cooks through to a crunch.",
+   "Cut it into squares and dip them in a soy and vinegar sauce, and they vanish quickly."
+  ],
   "knife-cuts": [
    "A sharp knife and the right grip will make you faster and safer, so we start with the hold.",
    "Curl your other hand into a claw, and let the knuckles guide the blade.",
    "Slice, dice, mince, and a few more cuts, and each one starts with a steady board.",
    "That damp cloth under the board isn't fussy, it just keeps everything where it belongs."
+  ],
+  "kombucha-berry-spritz": [
+   "A kombucha spritz is fizzy and tart, with a rosemary syrup and pressed berries for sweetness.",
+   "Steep the rosemary in the warm syrup, and the drink picks up a gentle, piney note.",
+   "Pour the kombucha slowly down the glass and stir just once, and it keeps its fizz.",
+   "Kombucha carries a trace of alcohol, under half a percent, so check that suits everyone you pour for."
   ],
   "korean-beef-rice-bowls": [
    "Minced beef, soy, garlic and ginger. These bowls are fast, savoury and a little sweet.",
@@ -612,6 +900,36 @@
    "Lemon, garlic, parsley and Parmesan. The orzo has a lot going for it.",
    "One pan and a bright lemon sauce is a good deal for a weeknight."
   ],
+  "mango-lassi": [
+   "A mango lassi is mango, yogurt and a little cardamom, blended until it is thick and smooth.",
+   "Ripe mango is the whole recipe, so taste yours and add honey only if it needs it.",
+   "Grinding the cardamom seeds fresh gives the drink a fragrant edge that you will not get from a jar.",
+   "Tall glasses full of ice and a pinch of cardamom on top make it feel like a treat."
+  ],
+  "mango-sticky-rice": [
+   "Warm, coconut-soaked sticky rice with ripe mango and a salty sweet coconut sauce.",
+   "Soak the rice for forty minutes, then steam it, and the grains turn glassy and chewy.",
+   "Pour the warm coconut milk over the hot rice, and it drinks up every drop.",
+   "The thick coconut sauce on top is slightly salty, which makes the sweet mango taste sweeter."
+  ],
+  "mapo-tofu": [
+   "Soft tofu in a fiery, glossy pork sauce, with Sichuan pepper that tingles on the tongue.",
+   "Soak the tofu cubes in hot salted water and they hold their shape in the pan.",
+   "Toast the Sichuan peppercorns until they smell floral, then crush them for the end.",
+   "Chili bean paste fried in the oil gives this sauce its deep red heat."
+  ],
+  "margarita-cocktail": [
+   "A classic margarita is tequila, orange liqueur and lime, and fresh lime juice is what matters most.",
+   "Salt only the outside of the rim, so the salt goes with each sip.",
+   "Shake hard until the shaker frosts over, so the drink is properly cold.",
+   "A grown-up drink to sip slowly, with water alongside."
+  ],
+  "masala-chai": [
+   "Masala chai is tea simmered with milk and whole spices: cardamom, cinnamon, cloves and fresh ginger.",
+   "Toast the spices in a dry pan for half a minute and the chai smells wonderful before it is even brewed.",
+   "Watch the milk as it warms, because it climbs the pan and boils over quickly.",
+   "Simmer the chai rather than steeping it, which makes it strong, sweet and properly spiced."
+  ],
   "mashed-potatoes": [
    "Mashed potatoes start with picking the right potato, and I mean the starchy kind.",
    "Butter, warm milk and a bit of salt turn a pot of potatoes into something soft and rich.",
@@ -642,11 +960,23 @@
    "Add the sugar a spoonful at a time and the meringue turns thick and glossy.",
    "Crisp outside and a little chewy in the middle, that's the meringue we're after."
   ],
+  "mexican-hot-chocolate": [
+   "Mexican hot chocolate is milk warmed with cinnamon and a pinch of chilli, then whisked with dark chocolate.",
+   "The chilli is only a pinch, and it brings a slow warmth rather than real heat.",
+   "Take the pan off the heat before the chocolate goes in, so it melts smoothly and does not catch.",
+   "A hard whisk at the end gives the top a froth, and a cinnamon stick makes a handy stirrer."
+  ],
   "minestrone": [
    "Minestrone is mostly patience and chopping, and that's part of the charm.",
    "This soup is forgiving, since almost any vegetable at the bottom of the drawer is welcome.",
    "Beans, pasta and vegetables in one pot make this a whole meal rather than a starter.",
    "Minestrone gets better after it sits, so leftovers are a gift."
+  ],
+  "miso-glazed-aubergine": [
+   "Nasu dengaku is aubergine roasted until it turns creamy, then glazed with sweet, salty miso.",
+   "Score the cut sides in a diamond pattern, so the glaze sinks in and the flesh cooks through.",
+   "The grill at the end is the quick part that gives the glaze its dark, bubbling spots.",
+   "Miso, mirin and a little sugar make a glaze that clings, and sesame seeds on top finish it."
   ],
   "miso-salmon-greens": [
    "Miso makes a glaze that browns beautifully on salmon, with a little sweetness to balance the salt.",
@@ -654,11 +984,41 @@
    "This is a salty, sweet, savoury sort of fish dinner, and it looks smart on the plate.",
    "Salmon turns dry if you push it, so this one asks for a light hand."
   ],
+  "mojito-cocktail": [
+   "A mojito is mint, lime, sugar, white rum and soda water, and it tastes cool and green.",
+   "Press the mint gently and do not shred it, since shredded mint makes the drink bitter.",
+   "Clap the mint sprigs between your hands before they go in the glass, and the drink smells fresh.",
+   "Crushed ice, a good stir from the bottom and a splash of soda, and it is a light drink to sip slowly."
+  ],
   "molten-chocolate-cakes": [
    "The molten cake only works if the middle stays soft, so we'll be careful at the oven.",
    "Dark chocolate, butter and eggs, and that's nearly all there's to it.",
    "These little cakes are fiddly only at the very end, when you decide to take them out.",
    "Cut into one and the middle runs out. That's the whole reason for the recipe."
+  ],
+  "moroccan-mint-tea": [
+   "Moroccan mint tea is green tea, a large bunch of fresh mint and sugar, poured with a flourish.",
+   "A quick rinse of the tea leaves with hot water takes the bitterness off before the mint goes in.",
+   "Pour from high above the glass in a thin stream, and a light foam builds on top.",
+   "Pour a glass and tip it back into the pot twice, and the sugar mixes through evenly."
+  ],
+  "moussaka": [
+   "Moussaka is layers of aubergine, spiced lamb and a thick cheesy white sauce, baked until bubbling.",
+   "A little cinnamon in the lamb is the quiet detail that makes this taste properly Greek.",
+   "The aubergine roasts instead of frying, so the layers stay soft without turning greasy.",
+   "Give it fifteen minutes to rest before you cut, and the slices will stand up on the plate."
+  ],
+  "mujadara": [
+   "Lentils and rice with a pile of dark, crisp onions on top is plain food at its best.",
+   "Take your time with the onions, because deep golden brown is where all the flavour comes from.",
+   "Cumin and cinnamon go in with the lentils, and the rice joins them later to cook in the same pot.",
+   "Save some of the crisp onions for the top, so every spoonful has a bit of crunch."
+  ],
+  "mulled-wine": [
+   "Mulled wine is fruity red wine warmed with orange, cinnamon, cloves and star anise, with a little honey.",
+   "Keep the heat low and never let it simmer, so the wine only steams gently.",
+   "Peel wide strips of orange zest, and the peel gives a bright scent without bitterness.",
+   "A warm drink to sip slowly, with a glass of water alongside."
   ],
   "mushroom-cream-sauce": [
    "Mushrooms, a splash of cream and a hot pan make a sauce that goes with almost anything.",
@@ -677,6 +1037,18 @@
    "Any mussel that stays open when you tap it, or has a cracked shell, goes in the bin. That's the one rule.",
    "Keep the bread close, because you'll want it for the broth.",
    "They look impressive, but the mussels do most of the cooking themselves."
+  ],
+  "negroni-spritz-cocktail": [
+   "A negroni spritz is the usual gin, sweet vermouth and red bitter, stirred, then lengthened with prosecco.",
+   "Stir it gently over ice, because the aim is cold and balanced, not watery.",
+   "Orange zest twisted over the glass releases its oil, and it is the aroma you notice first.",
+   "The prosecco goes in last, poured slowly down the side, so the bubbles last a bit longer."
+  ],
+  "nigerian-jollof-rice": [
+   "Jollof is rice cooked in a blended pepper and tomato sauce, and the smoky bits at the bottom are prized.",
+   "Foil under the lid and the lowest heat let the rice steam instead of boil, so every grain stays separate.",
+   "A scotch bonnet gives real heat, so use as much or as little as your table can take.",
+   "That toasty smell from the base at the end is the sign you are after, so trust your nose."
   ],
   "no-bake-cheesecake-cups": [
    "No oven for these cheesecake cups, only a fridge and a little patience.",
@@ -720,6 +1092,12 @@
    "Flour, eggs and milk is all a batter is, and you can build a breakfast from it.",
    "Make a well in the flour, pour in the wet mix steadily, and the batter is easy to handle."
   ],
+  "paneer-tikka": [
+   "Chunks of paneer, pepper and onion in a spiced yogurt marinade, charred under a hot grill.",
+   "Soak the paneer in warm salted water first, and it stays soft instead of rubbery.",
+   "Garlic, ginger, garam masala and lemon in the yogurt make a marinade that clings to every cube.",
+   "Grill on the highest setting until you see char in spots, because the char is the flavour."
+  ],
   "parmesan-risotto": [
    "Risotto asks you to stand at the stove and stir, and the creamy result is why people do.",
    "Warm stock goes in a ladle at a time, and the rice slowly turns creamy.",
@@ -731,6 +1109,24 @@
    "Salted water, a rolling boil, and a splash of the starchy water at the end make a sauce that clings.",
    "Plain spaghetti with oil, garlic and chilli can taste like a restaurant dish if you use the water well.",
    "Salt the water properly and the pasta tastes seasoned all the way through."
+  ],
+  "patatas-bravas": [
+   "Patatas bravas are crisp potatoes with a smoky tomato sauce and a garlicky aioli.",
+   "Putting the potatoes on a hot tray means the edges start crisping the moment they land.",
+   "Smoked paprika and a pinch of chili flakes give the sauce its gentle heat.",
+   "Hot sauce on crisp potatoes, with a cool garlic drizzle on top, and the plate empties quickly."
+  ],
+  "pavlova-passion-fruit": [
+   "Pavlova is a crisp shell and a soft marshmallow middle, topped with cream and passion fruit.",
+   "Clean, dry bowls and no yolk, or the egg whites will not whip up.",
+   "Whisk in the sugar slowly, a spoonful at a time, until the meringue is thick and shiny.",
+   "Leave the pavlova to cool in the switched-off oven, and it is much less likely to crack."
+  ],
+  "pb-banana-protein-smoothie": [
+   "Frozen banana, peanut butter and Greek yogurt blended into a thick, creamy smoothie.",
+   "Slice the bananas before you freeze them, and they blend smooth without a fight.",
+   "Put the milk in the blender first, and the frozen banana goes round instead of sticking.",
+   "Oats and honey with a little cinnamon make this smoothie taste like a bowl of porridge."
   ],
   "peanut-butter-energy-bites": [
    "These energy bites are a stir and a roll, with no oven and no fuss.",
@@ -768,17 +1164,35 @@
    "Everything cooks in the same water, so the washing up stays small.",
    "Soft potato and snappy green beans make a surprisingly good pair for pasta."
   ],
+  "pina-colada-cocktail": [
+   "A pina colada is rum, pineapple and cream of coconut, blended thick and served cold, and it is better unhurried.",
+   "Chill the glasses in the freezer first, since a cold glass keeps a frozen drink thick for longer.",
+   "Blend it with the lid on firmly until smooth, and pour it into the cold glasses.",
+   "It is a sweet drink with rum in it, so sip slowly."
+  ],
   "poach": [
    "Poaching is cooking in water that barely moves, and it keeps chicken tender and juicy.",
    "Only a few tiny bubbles are wanted here, not a boil.",
    "Poached chicken is plain on purpose, and it's good in salads, sandwiches and soups.",
    "The liquid does the cooking, so the heat has to stay low and steady."
   ],
+  "pomegranate-rosemary-mocktail": [
+   "Pomegranate juice, lime and a rosemary syrup, topped with soda water, make a mocktail with no alcohol at all.",
+   "Bruise the rosemary before it steeps, and the syrup picks up its piney scent.",
+   "Shake the drink hard with ice in a sealed jar, and it comes out cold and a little frothy.",
+   "Pomegranate seeds on top make this look as good as it tastes."
+  ],
   "pork-chops-mustard-sauce": [
    "Pork chops with a good pan sauce make a simple dinner for grown ups.",
    "Those brown bits left in the pan are what make the mustard sauce taste so good.",
    "Pork chops dry out quickly, so I'll be watching the clock with you.",
    "Dijon and a little cream turn the pan juices into something worth spooning."
+  ],
+  "pork-potstickers": [
+   "Crisp-bottomed dumplings with a juicy pork and cabbage filling, and a soy and vinegar dip.",
+   "Salt the cabbage and squeeze it dry, and the filling will not turn your wrappers soggy.",
+   "Fry the potstickers until golden, add water, and cover at once, so they steam as well.",
+   "A fingertip of water on the wrapper edge is the glue that holds your pleats shut."
   ],
   "potato-onion-frittata": [
    "A frittata is an omelette that doesn't need a flip, and this one has potatoes and onion in it.",
@@ -804,6 +1218,18 @@
    "A jar of quick pickles in the fridge makes a sandwich or a rice bowl sing.",
    "Cucumber, red onion or carrot all work, so use whatever is in the drawer."
   ],
+  "quinoa-chimichurri-bowl": [
+   "Roasted sweet potato, quinoa and black beans, all brightened by a sharp parsley chimichurri.",
+   "Chimichurri is parsley, garlic, vinegar and chilli in oil, and it makes a plain bowl taste lively.",
+   "Rinse the quinoa before cooking, so it tastes clean rather than a little bitter.",
+   "Wedges roasted until the edges caramelise are the sweet counterpoint to the sharp green sauce."
+  ],
+  "ratatouille": [
+   "Ratatouille is a slow pot of summer vegetables, and browning each one separately is what gives it depth.",
+   "Aubergine, courgette and peppers go in the pot one kind at a time, so nothing turns to mush.",
+   "The sauce is just tomatoes, tomato paste and thyme, and the vegetables do the rest.",
+   "It tastes even better after it sits, so do not worry if it is ready before the table is."
+  ],
   "red-lentil-dal": [
    "Red lentils fall apart as they cook, which is just what a good dal wants.",
    "Dal is humble food, but ginger, garlic and curry powder make it taste like more.",
@@ -815,6 +1241,12 @@
    "Use a red you'd happily drink, because the reduction keeps every bit of its flavour.",
    "Reducing boils the water away and leaves the flavour behind, rich and glossy.",
    "A spoonful of red wine sauce makes a steak look and taste like a restaurant plate."
+  ],
+  "refried-black-beans": [
+   "Refried black beans start with a tin and some onion, and end up creamy, smoky and properly savoury.",
+   "Keep a little of the liquid from the tin, because it is what makes the mash creamy rather than dry.",
+   "Mash them roughly and leave some beans whole, so there is still some texture in the pan.",
+   "Cumin, garlic and a squeeze of lime at the end, and a humble tin of beans turns into a proper side dish."
   ],
   "rice": [
    "Rice is easy once you know it needs rinsing, a tight lid and being left alone.",
@@ -870,6 +1302,12 @@
    "Pat the salmon skin dry and it crisps, and the lemon rice underneath keeps the plate light.",
    "A fillet, a pot of rice and a handful of spinach make a good supper without much mess."
   ],
+  "salted-chocolate-ganache-tart": [
+   "A biscuit base, a thick layer of dark chocolate ganache and a scatter of flaky salt, with no oven for the filling.",
+   "Pour the hot cream over the chocolate and leave it alone for two minutes before you stir.",
+   "Warm the cream until it steams, but never boil it, or the ganache can turn grainy.",
+   "Most of the time here is chilling, and a knife dipped in hot water slices it neatly."
+  ],
   "sausage-peppers-sheet-pan": [
    "Sausages, peppers and onions on one tray, and the oven does the rest.",
    "Peppers and onions soften and sweeten beside the sausages, which is the whole charm.",
@@ -881,6 +1319,18 @@
    "Low heat and a pinch of salt make vegetables soft and sweet, while hot heat makes them brown.",
    "Two pans, the same onion, carrot and celery, and two very different results.",
    "Knowing when to sweat and when to saute changes how you start almost everything."
+  ],
+  "scallops-beurre-blanc": [
+   "Golden seared scallops on a silky white wine butter sauce is a restaurant plate you can manage at home.",
+   "Pat the scallops very dry, because a wet scallop steams and never browns.",
+   "Whisk the cold butter in a cube or two at a time, and the sauce turns glossy instead of greasy.",
+   "Leave the scallops alone once they hit the hot pan, and they will form a deep golden crust."
+  ],
+  "scrambled-eggs-smoked-salmon": [
+   "Soft scrambled eggs are made with low heat and slow stirring, and the reward is a creamy, custardy curd.",
+   "Take the pan off the heat while the eggs still look a little wet, because they carry on cooking.",
+   "Smoked salmon, dill and a squeeze of lemon on rye make plain eggs feel like a treat.",
+   "Quick to make and easy to get wrong if you rush, so keep the heat gentle."
   ],
   "searing": [
    "Searing is how you get a deep brown crust on a steak, and it needs a dry steak and a hot pan.",
@@ -900,6 +1350,18 @@
    "Make a little hollow in the sauce, drop an egg in, and let it set.",
    "Bread for dipping isn't optional here."
   ],
+  "shrimp-bun-noodle-bowl": [
+   "Cool rice noodles, quick shrimp and fresh herbs, all tied together with a sharp, sweet nuoc cham.",
+   "Fish sauce, lime, garlic and sugar, balanced until you can taste each one, make a nuoc cham worth pouring.",
+   "Thin matchsticks of carrot and cucumber and a lot of torn mint give this bowl its crunch.",
+   "The shrimp need only a couple of minutes a side, so keep an eye on them."
+  ],
+  "shrimp-pad-thai": [
+   "Pad thai moves fast once the wok is hot, so have the sauce and the toppings ready before you start.",
+   "Soak the noodles in hot tap water only until bendy, because they finish cooking in the wok.",
+   "Tamarind, fish sauce and palm sugar are the sweet, sour and salty heart of this pad thai.",
+   "Peanuts and a squeeze of lime on top are what make the plate taste like pad thai."
+  ],
   "simple-dough": [
    "A simple dough is flour, water, yeast and salt, and time does most of the work.",
    "Salt and yeast go on opposite sides of the bowl, and I'll explain why.",
@@ -918,6 +1380,18 @@
    "Press the ball down hard once, then leave it alone to form a lacy brown edge.",
    "Cheese, pickles and a tangy sauce on a soft bun. That's a burger I could eat daily."
   ],
+  "smoky-baba-ganoush": [
+   "Baba ganoush gets its smoke from aubergines grilled until the skin is black and collapsed.",
+   "Let the roasted flesh drain in a sieve for a few minutes, and the dip will not be watery.",
+   "Tahini, lemon and garlic turn soft smoky aubergine into a creamy dip.",
+   "Do not be shy about the char, because that blackened skin is where the flavour comes from."
+  ],
+  "soft-pretzel-bites": [
+   "Soft pretzel bites are chewy inside, deep brown outside, and dipped in a sharp honey mustard.",
+   "The quick bicarbonate bath is what gives a pretzel its dark crust and that unmistakable flavour.",
+   "Add the bicarbonate slowly, because it fizzes up, and lower the pieces in small batches.",
+   "A little flaky salt on top before they bake, and they are best eaten warm."
+  ],
   "spaghetti-carbonara": [
    "Carbonara is eggs, cheese, pancetta and pepper, and no cream, ever.",
    "The trick with carbonara is keeping the heat gentle, so the eggs turn silky and not scrambled.",
@@ -935,6 +1409,24 @@
    "Squeeze the spinach hard, because a watery dip is a sad dip.",
    "Three cheeses go into this dip, and none of them are shy.",
    "Serve it hot, with something sturdy to scoop. It disappears quickly."
+  ],
+  "spinach-feta-filo-triangles": [
+   "Crisp, buttery filo around a salty spinach and feta filling, folded into little triangles you can hold.",
+   "Filo dries out fast, so keep the sheets under a damp tea towel while you work.",
+   "Squeeze the spinach well, or the water will make the pastry soggy before it ever reaches the oven.",
+   "Fold each strip over the filling like a flag, and the triangles will hold their shape."
+  ],
+  "spinach-namul": [
+   "Korean sesame spinach, blanched for thirty seconds, then dressed with sesame oil and garlic.",
+   "The ice bath stops the spinach cooking, and that keeps it bright green.",
+   "Squeeze the spinach hard, because water left inside dilutes the dressing.",
+   "A small plate that takes fifteen minutes, and the toasted sesame oil does the talking."
+  ],
+  "spinach-ricotta-ravioli": [
+   "Homemade ravioli is a little project, and the sage butter at the end makes it worth every minute.",
+   "Squeeze the spinach until it stops dripping, because wet filling is what makes ravioli burst.",
+   "Roll the pasta thin enough to see your hand through, and press the air out around each mound.",
+   "Spinach, ricotta and a pinch of nutmeg, then butter cooked until the sage turns crisp and nutty."
   ],
   "steak-pan-sauce-greens": [
    "Seared steak, a pan sauce from the same pan and garlic greens, all in one go.",
@@ -965,6 +1457,12 @@
    "Keep the lid on and give the pan a shake, and most kernels will pop.",
    "You get to choose here, sweet with cinnamon or salty with butter.",
    "Listen for the popping to slow down, because that's your cue."
+  ],
+  "strawberry-basil-lemonade": [
+   "Strawberry basil lemonade is sweet and sharp, with a faint herby note from the basil syrup.",
+   "Steep the basil in warm syrup off the heat, and it gives its flavour without going bitter.",
+   "Mash the strawberries well, then strain, and you will get a clear pink lemonade.",
+   "Fresh lemon juice does most of the work, so squeeze the lemons yourself."
   ],
   "stuffed-dates": [
    "Dates, goat cheese and walnuts is a sweet, salty, creamy bite that looks fancy.",
@@ -1008,6 +1506,18 @@
    "Drizzle this tahini sauce over roast vegetables, falafel or a grain bowl.",
    "A good tahini sauce is nutty, bright and pourable, like thin cream."
   ],
+  "tamagoyaki-miso-soup": [
+   "Tamagoyaki is a rolled omelette built in thin layers, and the soup and rice make it a full meal.",
+   "Pour in a little egg, roll, and pour in more, and the layers build themselves.",
+   "Whisk the eggs without making them frothy, and the omelette stays smooth and even.",
+   "Miso goes in after the heat is off, because boiling it dulls the flavour."
+  ],
+  "teriyaki-chicken-bento": [
+   "A bento box is a small meal in tidy compartments, and this one has glazed chicken, rice triangles and quick pickles.",
+   "Wet hands and a pinch of salt are the trick for shaping rice triangles that do not stick.",
+   "The teriyaki here is just soy, honey and rice vinegar, and it goes glossy as the chicken simmers in it.",
+   "Let the chicken cool before it goes in the box, or it will steam and soften everything around it."
+  ],
   "teriyaki-glaze": [
    "A teriyaki glaze is soy, mirin and a little sugar, simmered until it shines.",
    "This teriyaki glaze tastes of soy, ginger and garlic, not only of sugar.",
@@ -1020,11 +1530,23 @@
    "Coconut milk softens the heat, and the lime brightens it at the end.",
    "Peppers, courgette and green beans stay a little crisp, which is how I like them."
   ],
+  "thai-iced-tea": [
+   "Thai iced tea is strong black tea with star anise, cardamom and cinnamon, poured over ice with a cloud of milk on top.",
+   "Steep it dark and sweeten it while hot, because it will taste milder once the ice melts.",
+   "Pour the evaporated milk slowly over the back of a spoon, and it floats before it swirls.",
+   "Strain out the spices, chill the tea properly, and fill the glass with ice to the top."
+  ],
   "toast-grind-spices": [
    "Toasting whole spices wakes them up, and the kitchen will tell you when they're ready.",
    "A dry pan, whole cumin and coriander, and a minute of shaking is all this takes.",
    "Ground right after toasting, spices taste far brighter than anything from a jar.",
    "Watch the pan closely, because toasted spices turn to burnt in a matter of seconds."
+  ],
+  "tom-kha-tofu": [
+   "Tom kha is a coconut soup scented with lemongrass, galangal and lime leaves, and this one is full of mushrooms and tofu.",
+   "Bruise the lemongrass and tear the lime leaves, and the broth picks up their scent without much effort.",
+   "The lime goes in off the heat, so the soup keeps its fresh, sour edge.",
+   "Creamy, sour and a little spicy, and the tough lemongrass is there for flavour, not for eating."
   ],
   "tomato-bruschetta": [
    "Bruschetta is only as good as its tomatoes, so pick the ripest ones.",
@@ -1044,6 +1566,12 @@
    "Butter the outside of the bread for the sandwich, and it goes golden and crisp.",
    "Dunk the sandwich in the soup. That isn't a rule, but I recommend it."
   ],
+  "tres-leches-cake": [
+   "Tres leches is a light sponge soaked in three kinds of milk, then topped with whipped cream.",
+   "Prick the sponge deep all over, so the milk has somewhere to go.",
+   "Pour the milk over slowly and give it time to sink in, because rushing leaves puddles.",
+   "It needs a good chill to soak properly, so this is a cake you make well ahead."
+  ],
   "tuna-nicoise-salad": [
    "Nicoise is a proper plate of tuna, eggs, potatoes, beans and olives.",
    "Potatoes and eggs share a pot here, which keeps the washing up to a minimum.",
@@ -1055,6 +1583,12 @@
    "Butter lettuce makes a soft little bowl, and you eat these with your hands.",
    "Ground turkey is lean, so ginger, garlic and soy sauce are what give it flavour.",
    "Grated carrot and spring onion add crunch, so every bite has some texture."
+  ],
+  "turkish-coffee": [
+   "Powder-fine coffee, warmed slowly in a small pan with cardamom, and poured with the foam on top.",
+   "Start with cold water and low heat, and keep the spoon out of it once the pan is on.",
+   "Lift the pan off the moment the foam rises to the rim, because boiling it over ruins the coffee.",
+   "Sip slowly, and leave the thick grounds at the bottom of the cup."
   ],
   "tzatziki-pita-chips": [
    "Homemade tzatziki is cool, garlicky and miles better than the tub.",
@@ -1068,6 +1602,18 @@
    "Cream, milk and vanilla make it silky, and the berries give a sharp contrast.",
    "It looks elegant, but the work is small and the fridge does the rest."
   ],
+  "vegetable-bibimbap": [
+   "Bibimbap is a bowl of rice with each vegetable cooked on its own, then a fried egg and gochujang on top.",
+   "Cook the vegetables one kind at a time and keep them apart, because the neat colours are half the point.",
+   "Gochujang, soy and sesame oil make the sauce, and you stir everything together at the table.",
+   "A crisp-edged fried egg with a soft yolk is what ties the whole bowl together."
+  ],
+  "vegetable-kimbap": [
+   "Kimbap is a Korean seaweed roll, and this one is packed with egg, carrot, cucumber, spinach and pickled radish.",
+   "Season the rice with sesame oil while it is warm, and it tastes good even before anything goes in.",
+   "Roll it tight and press as you go, then slice with a sharp, damp knife so the rounds hold together.",
+   "Squeeze the blanched spinach very dry, or the water will soak straight through the nori."
+  ],
   "vegetable-stock": [
    "A vegetable stock asks very little of you and makes every soup and risotto better.",
    "Browning the onions and carrots first gives this stock a deeper, sweeter flavour.",
@@ -1080,17 +1626,59 @@
    "Veloute is one of the old French mother sauces, and plenty of others start from it.",
    "Keep whisking as the stock goes in, and the veloute stays silky, with no lumps."
   ],
+  "victoria-sponge": [
+   "Victoria sponge is the classic British tea cake, with jam and whipped cream between two light layers.",
+   "Beating the butter and sugar until pale and fluffy is where the lightness comes from.",
+   "A spoonful of flour with each egg keeps the batter from splitting.",
+   "Let the sponges cool completely before the cream goes on, or it will slide right off."
+  ],
+  "vietnamese-iced-coffee": [
+   "Vietnamese iced coffee is dark, strong brew poured over sweetened condensed milk and ice.",
+   "Condensed milk goes in the glass first, and the hot coffee melts it as you pour.",
+   "Stir until the glass turns caramel brown, then add the ice and stir until it frosts.",
+   "Stir before each sip, because the sweet milk likes to settle at the bottom."
+  ],
   "vinaigrette": [
    "Oil, acid and a spoon of mustard make a vinaigrette that beats anything in a bottle.",
    "Mustard helps the dressing hold together, so it doesn't split.",
    "Taste the dressing on a lettuce leaf, not off the spoon, because that tells the truth.",
    "Once you know the ratio, you can make a dressing in a minute with whatever you have."
   ],
+  "walnut-pistachio-baklava": [
+   "Crisp, golden layers of filo and butter, with a walnut and pistachio filling and a honey and lemon syrup.",
+   "Brush every single sheet of filo with butter, and you get layers that shatter.",
+   "Pour the cold syrup over the hot pastry, and listen for the sizzle.",
+   "Cut the diamonds before it bakes, since cutting crisp baklava afterwards just breaks it."
+  ],
+  "watermelon-agua-fresca": [
+   "Blended watermelon with lime and mint is a cold, light drink that takes fifteen minutes.",
+   "Steeping the mint in a quick syrup gives the drink a fresher flavour than plain leaves.",
+   "Press the melon through a sieve, and the drink comes out smooth and clear of pulp.",
+   "Serve it very cold over ice, with a little mint on top."
+  ],
+  "welsh-rarebit": [
+   "Welsh rarebit is cheese on toast with ambitions: mature cheddar, ale, mustard and a good deal of pepper.",
+   "The toast only gets browned on one side, and the cheese goes on the untoasted side.",
+   "The ale goes into a quick roux first, which gives the topping a rich, slightly bitter edge.",
+   "Spread the cheese right to the crust, so every bite has some, and grill it until it bubbles and freckles."
+  ],
+  "whiskey-sour-cocktail": [
+   "Bourbon, lemon and a little syrup, with a foam on top made from aquafaba instead of egg white.",
+   "Shake once without ice to build the foam, then with ice to chill it.",
+   "Aquafaba is just the liquid from a tin of chickpeas, and it gives you a silky head.",
+   "Fresh lemon juice is what makes this sour taste sharp, and a cherry on top is the last touch."
+  ],
   "yogurt-sauce": [
    "Tzatziki and raita are cool yogurt sauces, and both start with grated cucumber.",
    "Squeeze the cucumber dry and the yogurt sauce stays thick instead of runny.",
    "A spoonful of cool yogurt sauce beside something spicy or grilled is a gift.",
    "Garlic and dill take this one to Greece, cumin and mint take it to India."
+  ],
+  "zobo-hibiscus-drink": [
+   "Zobo is a deep red hibiscus drink, spiced with ginger and cloves and sweetened with pineapple.",
+   "Simmer the hibiscus, then let it steep, and the colour turns a rich ruby.",
+   "Pineapple skin and core go in the pot too, and they add a fruity edge.",
+   "A squeeze of lime and a long chill make zobo taste crisp over ice."
   ]
  }
 }
