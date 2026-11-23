@@ -24,11 +24,23 @@ class StepMediaTest {
     /** 2.21: the step photos are on the media host, not in the APK; each is a plain path under cooking/steps/. */
     @Test fun theStepPhotosAreOnTheHost() {
         val hosted = STEP_PHOTOS.values.flatten().mapNotNull { it.path }.toSet()
-        assertEquals(652, hosted.size)  // 2.23: 25 more for the four light dinners; 2.35.0: 93 lessons' own; 2.36.0: every own photo in art/steps (652 with the last six sauces and stocks)
+        assertEquals(855, hosted.size)  // 2.23: 25 more for the four light dinners; 2.35.0: 93 lessons' own; 2.36.0: every own photo in art/steps (652 with the last six sauces and stocks); 2.36.1: 855, all 277 of basics3's
         // 2.36.0: a photo redone after its name went up is hosted under a hashed name (scripts/step_photos.py), so phones fetch it.
         for (p in hosted) assertTrue(p, Recipes.safePath(p) && Regex("""cooking/steps/step-[a-z0-9-]+(\.[0-9a-f]{8})?\.webp""").matches(p))
         assertTrue("every step is a drawable or a hosted file", STEP_PHOTOS.values.flatten().all { (it.res != 0) != (it.path != null) })
         assertEquals("no step photo left in the APK", 0, File("src/main/res/drawable-nodpi").list()!!.count { it.startsWith("step_") })
+    }
+
+    /** 2.36.1: each of cook-basics3's 30 lessons shows its own photo on every step and sits on its own cover. */
+    @Test fun theBasics3LessonsHaveTheirOwnPhotosAndCovers() {
+        for (id in com.bigpapituna.sharpears.engine.cooking.BasicsTest.IDS3) {
+            STEP_PHOTOS.getValue(id).forEachIndexed { i, p ->
+                assertTrue("$id $i: ${p.path}", p.path != null && Regex("""cooking/steps/step-$id-$i(\.[0-9a-f]{8})?\.webp""").matches(p.path))
+            }
+            assertTrue("$id: res/drawable-nodpi/skill_${id.replace('-', '_')}.webp", File("src/main/res/drawable-nodpi/skill_${id.replace('-', '_')}.webp").isFile)
+        }
+        val own = com.bigpapituna.sharpears.engine.cooking.BasicsTest.IDS3.map { recipeArt(it) }
+        assertEquals("no basics3 cover borrowed or shared", 30, own.toSet().size)
     }
 
     /** cook-hosted: no clip and no clip map ship in the APK; the built-in recipes' clips come from the host's cooking/clips.json. */

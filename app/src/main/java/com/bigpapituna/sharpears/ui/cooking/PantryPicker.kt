@@ -114,7 +114,7 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "pureed-soup" -> R.drawable.skill_stock
     "curry-base" -> R.drawable.dinner_curry
     "braise" -> R.drawable.dinner_bolognese
-    // cook-basics3: the 30 more borrow the same way until their covers come (scripts/basics3/photos.json `<id>__cover`).
+    // cook-basics3: the 30 more, each on its own cover since 2.36.1 (art/covers-basics3, copied in by scripts/step_photos.py).
     "veloute" -> R.drawable.skill_veloute  // 2.36.0: its own cover
     "brown-sauce" -> R.drawable.skill_brown_sauce  // 2.36.0: its own cover
     "red-wine-reduction" -> R.drawable.skill_red_wine_reduction  // 2.36.0: its own cover
@@ -122,29 +122,29 @@ fun recipeArt(recipeId: String): Int? = when (recipeId) {
     "peppercorn-sauce" -> R.drawable.skill_peppercorn_sauce  // 2.36.0: its own cover (art/covers-basics3)
     "beurre-blanc" -> R.drawable.skill_beurre_blanc  // 2.36.0: its own cover
     "bearnaise" -> R.drawable.skill_bearnaise  // 2.36.0: its own cover
-    "vegetable-stock" -> R.drawable.skill_stock
-    "fish-stock" -> R.drawable.skill_stock
-    "dashi" -> R.drawable.skill_stock
-    "brown-beef-stock" -> R.drawable.skill_stock
-    "fresh-salsa" -> R.drawable.technique_dice
-    "chimichurri" -> R.drawable.technique_chiffonade
-    "yogurt-sauce" -> R.drawable.technique_mince
-    "tahini-sauce" -> R.drawable.technique_emulsion
-    "peanut-satay-sauce" -> R.drawable.dinner_turkey_cups
-    "teriyaki-glaze" -> R.drawable.dinner_salmon
-    "nuoc-cham" -> R.drawable.technique_mince
-    "toast-grind-spices" -> R.drawable.dinner_curry
-    "tadka" -> R.drawable.dinner_curry
-    "sushi-rice" -> R.drawable.skill_rice
-    "quick-pickles" -> R.drawable.technique_julienne
-    "flatbread" -> R.drawable.technique_pan_hot
-    "fresh-pasta" -> R.drawable.dinner_spaghetti
-    "deep-frying" -> R.drawable.technique_pan_hot
-    "compound-butter" -> R.drawable.skill_garlic_ginger_herbs
-    "creaming-butter-sugar" -> R.drawable.technique_emulsion
-    "meringue" -> R.drawable.technique_emulsion
-    "melting-chocolate" -> R.drawable.technique_simmer_boil
-    "ground-meat-shaping" -> R.drawable.dinner_bolognese
+    "vegetable-stock" -> R.drawable.skill_vegetable_stock  // 2.36.0: its own cover
+    "fish-stock" -> R.drawable.skill_fish_stock  // 2.36.0: its own cover
+    "dashi" -> R.drawable.skill_dashi  // 2.36.0: its own cover
+    "brown-beef-stock" -> R.drawable.skill_brown_beef_stock  // 2.36.0: its own cover
+    "fresh-salsa" -> R.drawable.skill_fresh_salsa  // 2.36.0: its own cover
+    "chimichurri" -> R.drawable.skill_chimichurri  // 2.36.0: its own cover
+    "yogurt-sauce" -> R.drawable.skill_yogurt_sauce  // 2.36.0: its own cover
+    "tahini-sauce" -> R.drawable.skill_tahini_sauce  // 2.36.0: its own cover
+    "peanut-satay-sauce" -> R.drawable.skill_peanut_satay_sauce  // 2.36.0: its own cover
+    "teriyaki-glaze" -> R.drawable.skill_teriyaki_glaze  // 2.36.0: its own cover
+    "nuoc-cham" -> R.drawable.skill_nuoc_cham  // 2.36.0: its own cover
+    "toast-grind-spices" -> R.drawable.skill_toast_grind_spices  // 2.36.0: its own cover
+    "tadka" -> R.drawable.skill_tadka  // 2.36.0: its own cover
+    "sushi-rice" -> R.drawable.skill_sushi_rice  // 2.36.0: its own cover
+    "quick-pickles" -> R.drawable.skill_quick_pickles  // 2.36.0: its own cover
+    "flatbread" -> R.drawable.skill_flatbread  // 2.36.0: its own cover
+    "fresh-pasta" -> R.drawable.skill_fresh_pasta  // 2.36.0: its own cover
+    "deep-frying" -> R.drawable.skill_deep_frying  // 2.36.0: its own cover
+    "compound-butter" -> R.drawable.skill_compound_butter  // 2.36.0: its own cover
+    "creaming-butter-sugar" -> R.drawable.skill_creaming_butter_sugar  // 2.36.0: its own cover
+    "meringue" -> R.drawable.skill_meringue  // 2.36.0: its own cover
+    "melting-chocolate" -> R.drawable.skill_melting_chocolate  // 2.36.0: its own cover
+    "ground-meat-shaping" -> R.drawable.skill_ground_meat_shaping  // 2.36.0: its own cover
     "garlic-tomato-spaghetti" -> R.drawable.dinner_spaghetti
     "shakshuka" -> R.drawable.dinner_shakshuka
     "potato-onion-frittata" -> R.drawable.dinner_frittata

@@ -4132,3 +4132,21 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   voice's course. Tests there: keyless (`-Psharpears.afterdark=false`) 2,334, all pass; afterdark (`-Psharpears.afterdark=true
   --max-workers=6`, SHARP_EARS_MEDIA set) 2,421, all pass (2 skipped each).
 - Open: the 51 skipped sweet takes (scratchpad w/install_236c.json), a brown-beef-stock cover, the rest of the basics3 photos.
+
+## 2.36.1: basics3's own step photos and covers (2026-11-22, branch `cook-video` from 2.36.0 3bf1dbf39, versionCode 71)
+- All 277 basics3 step photos and all 30 covers accepted in art/steps and art/covers-basics3. step_photos.py rerun: 877
+  steps, 855 host photos (652 before; 203 new, every one a basics3 photo; no redone photo, so no new hashed names). The 23
+  covers not yet in res copied to res/drawable-nodpi; recipeArt (PantryPicker.kt) now names skill_<id> for all 30 (the 23
+  borrowed lines replaced). StepMediaTest 652 -> 855, plus theBasics3LessonsHaveTheirOwnPhotosAndCovers (every step its
+  own step-<id>-<i>, a cover file each, 30 distinct recipeArt).
+- Upload folder upload-2361/ (not committed, in info/exclude): HEAD and ETag check of all 24,285 hosted files the app needs
+  (855 step photos, Liam's 19,648 takes and audio.json, the narrator's voice/ takes and audio.json, the 6 voice zips): the
+  whole 2.36.0 set is up and matches; only the 203 new step photos are missing (4.8 MB). r2.dev drops connections above a
+  few parallel HEADs: retry what does not answer at 4 threads. UPLOAD.md and RELEASE-NOTES.md there.
+- Version 2.36.1 (71); What's new in Extras.WHATS_NEW (one line).
+- Tests: keyless (`-Psharpears.afterdark=false`) 2,335, all pass; afterdark (`-Psharpears.afterdark=true --max-workers=6`,
+  SHARP_EARS_MEDIA set) 2,422, all pass (2 skipped each). APK `assembleDebug`, 99,731,058 bytes.
+- Walk (emulator-5570, swiftshader, walk build with `-Psharpears.mediabaseurl=http://127.0.0.1:8766/`, local host from
+  upload-2361, then D:\ai\sharp-ears-media, then live; D:\ai\sharp-ears-walk-2361): What's new 2.36.1; Skills shelves 8 to 12,
+  every card on its own cover; Dashi and Fresh egg pasta, steps 1 to 3 (and 4 fetched) from their own photos off the local
+  host. No crash.
