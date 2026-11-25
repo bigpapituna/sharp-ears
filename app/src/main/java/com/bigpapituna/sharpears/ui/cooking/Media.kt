@@ -127,14 +127,17 @@ internal fun decodeFile(f: File, maxPx: Int): ImageBitmap? = runCatching {
 /**
  * The picture at [path] on the media host, once it is here: null while it loads and when it cannot. 2.22.1 (review R-05): a new
  * [path] starts from its own picture (produceState keeps one value across keys, so the old one stayed: "Take it again" showed
- * and shared the first plate).
+ * and shared the first plate). cook-audit: [failed], when given, turns true once it cannot (not there, not fetched, will not
+ * decode), so a caller can stop waiting for it (RecipeImage's shimmer ran for ever).
  */
 @Composable
-fun rememberMedia(path: String?, maxPx: Int = 1280): ImageBitmap? {
+fun rememberMedia(path: String?, maxPx: Int = 1280, failed: androidx.compose.runtime.MutableState<Boolean>? = null): ImageBitmap? {
     val img by produceState(path?.let { decoded.get(it) }, path) {
         value = path?.let { decoded.get(it) }
         if (path == null || value != null) return@produceState
+        failed?.value = false
         value = MediaHost.file(path)?.let { f -> withContext(Dispatchers.IO) { decodeFile(f, maxPx) } }?.also { decoded.put(path, it) }
+        if (value == null) { failed?.value = true; Log.d(TAG, "media: $path could not be shown") }
     }
     return img
 }

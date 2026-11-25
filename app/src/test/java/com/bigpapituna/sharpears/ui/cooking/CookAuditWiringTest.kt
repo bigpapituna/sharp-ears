@@ -81,4 +81,13 @@ class CookAuditWiringTest {
         assertTrue("if (LibraryFeed.state.value == FeedState.FAILED && LibraryFeed.manifest.value == null) item(key = \"unreached\")" in tonight)
         assertTrue("LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true)" in tonight)
     }
+
+    /** Item 9: a host cover that cannot load ends on the cooking tile; the shimmer only while it may still come. */
+    @Test fun aCoverThatCannotLoadShowsTheTile() {
+        val media = src("ui/cooking/Media.kt")
+        assertTrue("if (value == null) { failed?.value = true;" in media)
+        val tonight = src("ui/cooking/Tonight.kt")
+        assertTrue("rememberMedia(trending, maxOf(maxPx, 900), missed)" in tonight)
+        assertTrue("if (art == null && (trending == null || (img == null && missed.value))) {\n        Image(painterResource(R.drawable.tile_cooking)" in tonight)
+    }
 }

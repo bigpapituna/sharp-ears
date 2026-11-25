@@ -256,14 +256,16 @@ internal fun SkillTag(label: String) = Text(label, style = MaterialTheme.typogra
  * A dish's photo, cropped: the bundled art, a Trending card's photo once here, the cooking tile when it has neither.
  * cook-motion: the bundled art is decoded off the main thread too (rememberArt, into Media.kt's cache, at about [maxPx] on its
  * long side: 480 for a 240 dp card), so a shelf scrolling in never decodes on the frame; a Shimmer holds its place while it
- * loads and the photo fades in over 150 ms (at once with reduced motion, or when it was decoded before).
+ * loads and the photo fades in over 150 ms (at once with reduced motion, or when it was decoded before). cook-audit: a host photo
+ * that cannot load (offline, not on the host, will not decode) shows the cooking tile, not a shimmer for ever.
  */
 @Composable
 fun RecipeImage(recipeId: String, modifier: Modifier = Modifier, maxPx: Int = 480) {
     val art = recipeArt(recipeId)
     val trending = if (art == null) trendingPhoto(recipeId) else null
-    val img = if (art != null) rememberArt(art, maxPx) else rememberMedia(trending, maxOf(maxPx, 900))
-    if (art == null && trending == null) {
+    val missed = remember(recipeId, trending) { mutableStateOf(false) }
+    val img = if (art != null) rememberArt(art, maxPx) else rememberMedia(trending, maxOf(maxPx, 900), missed)
+    if (art == null && (trending == null || (img == null && missed.value))) {
         Image(painterResource(R.drawable.tile_cooking), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier); return
     }
     val still = reducedMotion()
