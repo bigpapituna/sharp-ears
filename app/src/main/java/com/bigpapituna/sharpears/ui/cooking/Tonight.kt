@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,10 +33,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -49,6 +54,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,6 +69,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -77,6 +85,7 @@ import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.CourseLesson
 import com.bigpapituna.sharpears.engine.cooking.FeedState
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
+import com.bigpapituna.sharpears.engine.cooking.DishSearch
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
 import com.bigpapituna.sharpears.engine.cooking.Pantry
 import com.bigpapituna.sharpears.engine.cooking.Recipe
@@ -115,6 +124,10 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     var choosing by remember { mutableStateOf(false) }          // 2.27: "What should I eat?"
     var have by remember { mutableStateOf(kitchen.pantry) }     // cook-motion: kept, so the pantry shelf opens as it was left
     var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
+    var query by rememberSaveable { mutableStateOf("") }        // cook-find: the search box
+    val found = remember(dinners, query) { DishSearch.search(dinners, query) }
+    val searching = DishSearch.words(query).sumOf { it.length } >= DishSearch.MIN_CHARS
+    val still = reducedMotion()
     val week = Cookbook.week(AppClock.today())
     val planned = remember(kitchen.version.intValue, week) { kitchen.book.plan(week) }
     fun show(r: Recipe, from: String) { Log.d(TAG, "tonight: ${r.id} opened from $from"); open = r }
@@ -127,46 +140,60 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
             }
         }
-        // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
-        item(key = "picker") {
-            Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
-                Text("A few quick taps, then every dish that fits", style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        // cook-find: one box over every dish, built-in and library, by name and main ingredient (engine/cooking/DishSearch.kt).
+        // While it finds, its results stand in for the shelves; cleared, the shelves come back as they were.
+        item(key = "search") { SearchBox(query, { query = it }) }
+        if (searching) {
+            item(key = "found-note") {
+                Text(if (found.isEmpty()) NOTHING_FOUND else plural(found.size, "dish", "dishes"), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp))
             }
-        }
-        // cook-audit: the library could not be reached (every try failed) and none was kept: one line, and Try again.
-        if (LibraryFeed.state.value == FeedState.FAILED && LibraryFeed.manifest.value == null) item(key = "unreached") {
-            Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(LIBRARY_UNREACHED, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                TextButton(onClick = { Log.d(TAG, "tonight: try again"); LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true) }) { Text("Try again") }
+            items(found, key = { "found-" + it.id }) { r ->
+                FoundRow(r, onClick = { show(r, "search") }, Modifier.animateItem(fadeInSpec = if (still) null else tween(150),
+                    placementSpec = if (still) null else tween(220, easing = FastOutSlowInEasing), fadeOutSpec = if (still) null else tween(120)))
             }
-        }
-        if (trending.isNotEmpty()) item(key = "trending") {
-            val kinds = Recipes.CATEGORIES.filter { c -> trending.any { it.category == c } }
-            Shelf(Shelf.TRENDING.title, trending.filter { only == null || it.category == only }, onOpen = { show(it, "trending") }, fresh = true,
-                // More than four: chips to show one kind (only the kinds there are).
-                extra = if (trending.size <= 4 || kinds.size < 2) null else ({
-                    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        item { FilterChip(selected = only == null, onClick = { only = null }, label = { Text("All") }) }
-                        items(kinds) { k -> FilterChip(selected = only == k, onClick = { only = if (only == k) null else k; Log.d(TAG, "tonight: trending shows ${only ?: "all"}") },
-                            label = { Text(Kitchen.categoryLabel(k)) }) }
-                    }
-                }))
-        }
-        for (s in listOf(Shelf.QUICK, Shelf.LIGHT, Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) {
-            val on = Kitchen.shelf(dinners, s)
-            if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
-        }
-        // 2.26: one shelf per kind of dish (cook-lunch: Breakfast, Lunch, Dinners, ...), so every dish has a place whatever its time or tags.
-        for ((kind, on) in Kitchen.byCategory(dinners)) item(key = "kind-$kind") { Shelf(Kitchen.shelfTitle(kind), on, onOpen = { show(it, kind) }) }
-        item(key = "pantry") {
-            val shown = Pantry.filter(dinners, have)
-            Shelf(Shelf.PANTRY.title, shown, onOpen = { show(it, "pantry") },
-                action = { TextButton(onClick = { picking = true; Log.d(TAG, "cook: pantry opened from Tonight") }) { Text(if (have.isEmpty()) "Choose" else "Change") } },
-                note = when { have.isEmpty() -> "Tell me what is in the fridge"; shown.isEmpty() -> "Nothing with that yet. Try fewer things."
-                    else -> "${shown.size} with ${have.joinToString(", ") { it.lowercase() }}" })
+        } else {
+            // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
+            item(key = "picker") {
+                Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
+                    Text("A few quick taps, then every dish that fits", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                }
+            }
+            // cook-audit: the library could not be reached (every try failed) and none was kept: one line, and Try again.
+            if (LibraryFeed.state.value == FeedState.FAILED && LibraryFeed.manifest.value == null) item(key = "unreached") {
+                Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(LIBRARY_UNREACHED, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { Log.d(TAG, "tonight: try again"); LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true) }) { Text("Try again") }
+                }
+            }
+            if (trending.isNotEmpty()) item(key = "trending") {
+                val kinds = Recipes.CATEGORIES.filter { c -> trending.any { it.category == c } }
+                Shelf(Shelf.TRENDING.title, trending.filter { only == null || it.category == only }, onOpen = { show(it, "trending") }, fresh = true,
+                    // More than four: chips to show one kind (only the kinds there are).
+                    extra = if (trending.size <= 4 || kinds.size < 2) null else ({
+                        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            item { FilterChip(selected = only == null, onClick = { only = null }, label = { Text("All") }) }
+                            items(kinds) { k -> FilterChip(selected = only == k, onClick = { only = if (only == k) null else k; Log.d(TAG, "tonight: trending shows ${only ?: "all"}") },
+                                label = { Text(Kitchen.categoryLabel(k)) }) }
+                        }
+                    }))
+            }
+            for (s in listOf(Shelf.QUICK, Shelf.LIGHT, Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) {
+                val on = Kitchen.shelf(dinners, s)
+                if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
+            }
+            // 2.26: one shelf per kind of dish (cook-lunch: Breakfast, Lunch, Dinners, ...), so every dish has a place whatever its time or tags.
+            for ((kind, on) in Kitchen.byCategory(dinners)) item(key = "kind-$kind") { Shelf(Kitchen.shelfTitle(kind), on, onOpen = { show(it, kind) }) }
+            item(key = "pantry") {
+                val shown = Pantry.filter(dinners, have)
+                Shelf(Shelf.PANTRY.title, shown, onOpen = { show(it, "pantry") },
+                    action = { TextButton(onClick = { picking = true; Log.d(TAG, "cook: pantry opened from Tonight") }) { Text(if (have.isEmpty()) "Choose" else "Change") } },
+                    note = when { have.isEmpty() -> "Tell me what is in the fridge"; shown.isEmpty() -> "Nothing with that yet. Try fewer things."
+                        else -> "${shown.size} with ${have.joinToString(", ") { it.lowercase() }}" })
+            }
         }
     }
 
@@ -240,6 +267,37 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
             if (skills.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 skills.forEach { SkillTag(it.label) }
             }
+        }
+    }
+}
+
+/** cook-find: what the search says when it finds nothing. */
+internal const val NOTHING_FOUND = "Nothing by that name. Try the main thing in it, like chicken or lentils."
+
+/** cook-find: Tonight's search box: a dish's name or its main ingredient, cleared with the cross. */
+@Composable
+private fun SearchBox(query: String, onQuery: (String) -> Unit) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    OutlinedTextField(query, { onQuery(it.take(60)) }, Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp),
+        placeholder = { Text("Search a dish or an ingredient") }, singleLine = true, shape = RoundedCornerShape(28.dp),
+        leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
+        trailingIcon = if (query.isEmpty()) null else ({
+            IconButton(onClick = { onQuery(""); Log.d(TAG, "tonight: search cleared") }) { Icon(painterResource(R.drawable.ic_close), contentDescription = "Clear the search") }
+        }),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }))
+}
+
+/** cook-find: one dish the search found, as a row: its photo, title, kind and time. */
+@Composable
+private fun FoundRow(r: Recipe, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MaterialTheme.colorScheme
+    Row(modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 16.dp).pressScale(0.97f).clip(RoundedCornerShape(14.dp))
+        .clickable(role = Role.Button, onClickLabel = "Open ${r.title}", onClick = onClick).heightIn(min = 72.dp).padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        RecipeImage(r.id, Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)), maxPx = 192)
+        Column(Modifier.weight(1f).padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(r.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(Kitchen.categoryLabel(r.category) + ", " + Kitchen.time(r), style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
         }
     }
 }
