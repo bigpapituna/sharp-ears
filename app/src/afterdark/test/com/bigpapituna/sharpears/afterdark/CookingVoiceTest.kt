@@ -49,7 +49,7 @@ class CookingVoiceTest {
      */
     @Test fun liamNarratesEveryCookingLine() {
         val lines = (CookLines.fixed() + PREP_LINE + Recipes.all.flatMap(CookLines::of) + lessonLines()).map(SpokenCatalog::key).toSet()
-        val want = lines + keys(File("src/main/assets/cooking/coach_cooking.json"))
+        val want = lines + keys(File("src/afterdark/coach/coach_cooking.json"))
         val gap = keys(File("../scripts/liam_cooking_gap.json"))
         val missing = want - course
         println("cooking: ${want.size} lines, ${missing.size} without Liam's narration (scripts/liam_cooking_gap.json lists ${gap.size})")

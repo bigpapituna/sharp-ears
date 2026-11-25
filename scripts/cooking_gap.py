@@ -9,13 +9,13 @@ lines' takes the app downloads) and the coach rows already written (coach_cookin
 library recipe's coach.json, C:/dev/tools/elevenlabs/course/coach_*.json), whose "coach" text is kept for a line that has one. Writes:
   scripts/liam_cooking_gap.json   {key, orig, coach} rows of every line with no recording, the render's COACH_JSON input
                                   (a line with no row yet gets one: a delivery tag and its words as they are, the clean register)
-  app/src/main/assets/cooking/coach_cooking.json   the same rows appended (a key already there is kept), so CoachRulesTest
+  app/src/afterdark/coach/coach_cooking.json   the same rows appended (a key already there is kept), so CoachRulesTest
                                   takes their recordings once they land
 cook-play: the session's play lines (kind "play": the wait moments, rescue fixes, taste answers, yes chef praise; CookLines.play)
 take their coach text from app/src/afterdark/coach/coach_play.json ([{for, orig, coach}], the key worked out from orig). A yes
 chef line with a woman's and a man's take is two gap rows, {..., "for": "w", "file": "<key>_w"} and the same for "m" (the course's
 <key>_w.ogg / <key>_m.ogg, CoachGate.narrationOf); a line counts as voiced only when each of its takes is recorded. Play rows are
-never appended to coach_cooking.json: that file is in src/main, and the takes stay behind the afterdark wall.
+never appended to coach_cooking.json (cook-hello: it is in src/afterdark/coach now, out of every APK; the play rows keep their own file).
 2.30.0: the kitchen's voice notes (cook-notes: app/src/afterdark/assets/coach/cook_notes.json, their takes in
 scripts/liam_cook_notes.json [{key, for, orig, coach}]) are listed too, as kind "note", in the same row shape: an "any" note is
 {key, orig, coach}, a woman's or a man's {..., "for", "file": "<key>_w|_m"}. Like the play rows, never appended to
@@ -47,7 +47,8 @@ LINES = Path(sys.argv[1])
 RECIPES = Path(sys.argv[2] if len(sys.argv) > 2 else r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\recipes")
 ROWS = Path(sys.argv[3] if len(sys.argv) > 3 else r"C:\dev\tools\elevenlabs\course")
 APP = Path(__file__).resolve().parent.parent / "app" / "src"
-COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
+# cook-hello: out of the APK (nothing in the app reads it; it is the recording scripts' input and the tests').
+COACH = APP / "afterdark" / "coach" / "coach_cooking.json"
 COURSE = APP / "afterdark" / "assets" / "coach" / "male_us" / "course"
 # cook-audio (2.33.0): the recipes' own lines are recorded here, out of the APK (scripts/stage_coach_audio.py stages them).
 HOSTED = APP.parent.parent / "hosted" / "coach" / "male_us" / "course"

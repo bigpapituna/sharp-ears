@@ -288,7 +288,7 @@ class CoachRulesTest {
         val cookNotes = CookNotes.parse(File(root, "cook_notes.json").readText()).map { it.key }.toSet()
         // 2.26: the recipe library's steps (remote, so not in Recipes.all) are rows of coach_cooking.json (scripts/stage_library.py);
         // their recordings may be there, and a batch not yet rendered falls back to the normal voice, so they are not in grown.
-        val library = Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File("src/main/assets/cooking/coach_cooking.json").readText()).map { it.groupValues[1] }.toSet()
+        val library = Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File("src/afterdark/coach/coach_cooking.json").readText()).map { it.groupValues[1] }.toSet()
         // cook-play: the session's play lines (CookLines.play; takes in src/afterdark/coach/coach_play.json, a yes chef line's
         // a woman's and a man's) may be recorded; until they are they are shown, not said (CookingVoiceTest's gap list has them).
         val play = com.bigpapituna.sharpears.engine.cooking.CookLines.play().map(com.bigpapituna.sharpears.engine.SpokenCatalog::key).toSet()
