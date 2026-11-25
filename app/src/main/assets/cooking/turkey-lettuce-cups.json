@@ -62,7 +62,7 @@
       "chat": "High heat browns the turkey. A cooler pan just turns it grey and wet."
     },
     {
-      "text": "Add the turkey, break it up with a spoon, and cook it without stirring for three minutes.",
+      "text": "Add the turkey, break it up with a spoon, then wash your hands and cook it without stirring for three minutes.",
       "seconds": 180,
       "timer": true,
       "checkIn": 0,
@@ -70,12 +70,12 @@
       "ask": "Is the turkey browning underneath?"
     },
     {
-      "text": "Stir and cook until the turkey is cooked through, about four minutes.",
+      "text": "Stir and cook until the largest pieces of turkey read 74 degrees Celsius, or 165 Fahrenheit, about four minutes.",
       "seconds": 240,
       "timer": true,
       "checkIn": 0,
-      "chat": "Keep breaking up the bigger clumps as you stir.",
-      "ask": "Is all the pink gone from the turkey?"
+      "chat": "Keep breaking up the bigger clumps as you stir. No thermometer? Cut the biggest piece open. It should be white all through.",
+      "ask": "Do the largest pieces read 74 degrees Celsius, or 165 Fahrenheit?"
     },
     {
       "text": "Add the garlic and ginger and cook for one minute.",

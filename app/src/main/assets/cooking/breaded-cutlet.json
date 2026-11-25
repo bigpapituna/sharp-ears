@@ -61,7 +61,7 @@
       "ask": "Is each piece covered in crumbs, with no bare patches?"
     },
     {
-      "text": "Chill the coated chicken in the fridge for ten minutes.",
+      "text": "Wash your hands and the board with hot, soapy water, then chill the coated chicken in the fridge for ten minutes.",
       "seconds": 600,
       "timer": true,
       "checkIn": 120,

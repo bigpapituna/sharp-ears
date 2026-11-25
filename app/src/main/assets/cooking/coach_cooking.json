@@ -200,9 +200,9 @@
     "coach": "[seductive] Pour the sauce over the meat. There. Beautiful."
   },
   {
-    "key": "38e517aedd9d41dd",
-    "orig": "Put the bones in a large pot.",
-    "coach": "[warmly] Put the bones in a large pot. Everything good starts here."
+    "key": "7f972515c6754a36",
+    "orig": "Put the bones in a large pot, then wash your hands with hot, soapy water.",
+    "coach": "[warmly] Put the bones in a large pot, then wash your hands with hot, soapy water."
   },
   {
     "key": "8b1b7771fd128679",
@@ -415,9 +415,9 @@
     "coach": "[chuckles softly] Pat the chicken dry and season both sides with salt and pepper. Dry skin is crisp skin."
   },
   {
-    "key": "ae8fa0df6c8ffd49",
-    "orig": "Slice the garlic thinly and cut the lemon in half.",
-    "coach": "[low voice] Slice the garlic thinly and cut the lemon in half. Careful with that knife, for me."
+    "key": "407632e562b8b527",
+    "orig": "Wash your hands and the board with hot, soapy water. Then slice the garlic thinly and cut the lemon in half.",
+    "coach": "[warmly] Wash your hands and the board with hot, soapy water. Then slice the garlic thinly and cut the lemon in half."
   },
   {
     "key": "a957fc432036c4a8",
@@ -435,9 +435,9 @@
     "coach": "[low voice] Lay the chicken in the pan, skin side down, and leave it for seven minutes. Hands off. Let the skin turn golden."
   },
   {
-    "key": "1b78254d8d0261cb",
-    "orig": "Flip the chicken and cook until the juices run clear, about five minutes.",
-    "coach": "[warmly] Flip the chicken and cook until the juices run clear, about five minutes. Lovely colour."
+    "key": "a0eb4873a335b3ca",
+    "orig": "Flip the chicken and cook until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit, about five minutes.",
+    "coach": "[warmly] Flip the chicken and cook until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit, about five minutes."
   },
   {
     "key": "872b35a2993e6752",
@@ -905,14 +905,14 @@
     "coach": "[seductive] Stir in the garlic and cook for 30 seconds. Mm, that smell."
   },
   {
-    "key": "cbe033fb05121d05",
-    "orig": "Turn the heat to high, add the beef and break it up with a spoon.",
-    "coach": "[warmly] Turn the heat to high, add the beef and break it up with a spoon. Crumble it small."
+    "key": "631795d3ee57064b",
+    "orig": "Turn the heat to high, add the beef, break it up with a spoon, and wash your hands.",
+    "coach": "[warmly] Turn the heat to high, add the beef, break it up with a spoon, and wash your hands."
   },
   {
-    "key": "fde528707588bbf7",
-    "orig": "Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes.",
-    "coach": "[low voice] Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes. Let it get some colour. Stay with me."
+    "key": "1c5eeaa13c10e8dc",
+    "orig": "Cook, stirring now and then, until the beef is browned and reads 71 degrees Celsius, or 160 Fahrenheit, about eight minutes.",
+    "coach": "[warmly] Cook, stirring now and then, until the beef is browned and reads 71 degrees Celsius, or 160 Fahrenheit, about eight minutes."
   },
   {
     "key": "291547443d3f701d",
@@ -965,9 +965,9 @@
     "coach": "[low voice] Lay the chicken in the pan and sear it without moving for six minutes. Hands off."
   },
   {
-    "key": "87b993f699a8368a",
-    "orig": "Flip the chicken and cook until the juices run clear, about six minutes.",
-    "coach": "[warmly] Flip the chicken and cook until the juices run clear, about six minutes. Nearly there."
+    "key": "8002a522f00d64a4",
+    "orig": "Flip the chicken and cook until the thickest part reads 74 degrees Celsius, or 165 Fahrenheit, about six minutes.",
+    "coach": "[warmly] Flip the chicken and cook until the thickest part reads 74 degrees Celsius, or 165 Fahrenheit, about six minutes."
   },
   {
     "key": "25b7f8212caf7427",
@@ -1100,14 +1100,14 @@
     "coach": "[low voice] Heat the oil in a large frying pan over high heat. Hot."
   },
   {
-    "key": "4cb801616baed871",
-    "orig": "Add the turkey, break it up with a spoon, and cook it without stirring for three minutes.",
-    "coach": "[seductive] Add the turkey, break it up with a spoon, and cook it without stirring for three minutes. Let it sizzle."
+    "key": "ab73c35c36e53deb",
+    "orig": "Add the turkey, break it up with a spoon, then wash your hands and cook it without stirring for three minutes.",
+    "coach": "[warmly] Add the turkey, break it up with a spoon, then wash your hands and cook it without stirring for three minutes."
   },
   {
-    "key": "202a95cf24dd3446",
-    "orig": "Stir and cook until the turkey is cooked through, about four minutes.",
-    "coach": "[warmly] Stir and cook until the turkey is cooked through, about four minutes. Keep it moving."
+    "key": "eae7993d06de6cf4",
+    "orig": "Stir and cook until the largest pieces of turkey read 74 degrees Celsius, or 165 Fahrenheit, about four minutes.",
+    "coach": "[warmly] Stir and cook until the largest pieces of turkey read 74 degrees Celsius, or 165 Fahrenheit, about four minutes."
   },
   {
     "key": "ee3759f0e18b38c2",
@@ -30185,9 +30185,9 @@
     "coach": "[low voice] Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat. There. You earned that mug."
   },
   {
-    "key": "f81e5b59fd46f557",
-    "orig": "Put the chicken in a large pot.",
-    "coach": "[warmly] Put the chicken in a large pot. Then wash your hands, and come straight back to me."
+    "key": "4c7679cf9b2111fc",
+    "orig": "Put the chicken in a large pot, then wash your hands with hot, soapy water.",
+    "coach": "[warmly] Put the chicken in a large pot, then wash your hands with hot, soapy water."
   },
   {
     "key": "37f63e5442dccf6b",
@@ -32645,9 +32645,9 @@
     "coach": "[seductive] Bring the liquid to a simmer, then turn the heat down until only a few tiny bubbles rise now and then. Barely moving, just a shiver. Perfect."
   },
   {
-    "key": "9c8fc55406399334",
-    "orig": "Lower the chicken into the liquid with tongs, so it is fully covered.",
-    "coach": "[warmly] Lower the chicken into the liquid with tongs, so it is fully covered."
+    "key": "5006eba69e4c8b1f",
+    "orig": "Lower the chicken into the liquid with tongs, so it is fully covered, then wash your hands and the board with hot, soapy water.",
+    "coach": "[warmly] Lower the chicken into the liquid with tongs, so it is fully covered, then wash your hands and the board with hot, soapy water."
   },
   {
     "key": "baff45bf9e2ef0ef",
@@ -33120,9 +33120,9 @@
     "coach": "[low voice] Lay the chicken in the crumbs and press with your dry hand until it is covered, then set it on a clean plate. Coat the other pieces the same way. Press firmly. They like that."
   },
   {
-    "key": "e26facde49fda0e2",
-    "orig": "Chill the coated chicken in the fridge for ten minutes.",
-    "coach": "[warmly] Chill the coated chicken in the fridge for ten minutes."
+    "key": "aa923e27002a6f21",
+    "orig": "Wash your hands and the board with hot, soapy water, then chill the coated chicken in the fridge for ten minutes.",
+    "coach": "[warmly] Wash your hands and the board with hot, soapy water, then chill the coated chicken in the fridge for ten minutes."
   },
   {
     "key": "eb322c77fd036d1a",
@@ -33180,9 +33180,9 @@
     "coach": "[seductive] Heat a wok or large frying pan over high heat for two minutes, then swirl in half the oil. Hot, very hot. Stand back a little."
   },
   {
-    "key": "3ac125c62316c074",
-    "orig": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left, about three minutes.",
-    "coach": "[chuckles softly] Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left, about three minutes. Sizzle. Listen to that."
+    "key": "303c2ddf8600162d",
+    "orig": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left and the thickest strip reads 74 degrees Celsius, or 165 Fahrenheit, about three minutes.",
+    "coach": "[warmly] Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left and the thickest strip reads 74 degrees Celsius, or 165 Fahrenheit, about three minutes."
   },
   {
     "key": "1edc6f83a25f9911",
@@ -36885,9 +36885,9 @@
     "coach": "[low voice] Does the oil ripple and shimmer across the pan?"
   },
   {
-    "key": "e84f72a2785eccab",
-    "orig": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. The thickest strip must reach 74 degrees Celsius, or 165 Fahrenheit.",
-    "coach": "[warmly] Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. The thickest strip must reach 74 degrees Celsius, or 165 Fahrenheit."
+    "key": "6904d42dda4df12b",
+    "orig": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. No thermometer? Cut the thickest strip open. It should be white all through.",
+    "coach": "[warmly] Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. No thermometer? Cut the thickest strip open. It should be white all through."
   },
   {
     "key": "2715366c06a21833",
@@ -59222,7 +59222,7 @@
   {
     "key": "a72f7b4b46e83741",
     "orig": "No thermometer? Cut into the thickest piece. It should be white all through, with clear juices.",
-    "coach": "[low voice] No thermometer? Cut into the thickest piece. It should be white all through, with clear juices."
+    "coach": "[warmly] No thermometer? Cut into the thickest piece. It should be white all through, with clear juices."
   },
   {
     "key": "f3d1e13ecc758733",
@@ -78398,5 +78398,60 @@
     "key": "b67a2e2f64ee18f3",
     "orig": "Stir the jug before pouring, since the flavour settles.",
     "coach": "[warmly] Stir the jug before pouring, since the flavour settles."
+  },
+  {
+    "key": "0e85f7d2e491101f",
+    "orig": "Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
+    "coach": "[warmly] Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink."
+  },
+  {
+    "key": "df2b71617e2739dd",
+    "orig": "Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?"
+  },
+  {
+    "key": "d43ecb49ca7f6562",
+    "orig": "Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat.",
+    "coach": "[warmly] Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat."
+  },
+  {
+    "key": "1193dc57f97daa20",
+    "orig": "Breast meat goes from juicy to dry quickly. No thermometer? Cut into the thickest part. It should be white all through, with clear juices.",
+    "coach": "[warmly] Breast meat goes from juicy to dry quickly. No thermometer? Cut into the thickest part. It should be white all through, with clear juices."
+  },
+  {
+    "key": "0246d4400c1bb2ae",
+    "orig": "Does the thickest part read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest part read 74 degrees Celsius, or 165 Fahrenheit?"
+  },
+  {
+    "key": "cc06c4b84948ad24",
+    "orig": "Keep breaking up the bigger clumps as you stir. No thermometer? Cut the biggest piece open. It should be white all through.",
+    "coach": "[warmly] Keep breaking up the bigger clumps as you stir. No thermometer? Cut the biggest piece open. It should be white all through."
+  },
+  {
+    "key": "f0c3b85d0a5fb106",
+    "orig": "Do the largest pieces read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Do the largest pieces read 74 degrees Celsius, or 165 Fahrenheit?"
+  },
+  {
+    "key": "37bf2ee1861077cd",
+    "orig": "Browning is where the flavour lives. No thermometer? Break a big piece open. It should be brown all through, with no pink.",
+    "coach": "[warmly] Browning is where the flavour lives. No thermometer? Break a big piece open. It should be brown all through, with no pink."
+  },
+  {
+    "key": "b4c9bf31c162a238",
+    "orig": "Is the beef browned and reading 71 degrees Celsius, or 160 Fahrenheit?",
+    "coach": "[warmly] Is the beef browned and reading 71 degrees Celsius, or 160 Fahrenheit?"
+  },
+  {
+    "key": "0a987bc523819ac0",
+    "orig": "Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
+    "coach": "[warmly] Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over. Do not rinse raw chicken, as rinsing only splashes germs around the sink."
+  },
+  {
+    "key": "9896a4c4a824682f",
+    "orig": "Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables.",
+    "coach": "[warmly] Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables."
   }
 ]

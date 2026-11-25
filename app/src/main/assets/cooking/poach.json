@@ -16,7 +16,7 @@
   "skill": true,
   "steps": [
     {
-      "text": "Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over.",
+      "text": "Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
       "seconds": 90,
       "timer": false,
       "checkIn": 0,
@@ -38,7 +38,7 @@
       "ask": "Is the surface just shivering, with a few tiny bubbles?"
     },
     {
-      "text": "Lower the chicken into the liquid with tongs, so it is fully covered.",
+      "text": "Lower the chicken into the liquid with tongs, so it is fully covered, then wash your hands and the board with hot, soapy water.",
       "seconds": 30,
       "timer": false,
       "checkIn": 0,

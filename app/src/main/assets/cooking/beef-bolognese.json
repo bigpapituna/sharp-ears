@@ -66,7 +66,7 @@
       "chat": "You will smell it before you see it. Keep it moving so it stays pale."
     },
     {
-      "text": "Turn the heat to high, add the beef and break it up with a spoon.",
+      "text": "Turn the heat to high, add the beef, break it up with a spoon, and wash your hands.",
       "seconds": 90,
       "timer": false,
       "checkIn": 0,
@@ -74,12 +74,12 @@
       "ask": "Has the beef started to lose its raw red colour?"
     },
     {
-      "text": "Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes.",
+      "text": "Cook, stirring now and then, until the beef is browned and reads 71 degrees Celsius, or 160 Fahrenheit, about eight minutes.",
       "seconds": 480,
       "timer": true,
       "checkIn": 120,
-      "chat": "Browning is where the flavour lives. If it looks pale and wet, give it a little more time on the heat.",
-      "ask": "Is all the pink gone and the beef nicely browned?"
+      "chat": "Browning is where the flavour lives. No thermometer? Break a big piece open. It should be brown all through, with no pink.",
+      "ask": "Is the beef browned and reading 71 degrees Celsius, or 160 Fahrenheit?"
     },
     {
       "text": "Stir in the tomato paste and cook for two minutes.",

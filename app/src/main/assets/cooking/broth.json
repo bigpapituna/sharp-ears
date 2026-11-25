@@ -17,7 +17,7 @@
   "skill": true,
   "steps": [
     {
-      "text": "Put the chicken in a large pot.",
+      "text": "Put the chicken in a large pot, then wash your hands with hot, soapy water.",
       "seconds": 30,
       "timer": false,
       "checkIn": 0,
