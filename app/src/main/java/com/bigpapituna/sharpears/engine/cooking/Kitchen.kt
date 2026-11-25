@@ -183,19 +183,32 @@ object Kitchen {
  */
 // ponytail: the steps' own text ("four biscuits") is never scaled; the list is the one place the servings change.
 object Servings {
-    private const val AMOUNT = """\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?|half an?|one|two|three|four"""
+    // cook-audit (walk.md, the salmon: "one and a half cups of water" read "1/2 and a half cups" at 1): a whole and a half or a
+    // quarter in words is one amount ("one and a half", "2 and a quarter").
+    private const val AMOUNT = """(?:\d+|one|two|three|four) and a (?:half|quarter)|\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?|half an?|one|two|three|four"""
     private val LEAD = Regex("""^($AMOUNT)(?=\s|$)""", RegexOption.IGNORE_CASE)
+    private val MIXED = Regex("""^(\d+|one|two|three|four) and a (half|quarter)$""", RegexOption.IGNORE_CASE)
     /** A line led by a tin's size: "400 g tin of tomatoes". */
     private val TIN = Regex("""^(\d+(?:\.\d+)?\s*(?:g|ml))\s+(tin|can|jar)\b""")
-    /** A second amount in a line's tail: "or one tin", "about 700 g". */
-    private val ALSO = Regex("""\b(?:or|about)\s+($AMOUNT)(?=[\s,]|$)""", RegexOption.IGNORE_CASE)
+    /**
+     * A second amount in a line's tail: "or one tin", "about 700 g"; cook-audit: "and 280 ml water", "plus 1 teaspoon", "with
+     * 2 tablespoons water" too (they stayed for two while the rice halved). Never a size or a share ("about 70 percent cocoa",
+     * "about 4 cm long" scaled with the dish).
+     */
+    private val ALSO = Regex("""\b(?:or|about|and|plus|with)\s+($AMOUNT)(?=[\s,]|$)(?!\s*(?:percent|%|cm|mm|inch|inches|degrees)\b)""", RegexOption.IGNORE_CASE)
     /** A tail that says per piece or a size: its amounts never scale. */
     private val PER_PIECE = Regex("""\b(each|thick)\b""")
+    /** cook-audit: a tail's per-piece weight ("about 150 g each"), said of one piece once the line counts one. */
+    private val EACH = Regex("""(\d\s*(?:g|ml|kg))\s+each\b""")
     private val WORDS = mapOf("half a" to 0.5, "half an" to 0.5, "one" to 1.0, "two" to 2.0, "three" to 3.0, "four" to 4.0)
     /** Unit and item words that take an s past one (a scaled line says "2 cups", "3 onions", "2 glasses"). */
     private val COUNTED = setOf("cup", "tablespoon", "teaspoon", "clove", "onion", "lemon", "carrot", "egg", "fillet", "steak", "tin", "can",
         "slice", "lime", "banana", "apple", "pear", "peach", "thigh", "breast", "shallot", "tortilla", "bun", "mug", "glass", "scoop",
-        "potato", "tomato", "cucumber", "stalk", "square", "pepper", "jar", "one")
+        "potato", "tomato", "cucumber", "stalk", "square", "pepper", "jar", "one",
+        // cook-audit: every bundled and library recipe's list, scaled to 1, 2, 4 and 6 ("1 ramekins", "2 ripe avocado").
+        "chop", "ramekin", "avocado", "aubergine", "courgette", "sausage", "piece", "yolk", "biscuit", "scallop", "sprig")
+    /** cook-audit: adjectives a list puts a comma between ("boneless, skinless chicken breasts"): that comma ends no name. */
+    private val LISTED = setOf("boneless", "skinless", "bone-in", "skin-on")
 
     /** [line] for [to] people instead of [from]; unchanged when it has no leading amount, [from] is 0 or nothing changes. */
     fun scale(line: String, from: Int, to: Int): String {
@@ -204,7 +217,9 @@ object Servings {
         val m = LEAD.find(l) ?: return line
         val n = number(m.value) ?: return line
         val f = to.toDouble() / from
-        return amounts(l.substring(m.range.last + 1), n * f, f)
+        val out = amounts(l.substring(m.range.last + 1), n * f, f)
+        // cook-audit: "1 salmon fillet, about 150 g each" says "about 150 g".
+        return if (number(format(n * f)) == 1.0) EACH.replace(out, "$1") else out
     }
 
     /** A line led by a tin's size as one tin of that size ("400 g tin of tomatoes" is "1 tin (400 g) of tomatoes"); else [line]. */
@@ -213,6 +228,7 @@ object Servings {
     /** The leading quantity of [s] as a number ("1 1/2" is 1.5, "half a" 0.5), or null. */
     fun number(s: String): Double? {
         WORDS[s.trim().lowercase()]?.let { return it }
+        MIXED.find(s.trim())?.let { m -> return (WORDS[m.groupValues[1].lowercase()] ?: m.groupValues[1].toDouble()) + if (m.groupValues[2].equals("half", true)) 0.5 else 0.25 }
         val parts = s.trim().split(Regex("\\s+"))
         return parts.sumOf { p ->
             if ('/' in p) p.split('/').let { (a, b) -> (a.toDoubleOrNull() ?: return null) / (b.toDoubleOrNull()?.takeIf { it > 0 } ?: return null) }
@@ -232,7 +248,9 @@ object Servings {
 
     /** [rest] (the line after its amount) led by [n], and the amounts in its tail (after a comma) times [f]. */
     private fun amounts(rest: String, n: Double, f: Double): String {
-        val comma = rest.indexOf(',')
+        // cook-audit: the comma between two [LISTED] adjectives ("boneless, skinless chicken breasts") is not the tail's.
+        val comma = Regex(",").findAll(rest).map { it.range.first }
+            .firstOrNull { i -> rest.substring(0, i).trimEnd().substringAfterLast(' ').lowercase() !in LISTED } ?: -1
         return if (comma < 0) withNumber(rest, n) else withNumber(rest.substring(0, comma), n) + also(rest.substring(comma), f)
     }
 
@@ -257,31 +275,45 @@ object Servings {
         w.endsWith("s") && w.dropLast(1) in COUNTED -> w.dropLast(1)
         else -> w
     }
-    private fun plural(w: String): String = if (w != "one" && listOf("s", "sh", "ch", "x", "o").any { w.endsWith(it) }) w + "es" else w + "s"
+    private fun plural(w: String): String = if (w != "one" && w != "avocado" && listOf("s", "sh", "ch", "x", "o").any { w.endsWith(it) }) w + "es" else w + "s"
     /** Weights and volumes: "1 kg potatoes" stays potatoes. */
     private val METRIC = setOf("g", "kg", "ml", "l", "litre", "litres", "oz", "lb", "cm")
 
     /**
-     * [rest] (the line after its number) led by [n], its counted word plural past one: the first of its next three words that
-     * is one ("2 cups", "2 small red onions", "1 glass"), looked for before a comma, "of", "or" or "and".
+     * [rest] (the line after its number) led by [n], its counted word plural past one: the first of its next five words that
+     * is one ("2 cups", "2 small red onions", "1 glass", cook-audit: "2 boneless, skinless chicken breasts", "2 x 400 g tins"),
+     * looked for before a comma (not one between [LISTED] adjectives), "of", "or" or "and"; "egg yolks" counts the yolks. In
+     * grams and millilitres the amount is whole (cook-audit: "7 1/2 g" read as a fraction of a gram).
      */
     private fun withNumber(rest: String, n: Double): String {
-        val text = format(n)
+        val whole = Regex("""^\s*([A-Za-z]+)\b""").find(rest)?.groupValues?.get(1)?.lowercase() in setOf("g", "ml")
+        val text = if (whole) maxOf(1L, Math.round(n)).toString() else format(n)
         val many = number(text)!! > 1.0
-        for ((i, t) in Regex("""\S+""").findAll(rest).withIndex()) {
-            if (i == 3) break
+        val tokens = Regex("""\S+""").findAll(rest).toList()
+        for ((i, t) in tokens.withIndex()) {
+            if (i == 5) break
             val word = Regex("""^[A-Za-z-]+""").find(t.value) ?: continue
             val w = word.value.lowercase()
             if (w == "of" || w == "or" || w == "and" || (i == 0 && w in METRIC)) break
-            val one = single(w)
-            if (one in COUNTED) {
+            val one = if (w == "muffins") "muffin" else single(w)
+            // "egg yolks", "egg whites": the yolks or whites are counted, the egg is what they are of.
+            val next = tokens.getOrNull(i + 1)?.value?.lowercase()?.trimEnd(',')
+            if (one == "egg" && next != null && next.removeSuffix("s") in setOf("yolk", "white")) {
+                val nt = tokens[i + 1]
+                val nw = Regex("""^[A-Za-z-]+""").find(nt.value)!!
+                val at = nt.range.first + nw.range.first
+                return text + rest.replaceRange(at, at + nw.value.length, nw.value.lowercase().removeSuffix("s").let { if (many) it + "s" else it })
+            }
+            // "2 English muffins" counts the muffins, "6 paper muffin cases" the cases (not counted: as written).
+            if (one in COUNTED || (one == "muffin" && (i == tokens.lastIndex || t.value.endsWith(',')))) {
                 val at = t.range.first + word.range.first
                 return text + rest.replaceRange(at, at + word.value.length, if (many) plural(one) else one)
             }
-            if (t.value.endsWith(',')) break
+            if (t.value.endsWith(',') && w !in LISTED) break
         }
         return text + rest
     }
+
 
     /**
      * One shopping list for several dishes: lines that name the same thing are merged, their leading numbers added ("1 onion"

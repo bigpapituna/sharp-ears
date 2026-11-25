@@ -114,11 +114,11 @@ class KitchenTest {
         assertEquals("800 g cucumbers, about 8 mini cucumbers or 2 large ones", Servings.scale("400 g cucumbers, about 4 mini cucumbers or 1 large one", 2, 4))
         assertEquals("50 g vanilla protein powder, about 2 scoops", Servings.scale("25 g vanilla protein powder, about one scoop", 2, 4))
         assertEquals("1/2 teaspoon chili flakes, or 1/4 teaspoon for milder", Servings.scale("1 teaspoon chili flakes, or half a teaspoon for milder", 2, 1))
-        assertEquals("1 skin-on salmon fillet, about 150 g each", Servings.scale("2 skin-on salmon fillets, about 150 g each", 2, 1))
+        assertEquals("1 skin-on salmon fillet, about 150 g", Servings.scale("2 skin-on salmon fillets, about 150 g each", 2, 1))
         // The counted word is the noun, after its adjectives.
         assertEquals("1 skin-on fish fillet, salmon or trout", Servings.scale("2 skin-on fish fillets, salmon or trout", 2, 1))
         assertEquals("2 small red onions", Servings.scale("1 small red onion", 4, 8))
-        assertEquals("1 medium sweet potato, about 250 g each", Servings.scale("2 medium sweet potatoes, about 250 g each", 2, 1))
+        assertEquals("1 medium sweet potato, about 250 g", Servings.scale("2 medium sweet potatoes, about 250 g each", 2, 1))
         assertEquals("4 small cloves garlic", Servings.scale("1 small clove garlic", 2, 8))
         assertEquals("1 spring onion", Servings.scale("2 spring onions", 2, 1))
         assertEquals("a weight leaves its noun alone", "1/2 kg potatoes", Servings.scale("1 kg potatoes", 2, 1))
