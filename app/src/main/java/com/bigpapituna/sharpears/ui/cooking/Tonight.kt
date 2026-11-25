@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -39,7 +40,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -85,7 +88,13 @@ import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.CourseLesson
 import com.bigpapituna.sharpears.engine.cooking.FeedState
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
+import com.bigpapituna.sharpears.engine.cooking.Allergen
+import com.bigpapituna.sharpears.engine.cooking.Diet
+import com.bigpapituna.sharpears.engine.cooking.DishFilter
+import com.bigpapituna.sharpears.engine.cooking.DishFilters
 import com.bigpapituna.sharpears.engine.cooking.DishSearch
+import com.bigpapituna.sharpears.engine.cooking.Filtered
+import com.bigpapituna.sharpears.engine.cooking.TimeBucket
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
 import com.bigpapituna.sharpears.engine.cooking.Pantry
 import com.bigpapituna.sharpears.engine.cooking.Recipe
@@ -125,7 +134,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     var have by remember { mutableStateOf(kitchen.pantry) }     // cook-motion: kept, so the pantry shelf opens as it was left
     var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
     var query by rememberSaveable { mutableStateOf("") }        // cook-find: the search box
-    val found = remember(dinners, query) { DishSearch.search(dinners, query) }
+    var filter by remember { mutableStateOf(kitchen.filter) }  // cook-find: the filters, kept per profile
+    var filtering by remember { mutableStateOf(false) }
+    // cook-find: the filters hold for everything on Tonight (the search, the shelves, the picker, the pantry), never for Plan my week.
+    val fitted = remember(dinners, filter) { DishFilters.apply(dinners, filter) }
+    val fit = fitted.shown
+    val found = remember(fit, query) { DishSearch.search(fit, query) }
     val searching = DishSearch.words(query).sumOf { it.length } >= DishSearch.MIN_CHARS
     val still = reducedMotion()
     val week = Cookbook.week(AppClock.today())
@@ -143,6 +157,10 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
         // cook-find: one box over every dish, built-in and library, by name and main ingredient (engine/cooking/DishSearch.kt).
         // While it finds, its results stand in for the shelves; cleared, the shelves come back as they were.
         item(key = "search") { SearchBox(query, { query = it }) }
+        item(key = "filters") {
+            FilterRow(filter, fitted, onOpen = { filtering = true; Log.d(TAG, "tonight: filters opened") },
+                onChange = { filter = it; kitchen.filter = it; Log.d(TAG, "tonight: filters ${it.encode().ifEmpty { "off" }}") })
+        }
         if (searching) {
             item(key = "found-note") {
                 Text(if (found.isEmpty()) NOTHING_FOUND else plural(found.size, "dish", "dishes"), style = MaterialTheme.typography.bodyMedium,
@@ -169,11 +187,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                     TextButton(onClick = { Log.d(TAG, "tonight: try again"); LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true) }) { Text("Try again") }
                 }
             }
-            if (trending.isNotEmpty()) item(key = "trending") {
-                val kinds = Recipes.CATEGORIES.filter { c -> trending.any { it.category == c } }
-                Shelf(Shelf.TRENDING.title, trending.filter { only == null || it.category == only }, onOpen = { show(it, "trending") }, fresh = true,
+            val trendingFit = trending.filter { DishFilters.fits(it, filter) }
+            if (trendingFit.isNotEmpty()) item(key = "trending") {
+                val kinds = Recipes.CATEGORIES.filter { c -> trendingFit.any { it.category == c } }
+                Shelf(Shelf.TRENDING.title, trendingFit.filter { only == null || it.category == only }, onOpen = { show(it, "trending") }, fresh = true,
                     // More than four: chips to show one kind (only the kinds there are).
-                    extra = if (trending.size <= 4 || kinds.size < 2) null else ({
+                    extra = if (trendingFit.size <= 4 || kinds.size < 2) null else ({
                         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             item { FilterChip(selected = only == null, onClick = { only = null }, label = { Text("All") }) }
                             items(kinds) { k -> FilterChip(selected = only == k, onClick = { only = if (only == k) null else k; Log.d(TAG, "tonight: trending shows ${only ?: "all"}") },
@@ -182,13 +201,13 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                     }))
             }
             for (s in listOf(Shelf.QUICK, Shelf.LIGHT, Shelf.DATE_NIGHT, Shelf.COMFORT, Shelf.IMPRESS)) {
-                val on = Kitchen.shelf(dinners, s)
+                val on = Kitchen.shelf(fit, s)
                 if (on.isNotEmpty()) item(key = s.name) { Shelf(s.title, on, onOpen = { show(it, s.name.lowercase()) }) }
             }
             // 2.26: one shelf per kind of dish (cook-lunch: Breakfast, Lunch, Dinners, ...), so every dish has a place whatever its time or tags.
-            for ((kind, on) in Kitchen.byCategory(dinners)) item(key = "kind-$kind") { Shelf(Kitchen.shelfTitle(kind), on, onOpen = { show(it, kind) }) }
+            for ((kind, on) in Kitchen.byCategory(fit)) item(key = "kind-$kind") { Shelf(Kitchen.shelfTitle(kind), on, onOpen = { show(it, kind) }) }
             item(key = "pantry") {
-                val shown = Pantry.filter(dinners, have)
+                val shown = Pantry.filter(fit, have)
                 Shelf(Shelf.PANTRY.title, shown, onOpen = { show(it, "pantry") },
                     action = { TextButton(onClick = { picking = true; Log.d(TAG, "cook: pantry opened from Tonight") }) { Text(if (have.isEmpty()) "Choose" else "Change") } },
                     note = when { have.isEmpty() -> "Tell me what is in the fridge"; shown.isEmpty() -> "Nothing with that yet. Try fewer things."
@@ -200,13 +219,14 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     open?.let { r -> RecipeSheet(r, kitchen, done, onDismiss = { open = null },
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
-    if (choosing) WhatToEat(dinners, kitchen, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
+    if (choosing) WhatToEat(fit, kitchen, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
     if (planning) PlanSheet(Kitchen.plannable(dinners), kitchen, week, onDismiss = { planning = false })
+    if (filtering) FilterSheet(filter, dinners, onChange = { filter = it; kitchen.filter = it }, onDismiss = { filtering = false; Log.d(TAG, "tonight: filters ${filter.encode().ifEmpty { "off" }}") })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        PantryChips(have, { have = it; kitchen.pantry = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(dinners, it).map { r -> r.id }}") },
+        PantryChips(have, { have = it; kitchen.pantry = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(fit, it).map { r -> r.id }}") },
             Modifier.padding(horizontal = 20.dp))
         ChunkyButton(onClick = { picking = false }, Modifier.fillMaxWidth().padding(20.dp).navigationBarsPadding()) {
-            Text(Pantry.filter(dinners, have).size.let { if (have.isEmpty()) "Show every dinner" else "Show ${plural(it, "dish", "dishes")}" })
+            Text(Pantry.filter(fit, have).size.let { if (have.isEmpty()) "Show every dinner" else "Show ${plural(it, "dish", "dishes")}" })
         }
     }
 }
@@ -285,6 +305,82 @@ private fun SearchBox(query: String, onQuery: (String) -> Unit) {
             IconButton(onClick = { onQuery(""); Log.d(TAG, "tonight: search cleared") }) { Icon(painterResource(R.drawable.ic_close), contentDescription = "Clear the search") }
         }),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }))
+}
+
+/** cook-find: what the filter sheet says under the diets. */
+internal const val DIET_NOTE = "Read from the ingredients. Parmesan, gelatine and a plain stock count as not vegetarian. Vegan needs a dish whose label lists what it contains."
+
+/** cook-find: what the filter sheet says under the allergens: an unlabelled dish is unknown, never free of them. */
+internal const val ALLERGEN_NOTE = "A dish shows only when its label says it has none of these, \"may contain\" included. The dishes built into the app have no label yet, so they stay hidden while one is on. Always check the packets too."
+
+/** cook-find: the line under Tonight's filters while one is on: how many fit, and how many are hidden for want of a label. */
+internal fun fitLine(f: Filtered): String = (if (f.shown.isEmpty()) "No dish fits all of these. Try fewer." else "${plural(f.shown.size, "dish", "dishes")} fit.") +
+    if (f.unknown > 0) " ${plural(f.unknown, "more has", "more have")} no allergen label, so ${if (f.unknown == 1) "it is" else "they are"} hidden." else ""
+
+/**
+ * cook-find: the Filters button (with how many are on) and a chip per filter on, each with a cross to take it off; under it,
+ * while any is on, how many dishes fit ([fitLine]).
+ */
+@Composable
+private fun FilterRow(filter: DishFilter, fitted: Filtered, onOpen: () -> Unit, onChange: (DishFilter) -> Unit) {
+    Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            FilterChip(selected = !filter.isEmpty, onClick = onOpen, label = { Text(if (filter.isEmpty) "Filters" else "Filters, ${filter.count}") },
+                leadingIcon = { Icon(painterResource(R.drawable.ic_filter_list), contentDescription = null, Modifier.size(FilterChipDefaults.IconSize)) })
+            filter.diet?.let { d -> OnChip(d.label) { onChange(filter.copy(diet = null)) } }
+            filter.avoid.sortedBy { it.ordinal }.forEach { a -> OnChip("No ${a.label.lowercase()}") { onChange(filter.copy(avoid = filter.avoid - a)) } }
+            filter.time?.let { t -> OnChip(t.label) { onChange(filter.copy(time = null)) } }
+        }
+        if (!filter.isEmpty) Text(fitLine(fitted), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 20.dp))
+    }
+}
+
+/** cook-find: one filter that is on, as a chip; its cross takes it off. */
+@Composable
+private fun OnChip(label: String, onRemove: () -> Unit) {
+    InputChip(selected = true, onClick = onRemove, label = { Text(label) },
+        trailingIcon = { Icon(painterResource(R.drawable.ic_close), contentDescription = "Remove $label", Modifier.size(18.dp)) })
+}
+
+/**
+ * cook-find: the filters: one diet, any allergens to leave out, one total time; each change holds at once ([onChange]) and
+ * the button says how many dishes it leaves.
+ */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun FilterSheet(filter: DishFilter, dishes: List<Recipe>, onChange: (DishFilter) -> Unit, onDismiss: () -> Unit) {
+    val left = remember(dishes, filter) { DishFilters.apply(dishes, filter) }
+    val c = MaterialTheme.colorScheme
+    @Composable fun Pick(label: String, on: Boolean, onClick: () -> Unit) = FilterChip(selected = on, onClick = onClick, label = { Text(label) },
+        leadingIcon = if (on) ({ Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.size(FilterChipDefaults.IconSize)) }) else null)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Filters", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            Text("Diet", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Diet.entries.forEach { d -> Pick(d.label, filter.diet == d) { onChange(filter.copy(diet = if (filter.diet == d) null else d)) } }
+            }
+            Text(DIET_NOTE, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+            Text("Leave out", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp).semantics { heading() })
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Allergen.entries.forEach { a -> Pick(a.label, a in filter.avoid) { onChange(filter.copy(avoid = if (a in filter.avoid) filter.avoid - a else filter.avoid + a)) } }
+            }
+            Text(ALLERGEN_NOTE, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+            Text("Total time", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp).semantics { heading() })
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TimeBucket.entries.forEach { t -> Pick(t.label, filter.time == t) { onChange(filter.copy(time = if (filter.time == t) null else t)) } }
+            }
+            if (!filter.isEmpty) Text(fitLine(left), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onChange(DishFilter()) }, enabled = !filter.isEmpty) { Text("Clear all") }
+                Spacer(Modifier.weight(1f))
+                ChunkyButton(onClick = onDismiss) { Text(if (left.shown.isEmpty()) "Close" else "Show ${plural(left.shown.size, "dish", "dishes")}") }
+            }
+        }
+    }
 }
 
 /** cook-find: one dish the search found, as a row: its photo, title, kind and time. */

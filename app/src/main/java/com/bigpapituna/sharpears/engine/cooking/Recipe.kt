@@ -26,7 +26,12 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                   /** 2.21, Trending: the trend it comes from ("the viral yogurt tiramisu trend"). */
                   val inspiredBy: String? = null,
                   /** 2.23: about how many calories a serving has (0 = not known); "Under 500 calories" is worked out from it. */
-                  val calories: Int = 0)
+                  val calories: Int = 0,
+                  /**
+                   * cook-find: the file says what it contains ("allergens" is there, even as []): an empty [allergens] is then "none of
+                   * them". A file without it (every built-in dish today) is not labelled: its allergens are unknown, never "none".
+                   */
+                  val allergensLabelled: Boolean = false)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,
                     val chat: String = "", val ask: String = "", val taste: Boolean? = null)
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
@@ -173,6 +178,6 @@ object Recipes {
             }
         return Recipe(rid, str(root, "title", "title"), serves, int(root, "minutes", "minutes", null), ingredients, steps, skill,
             shelves, opt("pairing"), category, paths("photos"), paths("clips"), texts("allergens"), opt("inspiredBy"),
-            int(root, "calories", "calories", 0))
+            int(root, "calories", "calories", 0), allergensLabelled = root.containsKey("allergens"))
     }
 }

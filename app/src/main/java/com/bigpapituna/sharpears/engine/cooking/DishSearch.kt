@@ -70,6 +70,8 @@ object DishSearch {
     }
 
     /** [s] as plain lower-case words: accents off ("creme brulee"), digits and punctuation out, [STOP] words dropped. */
-    fun words(s: String): List<String> = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
-        .split(Regex("[^a-z]+")).filter { it.isNotEmpty() && it !in STOP }
+    fun words(s: String): List<String> = plain(s).split(Regex("[^a-z]+")).filter { it.isNotEmpty() && it !in STOP }
+
+    /** [s] in lower case with its accents off ("Crème fraîche" is "creme fraiche"), for matching words. */
+    fun plain(s: String): String = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 }

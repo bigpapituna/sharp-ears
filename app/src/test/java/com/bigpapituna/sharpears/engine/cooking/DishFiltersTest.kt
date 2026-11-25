@@ -1,0 +1,106 @@
+package com.bigpapituna.sharpears.engine.cooking
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * cook-find: Tonight's filters (DishFilters). The safety rule first: an allergen filter keeps a dish only when its label says
+ * it is free of it; an unlabelled dish (every built-in one) is unknown and left out, and counted as left out for that reason.
+ */
+class DishFiltersTest {
+    private fun dish(id: String, minutes: Int, vararg ingredients: String, allergens: List<String>? = null) =
+        Recipe(id, id, 2, minutes, ingredients.toList(), listOf(CookStep("Cook it.")), allergens = allergens.orEmpty(), allergensLabelled = allergens != null)
+
+    private val hummus = dish("hummus", 15, "1 tin of chickpeas", "2 tablespoons tahini", "1 lemon", allergens = listOf("sesame"))
+    private val dal = dish("dal", 35, "200 g red lentils", "400 ml coconut milk", "1 onion", allergens = emptyList())
+    private val carbonara = dish("carbonara", 25, "200 g spaghetti", "3 eggs", "50 g pecorino", "100 g pancetta", allergens = listOf("gluten", "wheat", "egg", "milk"))
+    private val cookies = dish("cookies", 40, "200 g flour", "100 g butter", "100 g chocolate", allergens = listOf("milk", "gluten", "wheat", "may contain soy"))
+    private val shakshuka = dish("shakshuka", 30, "6 eggs", "1 tin of tomatoes", "1 onion")           // built-in: no label
+    private val stew = dish("stew", 150, "1 kg beef", "500 ml stock", allergens = listOf("celery"))
+    private val salad = dish("salad", 10, "1 cucumber", "2 tomatoes", "olive oil", allergens = emptyList())
+    private val all = listOf(hummus, dal, carbonara, cookies, shakshuka, stew, salad)
+
+    private fun ids(f: DishFilter) = DishFilters.apply(all, f).shown.map { it.id }
+
+    @Test fun anUnlabelledDishIsUnknownNeverFree() {
+        for (a in Allergen.entries) if (a != Allergen.EGG) assertEquals(a.name, Known.UNKNOWN, DishFilters.known(shakshuka, a))
+        assertEquals(Known.CONTAINS, DishFilters.known(shakshuka, Allergen.EGG))    // its words still name the eggs
+        val r = DishFilters.apply(all, DishFilter(avoid = setOf(Allergen.PEANUTS)))
+        assertFalse("shakshuka" in r.shown.map { it.id })
+        assertEquals(1, r.unknown)
+        // Left out for its eggs, it is not counted as unknown.
+        assertEquals(0, DishFilters.apply(all, DishFilter(avoid = setOf(Allergen.EGG))).unknown)
+        // The bundled dishes carry no label today: an allergen filter leaves every one of them out.
+        val bundled = Recipes.all.filter { !it.skill }
+        assertTrue(bundled.none { it.allergensLabelled })
+        assertEquals(emptyList<Recipe>(), DishFilters.apply(bundled, DishFilter(avoid = setOf(Allergen.SESAME))).shown)
+    }
+
+    @Test fun theLabelLeavesOutWhatItNamesMayContainToo() {
+        assertEquals(listOf("hummus", "dal", "salad"), ids(DishFilter(avoid = setOf(Allergen.MILK))).filter { it != "stew" })
+        assertFalse("cookies" in ids(DishFilter(avoid = setOf(Allergen.SOY))))    // "may contain soy"
+        assertFalse("hummus" in ids(DishFilter(avoid = setOf(Allergen.SESAME))))
+        assertEquals(listOf("dal", "salad"), ids(DishFilter(avoid = setOf(Allergen.SESAME, Allergen.CELERY, Allergen.GLUTEN))))
+        assertTrue(Allergen.SHELLFISH.labelled("crustaceans") && Allergen.SHELLFISH.labelled("may contain molluscs"))
+        assertTrue(Allergen.GLUTEN.labelled("wheat") && Allergen.TREE_NUTS.labelled("Tree nuts"))
+    }
+
+    @Test fun theWordsCatchWhatALabelMissed() {
+        val missed = dish("toast", 5, "2 slices of bread", "1 tablespoon butter", allergens = emptyList())
+        assertEquals(Known.CONTAINS, DishFilters.known(missed, Allergen.GLUTEN))
+        assertEquals(Known.CONTAINS, DishFilters.known(missed, Allergen.MILK))
+        // Look-alikes are not the allergen.
+        val vegan = dish("v", 5, "400 ml coconut milk", "2 tablespoons peanut butter", "a pinch of nutmeg", "100 g butter beans", "50 g gram flour",
+            "1 tablespoon cornflour", "2 tablespoons rice vinegar", allergens = listOf("peanuts"))
+        assertEquals(Known.FREE, DishFilters.known(vegan, Allergen.MILK))
+        assertEquals(Known.FREE, DishFilters.known(vegan, Allergen.TREE_NUTS))
+        assertEquals(Known.FREE, DishFilters.known(vegan, Allergen.GLUTEN))
+        assertEquals(Known.FREE, DishFilters.known(vegan, Allergen.SULPHITES))
+        assertEquals(Known.CONTAINS, DishFilters.known(vegan, Allergen.PEANUTS))
+        assertTrue(Allergen.MILK.named("2 tablespoons crème fraîche"))
+        assertTrue(Allergen.FISH.named("1 teaspoon Worcestershire sauce") && !Allergen.FISH.named("1 teaspoon vegetarian Worcestershire sauce"))
+        assertTrue(Allergen.TREE_NUTS.named("50 g almonds") && !Allergen.TREE_NUTS.named("100 ml coconut cream"))
+    }
+
+    @Test fun dietsComeFromTheWordsAndVeganNeedsALabel() {
+        assertEquals(listOf("hummus", "dal", "cookies", "shakshuka", "salad"), ids(DishFilter(diet = Diet.VEGETARIAN)))
+        // Vegan: labelled free of milk and egg; the unlabelled shakshuka cannot be told, the cookies have butter.
+        assertEquals(listOf("hummus", "dal", "salad"), ids(DishFilter(diet = Diet.VEGAN)))
+        // Pecorino (rennet), gelatine, a plain stock and a fish on the label are not vegetarian; a vegetable stock is.
+        assertFalse(DishFilters.vegetarian(dish("risotto", 30, "300 g rice", "50 g parmesan")))
+        assertFalse(DishFilters.vegetarian(dish("jelly", 30, "4 sheets of gelatine", "500 ml juice")))
+        assertFalse(DishFilters.vegetarian(dish("soup", 30, "2 carrots", "1 litre stock")))
+        assertTrue(DishFilters.vegetarian(dish("soup2", 30, "2 carrots", "1 litre vegetable stock")))
+        assertFalse(DishFilters.vegetarian(dish("kimchi", 30, "200 g kimchi", "100 g flour", allergens = listOf("fish", "gluten"))))
+        assertFalse(DishFilters.vegan(dish("toast", 5, "1 slice of rye", "1 teaspoon honey", allergens = listOf("gluten"))))
+    }
+
+    @Test fun timeBucketsUseTheTotalTime() {
+        assertEquals(listOf("hummus", "salad"), ids(DishFilter(time = TimeBucket.QUICK)))
+        assertEquals(listOf("hummus", "carbonara", "shakshuka", "salad"), ids(DishFilter(time = TimeBucket.HALF)))
+        assertEquals(listOf("hummus", "dal", "carbonara", "cookies", "shakshuka", "salad"), ids(DishFilter(time = TimeBucket.HOUR)))
+        assertEquals(listOf("stew"), ids(DishFilter(time = TimeBucket.LONG)))
+        assertEquals(listOf("hummus", "salad"), ids(DishFilter(diet = Diet.VEGAN, time = TimeBucket.QUICK)))
+    }
+
+    @Test fun noFilterKeepsEveryDishAndAFilterIsKept() {
+        assertEquals(all, DishFilters.apply(all, DishFilter()).shown)
+        val f = DishFilter(Diet.VEGAN, setOf(Allergen.SESAME, Allergen.MILK), TimeBucket.HALF)
+        assertEquals("diet=VEGAN;avoid=MILK,SESAME;time=HALF", f.encode())
+        assertEquals(f, DishFilter.decode(f.encode()))
+        assertEquals(4, f.count)
+        assertEquals(DishFilter(), DishFilter.decode(null))
+        assertEquals(DishFilter(avoid = setOf(Allergen.EGG)), DishFilter.decode("diet=KETO;avoid=EGG,LUPIN;time=NEVER;junk"))
+        assertEquals("", DishFilter().encode())
+    }
+
+    @Test fun aRemoteRecipeWithAnEmptyListIsLabelledAndOneWithoutIsNot() {
+        val with = Recipes.parse("x.json", """{"id":"x","title":"X","serves":2,"minutes":10,"ingredients":["1 cucumber"],"steps":[{"text":"Slice."}],"allergens":[]}""", remote = true, id = "x")
+        val without = Recipes.parse("y.json", """{"id":"y","title":"Y","serves":2,"minutes":10,"ingredients":["1 cucumber"],"steps":[{"text":"Slice."}]}""", remote = true, id = "y")
+        assertTrue(with.allergensLabelled && !without.allergensLabelled)
+        assertEquals(Known.FREE, DishFilters.known(with, Allergen.SESAME))
+        assertEquals(Known.UNKNOWN, DishFilters.known(without, Allergen.SESAME))
+    }
+}

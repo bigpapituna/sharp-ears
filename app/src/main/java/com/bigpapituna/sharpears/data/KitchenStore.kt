@@ -36,6 +36,10 @@ class KitchenStore(context: Context, val profileId: String) {
     var pantry: Set<String>
         get() = p.getString("pantry", null)?.split('|')?.filter { it.isNotBlank() }?.toSet().orEmpty()
         set(v) { p.edit { if (v.isEmpty()) remove("pantry") else putString("pantry", v.sorted().joinToString("|")) }; version.intValue++ }
+    /** cook-find: Tonight's filters (DishFilter.encode), kept per profile: a cook who leaves out nuts leaves them out next time too. */
+    var filter: com.bigpapituna.sharpears.engine.cooking.DishFilter
+        get() = com.bigpapituna.sharpears.engine.cooking.DishFilter.decode(p.getString("find", null))
+        set(v) { p.edit { if (v.isEmpty) remove("find") else putString("find", v.encode()) } }
     /** cook-motion: "What should I eat?"'s answers the last time it reached its dishes (Picker.encode), for "Same as last time". */
     var lastPick: String?
         get() = p.getString("pick", null)

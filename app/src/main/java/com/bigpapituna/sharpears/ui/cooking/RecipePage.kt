@@ -125,6 +125,8 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                 lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
             }
             if (r.allergens.isNotEmpty()) Text("Contains ${r.allergens.joinToString(", ")}", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            // cook-find: a dish with no label says so; an empty page line read as "nothing in it" (DishFilters counts it as unknown).
+            else if (!r.allergensLabelled) Text(NO_ALLERGEN_LABEL, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
             if (skills.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     Text("Uses", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
@@ -185,6 +187,9 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
         }
     }
 }
+
+/** cook-find: the recipe page's line for a dish whose allergens are not listed (every built-in dish today). */
+internal const val NO_ALLERGEN_LABEL = "Allergens not listed for this dish yet. Check the packets."
 
 /** The coach's line beside a short accent bar (the recipe page, the finish). [lines]: held to exactly that many (the Skills card). */
 @Composable
