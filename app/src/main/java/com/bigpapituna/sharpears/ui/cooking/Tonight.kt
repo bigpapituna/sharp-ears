@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Animatable
@@ -54,6 +55,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -95,6 +97,9 @@ import com.bigpapituna.sharpears.engine.cooking.DishFilters
 import com.bigpapituna.sharpears.engine.cooking.DishSearch
 import com.bigpapituna.sharpears.engine.cooking.Filtered
 import com.bigpapituna.sharpears.engine.cooking.TimeBucket
+import com.bigpapituna.sharpears.engine.cooking.TonightPick
+import com.bigpapituna.sharpears.ui.motion.ScreenMotion
+import com.bigpapituna.sharpears.ui.motion.rememberHaptics
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
 import com.bigpapituna.sharpears.engine.cooking.Pantry
 import com.bigpapituna.sharpears.engine.cooking.Recipe
@@ -140,6 +145,15 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     val fitted = remember(dinners, filter) { DishFilters.apply(dinners, filter) }
     val fit = fitted.shown
     val found = remember(fit, query) { DishSearch.search(fit, query) }
+    // cook-find: Tonight in one tap: one dish from what fits, the hour's kind first, not cooked this week first (TonightPick).
+    var roll by rememberSaveable { mutableIntStateOf(0) }
+    val today = AppClock.today()
+    val cooks = remember(kitchen.version.intValue) { kitchen.book.cooks() }
+    val picks = remember(fit, today, cooks) {
+        TonightPick.order(fit, AppClock.now().hour, cooks.filter { it.day >= today.minusDays(7) }.map { it.recipeId }.toSet(),
+            TonightPick.seed(today.toEpochDay(), kitchen.profileId))
+    }
+    val haptics = rememberHaptics()
     val searching = DishSearch.words(query).sumOf { it.length } >= DishSearch.MIN_CHARS
     val still = reducedMotion()
     val week = Cookbook.week(AppClock.today())
@@ -171,6 +185,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                     placementSpec = if (still) null else tween(220, easing = FastOutSlowInEasing), fadeOutSpec = if (still) null else tween(120)))
             }
         } else {
+            TonightPick.pick(picks, roll)?.let { r ->
+                item(key = "pick") {
+                    PickCard(r, why = { d -> TonightPick.why(d, cooks.map { it.recipeId }.toSet()) }, still, onOpen = { d -> show(d, "pick") },
+                        onAgain = { roll++; haptics.tick(); Log.d(TAG, "tonight: something else, ${TonightPick.pick(picks, roll)?.id}") })
+                }
+            }
             // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
             item(key = "picker") {
                 Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
@@ -379,6 +399,34 @@ private fun FilterSheet(filter: DishFilter, dishes: List<Recipe>, onChange: (Dis
                 Spacer(Modifier.weight(1f))
                 ChunkyButton(onClick = onDismiss) { Text(if (left.shown.isEmpty()) "Close" else "Show ${plural(left.shown.size, "dish", "dishes")}") }
             }
+        }
+    }
+}
+
+/**
+ * cook-find: Tonight in one tap: the dish picked for now ([r]) as a big photo card, a tap (or "Let's cook this") opens its page;
+ * "Something else" swaps it for the next pick, sliding in as a step forward does (a cut with reduced motion).
+ */
+@Composable
+private fun PickCard(r: Recipe, why: (Recipe) -> String, still: Boolean, onOpen: (Recipe) -> Unit, onAgain: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp).pressScale(0.97f).clip(MaterialTheme.shapes.large)
+        .background(c.surfaceContainerHigh).clickable(role = Role.Button, onClickLabel = "Open ${r.title}") { onOpen(r) }) {
+        AnimatedContent(r, Modifier.fillMaxWidth(), label = "tonight pick", contentKey = { it.id },
+            transitionSpec = { ScreenMotion.forward(still) }) { d ->
+            Column(Modifier.fillMaxWidth()) {
+                RecipeImage(d.id, Modifier.fillMaxWidth().aspectRatio(16f / 9f), maxPx = 900)
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Tonight's pick", style = MaterialTheme.typography.labelLarge, color = c.primary)
+                    Text(d.title, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(why(d), style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onAgain, Modifier.heightIn(min = 48.dp)) { Text("Something else") }
+            Spacer(Modifier.weight(1f))
+            ChunkyButton(onClick = { onOpen(r) }) { Text("Let's cook this") }
         }
     }
 }
