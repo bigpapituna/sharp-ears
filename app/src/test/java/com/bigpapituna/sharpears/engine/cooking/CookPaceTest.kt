@@ -150,6 +150,18 @@ class CookPaceTest {
         assertEquals(CookCommand.YES, CookCommand.of("okay"))
     }
 
+    /** cook-audit extra (session S3): the bolognese's step 11 is a 40-minute simmer; step 12 (the pasta pot) is done meanwhile. */
+    @Test fun aStepLeftWhileItsTimerRunsIsNotRushing() {
+        val simmer = KitchenTimer(10, "sauce", endsAt = 40 * 60_000L)
+        assertNull("left 30 s in, its timer running: not graded", CookPace.graded(30_000, 2400, 10, listOf(simmer), 30_000))
+        assertEquals("another step's timer does not count", Pace.EARLY, CookPace.graded(30_000, 2400, 9, listOf(simmer), 30_000))
+        assertEquals("its timer ended: graded as before", Pace.ON_TIME, CookPace.graded(41 * 60_000L, 2400, 10, listOf(simmer), 41 * 60_000L))
+        assertEquals(Pace.LATE, CookPace.graded(90 * 60_000L, 2400, 10, listOf(simmer), 90 * 60_000L))
+        // So moving on through a dish's long timers as written never caps it at 2 stars for rushing.
+        val paces = listOf(Pace.ON_TIME, CookPace.graded(30_000, 2400, 10, listOf(simmer), 30_000), Pace.ON_TIME)
+        assertFalse(CookPace.rushed(paces)); assertEquals(3, CookPace.stars(paces))
+    }
+
     @Test fun howLongAndTheClock() {
         // 2.22.1 (review R-10): from the timers themselves, the step shown's own, else the one ending soonest.
         val timed = CookStep("t", 180, timer = true)

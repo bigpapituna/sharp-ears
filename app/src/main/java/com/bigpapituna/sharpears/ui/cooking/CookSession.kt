@@ -316,7 +316,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         }
         dropCard("moved on"); peek = -1
         val step = steps[at]
-        val pace = CookPace.of(t - stepAt, step.seconds)
+        val pace = CookPace.graded(t - stepAt, step.seconds, at, timers, t)
         paces += pace
         val line = if (react) pace?.bag?.let(Heated::next) else null
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} next by $by after ${(t - stepAt) / 100 / 10.0} s " +

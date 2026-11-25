@@ -91,6 +91,14 @@ object CookPace {
     }
 
     /**
+     * cook-audit (session audit S3: Next on the bolognese's 40-minute simmer, to fill the pasta pot meanwhile, was scolded as
+     * rushing): a step left while its own timer still runs ([timers], [step], [now]) is not graded, like an untimed one; the
+     * timers keep running after Next on purpose. Else [of].
+     */
+    fun graded(elapsedMs: Long, seconds: Int, step: Int, timers: List<KitchenTimer>, now: Long): Pace? =
+        if (timers.any { it.step == step && now < it.endsAt }) null else of(elapsedMs, seconds)
+
+    /**
      * The lesson's stars: 3 when no step ran over double its time, 2 when one did, 1 otherwise. 2.22.1 (QA K-08): at most 2 when
      * the dish was [rushed] (every step tapped through in seconds still had 3 stars and the on-time line).
      */
