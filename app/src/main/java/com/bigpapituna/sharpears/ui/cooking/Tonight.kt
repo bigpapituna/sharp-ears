@@ -517,6 +517,12 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
                 Text("Plan my week", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 Text("Pick up to ${Cookbook.PLAN_MAX}. ${picked.size} picked.", style = Numeric.merge(MaterialTheme.typography.bodyMedium),
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // cook-find (REPORT.md section 3): the grocery list button at the top, where it shows without scrolling (it sat
+                // under about 90 rows of dishes).
+                ChunkyButton(onClick = {
+                    kitchen.book.savePlan(week, picked.toList()); listing = true
+                    Log.d(TAG, "tonight: week $week planned ${picked.toList()}")
+                }, Modifier.fillMaxWidth().padding(bottom = 4.dp), enabled = picked.isNotEmpty()) { Text("Make the grocery list") }
                 dinners.forEach { r ->
                     val on = r.id in picked
                     val can = on || picked.size < Cookbook.PLAN_MAX
@@ -532,10 +538,6 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
                         Checkbox(checked = on, onCheckedChange = null, enabled = can)
                     }
                 }
-                ChunkyButton(onClick = {
-                    kitchen.book.savePlan(week, picked.toList()); listing = true
-                    Log.d(TAG, "tonight: week $week planned ${picked.toList()}")
-                }, Modifier.fillMaxWidth().padding(vertical = 8.dp), enabled = picked.isNotEmpty()) { Text("Make the grocery list") }
             } else {
                 val chosen = picked.mapNotNull { id -> dinners.firstOrNull { it.id == id } }
                 val list = Servings.groceries(chosen.map { r -> r.ingredients.map { Servings.scale(it, r.serves, kitchen.book.servings(r.id) ?: r.serves) } })
