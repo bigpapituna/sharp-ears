@@ -10,11 +10,27 @@ object AllergenLine {
     private val GRAINS = listOf("wheat", "barley", "rye", "spelt", "oats")
     const val ALCOHOL = "alcohol (not all of it cooks off)"
 
+    /**
+     * "Contains milk, gluten (wheat). May contain mustard." A "may contain" entry (the library labels write "may contain mustard")
+     * goes in its own sentence: the walk-238 re-walk saw "Contains may contain mustard".
+     */
     fun of(label: List<String>): String {
-        val plain = label.map { it.trim() }.filter { it.isNotEmpty() }
+        val entries = label.map { it.trim() }.filter { it.isNotEmpty() }
+        val (may, sure) = entries.partition { it.lowercase().startsWith(MAY) }
+        val contains = merged(sure)
+        val mayNot = merged(may.map { it.substring(MAY.length).trim() }.filter { it.isNotEmpty() }).filter { it !in contains }
+        return listOfNotNull(contains.takeIf { it.isNotEmpty() }?.let { "Contains " + it.joinToString(", ") },
+            mayNot.takeIf { it.isNotEmpty() }?.let { "May contain " + it.joinToString(", ") }).joinToString(". ") +
+            if (contains.isNotEmpty() && mayNot.isNotEmpty()) "." else ""
+    }
+
+    private const val MAY = "may contain"
+
+    /** Gluten with its grains in brackets, alcohol with its note, the rest as written, in order, once each. */
+    private fun merged(plain: List<String>): List<String> {
         val grains = plain.filter { it.lowercase() in GRAINS }
         val hasGluten = plain.any { it.lowercase() == "gluten" }
-        val out = plain.mapNotNull { e ->
+        return plain.mapNotNull { e ->
             val l = e.lowercase()
             when {
                 l == "gluten" -> if (grains.isEmpty()) e else "gluten (${grains.joinToString(", ") { it.lowercase() }})"
@@ -23,6 +39,5 @@ object AllergenLine {
                 else -> e
             }
         }.distinct()
-        return "Contains " + out.joinToString(", ")
     }
 }

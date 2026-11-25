@@ -12,7 +12,14 @@ class AllergenLineTest {
         assertEquals("Contains gluten (wheat, barley)", AllergenLine.of(listOf("gluten", "wheat", "barley")))
         assertEquals("a grain without gluten stays as it is", "Contains wheat", AllergenLine.of(listOf("wheat")))
         assertEquals("Contains egg, milk", AllergenLine.of(listOf("egg", "milk")))
-        assertEquals("may contain is kept", "Contains milk, may contain gluten", AllergenLine.of(listOf("milk", "may contain gluten")))
+    }
+
+    /** The re-walk: a library dish labelled only "may contain mustard" read "Contains may contain mustard". */
+    @Test fun mayContainIsItsOwnSentence() {
+        assertEquals("May contain mustard", AllergenLine.of(listOf("may contain mustard")))
+        assertEquals("Contains milk. May contain gluten.", AllergenLine.of(listOf("milk", "May contain gluten")))
+        assertEquals("Contains gluten (wheat). May contain sesame, peanuts.", AllergenLine.of(listOf("gluten", "may contain sesame", "wheat", "may contain peanuts")))
+        assertEquals("one that is in it is not also a maybe", "Contains milk", AllergenLine.of(listOf("milk", "may contain milk")))
     }
 
     @Test fun alcoholSaysNotAllOfItCooksOff() {
