@@ -780,8 +780,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                                 }
                             }
                             // cook-audit: the step before, a look-back (CookPace.back); an icon, so the row keeps its width at large text.
+                            // walk-238 (S4: a bare grey arrow read as decoration): outlined like Repeat and Help beside it.
                             val previous: @Composable () -> Unit = {
-                                IconButton(onClick = { command(CookCommand.BACK, "button") }, Modifier.size(MID_COOK_BUTTON), enabled = view > 0) {
+                                androidx.compose.material3.OutlinedIconButton(onClick = { command(CookCommand.BACK, "button") }, Modifier.size(MID_COOK_BUTTON), enabled = view > 0) {
                                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Previous step")
                                 }
                             }
