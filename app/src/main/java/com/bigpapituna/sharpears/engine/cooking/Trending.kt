@@ -141,8 +141,7 @@ class TrendingCache(private val dir: File, private val manifest: String, private
         if (left.isEmpty()) file(pendingPath)?.delete() else write(pendingPath, left.joinToString("\n").toByteArray())
     }
 
-    /** cook-talk: [r]'s talk file kept from an earlier start
- (a lesson restored before the feed loaded); never fetched here. */
+    /** cook-talk: [r]'s talk file kept from an earlier start (a lesson restored before the feed loaded); never fetched here. */
     fun cachedTalk(r: Recipe): RecipeTalk? = load()?.entries?.firstOrNull { it.id == r.id }?.talk?.let { path ->
         file(path)?.let(::read)?.let { runCatching { Talks.parse(path, it, r) }.getOrNull() }
     }

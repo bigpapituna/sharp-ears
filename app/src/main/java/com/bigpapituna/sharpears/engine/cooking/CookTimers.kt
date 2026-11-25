@@ -63,9 +63,7 @@ object CookTimers {
         else -> "$label, step ${step + 1}"
     }
 
-
-    /** What the bar shows: every timer not cleared
-, the one ending soonest first (ended ones lead). */
+    /** What the bar shows: every timer not cleared, the one ending soonest first (ended ones lead). */
     fun shown(timers: List<KitchenTimer>): List<KitchenTimer> = timers.filter { !it.cleared }.sortedBy { it.endsAt }
 
     /** [step]'s timer off the bar once it has ended (a running one stays: it is still counting for you). */

@@ -288,7 +288,6 @@ object Stage {
     const val TIMER_GAP_MS = 380L
 
     /** One of the world's sounds (res/raw) at [volume] and [rate]. */
-
     fun world(res: Int, volume: Float, rate: Float = 1f): Boolean { val p = pools ?: return false; core.effect(p.raw[res] ?: return false, volume, rate); return true }
 
     private const val POOL_BIT = 1 shl 30

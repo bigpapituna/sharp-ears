@@ -894,7 +894,6 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
                 Text(CookTimers.label(t), style = MaterialTheme.typography.labelLarge, color = ink)
                 Spacer(Modifier.size(8.dp))
                 Text(if (up) CookTimers.UP else CookPace.clock(left), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = ink)
-
             }
         } }
     }
@@ -930,4 +929,3 @@ private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? =
 
 /** cook-audit: the "Voice off" chip, a button now. */
 internal const val VOICE_OFF_TAP = "Voice off, tap to turn on"
-

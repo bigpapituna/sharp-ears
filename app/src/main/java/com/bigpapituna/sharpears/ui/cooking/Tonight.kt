@@ -248,7 +248,6 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
 internal const val LIBRARY_UNREACHED = "The recipe library could not be reached. These are the dishes on this phone."
 
 /** A skill's small label ("Searing"). */
-
 @Composable
 internal fun SkillTag(label: String) = Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
     modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 3.dp))

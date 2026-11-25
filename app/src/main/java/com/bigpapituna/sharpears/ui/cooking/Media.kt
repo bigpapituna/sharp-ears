@@ -301,5 +301,4 @@ object ClipFeed {
             }
         }
     }
-
 }

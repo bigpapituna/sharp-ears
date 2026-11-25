@@ -72,8 +72,7 @@
         </receiver>
         <!-- cook-audit: a kitchen timer's alarm went off: "Time's up" posted unless the cook is on screen (reminder/KitchenAlarm.kt). -->
         <receiver android:name=".reminder.KitchenAlarmReceiver" android:exported="false" />
-        <!-- The parent brief by email (reminder/EmailJob.kt)
-: one alarm for the family, set again after a restart, a new time zone or a clock set by hand. -->
+        <!-- The parent brief by email (reminder/EmailJob.kt): one alarm for the family, set again after a restart, a new time zone or a clock set by hand. -->
         <receiver android:name=".reminder.EmailReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
