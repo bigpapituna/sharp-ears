@@ -34,13 +34,13 @@
       "checkIn": 0
     },
     {
-      "text": "Pat the chicken dry and season both sides with salt and pepper.",
+      "text": "Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
       "seconds": 90,
       "timer": false,
       "checkIn": 0
     },
     {
-      "text": "Heat the olive oil in a large frying pan over medium-high heat.",
+      "text": "Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat.",
       "seconds": 90,
       "timer": false,
       "checkIn": 0,
@@ -56,19 +56,19 @@
       "ask": "Is the underside deep golden, and does it lift easily?"
     },
     {
-      "text": "Flip the chicken and cook until the juices run clear, about six minutes.",
+      "text": "Flip the chicken and cook until the thickest part reads 74 degrees Celsius, or 165 Fahrenheit, about six minutes.",
       "seconds": 360,
       "timer": true,
       "checkIn": 120,
-      "chat": "Breast meat goes from juicy to dry quickly, so check the thickest part as the timer runs down.",
-      "ask": "Do the juices run clear when you press the thickest part?"
+      "chat": "Breast meat goes from juicy to dry quickly. No thermometer? Cut into the thickest part. It should be white all through, with clear juices.",
+      "ask": "Does the thickest part read 74 degrees Celsius, or 165 Fahrenheit?"
     },
     {
       "text": "Lift the chicken onto a plate and cover it loosely with foil.",
       "seconds": 30,
       "timer": false,
       "checkIn": 0,
-      "chat": "It keeps cooking a little as it rests, and the juices settle back in."
+      "chat": "It keeps cooking a little as it rests, and less juice runs out when you slice it."
     },
     {
       "text": "Add the green beans and a splash of water, cover, and steam for four minutes.",

@@ -19,7 +19,7 @@
   "skill": true,
   "steps": [
     {
-      "text": "Slice the chicken thinly across the grain into short strips.",
+      "text": "Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables.",
       "seconds": 180,
       "timer": false,
       "checkIn": 0,
@@ -63,11 +63,11 @@
       "ask": "Is the oil shimmering and very hot?"
     },
     {
-      "text": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left, about three minutes.",
+      "text": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left and the thickest strip reads 74 degrees Celsius, or 165 Fahrenheit, about three minutes.",
       "seconds": 210,
       "timer": true,
       "checkIn": 0,
-      "chat": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. The thickest strip must reach 74 degrees Celsius, or 165 Fahrenheit.",
+      "chat": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. No thermometer? Cut the thickest strip open. It should be white all through.",
       "ask": "Is the chicken white all the way through?"
     },
     {

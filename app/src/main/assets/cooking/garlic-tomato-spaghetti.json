@@ -9,6 +9,11 @@
     "date-night"
   ],
   "pairing": "A glass of Chianti, something Italian and warm on a low volume",
+  "allergens": [
+    "gluten",
+    "wheat",
+    "milk"
+  ],
   "ingredients": [
     "200 g dried pasta, spaghetti or linguine",
     "4 cloves garlic",

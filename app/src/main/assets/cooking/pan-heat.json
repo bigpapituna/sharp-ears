@@ -4,18 +4,18 @@
   "serves": 0,
   "minutes": 10,
   "ingredients": [
-    "a heavy frying pan",
+    "a heavy frying pan, steel or cast iron, not non-stick",
     "a little water",
     "1 teaspoon oil"
   ],
   "skill": true,
   "steps": [
     {
-      "text": "Set the dry pan on the burner and turn the heat to medium.",
+      "text": "Set the dry steel or cast iron pan on the burner and turn the heat to medium. Never heat an empty non-stick pan.",
       "seconds": 30,
       "timer": false,
       "checkIn": 0,
-      "chat": "Always start dry. Oil in a cold pan smokes before the pan is ready."
+      "chat": "Always start dry. The water test needs a bare pan, and the oil goes in once the pan is hot."
     },
     {
       "text": "Wait two minutes and let the pan heat up.",

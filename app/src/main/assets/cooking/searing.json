@@ -32,7 +32,7 @@
       "chat": "Salt both sides just before cooking. It seasons the surface and helps the crust."
     },
     {
-      "text": "Heat a heavy pan over medium-high heat for three minutes.",
+      "text": "Heat a heavy steel or cast iron pan over medium-high heat for three minutes. Never heat an empty non-stick pan.",
       "seconds": 180,
       "timer": true,
       "checkIn": 0,
@@ -80,7 +80,7 @@
       "seconds": 300,
       "timer": true,
       "checkIn": 0,
-      "chat": "Resting lets the juices settle back through the meat, so they stay on the plate and not the board."
+      "chat": "Resting lets the meat cool a little, so more juice stays in it and less runs onto the board."
     },
     {
       "text": "Slice the steak against the grain.",

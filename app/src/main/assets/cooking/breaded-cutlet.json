@@ -10,7 +10,6 @@
     "100 g dry breadcrumbs, such as panko",
     "salt and black pepper",
     "about 250 ml neutral oil, such as sunflower",
-    "1 lemon, cut in wedges",
     "a wire rack set over a tray"
   ],
   "skill": true,
@@ -61,14 +60,14 @@
       "ask": "Is each piece covered in crumbs, with no bare patches?"
     },
     {
-      "text": "Chill the coated chicken in the fridge for ten minutes.",
+      "text": "Wash your hands and the board with hot, soapy water, then chill the coated chicken in the fridge for ten minutes.",
       "seconds": 600,
       "timer": true,
       "checkIn": 120,
       "chat": "Resting lets the coating dry and bond to the chicken, which stops the crust sliding off in the oil. Raw chicken should stay cold, too."
     },
     {
-      "text": "Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once.",
+      "text": "Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once. Never leave hot oil alone.",
       "seconds": 180,
       "timer": false,
       "checkIn": 0,

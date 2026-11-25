@@ -5,7 +5,7 @@
   "minutes": 30,
   "ingredients": [
     "about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed",
-    "500 g potatoes, cut into wedges, or other food to fry",
+    "500 g potatoes, cut into chips about 1 cm thick, or other food to fry",
     "salt, for seasoning",
     "a deep heavy pot",
     "a thermometer",
@@ -38,12 +38,12 @@
       "ask": "Is the food dry to the touch?"
     },
     {
-      "text": "Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit.",
+      "text": "Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone.",
       "seconds": 600,
       "timer": true,
       "checkIn": 120,
       "chat": "At this temperature, food crisps quickly without burning outside and staying raw in the middle. Do not walk away.",
-      "ask": "Does the thermometer read about 175 degrees?"
+      "ask": "Does the thermometer read about 175 degrees Celsius, or 350 Fahrenheit?"
     },
     {
       "text": "Test the oil with a wooden spoon handle: a steady stream of small bubbles around it means it is ready.",
@@ -61,10 +61,10 @@
       "ask": "Is the food sizzling and the oil bubbling steadily?"
     },
     {
-      "text": "Fry for about five minutes, adjusting the heat to keep the oil between 170 degrees and 180 degrees, until golden and crisp.",
-      "seconds": 300,
+      "text": "Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp.",
+      "seconds": 360,
       "timer": true,
-      "checkIn": 0,
+      "checkIn": 120,
       "chat": "Oil that is too cool makes greasy food. Oil that is too hot browns the outside before the inside cooks.",
       "ask": "Is the food golden brown?"
     },

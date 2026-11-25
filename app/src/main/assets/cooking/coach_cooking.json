@@ -50,9 +50,9 @@
     "coach": "[warmly] Wash the knife by hand, wiping away from the edge, and dry it. Take care of the tools and they take care of you."
   },
   {
-    "key": "238e02517108ff7a",
-    "orig": "Set the dry pan on the burner and turn the heat to medium.",
-    "coach": "[warmly] Set the dry pan on the burner and turn the heat to medium. Nothing in it yet... just warmth."
+    "key": "b978ba40593bb2c6",
+    "orig": "Set the dry steel or cast iron pan on the burner and turn the heat to medium. Never heat an empty non-stick pan.",
+    "coach": "[warmly] Set the dry steel or cast iron pan on the burner and turn the heat to medium. Never heat an empty non-stick pan."
   },
   {
     "key": "9de19f0e70f983cd",
@@ -200,9 +200,9 @@
     "coach": "[seductive] Pour the sauce over the meat. There. Beautiful."
   },
   {
-    "key": "38e517aedd9d41dd",
-    "orig": "Put the bones in a large pot.",
-    "coach": "[warmly] Put the bones in a large pot. Everything good starts here."
+    "key": "7f972515c6754a36",
+    "orig": "Put the bones in a large pot, then wash your hands with hot, soapy water.",
+    "coach": "[warmly] Put the bones in a large pot, then wash your hands with hot, soapy water."
   },
   {
     "key": "8b1b7771fd128679",
@@ -247,7 +247,7 @@
   {
     "key": "4280519c8bdfd846",
     "orig": "Let the stock cool for ten minutes, then chill it in the fridge.",
-    "coach": "[chuckles softly] Let the stock cool for ten minutes, then chill it in the fridge. Even stock needs a moment to cool off."
+    "coach": "[warmly] Let the stock cool for ten minutes, then chill it in the fridge. Even stock needs a moment to cool off."
   },
   {
     "key": "f136e259f03a5523",
@@ -355,9 +355,9 @@
     "coach": "[seductive] Season both sides with salt and pepper. Generously... don't be shy."
   },
   {
-    "key": "89b30ff75b260357",
-    "orig": "Heat a heavy pan over medium-high heat for three minutes.",
-    "coach": "[low voice] Heat a heavy pan over medium-high heat for three minutes. I want it good and hot."
+    "key": "18efe4e3a2e7e1e9",
+    "orig": "Heat a heavy steel or cast iron pan over medium-high heat for three minutes. Never heat an empty non-stick pan.",
+    "coach": "[warmly] Heat a heavy steel or cast iron pan over medium-high heat for three minutes. Never heat an empty non-stick pan."
   },
   {
     "key": "4e5086c946e7caf9",
@@ -367,7 +367,7 @@
   {
     "key": "89e5e084502e434a",
     "orig": "Lay the steak in the pan, away from you.",
-    "coach": "[chuckles softly] Lay the steak in the pan, away from you. Away from you, so nothing splashes. Safe hands."
+    "coach": "[warmly] Lay the steak in the pan, away from you. Away from you, so nothing splashes. Safe hands."
   },
   {
     "key": "a7d8b7fa335c6595",
@@ -415,9 +415,9 @@
     "coach": "[chuckles softly] Pat the chicken dry and season both sides with salt and pepper. Dry skin is crisp skin."
   },
   {
-    "key": "ae8fa0df6c8ffd49",
-    "orig": "Slice the garlic thinly and cut the lemon in half.",
-    "coach": "[low voice] Slice the garlic thinly and cut the lemon in half. Careful with that knife, for me."
+    "key": "407632e562b8b527",
+    "orig": "Wash your hands and the board with hot, soapy water. Then slice the garlic thinly and cut the lemon in half.",
+    "coach": "[warmly] Wash your hands and the board with hot, soapy water. Then slice the garlic thinly and cut the lemon in half."
   },
   {
     "key": "a957fc432036c4a8",
@@ -435,9 +435,9 @@
     "coach": "[low voice] Lay the chicken in the pan, skin side down, and leave it for seven minutes. Hands off. Let the skin turn golden."
   },
   {
-    "key": "1b78254d8d0261cb",
-    "orig": "Flip the chicken and cook until the juices run clear, about five minutes.",
-    "coach": "[warmly] Flip the chicken and cook until the juices run clear, about five minutes. Lovely colour."
+    "key": "a0eb4873a335b3ca",
+    "orig": "Flip the chicken and cook until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit, about five minutes.",
+    "coach": "[warmly] Flip the chicken and cook until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit, about five minutes."
   },
   {
     "key": "872b35a2993e6752",
@@ -822,7 +822,7 @@
   {
     "key": "eb04dfc571e55e72",
     "orig": "Slice the onion thinly.",
-    "coach": "[chuckles softly] Slice the onion thinly. Careful, it might make you teary."
+    "coach": "[warmly] Slice the onion thinly. Careful, it might make you teary."
   },
   {
     "key": "033e9389f88e5098",
@@ -905,14 +905,14 @@
     "coach": "[seductive] Stir in the garlic and cook for 30 seconds. Mm, that smell."
   },
   {
-    "key": "cbe033fb05121d05",
-    "orig": "Turn the heat to high, add the beef and break it up with a spoon.",
-    "coach": "[warmly] Turn the heat to high, add the beef and break it up with a spoon. Crumble it small."
+    "key": "631795d3ee57064b",
+    "orig": "Turn the heat to high, add the beef, break it up with a spoon, and wash your hands.",
+    "coach": "[warmly] Turn the heat to high, add the beef, break it up with a spoon, and wash your hands."
   },
   {
-    "key": "fde528707588bbf7",
-    "orig": "Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes.",
-    "coach": "[low voice] Cook, stirring now and then, until the beef is browned with no pink left, about eight minutes. Let it get some colour. Stay with me."
+    "key": "1c5eeaa13c10e8dc",
+    "orig": "Cook, stirring now and then, until the beef is browned and reads 71 degrees Celsius, or 160 Fahrenheit, about eight minutes.",
+    "coach": "[warmly] Cook, stirring now and then, until the beef is browned and reads 71 degrees Celsius, or 160 Fahrenheit, about eight minutes."
   },
   {
     "key": "291547443d3f701d",
@@ -965,9 +965,9 @@
     "coach": "[low voice] Lay the chicken in the pan and sear it without moving for six minutes. Hands off."
   },
   {
-    "key": "87b993f699a8368a",
-    "orig": "Flip the chicken and cook until the juices run clear, about six minutes.",
-    "coach": "[warmly] Flip the chicken and cook until the juices run clear, about six minutes. Nearly there."
+    "key": "8002a522f00d64a4",
+    "orig": "Flip the chicken and cook until the thickest part reads 74 degrees Celsius, or 165 Fahrenheit, about six minutes.",
+    "coach": "[warmly] Flip the chicken and cook until the thickest part reads 74 degrees Celsius, or 165 Fahrenheit, about six minutes."
   },
   {
     "key": "25b7f8212caf7427",
@@ -1100,14 +1100,14 @@
     "coach": "[low voice] Heat the oil in a large frying pan over high heat. Hot."
   },
   {
-    "key": "4cb801616baed871",
-    "orig": "Add the turkey, break it up with a spoon, and cook it without stirring for three minutes.",
-    "coach": "[seductive] Add the turkey, break it up with a spoon, and cook it without stirring for three minutes. Let it sizzle."
+    "key": "ab73c35c36e53deb",
+    "orig": "Add the turkey, break it up with a spoon, then wash your hands and cook it without stirring for three minutes.",
+    "coach": "[warmly] Add the turkey, break it up with a spoon, then wash your hands and cook it without stirring for three minutes."
   },
   {
-    "key": "202a95cf24dd3446",
-    "orig": "Stir and cook until the turkey is cooked through, about four minutes.",
-    "coach": "[warmly] Stir and cook until the turkey is cooked through, about four minutes. Keep it moving."
+    "key": "eae7993d06de6cf4",
+    "orig": "Stir and cook until the largest pieces of turkey read 74 degrees Celsius, or 165 Fahrenheit, about four minutes.",
+    "coach": "[warmly] Stir and cook until the largest pieces of turkey read 74 degrees Celsius, or 165 Fahrenheit, about four minutes."
   },
   {
     "key": "ee3759f0e18b38c2",
@@ -1207,7 +1207,7 @@
   {
     "key": "72efae2c1b1ce8a7",
     "orig": "Slice the chicken across the grain into strips about as thick as your little finger, and tip them onto a large baking tray.",
-    "coach": "[chuckles softly] Slice the chicken across the grain into strips about as thick as your little finger, and tip them onto a large baking tray. Steady knife... nice and even."
+    "coach": "[warmly] Slice the chicken across the grain into strips about as thick as your little finger, and tip them onto a large baking tray. Steady knife... nice and even."
   },
   {
     "key": "a5fe99fb2516916e",
@@ -1492,7 +1492,7 @@
   {
     "key": "369fa92d3d56531a",
     "orig": "Spoon the pan juices over the chicken, keeping the oven door open for only a moment.",
-    "coach": "[chuckles softly] Spoon the pan juices over the chicken, keeping the oven door open for only a moment. Quick, before the heat escapes."
+    "coach": "[warmly] Spoon the pan juices over the chicken, keeping the oven door open for only a moment. Quick, before the heat escapes."
   },
   {
     "key": "fa2e7933e15ea06c",
@@ -1775,9 +1775,9 @@
     "coach": "[warmly] Return the chicken and its juices to the pan, spoon the sauce over, and scatter the parsley on top. Now sit down and enjoy it with me."
   },
   {
-    "key": "d7212d84ddca0386",
-    "orig": "Tip the cold rice from the fridge into a bowl and break up any clumps with your fingers.",
-    "coach": "[warmly] Tip the cold rice from the fridge into a bowl and break up any clumps with your fingers. Cold rice, my secret weapon."
+    "key": "5d3ddf702844c306",
+    "orig": "Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day.",
+    "coach": "[warmly] Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day."
   },
   {
     "key": "4d3b02e174b46a39",
@@ -1940,14 +1940,14 @@
     "coach": "[low voice] Season the patties with salt and pepper, and cook until the edges are dark and lacy, about two minutes. Listen to that sizzle."
   },
   {
-    "key": "7227fd318a8ea0b4",
-    "orig": "Scrape under the patties and flip them, then top with the cheese and cook until no pink shows and they read 71 degrees Celsius, or 160 Fahrenheit.",
-    "coach": "[seductive] Scrape under the patties and flip them, then top with the cheese and cook until no pink shows and they read 71 degrees Celsius, or 160 Fahrenheit. Cheese melting... look at that."
+    "key": "280184ad76f2c4e1",
+    "orig": "Scrape under the patties and flip them, then top with the cheese and cook for a minute and a half, until the cheese melts.",
+    "coach": "[warmly] Scrape under the patties and flip them, then top with the cheese and cook for a minute and a half, until the cheese melts."
   },
   {
-    "key": "a589058da417c5f9",
-    "orig": "Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, until no pink shows.",
-    "coach": "[chuckles softly] Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, until no pink shows. Round two. Same rules."
+    "key": "8c5ffcf96e4596ea",
+    "orig": "Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, for the same times.",
+    "coach": "[warmly] Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, for the same times."
   },
   {
     "key": "ef938c0038bddcfb",
@@ -2362,7 +2362,7 @@
   {
     "key": "cde69eb6cb67ca5b",
     "orig": "Lift the brownies out by the baking paper and cut them into squares with a sharp knife, wiping the blade between cuts.",
-    "coach": "[chuckles softly] Lift the brownies out by the baking paper and cut them into squares with a sharp knife, wiping the blade between cuts. Now, take the first square."
+    "coach": "[warmly] Lift the brownies out by the baking paper and cut them into squares with a sharp knife, wiping the blade between cuts. Now, take the first square."
   },
   {
     "key": "7e3923eb39409df3",
@@ -2902,7 +2902,7 @@
   {
     "key": "20fbf6df3a3b45f2",
     "orig": "Take the tray out, turn the sausages over, stir the vegetables, and put it back in the oven.",
-    "coach": "[chuckles softly] Take the tray out, turn the sausages over, stir the vegetables, and put it back in the oven. Careful, it's hot."
+    "coach": "[warmly] Take the tray out, turn the sausages over, stir the vegetables, and put it back in the oven. Careful, it's hot."
   },
   {
     "key": "d0af2d2b1a1350b4",
@@ -3215,9 +3215,9 @@
     "coach": "[low voice] Pour in the wine and scrape up the browned bits as it bubbles down by half, about three minutes. Scrape it up. Every bit."
   },
   {
-    "key": "cfe08e89fe39248f",
-    "orig": "Return the beef and its juices to the pot, add the stock and the herbs, and bring it to a gentle bubble.",
-    "coach": "[warmly] Return the beef and its juices to the pot, add the stock and the herbs, and bring it to a gentle bubble. Tuck it all in."
+    "key": "9424803291118957",
+    "orig": "Return the beef and its juices to the pot, add the stock, the thyme and the bay leaves, and bring it to a gentle bubble.",
+    "coach": "[warmly] Return the beef and its juices to the pot, add the stock, the thyme and the bay leaves, and bring it to a gentle bubble."
   },
   {
     "key": "b0185d7e450276cb",
@@ -4632,7 +4632,7 @@
   {
     "key": "65668b7fbfb3c0fa",
     "orig": "Run a small knife around each bite and lift it out.",
-    "coach": "[chuckles softly] Run a small knife around each bite and lift it out. Gently, now."
+    "coach": "[warmly] Run a small knife around each bite and lift it out. Gently, now."
   },
   {
     "key": "d29a1f53f6a637fa",
@@ -5185,11 +5185,6 @@
     "coach": "[low voice] Dust the eggs with the paprika, snip the chives over the top, and keep them in the fridge until serving. Do not leave them out longer than two hours. Pretty, aren't they."
   },
   {
-    "key": "04cc370c1dd19aaa",
-    "orig": "Tip the cold rice into a bowl and break it up with your fingers until there are no big clumps.",
-    "coach": "[warmly] Tip the cold rice into a bowl and break it up with your fingers until there are no big clumps. Break it up gently."
-  },
-  {
     "key": "b3e240e8c730c112",
     "orig": "Beat the eggs in a small bowl with a pinch of salt.",
     "coach": "[chuckles softly] Beat the eggs in a small bowl with a pinch of salt. Beat them well."
@@ -5442,7 +5437,7 @@
   {
     "key": "9860b7c576909b40",
     "orig": "Take the pan off the heat and squeeze in the lemon juice, which stops the butter browning any further.",
-    "coach": "[chuckles softly] Take the pan off the heat and squeeze in the lemon juice, which stops the butter browning any further. Stand back. It spits."
+    "coach": "[warmly] Take the pan off the heat and squeeze in the lemon juice, which stops the butter browning any further. Stand back. It spits."
   },
   {
     "key": "180d2c1e9a793092",
@@ -5962,7 +5957,7 @@
   {
     "key": "8ae475d23f724cf6",
     "orig": "Halve the mushrooms, and cut any big ones into quarters.",
-    "coach": "[chuckles softly] Halve the mushrooms, and cut any big ones into quarters. Claw hand, remember?"
+    "coach": "[warmly] Halve the mushrooms, and cut any big ones into quarters. Claw hand, remember?"
   },
   {
     "key": "4e7c49bd3b558772",
@@ -6117,7 +6112,7 @@
   {
     "key": "8be4565ad10ee4fe",
     "orig": "Drain the potatoes into a colander, pouring away from you, and move the eggs to a bowl of cold water.",
-    "coach": "[chuckles softly] Drain the potatoes into a colander, pouring away from you, and move the eggs to a bowl of cold water. Careful with that steam."
+    "coach": "[warmly] Drain the potatoes into a colander, pouring away from you, and move the eggs to a bowl of cold water. Careful with that steam."
   },
   {
     "key": "faf25cb87df1831b",
@@ -6377,7 +6372,7 @@
   {
     "key": "4e9213f78a35eb5a",
     "orig": "Slit each date along one side with a small knife, and pull out the stone.",
-    "coach": "[chuckles softly] Slit each date along one side with a small knife, and pull out the stone. Careful hands."
+    "coach": "[warmly] Slit each date along one side with a small knife, and pull out the stone. Careful hands."
   },
   {
     "key": "b0bf725869f5ed19",
@@ -7285,9 +7280,9 @@
     "coach": "[warmly] Break the yolk with your fork and let it run into the avocado."
   },
   {
-    "key": "1bbb12908a8d4a9c",
-    "orig": "This serves 4 and takes about 45 minutes. You need 200 g rolled oats, 1 teaspoon baking powder, 1 teaspoon ground cinnamon, 1 4 teaspoon salt, 400 ml milk.",
-    "coach": "[low voice] This serves 4 and takes about 45 minutes. You need 200 g rolled oats, 1 teaspoon baking powder, 1 teaspoon ground cinnamon, 1 4 teaspoon salt, 400 ml milk."
+    "key": "656e4d5344308584",
+    "orig": "This serves 4 and takes about 45 minutes. You need 200 g rolled oats, 1 teaspoon baking powder, 1 teaspoon ground cinnamon, a quarter of a teaspoon salt, 400 ml milk.",
+    "coach": "[warmly] This serves 4 and takes about 45 minutes. You need 200 g rolled oats, 1 teaspoon baking powder, 1 teaspoon ground cinnamon, a quarter of a teaspoon salt, 400 ml milk."
   },
   {
     "key": "f73ac140831be255",
@@ -7345,9 +7340,9 @@
     "coach": "[warmly] This serves 8 and takes about 75 minutes. You need 3 very ripe bananas, about 300 g once peeled, 75 g unsalted butter, plus a little for the tin and for serving, 100 g light brown sugar, 1 egg, 190 g plain flour."
   },
   {
-    "key": "7424dd254af03eb6",
-    "orig": "And 1 teaspoon bicarbonate of soda, 1 2 teaspoon ground cinnamon, 1 4 teaspoon salt.",
-    "coach": "[low voice] And 1 teaspoon bicarbonate of soda, 1 2 teaspoon ground cinnamon, 1 4 teaspoon salt."
+    "key": "5f0363334fee6259",
+    "orig": "And 1 teaspoon bicarbonate of soda, half a teaspoon ground cinnamon, a quarter of a teaspoon salt.",
+    "coach": "[warmly] And 1 teaspoon bicarbonate of soda, half a teaspoon ground cinnamon, a quarter of a teaspoon salt."
   },
   {
     "key": "f7776b9740b66f1c",
@@ -7425,9 +7420,9 @@
     "coach": "[warmly] This serves 2 and takes about 22 minutes. You need 2 small ripe bananas, 100 g rolled oats, 3 eggs, 150 g low-fat plain Greek yogurt, 1 teaspoon baking powder."
   },
   {
-    "key": "ec7f02a38a01faad",
-    "orig": "And 1 2 teaspoon ground cinnamon, 1 teaspoon sunflower oil, for the pan, 2 teaspoons honey or maple syrup, to serve.",
-    "coach": "[low voice] And 1 2 teaspoon ground cinnamon, 1 teaspoon sunflower oil, for the pan, 2 teaspoons honey or maple syrup, to serve."
+    "key": "95a495e4cbe1d9cb",
+    "orig": "And half a teaspoon ground cinnamon, 1 teaspoon sunflower oil, for the pan, 2 teaspoons honey or maple syrup, to serve.",
+    "coach": "[warmly] And half a teaspoon ground cinnamon, 1 teaspoon sunflower oil, for the pan, 2 teaspoons honey or maple syrup, to serve."
   },
   {
     "key": "6002b4042b9cebee",
@@ -7600,9 +7595,9 @@
     "coach": "[low voice] Spoon the sauce from the pan over the rice. That is the best part."
   },
   {
-    "key": "edaa787cb6a7666b",
-    "orig": "This serves 4 and takes about 155 minutes. You need 800 g stewing beef, such as chuck, cut into 4 cm chunks, 3 tablespoons plain flour, 2 tablespoons olive oil, 2 onions, 3 carrots.",
-    "coach": "[warmly] This serves 4 and takes about 155 minutes. You need 800 g stewing beef, such as chuck, cut into 4 cm chunks, 3 tablespoons plain flour, 2 tablespoons olive oil, 2 onions, 3 carrots."
+    "key": "2ef0ad71d7fd42d2",
+    "orig": "This serves 4 and takes about 2 hours and 35 minutes. You need 800 g stewing beef, such as chuck, cut into 4 cm chunks, 3 tablespoons plain flour, 2 tablespoons olive oil, 2 onions, 3 carrots.",
+    "coach": "[warmly] This serves 4 and takes about 2 hours and 35 minutes. You need 800 g stewing beef, such as chuck, cut into 4 cm chunks, 3 tablespoons plain flour, 2 tablespoons olive oil, 2 onions, 3 carrots."
   },
   {
     "key": "ed402d2487638d60",
@@ -7790,9 +7785,9 @@
     "coach": "[low voice] Do not overfill them. Smaller tacos are easier to hold, and you can always make more."
   },
   {
-    "key": "aa57ff2f64a20c5e",
-    "orig": "This serves 2 and takes about 28 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil.",
-    "coach": "[warmly] This serves 2 and takes about 28 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil."
+    "key": "6e9a3b624a6430f1",
+    "orig": "This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil.",
+    "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil."
   },
   {
     "key": "34e85de54c69382f",
@@ -8025,9 +8020,9 @@
     "coach": "[warmly] Gentle bubbles only. A hard boil can make the yogurt split and the chicken tough."
   },
   {
-    "key": "0085bad1b7668e9d",
-    "orig": "Does the thickest piece read 74 degrees?",
-    "coach": "[low voice] Does the thickest piece read 74 degrees?"
+    "key": "df2b71617e2739dd",
+    "orig": "Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "ee25c337e7453a5a",
@@ -8130,9 +8125,9 @@
     "coach": "[low voice] Warm plates keep the sauce silky. Eat it right away, since it thickens quickly."
   },
   {
-    "key": "d642420a22a4b6dd",
-    "orig": "This serves 2 and takes about 15 minutes. You need 2 large flour tortillas, 150 g Cheddar cheese, 2 spring onions, 1 tablespoon butter, 1 2 teaspoon smoked paprika.",
-    "coach": "[warmly] This serves 2 and takes about 15 minutes. You need 2 large flour tortillas, 150 g Cheddar cheese, 2 spring onions, 1 tablespoon butter, 1 2 teaspoon smoked paprika."
+    "key": "11573972ed48c766",
+    "orig": "This serves 2 and takes about 15 minutes. You need 2 large flour tortillas, 150 g Cheddar cheese, 2 spring onions, 1 tablespoon butter, half a teaspoon smoked paprika.",
+    "coach": "[warmly] This serves 2 and takes about 15 minutes. You need 2 large flour tortillas, 150 g Cheddar cheese, 2 spring onions, 1 tablespoon butter, half a teaspoon smoked paprika."
   },
   {
     "key": "f232105f018c2dfb",
@@ -8350,9 +8345,9 @@
     "coach": "[low voice] A vegetable peeler makes beautiful long shavings of Parmesan."
   },
   {
-    "key": "cca5067e717e87ea",
-    "orig": "This serves 2 and takes about 32 minutes. You need 2 boneless, skinless chicken breasts, about 400 g in all, 2 bell peppers, any colour, 1 red onion, 1 1 2 tablespoons olive oil, 2 teaspoons smoked paprika.",
-    "coach": "[warmly] This serves 2 and takes about 32 minutes. You need 2 boneless, skinless chicken breasts, about 400 g in all, 2 bell peppers, any colour, 1 red onion, 1 1 2 tablespoons olive oil, 2 teaspoons smoked paprika."
+    "key": "eb38c5a451af39b7",
+    "orig": "This serves 2 and takes about 32 minutes. You need 2 boneless, skinless chicken breasts, about 400 g in all, 2 bell peppers, any colour, 1 red onion, one and a half tablespoons olive oil, 2 teaspoons smoked paprika.",
+    "coach": "[warmly] This serves 2 and takes about 32 minutes. You need 2 boneless, skinless chicken breasts, about 400 g in all, 2 bell peppers, any colour, 1 red onion, one and a half tablespoons olive oil, 2 teaspoons smoked paprika."
   },
   {
     "key": "ce6bf362b3f95be1",
@@ -8410,9 +8405,9 @@
     "coach": "[low voice] Check the thickest strip. No pink inside and clear juices. Not there yet? Give it two more minutes."
   },
   {
-    "key": "b3442e75fccc0f5c",
-    "orig": "Does the thickest chicken strip read 74 degrees?",
-    "coach": "[warmly] Does the thickest chicken strip read 74 degrees?"
+    "key": "39f7931ca8364787",
+    "orig": "Does the thickest chicken strip read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest chicken strip read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "7dbdbbfa9bdcc1a6",
@@ -8565,9 +8560,9 @@
     "coach": "[warmly] Skim off any grey foam. No thermometer? Cut the thickest breast open. It should be white all through."
   },
   {
-    "key": "e85e1c2c0e4a8885",
-    "orig": "Does the thickest breast read 74 degrees?",
-    "coach": "[low voice] Does the thickest breast read 74 degrees?"
+    "key": "076fdf5daead5b06",
+    "orig": "Does the thickest breast read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest breast read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "103d1a9b520793db",
@@ -8690,9 +8685,9 @@
     "coach": "[low voice] Put the thermometer into the thickest cutlet, below the cheese. Not there yet? Give it three more minutes."
   },
   {
-    "key": "11a105e1ad843b44",
-    "orig": "Does the thickest cutlet read 74 degrees?",
-    "coach": "[warmly] Does the thickest cutlet read 74 degrees?"
+    "key": "24c308ecb00fcf82",
+    "orig": "Does the thickest cutlet read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest cutlet read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "c5e12722d397ca21",
@@ -8850,9 +8845,9 @@
     "coach": "[low voice] This serves 6 and takes about 35 minutes. You need 115 g unsalted butter, soft, 100 g light brown sugar, 50 g caster sugar, 1 egg, 1 teaspoon vanilla extract."
   },
   {
-    "key": "27d3ba8bdfcd4ac2",
-    "orig": "And 190 g plain flour, 1 2 teaspoon bicarbonate of soda, 1 2 teaspoon salt, 150 g dark chocolate chips.",
-    "coach": "[warmly] And 190 g plain flour, 1 2 teaspoon bicarbonate of soda, 1 2 teaspoon salt, 150 g dark chocolate chips."
+    "key": "70b949311fdff5e4",
+    "orig": "And 190 g plain flour, half a teaspoon bicarbonate of soda, half a teaspoon salt, 150 g dark chocolate chips.",
+    "coach": "[warmly] And 190 g plain flour, half a teaspoon bicarbonate of soda, half a teaspoon salt, 150 g dark chocolate chips."
   },
   {
     "key": "3d5df828c7ae4270",
@@ -8985,9 +8980,9 @@
     "coach": "[warmly] Is the chocolate firm and matte to the touch?"
   },
   {
-    "key": "adebec5af31d86f6",
-    "orig": "This serves 2 and takes about 145 minutes. You need 70 g dark chocolate, about 70 percent cocoa, 150 ml double cream, 2 teaspoons caster sugar, a small handful of raspberries, a pinch of flaky sea salt.",
-    "coach": "[low voice] This serves 2 and takes about 145 minutes. You need 70 g dark chocolate, about 70 percent cocoa, 150 ml double cream, 2 teaspoons caster sugar, a small handful of raspberries, a pinch of flaky sea salt."
+    "key": "5f0eccb3fef0c665",
+    "orig": "This serves 2 and takes about 2 hours and 25 minutes. You need 70 g dark chocolate, about 70 percent cocoa, 150 ml double cream, 2 teaspoons caster sugar, a small handful of raspberries, a pinch of flaky sea salt.",
+    "coach": "[warmly] This serves 2 and takes about 2 hours and 25 minutes. You need 70 g dark chocolate, about 70 percent cocoa, 150 ml double cream, 2 teaspoons caster sugar, a small handful of raspberries, a pinch of flaky sea salt."
   },
   {
     "key": "a9d79ba9b1ecd383",
@@ -9080,9 +9075,9 @@
     "coach": "[low voice] This serves 4 and takes about 10 minutes. You need 400 g tin of chickpeas, 3 tablespoons tahini, 1 lemon, 1 small clove garlic, 3 tablespoons ice-cold water."
   },
   {
-    "key": "808f7206a39e873f",
-    "orig": "And 2 tablespoons olive oil, 1 2 teaspoon ground cumin, 1 2 teaspoon salt, smoked paprika, to serve.",
-    "coach": "[warmly] And 2 tablespoons olive oil, 1 2 teaspoon ground cumin, 1 2 teaspoon salt, smoked paprika, to serve."
+    "key": "ab25d803b3383acd",
+    "orig": "And 2 tablespoons olive oil, half a teaspoon ground cumin, half a teaspoon salt, smoked paprika, to serve.",
+    "coach": "[warmly] And 2 tablespoons olive oil, half a teaspoon ground cumin, half a teaspoon salt, smoked paprika, to serve."
   },
   {
     "key": "72d3f3f4945465c8",
@@ -9575,14 +9570,14 @@
     "coach": "[warmly] Put the thermometer in the thickest part without touching the bone. Not there yet? Give it five more minutes."
   },
   {
-    "key": "22d60b8c2b5aa9f5",
-    "orig": "Does the thickest thigh read 74 degrees?",
-    "coach": "[low voice] Does the thickest thigh read 74 degrees?"
+    "key": "3a2843d6f55dfa6a",
+    "orig": "Does the thickest thigh read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest thigh read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
-    "key": "e76198c890082710",
-    "orig": "Resting lets the juices settle back into the meat instead of running out.",
-    "coach": "[warmly] Resting lets the juices settle back into the meat instead of running out."
+    "key": "dc7e2c89255c297e",
+    "orig": "Resting lets the meat cool a little, so less juice runs out.",
+    "coach": "[warmly] Resting lets the meat cool a little, so less juice runs out."
   },
   {
     "key": "2882e8a8eec3abc1",
@@ -9605,14 +9600,14 @@
     "coach": "[warmly] Spread the garlic on the chicken. It is mild, sweet and sticky."
   },
   {
-    "key": "7cde8e84770fc1f1",
-    "orig": "This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, 1 2 teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary.",
-    "coach": "[low voice] This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, 1 2 teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary."
+    "key": "1f6949d1d417f2b9",
+    "orig": "This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, half a teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary.",
+    "coach": "[warmly] This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, half a teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary."
   },
   {
-    "key": "ffb518a3a737d3f2",
-    "orig": "And flaky sea salt, black pepper.",
-    "coach": "[warmly] And flaky sea salt, black pepper."
+    "key": "93c0dae6d3335c26",
+    "orig": "And flaky sea salt.",
+    "coach": "[warmly] And flaky sea salt."
   },
   {
     "key": "aac5c0d2602abaa6",
@@ -9690,14 +9685,14 @@
     "coach": "[low voice] Crisp potatoes soften as they sit, so get them to the table while they are hot."
   },
   {
-    "key": "1c4a3c3de4338a06",
-    "orig": "This serves 2 and takes about 43 minutes. You need 2 tins of chickpeas, 400 g each, 1 tablespoon olive oil, 1 teaspoon smoked paprika, 1 2 teaspoon ground cumin, 1 2 teaspoon garlic powder.",
-    "coach": "[warmly] This serves 2 and takes about 43 minutes. You need 2 tins of chickpeas, 400 g each, 1 tablespoon olive oil, 1 teaspoon smoked paprika, 1 2 teaspoon ground cumin, 1 2 teaspoon garlic powder."
+    "key": "bda5d7e853b99ce8",
+    "orig": "This serves 2 and takes about 43 minutes. You need 2 tins of chickpeas, 400 g each, 1 tablespoon olive oil, 1 teaspoon smoked paprika, half a teaspoon ground cumin, half a teaspoon garlic powder.",
+    "coach": "[warmly] This serves 2 and takes about 43 minutes. You need 2 tins of chickpeas, 400 g each, 1 tablespoon olive oil, 1 teaspoon smoked paprika, half a teaspoon ground cumin, half a teaspoon garlic powder."
   },
   {
-    "key": "3973d671bddc0232",
-    "orig": "And 1 2 teaspoon salt.",
-    "coach": "[low voice] And 1 2 teaspoon salt."
+    "key": "f1a1cceb97aff686",
+    "orig": "And half a teaspoon salt.",
+    "coach": "[warmly] And half a teaspoon salt."
   },
   {
     "key": "67983591d03b9f82",
@@ -9855,9 +9850,9 @@
     "coach": "[warmly] This serves 2 and takes about 32 minutes. You need 6 eggs, 2 tablespoons mayonnaise, 2 tablespoons thick Greek yogurt, 2 teaspoons Dijon mustard, half a lemon."
   },
   {
-    "key": "a2b5fd4ac3d6f528",
-    "orig": "And 1 2 teaspoon smoked paprika, a small handful of chives, salt and black pepper.",
-    "coach": "[low voice] And 1 2 teaspoon smoked paprika, a small handful of chives, salt and black pepper."
+    "key": "e61fd9157c8836d8",
+    "orig": "And half a teaspoon smoked paprika, a small handful of chives, salt and black pepper.",
+    "coach": "[warmly] And half a teaspoon smoked paprika, a small handful of chives, salt and black pepper."
   },
   {
     "key": "2fc6efce9a1646c8",
@@ -10335,9 +10330,9 @@
     "coach": "[warmly] Add an extra little knob of butter on top if you like. It melts into the syrup."
   },
   {
-    "key": "3d2f3e46d506d67d",
-    "orig": "This serves 2 and takes about 19 minutes. You need 4 thick slices of day-old bread or brioche, about 60 g each, 2 eggs, 100 ml milk, 1 tablespoon caster sugar, 1 2 teaspoon ground cinnamon.",
-    "coach": "[low voice] This serves 2 and takes about 19 minutes. You need 4 thick slices of day-old bread or brioche, about 60 g each, 2 eggs, 100 ml milk, 1 tablespoon caster sugar, 1 2 teaspoon ground cinnamon."
+    "key": "84953f527fe25618",
+    "orig": "This serves 2 and takes about 19 minutes. You need 4 thick slices of day-old bread or brioche, about 60 g each, 2 eggs, 100 ml milk, 1 tablespoon caster sugar, half a teaspoon ground cinnamon.",
+    "coach": "[warmly] This serves 2 and takes about 19 minutes. You need 4 thick slices of day-old bread or brioche, about 60 g each, 2 eggs, 100 ml milk, 1 tablespoon caster sugar, half a teaspoon ground cinnamon."
   },
   {
     "key": "0310c40ae198c3d2",
@@ -10410,9 +10405,9 @@
     "coach": "[low voice] This serves 2 and takes about 15 minutes. You need 400 g ripe tomatoes, half a red onion, 1 small clove garlic, 1 jalapeno, or another green chilli, a small handful of coriander."
   },
   {
-    "key": "52bc4a4c18b04d23",
-    "orig": "And 1 lime, 1 2 teaspoon salt, 100 g corn tortilla chips.",
-    "coach": "[warmly] And 1 lime, 1 2 teaspoon salt, 100 g corn tortilla chips."
+    "key": "20f82f3f769b331a",
+    "orig": "And 1 lime, half a teaspoon salt, 100 g corn tortilla chips.",
+    "coach": "[warmly] And 1 lime, half a teaspoon salt, 100 g corn tortilla chips."
   },
   {
     "key": "d8086eb958115864",
@@ -10455,9 +10450,9 @@
     "coach": "[warmly] This serves 6 and takes about 60 minutes. You need 150 g dark chocolate, chopped, 150 g unsalted butter, plus a little for the tin, 200 g caster sugar, 3 eggs, 80 g plain flour."
   },
   {
-    "key": "1ccae36c62fa5903",
-    "orig": "And 30 g cocoa powder, 1 4 teaspoon salt.",
-    "coach": "[low voice] And 30 g cocoa powder, 1 4 teaspoon salt."
+    "key": "131e5189da08c4b5",
+    "orig": "And 30 g cocoa powder, a quarter of a teaspoon salt.",
+    "coach": "[warmly] And 30 g cocoa powder, a quarter of a teaspoon salt."
   },
   {
     "key": "2eb4e425c7dc8876",
@@ -10650,9 +10645,9 @@
     "coach": "[low voice] Those juices are the best part, so serve something with them that can soak them up."
   },
   {
-    "key": "12aefbefe7687b93",
-    "orig": "This serves 2 and takes about 17 minutes. You need 300 g green beans, 3 cloves garlic, 1 tablespoon butter, 1 tablespoon olive oil, 1 4 teaspoon chilli flakes.",
-    "coach": "[warmly] This serves 2 and takes about 17 minutes. You need 300 g green beans, 3 cloves garlic, 1 tablespoon butter, 1 tablespoon olive oil, 1 4 teaspoon chilli flakes."
+    "key": "ae659703f4957565",
+    "orig": "This serves 2 and takes about 17 minutes. You need 300 g green beans, 3 cloves garlic, 1 tablespoon butter, 1 tablespoon olive oil, a quarter of a teaspoon chilli flakes.",
+    "coach": "[warmly] This serves 2 and takes about 17 minutes. You need 300 g green beans, 3 cloves garlic, 1 tablespoon butter, 1 tablespoon olive oil, a quarter of a teaspoon chilli flakes."
   },
   {
     "key": "6a6aa278333000b6",
@@ -10890,9 +10885,9 @@
     "coach": "[low voice] Warm plates keep the butter silky. Eat while it's hot."
   },
   {
-    "key": "bcc3f71bb55142f0",
-    "orig": "This serves 2 and takes about 22 minutes. You need 80 g rolled oats, 20 g flaked almonds, 2 teaspoons sunflower oil, 1 tablespoon honey, 1 2 teaspoon ground cinnamon.",
-    "coach": "[warmly] This serves 2 and takes about 22 minutes. You need 80 g rolled oats, 20 g flaked almonds, 2 teaspoons sunflower oil, 1 tablespoon honey, 1 2 teaspoon ground cinnamon."
+    "key": "5c23cbd8558cf507",
+    "orig": "This serves 2 and takes about 22 minutes. You need 80 g rolled oats, 20 g flaked almonds, 2 teaspoons sunflower oil, 1 tablespoon honey, half a teaspoon ground cinnamon.",
+    "coach": "[warmly] This serves 2 and takes about 22 minutes. You need 80 g rolled oats, 20 g flaked almonds, 2 teaspoons sunflower oil, 1 tablespoon honey, half a teaspoon ground cinnamon."
   },
   {
     "key": "31166196e4734bb5",
@@ -11090,14 +11085,14 @@
     "coach": "[low voice] The tomato juice and dressing blend into a sauce worth mopping up with bread."
   },
   {
-    "key": "0d6f116db63a7bdf",
-    "orig": "This serves 2 and takes about 10 minutes. You need 2 ripe avocados, 1 lime, 1 4 red onion, 1 small ripe tomato, 1 small green chilli.",
-    "coach": "[warmly] This serves 2 and takes about 10 minutes. You need 2 ripe avocados, 1 lime, 1 4 red onion, 1 small ripe tomato, 1 small green chilli."
+    "key": "82eb439e6eb8a23d",
+    "orig": "This serves 2 and takes about 10 minutes. You need 2 ripe avocados, 1 lime, a quarter of a red onion, 1 small ripe tomato, 1 small green chilli.",
+    "coach": "[warmly] This serves 2 and takes about 10 minutes. You need 2 ripe avocados, 1 lime, a quarter of a red onion, 1 small ripe tomato, 1 small green chilli."
   },
   {
-    "key": "80f7ab156213fbcb",
-    "orig": "And a small handful of coriander, 1 2 teaspoon salt.",
-    "coach": "[low voice] And a small handful of coriander, 1 2 teaspoon salt."
+    "key": "3e12c84303b10dc1",
+    "orig": "And a small handful of coriander, half a teaspoon salt.",
+    "coach": "[warmly] And a small handful of coriander, half a teaspoon salt."
   },
   {
     "key": "74ad294c4e345a84",
@@ -11350,9 +11345,9 @@
     "coach": "[low voice] Pour every last drop of sauce over the rice. That is the best part."
   },
   {
-    "key": "f3498e22af2dde87",
-    "orig": "This serves 2 and takes about 38 minutes. You need 500 g carrots, 1 tablespoon olive oil, 1 tablespoon honey, 1 2 teaspoon ground cumin, half a lemon.",
-    "coach": "[warmly] This serves 2 and takes about 38 minutes. You need 500 g carrots, 1 tablespoon olive oil, 1 tablespoon honey, 1 2 teaspoon ground cumin, half a lemon."
+    "key": "a6c25084a43e7cdd",
+    "orig": "This serves 2 and takes about 38 minutes. You need 500 g carrots, 1 tablespoon olive oil, 1 tablespoon honey, half a teaspoon ground cumin, half a lemon.",
+    "coach": "[warmly] This serves 2 and takes about 38 minutes. You need 500 g carrots, 1 tablespoon olive oil, 1 tablespoon honey, half a teaspoon ground cumin, half a lemon."
   },
   {
     "key": "9a0cd2ea9c925b25",
@@ -11415,9 +11410,9 @@
     "coach": "[warmly] Taste one. A pinch more salt or a squeeze of lemon can lift it."
   },
   {
-    "key": "065936197f24b042",
-    "orig": "This serves 2 and takes about 38 minutes. You need 2 ripe but firm pears, about 350 g in all, 2 tablespoons honey, 15 g butter, 1 2 teaspoon ground cinnamon, 1 teaspoon vanilla extract.",
-    "coach": "[low voice] This serves 2 and takes about 38 minutes. You need 2 ripe but firm pears, about 350 g in all, 2 tablespoons honey, 15 g butter, 1 2 teaspoon ground cinnamon, 1 teaspoon vanilla extract."
+    "key": "72c0f54b059e8d7d",
+    "orig": "This serves 2 and takes about 38 minutes. You need 2 ripe but firm pears, about 350 g in all, 2 tablespoons honey, 15 g butter, half a teaspoon ground cinnamon, 1 teaspoon vanilla extract.",
+    "coach": "[warmly] This serves 2 and takes about 38 minutes. You need 2 ripe but firm pears, about 350 g in all, 2 tablespoons honey, 15 g butter, half a teaspoon ground cinnamon, 1 teaspoon vanilla extract."
   },
   {
     "key": "b05a99399eff5b8b",
@@ -11695,14 +11690,14 @@
     "coach": "[warmly] Hold each chop on its fatty edge for a few seconds with tongs to crisp the fat."
   },
   {
-    "key": "0137fb5f48747f46",
-    "orig": "Does the thickest chop read 63 degrees?",
-    "coach": "[low voice] Does the thickest chop read 63 degrees?"
+    "key": "6f39f616c3dc7a25",
+    "orig": "Does the thickest chop read 63 degrees Celsius, or 145 Fahrenheit?",
+    "coach": "[warmly] Does the thickest chop read 63 degrees Celsius, or 145 Fahrenheit?"
   },
   {
-    "key": "d57716f314c337f1",
-    "orig": "Resting lets the juices settle, so the lamb stays tender and pink instead of leaking onto the plate.",
-    "coach": "[warmly] Resting lets the juices settle, so the lamb stays tender and pink instead of leaking onto the plate."
+    "key": "329e282c47a3a12b",
+    "orig": "Resting lets the meat cool a little, so less juice leaks onto the plate and the lamb stays tender and pink.",
+    "coach": "[warmly] Resting lets the meat cool a little, so less juice leaks onto the plate and the lamb stays tender and pink."
   },
   {
     "key": "4328edba367579e7",
@@ -11785,9 +11780,9 @@
     "coach": "[warmly] A serrated knife and a gentle sawing motion keep the crisp top from shattering."
   },
   {
-    "key": "a77ff12bf28a506b",
-    "orig": "This serves 2 and takes about 205 minutes. You need 200 ml double cream, 50 g caster sugar, 1 large lemon, a small handful of raspberries.",
-    "coach": "[low voice] This serves 2 and takes about 205 minutes. You need 200 ml double cream, 50 g caster sugar, 1 large lemon, a small handful of raspberries."
+    "key": "3ba6401574f77753",
+    "orig": "This serves 2 and takes about 3 hours and 25 minutes. You need 200 ml double cream, 50 g caster sugar, 1 large lemon, a small handful of raspberries.",
+    "coach": "[warmly] This serves 2 and takes about 3 hours and 25 minutes. You need 200 ml double cream, 50 g caster sugar, 1 large lemon, a small handful of raspberries."
   },
   {
     "key": "00b95a4b780622b5",
@@ -12500,9 +12495,9 @@
     "coach": "[low voice] This serves 2 and takes about 75 minutes. You need 3 digestive biscuits, about 50 g, 25 g butter, 120 g full-fat cream cheese, 80 ml double cream, 25 g icing sugar."
   },
   {
-    "key": "e99a97de243a6be6",
-    "orig": "And 1 2 teaspoon vanilla extract, half a lemon, 100 g strawberries or raspberries.",
-    "coach": "[warmly] And 1 2 teaspoon vanilla extract, half a lemon, 100 g strawberries or raspberries."
+    "key": "42ef81423cd72ae2",
+    "orig": "And half a teaspoon vanilla extract, half a lemon, 100 g strawberries or raspberries.",
+    "coach": "[warmly] And half a teaspoon vanilla extract, half a lemon, 100 g strawberries or raspberries."
   },
   {
     "key": "1a603638b40c28dc",
@@ -12565,14 +12560,14 @@
     "coach": "[warmly] Add the berries at the last moment so they keep their colour and shape."
   },
   {
-    "key": "6bfa1c793685a5a3",
-    "orig": "This serves 2 and takes about 130 minutes. You need 80 g rolled oats, 300 g low-fat plain Greek yogurt, 200 ml milk, 1 tablespoon chia seeds, 1 tablespoon honey.",
-    "coach": "[low voice] This serves 2 and takes about 130 minutes. You need 80 g rolled oats, 300 g low-fat plain Greek yogurt, 200 ml milk, 1 tablespoon chia seeds, 1 tablespoon honey."
+    "key": "0a9772f9f87a5377",
+    "orig": "This serves 2 and takes about 2 hours and 10 minutes. You need 80 g rolled oats, 300 g low-fat plain Greek yogurt, 200 ml milk, 1 tablespoon chia seeds, 1 tablespoon honey.",
+    "coach": "[warmly] This serves 2 and takes about 2 hours and 10 minutes. You need 80 g rolled oats, 300 g low-fat plain Greek yogurt, 200 ml milk, 1 tablespoon chia seeds, 1 tablespoon honey."
   },
   {
-    "key": "d3f41bfd7afd8fa6",
-    "orig": "And 1 2 teaspoon ground cinnamon, 150 g blueberries or raspberries.",
-    "coach": "[warmly] And 1 2 teaspoon ground cinnamon, 150 g blueberries or raspberries."
+    "key": "769d828bd287924d",
+    "orig": "And half a teaspoon ground cinnamon, 150 g blueberries or raspberries.",
+    "coach": "[warmly] And half a teaspoon ground cinnamon, 150 g blueberries or raspberries."
   },
   {
     "key": "b6d37cd659b0d096",
@@ -12615,9 +12610,9 @@
     "coach": "[warmly] This serves 4 and takes about 15 minutes. You need 120 g smooth peanut butter, 50 g honey, 30 g vanilla whey protein powder, 80 g rolled oats, 30 g dark chocolate chips."
   },
   {
-    "key": "70f7ef82d109a841",
-    "orig": "And 1 4 teaspoon salt, a splash of milk, if the mixture is dry.",
-    "coach": "[low voice] And 1 4 teaspoon salt, a splash of milk, if the mixture is dry."
+    "key": "ce90485951335656",
+    "orig": "And a quarter of a teaspoon salt, a splash of milk, if the mixture is dry.",
+    "coach": "[warmly] And a quarter of a teaspoon salt, a splash of milk, if the mixture is dry."
   },
   {
     "key": "2102a992c820b2f0",
@@ -12845,9 +12840,9 @@
     "coach": "[warmly] No thermometer? The juices should run clear and the meat should feel springy, with a blush of pink at most."
   },
   {
-    "key": "15c21a2fe23145ea",
-    "orig": "Resting lets the juices settle back into the meat, so they do not run out when you cut it.",
-    "coach": "[low voice] Resting lets the juices settle back into the meat, so they do not run out when you cut it."
+    "key": "95e3ef467b00b00e",
+    "orig": "Resting lets the meat cool a little, so less juice runs out when you cut it.",
+    "coach": "[low voice] Resting lets the meat cool a little, so less juice runs out when you cut it."
   },
   {
     "key": "c2122f2e75f3c2c1",
@@ -13205,14 +13200,14 @@
     "coach": "[warmly] Put the thermometer in the thigh beside the body, away from the bone. The juices should run clear. Not there? Ten more minutes."
   },
   {
-    "key": "9de0784f5fee34c7",
-    "orig": "Does the thickest part of the thigh read 74 degrees?",
-    "coach": "[low voice] Does the thickest part of the thigh read 74 degrees?"
+    "key": "a2f99a0445e3fee6",
+    "orig": "Does the thickest part of the thigh read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest part of the thigh read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
-    "key": "986a70e664627f20",
-    "orig": "Resting lets the juices settle back into the meat, so the breast carves moist instead of dry.",
-    "coach": "[warmly] Resting lets the juices settle back into the meat, so the breast carves moist instead of dry."
+    "key": "0ff920abf54181f0",
+    "orig": "Resting lets the meat cool a little, so less juice runs out and the breast carves moist instead of dry.",
+    "coach": "[warmly] Resting lets the meat cool a little, so less juice runs out and the breast carves moist instead of dry."
   },
   {
     "key": "0ac2553fa01fd336",
@@ -13235,9 +13230,9 @@
     "coach": "[warmly] Take the legs off first, then slice the breast. Everyone gets light and dark meat."
   },
   {
-    "key": "7ff193a1e382410a",
-    "orig": "This serves 2 and takes about 31 minutes. You need 400 g broccoli, 1 1 2 tablespoons olive oil, a pinch of chilli flakes, 2 cloves garlic, 30 g Parmesan or a vegetarian hard cheese.",
-    "coach": "[low voice] This serves 2 and takes about 31 minutes. You need 400 g broccoli, 1 1 2 tablespoons olive oil, a pinch of chilli flakes, 2 cloves garlic, 30 g Parmesan or a vegetarian hard cheese."
+    "key": "4c7e57c5593e3893",
+    "orig": "This serves 2 and takes about 31 minutes. You need 400 g broccoli, one and a half tablespoons olive oil, a pinch of chilli flakes, 2 cloves garlic, 30 g Parmesan or a vegetarian hard cheese.",
+    "coach": "[warmly] This serves 2 and takes about 31 minutes. You need 400 g broccoli, one and a half tablespoons olive oil, a pinch of chilli flakes, 2 cloves garlic, 30 g Parmesan or a vegetarian hard cheese."
   },
   {
     "key": "6fac17dd3f5a53c8",
@@ -13295,9 +13290,9 @@
     "coach": "[warmly] The lemon wakes everything up. Serve it hot, while the tips are still crisp."
   },
   {
-    "key": "8230e8d1e9d236da",
-    "orig": "This serves 2 and takes about 40 minutes. You need 1 small cauliflower, about 600 g, 400 g tin of chickpeas, 1 red onion, 1 1 2 tablespoons olive oil, 1 teaspoon ground cumin.",
-    "coach": "[low voice] This serves 2 and takes about 40 minutes. You need 1 small cauliflower, about 600 g, 400 g tin of chickpeas, 1 red onion, 1 1 2 tablespoons olive oil, 1 teaspoon ground cumin."
+    "key": "a80a4e3ea83a00c3",
+    "orig": "This serves 2 and takes about 40 minutes. You need 1 small cauliflower, about 600 g, 400 g tin of chickpeas, 1 red onion, one and a half tablespoons olive oil, 1 teaspoon ground cumin.",
+    "coach": "[warmly] This serves 2 and takes about 40 minutes. You need 1 small cauliflower, about 600 g, 400 g tin of chickpeas, 1 red onion, one and a half tablespoons olive oil, 1 teaspoon ground cumin."
   },
   {
     "key": "7bdacb8ca5e8bcf0",
@@ -13455,9 +13450,9 @@
     "coach": "[warmly] This serves 2 and takes about 18 minutes. You need 300 g frozen sweetcorn, 2 teaspoons olive oil, 1 tablespoon mayonnaise, 2 tablespoons Greek yogurt, half a lime."
   },
   {
-    "key": "69315b675b69f7b6",
-    "orig": "And 1 2 teaspoon mild chilli powder, 40 g feta cheese, a small handful of coriander, salt.",
-    "coach": "[low voice] And 1 2 teaspoon mild chilli powder, 40 g feta cheese, a small handful of coriander, salt."
+    "key": "cc7512b7d2293ea8",
+    "orig": "And half a teaspoon mild chilli powder, 40 g feta cheese, a small handful of coriander, salt.",
+    "coach": "[warmly] And half a teaspoon mild chilli powder, 40 g feta cheese, a small handful of coriander, salt."
   },
   {
     "key": "88a48814d0ab405d",
@@ -13580,14 +13575,14 @@
     "coach": "[low voice] Are the edges dark and lacy?"
   },
   {
-    "key": "997add1df7cce7c4",
-    "orig": "A thin patty is hard to probe. Look for brown all over, clear juices and no pink at all.",
-    "coach": "[warmly] A thin patty is hard to probe. Look for brown all over, clear juices and no pink at all."
+    "key": "c0ade701cf7a2c21",
+    "orig": "A thin patty cooks through in about three and a half minutes. Probed from the side, it should read 71 degrees Celsius, or 160 Fahrenheit.",
+    "coach": "[warmly] A thin patty cooks through in about three and a half minutes. Probed from the side, it should read 71 degrees Celsius, or 160 Fahrenheit."
   },
   {
-    "key": "cf2a70dc2ba090f3",
-    "orig": "Is the cheese melted and the patty brown with no pink?",
-    "coach": "[low voice] Is the cheese melted and the patty brown with no pink?"
+    "key": "6702985c586e2166",
+    "orig": "Has the cheese melted over the patties?",
+    "coach": "[warmly] Has the cheese melted over the patties?"
   },
   {
     "key": "4c1275480a1aef0e",
@@ -13770,9 +13765,9 @@
     "coach": "[low voice] This serves 4 and takes about 33 minutes. You need 300 g baby spinach, 400 g tin of artichoke hearts in water, 150 g cream cheese, 100 g sour cream, 100 g low-moisture mozzarella, the firm block kind."
   },
   {
-    "key": "839a64351c9670fa",
-    "orig": "And 30 g Parmesan or a vegetarian hard cheese, 2 cloves garlic, 1 4 teaspoon chilli flakes, 1 small baguette, salt and black pepper.",
-    "coach": "[warmly] And 30 g Parmesan or a vegetarian hard cheese, 2 cloves garlic, 1 4 teaspoon chilli flakes, 1 small baguette, salt and black pepper."
+    "key": "f2e9cdbe09f2b82b",
+    "orig": "And 30 g Parmesan or a vegetarian hard cheese, 2 cloves garlic, a quarter of a teaspoon chilli flakes, 1 small baguette, salt and black pepper.",
+    "coach": "[warmly] And 30 g Parmesan or a vegetarian hard cheese, 2 cloves garlic, a quarter of a teaspoon chilli flakes, 1 small baguette, salt and black pepper."
   },
   {
     "key": "99efb29312b1517f",
@@ -13905,14 +13900,14 @@
     "coach": "[warmly] Eat it while it is hot and the cheese is still melting."
   },
   {
-    "key": "09c3fd609bed3d75",
-    "orig": "This serves 2 and takes about 10 minutes. You need 60 g popcorn kernels, 2 tablespoons sunflower oil, 1 tablespoon butter, 1 tablespoon sugar, 1 2 teaspoon ground cinnamon.",
-    "coach": "[low voice] This serves 2 and takes about 10 minutes. You need 60 g popcorn kernels, 2 tablespoons sunflower oil, 1 tablespoon butter, 1 tablespoon sugar, 1 2 teaspoon ground cinnamon."
+    "key": "26c9462324eea9c0",
+    "orig": "This serves 2 and takes about 10 minutes. You need 60 g popcorn kernels, 2 tablespoons sunflower oil, 1 tablespoon butter, 1 tablespoon sugar, half a teaspoon ground cinnamon.",
+    "coach": "[warmly] This serves 2 and takes about 10 minutes. You need 60 g popcorn kernels, 2 tablespoons sunflower oil, 1 tablespoon butter, 1 tablespoon sugar, half a teaspoon ground cinnamon."
   },
   {
-    "key": "2fcff2dc766ba735",
-    "orig": "And 1 2 teaspoon fine salt.",
-    "coach": "[warmly] And 1 2 teaspoon fine salt."
+    "key": "7e1e29ecae1afd16",
+    "orig": "And half a teaspoon fine salt.",
+    "coach": "[warmly] And half a teaspoon fine salt."
   },
   {
     "key": "16f3cffa3082fbd5",
@@ -14195,9 +14190,9 @@
     "coach": "[warmly] Leftovers taste even better the following day. Chill them within two hours."
   },
   {
-    "key": "dd31cc0e4e8249d6",
-    "orig": "This serves 2 and takes about 45 minutes. You need 2 medium sweet potatoes, about 500 g in all, 1 1 2 tablespoons olive oil, 1 teaspoon smoked paprika, 1 2 teaspoon garlic powder, salt.",
-    "coach": "[low voice] This serves 2 and takes about 45 minutes. You need 2 medium sweet potatoes, about 500 g in all, 1 1 2 tablespoons olive oil, 1 teaspoon smoked paprika, 1 2 teaspoon garlic powder, salt."
+    "key": "dc6106240beb1f41",
+    "orig": "This serves 2 and takes about 45 minutes. You need 2 medium sweet potatoes, about 500 g in all, one and a half tablespoons olive oil, 1 teaspoon smoked paprika, half a teaspoon garlic powder, salt.",
+    "coach": "[warmly] This serves 2 and takes about 45 minutes. You need 2 medium sweet potatoes, about 500 g in all, one and a half tablespoons olive oil, 1 teaspoon smoked paprika, half a teaspoon garlic powder, salt."
   },
   {
     "key": "315392610cb4af71",
@@ -14600,9 +14595,9 @@
     "coach": "[low voice] Chips crisp up more as they cool, so do not worry if they feel a little soft at first."
   },
   {
-    "key": "86ab138b6c9475b0",
-    "orig": "This serves 2 and takes about 270 minutes. You need 1 1 2 teaspoons powdered gelatine, 3 tablespoons cold water, 200 ml double cream, 100 ml whole milk, 30 g caster sugar.",
-    "coach": "[warmly] This serves 2 and takes about 270 minutes. You need 1 1 2 teaspoons powdered gelatine, 3 tablespoons cold water, 200 ml double cream, 100 ml whole milk, 30 g caster sugar."
+    "key": "a1fb6ec53dc9d599",
+    "orig": "This serves 2 and takes about 4 and a half hours. You need one and a half teaspoons powdered gelatine, 3 tablespoons cold water, 200 ml double cream, 100 ml whole milk, 30 g caster sugar.",
+    "coach": "[warmly] This serves 2 and takes about 4 and a half hours. You need one and a half teaspoons powdered gelatine, 3 tablespoons cold water, 200 ml double cream, 100 ml whole milk, 30 g caster sugar."
   },
   {
     "key": "3ac113aedeea25cf",
@@ -14675,9 +14670,9 @@
     "coach": "[warmly] Serve straight from the fridge. It tastes best when it is properly cold."
   },
   {
-    "key": "1e0704041f65961e",
-    "orig": "This serves 2 and takes about 40 minutes. You need 2 medium sweet potatoes, about 250 g each, 1 tablespoon olive oil, 1 2 teaspoon smoked paprika, 1 2 teaspoon garlic powder, 1 4 teaspoon salt.",
-    "coach": "[low voice] This serves 2 and takes about 40 minutes. You need 2 medium sweet potatoes, about 250 g each, 1 tablespoon olive oil, 1 2 teaspoon smoked paprika, 1 2 teaspoon garlic powder, 1 4 teaspoon salt."
+    "key": "60d93568897cdc86",
+    "orig": "This serves 2 and takes about 40 minutes. You need 2 medium sweet potatoes, about 250 g each, 1 tablespoon olive oil, half a teaspoon smoked paprika, half a teaspoon garlic powder, a quarter of a teaspoon salt.",
+    "coach": "[warmly] This serves 2 and takes about 40 minutes. You need 2 medium sweet potatoes, about 250 g each, 1 tablespoon olive oil, half a teaspoon smoked paprika, half a teaspoon garlic powder, a quarter of a teaspoon salt."
   },
   {
     "key": "8b29ad02dbe2c557",
@@ -14702,7 +14697,7 @@
   {
     "key": "83edf5e695cb0a84",
     "orig": "Score the cut flesh in a crosshatch pattern about one centimeter, half an inch, deep.",
-    "coach": "[chuckles softly] Score the cut flesh in a crosshatch pattern about one centimeter, half an inch, deep. A neat crosshatch. Not too deep, now."
+    "coach": "[warmly] Score the cut flesh in a crosshatch pattern about one centimeter, half an inch, deep. A neat crosshatch. Not too deep, now."
   },
   {
     "key": "c192e9292c14b3a6",
@@ -14880,9 +14875,9 @@
     "coach": "[warmly] Eat it straight away, or cover and chill it for twenty minutes for a firmer scoop, and keep leftovers in the fridge for up to three days. Grab a spoon. Or two... I won't tell."
   },
   {
-    "key": "f166c924b875c553",
-    "orig": "This serves 2 and takes about 25 minutes. You need 300 g frozen shelled edamame, 1 tablespoon olive oil, 1 teaspoon chili flakes, or half a teaspoon for milder, 1 2 teaspoon garlic powder, 1 2 teaspoon smoked paprika.",
-    "coach": "[warmly] This serves 2 and takes about 25 minutes. You need 300 g frozen shelled edamame, 1 tablespoon olive oil, 1 teaspoon chili flakes, or half a teaspoon for milder, 1 2 teaspoon garlic powder, 1 2 teaspoon smoked paprika."
+    "key": "cf24b7d9fe182cf7",
+    "orig": "This serves 2 and takes about 25 minutes. You need 300 g frozen shelled edamame, 1 tablespoon olive oil, 1 teaspoon chili flakes, or half a teaspoon for milder, half a teaspoon garlic powder, half a teaspoon smoked paprika.",
+    "coach": "[warmly] This serves 2 and takes about 25 minutes. You need 300 g frozen shelled edamame, 1 tablespoon olive oil, 1 teaspoon chili flakes, or half a teaspoon for milder, half a teaspoon garlic powder, half a teaspoon smoked paprika."
   },
   {
     "key": "93a356229cc22ab2",
@@ -15010,9 +15005,9 @@
     "coach": "[seductive] Spoon the pasta into warm bowls and finish with the Parmesan and more black pepper. Come on, sit down. This is the best part."
   },
   {
-    "key": "5bcbf804a85954cd",
-    "orig": "This serves 4 and takes about 130 minutes. You need 250 g thick Greek yogurt, 1 tablespoon honey, 150 g strawberries or blueberries, 60 g dark chocolate, baking paper.",
-    "coach": "[low voice] This serves 4 and takes about 130 minutes. You need 250 g thick Greek yogurt, 1 tablespoon honey, 150 g strawberries or blueberries, 60 g dark chocolate, baking paper."
+    "key": "4d11faa51fcb1ce9",
+    "orig": "This serves 4 and takes about 2 hours and 10 minutes. You need 250 g thick Greek yogurt, 1 tablespoon honey, 150 g strawberries or blueberries, 60 g dark chocolate, baking paper.",
+    "coach": "[warmly] This serves 4 and takes about 2 hours and 10 minutes. You need 250 g thick Greek yogurt, 1 tablespoon honey, 150 g strawberries or blueberries, 60 g dark chocolate, baking paper."
   },
   {
     "key": "c8dc10c013d61d14",
@@ -15102,7 +15097,7 @@
   {
     "key": "1c6692ff71ab5016",
     "orig": "Move the salmon to a plate, skin side up, and wipe out the pan.",
-    "coach": "[chuckles softly] Move the salmon to a plate, skin side up, and wipe out the pan. Careful, it's delicate. Keep that skin up."
+    "coach": "[warmly] Move the salmon to a plate, skin side up, and wipe out the pan. Careful, it's delicate. Keep that skin up."
   },
   {
     "key": "90a38d952ce535c4",
@@ -15130,9 +15125,9 @@
     "coach": "[warmly] This serves 1 and takes about 7 minutes. You need 1 egg, 60 g thick Greek yogurt, 2 tablespoons milk, 1 tablespoon maple syrup, 25 g chocolate protein powder, about one scoop."
   },
   {
-    "key": "279e2e6b77b33e9f",
-    "orig": "And 1 tablespoon unsweetened cocoa powder, 1 4 teaspoon baking powder, a pinch of salt, 2 squares dark chocolate, about 15 g, a little butter or oil for the mug.",
-    "coach": "[low voice] And 1 tablespoon unsweetened cocoa powder, 1 4 teaspoon baking powder, a pinch of salt, 2 squares dark chocolate, about 15 g, a little butter or oil for the mug."
+    "key": "15d8515c30e45da7",
+    "orig": "And 1 tablespoon unsweetened cocoa powder, a quarter of a teaspoon baking powder, a pinch of salt, 2 squares dark chocolate, about 15 g, a little butter or oil for the mug.",
+    "coach": "[warmly] And 1 tablespoon unsweetened cocoa powder, a quarter of a teaspoon baking powder, a pinch of salt, 2 squares dark chocolate, about 15 g, a little butter or oil for the mug."
   },
   {
     "key": "a5b7fc4ed2d45e9f",
@@ -15175,9 +15170,9 @@
     "coach": "[seductive] Now the good part. Eat it from the mug with a spoon, digging down to the molten chocolate, and be careful, because the mug is hot. Go deeper... let it pour. Mm."
   },
   {
-    "key": "3ad2de322cc008f4",
-    "orig": "This serves 2 and takes about 12 minutes. You need 400 g cucumbers, about 4 mini cucumbers or 1 large one, 1 2 teaspoon fine salt, 1 teaspoon sugar, 1 clove garlic, 1 tablespoon soy sauce.",
-    "coach": "[warmly] This serves 2 and takes about 12 minutes. You need 400 g cucumbers, about 4 mini cucumbers or 1 large one, 1 2 teaspoon fine salt, 1 teaspoon sugar, 1 clove garlic, 1 tablespoon soy sauce."
+    "key": "e9a4bb2a1fe9660b",
+    "orig": "This serves 2 and takes about 12 minutes. You need 400 g cucumbers, about 4 mini cucumbers or 1 large one, half a teaspoon fine salt, 1 teaspoon sugar, 1 clove garlic, 1 tablespoon soy sauce.",
+    "coach": "[warmly] This serves 2 and takes about 12 minutes. You need 400 g cucumbers, about 4 mini cucumbers or 1 large one, half a teaspoon fine salt, 1 teaspoon sugar, 1 clove garlic, 1 tablespoon soy sauce."
   },
   {
     "key": "8192f907dadf1395",
@@ -18710,9 +18705,9 @@
     "coach": "[warmly] Does the oil ripple when you tilt the pot?"
   },
   {
-    "key": "387c6aa73ed44789",
-    "orig": "A dark crust means flavor, so be patient and do not rush the batches.",
-    "coach": "[low voice] A dark crust means flavor, so be patient and do not rush the batches."
+    "key": "f425bfd8f3cacd4b",
+    "orig": "A dark crust means flavour, so be patient and do not rush the batches.",
+    "coach": "[low voice] A dark crust means flavour, so be patient and do not rush the batches."
   },
   {
     "key": "9046024c709cd63a",
@@ -18885,9 +18880,9 @@
     "coach": "[low voice] Break the beef into small crumbs so it browns evenly."
   },
   {
-    "key": "3d0cb3a78a0ecc40",
-    "orig": "Press the beef against the pan now and then to get color.",
-    "coach": "[warmly] Press the beef against the pan now and then to get color."
+    "key": "acf8bdeb37cbfa85",
+    "orig": "Press the beef against the pan now and then to get colour.",
+    "coach": "[warmly] Press the beef against the pan now and then to get colour."
   },
   {
     "key": "04e9f1f4a22127d9",
@@ -19845,9 +19840,9 @@
     "coach": "[low voice] Loosely cover the chicken to keep it warm."
   },
   {
-    "key": "03180232bb03f908",
-    "orig": "Toss often so the cubes color evenly.",
-    "coach": "[warmly] Toss often so the cubes color evenly."
+    "key": "489c94603b94641b",
+    "orig": "Toss often so the cubes colour evenly.",
+    "coach": "[warmly] Toss often so the cubes colour evenly."
   },
   {
     "key": "7218fb239004b4dd",
@@ -19905,9 +19900,9 @@
     "coach": "[low voice] Press the paper towel on both sides of each breast."
   },
   {
-    "key": "260f50a0fbe2dda5",
-    "orig": "A dry surface takes on color in the oven.",
-    "coach": "[warmly] A dry surface takes on color in the oven."
+    "key": "a37de8882f65ade7",
+    "orig": "A dry surface takes on colour in the oven.",
+    "coach": "[warmly] A dry surface takes on colour in the oven."
   },
   {
     "key": "748539db8ab525dc",
@@ -20565,9 +20560,9 @@
     "coach": "[low voice] Is the pan almost clear of stuck brown bits?"
   },
   {
-    "key": "49b8cccac9033f4f",
-    "orig": "Taste the sauce for lemon, caper and salt before it thickens, because the flavors concentrate as it reduces.",
-    "coach": "[warmly] Taste the sauce for lemon, caper and salt before it thickens, because the flavors concentrate as it reduces."
+    "key": "fc0ff57cc3204c3a",
+    "orig": "Taste the sauce for lemon, caper and salt before it thickens, because the flavours concentrate as it reduces.",
+    "coach": "[warmly] Taste the sauce for lemon, caper and salt before it thickens, because the flavours concentrate as it reduces."
   },
   {
     "key": "702bdc2a0ecbeb4f",
@@ -20655,9 +20650,9 @@
     "coach": "[low voice] Small crumbs now mean every spoonful of the simmered chili has some beef in it."
   },
   {
-    "key": "83295ec0c386b8ea",
-    "orig": "Press the beef against the pot to get color.",
-    "coach": "[warmly] Press the beef against the pot to get color."
+    "key": "ed74f25ab2592dc2",
+    "orig": "Press the beef against the pot to get colour.",
+    "coach": "[warmly] Press the beef against the pot to get colour."
   },
   {
     "key": "776b5d3e70504401",
@@ -20675,9 +20670,9 @@
     "coach": "[low voice] Wipe the counter now while the beef browns. The pot will want stirring soon."
   },
   {
-    "key": "5a3102d64a375fdb",
-    "orig": "Let the beef sit against the hot pot for a minute at a time. The brown crust flavors the chili.",
-    "coach": "[warmly] Let the beef sit against the hot pot for a minute at a time. The brown crust flavors the chili."
+    "key": "ffb6963a90f2b276",
+    "orig": "Let the beef sit against the hot pot for a minute at a time. The brown crust flavours the chili.",
+    "coach": "[warmly] Let the beef sit against the hot pot for a minute at a time. The brown crust flavours the chili."
   },
   {
     "key": "e1061d795e98d016",
@@ -20750,9 +20745,9 @@
     "coach": "[warmly] Taste, and add salt a pinch at a time."
   },
   {
-    "key": "4929a1d9245c3c16",
-    "orig": "Let it settle a minute before serving, and the flavors come together.",
-    "coach": "[low voice] Let it settle a minute before serving, and the flavors come together."
+    "key": "97ee8fa0d0e43bb0",
+    "orig": "Let it settle a minute before serving, and the flavours come together.",
+    "coach": "[low voice] Let it settle a minute before serving, and the flavours come together."
   },
   {
     "key": "1c8b19421959b17d",
@@ -21945,9 +21940,9 @@
     "coach": "[low voice] Is the skin crisp and deeply golden?"
   },
   {
-    "key": "41613e7cc82f4972",
-    "orig": "Five minutes is enough for the juices to settle.",
-    "coach": "[warmly] Five minutes is enough for the juices to settle."
+    "key": "e7a9116070a8f48a",
+    "orig": "Five minutes is enough for the meat to cool a little and hold its juice.",
+    "coach": "[warmly] Five minutes is enough for the meat to cool a little and hold its juice."
   },
   {
     "key": "8ccec4adda67f84f",
@@ -25690,9 +25685,9 @@
     "coach": "[warmly] Are some grains a pale gold colour?"
   },
   {
-    "key": "ac4339b82ba35c00",
-    "orig": "Listen as the wine hits the pan. A loud sizzle that quietens means the alcohol is cooking off.",
-    "coach": "[low voice] Listen as the wine hits the pan. A loud sizzle that quietens means the alcohol is cooking off."
+    "key": "23657c0b026cdc9f",
+    "orig": "Listen as the wine hits the pan. A loud sizzle that quietens means most of the alcohol is cooking off.",
+    "coach": "[warmly] Listen as the wine hits the pan. A loud sizzle that quietens means most of the alcohol is cooking off."
   },
   {
     "key": "d48cc893a769e3b2",
@@ -27170,9 +27165,9 @@
     "coach": "[warmly] The edges will look golden and the meat will feel firm but springy under a finger."
   },
   {
-    "key": "b389cf6f55a5e9bb",
-    "orig": "Is the thickest chop reading 63 degrees?",
-    "coach": "[low voice] Is the thickest chop reading 63 degrees?"
+    "key": "931914131686027b",
+    "orig": "Is the thickest chop reading 63 degrees Celsius, or 145 Fahrenheit?",
+    "coach": "[warmly] Is the thickest chop reading 63 degrees Celsius, or 145 Fahrenheit?"
   },
   {
     "key": "2a9a5fd2c059699b",
@@ -27745,9 +27740,9 @@
     "coach": "[low voice] The skin should be deep gold and the legs should wiggle loosely in their joints."
   },
   {
-    "key": "ee9903d5917909f5",
-    "orig": "Is the skin deep golden, and does the thermometer show 74 degrees?",
-    "coach": "[warmly] Is the skin deep golden, and does the thermometer show 74 degrees?"
+    "key": "c020c942f4992f70",
+    "orig": "Is the skin golden, and does the thermometer show 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Is the skin golden, and does the thermometer show 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "9edf872043446507",
@@ -30185,9 +30180,9 @@
     "coach": "[low voice] Pour the stock into a mug and sip it slowly. Remember the order: salt, something sharp, fat, heat. There. You earned that mug."
   },
   {
-    "key": "f81e5b59fd46f557",
-    "orig": "Put the chicken in a large pot.",
-    "coach": "[warmly] Put the chicken in a large pot. Then wash your hands, and come straight back to me."
+    "key": "4c7679cf9b2111fc",
+    "orig": "Put the chicken in a large pot, then wash your hands with hot, soapy water.",
+    "coach": "[warmly] Put the chicken in a large pot, then wash your hands with hot, soapy water."
   },
   {
     "key": "37f63e5442dccf6b",
@@ -30442,7 +30437,7 @@
   {
     "key": "207cba028fdfd699",
     "orig": "Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat.",
-    "coach": "[warmly] Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat. Plenty of time to get ready. Pour yourself something."
+    "coach": "[warmly] Fill a large pot with two litres of water, cover it, and bring it to a rolling boil over high heat. Plenty of time to get ready. Take a breath."
   },
   {
     "key": "3827b1a93c2d7917",
@@ -32645,9 +32640,9 @@
     "coach": "[seductive] Bring the liquid to a simmer, then turn the heat down until only a few tiny bubbles rise now and then. Barely moving, just a shiver. Perfect."
   },
   {
-    "key": "9c8fc55406399334",
-    "orig": "Lower the chicken into the liquid with tongs, so it is fully covered.",
-    "coach": "[warmly] Lower the chicken into the liquid with tongs, so it is fully covered."
+    "key": "5006eba69e4c8b1f",
+    "orig": "Lower the chicken into the liquid with tongs, so it is fully covered, then wash your hands and the board with hot, soapy water.",
+    "coach": "[warmly] Lower the chicken into the liquid with tongs, so it is fully covered, then wash your hands and the board with hot, soapy water."
   },
   {
     "key": "baff45bf9e2ef0ef",
@@ -32667,7 +32662,7 @@
   {
     "key": "60f803b0dccde1df",
     "orig": "Lift the chicken onto a board and slice it across the grain, or pull it into shreds.",
-    "coach": "[chuckles softly] Lift the chicken onto a board and slice it across the grain, or pull it into shreds. Across the grain, slow and smooth."
+    "coach": "[warmly] Lift the chicken onto a board and slice it across the grain, or pull it into shreds. Across the grain, slow and smooth."
   },
   {
     "key": "532869fb7f7e218b",
@@ -33120,9 +33115,9 @@
     "coach": "[low voice] Lay the chicken in the crumbs and press with your dry hand until it is covered, then set it on a clean plate. Coat the other pieces the same way. Press firmly. They like that."
   },
   {
-    "key": "e26facde49fda0e2",
-    "orig": "Chill the coated chicken in the fridge for ten minutes.",
-    "coach": "[warmly] Chill the coated chicken in the fridge for ten minutes."
+    "key": "aa923e27002a6f21",
+    "orig": "Wash your hands and the board with hot, soapy water, then chill the coated chicken in the fridge for ten minutes.",
+    "coach": "[warmly] Wash your hands and the board with hot, soapy water, then chill the coated chicken in the fridge for ten minutes."
   },
   {
     "key": "eb322c77fd036d1a",
@@ -33180,9 +33175,9 @@
     "coach": "[seductive] Heat a wok or large frying pan over high heat for two minutes, then swirl in half the oil. Hot, very hot. Stand back a little."
   },
   {
-    "key": "3ac125c62316c074",
-    "orig": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left, about three minutes.",
-    "coach": "[chuckles softly] Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left, about three minutes. Sizzle. Listen to that."
+    "key": "303c2ddf8600162d",
+    "orig": "Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left and the thickest strip reads 74 degrees Celsius, or 165 Fahrenheit, about three minutes.",
+    "coach": "[warmly] Add the chicken in a single layer, leave it for thirty seconds, then toss until no pink is left and the thickest strip reads 74 degrees Celsius, or 165 Fahrenheit, about three minutes."
   },
   {
     "key": "1edc6f83a25f9911",
@@ -33220,9 +33215,9 @@
     "coach": "[seductive] Sprinkle the salt and pepper all over the chicken, inside the cavity too, and rub them in. Rub it in. Do not be shy."
   },
   {
-    "key": "1a115e0695d00b9f",
-    "orig": "Set the chicken on a plate in the fridge, uncovered, for at least one hour, or overnight if you can.",
-    "coach": "[low voice] Set the chicken on a plate in the fridge, uncovered, for at least one hour, or overnight if you can."
+    "key": "1dd38af6fffe2fc8",
+    "orig": "Wash your hands, the board and the sink area with hot, soapy water. Then set the chicken on a plate on the bottom shelf of the fridge, uncovered, for at least one hour, or overnight.",
+    "coach": "[warmly] Wash your hands, the board and the sink area with hot, soapy water. Then set the chicken on a plate on the bottom shelf of the fridge, uncovered, for at least one hour, or overnight."
   },
   {
     "key": "2d6650c64e1752d4",
@@ -33262,7 +33257,7 @@
   {
     "key": "2ce5dfb1705327ce",
     "orig": "Slice down along one side of the breastbone, ease the whole breast off the ribs, and slice it across the grain.",
-    "coach": "[chuckles softly] Slice down along one side of the breastbone, ease the whole breast off the ribs, and slice it across the grain. Long, smooth strokes. Nice and clean."
+    "coach": "[warmly] Slice down along one side of the breastbone, ease the whole breast off the ribs, and slice it across the grain. Long, smooth strokes. Nice and clean."
   },
   {
     "key": "6e374556ba7e8b12",
@@ -33507,7 +33502,7 @@
   {
     "key": "f05fd08d529039d6",
     "orig": "Pour a ladle of the hot milk into the yolks in a thin stream, whisking all the time.",
-    "coach": "[chuckles softly] Pour a ladle of the hot milk into the yolks in a thin stream, whisking all the time. A thin stream. Steady hands, steady heart."
+    "coach": "[warmly] Pour a ladle of the hot milk into the yolks in a thin stream, whisking all the time. A thin stream. Steady hands, steady heart."
   },
   {
     "key": "b7039e5099e27ebc",
@@ -33705,9 +33700,9 @@
     "coach": "[chuckles softly] Taste the sauce, and add salt, or a pinch of sugar if the tomatoes taste sharp. Deep, warm and a little spicy. Just my type."
   },
   {
-    "key": "2daa3e32e8f3ffca",
-    "orig": "Stir in a tin of drained chickpeas and simmer for ten minutes. For chicken, simmer until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit.",
-    "coach": "[seductive] Stir in a tin of drained chickpeas and simmer for ten minutes. For chicken, simmer until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit. Now everything is ready for you."
+    "key": "a72c752a90ae4617",
+    "orig": "Stir in a tin of drained chickpeas and simmer for ten minutes.",
+    "coach": "[warmly] Stir in a tin of drained chickpeas and simmer for ten minutes."
   },
   {
     "key": "4804e081c46c9abd",
@@ -33752,7 +33747,7 @@
   {
     "key": "b95a2487c5e051ed",
     "orig": "Bring the stock to a simmer, cover the pot and slide it into the oven for two hours.",
-    "coach": "[seductive] Bring the stock to a simmer, cover the pot and slide it into the oven for two hours. Now the long wait. Pour yourself a glass, and I will keep you company."
+    "coach": "[seductive] Bring the stock to a simmer, cover the pot and slide it into the oven for two hours. Now the long wait. Put your feet up, and I will keep you company."
   },
   {
     "key": "79ee46db1b910176",
@@ -34670,9 +34665,9 @@
     "coach": "[warmly] You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns."
   },
   {
-    "key": "0d40e8cf498ac769",
-    "orig": "And a few parsley stems, half a lemon, to serve, a food thermometer, if you have one.",
-    "coach": "[low voice] And a few parsley stems, half a lemon, to serve, a food thermometer, if you have one."
+    "key": "33f6a817f499ff75",
+    "orig": "And a few parsley stems, a food thermometer, if you have one.",
+    "coach": "[warmly] And a few parsley stems, a food thermometer, if you have one."
   },
   {
     "key": "d935eb9fc5946fce",
@@ -34705,9 +34700,9 @@
     "coach": "[low voice] Add a slice of onion or a few slices of ginger if you have them. Each flavours the meat and the liquid."
   },
   {
-    "key": "1e533eee70ebb4ec",
-    "orig": "Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius. A hard boil makes chicken tight and stringy.",
-    "coach": "[warmly] Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius. A hard boil makes chicken tight and stringy."
+    "key": "5bc7790fb9afe148",
+    "orig": "Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius, or 175 Fahrenheit. A hard boil makes chicken tight and stringy.",
+    "coach": "[warmly] Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius, or 175 Fahrenheit. A hard boil makes chicken tight and stringy."
   },
   {
     "key": "6c3b70c70299ac2b",
@@ -34715,9 +34710,9 @@
     "coach": "[low voice] The surface should shiver and steam. Fast bubbles mean the water is too hot, so turn the heat down at once."
   },
   {
-    "key": "c8b1a0e3d09d2612",
-    "orig": "With a thermometer, aim for about 80 degrees Celsius in the liquid, and never above 85 degrees Celsius.",
-    "coach": "[warmly] With a thermometer, aim for about 80 degrees Celsius in the liquid, and never above 85 degrees Celsius."
+    "key": "02bd8bcb83b11ab9",
+    "orig": "With a thermometer, aim for about 80 degrees Celsius, or 175 Fahrenheit, in the liquid, and never above 85 degrees Celsius, or 185 Fahrenheit.",
+    "coach": "[warmly] With a thermometer, aim for about 80 degrees Celsius, or 175 Fahrenheit, in the liquid, and never above 85 degrees Celsius, or 185 Fahrenheit."
   },
   {
     "key": "77b52c1339b372d8",
@@ -35335,14 +35330,9 @@
     "coach": "[low voice] Cooked eggs should not sit out for more than two hours. Cool them in the ice, then refrigerate them soon."
   },
   {
-    "key": "c2ac738faf256d0b",
-    "orig": "You need 3 eggs, 1 tablespoon butter, a pinch of salt, a pinch of black pepper, a small handful of grated cheese, if you like.",
-    "coach": "[warmly] You need 3 eggs, 1 tablespoon butter, a pinch of salt, a pinch of black pepper, a small handful of grated cheese, if you like."
-  },
-  {
-    "key": "bb329c55450e4da1",
-    "orig": "And a 20 cm non-stick pan, and a rubber spatula.",
-    "coach": "[low voice] And a 20 cm non-stick pan, and a rubber spatula."
+    "key": "5912900ab5b8fbe4",
+    "orig": "You need 3 eggs, 1 tablespoon butter, a pinch of salt, a small handful of grated cheese, if you like, a 20 cm non-stick pan, and a rubber spatula.",
+    "coach": "[warmly] You need 3 eggs, 1 tablespoon butter, a pinch of salt, a small handful of grated cheese, if you like, a 20 cm non-stick pan, and a rubber spatula."
   },
   {
     "key": "5f9315d670f657c0",
@@ -35845,9 +35835,9 @@
     "coach": "[low voice] Lukewarm should feel barely warm on your wrist. Hot water kills the yeast, and cold water makes it sluggish."
   },
   {
-    "key": "8a2af83b00ce3e21",
-    "orig": "If you have a thermometer, aim for about thirty-five degrees Celsius. Test it on your wrist if you do not.",
-    "coach": "[warmly] If you have a thermometer, aim for about thirty-five degrees Celsius. Test it on your wrist if you do not."
+    "key": "1bcd1c5f2152ef3f",
+    "orig": "If you have a thermometer, aim for about thirty-five degrees Celsius, or 95 Fahrenheit. Test it on your wrist if you do not.",
+    "coach": "[warmly] If you have a thermometer, aim for about thirty-five degrees Celsius, or 95 Fahrenheit. Test it on your wrist if you do not."
   },
   {
     "key": "08e8f08c8312c885",
@@ -36245,14 +36235,14 @@
     "coach": "[low voice] Is the outside golden brown?"
   },
   {
-    "key": "e5c09d6ec181d47e",
-    "orig": "Has the thickest part reached 74 degrees Celsius?",
-    "coach": "[warmly] Has the thickest part reached 74 degrees Celsius?"
+    "key": "373b01895eb72b11",
+    "orig": "Has the thickest part reached 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Has the thickest part reached 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
-    "key": "d3b269971ea41e1d",
-    "orig": "Resting lets the juices settle, so they stay in the meat instead of running out onto the board.",
-    "coach": "[low voice] Resting lets the juices settle, so they stay in the meat instead of running out onto the board."
+    "key": "5ca466c6804d30ac",
+    "orig": "Resting lets the meat cool a little, so less juice runs out onto the board.",
+    "coach": "[low voice] Resting lets the meat cool a little, so less juice runs out onto the board."
   },
   {
     "key": "311cd2b87d6d7d58",
@@ -36495,9 +36485,9 @@
     "coach": "[low voice] Use the thin, flexible spatula to lift the whole fillet in one go. Two spatulas make it easier still."
   },
   {
-    "key": "b30a579fca00fb0e",
-    "orig": "A short rest lets the juices settle. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate.",
-    "coach": "[warmly] A short rest lets the juices settle. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate."
+    "key": "2b5823070407b06d",
+    "orig": "A short rest lets the fish cool a little, so it holds its juice. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate.",
+    "coach": "[warmly] A short rest lets the fish cool a little, so it holds its juice. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate."
   },
   {
     "key": "8fa9c8b82bab29ce",
@@ -36515,9 +36505,9 @@
     "coach": "[low voice] You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper."
   },
   {
-    "key": "e724ed6776ede153",
-    "orig": "And about 250 ml neutral oil, such as sunflower, 1 lemon, cut in wedges, a wire rack set over a tray.",
-    "coach": "[warmly] And about 250 ml neutral oil, such as sunflower, 1 lemon, cut in wedges, a wire rack set over a tray."
+    "key": "7378fe1e14c815e2",
+    "orig": "And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray.",
+    "coach": "[warmly] And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray."
   },
   {
     "key": "2e98fa55206baac8",
@@ -36885,9 +36875,9 @@
     "coach": "[low voice] Does the oil ripple and shimmer across the pan?"
   },
   {
-    "key": "e84f72a2785eccab",
-    "orig": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. The thickest strip must reach 74 degrees Celsius, or 165 Fahrenheit.",
-    "coach": "[warmly] Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. The thickest strip must reach 74 degrees Celsius, or 165 Fahrenheit."
+    "key": "6904d42dda4df12b",
+    "orig": "Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. No thermometer? Cut the thickest strip open. It should be white all through.",
+    "coach": "[warmly] Crowded food steams instead of searing, so use two batches if the chicken will not fit in one layer. No thermometer? Cut the thickest strip open. It should be white all through."
   },
   {
     "key": "2715366c06a21833",
@@ -37130,9 +37120,9 @@
     "coach": "[warmly] Is the skin crisp and golden over the whole breast?"
   },
   {
-    "key": "b9ff81fef633570b",
-    "orig": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees the bird is safe, and the juices run clear.",
-    "coach": "[low voice] The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees the bird is safe, and the juices run clear."
+    "key": "755c60546d7cbcb0",
+    "orig": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius, or 165 Fahrenheit, the bird is safe, and the juices run clear.",
+    "coach": "[warmly] The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius, or 165 Fahrenheit, the bird is safe, and the juices run clear."
   },
   {
     "key": "7fc92c2a059170ab",
@@ -37145,9 +37135,9 @@
     "coach": "[low voice] No thermometer? Pierce the thigh. The juices must run clear, and the leg should wiggle freely in the joint."
   },
   {
-    "key": "35b74ba3a2c4ce53",
-    "orig": "Does the thermometer read at least 74 degrees?",
-    "coach": "[warmly] Does the thermometer read at least 74 degrees?"
+    "key": "e71c36bcaf8113dc",
+    "orig": "Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "4dc5c0f5d7f7928c",
@@ -37155,9 +37145,9 @@
     "coach": "[low voice] Do the juices from the thigh run clear?"
   },
   {
-    "key": "5473f82cfe6c28b1",
-    "orig": "Resting lets the juices that were pushed to the surface settle back through the meat. Cut it too soon and they run out onto the board.",
-    "coach": "[warmly] Resting lets the juices that were pushed to the surface settle back through the meat. Cut it too soon and they run out onto the board."
+    "key": "16f639212f91014f",
+    "orig": "Resting lets the meat cool a little, so it holds more of its juice. Cut it too soon and the juice runs out onto the board.",
+    "coach": "[warmly] Resting lets the meat cool a little, so it holds more of its juice. Cut it too soon and the juice runs out onto the board."
   },
   {
     "key": "9a8078b4db939b6e",
@@ -38040,9 +38030,9 @@
     "coach": "[warmly] Is it smooth and pale yellow, with no streaks of white?"
   },
   {
-    "key": "84b188a4f60a97c3",
-    "orig": "Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius the yolks thicken, and the egg is cooked enough to be much safer.",
-    "coach": "[low voice] Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius the yolks thicken, and the egg is cooked enough to be much safer."
+    "key": "d69035c06ad75e3b",
+    "orig": "Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius, or 160 Fahrenheit, the yolks thicken, and the egg is cooked enough to be much safer.",
+    "coach": "[warmly] Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius, or 160 Fahrenheit, the yolks thicken, and the egg is cooked enough to be much safer."
   },
   {
     "key": "62dd5f87b45cd390",
@@ -38330,9 +38320,9 @@
     "coach": "[warmly] A line that runs back together means it needs another minute or two. Test it once more after thirty seconds."
   },
   {
-    "key": "f474e4a6dc49b465",
-    "orig": "A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius.",
-    "coach": "[low voice] A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius."
+    "key": "42f0270a7c81fc4e",
+    "orig": "A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius, or 175 Fahrenheit.",
+    "coach": "[warmly] A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius, or 175 Fahrenheit."
   },
   {
     "key": "c74b22076d4e194e",
@@ -39480,9 +39470,9 @@
     "coach": "[warmly] Next: the lesson Mashed potatoes"
   },
   {
-    "key": "eaa7d7f75538b72c",
-    "orig": "You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns. And a few parsley stems, half a lemon, to serve, a food thermometer, if you have one.",
-    "coach": "[low voice] You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns. And a few parsley stems, half a lemon, to serve, a food thermometer, if you have one."
+    "key": "8d6b22c387a4c1c3",
+    "orig": "You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns. And a few parsley stems, a food thermometer, if you have one.",
+    "coach": "[warmly] You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns. And a few parsley stems, a food thermometer, if you have one."
   },
   {
     "key": "346736347de6cd50",
@@ -39555,9 +39545,9 @@
     "coach": "[low voice] Next: the lesson Crisp-skinned fish"
   },
   {
-    "key": "c0a2a0908543d191",
-    "orig": "You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper. And about 250 ml neutral oil, such as sunflower, 1 lemon, cut in wedges, a wire rack set over a tray.",
-    "coach": "[warmly] You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper. And about 250 ml neutral oil, such as sunflower, 1 lemon, cut in wedges, a wire rack set over a tray."
+    "key": "a5ee7186c9f6bfdd",
+    "orig": "You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper. And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray.",
+    "coach": "[warmly] You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper. And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray."
   },
   {
     "key": "57bf1cbb4cfb2f3b",
@@ -44532,7 +44522,7 @@
   {
     "key": "1f1a0fc5f377344f",
     "orig": "Cool the stock, then chill or freeze it in tubs, and season only when you use it.",
-    "coach": "[chuckles softly] Cool the stock, then chill or freeze it in tubs, and season only when you use it. Golden and clean. You could drink it. I might."
+    "coach": "[warmly] Cool the stock, then chill or freeze it in tubs, and season only when you use it. Golden and clean. You could drink it. I might."
   },
   {
     "key": "3c8865a416cb2091",
@@ -44577,7 +44567,7 @@
   {
     "key": "baca29fda3fa1aa8",
     "orig": "Cool the stock quickly in a sink of cold water, then chill it, and use it within two days or freeze it.",
-    "coach": "[chuckles softly] Cool the stock quickly in a sink of cold water, then chill it, and use it within two days or freeze it. Pale, clean and delicate. Almost as lovely as you."
+    "coach": "[warmly] Cool the stock quickly in a sink of cold water, then chill it, and use it within two days or freeze it. Pale, clean and delicate. Almost as lovely as you."
   },
   {
     "key": "c2ec5c360c7f06e4",
@@ -44672,7 +44662,7 @@
   {
     "key": "693b5e867117685f",
     "orig": "Cool the stock quickly in a sink of cold water, then chill it overnight and lift off the fat that sets on top.",
-    "coach": "[chuckles softly] Cool the stock quickly in a sink of cold water, then chill it overnight and lift off the fat that sets on top. Cold and wobbling. That is when you know it is good."
+    "coach": "[warmly] Cool the stock quickly in a sink of cold water, then chill it overnight and lift off the fat that sets on top. Cold and wobbling. That is when you know it is good."
   },
   {
     "key": "eb9250714fdeb7f5",
@@ -44925,14 +44915,14 @@
     "coach": "[chuckles softly] Taste, and adjust with a splash of water if it is too salty, or a little more sugar if it is too sharp. Salty and sweet, in perfect balance. Like us."
   },
   {
-    "key": "f4301294c1182ad6",
-    "orig": "Brush the glaze over salmon, chicken or tofu during the last few minutes of cooking, and once more at serving.",
-    "coach": "[seductive] Brush the glaze over salmon, chicken or tofu during the last few minutes of cooking, and once more at serving. A late brush of glaze. Take your time."
+    "key": "ff59e01732f0093f",
+    "orig": "Pour a little glaze into a separate bowl. Brush it over salmon, chicken or tofu in the last few minutes, and once more at serving.",
+    "coach": "[warmly] Pour a little glaze into a separate bowl. Brush it over salmon, chicken or tofu in the last few minutes, and once more at serving."
   },
   {
-    "key": "02a5755d6b3ecebe",
-    "orig": "Scatter on sesame seeds, and keep any spare glaze in a jar in the fridge for up to two weeks.",
-    "coach": "[low voice] Scatter on sesame seeds, and keep any spare glaze in a jar in the fridge for up to two weeks."
+    "key": "5fbf7878dfb91d5d",
+    "orig": "Scatter on sesame seeds, throw away what is left in the brushing bowl, and keep the spare glaze in a jar in the fridge for up to two weeks.",
+    "coach": "[warmly] Scatter on sesame seeds, throw away what is left in the brushing bowl, and keep the spare glaze in a jar in the fridge for up to two weeks."
   },
   {
     "key": "effc7021e170681e",
@@ -45275,9 +45265,9 @@
     "coach": "[warmly] Lower a small batch of food into the oil gently with a slotted spoon, moving it away from you."
   },
   {
-    "key": "218022b8d8e1f98c",
-    "orig": "Fry for about five minutes, adjusting the heat to keep the oil between 170 degrees and 180 degrees, until golden and crisp.",
-    "coach": "[seductive] Fry for about five minutes, adjusting the heat to keep the oil between 170 degrees and 180 degrees, until golden and crisp. Golden and crisp. Watch it carefully."
+    "key": "e594b7ca0e80e99a",
+    "orig": "Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp.",
+    "coach": "[warmly] Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp."
   },
   {
     "key": "ee1aa58d82a3f580",
@@ -45380,9 +45370,9 @@
     "coach": "[low voice] Add the flour mixture in two goes, folding with a spatula until just combined, with no streaks of flour."
   },
   {
-    "key": "31649ac19cfc7e91",
-    "orig": "Cover the dough and chill it for thirty minutes.",
-    "coach": "[warmly] Cover the dough and chill it for thirty minutes."
+    "key": "ad74a8ad44f6a597",
+    "orig": "Cover the dough and chill it for thirty minutes, and heat the oven to 180 degrees Celsius, or 350 Fahrenheit.",
+    "coach": "[warmly] Cover the dough and chill it for thirty minutes, and heat the oven to 180 degrees Celsius, or 350 Fahrenheit."
   },
   {
     "key": "8b252a20f7a1ce58",
@@ -46030,9 +46020,9 @@
     "coach": "[low voice] Are they translucent and soft?"
   },
   {
-    "key": "2904932f8621feca",
-    "orig": "Reducing boils off alcohol and water, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down.",
-    "coach": "[warmly] Reducing boils off alcohol and water, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down."
+    "key": "da1b127433e1552f",
+    "orig": "Reducing boils off water and most of the alcohol, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down.",
+    "coach": "[warmly] Reducing boils off water and most of the alcohol, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down."
   },
   {
     "key": "c811a1d28ed1e5ca",
@@ -46270,9 +46260,9 @@
     "coach": "[low voice] Scrape with a wooden spoon, so the browned bits melt into the sauce."
   },
   {
-    "key": "fc9a886b5c1f0a22",
-    "orig": "Let the alcohol cook off. You should smell fruit rather than spirit.",
-    "coach": "[warmly] Let the alcohol cook off. You should smell fruit rather than spirit."
+    "key": "a5ee29bd6a0a7b5c",
+    "orig": "Let most of the alcohol cook off. You should smell fruit rather than spirit.",
+    "coach": "[warmly] Let most of the alcohol cook off. You should smell fruit rather than spirit."
   },
   {
     "key": "8ff8c6e1a6e9ca0d",
@@ -46455,9 +46445,9 @@
     "coach": "[warmly] Does the pan smell warm and peppery?"
   },
   {
-    "key": "6c347d335fe8fe48",
-    "orig": "The alcohol lifts the browned bits and cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite.",
-    "coach": "[low voice] The alcohol lifts the browned bits and cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite."
+    "key": "45ed121188836342",
+    "orig": "The alcohol lifts the browned bits and mostly cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite.",
+    "coach": "[warmly] The alcohol lifts the browned bits and mostly cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite."
   },
   {
     "key": "24736db79ce67cf9",
@@ -46910,9 +46900,9 @@
     "coach": "[low voice] Is it pale and evenly mixed?"
   },
   {
-    "key": "bd088b41068bcdad",
-    "orig": "Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius they are cooked enough to be much safer.",
-    "coach": "[warmly] Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius they are cooked enough to be much safer."
+    "key": "fe6dd5980c7509fd",
+    "orig": "Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius, or 160 Fahrenheit, they are cooked enough to be much safer.",
+    "coach": "[warmly] Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius, or 160 Fahrenheit, they are cooked enough to be much safer."
   },
   {
     "key": "47a3e7ab179b140f",
@@ -47280,9 +47270,9 @@
     "coach": "[low voice] Wine adds a gentle acidity that brightens the stock. The herbs are light, because fish stock is delicate."
   },
   {
-    "key": "d3980a3aa92007b1",
-    "orig": "Boil the wine briefly, so the alcohol cooks away before the water goes in.",
-    "coach": "[warmly] Boil the wine briefly, so the alcohol cooks away before the water goes in."
+    "key": "e407608c7f0106e0",
+    "orig": "Boil the wine briefly, so most of the alcohol cooks away before the water goes in.",
+    "coach": "[warmly] Boil the wine briefly, so most of the alcohol cooks away before the water goes in."
   },
   {
     "key": "0c64a7727df2524e",
@@ -47410,9 +47400,9 @@
     "coach": "[low voice] Is the kombu soft and slightly swollen?"
   },
   {
-    "key": "be6411a4b6eedfed",
-    "orig": "The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius. Boiling makes it bitter and slimy.",
-    "coach": "[warmly] The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius. Boiling makes it bitter and slimy."
+    "key": "6fbf1c5b5079a9bd",
+    "orig": "The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius, or 140 Fahrenheit. Boiling makes it bitter and slimy.",
+    "coach": "[warmly] The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius, or 140 Fahrenheit. Boiling makes it bitter and slimy."
   },
   {
     "key": "fcc572b159d13e97",
@@ -47650,9 +47640,9 @@
     "coach": "[low voice] Hot water loosens the bits fastest. Pour it through a sieve, if the bits are burnt."
   },
   {
-    "key": "32dbc325edf04588",
-    "orig": "Cold water draws out flavour slowly and keeps the stock clear. Hot water would seal in the proteins.",
-    "coach": "[warmly] Cold water draws out flavour slowly and keeps the stock clear. Hot water would seal in the proteins."
+    "key": "7b2f636bc765d308",
+    "orig": "Cold water draws out flavour slowly. Starting cold lets the proteins release before they set, and a gentle simmer keeps the stock clear.",
+    "coach": "[warmly] Cold water draws out flavour slowly. Starting cold lets the proteins release before they set, and a gentle simmer keeps the stock clear."
   },
   {
     "key": "5da1fa9741c79f9e",
@@ -47755,9 +47745,9 @@
     "coach": "[warmly] You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander."
   },
   {
-    "key": "68874b260ea4127d",
-    "orig": "And juice of 1 lime, 1 clove garlic, optional.",
-    "coach": "[low voice] And juice of 1 lime, 1 clove garlic, optional."
+    "key": "1bbfc2092ad16903",
+    "orig": "And juice of 1 lime.",
+    "coach": "[warmly] And juice of 1 lime."
   },
   {
     "key": "801c28b46879d50c",
@@ -47925,9 +47915,9 @@
     "coach": "[warmly] You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes."
   },
   {
-    "key": "3df7585cd4a105f8",
-    "orig": "And 100 ml olive oil, half a teaspoon salt, a little black pepper.",
-    "coach": "[low voice] And 100 ml olive oil, half a teaspoon salt, a little black pepper."
+    "key": "7ae911011caec0d4",
+    "orig": "And 100 ml olive oil, half a teaspoon salt.",
+    "coach": "[warmly] And 100 ml olive oil, half a teaspoon salt."
   },
   {
     "key": "33a30a3c9d02b27b",
@@ -48285,11 +48275,6 @@
     "coach": "[warmly] You need 4 tablespoons tahini, stirred well, 1 clove garlic, juice of 1 lemon, about 5 tablespoons ice-cold water, half a teaspoon salt."
   },
   {
-    "key": "13558e43be9bd8fb",
-    "orig": "And a pinch of ground cumin, optional.",
-    "coach": "[low voice] And a pinch of ground cumin, optional."
-  },
-  {
     "key": "d6a5c265833045d6",
     "orig": "Tahini separates in the jar, with oil on top and a stiff paste below. Mixing it gives a smooth sauce.",
     "coach": "[warmly] Tahini separates in the jar, with oil on top and a stiff paste below. Mixing it gives a smooth sauce."
@@ -48460,9 +48445,9 @@
     "coach": "[low voice] And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime."
   },
   {
-    "key": "e023172625363079",
-    "orig": "And a little water.",
-    "coach": "[warmly] And a little water."
+    "key": "9ccb257c5cc63d0f",
+    "orig": "And a little water, salt.",
+    "coach": "[warmly] And a little water, salt."
   },
   {
     "key": "56689b434e887402",
@@ -48975,14 +48960,14 @@
     "coach": "[warmly] A jar of this sauce turns plain rice and cooked vegetables into a meal."
   },
   {
-    "key": "cf4a1f62bb918d36",
-    "orig": "You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, 1 dried chilli, optional.",
-    "coach": "[low voice] You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, 1 dried chilli, optional."
+    "key": "94cc55d3b4b5ef21",
+    "orig": "You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder.",
+    "coach": "[warmly] You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder."
   },
   {
-    "key": "f0a10d1a5a8c41b4",
-    "orig": "And a mortar and pestle or spice grinder, a small airtight jar.",
-    "coach": "[warmly] And a mortar and pestle or spice grinder, a small airtight jar."
+    "key": "9cdeaaaafd384054",
+    "orig": "And a small airtight jar.",
+    "coach": "[warmly] And a small airtight jar."
   },
   {
     "key": "85a7531e477831f4",
@@ -49310,9 +49295,9 @@
     "coach": "[low voice] You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt."
   },
   {
-    "key": "5c94ce4c5a55cc34",
-    "orig": "And a piece of kombu, optional, a wide shallow bowl and a wooden spoon.",
-    "coach": "[warmly] And a piece of kombu, optional, a wide shallow bowl and a wooden spoon."
+    "key": "258b90253bd26fba",
+    "orig": "And a wide shallow bowl and a wooden spoon.",
+    "coach": "[warmly] And a wide shallow bowl and a wooden spoon."
   },
   {
     "key": "72b614238e5cd983",
@@ -50110,9 +50095,9 @@
     "coach": "[low voice] Is it tender, with a hint of chew?"
   },
   {
-    "key": "4e538ba1293c9974",
-    "orig": "You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into wedges, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer.",
-    "coach": "[warmly] You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into wedges, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer."
+    "key": "130974a3b80f6aba",
+    "orig": "You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer.",
+    "coach": "[warmly] You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer."
   },
   {
     "key": "9045e529de0e151c",
@@ -50200,9 +50185,9 @@
     "coach": "[low voice] If the oil starts to smoke, turn the heat down at once."
   },
   {
-    "key": "646fc8ac752d3603",
-    "orig": "Does the thermometer read about 175 degrees?",
-    "coach": "[warmly] Does the thermometer read about 175 degrees?"
+    "key": "bb903b34cdbd136f",
+    "orig": "Does the thermometer read about 175 degrees Celsius, or 350 Fahrenheit?",
+    "coach": "[warmly] Does the thermometer read about 175 degrees Celsius, or 350 Fahrenheit?"
   },
   {
     "key": "ea586550865c97d0",
@@ -50300,9 +50285,9 @@
     "coach": "[low voice] Check the thermometer between batches."
   },
   {
-    "key": "d4e97f3fd88e7347",
-    "orig": "Turn the heat down for a moment if the oil climbs past 190 degrees.",
-    "coach": "[warmly] Turn the heat down for a moment if the oil climbs past 190 degrees."
+    "key": "59591a8febbbecfc",
+    "orig": "Turn the heat down for a moment if the oil climbs past 190 degrees Celsius, or 375 Fahrenheit.",
+    "coach": "[warmly] Turn the heat down for a moment if the oil climbs past 190 degrees Celsius, or 375 Fahrenheit."
   },
   {
     "key": "9c235ce66403f9d9",
@@ -50525,9 +50510,9 @@
     "coach": "[warmly] You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour."
   },
   {
-    "key": "b5d18c8ed9cc35ce",
-    "orig": "And 1 teaspoon baking powder, a pinch of salt.",
-    "coach": "[low voice] And 1 teaspoon baking powder, a pinch of salt."
+    "key": "2bcc89a3f38627b7",
+    "orig": "And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray.",
+    "coach": "[warmly] And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray."
   },
   {
     "key": "581515469d6260dd",
@@ -50535,9 +50520,9 @@
     "coach": "[warmly] Butter at the right softness holds air when beaten. Cold butter will not blend, and melted butter will not hold air."
   },
   {
-    "key": "17f2f22d2e9eb42f",
-    "orig": "The right temperature is about 18 degrees Celsius, cool to the touch.",
-    "coach": "[low voice] The right temperature is about 18 degrees Celsius, cool to the touch."
+    "key": "f72581a5847a14dd",
+    "orig": "The right temperature is about 18 degrees Celsius, or 65 Fahrenheit, cool to the touch.",
+    "coach": "[warmly] The right temperature is about 18 degrees Celsius, or 65 Fahrenheit, cool to the touch."
   },
   {
     "key": "ce10eaad684b1d59",
@@ -50930,14 +50915,9 @@
     "coach": "[low voice] Add the cream and fruit just before serving, so it stays crisp."
   },
   {
-    "key": "81670e8d0564c59a",
-    "orig": "You need 200 g good dark chocolate, chopped, 150 ml double cream, for the ganache, a pinch of salt, strawberries, for dipping, dry, a heatproof glass bowl.",
-    "coach": "[warmly] You need 200 g good dark chocolate, chopped, 150 ml double cream, for the ganache, a pinch of salt, strawberries, for dipping, dry, a heatproof glass bowl."
-  },
-  {
-    "key": "6b37d4dfbeb328d3",
-    "orig": "And a saucepan.",
-    "coach": "[low voice] And a saucepan."
+    "key": "d737cc6478d586c5",
+    "orig": "You need 200 g good dark chocolate, chopped, 150 ml double cream, for the ganache, strawberries, for dipping, dry, a heatproof glass bowl, a saucepan.",
+    "coach": "[warmly] You need 200 g good dark chocolate, chopped, 150 ml double cream, for the ganache, strawberries, for dipping, dry, a heatproof glass bowl, a saucepan."
   },
   {
     "key": "0301b8e9e878eef3",
@@ -50990,9 +50970,9 @@
     "coach": "[low voice] Stir slowly and scrape the sides. Steam can drip into the chocolate, so keep the bowl dry."
   },
   {
-    "key": "df499bf901217c1f",
-    "orig": "Keep the heat low. Chocolate overheats at around 50 degrees.",
-    "coach": "[warmly] Keep the heat low. Chocolate overheats at around 50 degrees."
+    "key": "2d5000130f71b6bf",
+    "orig": "Keep the heat low. Chocolate overheats at around 50 degrees Celsius, or 120 Fahrenheit.",
+    "coach": "[warmly] Keep the heat low. Chocolate overheats at around 50 degrees Celsius, or 120 Fahrenheit."
   },
   {
     "key": "a91ba319178fb8d5",
@@ -51340,9 +51320,9 @@
     "coach": "[low voice] Are they browned and cooked through?"
   },
   {
-    "key": "4098b0744c69fe42",
-    "orig": "Resting lets the juices settle, so each bite stays juicy.",
-    "coach": "[warmly] Resting lets the juices settle, so each bite stays juicy."
+    "key": "e2c31e518d92c4cb",
+    "orig": "Resting lets the meat cool a little, so each bite stays juicy.",
+    "coach": "[warmly] Resting lets the meat cool a little, so each bite stays juicy."
   },
   {
     "key": "2dab4085a9583f82",
@@ -51460,9 +51440,9 @@
     "coach": "[low voice] Next: the lesson A brown beef stock"
   },
   {
-    "key": "0e23219686b2e7a0",
-    "orig": "You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander. And juice of 1 lime, 1 clove garlic, optional.",
-    "coach": "[warmly] You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander. And juice of 1 lime, 1 clove garlic, optional."
+    "key": "fb93c026963de9d4",
+    "orig": "You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander. And juice of 1 lime.",
+    "coach": "[warmly] You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander. And juice of 1 lime."
   },
   {
     "key": "5ecbb45f1b3c3e51",
@@ -51470,9 +51450,9 @@
     "coach": "[low voice] Next: the lesson Fresh tomato salsa"
   },
   {
-    "key": "bda3fbd9b98fc1e1",
-    "orig": "You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes. And 100 ml olive oil, half a teaspoon salt, a little black pepper.",
-    "coach": "[warmly] You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes. And 100 ml olive oil, half a teaspoon salt, a little black pepper."
+    "key": "4e580e0277140b4f",
+    "orig": "You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes. And 100 ml olive oil, half a teaspoon salt.",
+    "coach": "[warmly] You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes. And 100 ml olive oil, half a teaspoon salt."
   },
   {
     "key": "80d2b74703fa3b85",
@@ -51490,19 +51470,14 @@
     "coach": "[low voice] Next: the lesson Yogurt sauces: tzatziki and raita"
   },
   {
-    "key": "3a6824c716034c9f",
-    "orig": "You need 4 tablespoons tahini, stirred well, 1 clove garlic, juice of 1 lemon, about 5 tablespoons ice-cold water, half a teaspoon salt. And a pinch of ground cumin, optional.",
-    "coach": "[warmly] You need 4 tablespoons tahini, stirred well, 1 clove garlic, juice of 1 lemon, about 5 tablespoons ice-cold water, half a teaspoon salt. And a pinch of ground cumin, optional."
-  },
-  {
     "key": "60a225588fb2c532",
     "orig": "Next: the lesson Tahini sauce",
     "coach": "[low voice] Next: the lesson Tahini sauce"
   },
   {
-    "key": "37d53fba721169fd",
-    "orig": "You need a handful of roasted peanuts, for topping, 1 tablespoon neutral oil, 2 cloves garlic, minced, a 2 cm piece of ginger, grated, 1 tablespoon red curry paste. And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime. And a little water.",
-    "coach": "[warmly] You need a handful of roasted peanuts, for topping, 1 tablespoon neutral oil, 2 cloves garlic, minced, a 2 cm piece of ginger, grated, 1 tablespoon red curry paste. And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime. And a little water."
+    "key": "003c68a452cc3275",
+    "orig": "You need a handful of roasted peanuts, for topping, 1 tablespoon neutral oil, 2 cloves garlic, minced, a 2 cm piece of ginger, grated, 1 tablespoon red curry paste. And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime. And a little water, salt.",
+    "coach": "[warmly] You need a handful of roasted peanuts, for topping, 1 tablespoon neutral oil, 2 cloves garlic, minced, a 2 cm piece of ginger, grated, 1 tablespoon red curry paste. And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime. And a little water, salt."
   },
   {
     "key": "c9e3a18fbb30bc94",
@@ -51530,9 +51505,9 @@
     "coach": "[low voice] Next: the lesson Nuoc cham dipping sauce"
   },
   {
-    "key": "11f74a8d5aee27b2",
-    "orig": "You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, 1 dried chilli, optional. And a mortar and pestle or spice grinder, a small airtight jar.",
-    "coach": "[warmly] You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, 1 dried chilli, optional. And a mortar and pestle or spice grinder, a small airtight jar."
+    "key": "b2e5c796dad462ac",
+    "orig": "You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder. And a small airtight jar.",
+    "coach": "[warmly] You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder. And a small airtight jar."
   },
   {
     "key": "ce1d1ff33d33674e",
@@ -51550,9 +51525,9 @@
     "coach": "[low voice] Next: the lesson Tadka: tempering spices"
   },
   {
-    "key": "8cb8fa66bc8304f9",
-    "orig": "You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt. And a piece of kombu, optional, a wide shallow bowl and a wooden spoon.",
-    "coach": "[warmly] You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt. And a piece of kombu, optional, a wide shallow bowl and a wooden spoon."
+    "key": "68e177752fb8523d",
+    "orig": "You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt. And a wide shallow bowl and a wooden spoon.",
+    "coach": "[warmly] You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt. And a wide shallow bowl and a wooden spoon."
   },
   {
     "key": "d5c03e10938a2978",
@@ -51590,9 +51565,9 @@
     "coach": "[low voice] Next: the lesson Fresh egg pasta"
   },
   {
-    "key": "b7e3608777f560e6",
-    "orig": "You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into wedges, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer. And a wire rack over a tray, a slotted spoon, and a lid that fits the pot.",
-    "coach": "[warmly] You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into wedges, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer. And a wire rack over a tray, a slotted spoon, and a lid that fits the pot."
+    "key": "b34c2aa7abddaaae",
+    "orig": "You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer. And a wire rack over a tray, a slotted spoon, and a lid that fits the pot.",
+    "coach": "[warmly] You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer. And a wire rack over a tray, a slotted spoon, and a lid that fits the pot."
   },
   {
     "key": "0482b54a18edc392",
@@ -51610,9 +51585,9 @@
     "coach": "[low voice] Next: the lesson Compound butter"
   },
   {
-    "key": "c5c3b366924b5425",
-    "orig": "You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour. And 1 teaspoon baking powder, a pinch of salt.",
-    "coach": "[warmly] You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour. And 1 teaspoon baking powder, a pinch of salt."
+    "key": "1e2b0ed5da5f200b",
+    "orig": "You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour. And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray.",
+    "coach": "[warmly] You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour. And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray."
   },
   {
     "key": "001eeb69ea20112a",
@@ -52630,9 +52605,9 @@
     "coach": "[seductive] Whisk the egg yolks, the lemon juice and a splash of water in a heatproof bowl. Golden and silky."
   },
   {
-    "key": "f5b90b925a90a1b7",
-    "orig": "Set the bowl over a small saucepan of barely simmering water and whisk until thick enough to leave a trail, about three minutes.",
-    "coach": "[low voice] Set the bowl over a small saucepan of barely simmering water and whisk until thick enough to leave a trail, about three minutes. Keep whisking... you are doing well."
+    "key": "cc5a9a78d25e4a92",
+    "orig": "Set the bowl over a pan of barely simmering water and whisk until the sauce leaves a trail and reads 71 degrees Celsius, or 160 Fahrenheit, about three minutes.",
+    "coach": "[warmly] Set the bowl over a pan of barely simmering water and whisk until the sauce leaves a trail and reads 71 degrees Celsius, or 160 Fahrenheit, about three minutes."
   },
   {
     "key": "0dd5ff0b72e437b6",
@@ -52985,14 +52960,14 @@
     "coach": "[low voice] Tip the potato starch onto a plate and press each piece of chicken into it, shaking off the extra. A light dusting, nothing heavy."
   },
   {
-    "key": "933a29d359f58780",
-    "orig": "Heat the oil in a deep heavy pot over medium heat until a pinch of starch sizzles at once.",
-    "coach": "[seductive] Heat the oil in a deep heavy pot over medium heat until a pinch of starch sizzles at once. Let it get properly hot."
+    "key": "f915d8c0b5b12594",
+    "orig": "Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of starch sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of starch sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "25fb6e2f1f78682e",
     "orig": "Fry half the chicken in the hot oil until pale gold, about four minutes, then lift it onto paper towels.",
-    "coach": "[chuckles softly] Fry half the chicken in the hot oil until pale gold, about four minutes, then lift it onto paper towels. Slow and steady, hands back."
+    "coach": "[warmly] Fry half the chicken in the hot oil until pale gold, about four minutes, then lift it onto paper towels. Slow and steady, hands back."
   },
   {
     "key": "39b722462e19a08e",
@@ -53027,7 +53002,7 @@
   {
     "key": "2a77620ed736600d",
     "orig": "Tip the potatoes onto the hot tray, toss them with half the olive oil and a pinch of salt, and spread them out.",
-    "coach": "[chuckles softly] Tip the potatoes onto the hot tray, toss them with half the olive oil and a pinch of salt, and spread them out. Listen to that sizzle."
+    "coach": "[warmly] Tip the potatoes onto the hot tray, toss them with half the olive oil and a pinch of salt, and spread them out. Listen to that sizzle."
   },
   {
     "key": "4f88e6e562eca68e",
@@ -53165,9 +53140,9 @@
     "coach": "[chuckles softly] Leave the chocolate and cream to sit for one minute, then stir until the sauce is smooth and glossy. Stir slow. Look at that shine."
   },
   {
-    "key": "1a9918b48784123a",
-    "orig": "Heat the oil in a deep heavy pot over medium heat until a pinch of dough sizzles at once.",
-    "coach": "[warmly] Heat the oil in a deep heavy pot over medium heat until a pinch of dough sizzles at once. Let it get properly hot."
+    "key": "8b6dfcd502f42a4e",
+    "orig": "Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of dough sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of dough sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "fd0855df287c619c",
@@ -53280,9 +53255,9 @@
     "coach": "[chuckles softly] Put the rice and the cinnamon stick in a bowl and pour over the hot water. Hot water, soft rice."
   },
   {
-    "key": "2417275e38c72c0b",
-    "orig": "Cover the bowl and leave the rice to soak at room temperature for four hours.",
-    "coach": "[warmly] Cover the bowl and leave the rice to soak at room temperature for four hours. Now we wait. Good things do."
+    "key": "9be963ea6dd9373b",
+    "orig": "Cover the bowl and leave the rice to soak in the fridge for four hours.",
+    "coach": "[warmly] Cover the bowl and leave the rice to soak in the fridge for four hours."
   },
   {
     "key": "1bf796ade5b21ab1",
@@ -53462,7 +53437,7 @@
   {
     "key": "a359b1804ff05808",
     "orig": "Hold the lid on the shaker firmly and shake hard for fifteen seconds, until the outside is frosty.",
-    "coach": "[seductive] Hold the lid on the shaker firmly and shake hard for fifteen seconds, until the outside is frosty. Shake it hard. Slow hips, fast hands."
+    "coach": "[seductive] Hold the lid on the shaker firmly and shake hard for fifteen seconds, until the outside is frosty. Shake it hard. Slow breath, fast hands."
   },
   {
     "key": "e9f92973871bbf40",
@@ -53517,7 +53492,7 @@
   {
     "key": "1739277746880a98",
     "orig": "Cut the stalks and seeds from the peppers and chilli, and roughly chop them with one onion.",
-    "coach": "[chuckles softly] Cut the stalks and seeds from the peppers and chilli, and roughly chop them with one onion. Careful with that chilli."
+    "coach": "[warmly] Cut the stalks and seeds from the peppers and chilli, and roughly chop them with one onion. Careful with that chilli."
   },
   {
     "key": "c9aaae935d826cdd",
@@ -53735,9 +53710,9 @@
     "coach": "[chuckles softly] Wrap a strip of nori round each rice triangle, and sprinkle the sesame seeds over the chicken. Almost a work of art."
   },
   {
-    "key": "0af6613a7e2830a7",
-    "orig": "Let the chicken cool, then pack it into a box with the rice triangles and the drained pickles.",
-    "coach": "[seductive] Let the chicken cool, then pack it into a box with the rice triangles and the drained pickles. Pack it with care."
+    "key": "1ef17c83140dd594",
+    "orig": "Cool the chicken and rice triangles for thirty minutes at most, then pack them with the drained pickles and an ice pack. Eat it the same day.",
+    "coach": "[warmly] Cool the chicken and rice triangles for thirty minutes at most, then pack them with the drained pickles and an ice pack. Eat it the same day."
   },
   {
     "key": "7c214de6e2814245",
@@ -54292,7 +54267,7 @@
   {
     "key": "5622e49036b9e0f4",
     "orig": "Slide the pancake onto a plate, add the rest of the oil to the pan, then flip it back in, uncooked side down.",
-    "coach": "[chuckles softly] Slide the pancake onto a plate, add the rest of the oil to the pan, then flip it back in, uncooked side down. Steady hands. You can do this."
+    "coach": "[warmly] Slide the pancake onto a plate, add the rest of the oil to the pan, then flip it back in, uncooked side down. Steady hands. You can do this."
   },
   {
     "key": "c2361037b2ec99dd",
@@ -54530,9 +54505,9 @@
     "coach": "[seductive] Roll the dough into small, smooth balls, about the size of a large grape, as they will swell. Round and smooth, like little pearls."
   },
   {
-    "key": "4c62655062a51c80",
-    "orig": "Heat the oil in a deep, heavy saucepan over low to medium heat until a tiny pinch of dough rises slowly with small bubbles.",
-    "coach": "[low voice] Heat the oil in a deep, heavy saucepan over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Slow and steady."
+    "key": "c24c178b15025f33",
+    "orig": "Pour the oil into a deep, heavy saucepan, one third full at most, and heat it gently until a pinch of dough rises with bubbles. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, one third full at most, and heat it gently until a pinch of dough rises with bubbles. Never leave hot oil alone."
   },
   {
     "key": "f7f6ea82b6bb35e2",
@@ -54807,7 +54782,7 @@
   {
     "key": "a156ba1601ff0c82",
     "orig": "Add the pork, breaking it up, and cook until browned, with no pink left, at 71 degrees Celsius, or 160 Fahrenheit, about four minutes.",
-    "coach": "[chuckles softly] Add the pork, breaking it up, and cook until browned, with no pink left, at 71 degrees Celsius, or 160 Fahrenheit, about four minutes. Hear that sizzle. Stay close."
+    "coach": "[warmly] Add the pork, breaking it up, and cook until browned, with no pink left, at 71 degrees Celsius, or 160 Fahrenheit, about four minutes. Hear that sizzle. Stay close."
   },
   {
     "key": "a8cc8fe1d784bd13",
@@ -55107,7 +55082,7 @@
   {
     "key": "a3a50125b789aa95",
     "orig": "Simmer gently, partly covered, until the thickest piece of chicken reaches 74 degrees Celsius, or 165 Fahrenheit, about fourteen minutes.",
-    "coach": "[chuckles softly] Simmer gently, partly covered, until the thickest piece of chicken reaches 74 degrees Celsius, or 165 Fahrenheit, about fourteen minutes. Stay with it. Almost there."
+    "coach": "[warmly] Simmer gently, partly covered, until the thickest piece of chicken reaches 74 degrees Celsius, or 165 Fahrenheit, about fourteen minutes. Stay with it. Almost there."
   },
   {
     "key": "ab4b04c5f97a656a",
@@ -55202,7 +55177,7 @@
   {
     "key": "8ec5c7b87c21bff2",
     "orig": "Grill the sandwiches until the top is golden, about two minutes, then turn them and grill the other side the same.",
-    "coach": "[chuckles softly] Grill the sandwiches until the top is golden, about two minutes, then turn them and grill the other side the same. Don't look away. Not for a second."
+    "coach": "[warmly] Grill the sandwiches until the top is golden, about two minutes, then turn them and grill the other side the same. Don't look away. Not for a second."
   },
   {
     "key": "072de183584eee15",
@@ -55527,7 +55502,7 @@
   {
     "key": "b4fb6c2e4052b2f9",
     "orig": "Chop the onion, pepper and chili into rough pieces.",
-    "coach": "[chuckles softly] Chop the onion, pepper and chili into rough pieces. Careful with that chili."
+    "coach": "[warmly] Chop the onion, pepper and chili into rough pieces. Careful with that chili."
   },
   {
     "key": "aa85343b21c1ac85",
@@ -55545,9 +55520,9 @@
     "coach": "[warmly] Leave the batter to rest for ten minutes so the flour can swell. Good things take a moment."
   },
   {
-    "key": "04f70ddadbcd2fe8",
-    "orig": "Pour the oil into a deep, heavy saucepan and heat it over medium heat until a drop of batter sizzles at once.",
-    "coach": "[low voice] Pour the oil into a deep, heavy saucepan and heat it over medium heat until a drop of batter sizzles at once. Slow and low... then hot."
+    "key": "d084d163a3ed6d44",
+    "orig": "Pour the oil into a deep, heavy saucepan, one third full at most, and heat it until a drop of batter sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, one third full at most, and heat it until a drop of batter sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "5f5fe221a33b3ed7",
@@ -56130,9 +56105,9 @@
     "coach": "[warmly] Toss the mango, onion and coriander with the juice of the other lime and a pinch of salt. Sweet, sharp, fresh."
   },
   {
-    "key": "9b43959abed244fc",
-    "orig": "Rest the chicken on the rack for five minutes, so the juices settle.",
-    "coach": "[seductive] Rest the chicken on the rack for five minutes, so the juices settle. Hold on, almost there."
+    "key": "abe8827d26beb4ac",
+    "orig": "Rest the chicken on the rack for five minutes, so less juice runs out when you cut it.",
+    "coach": "[seductive] Rest the chicken on the rack for five minutes, so less juice runs out when you cut it. Hold on, almost there."
   },
   {
     "key": "706182c1c47460b9",
@@ -56205,9 +56180,9 @@
     "coach": "[warmly] Roll up tightly from the near edge, pressing firmly as you go, and seal the far edge with a few grains of rice. Tight and sure."
   },
   {
-    "key": "2b1f334f8596eee0",
-    "orig": "Roll the other sheets the same way, then slice each roll into rounds about two centimetres thick with a sharp, damp knife.",
-    "coach": "[chuckles softly] Roll the other sheets the same way, then slice each roll into rounds about two centimetres thick with a sharp, damp knife. Go on, take a bite."
+    "key": "6670abed2c943be9",
+    "orig": "Roll the other sheets the same way, then slice each roll into rounds two centimetres thick with a sharp, damp knife. Chill leftovers and eat them within a day.",
+    "coach": "[warmly] Roll the other sheets the same way, then slice each roll into rounds two centimetres thick with a sharp, damp knife. Chill leftovers and eat them within a day."
   },
   {
     "key": "98f84d14a89eb1a2",
@@ -56312,7 +56287,7 @@
   {
     "key": "f17e7da9b9e58190",
     "orig": "Slide the slices under the grill until the tops are bubbling and flecked with brown, about three minutes.",
-    "coach": "[chuckles softly] Slide the slices under the grill until the tops are bubbling and flecked with brown, about three minutes. Don't look away."
+    "coach": "[warmly] Slide the slices under the grill until the tops are bubbling and flecked with brown, about three minutes. Don't look away."
   },
   {
     "key": "e16937032f7362d2",
@@ -56705,9 +56680,9 @@
     "coach": "[seductive] Roll each ball in flour, dip it in egg, then coat it in breadcrumbs, pressing so they stick. Set the balls on a plate. Flour, egg, crumbs."
   },
   {
-    "key": "9afcc8e898769f19",
-    "orig": "Pour the sunflower oil into a deep, heavy saucepan, no more than half full, and heat it to 170 degrees Celsius, or 340 Fahrenheit.",
-    "coach": "[warmly] Pour the sunflower oil into a deep, heavy saucepan, no more than half full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Careful with the hot oil."
+    "key": "2d9ad5f59df4e288",
+    "orig": "Pour the sunflower oil into a deep, heavy saucepan, no more than one third full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the sunflower oil into a deep, heavy saucepan, no more than one third full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Never leave hot oil alone."
   },
   {
     "key": "9c02328d0e83f896",
@@ -56750,14 +56725,14 @@
     "coach": "[low voice] Cut each rope into bite-sized pieces, about three centimetres long, and spread them on a floured tray. Bite-sized pieces."
   },
   {
-    "key": "2d57bd37d4548631",
-    "orig": "Bring the water to a boil in a large, deep saucepan, then carefully stir in the bicarbonate of soda. It will fizz up.",
-    "coach": "[seductive] Bring the water to a boil in a large, deep saucepan, then carefully stir in the bicarbonate of soda. It will fizz up. Careful, it fizzes."
+    "key": "36a37e3697cc3b64",
+    "orig": "Boil the water in a large, deep saucepan, take it off the heat, and stir in the bicarbonate with a long spoon. It foams, so stand back.",
+    "coach": "[warmly] Boil the water in a large, deep saucepan, take it off the heat, and stir in the bicarbonate with a long spoon. It foams, so stand back."
   },
   {
-    "key": "fd03f903a69fc269",
-    "orig": "Lower the pieces into the bath in small batches, poach for thirty seconds, then lift them out with a slotted spoon onto the baking trays.",
-    "coach": "[warmly] Lower the pieces into the bath in small batches, poach for thirty seconds, then lift them out with a slotted spoon onto the baking trays. A quick dip."
+    "key": "c01080945f58959f",
+    "orig": "Return the bath to a simmer, then poach the pieces in small batches for thirty seconds and lift them out with a slotted spoon onto the trays.",
+    "coach": "[warmly] Return the bath to a simmer, then poach the pieces in small batches for thirty seconds and lift them out with a slotted spoon onto the trays."
   },
   {
     "key": "40bb9971bc06fe94",
@@ -57520,9 +57495,9 @@
     "coach": "[warmly] Does the onion look glossy and soft?"
   },
   {
-    "key": "6a8a9d7b7a941ba6",
-    "orig": "Toasting seals the outside of each grain, so the rice stays firm while it turns creamy.",
-    "coach": "[low voice] Toasting seals the outside of each grain, so the rice stays firm while it turns creamy."
+    "key": "a34d93102043ed90",
+    "orig": "Toasting coats each grain in fat, so the rice stays firm while it turns creamy.",
+    "coach": "[low voice] Toasting coats each grain in fat, so the rice stays firm while it turns creamy."
   },
   {
     "key": "2c580d93d06ad4b2",
@@ -57885,9 +57860,9 @@
     "coach": "[low voice] Are the meatballs browned all over?"
   },
   {
-    "key": "9fb0c905b5eae7ef",
-    "orig": "Does the biggest meatball read 71 degrees in the middle?",
-    "coach": "[warmly] Does the biggest meatball read 71 degrees in the middle?"
+    "key": "bb55e4995362e761",
+    "orig": "Does the biggest meatball read 71 degrees Celsius, or 160 Fahrenheit in the middle?",
+    "coach": "[warmly] Does the biggest meatball read 71 degrees Celsius, or 160 Fahrenheit in the middle?"
   },
   {
     "key": "ead8d233ee29de51",
@@ -59165,9 +59140,9 @@
     "coach": "[low voice] Lower each piece in with tongs, close to the surface, to avoid splashes."
   },
   {
-    "key": "415dd58c5b929c29",
-    "orig": "The first fry cooks the meat through. The second fry makes it crisp.",
-    "coach": "[warmly] The first fry cooks the meat through. The second fry makes it crisp."
+    "key": "17e2b73fd2ad4266",
+    "orig": "The first fry cooks most of the way. The second fry finishes it and makes it crisp.",
+    "coach": "[warmly] The first fry cooks most of the way. The second fry finishes it and makes it crisp."
   },
   {
     "key": "b135eec3d9265243",
@@ -59222,7 +59197,7 @@
   {
     "key": "a72f7b4b46e83741",
     "orig": "No thermometer? Cut into the thickest piece. It should be white all through, with clear juices.",
-    "coach": "[low voice] No thermometer? Cut into the thickest piece. It should be white all through, with clear juices."
+    "coach": "[warmly] No thermometer? Cut into the thickest piece. It should be white all through, with clear juices."
   },
   {
     "key": "f3d1e13ecc758733",
@@ -59535,9 +59510,9 @@
     "coach": "[low voice] Is the thickest strip white all through?"
   },
   {
-    "key": "da1bbe70a7aadd52",
-    "orig": "Does the thickest strip read 74 degrees?",
-    "coach": "[warmly] Does the thickest strip read 74 degrees?"
+    "key": "c11f554db7a67f46",
+    "orig": "Does the thickest strip read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest strip read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "22f1d90e71c4983c",
@@ -60850,9 +60825,9 @@
     "coach": "[warmly] A spoonful of tomato paste, a little flour, then the wine, and the sauce turns glossy and dark."
   },
   {
-    "key": "26d868ecfc64c0e1",
-    "orig": "This serves 2 and takes about 120 minutes. You need 4 bone-in, skin-on chicken thighs, about 800 g in all, 100 g smoked bacon lardons, 8 small shallots, 150 g button mushrooms, 2 cloves garlic.",
-    "coach": "[low voice] This serves 2 and takes about 120 minutes. You need 4 bone-in, skin-on chicken thighs, about 800 g in all, 100 g smoked bacon lardons, 8 small shallots, 150 g button mushrooms, 2 cloves garlic."
+    "key": "7e7f31ef4e046a0d",
+    "orig": "This serves 2 and takes about 2 hours. You need 4 bone-in, skin-on chicken thighs, about 800 g in all, 100 g smoked bacon lardons, 8 small shallots, 150 g button mushrooms, 2 cloves garlic.",
+    "coach": "[warmly] This serves 2 and takes about 2 hours. You need 4 bone-in, skin-on chicken thighs, about 800 g in all, 100 g smoked bacon lardons, 8 small shallots, 150 g button mushrooms, 2 cloves garlic."
   },
   {
     "key": "e32e07383c3e42d1",
@@ -61055,9 +61030,9 @@
     "coach": "[low voice] Scrape the base as you stir. The flour sticks there first."
   },
   {
-    "key": "2e76e3ac3b98e2a0",
-    "orig": "Boiling the wine drives off the harsh alcohol and leaves the fruity depth behind.",
-    "coach": "[warmly] Boiling the wine drives off the harsh alcohol and leaves the fruity depth behind."
+    "key": "cff626402eb7a5fd",
+    "orig": "Boiling the wine drives off most of the alcohol and leaves the fruity depth behind.",
+    "coach": "[warmly] Boiling the wine drives off most of the alcohol and leaves the fruity depth behind."
   },
   {
     "key": "d64f850788333b75",
@@ -61170,9 +61145,9 @@
     "coach": "[warmly] Chilling takes hours, so this is a dessert you start early, and the blowtorch is the fun part."
   },
   {
-    "key": "0fa3fe4fff437553",
-    "orig": "This serves 2 and takes about 300 minutes. You need 250 ml double cream, 1 teaspoon vanilla bean paste, 3 egg yolks, 40 g caster sugar, 30 g caster sugar, for the topping.",
-    "coach": "[low voice] This serves 2 and takes about 300 minutes. You need 250 ml double cream, 1 teaspoon vanilla bean paste, 3 egg yolks, 40 g caster sugar, 30 g caster sugar, for the topping."
+    "key": "62d77fe980e5ac16",
+    "orig": "This serves 2 and takes about 5 hours. You need 250 ml double cream, 1 teaspoon vanilla bean paste, 3 egg yolks, 40 g caster sugar, 30 g caster sugar, for the topping.",
+    "coach": "[warmly] This serves 2 and takes about 5 hours. You need 250 ml double cream, 1 teaspoon vanilla bean paste, 3 egg yolks, 40 g caster sugar, 30 g caster sugar, for the topping."
   },
   {
     "key": "33d133b8d15cf719",
@@ -63095,9 +63070,9 @@
     "coach": "[low voice] The oil should be hot enough to sizzle, but not smoking."
   },
   {
-    "key": "a6a641824c4d9712",
-    "orig": "A hot pan seals the outside quickly. Cool oil makes greasy falafel.",
-    "coach": "[warmly] A hot pan seals the outside quickly. Cool oil makes greasy falafel."
+    "key": "65fc50418c9aebc7",
+    "orig": "A hot pan crisps the outside quickly. Cool oil makes greasy falafel.",
+    "coach": "[warmly] A hot pan crisps the outside quickly. Cool oil makes greasy falafel."
   },
   {
     "key": "f32c5245bfe77a12",
@@ -65485,9 +65460,9 @@
     "coach": "[low voice] Pour it over ice and dust it with cinnamon, and it makes a proper cooler for a warm day."
   },
   {
-    "key": "f6e1697b08aabba5",
-    "orig": "This serves 4 and takes about 260 minutes. You need 150 g long-grain white rice, 1 cinnamon stick, 500 ml hot water, 500 ml cold water, 4 tablespoons caster sugar.",
-    "coach": "[warmly] This serves 4 and takes about 260 minutes. You need 150 g long-grain white rice, 1 cinnamon stick, 500 ml hot water, 500 ml cold water, 4 tablespoons caster sugar."
+    "key": "1fc0621b3febf864",
+    "orig": "This serves 4 and takes about 4 hours and 20 minutes. You need 150 g long-grain white rice, 1 cinnamon stick, 500 ml hot water, 500 ml cold water, 4 tablespoons caster sugar.",
+    "coach": "[warmly] This serves 4 and takes about 4 hours and 20 minutes. You need 150 g long-grain white rice, 1 cinnamon stick, 500 ml hot water, 500 ml cold water, 4 tablespoons caster sugar."
   },
   {
     "key": "a0374fb1d38a1e00",
@@ -66395,9 +66370,9 @@
     "coach": "[low voice] A couple of cardamom pods and a bay leaf make plain rice smell like something special."
   },
   {
-    "key": "37103e07fdd77749",
-    "orig": "This serves 2 and takes about 30 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods.",
-    "coach": "[warmly] This serves 2 and takes about 30 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods."
+    "key": "a6072feddb50d568",
+    "orig": "This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods.",
+    "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods."
   },
   {
     "key": "7040befb4877590c",
@@ -67265,9 +67240,9 @@
     "coach": "[low voice] Be patient and chill it for at least two hours, since a warm slice just slumps."
   },
   {
-    "key": "025b53782321ca21",
-    "orig": "This serves 8 and takes about 210 minutes. You need 200 g digestive biscuits, 90 g butter, 3 egg yolks, 400 g tin of sweetened condensed milk, 5 limes.",
-    "coach": "[warmly] This serves 8 and takes about 210 minutes. You need 200 g digestive biscuits, 90 g butter, 3 egg yolks, 400 g tin of sweetened condensed milk, 5 limes."
+    "key": "d9aeb9170e06b3c4",
+    "orig": "This serves 8 and takes about 3 and a half hours. You need 200 g digestive biscuits, 90 g butter, 3 egg yolks, 400 g tin of sweetened condensed milk, 5 limes.",
+    "coach": "[warmly] This serves 8 and takes about 3 and a half hours. You need 200 g digestive biscuits, 90 g butter, 3 egg yolks, 400 g tin of sweetened condensed milk, 5 limes."
   },
   {
     "key": "a591f5b78fd52267",
@@ -68080,9 +68055,9 @@
     "coach": "[warmly] The thick coconut sauce on top is slightly salty, which makes the sweet mango taste sweeter."
   },
   {
-    "key": "1c4436a6a97cfe2f",
-    "orig": "This serves 2 and takes about 90 minutes. You need 150 g glutinous (sticky) rice, 250 ml coconut milk, 3 tablespoons caster sugar, 1 2 teaspoon salt, 2 ripe mangoes.",
-    "coach": "[low voice] This serves 2 and takes about 90 minutes. You need 150 g glutinous (sticky) rice, 250 ml coconut milk, 3 tablespoons caster sugar, 1 2 teaspoon salt, 2 ripe mangoes."
+    "key": "c1f51381d1e83677",
+    "orig": "This serves 2 and takes about 90 minutes. You need 150 g glutinous (sticky) rice, 250 ml coconut milk, 3 tablespoons caster sugar, half a teaspoon salt, 2 ripe mangoes.",
+    "coach": "[warmly] This serves 2 and takes about 90 minutes. You need 150 g glutinous (sticky) rice, 250 ml coconut milk, 3 tablespoons caster sugar, half a teaspoon salt, 2 ripe mangoes."
   },
   {
     "key": "1d260803b0d76f76",
@@ -69565,9 +69540,9 @@
     "coach": "[low voice] Give it fifteen minutes to rest before you cut, and the slices will stand up on the plate."
   },
   {
-    "key": "1360a6caf57a24b5",
-    "orig": "This serves 4 and takes about 120 minutes. You need 2 large aubergines, about 700 g in all, 4 tablespoons olive oil, 1 onion, 2 cloves garlic, 500 g minced lamb.",
-    "coach": "[warmly] This serves 4 and takes about 120 minutes. You need 2 large aubergines, about 700 g in all, 4 tablespoons olive oil, 1 onion, 2 cloves garlic, 500 g minced lamb."
+    "key": "720803657af5a0fc",
+    "orig": "This serves 4 and takes about 2 hours. You need 2 large aubergines, about 700 g in all, 4 tablespoons olive oil, 1 onion, 2 cloves garlic, 500 g minced lamb.",
+    "coach": "[warmly] This serves 4 and takes about 2 hours. You need 2 large aubergines, about 700 g in all, 4 tablespoons olive oil, 1 onion, 2 cloves garlic, 500 g minced lamb."
   },
   {
     "key": "017de3c9d6d80df2",
@@ -71135,9 +71110,9 @@
     "coach": "[low voice] Leave the pavlova to cool in the switched-off oven, and it is much less likely to crack."
   },
   {
-    "key": "90a6b09a140f0f41",
-    "orig": "This serves 6 and takes about 160 minutes. You need 4 egg whites, at room temperature, 200 g caster sugar, 1 teaspoon cornflour, 1 teaspoon white wine vinegar, 1 teaspoon vanilla extract.",
-    "coach": "[warmly] This serves 6 and takes about 160 minutes. You need 4 egg whites, at room temperature, 200 g caster sugar, 1 teaspoon cornflour, 1 teaspoon white wine vinegar, 1 teaspoon vanilla extract."
+    "key": "bffb50c4677d8058",
+    "orig": "This serves 6 and takes about 2 hours and 40 minutes. You need 4 egg whites, at room temperature, 200 g caster sugar, 1 teaspoon cornflour, 1 teaspoon white wine vinegar, 1 teaspoon vanilla extract.",
+    "coach": "[warmly] This serves 6 and takes about 2 hours and 40 minutes. You need 4 egg whites, at room temperature, 200 g caster sugar, 1 teaspoon cornflour, 1 teaspoon white wine vinegar, 1 teaspoon vanilla extract."
   },
   {
     "key": "18183119fdfa2de6",
@@ -71375,9 +71350,9 @@
     "coach": "[low voice] This serves 2 and takes about 10 minutes. You need 2 frozen ripe bananas, sliced before freezing, 300 ml cold milk, 250 g plain Greek yogurt, 3 tablespoons smooth peanut butter, 40 g rolled oats."
   },
   {
-    "key": "350f27c753d7d6cf",
-    "orig": "And 1 tablespoon honey, 1 2 teaspoon ground cinnamon.",
-    "coach": "[warmly] And 1 tablespoon honey, 1 2 teaspoon ground cinnamon."
+    "key": "2c750116bc730eac",
+    "orig": "And 1 tablespoon honey, half a teaspoon ground cinnamon.",
+    "coach": "[warmly] And 1 tablespoon honey, half a teaspoon ground cinnamon."
   },
   {
     "key": "ff32cd52fa31fc51",
@@ -72000,9 +71975,9 @@
     "coach": "[warmly] Check one dumpling by cutting it open. The pork should be grey, with clear juices."
   },
   {
-    "key": "e64b88b1f3ba3c6a",
-    "orig": "Does the filling read 71 degrees, with no pink inside?",
-    "coach": "[low voice] Does the filling read 71 degrees, with no pink inside?"
+    "key": "4edc9d7ae1338fb8",
+    "orig": "Does the filling read 71 degrees Celsius, or 160 Fahrenheit, with no pink inside?",
+    "coach": "[warmly] Does the filling read 71 degrees Celsius, or 160 Fahrenheit, with no pink inside?"
   },
   {
     "key": "f644c9df230b79d4",
@@ -72725,9 +72700,9 @@
     "coach": "[low voice] Most of the time here is chilling, and a knife dipped in hot water slices it neatly."
   },
   {
-    "key": "acf0a551b9f9f048",
-    "orig": "This serves 8 and takes about 180 minutes. You need 200 g digestive biscuits, 90 g butter, melted, 250 g dark chocolate, about 70 percent cocoa, 300 ml double cream, 30 g soft butter.",
-    "coach": "[warmly] This serves 8 and takes about 180 minutes. You need 200 g digestive biscuits, 90 g butter, melted, 250 g dark chocolate, about 70 percent cocoa, 300 ml double cream, 30 g soft butter."
+    "key": "572f02bd2d8cfaba",
+    "orig": "This serves 8 and takes about 3 hours. You need 200 g digestive biscuits, 90 g butter, melted, 250 g dark chocolate, about 70 percent cocoa, 300 ml double cream, 30 g soft butter.",
+    "coach": "[warmly] This serves 8 and takes about 3 hours. You need 200 g digestive biscuits, 90 g butter, melted, 250 g dark chocolate, about 70 percent cocoa, 300 ml double cream, 30 g soft butter."
   },
   {
     "key": "67c969302094a1e3",
@@ -74075,9 +74050,9 @@
     "coach": "[low voice] A little flaky salt on top before they bake, and they are best eaten warm."
   },
   {
-    "key": "249505da31738bea",
-    "orig": "This serves 4 and takes about 90 minutes. You need 300 g strong white bread flour, 1 1 2 teaspoons fast-action dried yeast, 1 teaspoon caster sugar, 1 teaspoon fine salt, 180 ml warm water.",
-    "coach": "[warmly] This serves 4 and takes about 90 minutes. You need 300 g strong white bread flour, 1 1 2 teaspoons fast-action dried yeast, 1 teaspoon caster sugar, 1 teaspoon fine salt, 180 ml warm water."
+    "key": "7eac53bee36f2241",
+    "orig": "This serves 4 and takes about 90 minutes. You need 300 g strong white bread flour, one and a half teaspoons fast-action dried yeast, 1 teaspoon caster sugar, 1 teaspoon fine salt, 180 ml warm water.",
+    "coach": "[warmly] This serves 4 and takes about 90 minutes. You need 300 g strong white bread flour, one and a half teaspoons fast-action dried yeast, 1 teaspoon caster sugar, 1 teaspoon fine salt, 180 ml warm water."
   },
   {
     "key": "61df739a7ed5ebf4",
@@ -74230,9 +74205,9 @@
     "coach": "[warmly] Do not touch the bath with bare hands. The water is hot and the soda irritates the skin."
   },
   {
-    "key": "5d6e24ed31e48f42",
-    "orig": "Is the water at a steady boil?",
-    "coach": "[low voice] Is the water at a steady boil?"
+    "key": "b733cf182220a554",
+    "orig": "Has the foam settled?",
+    "coach": "[warmly] Has the foam settled?"
   },
   {
     "key": "d36c925a000f48ad",
@@ -76170,9 +76145,9 @@
     "coach": "[warmly] It needs a good chill to soak properly, so this is a cake you make well ahead."
   },
   {
-    "key": "094fab3bfce224a9",
-    "orig": "This serves 9 and takes about 240 minutes. You need 5 eggs, 150 g caster sugar, 150 g plain flour, 1 1 2 teaspoons baking powder, 60 ml whole milk, for the batter.",
-    "coach": "[low voice] This serves 9 and takes about 240 minutes. You need 5 eggs, 150 g caster sugar, 150 g plain flour, 1 1 2 teaspoons baking powder, 60 ml whole milk, for the batter."
+    "key": "5d54ac59f7d87897",
+    "orig": "This serves 9 and takes about 4 hours. You need 5 eggs, 150 g caster sugar, 150 g plain flour, one and a half teaspoons baking powder, 60 ml whole milk, for the batter.",
+    "coach": "[warmly] This serves 9 and takes about 4 hours. You need 5 eggs, 150 g caster sugar, 150 g plain flour, one and a half teaspoons baking powder, 60 ml whole milk, for the batter."
   },
   {
     "key": "a1b4b464afb45452",
@@ -77540,9 +77515,9 @@
     "coach": "[warmly] Cut the diamonds before it bakes, since cutting crisp baklava afterwards just breaks it."
   },
   {
-    "key": "f31efd45186f82f4",
-    "orig": "This serves 12 and takes about 180 minutes. You need 250 g filo pastry, thawed, 150 g unsalted butter, 150 g walnuts, 100 g shelled pistachios, 1 teaspoon ground cinnamon.",
-    "coach": "[low voice] This serves 12 and takes about 180 minutes. You need 250 g filo pastry, thawed, 150 g unsalted butter, 150 g walnuts, 100 g shelled pistachios, 1 teaspoon ground cinnamon."
+    "key": "7546d06b5153ef66",
+    "orig": "This serves 12 and takes about 3 hours. You need 250 g filo pastry, thawed, 150 g unsalted butter, 150 g walnuts, 100 g shelled pistachios, 1 teaspoon ground cinnamon.",
+    "coach": "[warmly] This serves 12 and takes about 3 hours. You need 250 g filo pastry, thawed, 150 g unsalted butter, 150 g walnuts, 100 g shelled pistachios, 1 teaspoon ground cinnamon."
   },
   {
     "key": "3fada412bfd837cb",
@@ -78398,5 +78373,250 @@
     "key": "b67a2e2f64ee18f3",
     "orig": "Stir the jug before pouring, since the flavour settles.",
     "coach": "[warmly] Stir the jug before pouring, since the flavour settles."
+  },
+  {
+    "key": "0e85f7d2e491101f",
+    "orig": "Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
+    "coach": "[warmly] Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink."
+  },
+  {
+    "key": "d43ecb49ca7f6562",
+    "orig": "Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat.",
+    "coach": "[warmly] Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat."
+  },
+  {
+    "key": "1193dc57f97daa20",
+    "orig": "Breast meat goes from juicy to dry quickly. No thermometer? Cut into the thickest part. It should be white all through, with clear juices.",
+    "coach": "[warmly] Breast meat goes from juicy to dry quickly. No thermometer? Cut into the thickest part. It should be white all through, with clear juices."
+  },
+  {
+    "key": "0246d4400c1bb2ae",
+    "orig": "Does the thickest part read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest part read 74 degrees Celsius, or 165 Fahrenheit?"
+  },
+  {
+    "key": "cc06c4b84948ad24",
+    "orig": "Keep breaking up the bigger clumps as you stir. No thermometer? Cut the biggest piece open. It should be white all through.",
+    "coach": "[warmly] Keep breaking up the bigger clumps as you stir. No thermometer? Cut the biggest piece open. It should be white all through."
+  },
+  {
+    "key": "f0c3b85d0a5fb106",
+    "orig": "Do the largest pieces read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Do the largest pieces read 74 degrees Celsius, or 165 Fahrenheit?"
+  },
+  {
+    "key": "37bf2ee1861077cd",
+    "orig": "Browning is where the flavour lives. No thermometer? Break a big piece open. It should be brown all through, with no pink.",
+    "coach": "[warmly] Browning is where the flavour lives. No thermometer? Break a big piece open. It should be brown all through, with no pink."
+  },
+  {
+    "key": "b4c9bf31c162a238",
+    "orig": "Is the beef browned and reading 71 degrees Celsius, or 160 Fahrenheit?",
+    "coach": "[warmly] Is the beef browned and reading 71 degrees Celsius, or 160 Fahrenheit?"
+  },
+  {
+    "key": "0a987bc523819ac0",
+    "orig": "Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
+    "coach": "[warmly] Put the chicken breasts on a board and trim off any thin tail, so each one is about the same thickness all over. Do not rinse raw chicken, as rinsing only splashes germs around the sink."
+  },
+  {
+    "key": "9896a4c4a824682f",
+    "orig": "Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables.",
+    "coach": "[warmly] Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables."
+  },
+  {
+    "key": "7dd205f58762ceda",
+    "orig": "Let it bubble hard for a minute so the harsh alcohol smell fades. Some alcohol always stays.",
+    "coach": "[warmly] Let it bubble hard for a minute so the harsh alcohol smell fades. Some alcohol always stays."
+  },
+  {
+    "key": "7987e43500ee2e54",
+    "orig": "Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once. Never leave hot oil alone."
+  },
+  {
+    "key": "ccf0fa12859b4576",
+    "orig": "Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone.",
+    "coach": "[warmly] Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone."
+  },
+  {
+    "key": "5fe4084f6a8c99ae",
+    "orig": "Fluff the rice with a fork. Put leftovers in the fridge within an hour, eat them within a day, and reheat until steaming hot.",
+    "coach": "[warmly] Fluff the rice with a fork. Put leftovers in the fridge within an hour, eat them within a day, and reheat until steaming hot."
+  },
+  {
+    "key": "3aff87187f08f361",
+    "orig": "Cover the rice with a damp cloth, and let it cool to body temperature before using it. Use it the same day.",
+    "coach": "[warmly] Cover the rice with a damp cloth, and let it cool to body temperature before using it. Use it the same day."
+  },
+  {
+    "key": "65be51268392cd63",
+    "orig": "Pour the horchata over ice in tall glasses and dust each one with ground cinnamon. Keep leftovers in the fridge and drink them within two days.",
+    "coach": "[warmly] Pour the horchata over ice in tall glasses and dust each one with ground cinnamon. Keep leftovers in the fridge and drink them within two days."
+  },
+  {
+    "key": "1772d9252c7a5bba",
+    "orig": "Whisk the egg yolks, the lemon juice and a splash of water in a heatproof bowl. Skip this sauce and runny yolks for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Whisk the egg yolks, the lemon juice and a splash of water in a heatproof bowl. Skip this sauce and runny yolks for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "f3b2fc21c1675c08",
+    "orig": "Poach the eggs for about three minutes, until the whites are set and the yolks still wobble. Cook them firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Poach the eggs for about three minutes, until the whites are set and the yolks still wobble. Cook them firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "3d97aa4364e14251",
+    "orig": "Chop the dill, and crack each egg into its own small cup. Cook the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Chop the dill, and crack each egg into its own small cup. Cook the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "b061ef41e8caab6d",
+    "orig": "Heat the rest of the oil in the same pan over medium heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Heat the rest of the oil in the same pan over medium heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "8ad4751a3bb0a6a5",
+    "orig": "Melt the rest of the butter in the frying pan over medium heat until it foams. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Melt the rest of the butter in the frying pan over medium heat until it foams. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "ee5284a1b63d4466",
+    "orig": "Lower the eggs into a saucepan of gently boiling water and boil for six minutes. Boil them for ten minutes instead for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Lower the eggs into a saucepan of gently boiling water and boil for six minutes. Boil them for ten minutes instead for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "db76beb322b833df",
+    "orig": "Melt half the butter in a small nonstick saucepan over low heat. Cook the eggs firm, and skip the salmon, for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Melt half the butter in a small nonstick saucepan over low heat. Cook the eggs firm, and skip the salmon, for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "046883fe2eace0e5",
+    "orig": "Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "b109d2999816e0f5",
+    "orig": "Move the hash browns to a warm plate and wipe out the pan. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Move the hash browns to a warm plate and wipe out the pan. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "0ae8fa60967ab26a",
+    "orig": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft. Cook the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft. Cook the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "d97500623a203643",
+    "orig": "Bring a small pot of water to a gentle boil. All three eggs end soft, so cook them firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Bring a small pot of water to a gentle boil. All three eggs end soft, so cook them firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "4781037c547cd72b",
+    "orig": "Take the chicken out of its packaging and pat it very dry all over, inside and out, with paper towels. Do not rinse the bird.",
+    "coach": "[warmly] Take the chicken out of its packaging and pat it very dry all over, inside and out, with paper towels. Do not rinse the bird."
+  },
+  {
+    "key": "6bea2031f309e16a",
+    "orig": "Lower the eggs into a saucepan of boiling water and boil for nine minutes. When the timer rings, lift them into cold water.",
+    "coach": "[warmly] Lower the eggs into a saucepan of boiling water and boil for nine minutes. When the timer rings, lift them into cold water."
+  },
+  {
+    "key": "9a7b3a35411a024f",
+    "orig": "Fish out the bay leaves. Press a chunk of beef with a spoon: it should fall apart. Taste, adjust the salt, and ladle the stew into bowls.",
+    "coach": "[warmly] Fish out the bay leaves. Press a chunk of beef with a spoon: it should fall apart. Taste, adjust the salt, and ladle the stew into bowls."
+  },
+  {
+    "key": "cf5665ff0a488842",
+    "orig": "Always start dry. The water test needs a bare pan, and the oil goes in once the pan is hot.",
+    "coach": "[warmly] Always start dry. The water test needs a bare pan, and the oil goes in once the pan is hot."
+  },
+  {
+    "key": "060e54ae83e8dcfc",
+    "orig": "Resting lets the meat cool a little, so more juice stays in it and less runs onto the board.",
+    "coach": "[warmly] Resting lets the meat cool a little, so more juice stays in it and less runs onto the board."
+  },
+  {
+    "key": "8cfef96f8474d484",
+    "orig": "Resting on the plate lets the meat cool a little, so less juice runs out and every slice stays moist.",
+    "coach": "[warmly] Resting on the plate lets the meat cool a little, so less juice runs out and every slice stays moist."
+  },
+  {
+    "key": "5d69ed36ac1076b1",
+    "orig": "It keeps cooking a little as it rests, and less juice runs out when you slice it.",
+    "coach": "[warmly] It keeps cooking a little as it rests, and less juice runs out when you slice it."
+  },
+  {
+    "key": "0fde56ee8f823728",
+    "orig": "Grate the cheese finely into a mixing bowl. The eggs barely cook, so use pasteurised ones for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Grate the cheese finely into a mixing bowl. The eggs barely cook, so use pasteurised ones for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "d115555cae3006ff",
+    "orig": "Heat half the vegetable oil in a large non-stick frying pan over medium-high heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Heat half the vegetable oil in a large non-stick frying pan over medium-high heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "1755fb30ab865c97",
+    "orig": "This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup.",
+    "coach": "[warmly] This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup."
+  },
+  {
+    "key": "c6a9d3d55b7b2990",
+    "orig": "And 1 tablespoon olive oil, salt and pepper.",
+    "coach": "[warmly] And 1 tablespoon olive oil, salt and pepper."
+  },
+  {
+    "key": "df0fe7c3279122f8",
+    "orig": "You need a heavy frying pan, steel or cast iron, not non-stick, a little water, 1 teaspoon oil.",
+    "coach": "[warmly] You need a heavy frying pan, steel or cast iron, not non-stick, a little water, 1 teaspoon oil."
+  },
+  {
+    "key": "ac28beac50222602",
+    "orig": "This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml.",
+    "coach": "[warmly] This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml."
+  },
+  {
+    "key": "428f12ddefab7477",
+    "orig": "And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt.",
+    "coach": "[warmly] And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt."
+  },
+  {
+    "key": "20772322d7005cf4",
+    "orig": "This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach.",
+    "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach."
+  },
+  {
+    "key": "8b5f321bb699cb55",
+    "orig": "This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup. And 2 tablespoons tomato paste, 200 g dried pasta, such as tagliatelle or spaghetti, 30 g Parmesan cheese, 1 tablespoon olive oil, salt.",
+    "coach": "[warmly] This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup. And 2 tablespoons tomato paste, 200 g dried pasta, such as tagliatelle or spaghetti, 30 g Parmesan cheese, 1 tablespoon olive oil, salt."
+  },
+  {
+    "key": "5d7a2d057967fd03",
+    "orig": "This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil. And 2 teaspoons ground cumin, 2 tomatoes, 1 lime, 1 small avocado, 4 tablespoons plain yogurt. And a small handful of coriander, salt.",
+    "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil. And 2 teaspoons ground cumin, 2 tomatoes, 1 lime, 1 small avocado, 4 tablespoons plain yogurt. And a small handful of coriander, salt."
+  },
+  {
+    "key": "3d7ce001c2ec896f",
+    "orig": "This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, 1/2 teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary. And flaky sea salt.",
+    "coach": "[warmly] This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, 1/2 teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary. And flaky sea salt."
+  },
+  {
+    "key": "f5597d8e356793ce",
+    "orig": "This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods. And 1 bay leaf, half a teaspoon salt, a small handful of coriander.",
+    "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods. And 1 bay leaf, half a teaspoon salt, a small handful of coriander."
+  },
+  {
+    "key": "7aa06dbc006ab342",
+    "orig": "This serves 2 and takes about 55 minutes. You need 4 boneless, skin-on chicken thighs, 500 g small potatoes, 3 cloves garlic, 1 lemon, 2 tablespoons butter. And 1 tablespoon olive oil, salt and pepper.",
+    "coach": "[warmly] This serves 2 and takes about 55 minutes. You need 4 boneless, skin-on chicken thighs, 500 g small potatoes, 3 cloves garlic, 1 lemon, 2 tablespoons butter. And 1 tablespoon olive oil, salt and pepper."
+  },
+  {
+    "key": "ff892c6bd4c83c81",
+    "orig": "This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml. And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt.",
+    "coach": "[warmly] This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml. And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt."
+  },
+  {
+    "key": "bce30c9dc930bdd3",
+    "orig": "This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach. And 2 tablespoons butter, 1 tablespoon oil, salt and pepper.",
+    "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach. And 2 tablespoons butter, 1 tablespoon oil, salt and pepper."
   }
 ]

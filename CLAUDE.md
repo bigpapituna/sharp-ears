@@ -4203,3 +4203,28 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Open: Liam's render of needs_recording_237.json (and the 51 old `_s`), then stage_library.py and stage_coach_audio.py --sort;
   the new recipes' photos (accept, rerun stage_library.py, upload what changed) and step clips; the upload of
   D:\ai\sharp-ears-media.
+
+## cook-safety: the QA audit's content fixes (2026-11-25, branch `cook-safety` from 2.37.0; not released, nothing recorded or uploaded)
+- Source: sharp-ears-audit content.md and lines.md. Every spoken line that changed is a row of sharp-ears-audit/rerecord.jsonl (recipe, where,
+  kind, old, new, spoken words, key, why; `replaces_existing_take` = same key, the coach's added words changed, so the old take must be
+  overwritten; `spelling only` = same sound, copy the take to the new key). Display-only changes (allergens, minutes, timers, ingredient
+  amounts) are in sharp-ears-audit/content-changes.md. The library's 198 recipes were edited in `Claude Code\recipes` (not a git repo);
+  `stage_library.py` rebuilds the media host from them.
+- A changed plain line is a new key (`SpokenCatalog.key`): its coach row replaced the old one in coach_cooking.json (and the library recipe's
+  coach.json) and a row for it went into scripts/liam_cooking_gap.json, so CookingVoiceTest (afterdark) still lists what is unrecorded.
+  A coach-words-only change (chuckle tag off a safety line, "Slow hips") keeps the key: its take is recorded, so it is not in the gap list.
+- Content: raw poultry and mince dinners say 74 C / 165 F (71 C / 160 F for beef and pork mince) with a no-thermometer fallback in chat and a
+  wash-hands-and-board step; smash burgers by time (a minute and a half a side) plus a probe reading, not colour; allergens on the 12
+  dinners; alcohol on wine, ale and mirin dishes, caffeine on masala-chai, "most of the alcohol" not "cooks off"; one third full and never
+  leave hot oil alone in the text of every deep-fry; cooling and use-within lines for rice and lunchbox food; one runny-egg line in 13 dishes.
+- Code: `engine/cooking/SpokenAmounts.kt`. `needs()` gave the voice `spokenTheory(caption)`, which turns "1/2" into "1 2" (the music rule for
+  "4/4"): 39 what-you-need lines said "1 2 teaspoon" or "1 1 2 tablespoons" (7 of them the latter). `Scene.say` of a what-you-need scene is now `spokenAmounts` (words:
+  "one and a half", "half a teaspoon", "a quarter of an onion") and `spokenMinutes` (2 hours and up in hours); the caption keeps the digits.
+  SpokenAmountsTest pins it for every bundled recipe. This changes 73 what-you-need scene lines (68 of the 280 recipes + 5 of Trending W45) and 17 whole-step what-you-need texts that changed with an ingredient list.
+- Tests: packs-spoken-keys.txt regenerated (bundled step and what-you-need keys changed, the only legitimate cause); deep-frying step 6 is now 360 s so
+  its checkIn is 120 (CourseContentTest, BasicsTest).
+- Afterdark tests (`-Psharpears.afterdark=true`, targeted Cook/Coach/Heat/Notes/Spoken/Packs/Course/Basics, 334): all pass except
+  CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines and CookAudioTest.everyHostedLineIsAskedForByALessonARecipeOrAPack, which fail on
+  purpose until the old takes of the replaced lines are deleted (the `old_key` of every rerecord.jsonl row; about 195 hosted takes and the
+  note's): they are the takes of lines that no longer exist. heat.json re-keyed for the two bag lines whose words changed (the tease-company
+  reaction, the "You smell like dinner now" note). Keyless: 2,343 tests, 1 failed (PopPrivateTest, which fails on any keyless checkout by design).

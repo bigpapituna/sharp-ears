@@ -34,7 +34,7 @@
     {
       "text": "Melt a little butter in a large pot over medium heat, add the vegetables, cover with a lid ajar and cook for about five minutes, until soft but not coloured.",
       "seconds": 330,
-      "timer": false,
+      "timer": true,
       "checkIn": 120,
       "chat": "Sweating the vegetables softens them without browning, so the stock stays pale and delicate.",
       "ask": "Are the vegetables soft and see-through, with no colour?"

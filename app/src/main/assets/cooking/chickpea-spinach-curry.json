@@ -8,6 +8,9 @@
     "comfort"
   ],
   "pairing": "A cold lager or a mango lassi, something warm with a slow, steady beat",
+  "allergens": [
+    "milk"
+  ],
   "ingredients": [
     "1 onion",
     "2 cloves garlic",

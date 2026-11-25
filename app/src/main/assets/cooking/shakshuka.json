@@ -9,6 +9,12 @@
     "date-night"
   ],
   "pairing": "Mint tea or a cold lager, something with a slow, rolling groove",
+  "allergens": [
+    "egg",
+    "milk",
+    "gluten",
+    "wheat"
+  ],
   "ingredients": [
     "1 onion",
     "3 cloves garlic",
@@ -95,7 +101,7 @@
       "chat": "Crack each egg into a cup first, so a stray shell can't end up in the sauce."
     },
     {
-      "text": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft.",
+      "text": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft. Cook the eggs firm for anyone pregnant, very young, elderly or unwell.",
       "seconds": 360,
       "timer": true,
       "checkIn": 120,

@@ -10,16 +10,23 @@
     "comfort"
   ],
   "pairing": "A glass of Pinot Grigio, something slow and jazzy with brushed drums",
+  "allergens": [
+    "milk",
+    "celery",
+    "sulphites",
+    "alcohol"
+  ],
   "ingredients": [
-    "1 cup risotto rice, such as arborio",
+    "1 cup risotto rice, about 200 g, such as arborio",
     "1 onion",
     "2 cloves garlic",
-    "4 cups warm vegetable stock",
-    "half a cup of dry white wine",
+    "4 cups warm vegetable stock, about 1 litre",
+    "half a cup of dry white wine, about 120 ml",
     "2 tablespoons butter",
     "50 g Parmesan cheese",
     "1 lemon",
-    "1 tablespoon olive oil"
+    "1 tablespoon olive oil",
+    "salt"
   ],
   "skill": false,
   "steps": [

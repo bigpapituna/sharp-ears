@@ -9,6 +9,9 @@
     "comfort"
   ],
   "pairing": "A cold glass of Riesling, something sunny with a few horns",
+  "allergens": [
+    "milk"
+  ],
   "ingredients": [
     "4 boneless, skin-on chicken thighs",
     "500 g small potatoes",
@@ -16,8 +19,7 @@
     "1 lemon",
     "2 tablespoons butter",
     "1 tablespoon olive oil",
-    "salt and pepper",
-    "a handful of parsley"
+    "salt and pepper"
   ],
   "skill": false,
   "steps": [
@@ -45,14 +47,14 @@
       "ask": "Does a knife slide easily into a potato?"
     },
     {
-      "text": "Pat the chicken dry and season both sides with salt and pepper.",
+      "text": "Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink.",
       "seconds": 90,
       "timer": false,
       "checkIn": 0,
       "chat": "A dry surface is what lets the skin brown instead of steaming. Don't skip the paper towel."
     },
     {
-      "text": "Slice the garlic thinly and cut the lemon in half.",
+      "text": "Wash your hands and the board with hot, soapy water. Then slice the garlic thinly and cut the lemon in half.",
       "seconds": 90,
       "timer": false,
       "checkIn": 0
@@ -82,19 +84,19 @@
       "ask": "Is the skin golden, and does it lift easily from the pan?"
     },
     {
-      "text": "Flip the chicken and cook until the juices run clear, about five minutes.",
+      "text": "Flip the chicken and cook until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit, about five minutes.",
       "seconds": 300,
       "timer": true,
       "checkIn": 0,
-      "chat": "The chicken must cook all the way through, so wait for the juices to run clear.",
-      "ask": "Do the juices run clear when you press the thickest part?"
+      "chat": "No thermometer? Cut into the thickest piece. It should be white all through, with clear juices.",
+      "ask": "Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?"
     },
     {
       "text": "Lift the chicken onto a plate and cover it loosely with foil.",
       "seconds": 30,
       "timer": false,
       "checkIn": 0,
-      "chat": "Resting on the plate lets the juices settle back into the meat, so every slice stays moist."
+      "chat": "Resting on the plate lets the meat cool a little, so less juice runs out and every slice stays moist."
     },
     {
       "text": "Tip the potatoes into the pan and press each one flat with a spatula.",

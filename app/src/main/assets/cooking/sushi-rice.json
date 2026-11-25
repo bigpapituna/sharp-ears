@@ -9,7 +9,6 @@
     "3 tablespoons rice vinegar",
     "1 tablespoon sugar",
     "1 teaspoon salt",
-    "a piece of kombu, optional",
     "a wide shallow bowl and a wooden spoon"
   ],
   "skill": true,
@@ -76,7 +75,7 @@
       "ask": "Are the grains glossy and separate, not mashed?"
     },
     {
-      "text": "Cover the rice with a damp cloth, and let it cool to body temperature before using it.",
+      "text": "Cover the rice with a damp cloth, and let it cool to body temperature before using it. Use it the same day.",
       "seconds": 600,
       "timer": true,
       "checkIn": 120,

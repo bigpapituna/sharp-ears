@@ -81,7 +81,7 @@
     {
       "text": "Simmer the strained sauce for ten minutes more, until it is glossy and coats the back of a spoon.",
       "seconds": 600,
-      "timer": false,
+      "timer": true,
       "checkIn": 120,
       "chat": "This last reduction makes it a home version of demi-glace: darker, glossier and more concentrated.",
       "ask": "Does it coat the spoon, with a glossy shine?"
