@@ -368,7 +368,7 @@ private fun SearchBox(query: String, onQuery: (String) -> Unit) {
 internal const val DIET_NOTE = "Read from the ingredients. Parmesan, gelatine and a plain stock count as not vegetarian. Vegan needs a dish whose label lists what it contains."
 
 /** cook-find: what the filter sheet says under the allergens: an unlabelled dish is unknown, never free of them. */
-internal const val ALLERGEN_NOTE = "A dish shows only when its label says it has none of these, \"may contain\" included. The dishes built into the app have no label yet, so they stay hidden while one is on. Always check the packets too."
+internal const val ALLERGEN_NOTE = "A dish shows only when its label says it has none of these, \"may contain\" included. A dish with no allergen label stays hidden while one is on. Always check the packets too."
 
 /** cook-find: the line under Tonight's filters while one is on: how many fit, and how many are hidden for want of a label. */
 internal fun fitLine(f: Filtered): String = (if (f.shown.isEmpty()) "No dish fits all of these. Try fewer." else "${plural(f.shown.size, "dish", "dishes")} fit.") +

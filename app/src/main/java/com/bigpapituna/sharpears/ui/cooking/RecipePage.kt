@@ -56,6 +56,7 @@ import com.bigpapituna.sharpears.engine.cooking.COOK_PREFIX
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
 import com.bigpapituna.sharpears.engine.cooking.Recipe
+import com.bigpapituna.sharpears.engine.cooking.AllergenLine
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.Servings
@@ -123,9 +124,14 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                 Text("You need", style = MaterialTheme.typography.labelLarge, color = c.primary)
                 lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
             }
-            if (r.allergens.isNotEmpty()) Text("Contains ${r.allergens.joinToString(", ")}", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-            // cook-find: a dish with no label says so; an empty page line read as "nothing in it" (DishFilters counts it as unknown).
-            else if (!r.allergensLabelled) Text(NO_ALLERGEN_LABEL, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            // walk-238 (the line was small and grey like a footnote, and said "gluten, wheat"): safety information, so it has a heading
+            // and body-size ink, and reads as a packet does (AllergenLine).
+            if (r.allergens.isNotEmpty() || !r.allergensLabelled) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Allergens", style = MaterialTheme.typography.labelLarge, color = c.primary, modifier = Modifier.semantics { heading() })
+                if (r.allergens.isNotEmpty()) Text(AllergenLine.of(r.allergens), style = MaterialTheme.typography.bodyLarge, color = c.onSurface)
+                // cook-find: a dish with no label says so; an empty page line read as "nothing in it" (DishFilters counts it as unknown).
+                else if (!r.allergensLabelled) Text(NO_ALLERGEN_LABEL, style = MaterialTheme.typography.bodyLarge, color = c.onSurface)
+            }
             if (skills.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     Text("Uses", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
