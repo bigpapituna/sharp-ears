@@ -146,7 +146,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
                 }
             }
             // cook-find: Download for offline (RecipeDownloads.kt): its clips, step photos and, for a grown-up, Liam's lines.
-            OfflineRow(r)
+            OfflineRow(r, kitchen)
             // 2.22: how much the coach says while you cook, kept per profile.
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("While you cook", style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)

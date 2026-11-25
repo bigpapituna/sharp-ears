@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -29,9 +30,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -41,6 +45,11 @@ import com.bigpapituna.sharpears.BuildConfig
 import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.audio.Narration
+import com.bigpapituna.sharpears.data.KitchenStore
+import com.bigpapituna.sharpears.data.Network
+import com.bigpapituna.sharpears.engine.cooking.DataGo
+import com.bigpapituna.sharpears.engine.cooking.DataPolicy
+import com.bigpapituna.sharpears.engine.cooking.DataUse
 import com.bigpapituna.sharpears.engine.cooking.Offline
 import com.bigpapituna.sharpears.engine.cooking.OfflineSet
 import com.bigpapituna.sharpears.engine.cooking.OfflineState
@@ -55,6 +64,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -77,6 +87,10 @@ object RecipeDownloads {
     val running = mutableStateMapOf<String, Pair<Int, Int>>()
     /** The recipes whose last download could not fetch everything. */
     val failed = mutableStateMapOf<String, Boolean>()
+    /** cook-find: the downloads asked for that wait for Wi-Fi (DataUse.WIFI_ONLY on mobile data) or for any network. */
+    val waiting = mutableStateMapOf<String, Boolean>()
+    /** How often a waiting download looks at the network again. */
+    private const val WAIT_POLL_MS = 5_000L
     /** Bumps when files are written or removed, so a page reads what is here again. */
     val version = mutableIntStateOf(0)
     private val jobs = ConcurrentHashMap<String, Job>()
@@ -88,13 +102,22 @@ object RecipeDownloads {
     /** [path] is in the mirror. */
     fun has(path: String): Boolean = MediaHost.root?.let { File(it, path).isFile } == true
 
-    /** Fetches [set] now ([voice]: the coach's units too; none for a kid, or when no coach speaks the kitchen). */
-    fun start(set: OfflineSet, voice: List<NarrationUnit>) {
+    /**
+     * Fetches [set] ([voice]: the coach's units too; none for a kid, or when no coach speaks the kitchen) once [go] says NOW
+     * (DataPolicy over the cook's answer and the network, asked again every few seconds while it says WAIT; the page asks the
+     * question itself before calling this).
+     */
+    fun start(set: OfflineSet, voice: List<NarrationUnit>, go: () -> DataGo) {
         val id = set.recipeId
         if (jobs[id]?.isActive == true) return
         failed.remove(id)
-        voice.forEach { Narration.want(it) }
         jobs[id] = scope.launch {
+            if (go() != DataGo.NOW) {
+                waiting[id] = true
+                Log.d(TAG, "offline: $id waits for Wi-Fi")
+                try { while (go() != DataGo.NOW) delay(WAIT_POLL_MS) } finally { waiting.remove(id) }
+            }
+            voice.forEach { Narration.want(it) }
             val todo = set.files.filterNot(::has)
             val done = AtomicInteger(set.files.size - todo.size)
             val ok = AtomicBoolean(true)
@@ -125,6 +148,7 @@ object RecipeDownloads {
     fun remove(set: OfflineSet) {
         jobs.remove(set.recipeId)?.cancel()
         running.remove(set.recipeId)
+        waiting.remove(set.recipeId)
         failed.remove(set.recipeId)
         scope.launch {
             val root = MediaHost.root ?: return@launch
@@ -142,6 +166,12 @@ internal object OfflineCopy {
     const val NO_VOICE = "Its clips and step photos, so it cooks without a signal."
     const val READY = "Saved for offline"
     const val FAILED = "Some of it did not download. Check the connection and try again."
+    const val WAITING = "Waiting for Wi-Fi to download"
+    const val ASK_TITLE = "Use mobile data?"
+    const val ASK_TEXT = "This recipe is a few megabytes. Download it now on mobile data, or wait for Wi-Fi? The app remembers your answer."
+    const val WIFI = "Wait for Wi-Fi"
+    const val MOBILE = "Use mobile data"
+    fun setting(use: DataUse) = if (use == DataUse.MOBILE_OK) "Downloads may use mobile data." else "Downloads wait for Wi-Fi."
     fun running(percent: Int) = "Downloading for offline: $percent%"
 }
 
@@ -150,8 +180,12 @@ internal object OfflineCopy {
  * without a media host. A kid's or a big kid's profile downloads the pictures only, never the coach.
  */
 @Composable
-internal fun OfflineRow(r: Recipe, modifier: Modifier = Modifier) {
+internal fun OfflineRow(r: Recipe, kitchen: KitchenStore, modifier: Modifier = Modifier) {
     if (BuildConfig.MEDIA_BASE_URL.isEmpty()) return
+    val app = LocalContext.current.applicationContext
+    var asking by remember { mutableStateOf(false) }
+    val use = remember(kitchen.version.intValue) { kitchen.dataUse }
+    val go = { DataPolicy.go(kitchen.dataUse, Network.online(app), Network.unmetered(app)) }
     val who = LocalProfile.current
     val grownUp = who.kind == ProfileKind.ADULT && !who.isKid && !who.bigKid
     val voice = grownUp && com.bigpapituna.sharpears.extras.Extras.narratesCooking()
@@ -164,7 +198,10 @@ internal fun OfflineRow(r: Recipe, modifier: Modifier = Modifier) {
     RecipeDownloads.version.intValue    // read here: a file written or removed draws the row again
     val run = RecipeDownloads.running[r.id]
     val voiceMissing = if (!set.voice) false else units.map { Narration.missing(it) }.let { m -> if (true in m) true else if (null in m) null else false }
-    val state = Offline.state(set, RecipeDownloads::has, voiceMissing, running = run != null, failed = RecipeDownloads.failed[r.id] == true)
+    val state = Offline.state(set, RecipeDownloads::has, voiceMissing, running = run != null, failed = RecipeDownloads.failed[r.id] == true,
+        waiting = RecipeDownloads.waiting[r.id] == true)
+    /** cook-find: a tap on Download (or Try again): on mobile data with no answer yet, the question first. */
+    fun ask() { if (go() == DataGo.ASK) asking = true else RecipeDownloads.start(set, units, go) }
     val still = reducedMotion()
     val c = MaterialTheme.colorScheme
     AnimatedContent(state, modifier.fillMaxWidth(), label = "offline", transitionSpec = {
@@ -174,11 +211,15 @@ internal fun OfflineRow(r: Recipe, modifier: Modifier = Modifier) {
         Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             when (s) {
                 OfflineState.NONE -> {
-                    OutlinedButton(onClick = { Log.d(TAG, "offline: ${r.id} asked"); RecipeDownloads.start(set, units) }, Modifier.heightIn(min = 48.dp)) {
+                    OutlinedButton(onClick = { Log.d(TAG, "offline: ${r.id} asked"); ask() }, Modifier.heightIn(min = 48.dp)) {
                         Icon(painterResource(R.drawable.ic_download), contentDescription = null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp)); Text(OfflineCopy.BUTTON)
                     }
                     Text(if (set.voice) OfflineCopy.WITH_VOICE else OfflineCopy.NO_VOICE, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                }
+                OfflineState.WAITING -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(OfflineCopy.WAITING, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { RecipeDownloads.remove(set) }, Modifier.heightIn(min = 48.dp)) { Text("Cancel") }
                 }
                 OfflineState.RUNNING -> {
                     val (done, total) = run ?: (0 to 0)
@@ -192,7 +233,7 @@ internal fun OfflineRow(r: Recipe, modifier: Modifier = Modifier) {
                 }
                 OfflineState.FAILED -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(OfflineCopy.FAILED, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { RecipeDownloads.start(set, units) }, Modifier.heightIn(min = 48.dp)) { Text("Try again") }
+                    TextButton(onClick = { ask() }, Modifier.heightIn(min = 48.dp)) { Text("Try again") }
                 }
                 OfflineState.READY -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = c.primary, modifier = Modifier.size(20.dp))
@@ -200,7 +241,20 @@ internal fun OfflineRow(r: Recipe, modifier: Modifier = Modifier) {
                     TextButton(onClick = { Log.d(TAG, "offline: ${r.id} remove"); RecipeDownloads.remove(set) }, Modifier.heightIn(min = 48.dp)) { Text("Remove") }
                 }
             }
+            // cook-find: the answer, once given, as a setting to change here.
+            if (use != DataUse.UNASKED && s != OfflineState.READY) Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(OfflineCopy.setting(use), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, modifier = Modifier.weight(1f))
+                TextButton(onClick = {
+                    kitchen.dataUse = if (use == DataUse.MOBILE_OK) DataUse.WIFI_ONLY else DataUse.MOBILE_OK
+                    Log.d(TAG, "offline: downloads ${kitchen.dataUse}")
+                }, Modifier.heightIn(min = 48.dp)) { Text(if (use == DataUse.MOBILE_OK) "Wi-Fi only" else "Allow mobile data") }
+            }
         }
     }
+    // cook-find: the question, once: Wait for Wi-Fi is the default (the first button, and the answer when it is dismissed).
+    if (asking) AlertDialog(onDismissRequest = { asking = false; kitchen.dataUse = DataUse.answered(null); RecipeDownloads.start(set, units, go) },
+        title = { Text(OfflineCopy.ASK_TITLE) }, text = { Text(OfflineCopy.ASK_TEXT) },
+        confirmButton = { TextButton(onClick = { asking = false; kitchen.dataUse = DataUse.answered(false); Log.d(TAG, "offline: wait for Wi-Fi"); RecipeDownloads.start(set, units, go) }) { Text(OfflineCopy.WIFI) } },
+        dismissButton = { TextButton(onClick = { asking = false; kitchen.dataUse = DataUse.answered(true); Log.d(TAG, "offline: mobile data ok"); RecipeDownloads.start(set, units, go) }) { Text(OfflineCopy.MOBILE) } })
 }
 

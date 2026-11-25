@@ -49,4 +49,15 @@ class CookFindWiringTest {
         val clip = src("ui/cooking/StepClip.kt")
         assertTrue("if (kept != null) player.setMediaSource(ProgressiveMediaSource.Factory(DefaultDataSource.Factory(context))" in clip)
     }
+
+    /** Item 7: on mobile data the first download asks; Wait for Wi-Fi is the first button and what a dismissal keeps. */
+    @Test fun mobileDataIsAskedAboutOnce() {
+        val d = src("ui/cooking/RecipeDownloads.kt")
+        assertTrue("fun ask() { if (go() == DataGo.ASK) asking = true else RecipeDownloads.start(set, units, go) }" in d)
+        assertTrue("onDismissRequest = { asking = false; kitchen.dataUse = DataUse.answered(null)" in d)
+        assertTrue("confirmButton = { TextButton(onClick = { asking = false; kitchen.dataUse = DataUse.answered(false)" in d)
+        // The coach's lines wait with the files: wanted only once the network says go.
+        val start = d.substring(d.indexOf("fun start(set: OfflineSet"))
+        assertTrue(start.indexOf("while (go() != DataGo.NOW) delay(WAIT_POLL_MS)") < start.indexOf("voice.forEach { Narration.want(it) }"))
+    }
 }

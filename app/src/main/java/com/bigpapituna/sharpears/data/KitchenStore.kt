@@ -44,6 +44,13 @@ class KitchenStore(context: Context, val profileId: String) {
     var filter: com.bigpapituna.sharpears.engine.cooking.DishFilter
         get() = com.bigpapituna.sharpears.engine.cooking.DishFilter.decode(p.getString("find", null))
         set(v) { p.edit { if (v.isEmpty) remove("find") else putString("find", v.encode()) } }
+    /**
+     * cook-find: downloads on mobile data (DataUse): never asked, Wi-Fi only (the answer when the question is dismissed) or
+     * mobile data too. Shown and changed under the recipe page's download row.
+     */
+    var dataUse: com.bigpapituna.sharpears.engine.cooking.DataUse
+        get() = com.bigpapituna.sharpears.engine.cooking.DataUse.of(p.getString("data_use", null))
+        set(v) { p.edit { if (v == com.bigpapituna.sharpears.engine.cooking.DataUse.UNASKED) remove("data_use") else putString("data_use", v.name) }; version.intValue++ }
     /** cook-motion: "What should I eat?"'s answers the last time it reached its dishes (Picker.encode), for "Same as last time". */
     var lastPick: String?
         get() = p.getString("pick", null)

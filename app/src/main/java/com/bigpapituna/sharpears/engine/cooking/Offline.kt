@@ -17,7 +17,7 @@ data class OfflineSet(val recipeId: String, val files: List<String>, val keep: S
 }
 
 /** Where a recipe's download stands on the page. */
-enum class OfflineState { NONE, RUNNING, FAILED, READY }
+enum class OfflineState { NONE, WAITING, RUNNING, FAILED, READY }
 
 object Offline {
     /**
@@ -33,11 +33,12 @@ object Offline {
     }
 
     /**
-     * The state of [set]: [running] (a download going now), [failed] (the last one could not fetch everything), else READY
+     * The state of [set]: [waiting] (asked for, waiting for Wi-Fi or any network: DataPolicy), [running] (a download going now), [failed] (the last one could not fetch everything), else READY
      * when every file is here ([has]) and the coach's lines are too ([voiceMissing] false; not asked when [OfflineSet.voice]
      * is off), else NONE. A null [voiceMissing] (the voice's list not read yet) is not ready.
      */
-    fun state(set: OfflineSet, has: (String) -> Boolean, voiceMissing: Boolean?, running: Boolean, failed: Boolean): OfflineState = when {
+    fun state(set: OfflineSet, has: (String) -> Boolean, voiceMissing: Boolean?, running: Boolean, failed: Boolean, waiting: Boolean = false): OfflineState = when {
+        waiting -> OfflineState.WAITING
         running -> OfflineState.RUNNING
         set.files.all(has) && (!set.voice || voiceMissing == false) -> OfflineState.READY
         failed -> OfflineState.FAILED
