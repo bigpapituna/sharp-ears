@@ -310,7 +310,7 @@ class HeatDialTest {
         fun h(own: Int?, vararg ids: String) = own ?: ids.firstNotNullOfOrNull { map[it] } ?: Heat.DEFAULT
         // The coach's words: the play rows, the kitchen's rows, then (outside the repo, when there) what Liam's clips say.
         val words = HashMap<String, String>()
-        for (f in listOf("src/afterdark/coach/coach_play.json", "src/afterdark/coach/coach_pace.json", "src/main/assets/cooking/coach_cooking.json"))
+        for (f in listOf("src/afterdark/coach/coach_play.json", "src/afterdark/coach/coach_pace.json", "src/afterdark/coach/coach_cooking.json"))
             for (r in (MiniJson.read(File(f).readText()) as List<*>).map { it as Map<*, *> }) if (r["for"] ?: "any" == "any")
                 words.putIfAbsent(SpokenCatalog.key(r["orig"] as String), r["coach"] as String)
         File("D:/tts-liam/qwen_full/lines.json").takeIf(File::isFile)?.let { f ->

@@ -63,7 +63,7 @@ class CookAudioTest {
             THEORY_LESSONS.flatMap { SpokenGroups.keys(SpokenGroups.theory(it.second)) } +
             Recipes.all.flatMap { SpokenGroups.keys(CookLines.of(it)) } + staged.packs.values.flatten() +
             // The library's and Trending's lines come with their recipe (CookLines.of of the remote recipe; their rows are here).
-            Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File("src/main/assets/cooking/coach_cooking.json").readText()).map { it.groupValues[1] }
+            Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File("src/afterdark/coach/coach_cooking.json").readText()).map { it.groupValues[1] }
         val lost = keysOf(hostedNames) - asked.toSet()
         assertTrue("${lost.size} hosted lines nothing asks for: ${lost.take(5)}", lost.isEmpty())
         // The kitchen's shared lines are its pack, the voice notes too.

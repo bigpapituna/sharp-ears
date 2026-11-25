@@ -26,7 +26,7 @@ Writes, under <out> at exactly the media host's paths (upload <out> as it is to 
                                  cook-hosted: the built-in recipes' clips (assets/cooking) from the same picks and the clips
                                  2.29 played (<art>/video), and their map: scripts/stage_builtin_clips.py
   UPLOAD.md                      file count, total size, every path, and per recipe the stand-in photos to re-stage later
-and in the app: the library's coach rows appended to app/src/main/assets/cooking/coach_cooking.json (a key already there is
+and in the app: the library's coach rows appended to app/src/afterdark/coach/coach_cooking.json (a key already there is
 kept) and Liam's recordings copied into hosted/coach/male_us/course/<key>.ogg (2.33.0: out of the APK; then run
 scripts/stage_coach_audio.py, which stages them; a batch with no render: its lines are shown, not said, with the coach on). Re-run it as photos, clips and renders arrive; it only adds and refreshes.
 
@@ -50,7 +50,8 @@ PICKS = Path(sys.argv[3] if len(sys.argv) > 3 else r"D:\ai\sharp-ears-steps\pick
 VOICES = Path(sys.argv[4] if len(sys.argv) > 4 else r"D:\tts-voices\liam")
 ART = Path(sys.argv[5] if len(sys.argv) > 5 else r"C:\Users\roy_y\OneDrive\Desktop\Claude Code\art")
 APP = Path(__file__).resolve().parent.parent / "app" / "src"
-COACH = APP / "main" / "assets" / "cooking" / "coach_cooking.json"
+# cook-hello: out of the APK (nothing in the app reads it; it is the recording scripts' input and the tests').
+COACH = APP / "afterdark" / "coach" / "coach_cooking.json"
 # cook-audio (2.33.0): a library step is a recipe's own line, so Liam's take of it is hosted, not bundled
 # (scripts/stage_coach_audio.py stages hosted/ for the media host; run it after this).
 COURSE = APP.parent.parent / "hosted" / "coach" / "male_us" / "course"

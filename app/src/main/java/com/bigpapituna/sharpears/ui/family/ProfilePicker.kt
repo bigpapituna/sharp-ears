@@ -67,6 +67,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.R
+import kotlinx.coroutines.launch
 import com.bigpapituna.sharpears.engine.family.Level
 import com.bigpapituna.sharpears.engine.family.Placement
 import com.bigpapituna.sharpears.engine.family.PlacementCheck
@@ -193,7 +194,12 @@ fun NewProfileFlow(onDone: (Profile) -> Unit, onCancel: () -> Unit,
         return
     }
     val clean = Profile.cleanName(name)
-    val ready = clean.isNotEmpty() && kind != null && (kind == ProfileKind.ADULT || (band != null && reader != null && levelAnswered))
+    // cook-hello: what Go still waits for (NewProfileAsk; the same rule as before), said over it, and a tap there brings that
+    // question into view: the piano question sat below the fold with Go dim and no reason (sharp-ears-audit/walk.md).
+    val missing = com.bigpapituna.sharpears.engine.family.NewProfileAsk.missing(clean.isNotEmpty(), kind, band, reader, levelAnswered)
+    val ready = missing == null
+    val asks = remember { com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.entries.associateWith { androidx.compose.foundation.relocation.BringIntoViewRequester() } }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // The keyboard covered "Who is this for?" under the name (2.8.4, QA D12), and Go stayed off with no reason in sight:
     // once a name is typed with the keyboard up, the question and its two answers scroll into view above it.
     val askKind = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -250,7 +256,7 @@ fun NewProfileFlow(onDone: (Profile) -> Unit, onCancel: () -> Unit,
                 exit = if (still) fadeOut() else fadeOut() + shrinkVertically()) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     // 2.14: the age band first (engine/family/Ages.kt): the pup's world for the little ones, the tabs for big kids.
-                    Question(com.bigpapituna.sharpears.engine.family.AgeBand.question(clean))
+                    Question(com.bigpapituna.sharpears.engine.family.AgeBand.question(clean), Modifier.bringIntoViewRequester(asks.getValue(com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.AGE)))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         com.bigpapituna.sharpears.engine.family.AgeBand.entries.forEach { b ->
                             BigPill(b.answer, band == b, Modifier.weight(1f)) { bandName = b.name }
@@ -258,7 +264,7 @@ fun NewProfileFlow(onDone: (Profile) -> Unit, onCancel: () -> Unit,
                     }
                     Text(com.bigpapituna.sharpears.engine.family.AgeBand.line(band), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Question("Can they read yet?")
+                    Question("Can they read yet?", Modifier.bringIntoViewRequester(asks.getValue(com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.READ)))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         BigPill("Not yet", reader == false, Modifier.weight(1f)) { reader = false; tryCheck = false }
                         BigPill("Yes", reader == true, Modifier.weight(1f)) { reader = true }
@@ -271,7 +277,7 @@ fun NewProfileFlow(onDone: (Profile) -> Unit, onCancel: () -> Unit,
                     }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     // Placement (2.6; 2.14 asks a reader "Has Theo had piano lessons?"): the pages, or the units, before it are passed by.
                     if (reader == true) {
-                        Question(Placement.kidQuestion(clean))
+                        Question(Placement.kidQuestion(clean), Modifier.bringIntoViewRequester(asks.getValue(com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.PIANO)))
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Level.kid.forEach { l ->
                                 BigPill(l.kidLine!!, levelName == l.name, Modifier.weight(1f)) { levelName = l.name; if (l == Level.NEVER) tryCheck = false }
@@ -290,6 +296,16 @@ fun NewProfileFlow(onDone: (Profile) -> Unit, onCancel: () -> Unit,
                 }
             }
         }
+        // cook-hello: Go dim says why: the question still to answer, a tap scrolls to it (WHO, its own requester above).
+        AnimatedVisibility(missing != null && missing != com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.NAME,
+            enter = if (still) fadeIn() else fadeIn() + expandVertically(), exit = if (still) fadeOut() else fadeOut() + shrinkVertically()) {
+            val m = missing ?: com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.WHO
+            androidx.compose.material3.TextButton(onClick = {
+                scope.launch { runCatching { (if (m == com.bigpapituna.sharpears.engine.family.NewProfileAsk.Missing.WHO) askKind else asks.getValue(m)).bringIntoView() } }
+            }, modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 24.dp)) {
+                Text(com.bigpapituna.sharpears.engine.family.NewProfileAsk.hint(m, clean), textAlign = TextAlign.Center)
+            }
+        }
         ChunkyButton(onClick = {
             val k = kind ?: return@ChunkyButton
             val p = if (k == ProfileKind.KID) Profile.kid(clean, avatar, reader == true, band = band ?: com.bigpapituna.sharpears.engine.family.AgeBand.LITTLE).copy(level = level.forKid)
@@ -303,8 +319,8 @@ fun NewProfileFlow(onDone: (Profile) -> Unit, onCancel: () -> Unit,
 }
 
 @Composable
-private fun Question(text: String) =
-    Text(text, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(top = 4.dp).semantics { heading() })
+private fun Question(text: String, modifier: Modifier = Modifier) =
+    Text(text, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), modifier = modifier.padding(top = 4.dp).semantics { heading() })
 
 /** A big answer pill: outlined, filled with the accent tint when chosen. */
 @Composable

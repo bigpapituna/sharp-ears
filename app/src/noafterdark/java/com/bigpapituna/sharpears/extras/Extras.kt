@@ -94,5 +94,11 @@ object Extras {
     /** cook-notes: its section of the Cookbook tab: nothing. */
     @Composable fun CookNotes(kitchen: com.bigpapituna.sharpears.data.KitchenStore, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {}
 
+    /** cook-hello: Tonight's first-run card for the profile open: none here, so Tonight makes no row for it. */
+    @Composable fun helloShown(kitchen: com.bigpapituna.sharpears.data.KitchenStore): Boolean = false
+
+    /** cook-hello: that card: nothing. */
+    @Composable fun KitchenHello(kitchen: com.bigpapituna.sharpears.data.KitchenStore, onIntro: (watched: Boolean, replay: Boolean) -> Unit) {}
+
     @Composable fun Overlay() {}
 }

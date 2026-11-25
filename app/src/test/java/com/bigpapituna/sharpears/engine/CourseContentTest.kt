@@ -73,7 +73,7 @@ class CourseContentTest {
     }
 
     @Test fun coachFileCoversEveryStepWithTheSpokenKey() {
-        val rows = (MiniJson.read(File(cooking, "coach_cooking.json").readText()) as List<*>).map { it as Map<*, *> }
+        val rows = (MiniJson.read(File("src/afterdark/coach/coach_cooking.json").readText()) as List<*>).map { it as Map<*, *> }
         val byKey = rows.associateBy { it["key"] as String }
         assertEquals("one row per key", rows.size, byKey.size)
         for (r in recipes) for (s in r.steps) {

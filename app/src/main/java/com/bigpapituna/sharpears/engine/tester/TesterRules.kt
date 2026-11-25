@@ -68,6 +68,13 @@ object TesterRules {
     fun records(switchOn: Boolean, diaryOn: Boolean, diaryTo: String): Boolean = switchOn || (diaryOn && diaryShown(diaryTo))
 
     /**
+     * cook-hello: an event goes to the dashboard only now: Help Roy test is on ([switchOn], the person's opt-in, off whenever
+     * they turn it off) and the dashboard's SDK runs ([sdkRunning]: only on a build with the PostHog key, started after the
+     * opt-in). Tester.capture asks this for every event the app sends (analytics/Events.kt's included).
+     */
+    fun captures(switchOn: Boolean, sdkRunning: Boolean): Boolean = switchOn && sdkRunning
+
+    /**
      * An imported song's id is made from its file name, and a My songs id from its title (2.15: those were missed), either may
      * hold someone's name: it goes out as "user-song" (AppEvents.songId tells them from the bundled songs).
      */

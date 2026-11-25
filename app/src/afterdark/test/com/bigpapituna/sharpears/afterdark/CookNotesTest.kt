@@ -44,7 +44,7 @@ class CookNotesTest {
             assertEquals(n.trigger, SpokenCatalog.key(n.captions["any"] ?: n.captions.getValue("w")), n.key)
         }
         // Nor 2.24's notes, nor a cooking or pace line's.
-        val others = listOf("src/afterdark/assets/coach/notes.json", "src/main/assets/cooking/coach_cooking.json", "src/afterdark/coach/coach_pace.json")
+        val others = listOf("src/afterdark/assets/coach/notes.json", "src/afterdark/coach/coach_cooking.json", "src/afterdark/coach/coach_pace.json")
             .flatMap { Regex("\"key\": \"([0-9a-f]{16})\"").findAll(File(it).readText()).map { m -> m.groupValues[1] }.toList() }.toSet()
         assertTrue(others.size > 1000)
         assertTrue(notes.filter { it.key in others }.toString(), notes.none { it.key in others })

@@ -52,6 +52,7 @@ import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.Prefs
 import com.bigpapituna.sharpears.engine.family.PlainLook
+import com.bigpapituna.sharpears.engine.family.Profile
 import com.bigpapituna.sharpears.engine.lessons.CheerFrequency
 import com.bigpapituna.sharpears.ui.LocalPlain
 import com.bigpapituna.sharpears.ui.family.LocalParentGate
@@ -167,34 +168,15 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
     val v = prefs.version.intValue
     val chosen = if (v >= 0) CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), voices.map { it.id }) else null
     val forStored = if (v >= 0) prefs.extraString(CoachGate.FOR_KEY)?.takeIf { CoachGate.answered(it) } else null
-    // Turning on: the voice waiting for the notice and the question, and which of the two shows.
-    var turningOn by remember { mutableStateOf<String?>(null) }
-    var notice by remember { mutableStateOf(false) }
+    // cook-hello: the way on (the notice once, the question once, the pack's download) is CoachTurnOn's, shared with the
+    // kitchen's offer of Liam (CoachHello.kt), so neither can go round the notice.
+    val turn = rememberTurnOn(prefs)
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
-    fun set(voice: String?) {
-        prefs.setExtraString(CoachGate.KEY, voice ?: CoachGate.OFF)
-        if (voice == null || voice != chosen) CoachHost.hush()
-        CoachHost.on()
-        Log.d(TAG, "coach: voice ${voice ?: "off"} for ${me.id}")
-    }
-    /**
-     * 2.20: on with [voice] once its course is on the phone; else its pack downloads first and the voice in use stays until it
-     * is in (VoicePacks: the app's download, it goes on after Settings is left), then switches, unless the choice changed meanwhile.
-     */
-    fun fetch(voice: String, switch: Boolean) {
-        val before = prefs.extraString(CoachGate.KEY)
-        VoicePacks.download(voice) { CoachHost.packIn(voice); if (switch && prefs.extraString(CoachGate.KEY) == before) set(voice) }
-    }
-    fun turnOn(voice: String) = if (CoachHost.ready(voice)) set(voice) else fetch(voice, switch = true)
-    fun setFor(w: String) { prefs.setExtraString(CoachGate.FOR_KEY, w); CoachHost.on(); Log.d(TAG, "coach: talks to ${me.id} as $w"); com.bigpapituna.sharpears.audio.Narration.again() }
-    /** After the gate: the notice once, the question once, then on. */
-    fun proceed(voice: String) {
-        when {
-            prefs.extraFlag(CoachGate.NOTICE_KEY) != true -> { turningOn = voice; notice = true; Log.d(TAG, "coach: the notice") }
-            !CoachGate.answered(prefs.extraString(CoachGate.FOR_KEY)) -> { turningOn = voice; notice = false; Log.d(TAG, "coach: asks how to talk") }
-            else -> { turningOn = null; turnOn(voice) }
-        }
-    }
+    fun set(voice: String?) = turn.set(voice)
+    fun fetch(voice: String, switch: Boolean) = turn.fetch(voice, switch)
+    fun turnOn(voice: String) = turn.turnOn(voice)
+    fun setFor(w: String) = turn.setFor(w)
+    fun proceed(voice: String) = turn.proceed(voice)
     sub(CoachCopy.TITLE)
     if (plain) { Text(CoachCopy.PLAIN, style = MaterialTheme.typography.bodyMedium, color = dim); return }
     Text(CoachCopy.LINE, style = MaterialTheme.typography.bodySmall, color = dim)
@@ -241,22 +223,80 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
             }
             Switch(phones, onCheckedChange = null)
         }
+        // cook-hello: Liam's intro again, once the media host has it.
+        IntroReplayRow()
     }
-    val waiting = turningOn
-    if (waiting != null && notice) AlertDialog(onDismissRequest = { turningOn = null; notice = false },
-        title = { Text(CoachCopy.NOTICE_TITLE) },
-        text = { Text(CoachCopy.NOTICE) },
-        confirmButton = { TextButton(onClick = { notice = false; prefs.setExtraFlag(CoachGate.NOTICE_KEY, true); proceed(waiting) }) { Text(CoachCopy.NOTICE_YES) } },
-        dismissButton = { TextButton(onClick = { turningOn = null; notice = false; Log.d(TAG, "coach: the notice, not now") }) { Text(CoachCopy.NOTICE_NO) } })
-    else if (waiting != null) AlertDialog(onDismissRequest = { turningOn = null },
-        title = { Text(CoachCopy.ASK) },
-        text = {
-            Column {
-                for ((w, label) in listOf("w" to CoachCopy.AS_WOMAN, "m" to CoachCopy.AS_MAN, CoachGate.NAME to CoachCopy.BY_NAME))
-                    TextButton(onClick = { setFor(w); turningOn = null; turnOn(waiting) }, modifier = Modifier.fillMaxWidth()) { Text(label) }
-            }
-        },
-        confirmButton = {})
+    turn.Dialogs()
+}
+
+/**
+ * Coach voice's way on (2.16, CoachSettings' own until cook-hello), from Off to a voice once the caller's parent gate has passed
+ * (LocalParentGate.guard): the notice that it is flirty and for adults only, once per profile; "How should your coach talk to
+ * you?", once; then on, its pack downloaded first when its course is not on the phone (VoicePacks). Settings > Coach voice and
+ * the kitchen's offer of Liam (CoachHello.kt) both turn the coach on through this, so neither skips the notice, the question or
+ * the download. [Dialogs] draws the notice and the question while one is open. [declined]: told when either is closed without
+ * going on (the offer then counts as answered).
+ */
+internal class CoachTurnOn(private val prefs: Prefs, private val me: Profile) {
+    /** Turning on: the voice waiting for the notice and the question, and which of the two shows. */
+    var turningOn by mutableStateOf<String?>(null)
+    var notice by mutableStateOf(false)
+    var declined: (() -> Unit)? = null
+
+    private fun chosen(): String? = CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), CoachHost.voices().map { it.id })
+
+    fun set(voice: String?) {
+        val chosen = chosen()
+        prefs.setExtraString(CoachGate.KEY, voice ?: CoachGate.OFF)
+        if (voice == null || voice != chosen) CoachHost.hush()
+        CoachHost.on()
+        Log.d(TAG, "coach: voice ${voice ?: "off"} for ${me.id}")
+    }
+    /**
+     * 2.20: on with [voice] once its course is on the phone; else its pack downloads first and the voice in use stays until it
+     * is in (VoicePacks: the app's download, it goes on after Settings is left), then switches, unless the choice changed meanwhile.
+     */
+    fun fetch(voice: String, switch: Boolean) {
+        val before = prefs.extraString(CoachGate.KEY)
+        VoicePacks.download(voice) { CoachHost.packIn(voice); if (switch && prefs.extraString(CoachGate.KEY) == before) set(voice) }
+    }
+    fun turnOn(voice: String) = if (CoachHost.ready(voice)) set(voice) else fetch(voice, switch = true)
+    fun setFor(w: String) { prefs.setExtraString(CoachGate.FOR_KEY, w); CoachHost.on(); Log.d(TAG, "coach: talks to ${me.id} as $w"); com.bigpapituna.sharpears.audio.Narration.again() }
+    /** After the gate: the notice once, the question once, then on. */
+    fun proceed(voice: String) {
+        when {
+            prefs.extraFlag(CoachGate.NOTICE_KEY) != true -> { turningOn = voice; notice = true; Log.d(TAG, "coach: the notice") }
+            !CoachGate.answered(prefs.extraString(CoachGate.FOR_KEY)) -> { turningOn = voice; notice = false; Log.d(TAG, "coach: asks how to talk") }
+            else -> { turningOn = null; turnOn(voice) }
+        }
+    }
+
+    /** The notice, or the question, while one waits. */
+    @Composable
+    fun Dialogs() {
+        val waiting = turningOn
+        if (waiting != null && notice) AlertDialog(onDismissRequest = { turningOn = null; notice = false; declined?.invoke() },
+            title = { Text(CoachCopy.NOTICE_TITLE) },
+            text = { Text(CoachCopy.NOTICE) },
+            confirmButton = { TextButton(onClick = { notice = false; prefs.setExtraFlag(CoachGate.NOTICE_KEY, true); proceed(waiting) }) { Text(CoachCopy.NOTICE_YES) } },
+            dismissButton = { TextButton(onClick = { turningOn = null; notice = false; Log.d(TAG, "coach: the notice, not now"); declined?.invoke() }) { Text(CoachCopy.NOTICE_NO) } })
+        else if (waiting != null) AlertDialog(onDismissRequest = { turningOn = null; declined?.invoke() },
+            title = { Text(CoachCopy.ASK) },
+            text = {
+                Column {
+                    for ((w, label) in listOf("w" to CoachCopy.AS_WOMAN, "m" to CoachCopy.AS_MAN, CoachGate.NAME to CoachCopy.BY_NAME))
+                        TextButton(onClick = { setFor(w); turningOn = null; turnOn(waiting) }, modifier = Modifier.fillMaxWidth()) { Text(label) }
+                }
+            },
+            confirmButton = {})
+    }
+}
+
+/** cook-hello: the way on for the profile open, one per profile while the screen is shown. */
+@Composable
+internal fun rememberTurnOn(prefs: Prefs): CoachTurnOn {
+    val me = LocalProfile.current
+    return remember(prefs, me.id) { CoachTurnOn(prefs, me) }
 }
 
 /**

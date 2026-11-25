@@ -162,6 +162,8 @@ fun LearnScreen(done: (String) -> Boolean, onOpen: (CourseLesson) -> Unit,
     val tab = LearnTabs.pick(wanted, tabs)
     LaunchedEffect(subject) { android.util.Log.d(com.bigpapituna.sharpears.TAG, "learn: open on tab ${tab.wire} (${tabs.joinToString(",") { it.wire }})" +
         if (subject != com.bigpapituna.sharpears.engine.subject.Subject.PIANO) ", ${subject.id}, ${path.lessons.size} lessons" else "") }
+    // cook-hello: the cooking funnel's first event (Events.cookingOpened: once per profile per app start, opted-in only).
+    LaunchedEffect(subject) { if (subject == com.bigpapituna.sharpears.engine.subject.Subject.COOKING) com.bigpapituna.sharpears.analytics.Events.cookingOpened(tab.wire) }
     fun choose(t: LearnTabs.Tab) {
         if (t == tab) return
         wanted = t; onTab(t)

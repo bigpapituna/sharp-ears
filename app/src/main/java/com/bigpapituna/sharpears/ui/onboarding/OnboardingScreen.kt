@@ -62,6 +62,7 @@ import com.bigpapituna.sharpears.engine.progress.DailyGoal
 import com.bigpapituna.sharpears.engine.nav.FirstRun
 import com.bigpapituna.sharpears.engine.family.HomeFirst
 import com.bigpapituna.sharpears.engine.family.Level
+import com.bigpapituna.sharpears.engine.family.NewProfileAsk
 import com.bigpapituna.sharpears.engine.family.OwnerName
 import com.bigpapituna.sharpears.engine.family.Placement
 import com.bigpapituna.sharpears.engine.family.PlacementCheck
@@ -109,15 +110,33 @@ fun OnboardingScreen(store: ProgressStore, prefs: Prefs,
     var name by rememberSaveable { mutableStateOf("") }
     var forChild by rememberSaveable { mutableStateOf(false) }
     var notice by rememberSaveable { mutableStateOf(false) }
+    // cook-hello: "I'm here to cook" on the experience card (a grown-up's cards only: cooking is not a kid's subject). It skips the
+    // piano level and the daily goal, and the cards end on the kitchen.
+    val cooks = NewProfileAsk.offersCooking(com.bigpapituna.sharpears.ui.family.LocalProfile.current.audience)
+    var cook by rememberSaveable { mutableStateOf(false) }
 
     fun finish() {
         Level.entries.getOrNull(experience)?.let(onLevel)
         if (askName) onName(name)
         store.goalMinutes = goal
         store.onboardingDone = true
+        if (cook && cooks) {
+            prefs.subject = com.bigpapituna.sharpears.engine.subject.Subject.COOKING
+            prefs.subjectGalleryShown = true    // they chose already: the gallery does not open by itself on top of the kitchen
+            android.util.Log.d(com.bigpapituna.sharpears.TAG, "onboarding: here to cook, the kitchen first")
+        }
         finished = true
     }
 
+    if (finished && cook && cooks) {
+        AllSet(
+            line = "The kitchen is ready. Pick a dish and I'll talk you through it, one step at a time.",
+            detail = "Piano, guitar and the rest are still here: tap the badge at the top of Learn.",
+            primary = "Open the kitchen", onPrimary = { onDone(null) },
+            secondary = null, onSecondary = {},
+        )
+        return
+    }
     if (finished) {
         val level = Level.entries.getOrNull(experience) ?: Level.NEVER
         val plan = Placement.planFor(level, ProfileKind.ADULT)
@@ -140,7 +159,7 @@ fun OnboardingScreen(store: ProgressStore, prefs: Prefs,
     }
 
     BackHandler(enabled = step > 0) { step-- }
-    val canContinue = step != 1 || experience >= 0
+    val canContinue = NewProfileAsk.continues(step, experience, cook && cooks)
     Column(Modifier.fillMaxSize().paper().windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().weight(1f).padding(horizontal = 24.dp)) {
             // Where we are, and a way out.
@@ -173,8 +192,8 @@ fun OnboardingScreen(store: ProgressStore, prefs: Prefs,
             ) { s ->
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     when (s) {
-                        0 -> WelcomeStep(if (askName) name else null, { name = it }, if (onForChild != null) forChild else null) { forChild = it }
-                        1 -> ExperienceStep(experience) { experience = it }
+                        0 -> WelcomeStep(if (askName) name else null, { name = it }, if (onForChild != null) forChild else null, cooks = cooks) { forChild = it }
+                        1 -> ExperienceStep(experience, if (cooks) cook else null, onCook = { cook = true; experience = -1 }) { experience = it; cook = false }
                         else -> GoalStep(goal) { goal = it }
                     }
                 }
@@ -198,14 +217,15 @@ fun OnboardingScreen(store: ProgressStore, prefs: Prefs,
                             }
                         }
                         1 -> {
-                            com.bigpapituna.sharpears.analytics.Events.onboardingStep(1, completed = true, level = Level.entries.getOrNull(experience)?.name)
-                            step++
+                            com.bigpapituna.sharpears.analytics.Events.onboardingStep(1, completed = true, level = NewProfileAsk.levelAnswer(experience, cook && cooks))
+                            // cook-hello: here to cook: no daily practice goal to set, straight to the kitchen.
+                            if (cook && cooks) finish() else step++
                         }
                         else -> { com.bigpapituna.sharpears.analytics.Events.onboardingStep(step, completed = true, goal = goal); finish() }
                     }
                 },
                 enabled = canContinue, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 20.dp),
-            ) { Text(if (step == STEPS - 1) "Finish" else "Continue") }
+            ) { Text(if (step == STEPS - 1 || step == 1 && cook && cooks) "Finish" else "Continue") }
         }
     }
     if (notice && com.bigpapituna.sharpears.analytics.Tester.noticePending.value)
@@ -217,7 +237,7 @@ fun OnboardingScreen(store: ProgressStore, prefs: Prefs,
  * confetti, no fanfare: those wait for the first lesson's finish.
  */
 @Composable
-private fun AllSet(line: String, detail: String, primary: String, onPrimary: () -> Unit, secondary: String, onSecondary: () -> Unit) {
+private fun AllSet(line: String, detail: String, primary: String, onPrimary: () -> Unit, secondary: String?, onSecondary: () -> Unit) {
     Column(Modifier.fillMaxSize().paper().windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically)) {
@@ -227,7 +247,7 @@ private fun AllSet(line: String, detail: String, primary: String, onPrimary: () 
         }
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ChunkyButton(onClick = onPrimary, modifier = Modifier.fillMaxWidth()) { Text(primary) }
-            TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(secondary) }
+            if (secondary != null) TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(secondary) }
         }
     }
 }
@@ -237,11 +257,14 @@ private fun StepTitle(text: String) =
     Text(text, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
 
 @Composable
-private fun WelcomeStep(name: String?, onName: (String) -> Unit, forChild: Boolean? = null, onForChild: (Boolean) -> Unit = {}) {
+private fun WelcomeStep(name: String?, onName: (String) -> Unit, forChild: Boolean? = null, cooks: Boolean = false, onForChild: (Boolean) -> Unit = {}) {
     PupSays(Pose.WELCOME, "Hi, I'm your coach. I'll help you learn piano, a few minutes a day.", Modifier.fillMaxWidth(), size = 132.dp)
     StepTitle("Welcome to Sharp Ears")
     Text("Lessons that start from the very first key, songs that fall onto the keyboard, chords, ear training and theory. " +
-        "It listens as you play and tells you how it went.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        "It listens as you play and tells you how it went." +
+        // cook-hello: a grown-up may have come for the kitchen; the next card lets them say so.
+        if (cooks) " Here to cook instead? Say so on the next card, and the kitchen talks you through dinner one step at a time." else "",
+        style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     // 2.14: the grown-up's first name, optional: every greeting reads it, and none is "Hi there" (engine/family/OwnerName.kt).
     if (name != null) {
         val focus = androidx.compose.ui.platform.LocalFocusManager.current
@@ -277,10 +300,15 @@ private fun WelcomeStep(name: String?, onName: (String) -> Unit, forChild: Boole
 }
 
 @Composable
-private fun ExperienceStep(picked: Int, onPick: (Int) -> Unit) {
+private fun ExperienceStep(picked: Int, cook: Boolean? = null, onCook: () -> Unit = {}, onPick: (Int) -> Unit) {
     PupSays(Pose.LEARNING, "Any answer is fine. I'll pick a good place to start, and everything before it stays open.", Modifier.fillMaxWidth(), size = 96.dp)
     StepTitle("Have you played before?")
     Level.adult.forEach { l -> Choice(picked == l.ordinal, l.label, l.adultLine) { onPick(l.ordinal) } }
+    // cook-hello: not here for piano at all (null: not offered, a kid's cards).
+    if (cook != null) {
+        Text("Not here for piano?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+        Choice(cook, "I'm here to cook", "Skip the piano for now. The kitchen talks you through dinner, one step at a time.", onCook)
+    }
     val level = Level.entries.getOrNull(picked)
     if (level != null) {
         val plan = Placement.planFor(level, ProfileKind.ADULT)
