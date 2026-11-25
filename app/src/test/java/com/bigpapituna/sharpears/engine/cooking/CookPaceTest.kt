@@ -54,6 +54,48 @@ class CookPaceTest {
         assertNull("know is not no", CookCommand.of("I know"))
     }
 
+    /**
+     * cook-audit (session audit, "Ordinary kitchen talk is heard as Next"): a phrase that says not never moves on or answers
+     * yes, a question about the next step reads it out, and "back" is a command of its own. Every phrase the tests above and
+     * CookPlayTest and CookTwoTest already pin is here too, unchanged.
+     */
+    @Test fun aPhraseThatSaysNotNeverMovesOnAndBackIsACommand() {
+        val table = listOf(
+            // said not: never NEXT or YES
+            "it's not done" to CookCommand.NOT_YET, "its not done" to CookCommand.NOT_YET, "not done yet" to CookCommand.NOT_YET,
+            "not finished" to CookCommand.NOT_YET, "I'm not finished" to CookCommand.NOT_YET, "not ready yet" to CookCommand.NOT_YET,
+            "it's not ready" to CookCommand.NOT_YET, "I'm not ready" to CookCommand.NOT_YET, "isn't done" to CookCommand.NOT_YET,
+            "it isnt done" to CookCommand.NOT_YET, "don't go next" to CookCommand.NOT_YET, "dont go next" to CookCommand.NOT_YET,
+            "it hasn't finished" to CookCommand.NOT_YET, "that's not okay" to CookCommand.NOT_YET, "never ready on time" to CookCommand.NOT_YET,
+            "not yet" to CookCommand.NOT_YET, "Not yet." to CookCommand.NOT_YET, "no, not yet" to CookCommand.NOT_YET,
+            "I can't wait" to CookCommand.NOT_YET,
+            "I don't know" to null, "that's not it" to null, "don't go back" to null, "do not go back" to null,
+            // the next step asked about, not asked for
+            "what's the next step" to CookCommand.WHATS_NEXT, "what is the next step" to CookCommand.WHATS_NEXT,
+            "whats the next step" to CookCommand.WHATS_NEXT, "what do I do next" to CookCommand.WHATS_NEXT,
+            "What's next?" to CookCommand.WHATS_NEXT, "what is next" to CookCommand.WHATS_NEXT, "what comes next" to CookCommand.WHATS_NEXT,
+            // back: four words at most
+            "back" to CookCommand.BACK, "Back." to CookCommand.BACK, "go back" to CookCommand.BACK, "previous" to CookCommand.BACK,
+            "previous step" to CookCommand.BACK, "go back a step" to CookCommand.BACK, "no, go back" to CookCommand.BACK,
+            "put it back in the pan" to null, "the back of the spoon is coated" to null,
+            // as before
+            "Next" to CookCommand.NEXT, "next step" to CookCommand.NEXT, "okay I'm done" to CookCommand.NEXT, "done" to CookCommand.NEXT,
+            "finished" to CookCommand.NEXT, "repeat that" to CookCommand.REPEAT, "say it again" to CookCommand.REPEAT,
+            "How long?" to CookCommand.HOW_LONG, "how long until it's done" to CookCommand.HOW_LONG,
+            "how long until it's not pink" to CookCommand.HOW_LONG,
+            "yes" to CookCommand.YES, "yeah it's ready" to CookCommand.YES, "okay" to CookCommand.YES, "sure" to CookCommand.YES,
+            "no, give it a minute" to CookCommand.NOT_YET, "nope" to CookCommand.NOT_YET, "almost" to CookCommand.NOT_YET,
+            "yes chef" to CookCommand.YES_CHEF, "Yes, chef!" to CookCommand.YES_CHEF,
+            "help" to CookCommand.HELP, "I need help" to CookCommand.HELP, "the stalks help each half hold its shape" to null,
+            "swap" to CookCommand.SWAP, "let's swap" to CookCommand.SWAP, "swap turns please" to CookCommand.SWAP,
+            "the onions look nice" to null, "abandoned" to null, "I know" to null, "first" to null, "salt" to null,
+        )
+        for ((heard, want) in table) assertEquals("\"$heard\"", want, CookCommand.of(heard))
+        // A card's answers still come first, and BACK is not one of them.
+        assertEquals(CookCommand.PICK_2, CookCommand.of("no", listOf(setOf("yes"), setOf("no"))))
+        assertEquals(-1, CookCommand.BACK.pick); assertEquals(0, CookCommand.PICK_1.pick); assertEquals(3, CookCommand.PICK_4.pick)
+    }
+
     @Test fun chattyAsksWhenAStepShouldBeReady() {
         assertEquals(120, CookPace.askAfter(CookStep("t", 120)))
         assertEquals(45, CookPace.askAfter(CookStep("t", 120, checkIn = 45)))

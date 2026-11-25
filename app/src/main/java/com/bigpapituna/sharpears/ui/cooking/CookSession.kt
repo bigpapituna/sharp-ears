@@ -345,6 +345,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             phase == Phase.PREP -> when (c) {
                 CookCommand.NEXT, CookCommand.YES, CookCommand.YES_CHEF -> start(by)
                 CookCommand.NOT_YET, CookCommand.SWAP -> {}
+                CookCommand.BACK -> {}
                 else -> say(PREP_LINE, interrupt = true)
             }
             phase == Phase.FINISH -> {}
@@ -375,6 +376,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else say(Heated.next(PaceBag.CHAT_NOT_YET), interrupt = true)
             }
             c == CookCommand.SWAP -> swap(by)
+            c == CookCommand.BACK -> {}       // cook-audit: heard, never taken for "how long"; the step back comes with the Back button
             c == CookCommand.NEXT -> next(by)
             c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true, onScreen = true) }
             else -> CookPace.howLong(steps[view], view, timers, SystemClock.elapsedRealtime()).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
