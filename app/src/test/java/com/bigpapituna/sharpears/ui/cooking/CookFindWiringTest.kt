@@ -27,4 +27,14 @@ class CookFindWiringTest {
         assertTrue("WhatToEat(fit, kitchen," in tonight && "PlanSheet(Kitchen.plannable(dinners), kitchen, week" in tonight)
         assertTrue("if (!r.allergensLabelled) Text(NO_ALLERGEN_LABEL" in src("ui/cooking/RecipePage.kt"))
     }
+
+    /** Item 5: the recipe page's cart and Plan my week put lines on the kept list; the week's list leaves the staples off. */
+    @Test fun theShoppingListTakesTheDishAndTheWeek() {
+        val page = src("ui/cooking/RecipePage.kt")
+        assertTrue("val a = kitchen.shop.add(lines)" in page && "ShoppingSheet(kitchen, note, onDismiss = { shopping = null })" in page)
+        assertTrue("val list = Shopping.without(all, staples)" in tonight && "val a = kitchen.shop.add(list)" in tonight)
+        assertTrue("onValueChange = { onTick() }" in tonight && "kitchen.shop.have(item)" in tonight && "kitchen.shop.forget(st)" in tonight)
+        // In the profile's own kitchen file, so backup, import and deleting the profile cover it.
+        assertTrue("val shop = Shopping(storage)" in src("data/KitchenStore.kt"))
+    }
 }

@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.KitchenStorage
+import com.bigpapituna.sharpears.engine.cooking.Shopping
 import java.io.File
 
 /**
@@ -17,10 +18,13 @@ class KitchenStore(context: Context, val profileId: String) {
     private val p = context.getSharedPreferences(ProgressFiles.fileFor(FILE, profileId), Context.MODE_PRIVATE)
     /** Bumps on every write, so the Cookbook and Tonight's plan line recompose. */
     val version = mutableIntStateOf(0)
-    val book = Cookbook(object : KitchenStorage {
+    private val storage = object : KitchenStorage {
         override fun get(key: String): String? = p.getString(key, null)
         override fun put(key: String, value: String?) { p.edit { if (value == null) remove(key) else putString(key, value) }; version.intValue++ }
-    })
+    }
+    val book = Cookbook(storage)
+    /** cook-find: the shopping list and the staples the pantry remembers (engine/cooking/Shopping.kt), in this same file. */
+    val shop = Shopping(storage)
     /** 2.22: how much the coach says while this profile cooks. */
     var talk: CookTalk
         get() = CookTalk.of(p.getString("talk", null))

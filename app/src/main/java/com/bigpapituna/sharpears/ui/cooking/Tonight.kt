@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,6 +44,8 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.OutlinedTextField
@@ -77,10 +81,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bigpapituna.sharpears.R
@@ -98,6 +106,8 @@ import com.bigpapituna.sharpears.engine.cooking.DishSearch
 import com.bigpapituna.sharpears.engine.cooking.Filtered
 import com.bigpapituna.sharpears.engine.cooking.TimeBucket
 import com.bigpapituna.sharpears.engine.cooking.TonightPick
+import com.bigpapituna.sharpears.engine.cooking.ShopItem
+import com.bigpapituna.sharpears.engine.cooking.Shopping
 import com.bigpapituna.sharpears.ui.motion.ScreenMotion
 import com.bigpapituna.sharpears.ui.motion.rememberHaptics
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
@@ -136,6 +146,7 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     var planning by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }          // 2.27: "What should I eat?"
+    var shopping by remember { mutableStateOf<String?>(null) }   // cook-find: the shopping list open, with its note ("" for none)
     var have by remember { mutableStateOf(kitchen.pantry) }     // cook-motion: kept, so the pantry shelf opens as it was left
     var only by remember { mutableStateOf<String?>(null) }       // the Trending shelf's category chip
     var query by rememberSaveable { mutableStateOf("") }        // cook-find: the search box
@@ -165,6 +176,13 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
             Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, Kitchen.planWord(planned, dinners))} planned",
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).clickable(enabled = planned.isNotEmpty()) { planning = true })
+                // cook-find: the shopping list, with how many things are left to buy.
+                val left = remember(kitchen.version.intValue) { kitchen.shop.items().count { !it.done } }
+                IconButton(onClick = { shopping = ""; Log.d(TAG, "tonight: shopping list opened, $left left") }, Modifier.size(48.dp)) {
+                    BadgedBox(badge = { if (left > 0) Badge { Text("$left") } }) {
+                        Icon(painterResource(R.drawable.ic_shopping_cart), contentDescription = if (left == 0) "Shopping list" else "Shopping list, ${plural(left, "thing")} to buy")
+                    }
+                }
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
             }
         }
@@ -240,7 +258,8 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
         onStart = { l -> open = null; Log.d(TAG, "tonight: start cooking ${r.id}"); onCook(l) },
         onLesson = { l -> open = null; onLesson(l) }) }
     if (choosing) WhatToEat(fit, kitchen, onOpen = { r -> choosing = false; show(r, "picker") }, onClose = { choosing = false })
-    if (planning) PlanSheet(Kitchen.plannable(dinners), kitchen, week, onDismiss = { planning = false })
+    if (planning) PlanSheet(Kitchen.plannable(dinners), kitchen, week, onDismiss = { planning = false }, onShop = { note -> planning = false; shopping = note })
+    shopping?.let { note -> ShoppingSheet(kitchen, note.ifEmpty { null }, onDismiss = { shopping = null }) }
     if (filtering) FilterSheet(filter, dinners, onChange = { filter = it; kitchen.filter = it }, onDismiss = { filtering = false; Log.d(TAG, "tonight: filters ${filter.encode().ifEmpty { "off" }}") })
     if (picking) ModalBottomSheet(onDismissRequest = { picking = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         PantryChips(have, { have = it; kitchen.pantry = it; Log.d(TAG, "cook: pantry ${it.sorted()} -> ${Pantry.filter(fit, it).map { r -> r.id }}") },
@@ -501,7 +520,7 @@ internal fun PantryChips(have: Set<String>, onChange: (Set<String>) -> Unit, mod
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String, onDismiss: () -> Unit) {
+private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String, onDismiss: () -> Unit, onShop: (String) -> Unit) {
     val context = LocalContext.current
     val picked = remember { mutableStateListOf<String>().apply {
         addAll(Kitchen.planKept(kitchen.book.plan(week), dinners.map { it.id }.toSet(),
@@ -540,10 +559,19 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
                 }
             } else {
                 val chosen = picked.mapNotNull { id -> dinners.firstOrNull { it.id == id } }
-                val list = Servings.groceries(chosen.map { r -> r.ingredients.map { Servings.scale(it, r.serves, kitchen.book.servings(r.id) ?: r.serves) } })
+                val all = Servings.groceries(chosen.map { r -> r.ingredients.map { Servings.scale(it, r.serves, kitchen.book.servings(r.id) ?: r.serves) } })
+                // cook-find: the staples this cook always has are left off (the pantry, Shopping.staples), and said.
+                val staples = remember(kitchen.version.intValue) { kitchen.shop.staples() }
+                val list = Shopping.without(all, staples)
                 val text = "Groceries for the week\n\n" + list.joinToString("\n") + "\n\nFor: " + chosen.joinToString(", ") { it.title }
                 Text("Your grocery list", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 Text("For ${chosen.joinToString(", ") { it.title }}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ChunkyButton(onClick = {
+                    val a = kitchen.shop.add(list)
+                    Log.d(TAG, "tonight: week $week groceries added to the shopping list, ${a.added} lines")
+                    onShop(addedNote(a.added, "the week", a.skipped))
+                }, Modifier.fillMaxWidth(), enabled = list.isNotEmpty()) { Text("Add to my shopping list") }
+                if (list.size < all.size) Text(leftOffNote(all - list.toSet()), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     list.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
@@ -552,10 +580,80 @@ private fun PlanSheet(dinners: List<Recipe>, kitchen: KitchenStore, week: String
                     TextButton(onClick = { listing = false }) { Text("Change") }
                     Spacer(Modifier.weight(1f))
                     OutlinedButton(onClick = { copyText(context, "Grocery list", text) }) { Text("Copy") }
-                    ChunkyButton(onClick = { shareText(context, "Share the grocery list", text) }) { Text("Share") }
+                    OutlinedButton(onClick = { shareText(context, "Share the grocery list", text) }) { Text("Share") }
                 }
             }
         }
+    }
+}
+
+/** cook-find: what the shopping list says after lines came in: how many, for what, and the staples left off. */
+internal fun addedNote(added: Int, forWhat: String, skipped: List<String>): String =
+    (if (added == 0) "Nothing new to buy for $forWhat." else "Added ${plural(added, "thing")} for $forWhat.") +
+        if (skipped.isEmpty()) "" else " " + leftOffNote(skipped)
+
+/** cook-find: the staples a list left off, by their names ("Left off what you always have: salt, olive oil."). */
+internal fun leftOffNote(lines: List<String>): String =
+    "Left off what you always have: " + lines.map { Shopping.key(it) }.distinct().joinToString(", ") + "."
+
+/**
+ * cook-find: the shopping list (Shopping): what is left to buy first, each ticked off with a tap, the ticked ones struck through
+ * below; "Always have it" makes a line's thing a staple, so it goes and stays off every list after; the staples are listed at
+ * the end, a tap puts one back. [note]: what just came in (addedNote). Share and Copy send what is left to buy.
+ */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+internal fun ShoppingSheet(kitchen: KitchenStore, note: String?, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val c = MaterialTheme.colorScheme
+    val v = kitchen.version.intValue
+    val items = remember(v) { kitchen.shop.items() }
+    val staples = remember(v) { kitchen.shop.staples().sorted() }
+    val left = items.count { !it.done }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Shopping list", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            Text(when { items.isEmpty() -> SHOPPING_EMPTY; left == 0 -> "All ticked off."; else -> "${plural(left, "thing")} to buy" },
+                style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
+            note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = c.primary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            if (items.isNotEmpty()) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(onClick = { shareText(context, "Share the shopping list", Shopping.text(items)) }, enabled = left > 0) { Text("Share") }
+                OutlinedButton(onClick = { copyText(context, "Shopping list", Shopping.text(items)) }, enabled = left > 0) { Text("Copy") }
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = { kitchen.shop.clearDone(); Log.d(TAG, "tonight: shopping list ticked cleared") }, enabled = items.any { it.done }) { Text("Clear ticked") }
+            }
+            items.withIndex().sortedBy { it.value.done }.forEach { (i, item) ->
+                ShopRow(item, onTick = { kitchen.shop.tick(i) }, onHave = { kitchen.shop.have(item); Log.d(TAG, "tonight: always have ${Shopping.key(item.text)}") })
+            }
+            if (staples.isNotEmpty()) {
+                Text("Always in my kitchen", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+                Text("These stay off your lists. Tap one to put it back on them.", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    staples.forEach { st ->
+                        InputChip(selected = false, onClick = { kitchen.shop.forget(st); Log.d(TAG, "tonight: no longer always have $st") }, label = { Text(st) },
+                            trailingIcon = { Icon(painterResource(R.drawable.ic_close), contentDescription = "Put $st back on lists", Modifier.size(18.dp)) })
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+/** cook-find: what the shopping list says with nothing on it. */
+internal const val SHOPPING_EMPTY = "Nothing on it yet. Add a dish from its page, or the week from Plan my week."
+
+/** cook-find: one line of the shopping list: a tap anywhere ticks it; "Always have it" while it is still to buy. */
+@Composable
+private fun ShopRow(item: ShopItem, onTick: () -> Unit, onHave: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().pressScale(0.97f).clip(RoundedCornerShape(12.dp)).toggleable(item.done, role = Role.Checkbox, onValueChange = { onTick() })
+        .heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(checked = item.done, onCheckedChange = null, modifier = Modifier.padding(horizontal = 12.dp))
+        Text(item.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+            color = if (item.done) c.onSurfaceVariant else c.onSurface, textDecoration = if (item.done) TextDecoration.LineThrough else null)
+        if (!item.done) TextButton(onClick = onHave, Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Always have ${Shopping.key(item.text)}" }) { Text("Always have it") }
     }
 }
 

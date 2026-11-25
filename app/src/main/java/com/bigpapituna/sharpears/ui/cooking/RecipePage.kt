@@ -43,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -75,7 +74,6 @@ import com.bigpapituna.sharpears.ui.Numeric
 @Composable
 fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onDismiss: () -> Unit, onStart: (CourseLesson) -> Unit,
                 onLesson: (CourseLesson) -> Unit) {
-    val context = LocalContext.current
     val c = MaterialTheme.colorScheme
     var serves by remember(r.id) { mutableIntStateOf(kitchen.book.servings(r.id) ?: r.serves) }
     var talk by remember { mutableStateOf(kitchen.talk) }
@@ -83,6 +81,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     val lines = r.ingredients.map { Servings.scale(it, r.serves, serves) }
     val skills = remember(r.id) { Kitchen.skillsOf(r) }
     val learn = skills.firstOrNull { !done(COOK_PREFIX + it.recipeId) }
+    var shopping by remember { mutableStateOf<String?>(null) }   // cook-find: the shopping list open, with what came in
     // The coach as a dinner companion: a line from his bag each time a dish's page opens (grown-ups only, as cooking is).
     // 2.22.1 (QA K-09): a dinner's page only ("Tonight's dinner, made by you" read on a bean salad; cook-lunch: a lunch's has none).
     // cook-variety: often a line for the moment instead of the generic bag (the dish's own, first time or a repeat, late...).
@@ -179,13 +178,17 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
         HorizontalDivider(color = c.outlineVariant)
         Row(Modifier.fillMaxWidth().background(c.surfaceContainerLow).padding(horizontal = 20.dp, vertical = 12.dp).navigationBarsPadding(),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            // cook-find: the dish's lines (for the servings chosen) go on the shopping list, the staples left off, and the list opens.
             OutlinedIconButton(onClick = {
-                shareText(context, "Share the shopping list", r.title + (if (r.serves > 0) " for $serves" else "") + "\n\n" + lines.joinToString("\n"))
-            }, Modifier.size(52.dp)) { Icon(painterResource(R.drawable.ic_shopping_cart), contentDescription = "Shopping list") }
+                val a = kitchen.shop.add(lines)
+                Log.d(TAG, "tonight: ${r.id} for $serves on the shopping list, ${a.added} lines, ${a.skipped.size} staples left off")
+                shopping = addedNote(a.added, r.title, a.skipped)
+            }, Modifier.size(52.dp)) { Icon(painterResource(R.drawable.ic_shopping_cart), contentDescription = "Add to the shopping list") }
             ChunkyButton(onClick = { onStart(cookLesson(r)) }, Modifier.weight(1f)) { Text("Start cooking") }
         }
         }
     }
+    shopping?.let { note -> ShoppingSheet(kitchen, note, onDismiss = { shopping = null }) }
 }
 
 /** cook-find: the recipe page's line for a dish whose allergens are not listed (every built-in dish today). */
