@@ -61,10 +61,10 @@
       "ask": "Is the food sizzling and the oil bubbling steadily?"
     },
     {
-      "text": "Fry for about six minutes, adjusting the heat to keep the oil between 170 and 180 degrees Celsius, or 340 and 355 Fahrenheit, until golden and crisp.",
+      "text": "Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp.",
       "seconds": 360,
       "timer": true,
-      "checkIn": 0,
+      "checkIn": 120,
       "chat": "Oil that is too cool makes greasy food. Oil that is too hot browns the outside before the inside cooks.",
       "ask": "Is the food golden brown?"
     },

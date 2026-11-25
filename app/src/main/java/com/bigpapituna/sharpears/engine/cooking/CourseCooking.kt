@@ -204,8 +204,11 @@ private fun needs(r: Recipe): Step {
             else -> "This serves ${r.serves} and takes about ${plural(r.minutes, "minute")}. You need "
         }
         val photos = TECHNIQUE_PHOTOS[r.id]?.getOrNull(i).orEmpty()
-        Scene(lead + items.joinToString(", ") { it.replaceFirstChar(Char::lowercase) } + ".",
-            PhotoVisual(photos, r.id, eachMs = if (photos.size > 1) 3000 else 4500))
+        val list = items.joinToString(", ") { it.replaceFirstChar(Char::lowercase) }
+        // cook-safety: the screen shows "1 1/2 tablespoons" and the time in minutes; the voice says "one and a half" and hours.
+        val spokenLead = if (i > 0 || r.skill) lead else "This serves ${r.serves} and takes about ${spokenMinutes(r.minutes)}. You need "
+        Scene(lead + list + ".", PhotoVisual(photos, r.id, eachMs = if (photos.size > 1) 3000 else 4500),
+            say = spokenAmounts(spokenLead + list + "."))
     }
     return Step(StepKind.READ, scenes.joinToString(" ") { it.caption }, scenes = scenes)
 }

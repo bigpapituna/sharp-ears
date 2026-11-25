@@ -430,11 +430,6 @@
   "coach": "[warmly] Scrape under the patties and flip them, then top with the cheese and cook for a minute and a half, until the cheese melts."
  },
  {
-  "key": "78d34f551234f3ba",
-  "orig": "About three and a half minutes in all cooks a thin patty through on a very hot pan. A thin probe slid in from the side should read 71 degrees Celsius, or 160 Fahrenheit.",
-  "coach": "[warmly] About three and a half minutes in all cooks a thin patty through on a very hot pan. A thin probe slid in from the side should read 71 degrees Celsius, or 160 Fahrenheit."
- },
- {
   "key": "6702985c586e2166",
   "orig": "Has the cheese melted over the patties?",
   "coach": "[warmly] Has the cheese melted over the patties?"
@@ -443,11 +438,6 @@
   "key": "8c5ffcf96e4596ea",
   "orig": "Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, for the same times.",
   "coach": "[warmly] Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, for the same times."
- },
- {
-  "key": "639d13e91653946f",
-  "orig": "A thin patty cooks through in about three and a half minutes. A thin probe from the side should read 71 degrees Celsius, or 160 Fahrenheit.",
-  "coach": "[warmly] A thin patty cooks through in about three and a half minutes. A thin probe from the side should read 71 degrees Celsius, or 160 Fahrenheit."
  },
  {
   "key": "cff626402eb7a5fd",
@@ -485,26 +475,6 @@
   "coach": "[warmly] Reducing boils off water and most of the alcohol, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down."
  },
  {
-  "key": "2bcaef263ca0e627",
-  "orig": "Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over medium heat until a drop of batter sizzles at once. Never leave hot oil alone.",
-  "coach": "[warmly] Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over medium heat until a drop of batter sizzles at once. Never leave hot oil alone."
- },
- {
-  "key": "326e03b65b8ba886",
-  "orig": "Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of starch sizzles at once. Never leave hot oil alone.",
-  "coach": "[warmly] Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of starch sizzles at once. Never leave hot oil alone."
- },
- {
-  "key": "184a7ba7c1867e52",
-  "orig": "Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of dough sizzles at once. Never leave hot oil alone.",
-  "coach": "[warmly] Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of dough sizzles at once. Never leave hot oil alone."
- },
- {
-  "key": "463eb0173c6a7e9e",
-  "orig": "Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Never leave hot oil alone.",
-  "coach": "[warmly] Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Never leave hot oil alone."
- },
- {
   "key": "2d9ad5f59df4e288",
   "orig": "Pour the sunflower oil into a deep, heavy saucepan, no more than one third full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Never leave hot oil alone.",
   "coach": "[warmly] Pour the sunflower oil into a deep, heavy saucepan, no more than one third full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Never leave hot oil alone."
@@ -518,11 +488,6 @@
   "key": "ccf0fa12859b4576",
   "orig": "Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone.",
   "coach": "[warmly] Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone."
- },
- {
-  "key": "42fcf94c45550586",
-  "orig": "Fry for about six minutes, adjusting the heat to keep the oil between 170 and 180 degrees Celsius, or 340 and 355 Fahrenheit, until golden and crisp.",
-  "coach": "[warmly] Fry for about six minutes, adjusting the heat to keep the oil between 170 and 180 degrees Celsius, or 340 and 355 Fahrenheit, until golden and crisp."
  },
  {
   "key": "1ef17c83140dd594",
@@ -600,19 +565,9 @@
   "coach": "[warmly] Melt half the butter in a small nonstick saucepan over low heat. Cook the eggs firm, and skip the salmon, for anyone pregnant, very young, elderly or unwell."
  },
  {
-  "key": "737dc5131ac9e466",
-  "orig": "Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste. Use pasteurised eggs for anyone pregnant, very young, elderly or unwell.",
-  "coach": "[warmly] Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste. Use pasteurised eggs for anyone pregnant, very young, elderly or unwell."
- },
- {
   "key": "046883fe2eace0e5",
   "orig": "Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell.",
   "coach": "[warmly] Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell."
- },
- {
-  "key": "36eeefa707d33885",
-  "orig": "Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce. Use a firm egg for anyone pregnant, very young, elderly or unwell.",
-  "coach": "[warmly] Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce. Use a firm egg for anyone pregnant, very young, elderly or unwell."
  },
  {
   "key": "b109d2999816e0f5",
@@ -941,19 +896,9 @@
   "coach": "[warmly] Pour the oil into a deep, heavy saucepan, one third full at most, and heat it gently until a pinch of dough rises with bubbles. Never leave hot oil alone."
  },
  {
-  "key": "1bdd6b128bbfceee",
-  "orig": "Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste.",
-  "coach": "[warmly] Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste."
- },
- {
   "key": "0fde56ee8f823728",
   "orig": "Grate the cheese finely into a mixing bowl. The eggs barely cook, so use pasteurised ones for anyone pregnant, very young, elderly or unwell.",
   "coach": "[warmly] Grate the cheese finely into a mixing bowl. The eggs barely cook, so use pasteurised ones for anyone pregnant, very young, elderly or unwell."
- },
- {
-  "key": "f2f9a3ba54758fc3",
-  "orig": "Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce.",
-  "coach": "[warmly] Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce."
  },
  {
   "key": "d115555cae3006ff",
@@ -1184,5 +1129,375 @@
   "key": "97ee8fa0d0e43bb0",
   "orig": "Let it settle a minute before serving, and the flavours come together.",
   "coach": "[low voice] Let it settle a minute before serving, and the flavours come together."
+ },
+ {
+  "key": "656e4d5344308584",
+  "orig": "This serves 4 and takes about 45 minutes. You need 200 g rolled oats, 1 teaspoon baking powder, 1 teaspoon ground cinnamon, a quarter of a teaspoon salt, 400 ml milk.",
+  "coach": "[warmly] This serves 4 and takes about 45 minutes. You need 200 g rolled oats, 1 teaspoon baking powder, 1 teaspoon ground cinnamon, a quarter of a teaspoon salt, 400 ml milk."
+ },
+ {
+  "key": "5f0363334fee6259",
+  "orig": "And 1 teaspoon bicarbonate of soda, half a teaspoon ground cinnamon, a quarter of a teaspoon salt.",
+  "coach": "[warmly] And 1 teaspoon bicarbonate of soda, half a teaspoon ground cinnamon, a quarter of a teaspoon salt."
+ },
+ {
+  "key": "95a495e4cbe1d9cb",
+  "orig": "And half a teaspoon ground cinnamon, 1 teaspoon sunflower oil, for the pan, 2 teaspoons honey or maple syrup, to serve.",
+  "coach": "[warmly] And half a teaspoon ground cinnamon, 1 teaspoon sunflower oil, for the pan, 2 teaspoons honey or maple syrup, to serve."
+ },
+ {
+  "key": "1755fb30ab865c97",
+  "orig": "This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup.",
+  "coach": "[warmly] This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup."
+ },
+ {
+  "key": "2ef0ad71d7fd42d2",
+  "orig": "This serves 4 and takes about 2 hours and 35 minutes. You need 800 g stewing beef, such as chuck, cut into 4 cm chunks, 3 tablespoons plain flour, 2 tablespoons olive oil, 2 onions, 3 carrots.",
+  "coach": "[warmly] This serves 4 and takes about 2 hours and 35 minutes. You need 800 g stewing beef, such as chuck, cut into 4 cm chunks, 3 tablespoons plain flour, 2 tablespoons olive oil, 2 onions, 3 carrots."
+ },
+ {
+  "key": "6e9a3b624a6430f1",
+  "orig": "This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil.",
+  "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil."
+ },
+ {
+  "key": "7378fe1e14c815e2",
+  "orig": "And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray.",
+  "coach": "[warmly] And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray."
+ },
+ {
+  "key": "11573972ed48c766",
+  "orig": "This serves 2 and takes about 15 minutes. You need 2 large flour tortillas, 150 g Cheddar cheese, 2 spring onions, 1 tablespoon butter, half a teaspoon smoked paprika.",
+  "coach": "[warmly] This serves 2 and takes about 15 minutes. You need 2 large flour tortillas, 150 g Cheddar cheese, 2 spring onions, 1 tablespoon butter, half a teaspoon smoked paprika."
+ },
+ {
+  "key": "eb38c5a451af39b7",
+  "orig": "This serves 2 and takes about 32 minutes. You need 2 boneless, skinless chicken breasts, about 400 g in all, 2 bell peppers, any colour, 1 red onion, one and a half tablespoons olive oil, 2 teaspoons smoked paprika.",
+  "coach": "[warmly] This serves 2 and takes about 32 minutes. You need 2 boneless, skinless chicken breasts, about 400 g in all, 2 bell peppers, any colour, 1 red onion, one and a half tablespoons olive oil, 2 teaspoons smoked paprika."
+ },
+ {
+  "key": "7ae911011caec0d4",
+  "orig": "And 100 ml olive oil, half a teaspoon salt.",
+  "coach": "[warmly] And 100 ml olive oil, half a teaspoon salt."
+ },
+ {
+  "key": "70b949311fdff5e4",
+  "orig": "And 190 g plain flour, half a teaspoon bicarbonate of soda, half a teaspoon salt, 150 g dark chocolate chips.",
+  "coach": "[warmly] And 190 g plain flour, half a teaspoon bicarbonate of soda, half a teaspoon salt, 150 g dark chocolate chips."
+ },
+ {
+  "key": "5f0eccb3fef0c665",
+  "orig": "This serves 2 and takes about 2 hours and 25 minutes. You need 70 g dark chocolate, about 70 percent cocoa, 150 ml double cream, 2 teaspoons caster sugar, a small handful of raspberries, a pinch of flaky sea salt.",
+  "coach": "[warmly] This serves 2 and takes about 2 hours and 25 minutes. You need 70 g dark chocolate, about 70 percent cocoa, 150 ml double cream, 2 teaspoons caster sugar, a small handful of raspberries, a pinch of flaky sea salt."
+ },
+ {
+  "key": "ab25d803b3383acd",
+  "orig": "And 2 tablespoons olive oil, half a teaspoon ground cumin, half a teaspoon salt, smoked paprika, to serve.",
+  "coach": "[warmly] And 2 tablespoons olive oil, half a teaspoon ground cumin, half a teaspoon salt, smoked paprika, to serve."
+ },
+ {
+  "key": "7e7f31ef4e046a0d",
+  "orig": "This serves 2 and takes about 2 hours. You need 4 bone-in, skin-on chicken thighs, about 800 g in all, 100 g smoked bacon lardons, 8 small shallots, 150 g button mushrooms, 2 cloves garlic.",
+  "coach": "[warmly] This serves 2 and takes about 2 hours. You need 4 bone-in, skin-on chicken thighs, about 800 g in all, 100 g smoked bacon lardons, 8 small shallots, 150 g button mushrooms, 2 cloves garlic."
+ },
+ {
+  "key": "2bcc89a3f38627b7",
+  "orig": "And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray.",
+  "coach": "[warmly] And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray."
+ },
+ {
+  "key": "62d77fe980e5ac16",
+  "orig": "This serves 2 and takes about 5 hours. You need 250 ml double cream, 1 teaspoon vanilla bean paste, 3 egg yolks, 40 g caster sugar, 30 g caster sugar, for the topping.",
+  "coach": "[warmly] This serves 2 and takes about 5 hours. You need 250 ml double cream, 1 teaspoon vanilla bean paste, 3 egg yolks, 40 g caster sugar, 30 g caster sugar, for the topping."
+ },
+ {
+  "key": "1f6949d1d417f2b9",
+  "orig": "This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, half a teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary.",
+  "coach": "[warmly] This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, half a teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary."
+ },
+ {
+  "key": "93c0dae6d3335c26",
+  "orig": "And flaky sea salt.",
+  "coach": "[warmly] And flaky sea salt."
+ },
+ {
+  "key": "bda5d7e853b99ce8",
+  "orig": "This serves 2 and takes about 43 minutes. You need 2 tins of chickpeas, 400 g each, 1 tablespoon olive oil, 1 teaspoon smoked paprika, half a teaspoon ground cumin, half a teaspoon garlic powder.",
+  "coach": "[warmly] This serves 2 and takes about 43 minutes. You need 2 tins of chickpeas, 400 g each, 1 tablespoon olive oil, 1 teaspoon smoked paprika, half a teaspoon ground cumin, half a teaspoon garlic powder."
+ },
+ {
+  "key": "f1a1cceb97aff686",
+  "orig": "And half a teaspoon salt.",
+  "coach": "[warmly] And half a teaspoon salt."
+ },
+ {
+  "key": "130974a3b80f6aba",
+  "orig": "You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer.",
+  "coach": "[warmly] You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer."
+ },
+ {
+  "key": "e61fd9157c8836d8",
+  "orig": "And half a teaspoon smoked paprika, a small handful of chives, salt and black pepper.",
+  "coach": "[warmly] And half a teaspoon smoked paprika, a small handful of chives, salt and black pepper."
+ },
+ {
+  "key": "84953f527fe25618",
+  "orig": "This serves 2 and takes about 19 minutes. You need 4 thick slices of day-old bread or brioche, about 60 g each, 2 eggs, 100 ml milk, 1 tablespoon caster sugar, half a teaspoon ground cinnamon.",
+  "coach": "[warmly] This serves 2 and takes about 19 minutes. You need 4 thick slices of day-old bread or brioche, about 60 g each, 2 eggs, 100 ml milk, 1 tablespoon caster sugar, half a teaspoon ground cinnamon."
+ },
+ {
+  "key": "1bbfc2092ad16903",
+  "orig": "And juice of 1 lime.",
+  "coach": "[warmly] And juice of 1 lime."
+ },
+ {
+  "key": "20f82f3f769b331a",
+  "orig": "And 1 lime, half a teaspoon salt, 100 g corn tortilla chips.",
+  "coach": "[warmly] And 1 lime, half a teaspoon salt, 100 g corn tortilla chips."
+ },
+ {
+  "key": "131e5189da08c4b5",
+  "orig": "And 30 g cocoa powder, a quarter of a teaspoon salt.",
+  "coach": "[warmly] And 30 g cocoa powder, a quarter of a teaspoon salt."
+ },
+ {
+  "key": "ae659703f4957565",
+  "orig": "This serves 2 and takes about 17 minutes. You need 300 g green beans, 3 cloves garlic, 1 tablespoon butter, 1 tablespoon olive oil, a quarter of a teaspoon chilli flakes.",
+  "coach": "[warmly] This serves 2 and takes about 17 minutes. You need 300 g green beans, 3 cloves garlic, 1 tablespoon butter, 1 tablespoon olive oil, a quarter of a teaspoon chilli flakes."
+ },
+ {
+  "key": "5c23cbd8558cf507",
+  "orig": "This serves 2 and takes about 22 minutes. You need 80 g rolled oats, 20 g flaked almonds, 2 teaspoons sunflower oil, 1 tablespoon honey, half a teaspoon ground cinnamon.",
+  "coach": "[warmly] This serves 2 and takes about 22 minutes. You need 80 g rolled oats, 20 g flaked almonds, 2 teaspoons sunflower oil, 1 tablespoon honey, half a teaspoon ground cinnamon."
+ },
+ {
+  "key": "82eb439e6eb8a23d",
+  "orig": "This serves 2 and takes about 10 minutes. You need 2 ripe avocados, 1 lime, a quarter of a red onion, 1 small ripe tomato, 1 small green chilli.",
+  "coach": "[warmly] This serves 2 and takes about 10 minutes. You need 2 ripe avocados, 1 lime, a quarter of a red onion, 1 small ripe tomato, 1 small green chilli."
+ },
+ {
+  "key": "3e12c84303b10dc1",
+  "orig": "And a small handful of coriander, half a teaspoon salt.",
+  "coach": "[warmly] And a small handful of coriander, half a teaspoon salt."
+ },
+ {
+  "key": "a6c25084a43e7cdd",
+  "orig": "This serves 2 and takes about 38 minutes. You need 500 g carrots, 1 tablespoon olive oil, 1 tablespoon honey, half a teaspoon ground cumin, half a lemon.",
+  "coach": "[warmly] This serves 2 and takes about 38 minutes. You need 500 g carrots, 1 tablespoon olive oil, 1 tablespoon honey, half a teaspoon ground cumin, half a lemon."
+ },
+ {
+  "key": "72c0f54b059e8d7d",
+  "orig": "This serves 2 and takes about 38 minutes. You need 2 ripe but firm pears, about 350 g in all, 2 tablespoons honey, 15 g butter, half a teaspoon ground cinnamon, 1 teaspoon vanilla extract.",
+  "coach": "[warmly] This serves 2 and takes about 38 minutes. You need 2 ripe but firm pears, about 350 g in all, 2 tablespoons honey, 15 g butter, half a teaspoon ground cinnamon, 1 teaspoon vanilla extract."
+ },
+ {
+  "key": "1fc0621b3febf864",
+  "orig": "This serves 4 and takes about 4 hours and 20 minutes. You need 150 g long-grain white rice, 1 cinnamon stick, 500 ml hot water, 500 ml cold water, 4 tablespoons caster sugar.",
+  "coach": "[warmly] This serves 4 and takes about 4 hours and 20 minutes. You need 150 g long-grain white rice, 1 cinnamon stick, 500 ml hot water, 500 ml cold water, 4 tablespoons caster sugar."
+ },
+ {
+  "key": "a6072feddb50d568",
+  "orig": "This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods.",
+  "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods."
+ },
+ {
+  "key": "d9aeb9170e06b3c4",
+  "orig": "This serves 8 and takes about 3 and a half hours. You need 200 g digestive biscuits, 90 g butter, 3 egg yolks, 400 g tin of sweetened condensed milk, 5 limes.",
+  "coach": "[warmly] This serves 8 and takes about 3 and a half hours. You need 200 g digestive biscuits, 90 g butter, 3 egg yolks, 400 g tin of sweetened condensed milk, 5 limes."
+ },
+ {
+  "key": "c6a9d3d55b7b2990",
+  "orig": "And 1 tablespoon olive oil, salt and pepper.",
+  "coach": "[warmly] And 1 tablespoon olive oil, salt and pepper."
+ },
+ {
+  "key": "3ba6401574f77753",
+  "orig": "This serves 2 and takes about 3 hours and 25 minutes. You need 200 ml double cream, 50 g caster sugar, 1 large lemon, a small handful of raspberries.",
+  "coach": "[warmly] This serves 2 and takes about 3 hours and 25 minutes. You need 200 ml double cream, 50 g caster sugar, 1 large lemon, a small handful of raspberries."
+ },
+ {
+  "key": "c1f51381d1e83677",
+  "orig": "This serves 2 and takes about 90 minutes. You need 150 g glutinous (sticky) rice, 250 ml coconut milk, 3 tablespoons caster sugar, half a teaspoon salt, 2 ripe mangoes.",
+  "coach": "[warmly] This serves 2 and takes about 90 minutes. You need 150 g glutinous (sticky) rice, 250 ml coconut milk, 3 tablespoons caster sugar, half a teaspoon salt, 2 ripe mangoes."
+ },
+ {
+  "key": "d737cc6478d586c5",
+  "orig": "You need 200 g good dark chocolate, chopped, 150 ml double cream, for the ganache, strawberries, for dipping, dry, a heatproof glass bowl, a saucepan.",
+  "coach": "[warmly] You need 200 g good dark chocolate, chopped, 150 ml double cream, for the ganache, strawberries, for dipping, dry, a heatproof glass bowl, a saucepan."
+ },
+ {
+  "key": "720803657af5a0fc",
+  "orig": "This serves 4 and takes about 2 hours. You need 2 large aubergines, about 700 g in all, 4 tablespoons olive oil, 1 onion, 2 cloves garlic, 500 g minced lamb.",
+  "coach": "[warmly] This serves 4 and takes about 2 hours. You need 2 large aubergines, about 700 g in all, 4 tablespoons olive oil, 1 onion, 2 cloves garlic, 500 g minced lamb."
+ },
+ {
+  "key": "42ef81423cd72ae2",
+  "orig": "And half a teaspoon vanilla extract, half a lemon, 100 g strawberries or raspberries.",
+  "coach": "[warmly] And half a teaspoon vanilla extract, half a lemon, 100 g strawberries or raspberries."
+ },
+ {
+  "key": "5912900ab5b8fbe4",
+  "orig": "You need 3 eggs, 1 tablespoon butter, a pinch of salt, a small handful of grated cheese, if you like, a 20 cm non-stick pan, and a rubber spatula.",
+  "coach": "[warmly] You need 3 eggs, 1 tablespoon butter, a pinch of salt, a small handful of grated cheese, if you like, a 20 cm non-stick pan, and a rubber spatula."
+ },
+ {
+  "key": "0a9772f9f87a5377",
+  "orig": "This serves 2 and takes about 2 hours and 10 minutes. You need 80 g rolled oats, 300 g low-fat plain Greek yogurt, 200 ml milk, 1 tablespoon chia seeds, 1 tablespoon honey.",
+  "coach": "[warmly] This serves 2 and takes about 2 hours and 10 minutes. You need 80 g rolled oats, 300 g low-fat plain Greek yogurt, 200 ml milk, 1 tablespoon chia seeds, 1 tablespoon honey."
+ },
+ {
+  "key": "769d828bd287924d",
+  "orig": "And half a teaspoon ground cinnamon, 150 g blueberries or raspberries.",
+  "coach": "[warmly] And half a teaspoon ground cinnamon, 150 g blueberries or raspberries."
+ },
+ {
+  "key": "df0fe7c3279122f8",
+  "orig": "You need a heavy frying pan, steel or cast iron, not non-stick, a little water, 1 teaspoon oil.",
+  "coach": "[warmly] You need a heavy frying pan, steel or cast iron, not non-stick, a little water, 1 teaspoon oil."
+ },
+ {
+  "key": "ac28beac50222602",
+  "orig": "This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml.",
+  "coach": "[warmly] This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml."
+ },
+ {
+  "key": "428f12ddefab7477",
+  "orig": "And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt.",
+  "coach": "[warmly] And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt."
+ },
+ {
+  "key": "bffb50c4677d8058",
+  "orig": "This serves 6 and takes about 2 hours and 40 minutes. You need 4 egg whites, at room temperature, 200 g caster sugar, 1 teaspoon cornflour, 1 teaspoon white wine vinegar, 1 teaspoon vanilla extract.",
+  "coach": "[warmly] This serves 6 and takes about 2 hours and 40 minutes. You need 4 egg whites, at room temperature, 200 g caster sugar, 1 teaspoon cornflour, 1 teaspoon white wine vinegar, 1 teaspoon vanilla extract."
+ },
+ {
+  "key": "2c750116bc730eac",
+  "orig": "And 1 tablespoon honey, half a teaspoon ground cinnamon.",
+  "coach": "[warmly] And 1 tablespoon honey, half a teaspoon ground cinnamon."
+ },
+ {
+  "key": "ce90485951335656",
+  "orig": "And a quarter of a teaspoon salt, a splash of milk, if the mixture is dry.",
+  "coach": "[warmly] And a quarter of a teaspoon salt, a splash of milk, if the mixture is dry."
+ },
+ {
+  "key": "9ccb257c5cc63d0f",
+  "orig": "And a little water, salt.",
+  "coach": "[warmly] And a little water, salt."
+ },
+ {
+  "key": "33f6a817f499ff75",
+  "orig": "And a few parsley stems, a food thermometer, if you have one.",
+  "coach": "[warmly] And a few parsley stems, a food thermometer, if you have one."
+ },
+ {
+  "key": "4c7e57c5593e3893",
+  "orig": "This serves 2 and takes about 31 minutes. You need 400 g broccoli, one and a half tablespoons olive oil, a pinch of chilli flakes, 2 cloves garlic, 30 g Parmesan or a vegetarian hard cheese.",
+  "coach": "[warmly] This serves 2 and takes about 31 minutes. You need 400 g broccoli, one and a half tablespoons olive oil, a pinch of chilli flakes, 2 cloves garlic, 30 g Parmesan or a vegetarian hard cheese."
+ },
+ {
+  "key": "a80a4e3ea83a00c3",
+  "orig": "This serves 2 and takes about 40 minutes. You need 1 small cauliflower, about 600 g, 400 g tin of chickpeas, 1 red onion, one and a half tablespoons olive oil, 1 teaspoon ground cumin.",
+  "coach": "[warmly] This serves 2 and takes about 40 minutes. You need 1 small cauliflower, about 600 g, 400 g tin of chickpeas, 1 red onion, one and a half tablespoons olive oil, 1 teaspoon ground cumin."
+ },
+ {
+  "key": "20772322d7005cf4",
+  "orig": "This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach.",
+  "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach."
+ },
+ {
+  "key": "572f02bd2d8cfaba",
+  "orig": "This serves 8 and takes about 3 hours. You need 200 g digestive biscuits, 90 g butter, melted, 250 g dark chocolate, about 70 percent cocoa, 300 ml double cream, 30 g soft butter.",
+  "coach": "[warmly] This serves 8 and takes about 3 hours. You need 200 g digestive biscuits, 90 g butter, melted, 250 g dark chocolate, about 70 percent cocoa, 300 ml double cream, 30 g soft butter."
+ },
+ {
+  "key": "cc7512b7d2293ea8",
+  "orig": "And half a teaspoon mild chilli powder, 40 g feta cheese, a small handful of coriander, salt.",
+  "coach": "[warmly] And half a teaspoon mild chilli powder, 40 g feta cheese, a small handful of coriander, salt."
+ },
+ {
+  "key": "7eac53bee36f2241",
+  "orig": "This serves 4 and takes about 90 minutes. You need 300 g strong white bread flour, one and a half teaspoons fast-action dried yeast, 1 teaspoon caster sugar, 1 teaspoon fine salt, 180 ml warm water.",
+  "coach": "[warmly] This serves 4 and takes about 90 minutes. You need 300 g strong white bread flour, one and a half teaspoons fast-action dried yeast, 1 teaspoon caster sugar, 1 teaspoon fine salt, 180 ml warm water."
+ },
+ {
+  "key": "f2e9cdbe09f2b82b",
+  "orig": "And 30 g Parmesan or a vegetarian hard cheese, 2 cloves garlic, a quarter of a teaspoon chilli flakes, 1 small baguette, salt and black pepper.",
+  "coach": "[warmly] And 30 g Parmesan or a vegetarian hard cheese, 2 cloves garlic, a quarter of a teaspoon chilli flakes, 1 small baguette, salt and black pepper."
+ },
+ {
+  "key": "26c9462324eea9c0",
+  "orig": "This serves 2 and takes about 10 minutes. You need 60 g popcorn kernels, 2 tablespoons sunflower oil, 1 tablespoon butter, 1 tablespoon sugar, half a teaspoon ground cinnamon.",
+  "coach": "[warmly] This serves 2 and takes about 10 minutes. You need 60 g popcorn kernels, 2 tablespoons sunflower oil, 1 tablespoon butter, 1 tablespoon sugar, half a teaspoon ground cinnamon."
+ },
+ {
+  "key": "7e1e29ecae1afd16",
+  "orig": "And half a teaspoon fine salt.",
+  "coach": "[warmly] And half a teaspoon fine salt."
+ },
+ {
+  "key": "258b90253bd26fba",
+  "orig": "And a wide shallow bowl and a wooden spoon.",
+  "coach": "[warmly] And a wide shallow bowl and a wooden spoon."
+ },
+ {
+  "key": "dc6106240beb1f41",
+  "orig": "This serves 2 and takes about 45 minutes. You need 2 medium sweet potatoes, about 500 g in all, one and a half tablespoons olive oil, 1 teaspoon smoked paprika, half a teaspoon garlic powder, salt.",
+  "coach": "[warmly] This serves 2 and takes about 45 minutes. You need 2 medium sweet potatoes, about 500 g in all, one and a half tablespoons olive oil, 1 teaspoon smoked paprika, half a teaspoon garlic powder, salt."
+ },
+ {
+  "key": "94cc55d3b4b5ef21",
+  "orig": "You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder.",
+  "coach": "[warmly] You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder."
+ },
+ {
+  "key": "9cdeaaaafd384054",
+  "orig": "And a small airtight jar.",
+  "coach": "[warmly] And a small airtight jar."
+ },
+ {
+  "key": "5d54ac59f7d87897",
+  "orig": "This serves 9 and takes about 4 hours. You need 5 eggs, 150 g caster sugar, 150 g plain flour, one and a half teaspoons baking powder, 60 ml whole milk, for the batter.",
+  "coach": "[warmly] This serves 9 and takes about 4 hours. You need 5 eggs, 150 g caster sugar, 150 g plain flour, one and a half teaspoons baking powder, 60 ml whole milk, for the batter."
+ },
+ {
+  "key": "a1fb6ec53dc9d599",
+  "orig": "This serves 2 and takes about 4 and a half hours. You need one and a half teaspoons powdered gelatine, 3 tablespoons cold water, 200 ml double cream, 100 ml whole milk, 30 g caster sugar.",
+  "coach": "[warmly] This serves 2 and takes about 4 and a half hours. You need one and a half teaspoons powdered gelatine, 3 tablespoons cold water, 200 ml double cream, 100 ml whole milk, 30 g caster sugar."
+ },
+ {
+  "key": "7546d06b5153ef66",
+  "orig": "This serves 12 and takes about 3 hours. You need 250 g filo pastry, thawed, 150 g unsalted butter, 150 g walnuts, 100 g shelled pistachios, 1 teaspoon ground cinnamon.",
+  "coach": "[warmly] This serves 12 and takes about 3 hours. You need 250 g filo pastry, thawed, 150 g unsalted butter, 150 g walnuts, 100 g shelled pistachios, 1 teaspoon ground cinnamon."
+ },
+ {
+  "key": "60d93568897cdc86",
+  "orig": "This serves 2 and takes about 40 minutes. You need 2 medium sweet potatoes, about 250 g each, 1 tablespoon olive oil, half a teaspoon smoked paprika, half a teaspoon garlic powder, a quarter of a teaspoon salt.",
+  "coach": "[warmly] This serves 2 and takes about 40 minutes. You need 2 medium sweet potatoes, about 250 g each, 1 tablespoon olive oil, half a teaspoon smoked paprika, half a teaspoon garlic powder, a quarter of a teaspoon salt."
+ },
+ {
+  "key": "cf24b7d9fe182cf7",
+  "orig": "This serves 2 and takes about 25 minutes. You need 300 g frozen shelled edamame, 1 tablespoon olive oil, 1 teaspoon chili flakes, or half a teaspoon for milder, half a teaspoon garlic powder, half a teaspoon smoked paprika.",
+  "coach": "[warmly] This serves 2 and takes about 25 minutes. You need 300 g frozen shelled edamame, 1 tablespoon olive oil, 1 teaspoon chili flakes, or half a teaspoon for milder, half a teaspoon garlic powder, half a teaspoon smoked paprika."
+ },
+ {
+  "key": "4d11faa51fcb1ce9",
+  "orig": "This serves 4 and takes about 2 hours and 10 minutes. You need 250 g thick Greek yogurt, 1 tablespoon honey, 150 g strawberries or blueberries, 60 g dark chocolate, baking paper.",
+  "coach": "[warmly] This serves 4 and takes about 2 hours and 10 minutes. You need 250 g thick Greek yogurt, 1 tablespoon honey, 150 g strawberries or blueberries, 60 g dark chocolate, baking paper."
+ },
+ {
+  "key": "15d8515c30e45da7",
+  "orig": "And 1 tablespoon unsweetened cocoa powder, a quarter of a teaspoon baking powder, a pinch of salt, 2 squares dark chocolate, about 15 g, a little butter or oil for the mug.",
+  "coach": "[warmly] And 1 tablespoon unsweetened cocoa powder, a quarter of a teaspoon baking powder, a pinch of salt, 2 squares dark chocolate, about 15 g, a little butter or oil for the mug."
+ },
+ {
+  "key": "e9a4bb2a1fe9660b",
+  "orig": "This serves 2 and takes about 12 minutes. You need 400 g cucumbers, about 4 mini cucumbers or 1 large one, half a teaspoon fine salt, 1 teaspoon sugar, 1 clove garlic, 1 tablespoon soy sauce.",
+  "coach": "[warmly] This serves 2 and takes about 12 minutes. You need 400 g cucumbers, about 4 mini cucumbers or 1 large one, half a teaspoon fine salt, 1 teaspoon sugar, 1 clove garlic, 1 tablespoon soy sauce."
+ },
+ {
+  "key": "e594b7ca0e80e99a",
+  "orig": "Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp.",
+  "coach": "[warmly] Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp."
  }
 ]
