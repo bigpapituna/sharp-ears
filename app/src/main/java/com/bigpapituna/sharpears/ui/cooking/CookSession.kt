@@ -56,6 +56,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -423,6 +425,18 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val talking = voice.speaking.value || voice.extraTalking.value
     LaunchedEffect(talking) { if (talking) ears.pause() else { delay(300); ears.resume() } }
 
+    // cook-audit: past the checklist, Back (the gesture, and the header's arrow, which LessonScreen sends the same way) asks
+    // first; Leave hands it on to the lesson's own Back (MainActivity: the voice stopped, back to where the dish was opened).
+    val backs = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    var leaveAsk by rememberSaveable { mutableStateOf(false) }
+    var leaving by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = phase == Phase.COOK && !leaving) { Log.d(TAG, "cook: back on step ${at + 1}, asking first"); leaveAsk = true }
+    LaunchedEffect(leaving) { if (leaving) backs?.onBackPressed() }
+    if (leaveAsk && phase == Phase.COOK) AlertDialog(onDismissRequest = { leaveAsk = false }, title = { Text(LEAVE_ASK) },
+        text = { Text("Your place and your timers stop if you leave.") },
+        confirmButton = { TextButton(onClick = { leaveAsk = false; Log.d(TAG, "cook: kept cooking") }) { Text("Keep cooking") } },
+        dismissButton = { TextButton(onClick = { leaveAsk = false; Log.d(TAG, "cook: left on step ${at + 1}"); leaving = true }) { Text("Leave") } })
+
     LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things, talk ${talk.name.lowercase()}"); if (talk != CookTalk.QUIET) { greetTwo(); say(PREP_LINE) } } }
     // QA-2.21 K-02: the mic closes at the finish, not when the screen goes (the camera and the rating come first).
     LaunchedEffect(phase == Phase.FINISH) { if (phase == Phase.FINISH) ears.release() }
@@ -710,6 +724,9 @@ internal val MID_COOK_BUTTON = 56.dp
 /** cook-motion: under this width Next has a row of its own, [NEXT_ALONE] tall. */
 private val NARROW_BUTTONS = 380.dp
 private val NEXT_ALONE = 64.dp
+
+/** cook-audit: the question Back asks mid-cook. */
+internal const val LEAVE_ASK = "Leave this cook?"
 
 /** cook-audit: the last step's Next once armed (CookPace.FINISH_CONFIRM_MS), on the button; the ear chip says it too. */
 internal const val FINISH_AGAIN = "Tap again to finish"

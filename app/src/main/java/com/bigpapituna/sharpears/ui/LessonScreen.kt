@@ -418,7 +418,10 @@ fun LessonScreen(
         Column(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().weight(1f).padding(horizontal = 16.dp)) {
             Column(Modifier.fillMaxWidth().onGloballyPositioned { headerBox.value = it.boundsInRoot() }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { voice.stop(); (onArrow ?: onBack)() }) {
+                // cook-audit: a cook session's arrow is the Back gesture, so the session can ask "Leave this cook?" first; with
+                // nothing to ask, the lesson's own Back runs (MainActivity: the voice stopped, then leave, as this arrow did).
+                val backs = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+                IconButton(onClick = { if (cookWide && onArrow == null && backs != null) backs.onBackPressed() else { voice.stop(); (onArrow ?: onBack)() } }) {
                     Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = arrowLabel ?: if (kid) "Back to the map" else "Back to lessons")
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
