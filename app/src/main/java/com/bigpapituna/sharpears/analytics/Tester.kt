@@ -202,7 +202,7 @@ object Tester {
     }
 
     private val recording get() = TesterRules.records(switchOn.value, diaryOn.value, diaryTo)
-    private val capturing get() = switchOn.value && TesterSdk.running
+    private val capturing get() = TesterRules.captures(switchOn.value, TesterSdk.running)
     /** 2.15: the dashboard records now (Errors and AppFlags ask). */
     internal val capturingNow: Boolean get() = capturing
 

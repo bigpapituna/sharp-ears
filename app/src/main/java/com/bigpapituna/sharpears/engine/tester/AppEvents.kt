@@ -57,6 +57,15 @@ object AppEvents {
     const val INPUT_CHOSEN = "input_chosen"
     /** The nudge under the first finished lesson answered: granted (on), denied (Android said no) or not_now. */
     const val NOTIFICATION_ASK = "notification_ask"
+    // ---- cook-hello: the cooking funnel (sharp-ears-audit/build.md: the kitchen had no event at all) ----
+    /** The kitchen opened (the Cooking subject's Learn), once per profile per app start, with the tab it opened on. */
+    const val COOKING_OPENED = "cooking_opened"
+    /** A cook session opened on a dish or a skill, once per session (a recreate is the same cook). */
+    const val COOK_STARTED = "cook_started"
+    /** A cook reached its finish screen, once (as the Cookbook logs it). */
+    const val COOK_FINISHED = "cook_finished"
+    /** The kitchen's intro video played to its end or was skipped (a build with the extra only; nothing else about it). */
+    const val COOK_INTRO = "cook_intro"
 
     /** A song of the person's own, as every event names it. */
     const val MY_SONG = "my_song"
@@ -119,6 +128,11 @@ object AppEvents {
         FIRST_NOTE to listOf("input", "seconds_since_first_open"),
         INPUT_CHOSEN to listOf("answer"),
         NOTIFICATION_ASK to listOf("result"),
+        // cook-hello
+        COOKING_OPENED to listOf("tab"),
+        COOK_STARTED to listOf("recipe", "kind", "skill", "talk", "together"),
+        COOK_FINISHED to listOf("recipe", "kind", "skill", "steps", "together"),
+        COOK_INTRO to listOf("result", "replay"),
     )
 
     // ---- the privacy rule ----
@@ -243,6 +257,30 @@ object AppEvents {
 
     /** The could-not-hear hint showed (the brief's MicNotHeard, one per hint): its cause, "noise" or "silence", nothing else. */
     fun micNotHeard(e: BriefEvent.MicNotHeard) = TesterEvent(MIC_NOT_HEARD, mapOf("cause" to e.cause.wire))
+
+    // ---- cook-hello: the cooking funnel ----
+
+    private val COOK_WORD = Regex("[a-z0-9][a-z0-9_-]{0,63}")
+
+    /**
+     * A recipe's id, its kind, a tab or a talk level as it goes out: the app's own words (every recipe, bundled, library or
+     * Trending, is the app's, none is typed by the person) kept as they are, lower case; anything else is "other".
+     */
+    fun cookWord(s: String?): String = s?.lowercase()?.takeIf { COOK_WORD.matches(it) } ?: "other"
+
+    /** The kitchen opened on [tab] (LearnTabs wire: tonight, skills, cookbook). */
+    fun cookingOpened(tab: String) = TesterEvent(COOKING_OPENED, mapOf("tab" to cookWord(tab)))
+
+    /** A cook session opened: the recipe, its kind (dinner, lunch, ...), a skill or a dish, the talk level, Cooking together. */
+    fun cookStarted(recipe: String, kind: String?, skill: Boolean, talk: String, together: Boolean) = TesterEvent(COOK_STARTED,
+        mapOf("recipe" to cookWord(recipe), "kind" to cookWord(kind), "skill" to skill, "talk" to cookWord(talk), "together" to together))
+
+    /** A cook reached its finish: the recipe, its kind, a skill or a dish, how many steps it has, Cooking together. */
+    fun cookFinished(recipe: String, kind: String?, skill: Boolean, steps: Int, together: Boolean) = TesterEvent(COOK_FINISHED,
+        mapOf("recipe" to cookWord(recipe), "kind" to cookWord(kind), "skill" to skill, "steps" to steps, "together" to together))
+
+    /** The intro video: watched to its end or skipped, and whether it was a replay. */
+    fun cookIntro(watched: Boolean, replay: Boolean) = TesterEvent(COOK_INTRO, mapOf("result" to if (watched) "watched" else "skipped", "replay" to replay))
 
     /**
      * A setting the brief logged (Briefs.setting / settingFor) that the dashboard tracks: the layout chosen, a kid's daily time

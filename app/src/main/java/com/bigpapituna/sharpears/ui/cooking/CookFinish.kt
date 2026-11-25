@@ -108,7 +108,9 @@ fun CookFinish(r: Recipe, kitchen: KitchenStore, line: String, together: Boolean
     // cook-notes: the finish's own time is the cook's id, saved so a recreate is the same cook: logged once (Cookbook.cooks),
     // and the build's extra gives at most one thing for it (Extras.CookNote).
     val cookAt = rememberSaveable { System.currentTimeMillis() }
-    remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves, together = together)) }
+    val fresh = remember(cookAt) { kitchen.book.cooked(Cooked(cookAt, r.id, AppClock.today(), r.category, r.shelves, together = together)) }
+    // cook-hello: cook_finished once, when the cook is first logged (a recreate finds it logged: no second event).
+    remember(cookAt) { if (fresh) com.bigpapituna.sharpears.analytics.Events.cookFinished(r.id, r.category, r.skill, r.steps.size, together) }
     // 2.22.1 (QA K-03): the finish takes no tap for a moment, so a second tap on the last step's Finish (or Next) never opens
     // the camera or saves by itself.
     var armed by remember { mutableStateOf(false) }

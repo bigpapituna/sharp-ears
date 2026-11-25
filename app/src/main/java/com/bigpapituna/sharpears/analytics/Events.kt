@@ -46,6 +46,18 @@ object Events {
     fun songListened(songId: String) = Tester.track(AppEvents.songPlayed(songId, "listen", stars = null, accuracy = null))
     /** Hear the band on a chord chart's page. */
     fun chartHeard(chart: String) = Tester.track(AppEvents.chartHeard(chart))
+
+    // cook-hello: the cooking funnel, through Tester.track like every event here: nothing leaves the phone unless Help Roy test is
+    // on, on a build with the PostHog key (TesterRules.captures). No new address, no new SDK.
+    private val kitchenOpened = ConcurrentHashMap.newKeySet<String>()
+    /** The kitchen opened on [tab], once per profile per app start (Learn opens again after every cook and every lesson). */
+    fun cookingOpened(tab: String) { if (kitchenOpened.add(profilePrefs?.profileId ?: "")) Tester.track(AppEvents.cookingOpened(tab)) }
+    fun cookStarted(recipe: String, kind: String?, skill: Boolean, talk: String, together: Boolean) =
+        Tester.track(AppEvents.cookStarted(recipe, kind, skill, talk, together))
+    fun cookFinished(recipe: String, kind: String?, skill: Boolean, steps: Int, together: Boolean) =
+        Tester.track(AppEvents.cookFinished(recipe, kind, skill, steps, together))
+    /** The kitchen's intro video (the build's extra hands it to Tonight, which sends it here). */
+    fun cookIntro(watched: Boolean, replay: Boolean) = Tester.track(AppEvents.cookIntro(watched, replay))
 }
 
 /**

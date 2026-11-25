@@ -86,6 +86,19 @@ Buckets: minutes are `0`, `1-4`, `5-9`, `10-19`, `20-29`, `30-59`, `60+`; accura
 | `mic_permission` | `result` (granted, denied) | someone answers the microphone question, on any screen |
 | `mic_not_heard` | `cause` (noise, silence) | the could-not-hear hint shows in a player, a lesson step or a Playground stage (once per hint; the brief's `notHeard` through TesterTally) |
 
+### Cooking (cook-hello)
+
+The kitchen's funnel, sent from the screens through `Tester.track` like the rest: nothing unless Help Roy test is on, on a
+build with the PostHog key (`TesterRules.captures`). A recipe is the app's own (bundled, the library or Trending; no one types
+one in), so its id goes out; anything that is not an id of the app's shape goes out as `other` (`AppEvents.cookWord`).
+
+| Event | Properties | When |
+|---|---|---|
+| `cooking_opened` | `tab` (tonight, skills, cookbook: the one it opened on) | the Cooking subject's Learn opens, once per profile per app start |
+| `cook_started` | `recipe` (its id), `kind` (dinner, lunch, breakfast, ...), `skill` (true for a Skills lesson), `talk` (chatty, normal, quiet), `together` (Cooking together on) | a cook session opens (once per session: a recreate is the same cook) |
+| `cook_finished` | `recipe`, `kind`, `skill`, `steps` (how many the recipe has), `together` | a cook reaches its finish screen (once: as the Cookbook logs it) |
+| `cook_intro` | `result` (watched: played to its end, skipped: Skip or Back), `replay` (true for "Watch Liam's intro") | the kitchen's intro video ends, on a build with the coach voice only; a play that fails sends nothing, and the Settings replay sends nothing |
+
 ### Grown-ups and family
 
 | Event | Properties | When |

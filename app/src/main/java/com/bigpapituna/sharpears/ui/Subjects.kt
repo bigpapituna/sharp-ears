@@ -205,6 +205,7 @@ fun hasSubjectStage(step: Step): Boolean = when (step.game) {
 @Composable
 fun SubjectStage(step: Step, lessonId: String, deps: LessonDeps, onEnded: (Report) -> Unit, modifier: Modifier = Modifier) {
     LaunchedEffect(step) { Log.d(TAG, "subject: $lessonId ${step.game?.name} step drawn") }
+    (step.game as? Game.CookSession)?.let { com.bigpapituna.sharpears.ui.cooking.CookStartedEvent(it.recipeId, deps.prefs.profileId) }   // cook-hello
     when (val g = step.game) {
         // Chess (ui/chess): the puzzle board and the reach board.
         is Game.ChessPuzzle -> Box(modifier) { com.bigpapituna.sharpears.ui.chess.ChessPuzzleStage(g, onEnded) }
