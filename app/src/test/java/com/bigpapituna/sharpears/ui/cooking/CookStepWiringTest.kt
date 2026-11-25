@@ -58,7 +58,9 @@ class CookStepWiringTest {
         assertTrue("val compact = StepFit.compact(window.screenWidthDp, window.screenHeightDp)" in s)
         assertTrue("StepBar(steps, at, view, timers, now, still, Modifier.weight(1f), onTap = onBarTap)" in s)
         assertTrue("if (phase == Phase.COOK && !compact) StepBar(steps, at, view, timers, now, still, onTap = onBarTap)" in s)
-        assertTrue("TimerBar(bar, now, view, oneRow = compact)" in s)
+        // walk-238: on its side the running timers' chips take the step bar's place in the header row (no row of their own).
+        assertTrue("if (chipsOn) TimerBar(bar, now, view, oneRow = true, Modifier.weight(1f), onTap = onBarTap)" in s)
+        assertTrue("if (chipsOn && !compact) TimerBar(bar, now, view)" in s)
         val lesson = src("ui/LessonScreen.kt")
         assertTrue("com.bigpapituna.sharpears.engine.cooking.StepFit.compact(it.screenWidthDp, it.screenHeightDp) }" in lesson)
         assertTrue("if (!kid && !cookShort) Text(" in lesson && "if (!cookShort) StepDots(" in lesson)

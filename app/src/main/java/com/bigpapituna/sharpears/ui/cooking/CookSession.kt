@@ -660,6 +660,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         view = t.step
         putAway(CookTimers.clear(timers, t.step, now))
     }
+    val bar = CookTimers.shown(timers)
+    // The slim bar: every timer, unless the only one is the step on screen (its own clock is below).
+    val chipsOn = phase == Phase.COOK && (bar.size > 1 || bar.singleOrNull()?.step?.let { it != view } == true)
     Column(modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = if (compact) 6.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
         // 2.32.0 walk fix: a skill's finish has no status row (it said "Ready" beside nothing that listens); a dinner's says it is ready.
         if (phase != Phase.FINISH || recipe.category == "dinner") Row(verticalAlignment = Alignment.CenterVertically) {
@@ -672,7 +675,10 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (compact && phase == Phase.COOK) {
                 Spacer(Modifier.size(12.dp))
-                StepBar(steps, at, view, timers, now, still, Modifier.weight(1f), onTap = onBarTap)
+                // walk-238 (on its side with four timers the chips took a row and left the step one and a half lines): while timers
+                // run, their chips take the step bar's place in this row (a timed segment does what a chip does); else the bar.
+                if (chipsOn) TimerBar(bar, now, view, oneRow = true, Modifier.weight(1f), onTap = onBarTap)
+                else StepBar(steps, at, view, timers, now, still, Modifier.weight(1f), onTap = onBarTap)
                 Spacer(Modifier.size(12.dp))
             } else Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
@@ -693,9 +699,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             }
             Phase.COOK -> {
                 val step = steps[view]
-                val bar = CookTimers.shown(timers)
-                // The slim bar: every timer, unless the only one is the step on screen (its own clock is below).
-                if (bar.size > 1 || bar.singleOrNull()?.step?.let { it != view } == true) TimerBar(bar, now, view, oneRow = compact) { t ->
+                // On its side the chips are in the header row (above).
+                if (chipsOn && !compact) TimerBar(bar, now, view) { t ->
                     Log.d(TAG, "cook: timer of step ${t.step + 1} tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
                     view = t.step
                     putAway(CookTimers.clear(timers, t.step, now))
@@ -1042,7 +1047,7 @@ private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, oneRow: Boolean = false, onTap: (KitchenTimer) -> Unit) {
+private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, oneRow: Boolean = false, modifier: Modifier = Modifier, onTap: (KitchenTimer) -> Unit) {
     val c = MaterialTheme.colorScheme
     val chips: @Composable () -> Unit = { timers.forEach { t -> key(t.step) {
             val left = CookTimers.leftMs(t, now)
@@ -1061,9 +1066,11 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, oneRow
     // cook-audit (walk 131: three timers took three rows at font scale 2 and left the step two lines): at large text, one row that
     // scrolls sideways (every chip reachable); else they wrap. cook-step 3: and on a phone on its side ([oneRow]), where a second row
     // is a line of the step's words.
-    if (largeText() || oneRow) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
-    // 2.32.0 walk fix: the chips wrap onto a second row (a LazyRow clipped the first and last of three on a phone).
-    else FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+    Box(modifier) {
+        if (largeText() || oneRow) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+        // 2.32.0 walk fix: the chips wrap onto a second row (a LazyRow clipped the first and last of three on a phone).
+        else FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+    }
 }
 
 /**
