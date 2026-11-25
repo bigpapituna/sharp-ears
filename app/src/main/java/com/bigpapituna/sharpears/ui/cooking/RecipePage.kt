@@ -193,7 +193,7 @@ fun RecipeSheet(r: Recipe, kitchen: KitchenStore, done: (String) -> Boolean, onD
     shopping?.let { note -> ShoppingSheet(kitchen, note, onDismiss = { shopping = null }) }
 }
 
-/** cook-find: the recipe page's line for a dish whose allergens are not listed (every built-in dish today). */
+/** cook-find: the recipe page's line for a dish whose allergens are not listed (no built-in dinner since cook-safety). */
 internal const val NO_ALLERGEN_LABEL = "Allergens not listed for this dish yet. Check the packets."
 
 /** The coach's line beside a short accent bar (the recipe page, the finish). [lines]: held to exactly that many (the Skills card). */

@@ -29,7 +29,7 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                   val calories: Int = 0,
                   /**
                    * cook-find: the file says what it contains ("allergens" is there, even as []): an empty [allergens] is then "none of
-                   * them". A file without it (every built-in dish today) is not labelled: its allergens are unknown, never "none".
+                   * them". A file without it (a library recipe never labelled; since cook-safety every built-in dinner has one) is not labelled: its allergens are unknown, never "none".
                    */
                   val allergensLabelled: Boolean = false)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,

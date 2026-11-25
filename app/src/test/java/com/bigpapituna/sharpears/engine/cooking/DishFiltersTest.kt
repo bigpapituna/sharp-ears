@@ -7,7 +7,7 @@ import org.junit.Test
 
 /**
  * cook-find: Tonight's filters (DishFilters). The safety rule first: an allergen filter keeps a dish only when its label says
- * it is free of it; an unlabelled dish (every built-in one) is unknown and left out, and counted as left out for that reason.
+ * it is free of it; an unlabelled dish (no built-in dinner since cook-safety labelled them) is unknown and left out, and counted as left out for that reason.
  */
 class DishFiltersTest {
     private fun dish(id: String, minutes: Int, vararg ingredients: String, allergens: List<String>? = null) =
@@ -17,7 +17,7 @@ class DishFiltersTest {
     private val dal = dish("dal", 35, "200 g red lentils", "400 ml coconut milk", "1 onion", allergens = emptyList())
     private val carbonara = dish("carbonara", 25, "200 g spaghetti", "3 eggs", "50 g pecorino", "100 g pancetta", allergens = listOf("gluten", "wheat", "egg", "milk"))
     private val cookies = dish("cookies", 40, "200 g flour", "100 g butter", "100 g chocolate", allergens = listOf("milk", "gluten", "wheat", "may contain soy"))
-    private val shakshuka = dish("shakshuka", 30, "6 eggs", "1 tin of tomatoes", "1 onion")           // built-in: no label
+    private val shakshuka = dish("shakshuka", 30, "6 eggs", "1 tin of tomatoes", "1 onion")           // unlabelled
     private val stew = dish("stew", 150, "1 kg beef", "500 ml stock", allergens = listOf("celery"))
     private val salad = dish("salad", 10, "1 cucumber", "2 tomatoes", "olive oil", allergens = emptyList())
     private val all = listOf(hummus, dal, carbonara, cookies, shakshuka, stew, salad)
@@ -32,10 +32,16 @@ class DishFiltersTest {
         assertEquals(1, r.unknown)
         // Left out for its eggs, it is not counted as unknown.
         assertEquals(0, DishFilters.apply(all, DishFilter(avoid = setOf(Allergen.EGG))).unknown)
-        // The bundled dishes carry no label today: an allergen filter leaves every one of them out.
+        // cook-238: cook-safety labelled the 12 bundled dinners (lemon-garlic-chicken-beans as [], none), so none is unknown now:
+        // an allergen filter keeps exactly those whose label and words are free of it, and counts none as unknown.
         val bundled = Recipes.all.filter { !it.skill }
-        assertTrue(bundled.none { it.allergensLabelled })
-        assertEquals(emptyList<Recipe>(), DishFilters.apply(bundled, DishFilter(avoid = setOf(Allergen.SESAME))).shown)
+        assertEquals(12, bundled.size)
+        assertTrue(bundled.filter { !it.allergensLabelled }.map { it.id }.toString(), bundled.all { it.allergensLabelled })
+        val sesame = DishFilters.apply(bundled, DishFilter(avoid = setOf(Allergen.SESAME)))
+        assertEquals(0, sesame.unknown)
+        assertEquals(bundled.filter { DishFilters.known(it, Allergen.SESAME) == Known.FREE }.map { it.id }, sesame.shown.map { it.id })
+        assertTrue("lemon-garlic-chicken-beans" in DishFilters.apply(bundled, DishFilter(avoid = setOf(Allergen.MILK))).shown.map { it.id })
+        assertFalse("shakshuka" in DishFilters.apply(bundled, DishFilter(avoid = setOf(Allergen.MILK))).shown.map { it.id })
     }
 
     @Test fun theLabelLeavesOutWhatItNamesMayContainToo() {
