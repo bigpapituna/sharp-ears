@@ -28,7 +28,6 @@ import com.bigpapituna.sharpears.ui.reducedMotion
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -112,7 +111,8 @@ internal fun CookStepLayout(
 }
 
 /**
- * One column: [picture] (null in two panes) over the words, the clock, the extras and the buttons, its height shared by [StepRoom].
+ * One column: [picture] (null in two panes) over the words, then the extras, the clock and the buttons at the bottom, its height
+ * shared by [StepRoom].
  * cook-motion: the picture's and the extras' shares ease to a new split over 220 ms (a card coming in, a timer row going) instead of
  * jumping on the frame; with reduced motion they jump as before.
  */
@@ -146,17 +146,14 @@ private fun StepColumn(modifier: Modifier, aspect: Float, picture: (@Composable 
         val picP = pics.map { it.measure(Constraints.fixed(w, picH)) }
         val textP = texts.map { it.measure(Constraints(minWidth = w, maxWidth = w, maxHeight = room.words)) }
         val extraP = extraSlot.map { it.measure(Constraints(maxWidth = w, maxHeight = extH)) }
+        // walk-238: the picture and the words from the top; the extras on the clock on the buttons (StepRoom.places), so the
+        // timer's controls stay put while a card or a caption comes and goes and the picture eases back.
+        val at = StepRoom.places(h, picH, clockP.sumOf { it.height }, if (extH > 0) extraP.sumOf { it.height } else 0, rowP.sumOf { it.height }, gap)
         layout(w, h) {
-            var y = 0
-            fun put(ps: List<Placeable>, slot: Int) {
-                if (slot <= 0) return
-                ps.forEach { it.placeRelative(0, y) }
-                y += slot + gap
-            }
-            put(picP, picH)
-            put(textP, room.words)
-            put(clockP, clockP.sumOf { it.height })
-            put(extraP, extH)
+            if (picH > 0) picP.forEach { it.placeRelative(0, 0) }
+            textP.forEach { it.placeRelative(0, at.words) }
+            if (extH > 0) extraP.forEach { it.placeRelative(0, at.extras) }
+            clockP.forEach { it.placeRelative(0, at.clock) }
             rowP.forEach { it.placeRelative(0, h - it.height) }
         }
     }

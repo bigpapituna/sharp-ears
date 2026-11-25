@@ -72,6 +72,25 @@ class StepRoomTest {
         assertEquals(700, r.total(clock = 0))
     }
 
+    /** walk-238: the question card left, the picture came back, and the timer's controls dropped 440 px under the finger. */
+    @Test fun theClockStaysPutWhileACardComesAndGoes() {
+        val clock = 96
+        val asking = room(words = 3 * 34, extras = 120, clock = clock)
+        val quiet = room(words = 3 * 34, clock = clock)
+        assertTrue("the card took the picture's room", asking.picture < quiet.picture)
+        val a = StepRoom.places(600, asking.picture, clock, asking.extras, 56, gap)
+        val q = StepRoom.places(600, quiet.picture, clock, quiet.extras, 56, gap)
+        assertEquals("the clock is where it was", q.clock, a.clock)
+        assertEquals("on the buttons", 600 - 56 - gap - clock, a.clock)
+        assertEquals("the card sits on the clock", a.clock - gap - 120, a.extras)
+        assertTrue("and under the words", a.words + asking.words + gap <= a.extras)
+        // The words follow the picture; the room they do not use stays above the card and the clock.
+        assertEquals(quiet.picture + gap, q.words)
+        assertTrue(q.words + quiet.words + gap <= q.clock)
+        // No clock (a step without a timer): the card sits on the buttons.
+        assertEquals(600 - 56 - gap - 120, StepRoom.places(600, 0, 0, 120, 56, gap).extras)
+    }
+
     @Test fun aShownLineStaysLongEnoughToRead() {
         assertEquals(CookPlay.SHOWN_MIN_MS, CookPlay.readMs("Your turn."))
         val handoff = "Hand the spoon over. It's your date's turn."
