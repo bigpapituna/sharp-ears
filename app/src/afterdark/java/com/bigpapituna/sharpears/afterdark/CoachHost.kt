@@ -80,8 +80,11 @@ internal object CoachHost {
         this.context = context.applicationContext
         VoicePacks.root = context.filesDir
         // 2.36.0: a pack the host has a newer version of comes down again on Wi-Fi (the breath-fixed voices), once a start.
+        // cook-audit (lines audit): only for a grown-up the coach is offered to (CoachGate.offered, the profile wall); a kid's
+        // profile never fetches or swaps a coach pack. The first grown-up opened in the process checks then.
         val app = context.applicationContext
-        VoicePacks.checkForUpdates { com.bigpapituna.sharpears.data.Network.unmetered(app) }
+        if (CoachGate.offered(who())) VoicePacks.checkForUpdates { com.bigpapituna.sharpears.data.Network.unmetered(app) }
+        else Log.d(TAG, "coach: voice packs not checked (a kid's profile)")
         com.bigpapituna.sharpears.audio.Narration.register(CoachAudio)
         this.who = who
         this.prefs = prefs

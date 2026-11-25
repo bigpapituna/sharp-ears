@@ -130,6 +130,17 @@ class CookAudioTest {
             VoicePacks.narration(null, "aaaaaaaaaaaaaaaa", null, "male_us", bundled, heat = Heat.SWEET, local = mapOf("aaaaaaaaaaaaaaaa_s.ogg" to sweet)))
     }
 
+    /** cook-audit item 12 (lines audit): CoachHost.open checked the voice packs for every profile, a kid's too. */
+    @Test fun aKidsProfileNeverChecksTheVoicePacks() {
+        val little = Profile.kid("Mia", 1, reader = false, id = "p1")
+        val big = Profile.kid("Leo", 2, reader = true, id = "p2", band = AgeBand.BIG)
+        for (kid in listOf(little, big)) assertFalse("${kid.name}: no pack check", CoachGate.offered(kid))
+        assertTrue("the owner checks", CoachGate.offered(Profile.owner()))
+        val coach = File("src/afterdark/java/com/bigpapituna/sharpears/afterdark/CoachHost.kt").readText()
+        assertTrue("if (CoachGate.offered(who())) VoicePacks.checkForUpdates {" in coach)
+        assertEquals("the only call", 1, Regex("""VoicePacks\.checkForUpdates""").findAll(coach).count())
+    }
+
     @Test fun noDownloadForAKidOrWithTheCoachOff() {
         val owner = Profile.owner()
         val little = Profile.kid("Mia", 1, reader = false, id = "p1")
