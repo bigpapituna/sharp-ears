@@ -197,6 +197,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val talk = remember { kitchen.talk }
     var asking by rememberSaveable { mutableStateOf(false) }     // CHATTY: a question waits for yes / not yet
     var asks by rememberSaveable { mutableIntStateOf(0) }        // questions asked on this step
+    var askedAt by rememberSaveable { mutableLongStateOf(0L) }  // cook-audit: when the question waiting was asked (it expires)
     // cook-talk: the recipe's talk file (engine/cooking/Talk.kt; none or a bad one: the steps' own lines), whose turn it is
     // (kept per profile beside the praise bags) and the tips and questions this cook has heard (saved state like the rest).
     val talkLines = remember(recipe.id) { Talks.of(recipe) { Log.d(TAG, "cook: $it") } }
@@ -296,7 +297,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
     fun ask(why: String) {
         dropCard("a question")
-        asking = true; asks++
+        asking = true; asks++; askedAt = SystemClock.elapsedRealtime()
         // cook-talk: the step's questions take turns (its ask, then its talk file's); a step with none asks from the bag.
         val own = turns.ask(recipe, at, talkLines, heard)?.also { heard += it }
         val line = own ?: Heated.next(PaceBag.CHAT_ASK)
@@ -580,6 +581,12 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             }
             shownLines.removeAll { it.second <= now }
             if (peek >= 0 && !talkingNow && now - maxOf(peekAt, voiceAt) >= CookPlay.PEEK_MS) peek = -1
+            // cook-audit (session audit: "okay" minutes later still answered yes and moved on): the question goes CookPace.ASK_MS
+            // after the voice stopped asking it, and the next one comes CookPace.REASK later (quiet from now).
+            if (asking && !talkingNow && CookPace.askExpired(askedAt, voiceAt, now)) {
+                asking = false; quietFrom = now
+                Log.d(TAG, "cook: step ${at + 1}'s question expired unanswered")
+            }
             if (phase == Phase.COOK && CookTwo.waits(play, together).isNotEmpty() && CookPlay.waitDue(talk, steps[at], at, view == at, timers, now,
                     quietMs = now - maxOf(voiceAt, quietFrom, stepAt), busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn))
                 offerWait(now)

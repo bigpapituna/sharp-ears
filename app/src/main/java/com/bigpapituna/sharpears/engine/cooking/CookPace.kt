@@ -118,6 +118,13 @@ object CookPace {
         step.seconds >= 60 -> step.seconds
         else -> 0
     }
+    /**
+     * cook-audit: a question waiting for yes / not yet expires this long after the voice last talked (it asked it): a stray
+     * "okay" minutes later no longer moves the cook on. An expired question counts toward [MAX_ASKS]; the next comes [REASK] later.
+     */
+    const val ASK_MS = 20_000L
+    fun askExpired(askedAt: Long, voiceAt: Long, now: Long): Boolean = askedAt > 0 && now - maxOf(askedAt, voiceAt) >= ASK_MS
+
     /** After "not yet", asked again this many seconds later, up to [MAX_ASKS] times a step. */
     const val REASK = 60
     const val MAX_ASKS = 3

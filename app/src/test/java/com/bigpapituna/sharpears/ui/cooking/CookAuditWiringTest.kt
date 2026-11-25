@@ -125,4 +125,11 @@ class CookAuditWiringTest {
         val ears = src("ui/cooking/CookListener.kt")
         assertTrue(".putExtra(RecognizerIntent.EXTRA_LANGUAGE, COMMAND_LANGUAGE)" in ears && "const val COMMAND_LANGUAGE = \"en-US\"" in ears)
     }
+
+    /** Extra: the yes / not-yet question expires from the session's clock; asking marks when. */
+    @Test fun theQuestionExpires() {
+        assertTrue("asking = true; asks++; askedAt = SystemClock.elapsedRealtime()" in s)
+        assertTrue("if (asking && !talkingNow && CookPace.askExpired(askedAt, voiceAt, now)) {\n                asking = false; quietFrom = now" in s)
+        assertTrue(Regex("""var askedAt by rememberSaveable[ ({]""").containsMatchIn(s))
+    }
 }

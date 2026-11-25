@@ -138,6 +138,18 @@ class CookPaceTest {
         assertEquals(CookTalk.QUIET, CookTalk.of("quiet"))
     }
 
+    /** cook-audit extra (session audit S2): "Is it ready?" did not expire, so "okay" minutes later moved the cook on. */
+    @Test fun aQuestionExpiresTwentySecondsAfterTheVoiceStops() {
+        // Asked at 100 s; the voice read the question (and a tip after it) until 108 s.
+        assertFalse("not while it is being said", CookPace.askExpired(100_000, 108_000, 108_000))
+        assertFalse(CookPace.askExpired(100_000, 108_000, 127_999))
+        assertTrue("20 s after the voice stopped", CookPace.askExpired(100_000, 108_000, 128_000))
+        assertTrue("a voice that stopped before the ask: from the ask", CookPace.askExpired(100_000, 90_000, 120_000))
+        assertFalse("no question asked yet", CookPace.askExpired(0, 0, 999_999))
+        // Answered "yes" within the window still counts; a stray "okay" after it is just a word (the session needs asking).
+        assertEquals(CookCommand.YES, CookCommand.of("okay"))
+    }
+
     @Test fun howLongAndTheClock() {
         // 2.22.1 (review R-10): from the timers themselves, the step shown's own, else the one ending soonest.
         val timed = CookStep("t", 180, timer = true)
