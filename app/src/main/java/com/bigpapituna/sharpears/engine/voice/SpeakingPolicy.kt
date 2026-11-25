@@ -139,6 +139,9 @@ class SpeakingPolicy(
      */
     val talkingOrAboutTo: Boolean get() = speaking || queue.size > 0
 
+    /** cook-step: the words of the line being said now (as said: the Plain look's calm words), or null: the kitchen's captions. */
+    val saying: String? get() = current?.text
+
     private fun quiet() = world.listening && !world.headphones
     private fun plainText(text: String) = if (world.plain) PlainLook.calm(text, spoken = true) else text
 

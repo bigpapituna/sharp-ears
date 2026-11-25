@@ -123,6 +123,9 @@ object Extras {
      */
     fun together(): Boolean = CoachHost.coachOn()
 
+    /** cook-step: the coach's first name ("Liam") when the coach is on for the profile open (as [together]), else null: Settings' captions switch. */
+    fun speakerName(): String? = CoachHost.coachName()
+
     /**
      * cook-shelves: a short written line over the Skills tab's "Try this next" card, in the coach's voice, when the coach is on for
      * the profile open (as [together]: a grown-up, a voice chosen, the Plain look off), else null and the card keeps its plain

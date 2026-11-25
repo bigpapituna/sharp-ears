@@ -210,6 +210,9 @@ internal object CoachHost {
             .onFailure { Log.w(TAG, "coach: ${it.message}") }.getOrDefault(emptyList()).also { cookNoteList = it }
     }.orEmpty()
 
+    /** cook-step (Extras.coachName): the voice's first name, "Liam" of "Liam (American)", when the coach is on; else null. */
+    fun coachName(): String? = if (!coachOn()) null else voiceName().substringBefore(" (").trim().takeIf { it.isNotEmpty() }
+
     private fun voiceName(): String = voice()?.let { v -> voices().firstOrNull { it.id == v }?.name ?: v }.orEmpty()
 
     /** [n] as the voice open says it (the player's version, CoachGate.narrationOf) with its words, or null: not recorded. */

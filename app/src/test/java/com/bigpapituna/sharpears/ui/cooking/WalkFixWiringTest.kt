@@ -24,13 +24,14 @@ class WalkFixWiringTest {
     }
 
     @Test fun aLineTheVoiceCannotSayIsShown() {
-        assertTrue("if (!onScreen && voice.silent(line)) {" in s)
+        // cook-step 1: the rule is CookCaptions.timed now (a silent line with the voice on, as before; CookCaptionsTest).
+        assertTrue("val silent = voice.silent(line)" in s && "if (CookCaptions.timed(mode, onScreen, silent)) {" in s)
         assertTrue("shownLines += line to SystemClock.elapsedRealtime() + CookPlay.readMs(line)" in s)
         assertTrue("shownLines.removeAll { it.second <= now }" in s)
         // cook-motion: it comes and goes (AnimatedVisibility), still weighted so it gives way to the card below.
         assertTrue("AnimatedVisibility(lines.isNotEmpty(), Modifier.weight(1f, fill = false), enter = EXTRA_IN, exit = EXTRA_OUT) {" in s)
-        assertTrue("val lines = shownLines.map { it.first }" in s)
-        assertTrue("checklist and finish too", "if (phase != Phase.COOK && shownLines.isNotEmpty()) ShownCard(" in s)
+        assertTrue("val said = CookCaptions.lines(shownLines.map { it.first }, caption.value)" in s && "val lines = said.filter {" in s)
+        assertTrue("checklist and finish too", "if (phase != Phase.COOK && said.isNotEmpty()) ShownCard(" in s)
         // What is on screen already is not shown twice: the step, its card's question and reply, the taste ask, a fix, the peek.
         for (onScreen in listOf("say(step.text, onScreen = true)", "say(m.say, onScreen = true)", "say(CookPlay.TASTE_ASK, onScreen = true)",
                 "say(rescueFix, interrupt = true, onScreen = true)", "say(line, interrupt = true, onScreen = true)"))

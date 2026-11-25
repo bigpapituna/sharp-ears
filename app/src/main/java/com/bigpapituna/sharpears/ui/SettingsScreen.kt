@@ -283,6 +283,9 @@ fun SettingsScreen(prefs: Prefs, songs: List<SongMeta>, versionName: String,
                         if (voice?.naturalModelInstalled == false) " Lines that name notes and times use the phone's voice until the voice model is installed." else "",
                     prefs.naturalVoice && v >= 0) { prefs.naturalVoice = it; com.bigpapituna.sharpears.data.Briefs.setting("naturalVoice", it) }
                 if (voice != null && voiceOn && !prefs.naturalVoice) VoicePicker(voice, v)
+                // cook-step 1: the kitchen's captions (CookCaptions) with the voice off too; grown-ups only (cooking is theirs, the kids wall).
+                if (!me.isKid) Toggle(cookCaptionsTitle(com.bigpapituna.sharpears.extras.Extras.speakerName()), COOK_CAPTIONS_DETAIL,
+                    prefs.captionsAlways && v >= 0) { prefs.captionsAlways = it }
                 // 2.33.0: every recording downloaded from the media host, one total ("0.0 MB" too), and Clear (off with nothing kept).
                 val kept by com.bigpapituna.sharpears.audio.Narration.bytes.collectAsState()
                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -499,3 +502,7 @@ private fun Toggle(title: String, detail: String, checked: Boolean, onChange: (B
 /** Settings, Playing, Encouragement (2.13): what the cheer pops are and what the three choices do. */
 internal const val ENCOURAGEMENT_LINE = "Now and then the pup pops up while you play with a few kind words. Less waits longer between them. " +
     "Off keeps only the check when you pass a step."
+
+/** cook-step 1: the kitchen's captions switch, by the coach's first name when he is on for this profile ([name]), else the kitchen's. */
+internal fun cookCaptionsTitle(name: String?): String = if (name.isNullOrBlank()) "Always show what the kitchen says" else "Always show what $name says"
+internal const val COOK_CAPTIONS_DETAIL = "While you cook, the words are written under the step. With this on they show when Spoken guidance is off too."

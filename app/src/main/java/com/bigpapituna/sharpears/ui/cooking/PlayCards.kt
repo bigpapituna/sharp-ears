@@ -175,11 +175,13 @@ internal fun PeekCard(number: Int?, text: String, modifier: Modifier = Modifier,
 /**
  * 2.32.0 walk fix: what the voice could not say (the coach on and the line not recorded yet: a handoff, a tip, a pace line, the
  * pair's start), newest last, each for its reading time (CookPlay.readMs). Before, the log said "shown, not said" and nothing showed.
+ * cook-step 1: the captions too (CookCaptions). [announce] false when every line on it is being said aloud: TalkBack does not
+ * read over the voice (audit ux 15); a line nobody says is announced.
  */
 @Composable
-internal fun ShownCard(lines: List<String>, modifier: Modifier = Modifier) {
+internal fun ShownCard(lines: List<String>, modifier: Modifier = Modifier, announce: Boolean = true) {
     PlayBox(modifier) {
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).semantics { liveRegion = LiveRegionMode.Polite },
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).then(if (announce) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
             lines.forEach { Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface) }
         }

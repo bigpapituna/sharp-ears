@@ -54,6 +54,9 @@ object Extras {
     /** 2.31.0: the extra offers Cooking together for the profile open: never here. */
     fun together(): Boolean = false
 
+    /** cook-step: the extra's voice's first name for the profile open (Settings' captions switch): none here. */
+    fun speakerName(): String? = null
+
     /** A step, a try or a run began. */
     fun stepBegan() {}
 

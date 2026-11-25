@@ -102,6 +102,8 @@ import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.Report
 import com.bigpapituna.sharpears.engine.cooking.CardKind
 import com.bigpapituna.sharpears.engine.cooking.Cook
+import com.bigpapituna.sharpears.engine.cooking.CaptionMode
+import com.bigpapituna.sharpears.engine.cooking.CookCaptions
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
 import com.bigpapituna.sharpears.engine.cooking.CookEars
 import com.bigpapituna.sharpears.engine.cooking.EarTap
@@ -232,6 +234,15 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     // on screen already, each with when it leaves (CookPlay.readMs); shown on a card under the step (ShownCard). Not saved: a
     // recreate says nothing again, so it has nothing new to show.
     val shownLines = remember { mutableStateListOf<Pair<String, Long>>() }
+    // cook-step 1: captions (engine/cooking/CookCaptions.kt). The lines said that are not on screen (and their Plain-look words),
+    // so the one being said now (Voice.saying, read by the clock) shows under the step while it plays; the question waiting for a
+    // yes keeps its words on the step. Never for a kid's profile (the kids wall; Voice.kid is the profile's own flags too).
+    val who = com.bigpapituna.sharpears.ui.family.profile()
+    val kidWall = who.isKid || who.bigKid
+    val captioned = remember { HashSet<String>() }
+    val caption = remember { mutableStateOf<String?>(null) }
+    var askLine by rememberSaveable { mutableStateOf("") }
+    fun captions() = CookCaptions.mode(kidWall || voice.kid(), voice.enabled, hushed = false, always = deps.prefs.captionsAlways)
     // cook-motion: a heard command flashes on the ear chip ("Heard: next", green, HEARD_MS) with a tick, so a voice command is
     // answered within a beat even before the step changes; "next" also presses the Next button, so voice and touch look alike.
     val caught = remember { mutableStateOf<Pair<String, Long>?>(null) }
@@ -250,12 +261,19 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         }
     }
 
-    /** Says [line]; one the voice cannot say is shown on a card for its reading time, unless [onScreen] (the step's words, a card's). */
+    /**
+     * Says [line], unless [onScreen] (the step's words, a card's) captioned (CookCaptions): shown while it is said, or, when the
+     * voice cannot say it or says nothing (guidance off with Always show, the mute), on the card for its reading time.
+     */
     fun say(line: String, interrupt: Boolean = false, onScreen: Boolean = false) {
-        if (!onScreen && voice.silent(line)) {
+        val mode = captions()
+        val silent = voice.silent(line)
+        if (CookCaptions.timed(mode, onScreen, silent)) {
             shownLines += line to SystemClock.elapsedRealtime() + CookPlay.readMs(line)
             while (shownLines.size > SHOWN_AT_ONCE) shownLines.removeAt(0)     // ponytail: the newest two; quick taps skip the oldest
-            Log.d(TAG, "cook: shown on a card (not said): \"$line\"")
+            Log.d(TAG, "cook: shown on a card (${if (silent) "not said" else mode.name.lowercase()}): \"$line\"")
+        } else if (CookCaptions.whileSaid(mode, onScreen, silent)) {
+            captioned += line; captioned += com.bigpapituna.sharpears.engine.family.PlainLook.calm(line, spoken = true)
         }
         voice.speak(line, interrupt = interrupt)
     }
@@ -301,6 +319,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         // cook-talk: the step's questions take turns (its ask, then its talk file's); a step with none asks from the bag.
         val own = turns.ask(recipe, at, talkLines, heard)?.also { heard += it }
         val line = own ?: Heated.next(PaceBag.CHAT_ASK)
+        askLine = line
         Log.d(TAG, "cook: step ${at + 1} asks ($why, ${asks}/${CookPace.MAX_ASKS}${if (own != null) ", ${talkLines.asks(recipe, at).indexOf(own) + 1} of ${talkLines.asks(recipe, at).size}" else ", bag"}): \"$line\"")
         say(line)
     }
@@ -580,6 +599,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else if (c.kind != CardKind.TASTE && c.picked < 0 && CookPlay.timerClosing(timers, now)) dropCard("a timer nears its end")
             }
             shownLines.removeAll { it.second <= now }
+            caption.value = CookCaptions.current(voice.saying(), captioned)
             if (peek >= 0 && !talkingNow && now - maxOf(peekAt, voiceAt) >= CookPlay.PEEK_MS) peek = -1
             // cook-audit (session audit: "okay" minutes later still answered yes and moved on): the question goes CookPace.ASK_MS
             // after the voice stopped asking it, and the next one comes CookPace.REASK later (quiet from now).
@@ -613,7 +633,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             putAway(CookTimers.clear(timers, t.step, now))
         }
         // 2.32.0: on the checklist and the finish, what the voice could not say shows over them (the pair's start, the dinner's stars line).
-        if (phase != Phase.COOK && shownLines.isNotEmpty()) ShownCard(shownLines.map { it.first }, Modifier.heightIn(max = 160.dp))
+        // cook-step 1: and the caption of the line being said (the checklist's line).
+        val said = CookCaptions.lines(shownLines.map { it.first }, caption.value)
+        if (phase != Phase.COOK && said.isNotEmpty()) ShownCard(said, Modifier.heightIn(max = 160.dp), announce = shownLines.isNotEmpty())
         when (phase) {
             Phase.PREP -> Prep(needs, ticked, Modifier.weight(1f), together, onReady = { start("button") }, onSkip = { start("skip") })
             Phase.FINISH -> {
@@ -631,7 +653,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 val shown = card?.takeIf { it.step == view }
                 // cook-motion: what an extra showed last, so it can leave with its words (they empty before it has gone).
                 val last = remember { arrayOfNulls<Any>(3) }
-                val lines = shownLines.map { it.first }.also { if (it.isNotEmpty()) last[0] = it }
+                // cook-step 1: the caption with them; the question waiting for a yes shows with its hint instead (below).
+                val lines = said.filter { !(asking && it == askLine) }.also { if (it.isNotEmpty()) last[0] = it }
                 shown?.let { last[1] = it }
                 if (peek >= 0) last[2] = peek
                 val rise = with(LocalDensity.current) { 24.dp.roundToPx() }
@@ -656,11 +679,16 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                         // cook-motion: each extra comes and goes with a short fade and grows its room (CookLayout eases the picture).
                         @Suppress("UNCHECKED_CAST")
                         AnimatedVisibility(lines.isNotEmpty(), Modifier.weight(1f, fill = false), enter = EXTRA_IN, exit = EXTRA_OUT) {
-                            ShownCard((last[0] as? List<String>).orEmpty())
+                            ShownCard((last[0] as? List<String>).orEmpty(), announce = shownLines.isNotEmpty())
                         }
-                        // CHATTY's question waits for a yes: what to say, on the step as well as in the header chip.
-                        AnimatedVisibility(asking && shown == null && ears.state == EarState.LISTENING, enter = EXTRA_IN, exit = EXTRA_OUT) {
-                            Text(ASK_HINT, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        // CHATTY's question waits for a yes: what to say, on the step as well as in the header chip. cook-step 1: with
+                        // captions, the question's own words over it (and with the mic off too: a question nobody can read is lost).
+                        val askWords = askLine.takeIf { it.isNotBlank() && captions() != CaptionMode.NONE }
+                        AnimatedVisibility(asking && shown == null && (ears.state == EarState.LISTENING || askWords != null), enter = EXTRA_IN, exit = EXTRA_OUT) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                askWords?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface) }
+                                if (ears.state == EarState.LISTENING) Text(ASK_HINT, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                            }
                         }
                         // cook-play: the card under the step (a wait moment's or the taste card), else "what's next"'s peek.
                         AnimatedVisibility(shown != null, enter = EXTRA_IN, exit = EXTRA_OUT) {

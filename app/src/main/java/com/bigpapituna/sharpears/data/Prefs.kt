@@ -69,6 +69,14 @@ class Prefs(context: Context, val profileId: String) {
         get() = p.getBoolean("voice", true)
         set(v) = edit { putBoolean("voice", v) }
 
+    /**
+     * cook-step 1, Settings > Sound > Voice: the kitchen writes what its voice says under the step even when nothing is said
+     * (Spoken guidance off). Off by default; with the voice on the captions show anyway (engine/cooking/CookCaptions.kt).
+     */
+    var captionsAlways: Boolean
+        get() = p.getBoolean("captionsAlways", false)
+        set(v) = edit { putBoolean("captionsAlways", v) }
+
     /** 2.13, Settings > Playing > Encouragement: how often the pup pops up mid-lesson with a few kind words (Often). */
     var cheerFrequency: com.bigpapituna.sharpears.engine.lessons.CheerFrequency
         // 2.15: never chosen, the dashboard's flag cheer_frequency_default may set where it starts (Often without it).

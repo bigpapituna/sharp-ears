@@ -142,6 +142,9 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     /** 2.32.0: [text] would make no sound now (SpeakingPolicy.silent): a screen that has not shown it shows it. Main thread. */
     fun silent(text: String): Boolean = policy.silent(text)
 
+    /** cook-step: the line being said now (SpeakingPolicy.saying), or null. Main thread: the cook's captions read it from its clock. */
+    fun saying(): String? = policy.saying
+
     /**
      * Says [text] now although the mic is listening (2.1.1: the Playground's call-outs between rounds and the "Let me
      * show you" of a demo): the mic is deaf while the line plays (the phone's speaker is next to it) and hears again
