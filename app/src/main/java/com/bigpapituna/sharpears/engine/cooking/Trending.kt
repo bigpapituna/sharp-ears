@@ -84,6 +84,9 @@ class TrendingCache(private val dir: File, private val manifest: String, private
         val fresh = bytes?.let { TrendingManifest.parse(String(it, Charsets.UTF_8)) } ?: return load().also { fetched = false; changed = false }
         fetched = true
         changed = file(manifest)?.let { runCatching { it.readBytes() }.getOrNull() }?.contentEquals(bytes) != true
+        // cook-audit: a changed manifest's recipes are all owed a fresh fetch, written down before the manifest itself, so a pass
+        // cut off part way (the Wi-Fi gone, the app closed) is finished on a later start although the manifest then reads unchanged.
+        if (changed) write(pendingPath, fresh.entries.joinToString("\n") { it.id }.toByteArray())
         write(manifest, bytes)
         val keep = fresh.entries.map { it.id }.toSet()
         // The recipes' folders sit beside their manifest (trending/<id>, recipes/<id>): only that folder is pruned.
@@ -102,7 +105,7 @@ class TrendingCache(private val dir: File, private val manifest: String, private
     fun recipe(e: TrendingEntry, fresh: Boolean = false): Recipe? {
         val f = file(e.json) ?: return null
         fun fetched() = fetch(e.json)?.let { bytes -> parse(e, String(bytes, Charsets.UTF_8))?.also { write(e.json, bytes) } }
-        if (fresh || !f.isFile) fetched()?.let { return it }
+        if (fresh || !f.isFile) { fetched()?.let { failed -= e.id; return it }; if (fresh) failed += e.id }
         val kept = read(f) ?: return null
         return parse(e, kept) ?: run { f.delete(); if (fresh) null else fetched() }
     }
@@ -120,12 +123,26 @@ class TrendingCache(private val dir: File, private val manifest: String, private
         val f = file(path) ?: return null
         fun parsed(text: String): RecipeTalk? = runCatching { Talks.parse(path, text, r) }.onFailure { log("talk: ${it.message}") }.getOrNull()
         fun fetched() = fetch(path)?.let { bytes -> parsed(String(bytes, Charsets.UTF_8))?.also { write(path, bytes) } }
-        if (fresh || !f.isFile) fetched()?.let { return it }
+        if (fresh || !f.isFile) { fetched()?.let { return it }; if (fresh) failed += e.id }
         val kept = read(f) ?: return null
         return parsed(kept) ?: run { f.delete(); if (fresh) null else fetched() }
     }
 
-    /** cook-talk: [r]'s talk file kept from an earlier start (a lesson restored before the feed loaded); never fetched here. */
+    /** cook-audit: the ids whose fresh fetch failed in this pass (the host gone part way, a file it lacks). */
+    private val failed = java.util.Collections.synchronizedSet(mutableSetOf<String>())
+    private val pendingPath get() = "$manifest.pending"
+
+    /** cook-audit: the recipes still owed a fresh fetch (a changed manifest's pass that was cut off, or a fetch in it that failed). */
+    fun pending(): Set<String> = file(pendingPath)?.let(::read)?.lines()?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet().orEmpty()
+
+    /** cook-audit: a fresh pass over [ids] ended: what failed in it is owed again next start; nothing, and the list goes. */
+    fun settle(ids: Collection<String>) {
+        val left = synchronized(failed) { failed.filter { it in ids }.also { failed.clear() } }
+        if (left.isEmpty()) file(pendingPath)?.delete() else write(pendingPath, left.joinToString("\n").toByteArray())
+    }
+
+    /** cook-talk: [r]'s talk file kept from an earlier start
+ (a lesson restored before the feed loaded); never fetched here. */
     fun cachedTalk(r: Recipe): RecipeTalk? = load()?.entries?.firstOrNull { it.id == r.id }?.talk?.let { path ->
         file(path)?.let(::read)?.let { runCatching { Talks.parse(path, it, r) }.getOrNull() }
     }

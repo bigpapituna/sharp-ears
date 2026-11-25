@@ -69,4 +69,16 @@ class CookAuditWiringTest {
         // Every clear goes through putAway.
         assertTrue("timers = CookTimers.clear(" !in s && "timers = CookTimers.ack(" !in s)
     }
+
+    /** Item 7: no feed gives up for the process after one failed fetch; Tonight says so once, with Try again. */
+    @Test fun aFeedThatCouldNotReachTheHostTriesAgain() {
+        val media = src("ui/cooking/Media.kt")
+        assertTrue("started = true" !in media)
+        assertTrue(Regex("""if \(!tries\.begin\(asked\)\) return""").findAll(media).count() == 2)
+        assertTrue("withRetries(name) { host = cache.refresh(); cache.fetched }" in media && "withRetries(\"clips\") { host = cache.refresh(); cache.fetched }" in media)
+        assertTrue("if (m != null && (fresh || again.isNotEmpty())) cache.settle(m.entries.map { it.id })" in media)
+        val tonight = src("ui/cooking/Tonight.kt")
+        assertTrue("if (LibraryFeed.state.value == FeedState.FAILED && LibraryFeed.manifest.value == null) item(key = \"unreached\")" in tonight)
+        assertTrue("LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true)" in tonight)
+    }
 }

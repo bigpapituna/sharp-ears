@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import com.bigpapituna.sharpears.BuildConfig
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.engine.cooking.ClipManifest
+import com.bigpapituna.sharpears.engine.cooking.FeedRetry
+import com.bigpapituna.sharpears.engine.cooking.FeedState
 import com.bigpapituna.sharpears.engine.cooking.HostedClips
 import com.bigpapituna.sharpears.engine.cooking.Recipe
 import com.bigpapituna.sharpears.engine.cooking.Recipes
@@ -185,38 +187,80 @@ open class RemoteFeed(private val path: String, private val name: String, privat
     val manifest = mutableStateOf<TrendingManifest?>(null)
     /** Each entry's recipe once read, by id (a card without one yet is not shown). */
     val recipes = mutableStateMapOf<String, Recipe>()
-    private var started = false
+    /** cook-audit: the host's manifest this process (FeedRetry): FAILED with no [manifest] is Tonight's "could not be reached" line. */
+    val state = mutableStateOf(FeedState.IDLE)
+    private val tries = FeedTries(name, state)
+    private var keptShown = false
     // 2.22.1 (review R-04): an IO error in the feed is logged, never the app's crash (it repeated on every Tonight open).
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.d(TAG, "$name: failed ($e)") })
 
     /** The recipes read so far, in the manifest's order. */
     fun shown(): List<Recipe> = manifest.value?.entries.orEmpty().mapNotNull { recipes[it.id] }
 
-    fun start() {
+    /** [asked]: Tonight's Try again (no wait after a failed start). */
+    fun start(asked: Boolean = false) {
         val dir = MediaHost.root ?: return
-        if (started) return
-        started = true
+        if (!tries.begin(asked)) return
         val cache = TrendingCache(dir, path, MediaHost::fetch)
         scope.launch {
-            fun show(m: TrendingManifest?, why: String, fresh: Boolean = false) {
+            /** [again]: ids asked again although the pass is not fresh (owed from a pass that was cut off or failed, TrendingCache.pending). */
+            fun show(m: TrendingManifest?, why: String, fresh: Boolean = false, again: Set<String> = emptySet()) {
                 manifest.value = m
-                Log.d(TAG, "$name: $why ${m?.week ?: "none"}, ${m?.entries?.size ?: 0} recipes")
+                Log.d(TAG, "$name: $why ${m?.week ?: "none"}, ${m?.entries?.size ?: 0} recipes${if (again.isNotEmpty() && !fresh) ", ${again.size} asked again" else ""}")
                 m?.entries?.forEach { e ->
-                    cache.recipe(e, fresh)?.let { r ->
+                    val ask = fresh || e.id in again
+                    cache.recipe(e, ask)?.let { r ->
                         // cook-talk: its talk file before the recipe shows, so a session opened from the card has it.
-                        val talk = cache.talk(e, r, fresh) { Log.d(TAG, "$name: $it") }
+                        val talk = cache.talk(e, r, ask) { Log.d(TAG, "$name: $it") }
                         if (talk != null) Talks.remote[r.id] = talk else Talks.remote.remove(r.id)
                         Recipes.remote[r.id] = r; recipes[r.id] = r
                     } ?: Log.d(TAG, "$name: ${e.id} has no recipe")
                 }
+                // cook-audit: what failed in a pass that asked the host is owed again next start.
+                if (m != null && (fresh || again.isNotEmpty())) cache.settle(m.entries.map { it.id })
             }
-            cache.load()?.let { show(it, "kept") }
-            // 2.22.1 (QA U-1): once the host's manifest is here, each recipe is asked again, so one corrected under its id arrives.
-            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let {
-                if (cache.fetched && (everyStart || cache.changed)) show(it, "fetched", fresh = true) else if (it != manifest.value) show(it, "kept")
+            tries.go {
+                if (!keptShown) { keptShown = true; cache.load()?.let { show(it, "kept") } }
+                if (BuildConfig.MEDIA_BASE_URL.isEmpty()) return@go true
+                // 2.22.1 (QA U-1): once the host's manifest is here, each recipe is asked again, so one corrected under its id arrives.
+                // cook-audit: a fetch that fails is tried again (FeedRetry.WAITS_MS), not given up on until the app is killed.
+                var host: TrendingManifest? = null
+                withRetries(name) { host = cache.refresh(); cache.fetched }.also { got ->
+                    if (got) host?.let {
+                        val again = cache.pending()
+                        if (everyStart || cache.changed) show(it, "fetched", fresh = true) else if (again.isNotEmpty() || it != manifest.value) show(it, "kept", again = again)
+                    } else Log.d(TAG, "$name: the host could not be reached, ${if (manifest.value == null) "nothing kept" else "the kept copy stands"}")
+                }
             }
         }
     }
+}
+
+/**
+ * cook-audit: one feed's starts (FeedRetry): [begin] says whether one may run now and marks it running; [go] runs its body,
+ * whose answer (the host's manifest came) leaves the feed DONE or FAILED, whatever happens in it.
+ */
+private class FeedTries(private val name: String, private val state: androidx.compose.runtime.MutableState<FeedState>) {
+    @Volatile private var lastTry = 0L
+    @Synchronized fun begin(asked: Boolean): Boolean {
+        if (!FeedRetry.mayStart(state.value, lastTry, android.os.SystemClock.elapsedRealtime(), asked)) return false
+        if (state.value == FeedState.FAILED) Log.d(TAG, "$name: asking the host again${if (asked) " (Try again)" else ""}")
+        state.value = FeedState.RUNNING
+        return true
+    }
+    suspend fun go(body: suspend () -> Boolean) {
+        var got = false
+        try { got = body() } finally { lastTry = android.os.SystemClock.elapsedRealtime(); state.value = if (got) FeedState.DONE else FeedState.FAILED }
+    }
+}
+
+/** cook-audit: [attempt] (one fetch of a manifest: true when the host answered with one) now, then after each of FeedRetry.WAITS_MS. */
+private suspend fun withRetries(name: String, attempt: () -> Boolean): Boolean {
+    for ((i, wait) in (listOf(0L) + FeedRetry.WAITS_MS).withIndex()) {
+        if (wait > 0) { Log.d(TAG, "$name: no answer from the host, try ${i + 1} of ${FeedRetry.WAITS_MS.size + 1} in ${wait / 1000} s"); kotlinx.coroutines.delay(wait) }
+        if (attempt()) return true
+    }
+    return false
 }
 
 /** The week's Trending recipes ("Trending this week"). */
@@ -233,13 +277,15 @@ object LibraryFeed : RemoteFeed(TrendingManifest.LIBRARY, "library", everyStart 
  */
 object ClipFeed {
     val manifest = mutableStateOf<ClipManifest?>(null)
-    private var started = false
+    /** cook-audit: as RemoteFeed's (FeedRetry). */
+    val state = mutableStateOf(FeedState.IDLE)
+    private val tries = FeedTries("clips", state)
+    private var keptShown = false
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.d(TAG, "clips: failed ($e)") })
 
-    fun start() {
+    fun start(asked: Boolean = false) {
         val dir = MediaHost.root ?: return
-        if (started) return
-        started = true
+        if (!tries.begin(asked)) return
         scope.launch {
             val cache = HostedClips(dir, MediaHost::fetch)
             fun show(m: ClipManifest?, why: String) {
@@ -247,8 +293,13 @@ object ClipFeed {
                 manifest.value = m
                 Log.d(TAG, "clips: $why ${m?.version ?: "none"}, ${m?.clips?.values?.sumOf { it.size } ?: 0} steps in ${m?.clips?.size ?: 0} recipes")
             }
-            cache.load()?.let { show(it, "kept") }
-            if (BuildConfig.MEDIA_BASE_URL.isNotEmpty()) cache.refresh()?.let { if (cache.fetched && cache.changed) show(it, "fetched") }
+            tries.go {
+                if (!keptShown) { keptShown = true; cache.load()?.let { show(it, "kept") } }
+                if (BuildConfig.MEDIA_BASE_URL.isEmpty()) return@go true
+                var host: ClipManifest? = null
+                withRetries("clips") { host = cache.refresh(); cache.fetched }.also { got -> if (got && cache.changed) host?.let { show(it, "fetched") } }
+            }
         }
     }
+
 }

@@ -75,6 +75,7 @@ import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.AppClock
 import com.bigpapituna.sharpears.data.KitchenStore
 import com.bigpapituna.sharpears.engine.CourseLesson
+import com.bigpapituna.sharpears.engine.cooking.FeedState
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.Kitchen
 import com.bigpapituna.sharpears.engine.cooking.Pantry
@@ -133,6 +134,13 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                 ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
                 Text("A few quick taps, then every dish that fits", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            }
+        }
+        // cook-audit: the library could not be reached (every try failed) and none was kept: one line, and Try again.
+        if (LibraryFeed.state.value == FeedState.FAILED && LibraryFeed.manifest.value == null) item(key = "unreached") {
+            Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(LIBRARY_UNREACHED, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                TextButton(onClick = { Log.d(TAG, "tonight: try again"); LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true) }) { Text("Try again") }
             }
         }
         if (trending.isNotEmpty()) item(key = "trending") {
@@ -236,7 +244,11 @@ fun RecipeCard(r: Recipe, fresh: Boolean, onClick: () -> Unit, modifier: Modifie
     }
 }
 
+/** cook-audit: Tonight's line when the recipe library could not be reached and none is kept. */
+internal const val LIBRARY_UNREACHED = "The recipe library could not be reached. These are the dishes on this phone."
+
 /** A skill's small label ("Searing"). */
+
 @Composable
 internal fun SkillTag(label: String) = Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
     modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 3.dp))
