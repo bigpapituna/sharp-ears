@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.KitchenStorage
+import com.bigpapituna.sharpears.engine.cooking.Shopping
 import java.io.File
 
 /**
@@ -17,10 +18,13 @@ class KitchenStore(context: Context, val profileId: String) {
     private val p = context.getSharedPreferences(ProgressFiles.fileFor(FILE, profileId), Context.MODE_PRIVATE)
     /** Bumps on every write, so the Cookbook and Tonight's plan line recompose. */
     val version = mutableIntStateOf(0)
-    val book = Cookbook(object : KitchenStorage {
+    private val storage = object : KitchenStorage {
         override fun get(key: String): String? = p.getString(key, null)
         override fun put(key: String, value: String?) { p.edit { if (value == null) remove(key) else putString(key, value) }; version.intValue++ }
-    })
+    }
+    val book = Cookbook(storage)
+    /** cook-find: the shopping list and the staples the pantry remembers (engine/cooking/Shopping.kt), in this same file. */
+    val shop = Shopping(storage)
     /** 2.22: how much the coach says while this profile cooks. */
     var talk: CookTalk
         get() = CookTalk.of(p.getString("talk", null))
@@ -36,6 +40,17 @@ class KitchenStore(context: Context, val profileId: String) {
     var pantry: Set<String>
         get() = p.getString("pantry", null)?.split('|')?.filter { it.isNotBlank() }?.toSet().orEmpty()
         set(v) { p.edit { if (v.isEmpty()) remove("pantry") else putString("pantry", v.sorted().joinToString("|")) }; version.intValue++ }
+    /** cook-find: Tonight's filters (DishFilter.encode), kept per profile: a cook who leaves out nuts leaves them out next time too. */
+    var filter: com.bigpapituna.sharpears.engine.cooking.DishFilter
+        get() = com.bigpapituna.sharpears.engine.cooking.DishFilter.decode(p.getString("find", null))
+        set(v) { p.edit { if (v.isEmpty) remove("find") else putString("find", v.encode()) } }
+    /**
+     * cook-find: downloads on mobile data (DataUse): never asked, Wi-Fi only (the answer when the question is dismissed) or
+     * mobile data too. Shown and changed under the recipe page's download row.
+     */
+    var dataUse: com.bigpapituna.sharpears.engine.cooking.DataUse
+        get() = com.bigpapituna.sharpears.engine.cooking.DataUse.of(p.getString("data_use", null))
+        set(v) { p.edit { if (v == com.bigpapituna.sharpears.engine.cooking.DataUse.UNASKED) remove("data_use") else putString("data_use", v.name) }; version.intValue++ }
     /** cook-motion: "What should I eat?"'s answers the last time it reached its dishes (Picker.encode), for "Same as last time". */
     var lastPick: String?
         get() = p.getString("pick", null)

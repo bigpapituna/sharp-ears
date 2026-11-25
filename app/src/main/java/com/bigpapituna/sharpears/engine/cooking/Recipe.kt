@@ -26,7 +26,12 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                   /** 2.21, Trending: the trend it comes from ("the viral yogurt tiramisu trend"). */
                   val inspiredBy: String? = null,
                   /** 2.23: about how many calories a serving has (0 = not known); "Under 500 calories" is worked out from it. */
-                  val calories: Int = 0)
+                  val calories: Int = 0,
+                  /**
+                   * cook-find: the file says what it contains ("allergens" is there, even as []): an empty [allergens] is then "none of
+                   * them". A file without it (every built-in dish today) is not labelled: its allergens are unknown, never "none".
+                   */
+                  val allergensLabelled: Boolean = false)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,
                     val chat: String = "", val ask: String = "", val taste: Boolean? = null)
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
@@ -85,10 +90,12 @@ object Recipes {
      * Where [recipeId]'s step [index] clip streams from: null without a clip or without a media host ([base] empty). A Trending
      * or library recipe names its own clip paths (2.21); a built-in one's are in [clips].
      */
-    fun clipUrl(base: String, recipeId: String, index: Int): String? {
-        if (base.isEmpty()) return null
-        remote[recipeId]?.let { r -> return r.clips[index]?.let { base + it } }
-        return clips[recipeId]?.get(index)?.let { base + it }
+    fun clipUrl(base: String, recipeId: String, index: Int): String? = if (base.isEmpty()) null else clipPath(recipeId, index)?.let { base + it }
+
+    /** cook-find: [recipeId]'s step [index] clip as a path on the media host (and in its mirror, once downloaded), or null. */
+    fun clipPath(recipeId: String, index: Int): String? {
+        remote[recipeId]?.let { r -> return r.clips[index] }
+        return clips[recipeId]?.get(index)
     }
 
     /** 2.21: Tonight's tagged shelves (engine/cooking/Kitchen.kt Shelf); a Trending recipe's unknown ones are dropped. */
@@ -173,6 +180,6 @@ object Recipes {
             }
         return Recipe(rid, str(root, "title", "title"), serves, int(root, "minutes", "minutes", null), ingredients, steps, skill,
             shelves, opt("pairing"), category, paths("photos"), paths("clips"), texts("allergens"), opt("inspiredBy"),
-            int(root, "calories", "calories", 0))
+            int(root, "calories", "calories", 0), allergensLabelled = root.containsKey("allergens"))
     }
 }
