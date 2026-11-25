@@ -4228,3 +4228,17 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   purpose until the old takes of the replaced lines are deleted (the `old_key` of every rerecord.jsonl row; about 195 hosted takes and the
   note's): they are the takes of lines that no longer exist. heat.json re-keyed for the two bag lines whose words changed (the tease-company
   reaction, the "You smell like dinner now" note). Keyless: 2,343 tests, 1 failed (PopPrivateTest, which fails on any keyless checkout by design).
+
+## 2.38.0 cook-238: cook-step (with cook-audit), cook-safety, cook-find and cook-hello merged (2026-11-25, branch `cook-238` from cook-step 3aba87879, versionCode 73; not pushed, not released)
+- Merges, in order, real merge commits: cook-safety (98a04b284), cook-find (b35d6ebe3), cook-hello (b4e4f4ba0, the Liam offer ab8c60cac kept). No
+  textual conflicts: Extras.kt in both doors and Tonight.kt merged hunk by hunk (speakerName and phonesOnly beside helloShown and KitchenHello; the
+  hello row above Tonight's plan, search, filters and pick). Git followed cook-hello's rename of coach_cooking.json to app/src/afterdark/coach/, so
+  the file there holds cook-safety's edited rows.
+- Fix f8a82b6cf: cook-safety left lemon-garlic-chicken-beans (no allergen) without an "allergens" field, which cook-find reads as unlabelled
+  (hidden by every allergen filter, "Allergens not listed" on its page). It carries `"allergens": []` now; DishFiltersTest's "the bundled dishes
+  carry no label today" half pins the merged truth (all 12 dinners labelled, none unknown under a filter).
+- Version 2.38.0 (73); What's new in Extras.WHATS_NEW (three lines: finding a dish, during a cook, safer recipes).
+- Tests: default 2,456, 1 failed (PopPrivateTest, by design); afterdark 2,551, 3 failed (PopPrivateTest, and cook-safety's
+  CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines and CookAudioTest.everyHostedLineIsAskedForByALessonARecipeOrAPack, red until the
+  old takes of the replaced lines are deleted). APK assembleDebug: default 88,927,897 bytes, afterdark 97,274,183 bytes; neither holds
+  assets/cooking/coach_cooking.json, both hold assets/cooking/swaps/substitutions.json. Release notes draft: sharp-ears-audit/NOTES-2.38.0.md.
