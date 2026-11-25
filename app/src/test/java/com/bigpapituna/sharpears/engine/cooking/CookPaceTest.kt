@@ -96,6 +96,39 @@ class CookPaceTest {
         assertEquals(-1, CookCommand.BACK.pick); assertEquals(0, CookCommand.PICK_1.pick); assertEquals(3, CookCommand.PICK_4.pick)
     }
 
+    /** cook-audit: a double tap is one Next, a look-back returns first, and the last step takes a second Next to finish. */
+    @Test fun aDoubleTapIsOneNextAndTheLastStepAsksOnce() {
+        // Taps at these times on a 3-step dish: how far the session gets (the session's own bookkeeping, as in next()).
+        fun run(taps: List<Long>, steps: Int = 3, lookBackAt: Set<Long> = emptySet()): Pair<Int, Boolean> {
+            var at = 0; var view = 0; var last = 0L; var armed = 0L; var finished = false
+            for (t in taps) {
+                if (t in lookBackAt) view = CookPace.back(view)
+                when (CookPace.nextMove(last, armed, t, lookingBack = view != at, last = at == steps - 1)) {
+                    NextMove.DROP -> {}
+                    NextMove.RETURN -> { last = t; view = at }
+                    NextMove.ARM -> { last = t; armed = t }
+                    NextMove.MOVE -> { last = t; if (at == steps - 1) finished = true else { at++; view = at } }
+                }
+            }
+            return at to finished
+        }
+        assertEquals("a double tap 150 ms apart is one Next", 1 to false, run(listOf(1_000, 1_150)))
+        assertEquals("599 ms is still the same press", 1 to false, run(listOf(1_000, 1_599)))
+        assertEquals("600 ms is a second Next", 2 to false, run(listOf(1_000, 1_600)))
+        assertEquals("the last step's Next only arms the finish", 2 to false, run(listOf(1_000, 5_000, 9_000)))
+        assertEquals("a second Next within 4 s finishes", 2 to true, run(listOf(1_000, 5_000, 9_000, 10_000)))
+        assertEquals("a double tap on the last step does not finish", 2 to false, run(listOf(1_000, 5_000, 9_000, 9_200)))
+        assertEquals("the arm lapses after 4 s and asks again", 2 to false, run(listOf(1_000, 5_000, 9_000, 13_500)))
+        assertEquals("...and that second ask confirms", 2 to true, run(listOf(1_000, 5_000, 9_000, 13_500, 14_500)))
+        // Back on step 2 shows step 1; Next then returns to step 2 and does not move on, the next Next does.
+        assertEquals(1 to false, run(listOf(1_000, 5_000), lookBackAt = setOf(5_000)))
+        assertEquals(2 to false, run(listOf(1_000, 5_000, 7_000), lookBackAt = setOf(5_000)))
+        assertEquals("never before step 1", 0, CookPace.back(0))
+        assertEquals(3, CookPace.back(4))
+        assertFalse(CookPace.nextTooSoon(0, 100))
+        assertTrue(CookPace.finishArmed(1_000, 4_999) && !CookPace.finishArmed(1_000, 5_000) && !CookPace.finishArmed(0, 10))
+    }
+
     @Test fun chattyAsksWhenAStepShouldBeReady() {
         assertEquals(120, CookPace.askAfter(CookStep("t", 120)))
         assertEquals(45, CookPace.askAfter(CookStep("t", 120, checkIn = 45)))

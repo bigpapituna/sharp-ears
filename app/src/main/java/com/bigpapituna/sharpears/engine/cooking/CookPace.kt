@@ -63,6 +63,9 @@ enum class CookCommand { NEXT, REPEAT, HOW_LONG, YES, NOT_YET, YES_CHEF, WHATS_N
     }
 }
 
+/** cook-audit: what one Next does (CookPace.nextMove). */
+enum class NextMove { DROP, RETURN, ARM, MOVE }
+
 /** How much the coach says while you cook (2.22, the recipe page; kept per profile in KitchenStore). */
 enum class CookTalk(val label: String) {
     /** Steps and timers only. */
@@ -162,6 +165,36 @@ object CookPace {
         val halves = ((m + 15) / 30).coerceAtMost(12)
         return when { halves == 2L -> "1 hour"; halves == 3L -> "an hour and a half"; halves % 2 == 0L -> "${halves / 2} hours"; else -> "${halves / 2} and a half hours" }
     }
+
+    /**
+     * cook-audit: a second Next this soon after the last one (a wet thumb's double tap, a drop of water on the glass) is the same
+     * press: it is dropped, so no step is skipped unread.
+     */
+    const val NEXT_GUARD_MS = 600L
+    fun nextTooSoon(lastNextAt: Long, now: Long): Boolean = lastNextAt > 0 && now - lastNextAt in 0 until NEXT_GUARD_MS
+
+    /**
+     * cook-audit: the last step's Next only arms the finish ("Tap again to finish"); a second Next past the guard and within this
+     * long ends the cook, so one slip (or one misheard "done") never throws the steps and the timers away.
+     */
+    const val FINISH_CONFIRM_MS = 4_000L
+    fun finishArmed(armedAt: Long, now: Long): Boolean = armedAt > 0 && now - armedAt in 0 until FINISH_CONFIRM_MS
+    fun finishConfirmed(armedAt: Long, now: Long): Boolean = finishArmed(armedAt, now) && now - armedAt >= NEXT_GUARD_MS
+
+    /**
+     * cook-audit: what a Next at [now] does: [NextMove.DROP] within [NEXT_GUARD_MS] of the last one ([lastNextAt]); else
+     * [NextMove.RETURN] to the step being cooked when another is on screen ([lookingBack]); else on the [last] step
+     * [NextMove.ARM] unless the finish armed at [finishAt] is confirmed now; else [NextMove.MOVE] on (or to the finish).
+     */
+    fun nextMove(lastNextAt: Long, finishAt: Long, now: Long, lookingBack: Boolean, last: Boolean): NextMove = when {
+        nextTooSoon(lastNextAt, now) -> NextMove.DROP
+        lookingBack -> NextMove.RETURN
+        last && !finishConfirmed(finishAt, now) -> NextMove.ARM
+        else -> NextMove.MOVE
+    }
+
+    /** cook-audit: Back (the button, "go back") shows the step before [view]: a look-back, the step being cooked stays as it is. */
+    fun back(view: Int): Int = (view - 1).coerceAtLeast(0)
 
     /** The timer as shown: "4:05". */
     fun clock(ms: Long): String = ((ms.coerceAtLeast(0) + 999) / 1000).let { "%d:%02d".format(it / 60, it % 60) }

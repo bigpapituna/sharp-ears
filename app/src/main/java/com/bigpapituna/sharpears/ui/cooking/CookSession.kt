@@ -58,6 +58,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -106,6 +107,7 @@ import com.bigpapituna.sharpears.engine.cooking.CookTalk
 import com.bigpapituna.sharpears.engine.cooking.CookTimers
 import com.bigpapituna.sharpears.engine.cooking.CookTwo
 import com.bigpapituna.sharpears.engine.cooking.KitchenTimer
+import com.bigpapituna.sharpears.engine.cooking.NextMove
 import com.bigpapituna.sharpears.engine.cooking.Pace
 import com.bigpapituna.sharpears.engine.cooking.PlayCard
 import com.bigpapituna.sharpears.engine.cooking.Recipes
@@ -208,6 +210,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     var rescueOpen by rememberSaveable { mutableStateOf(false) }
     var rescueId by rememberSaveable { mutableStateOf<String?>(null) }
     var rescueFix by rememberSaveable { mutableStateOf("") }
+    // cook-audit: when Next last came (the double-tap guard; a recreate starts it again) and when the last step's Next armed the finish.
+    val lastNext = remember { longArrayOf(0L) }
+    var finishAt by rememberSaveable { mutableLongStateOf(0L) }
     // cook-two: Cooking together, as the recipe page left it when the session opened; the steps given to the other cook (CookTwo.whose),
     // the steps already handed over, and whether the pair was greeted. Saved state, so a recreate says none of it again.
     // 2.31.0: only where the build's extra offers it for this profile (Extras.together); a stored "on" elsewhere is not used.
@@ -289,7 +294,13 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     fun next(by: String, react: Boolean = talk != CookTalk.QUIET) {
         if (phase != Phase.COOK) return
         val t = SystemClock.elapsedRealtime()
-        if (view != at) { Log.d(TAG, "cook: back from step ${view + 1} to step ${at + 1} by $by"); view = at; return }
+        // cook-audit: a double tap is one Next; the last step's first Next only asks (the button reads "Tap again to finish").
+        when (CookPace.nextMove(lastNext[0], finishAt, t, lookingBack = view != at, last = at == steps.lastIndex)) {
+            NextMove.DROP -> { Log.d(TAG, "cook: next by $by ${t - lastNext[0]} ms after the last, dropped"); return }
+            NextMove.RETURN -> { lastNext[0] = t; Log.d(TAG, "cook: back from step ${view + 1} to step ${at + 1} by $by"); view = at; return }
+            NextMove.ARM -> { lastNext[0] = t; finishAt = t; Log.d(TAG, "cook: finish armed by $by"); return }
+            NextMove.MOVE -> lastNext[0] = t
+        }
         dropCard("moved on"); peek = -1
         val step = steps[at]
         val pace = CookPace.of(t - stepAt, step.seconds)
@@ -315,6 +326,16 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             }
             phase = Phase.FINISH
         } else { at++; view = at }
+    }
+    /**
+     * cook-audit: the step before the one on screen, shown (a look-back: the step being cooked, its clock and its timers stay;
+     * nothing is said or graded). Next then reads "Back to step N" and returns, as from a timer's step.
+     */
+    fun back(by: String) {
+        if (phase != Phase.COOK || view == 0) return
+        view = CookPace.back(view); peek = -1
+        timers = CookTimers.clear(timers, view, SystemClock.elapsedRealtime())
+        Log.d(TAG, "cook: back to step ${view + 1} by $by (cooking step ${at + 1})")
     }
     /** cook-play: a wait moment from the bag (every one before any repeats, per profile), on a card, its question said. */
     fun offerWait(t: Long) {
@@ -369,6 +390,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 say(line, interrupt = true, onScreen = true)
             }
             c == CookCommand.HELP -> if (play.rescue.isNotEmpty()) { Log.d(TAG, "cook: help opened by $by"); rescueOpen = true; rescueId = null }
+            // cook-audit: on the last step the first yes only arms the finish and the question stays open, so a second yes ends it.
+            c == CookCommand.YES && asking && at == steps.lastIndex && view == at && !CookPace.finishConfirmed(finishAt, SystemClock.elapsedRealtime()) -> next(by, react = false)
             c == CookCommand.YES || c == CookCommand.NOT_YET -> if (asking) {
                 asking = false
                 Log.d(TAG, "cook: step ${at + 1} answered ${c.name.lowercase()} by $by")
@@ -376,7 +399,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else say(Heated.next(PaceBag.CHAT_NOT_YET), interrupt = true)
             }
             c == CookCommand.SWAP -> swap(by)
-            c == CookCommand.BACK -> {}       // cook-audit: heard, never taken for "how long"; the step back comes with the Back button
+            c == CookCommand.BACK -> back(by)
             c == CookCommand.NEXT -> next(by)
             c == CookCommand.REPEAT -> { Log.d(TAG, "cook: step ${view + 1} repeat by $by"); say(steps[view].text, interrupt = true, onScreen = true) }
             else -> CookPace.howLong(steps[view], view, timers, SystemClock.elapsedRealtime()).let { Log.d(TAG, "cook: how long by $by: \"$it\""); say(it, interrupt = true) }
@@ -488,7 +511,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> "Dinner's ready"
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
-            if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (asking) ASK_HINT
+            if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
                 else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value)
         }
         // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
@@ -568,13 +591,21 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                             }
                             val next: @Composable (Modifier) -> Unit = { m ->
                                 ChunkyButton(onClick = { command(CookCommand.NEXT, "button") }, m, interactionSource = nextPress) {
-                                    Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) "Finish" else "Next", style = MaterialTheme.typography.titleMedium)
+                                    Text(if (view != at) "Back to step ${at + 1}" else if (at == steps.lastIndex) (if (CookPace.finishArmed(finishAt, now)) FINISH_AGAIN else "Finish")
+                                        else "Next", style = MaterialTheme.typography.titleMedium)
+                                }
+                            }
+                            // cook-audit: the step before, a look-back (CookPace.back); an icon, so the row keeps its width at large text.
+                            val previous: @Composable () -> Unit = {
+                                IconButton(onClick = { command(CookCommand.BACK, "button") }, Modifier.size(MID_COOK_BUTTON), enabled = view > 0) {
+                                    Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Previous step")
                                 }
                             }
                             if (narrow) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { pair(Modifier.weight(1f)) }
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { previous(); pair(Modifier.weight(1f)) }
                                 next(Modifier.fillMaxWidth().heightIn(min = NEXT_ALONE))
                             } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                previous()
                                 pair(Modifier)
                                 next(Modifier.weight(1f).heightIn(min = MID_COOK_BUTTON))
                             }
@@ -679,6 +710,10 @@ internal val MID_COOK_BUTTON = 56.dp
 /** cook-motion: under this width Next has a row of its own, [NEXT_ALONE] tall. */
 private val NARROW_BUTTONS = 380.dp
 private val NEXT_ALONE = 64.dp
+
+/** cook-audit: the last step's Next once armed (CookPace.FINISH_CONFIRM_MS), on the button; the ear chip says it too. */
+internal const val FINISH_AGAIN = "Tap again to finish"
+internal const val FINISH_AGAIN_EARS = "Say next again to finish"
 
 /** cook-motion: CHATTY's question's answers, in the header chip and on the step. */
 internal const val ASK_HINT = "Say yes or not yet"
