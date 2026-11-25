@@ -1,0 +1,4812 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "ingredient": "butter",
+   "aliases": [
+    "unsalted butter",
+    "salted butter",
+    "cold butter",
+    "soft butter",
+    "softened butter",
+    "melted butter",
+    "cold unsalted butter",
+    "block butter"
+   ],
+   "swaps": [
+    {
+     "use": "Use the same weight of margarine or baking spread, and skip any extra salt.",
+     "ratio": "1:1",
+     "note": "a little less rich in baking"
+    },
+    {
+     "use": "For frying or roasting, use neutral oil, a little less than the butter.",
+     "ratio": "3 parts oil to 4 parts butter",
+     "note": "no creamy taste, and no good for pastry or creaming"
+    },
+    {
+     "use": "For cooking, use ghee.",
+     "ratio": "1:1",
+     "note": "ghee is clarified butter, so it can still hold traces of milk"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ghee",
+   "aliases": [
+    "clarified butter"
+   ],
+   "swaps": [
+    {
+     "use": "Use butter, and cook it over a gentler heat so it does not burn.",
+     "ratio": "1:1",
+     "note": "butter browns and burns sooner"
+    },
+    {
+     "use": "Use neutral oil.",
+     "ratio": "1:1",
+     "note": "no buttery taste"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "milk",
+   "aliases": [
+    "full fat milk",
+    "whole milk",
+    "cold milk",
+    "warm milk",
+    "semi skimmed milk",
+    "skimmed milk"
+   ],
+   "swaps": [
+    {
+     "use": "Use unsweetened soya drink.",
+     "ratio": "1:1",
+     "note": "fine for baking and sauces, sets a little softer in custard",
+     "allergen": [
+      "soy"
+     ]
+    },
+    {
+     "use": "Mix half water and half evaporated milk.",
+     "ratio": "1:1",
+     "note": "richer than milk, fine in most baking"
+    },
+    {
+     "use": "Use water with 1 tablespoon of butter per cup, for batters and mash.",
+     "ratio": "1:1",
+     "note": "thinner"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "buttermilk",
+   "aliases": [
+    "butter milk",
+    "cold buttermilk"
+   ],
+   "swaps": [
+    {
+     "use": "Use milk with 1 tablespoon of lemon juice or white vinegar per cup, left 5 minutes until it thickens slightly.",
+     "ratio": "1:1",
+     "note": "slightly thinner"
+    },
+    {
+     "use": "Thin plain yogurt with a splash of milk until it pours.",
+     "ratio": "1:1",
+     "note": "a little tangier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "double cream",
+   "aliases": [
+    "heavy cream",
+    "whipping cream",
+    "cream",
+    "thick cream",
+    "full fat cream"
+   ],
+   "swaps": [
+    {
+     "use": "For cooking and sauces only, use whole milk with 3 tablespoons of melted butter per cup.",
+     "ratio": "1:1",
+     "note": "will not whip"
+    },
+    {
+     "use": "Use full-fat crème fraîche or mascarpone, loosened with a splash of milk.",
+     "ratio": "1:1",
+     "note": "tangier; add it off the boil so it does not split"
+    },
+    {
+     "use": "Use full-fat coconut milk in curries and soups.",
+     "ratio": "1:1",
+     "note": "adds a coconut taste"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "single cream",
+   "aliases": [
+    "light cream",
+    "pouring cream"
+   ],
+   "swaps": [
+    {
+     "use": "Use whole milk with 1 tablespoon of melted butter per cup.",
+     "ratio": "1:1",
+     "note": "a little thinner"
+    },
+    {
+     "use": "Thin double cream with an equal amount of milk.",
+     "ratio": "1:1",
+     "note": "same richness once thinned"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sour cream",
+   "aliases": [
+    "soured cream",
+    "creme fraiche",
+    "crème fraîche"
+   ],
+   "swaps": [
+    {
+     "use": "Use full-fat plain yogurt.",
+     "ratio": "1:1",
+     "note": "slightly tangier and thinner; stir it in off the heat so it does not split"
+    },
+    {
+     "use": "Use cream cheese loosened with a little milk.",
+     "ratio": "1:1",
+     "note": "thicker and milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cream cheese",
+   "aliases": [
+    "full fat cream cheese",
+    "soft cheese"
+   ],
+   "swaps": [
+    {
+     "use": "Use mascarpone or ricotta.",
+     "ratio": "1:1",
+     "note": "ricotta is crumblier, so beat it smooth first"
+    },
+    {
+     "use": "Use thick plain yogurt strained through a cloth for an hour.",
+     "ratio": "1:1",
+     "note": "tangier and looser"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "greek yogurt",
+   "aliases": [
+    "plain greek yogurt",
+    "low fat plain greek yogurt",
+    "plain low fat greek yogurt",
+    "greek yoghurt",
+    "plain yogurt",
+    "plain yoghurt",
+    "yogurt",
+    "yoghurt",
+    "natural yogurt"
+   ],
+   "swaps": [
+    {
+     "use": "Use sour cream or crème fraîche.",
+     "ratio": "1:1",
+     "note": "richer, a little goes a long way"
+    },
+    {
+     "use": "Use ordinary plain yogurt strained through a cloth for 30 minutes.",
+     "ratio": "1:1",
+     "note": "thickens it to the same body"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "evaporated milk",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Simmer 2 parts whole milk down to 1 part, about 15 minutes, then cool.",
+     "ratio": "1:1 after reducing",
+     "note": "slightly less creamy"
+    },
+    {
+     "use": "Use double cream thinned with a little milk.",
+     "ratio": "1:1",
+     "note": "richer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sweetened condensed milk",
+   "aliases": [
+    "condensed milk"
+   ],
+   "swaps": [
+    {
+     "use": "Simmer 250 ml of whole milk with 100 g of sugar until it halves, about 20 minutes, then cool.",
+     "ratio": "about 1:1 once reduced",
+     "note": "slightly thinner and less caramelly"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "coconut milk",
+   "aliases": [
+    "light coconut milk",
+    "tinned coconut milk",
+    "coconut cream",
+    "cream coconut"
+   ],
+   "swaps": [
+    {
+     "use": "Use double cream thinned with a little water.",
+     "ratio": "1:1",
+     "note": "creamy but no coconut taste",
+     "allergen": [
+      "milk"
+     ]
+    },
+    {
+     "use": "Use unsweetened soya drink with a spoonful of oil per cup for body.",
+     "ratio": "1:1",
+     "note": "thinner; add coconut flakes if you have them",
+     "allergen": [
+      "soy"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "parmesan",
+   "aliases": [
+    "parmesan cheese",
+    "parmigiano",
+    "grated parmesan",
+    "parmesan other hard cheese",
+    "pecorino",
+    "pecorino romano",
+    "vegetarian hard cheese",
+    "hard cheese",
+    "parmesan vegetarian hard cheese",
+    "pecorino parmesan cheese",
+    "pecorino romano vegetarian hard cheese"
+   ],
+   "swaps": [
+    {
+     "use": "Use pecorino, grana padano or any aged hard cheese, finely grated.",
+     "ratio": "1:1",
+     "note": "pecorino is saltier, so go easy on the salt"
+    },
+    {
+     "use": "Use mature cheddar, finely grated.",
+     "ratio": "1:1",
+     "note": "milder, and it melts rather than crisps"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cheddar",
+   "aliases": [
+    "mature cheddar",
+    "cheddar cheese",
+    "sliced cheddar",
+    "grated cheese",
+    "cheese",
+    "mature cheddar vegetarian hard cheese"
+   ],
+   "swaps": [
+    {
+     "use": "Use any firm, tasty cheese such as Gruyère, Red Leicester or Gouda.",
+     "ratio": "1:1",
+     "note": "flavour shifts a little, melting is the same"
+    },
+    {
+     "use": "Use mozzarella plus a pinch of mustard powder for bite.",
+     "ratio": "1:1",
+     "note": "milder and stretchier",
+     "allergen": [
+      "mustard"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "gruyere",
+   "aliases": [
+    "gruyère",
+    "gruyere cheese",
+    "gruyère cheese",
+    "gruyère vegetarian hard cheese"
+   ],
+   "swaps": [
+    {
+     "use": "Use Emmental, Comté or mature cheddar.",
+     "ratio": "1:1",
+     "note": "all melt well"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mozzarella",
+   "aliases": [
+    "ball mozzarella",
+    "low moisture mozzarella"
+   ],
+   "swaps": [
+    {
+     "use": "Use provolone or a young, mild cheddar for melting.",
+     "ratio": "1:1",
+     "note": "less stretch and milder"
+    },
+    {
+     "use": "Use scamorza or burrata for fresh toppings.",
+     "ratio": "1:1",
+     "note": "smokier or creamier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "feta",
+   "aliases": [
+    "feta cheese"
+   ],
+   "swaps": [
+    {
+     "use": "Use crumbled firm goat cheese or ricotta salata, plus a pinch of salt.",
+     "ratio": "1:1",
+     "note": "feta is brinier, so taste before adding salt"
+    },
+    {
+     "use": "Use halloumi, crumbled.",
+     "ratio": "1:1",
+     "note": "firmer and saltier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ricotta",
+   "aliases": [
+    "cottage cheese"
+   ],
+   "swaps": [
+    {
+     "use": "Use cottage cheese, drained and mashed.",
+     "ratio": "1:1",
+     "note": "lumpier; blitz it for a smoother texture"
+    },
+    {
+     "use": "Use mascarpone.",
+     "ratio": "1:1",
+     "note": "much richer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "blue cheese",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use any other strong, crumbly blue such as Stilton, Roquefort or Gorgonzola.",
+     "ratio": "1:1",
+     "note": "Stilton is milder, Roquefort sharper"
+    },
+    {
+     "use": "Use feta with a pinch of black pepper.",
+     "ratio": "1:1",
+     "note": "saltier, and less funky"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "halloumi",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use paneer, pan-fried until golden.",
+     "ratio": "1:1",
+     "note": "milder, and unsalted, so season it"
+    },
+    {
+     "use": "Use firm feta, patted dry.",
+     "ratio": "1:1",
+     "note": "softens rather than squeaks"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "paneer",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use halloumi, and skip any added salt.",
+     "ratio": "1:1",
+     "note": "saltier and squeakier"
+    },
+    {
+     "use": "Use firm tofu, pressed for 15 minutes.",
+     "ratio": "1:1",
+     "note": "milder, so season it well",
+     "allergen": [
+      "soy"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mayonnaise",
+   "aliases": [
+    "mayo"
+   ],
+   "swaps": [
+    {
+     "use": "Use thick plain yogurt with a little mustard and lemon juice.",
+     "ratio": "1:1",
+     "note": "tangier and looser",
+     "allergen": [
+      "milk",
+      "mustard"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "egg",
+   "aliases": [
+    "eggs"
+   ],
+   "swaps": [
+    {
+     "use": "For baking or binding only, stir 1 tablespoon of ground flaxseed into 3 tablespoons of water, left 5 minutes.",
+     "ratio": "1 egg to 4 tablespoons",
+     "note": "denser bake; not for omelettes, scrambled eggs or custard"
+    },
+    {
+     "use": "For baking only, use 3 tablespoons of aquafaba (tinned chickpea liquid).",
+     "ratio": "1 egg to 3 tablespoons",
+     "note": "keeps cakes light; not for dishes where the egg is the main thing"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "egg yolk",
+   "aliases": [
+    "egg yolks",
+    "very egg yolk"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "Yolks set custards and sauces by cooking and nothing else gives the same richness and set, so choose another recipe."
+  },
+  {
+   "ingredient": "egg whites",
+   "aliases": [
+    "egg white"
+   ],
+   "swaps": [
+    {
+     "use": "Use 2 tablespoons of aquafaba per white, whisked until foamy, and bake fully.",
+     "ratio": "1 white to 2 tablespoons",
+     "note": "softer peaks"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "olive oil",
+   "aliases": [
+    "extra virgin olive oil",
+    "virgin olive oil",
+    "good olive oil"
+   ],
+   "swaps": [
+    {
+     "use": "Use neutral oil such as sunflower or vegetable oil for cooking.",
+     "ratio": "1:1",
+     "note": "less fruity, fine for frying"
+    },
+    {
+     "use": "For dressings, use rapeseed oil.",
+     "ratio": "1:1",
+     "note": "milder and a little nutty"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "neutral oil",
+   "aliases": [
+    "vegetable oil",
+    "sunflower oil",
+    "oil",
+    "oil high smoke point",
+    "litre neutral oil high smoke point",
+    "rapeseed oil",
+    "canola oil",
+    "groundnut oil",
+    "little oil"
+   ],
+   "swaps": [
+    {
+     "use": "Use any of sunflower, vegetable, rapeseed or groundnut oil.",
+     "ratio": "1:1",
+     "note": "all behave the same for frying"
+    },
+    {
+     "use": "Use light olive oil for shallow frying.",
+     "ratio": "1:1",
+     "note": "stronger flavour; not for deep frying at high heat"
+    },
+    {
+     "use": "For shallow frying only, use ghee or melted butter.",
+     "ratio": "1:1",
+     "note": "burns sooner, so keep the heat medium",
+     "allergen": [
+      "milk"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sesame oil",
+   "aliases": [
+    "toasted sesame oil"
+   ],
+   "swaps": [
+    {
+     "use": "Use a neutral oil, and stir in a few toasted sesame seeds if you have them.",
+     "ratio": "1:1",
+     "note": "milder; the toasted taste is only partly there"
+    },
+    {
+     "use": "Use a little peanut oil or chilli oil.",
+     "ratio": "1:1",
+     "note": "different flavour, but it still rounds the dish",
+     "allergen": [
+      "peanuts"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "coconut oil",
+   "aliases": [
+    "coconut oil vegetable oil"
+   ],
+   "swaps": [
+    {
+     "use": "Use neutral oil, or butter if the dish is sweet.",
+     "ratio": "1:1",
+     "note": "no coconut taste"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "caster sugar",
+   "aliases": [
+    "sugar",
+    "granulated sugar",
+    "white sugar",
+    "superfine sugar",
+    "caster light brown sugar"
+   ],
+   "swaps": [
+    {
+     "use": "Use granulated sugar blitzed for 10 seconds in a blender.",
+     "ratio": "1:1",
+     "note": "finer grains dissolve faster"
+    },
+    {
+     "use": "Use light brown sugar.",
+     "ratio": "1:1",
+     "note": "slightly deeper, caramel flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "brown sugar",
+   "aliases": [
+    "light brown sugar",
+    "dark brown sugar",
+    "soft brown sugar",
+    "demerara sugar",
+    "palm sugar",
+    "palm sugar light brown sugar"
+   ],
+   "swaps": [
+    {
+     "use": "Use white sugar with 1 tablespoon of treacle or maple syrup per 100 g.",
+     "ratio": "1:1",
+     "note": "about the same moisture"
+    },
+    {
+     "use": "Use caster sugar on its own.",
+     "ratio": "1:1",
+     "note": "paler, and less caramel flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "icing sugar",
+   "aliases": [
+    "powdered sugar",
+    "confectioners sugar"
+   ],
+   "swaps": [
+    {
+     "use": "Blitz caster sugar in a blender for a minute until it is a fine powder.",
+     "ratio": "1:1",
+     "note": "slightly gritty if not fine enough; add a teaspoon of cornflour per 100 g for a smoother texture"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "honey",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use maple syrup.",
+     "ratio": "1:1",
+     "note": "slightly thinner and milder"
+    },
+    {
+     "use": "Use agave syrup.",
+     "ratio": "1:1",
+     "note": "very sweet, so use a little less"
+    },
+    {
+     "use": "Use golden syrup.",
+     "ratio": "1:1",
+     "note": "thicker and caramelly"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "maple syrup",
+   "aliases": [
+    "honey maple syrup"
+   ],
+   "swaps": [
+    {
+     "use": "Use honey.",
+     "ratio": "1:1",
+     "note": "a little thicker, with a floral flavour"
+    },
+    {
+     "use": "Use golden syrup, or brown sugar dissolved in a splash of hot water.",
+     "ratio": "1:1",
+     "note": "less complex"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "agave syrup",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use honey or maple syrup.",
+     "ratio": "1:1",
+     "note": "slightly thicker"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "golden syrup",
+   "aliases": [
+    "light corn syrup",
+    "treacle",
+    "molasses"
+   ],
+   "swaps": [
+    {
+     "use": "Use honey or maple syrup.",
+     "ratio": "1:1",
+     "note": "thinner, with a different flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "simple syrup",
+   "aliases": [
+    "sugar syrup"
+   ],
+   "swaps": [
+    {
+     "use": "Stir equal parts sugar and hot water until it dissolves, then cool.",
+     "ratio": "1:1",
+     "note": "takes a few minutes"
+    },
+    {
+     "use": "Use honey or agave thinned with a little warm water.",
+     "ratio": "1:1",
+     "note": "stronger flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "plain flour",
+   "aliases": [
+    "all purpose flour",
+    "flour",
+    "white flour",
+    "italian flour",
+    "00 flour"
+   ],
+   "swaps": [
+    {
+     "use": "Use self-raising flour and leave out any baking powder.",
+     "ratio": "1:1",
+     "note": "only in cakes and batters, not bread or pasta"
+    },
+    {
+     "use": "Use half plain and half wholemeal flour.",
+     "ratio": "1:1",
+     "note": "denser and nuttier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "self-raising flour",
+   "aliases": [
+    "self raising flour"
+   ],
+   "swaps": [
+    {
+     "use": "Use plain flour with 2 teaspoons of baking powder per 150 g, sifted together.",
+     "ratio": "1:1",
+     "note": "same rise"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "strong white bread flour",
+   "aliases": [
+    "bread flour",
+    "strong flour",
+    "bread flour plain flour"
+   ],
+   "swaps": [
+    {
+     "use": "Use plain flour.",
+     "ratio": "1:1",
+     "note": "slightly less chew, so use a touch less water"
+    },
+    {
+     "use": "Use half plain flour and half wholemeal.",
+     "ratio": "1:1",
+     "note": "denser"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cornflour",
+   "aliases": [
+    "cornstarch",
+    "potato starch",
+    "cornflour mixed cold water"
+   ],
+   "swaps": [
+    {
+     "use": "Use plain flour, double the amount, cooked a few minutes longer.",
+     "ratio": "2:1",
+     "note": "cloudier sauce, and it needs time to lose the raw taste"
+    },
+    {
+     "use": "Use potato starch or arrowroot.",
+     "ratio": "1:1",
+     "note": "glossy and quick to thicken; do not boil it hard"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "gram flour",
+   "aliases": [
+    "chickpea flour",
+    "besan"
+   ],
+   "swaps": [
+    {
+     "use": "Use plain flour with an extra spoonful of water.",
+     "ratio": "1:1",
+     "note": "heavier batter, different flavour",
+     "allergen": [
+      "gluten",
+      "wheat"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "baking powder",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use 1/4 teaspoon of bicarbonate of soda plus 1/2 teaspoon of lemon juice or vinegar per teaspoon.",
+     "ratio": "1 tsp to 1/4 tsp + 1/2 tsp",
+     "note": "mix the liquid in last and bake at once"
+    },
+    {
+     "use": "Use self-raising flour in place of the plain flour and baking powder together.",
+     "ratio": "1:1",
+     "note": "only where the recipe has both"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bicarbonate of soda",
+   "aliases": [
+    "bicarbonate soda",
+    "baking soda"
+   ],
+   "swaps": [
+    {
+     "use": "Use 3 times as much baking powder.",
+     "ratio": "1 to 3",
+     "note": "a milder rise and a slightly salty taste"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cream of tartar",
+   "aliases": [
+    "cream tartar"
+   ],
+   "swaps": [
+    {
+     "use": "Use lemon juice or white vinegar, 1 teaspoon per 1/2 teaspoon, in whisked egg whites only.",
+     "ratio": "1 to 2",
+     "note": "same stability"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "yeast",
+   "aliases": [
+    "fast action dried yeast",
+    "instant yeast",
+    "dried yeast",
+    "active dry yeast"
+   ],
+   "swaps": [
+    {
+     "use": "Use fresh yeast, double the weight of dried, crumbled into warm liquid.",
+     "ratio": "1 to 2",
+     "note": "same rise"
+    },
+    {
+     "use": "Use another type of dried yeast, as the packet says.",
+     "ratio": "1:1",
+     "note": "active dry needs 10 minutes in warm water first"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "vanilla extract",
+   "aliases": [
+    "vanilla bean paste",
+    "vanilla",
+    "vanilla essence",
+    "vanilla pod"
+   ],
+   "swaps": [
+    {
+     "use": "Use vanilla bean paste or a scraped vanilla pod.",
+     "ratio": "1:1",
+     "note": "stronger and speckled"
+    },
+    {
+     "use": "Use a splash of rum, brandy or maple syrup, or a pinch of cinnamon.",
+     "ratio": "1:1",
+     "note": "warmer, not the same"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cocoa powder",
+   "aliases": [
+    "cocoa",
+    "unsweetened cocoa"
+   ],
+   "swaps": [
+    {
+     "use": "Use melted dark chocolate, and cut the butter and sugar by a spoonful.",
+     "ratio": "30 g chocolate per 15 g cocoa",
+     "note": "richer and sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dark chocolate",
+   "aliases": [
+    "dark chocolate chips",
+    "chocolate",
+    "bittersweet chocolate",
+    "white chocolate"
+   ],
+   "swaps": [
+    {
+     "use": "Use milk chocolate, and cut the sugar a little.",
+     "ratio": "1:1",
+     "note": "sweeter and softer set"
+    },
+    {
+     "use": "Use cocoa powder with butter and sugar.",
+     "ratio": "15 g cocoa + 15 g butter + 15 g sugar per 40 g chocolate",
+     "note": "about the same flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "rolled oats",
+   "aliases": [
+    "porridge oats",
+    "oats"
+   ],
+   "swaps": [
+    {
+     "use": "Use quick-cook oats.",
+     "ratio": "1:1",
+     "note": "softer"
+    },
+    {
+     "use": "Use crushed cornflakes in a crumble topping.",
+     "ratio": "1:1",
+     "note": "crunchier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "breadcrumbs",
+   "aliases": [
+    "dried breadcrumbs",
+    "dry breadcrumbs",
+    "panko"
+   ],
+   "swaps": [
+    {
+     "use": "Blitz stale bread and dry it in a low oven for 10 minutes.",
+     "ratio": "1:1",
+     "note": "a little softer"
+    },
+    {
+     "use": "Use crushed crackers or cornflakes.",
+     "ratio": "1:1",
+     "note": "saltier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tahini",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use smooth peanut butter, thinned with a little water.",
+     "ratio": "1:1",
+     "note": "stronger and sweeter",
+     "allergen": [
+      "peanuts"
+     ]
+    },
+    {
+     "use": "Use blitzed toasted sesame seeds and a little oil.",
+     "ratio": "1:1",
+     "note": "coarser, but the same flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "peanut butter",
+   "aliases": [
+    "smooth peanut butter",
+    "crunchy peanut butter"
+   ],
+   "swaps": [
+    {
+     "use": "Use tahini with a pinch of sugar and salt.",
+     "ratio": "1:1",
+     "note": "less sweet, more bitter",
+     "allergen": [
+      "sesame"
+     ]
+    },
+    {
+     "use": "Use any smooth nut butter.",
+     "ratio": "1:1",
+     "note": "a different flavour",
+     "allergen": [
+      "tree nuts"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chicken stock",
+   "aliases": [
+    "beef stock",
+    "vegetable stock",
+    "stock",
+    "hot stock water",
+    "hot vegetable stock",
+    "warm vegetable stock",
+    "unsalted stock broth",
+    "beef chicken stock",
+    "litre chicken stock",
+    "litre hot vegetable stock",
+    "litre beef chicken stock",
+    "bouillon",
+    "broth"
+   ],
+   "swaps": [
+    {
+     "use": "Dissolve a stock cube or pot in hot water at the packet strength, and go easy on added salt.",
+     "ratio": "1:1",
+     "note": "saltier than homemade, so taste before seasoning"
+    },
+    {
+     "use": "Use plain water with a splash of soy sauce and a bay leaf.",
+     "ratio": "1:1",
+     "note": "thinner, less body",
+     "allergen": [
+      "soy",
+      "gluten",
+      "wheat"
+     ]
+    },
+    {
+     "use": "Use the water from cooking vegetables, with a pinch of salt.",
+     "ratio": "1:1",
+     "note": "light flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "soy sauce",
+   "aliases": [
+    "light soy sauce",
+    "dark soy sauce",
+    "tamari",
+    "shoyu"
+   ],
+   "swaps": [
+    {
+     "use": "Use tamari or coconut aminos.",
+     "ratio": "1:1",
+     "note": "tamari is often wheat-free, so check the label"
+    },
+    {
+     "use": "Use Worcestershire sauce with a pinch of salt.",
+     "ratio": "1:1",
+     "note": "tangier and sweeter, and it contains anchovy",
+     "allergen": [
+      "fish"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "fish sauce",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use soy sauce with a squeeze of lime.",
+     "ratio": "3 parts soy to 4 parts fish sauce",
+     "note": "saltier and darker, less funky",
+     "allergen": [
+      "soy",
+      "gluten",
+      "wheat"
+     ]
+    },
+    {
+     "use": "Use salt dissolved in water with a splash of lime juice.",
+     "ratio": "1:1",
+     "note": "salty and sharp, but without the savoury depth"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "worcestershire sauce",
+   "aliases": [
+    "vegetarian worcestershire sauce"
+   ],
+   "swaps": [
+    {
+     "use": "Use soy sauce with a pinch of sugar and a few drops of vinegar.",
+     "ratio": "1:1",
+     "note": "less sweet and tangy",
+     "allergen": [
+      "soy",
+      "gluten",
+      "wheat"
+     ]
+    },
+    {
+     "use": "Use a spoonful of balsamic vinegar with a pinch of salt.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dijon mustard",
+   "aliases": [
+    "english mustard",
+    "mustard",
+    "wholegrain mustard",
+    "dijon"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other prepared mustard.",
+     "ratio": "1:1",
+     "note": "English is hotter, so use half"
+    },
+    {
+     "use": "Use 1/2 teaspoon of mustard powder mixed with a splash of vinegar and water.",
+     "ratio": "1/2 tsp powder per teaspoon",
+     "note": "sharper, with no sweetness"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tomato paste",
+   "aliases": [
+    "tomato puree",
+    "tomato purée",
+    "concentrated tomato puree"
+   ],
+   "swaps": [
+    {
+     "use": "Use ketchup, double the amount, and cut other sugar.",
+     "ratio": "2:1",
+     "note": "sweeter"
+    },
+    {
+     "use": "Simmer passata until it reduces to a thick paste.",
+     "ratio": "about 4 to 1",
+     "note": "takes about 10 minutes"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chopped tomatoes",
+   "aliases": [
+    "tinned tomatoes",
+    "tinned chopped tomatoes",
+    "canned tomatoes",
+    "peeled tomatoes",
+    "crushed tomatoes",
+    "passata",
+    "tomato passata",
+    "plum tomatoes"
+   ],
+   "swaps": [
+    {
+     "use": "Use passata, with a splash of water if it is too thick.",
+     "ratio": "1:1",
+     "note": "smoother"
+    },
+    {
+     "use": "Use fresh ripe tomatoes, chopped and simmered 10 minutes longer.",
+     "ratio": "about 1.5 times the weight",
+     "note": "needs extra cooking"
+    },
+    {
+     "use": "Use tomato paste thinned with water and a pinch of sugar.",
+     "ratio": "1 tablespoon paste to 100 ml water",
+     "note": "stronger"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ketchup",
+   "aliases": [
+    "tomato ketchup"
+   ],
+   "swaps": [
+    {
+     "use": "Use tomato paste with a pinch of sugar and a splash of vinegar.",
+     "ratio": "1 tablespoon paste to 2 tablespoons ketchup",
+     "note": "less sweet"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "miso",
+   "aliases": [
+    "white miso",
+    "white miso paste",
+    "miso paste",
+    "red miso"
+   ],
+   "swaps": [
+    {
+     "use": "Use soy sauce with a pinch of sugar.",
+     "ratio": "1/2 tablespoon soy per tablespoon of miso",
+     "note": "thinner and sharper",
+     "allergen": [
+      "gluten",
+      "wheat"
+     ]
+    },
+    {
+     "use": "Use stock with a small pinch of salt.",
+     "ratio": "1:1",
+     "note": "lighter, without the fermented depth"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "gochujang",
+   "aliases": [
+    "chili bean paste"
+   ],
+   "swaps": [
+    {
+     "use": "Use harissa or any chilli paste mixed with a little miso and sugar.",
+     "ratio": "1:1",
+     "note": "less sweet and fermented"
+    },
+    {
+     "use": "Use tomato paste with chilli flakes, soy sauce and a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "a rough match",
+     "allergen": [
+      "gluten",
+      "wheat"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red curry paste",
+   "aliases": [
+    "vegetarian thai green curry paste",
+    "green curry paste",
+    "curry paste",
+    "thai curry paste"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other Thai curry paste.",
+     "ratio": "1:1",
+     "note": "red and green taste different but work the same"
+    },
+    {
+     "use": "Use curry powder with garlic, ginger and chilli, fried in oil.",
+     "ratio": "1 tablespoon powder per 2 tablespoons paste",
+     "note": "less aromatic"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pesto",
+   "aliases": [
+    "green pesto from jar",
+    "jar pesto"
+   ],
+   "swaps": [
+    {
+     "use": "Blitz basil or parsley with olive oil, garlic, salt and a little grated hard cheese.",
+     "ratio": "1:1",
+     "note": "fresher, less nutty",
+     "allergen": [
+      "milk"
+     ]
+    },
+    {
+     "use": "Use a spoonful of tapenade.",
+     "ratio": "1:1",
+     "note": "saltier and punchier",
+     "allergen": [
+      "fish"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pomegranate molasses",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use balsamic vinegar with a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "less tart"
+    },
+    {
+     "use": "Use lemon juice with a spoonful of honey.",
+     "ratio": "1:1",
+     "note": "fresher and thinner"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tamarind paste",
+   "aliases": [
+    "tamarind"
+   ],
+   "swaps": [
+    {
+     "use": "Use lime juice with a pinch of brown sugar.",
+     "ratio": "1:1",
+     "note": "brighter, without the fruity depth"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "hot chili sauce",
+   "aliases": [
+    "chilli sauce",
+    "hot sauce",
+    "sriracha",
+    "chilli oil",
+    "chili oil"
+   ],
+   "swaps": [
+    {
+     "use": "Use chilli flakes in a splash of oil or vinegar.",
+     "ratio": "1/2 teaspoon flakes per teaspoon of sauce",
+     "note": "less runny"
+    },
+    {
+     "use": "Use a pinch of cayenne with a splash of vinegar.",
+     "ratio": "1/4 teaspoon cayenne per teaspoon",
+     "note": "hotter, so add it slowly"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pomegranate juice",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use unsweetened cranberry juice.",
+     "ratio": "1:1",
+     "note": "slightly tarter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sake",
+   "aliases": [
+    "sake water"
+   ],
+   "swaps": [
+    {
+     "use": "Use dry white wine or dry sherry.",
+     "ratio": "1:1",
+     "note": "less rice sweetness"
+    },
+    {
+     "use": "Use water with a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "lighter, no alcohol"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mirin",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use dry white wine or sake with a pinch of sugar.",
+     "ratio": "1 tablespoon wine + 1/2 teaspoon sugar per tablespoon",
+     "note": "less syrupy"
+    },
+    {
+     "use": "Use rice vinegar with a pinch of sugar.",
+     "ratio": "1/2 tablespoon vinegar + 1 teaspoon sugar per tablespoon",
+     "note": "sharper"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "white wine vinegar",
+   "aliases": [
+    "rice vinegar",
+    "white vinegar",
+    "vinegar",
+    "white wine vinegar rice vinegar",
+    "distilled vinegar",
+    "cider vinegar",
+    "apple cider vinegar",
+    "sherry vinegar"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other mild vinegar such as cider, rice or white wine vinegar.",
+     "ratio": "1:1",
+     "note": "rice vinegar is milder and slightly sweet"
+    },
+    {
+     "use": "Use lemon or lime juice.",
+     "ratio": "1:1",
+     "note": "fresher and a little less sharp"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red wine vinegar",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use white wine vinegar or sherry vinegar.",
+     "ratio": "1:1",
+     "note": "lighter colour"
+    },
+    {
+     "use": "Use balsamic vinegar, a little less.",
+     "ratio": "3 parts balsamic to 4 parts red wine vinegar",
+     "note": "sweeter and darker"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "balsamic vinegar",
+   "aliases": [
+    "balsamic"
+   ],
+   "swaps": [
+    {
+     "use": "Use red wine vinegar with a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "thinner, less syrupy"
+    },
+    {
+     "use": "Use sherry vinegar with a little honey.",
+     "ratio": "1:1",
+     "note": "less dark"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "lemon juice",
+   "aliases": [
+    "juice lemon",
+    "squeeze lemon juice",
+    "drops lemon juice",
+    "lemon",
+    "lemons",
+    "zest lemon",
+    "lemon zest",
+    "drops vinegar lemon juice",
+    "vinegar lemon juice",
+    "lemon juice white wine vinegar"
+   ],
+   "swaps": [
+    {
+     "use": "Use lime juice.",
+     "ratio": "1:1",
+     "note": "a little more bitter"
+    },
+    {
+     "use": "Use white wine vinegar or white vinegar, half as much.",
+     "ratio": "1 to 2",
+     "note": "sharper, with no fruit flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "lime juice",
+   "aliases": [
+    "juice lime",
+    "lime",
+    "limes",
+    "lime zest",
+    "zest lime"
+   ],
+   "swaps": [
+    {
+     "use": "Use lemon juice.",
+     "ratio": "1:1",
+     "note": "a bit sweeter and less sharp"
+    },
+    {
+     "use": "Use white vinegar, half as much, with a pinch of sugar.",
+     "ratio": "1 to 2",
+     "note": "fewer fruit notes"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "orange",
+   "aliases": [
+    "oranges",
+    "orange juice",
+    "orange zest"
+   ],
+   "swaps": [
+    {
+     "use": "Use lemon juice with a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "sharper, so add sugar to taste"
+    },
+    {
+     "use": "Use tangerine or clementine.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dry white wine",
+   "aliases": [
+    "white wine",
+    "white wine stock",
+    "stock dry white wine"
+   ],
+   "swaps": [
+    {
+     "use": "Use chicken or vegetable stock with a squeeze of lemon juice.",
+     "ratio": "1:1",
+     "note": "no alcohol, gentler"
+    },
+    {
+     "use": "Use dry vermouth.",
+     "ratio": "1:1",
+     "note": "more herbal, so use it where the wine is a main flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red wine",
+   "aliases": [
+    "dry red wine",
+    "bottle fruity red wine",
+    "red wine stock",
+    "fruity red wine"
+   ],
+   "swaps": [
+    {
+     "use": "Use beef or vegetable stock with 1 tablespoon of red wine vinegar per cup.",
+     "ratio": "1:1",
+     "note": "no alcohol, thinner"
+    },
+    {
+     "use": "Use unsweetened pomegranate or cranberry juice with a splash of vinegar.",
+     "ratio": "1:1",
+     "note": "fruitier and a little sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "brandy",
+   "aliases": [
+    "brandy cognac",
+    "cognac"
+   ],
+   "swaps": [
+    {
+     "use": "Use bourbon, dark rum or whisky.",
+     "ratio": "1:1",
+     "note": "a little sweeter"
+    },
+    {
+     "use": "Use apple juice with a splash of vinegar.",
+     "ratio": "1:1",
+     "note": "no alcohol"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "vodka",
+   "aliases": [
+    "gin",
+    "white rum",
+    "blanco tequila",
+    "tequila",
+    "rum"
+   ],
+   "swaps": [
+    {
+     "use": "Use another clear spirit.",
+     "ratio": "1:1",
+     "note": "the flavour changes, but for cooking they work the same"
+    },
+    {
+     "use": "For cooking only, use water with a splash of lemon juice.",
+     "ratio": "1:1",
+     "note": "no alcohol, thinner"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "beer",
+   "aliases": [
+    "ale",
+    "lager"
+   ],
+   "swaps": [
+    {
+     "use": "Use stock with a splash of cider vinegar.",
+     "ratio": "1:1",
+     "note": "less bitter"
+    },
+    {
+     "use": "Use apple juice with a splash of vinegar.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "onion",
+   "aliases": [
+    "onions",
+    "white onion",
+    "brown onion",
+    "yellow onion",
+    "shallot onion"
+   ],
+   "swaps": [
+    {
+     "use": "Use shallots, one and a half times the weight.",
+     "ratio": "1.5 to 1",
+     "note": "sweeter and finer"
+    },
+    {
+     "use": "Use spring onions, white and light green parts, cooked briefly.",
+     "ratio": "1 onion to 1 bunch",
+     "note": "milder"
+    },
+    {
+     "use": "Use leeks, the white part, sliced.",
+     "ratio": "1:1",
+     "note": "milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red onion",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use a white or brown onion.",
+     "ratio": "1:1",
+     "note": "stronger raw; soak sliced onion in cold water for 10 minutes if serving raw"
+    },
+    {
+     "use": "Use shallots.",
+     "ratio": "1:1",
+     "note": "sweeter and milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "shallot",
+   "aliases": [
+    "shallots"
+   ],
+   "swaps": [
+    {
+     "use": "Use a mild white or brown onion, finely chopped.",
+     "ratio": "1:1",
+     "note": "stronger, so use a little less"
+    },
+    {
+     "use": "Use the white parts of spring onions.",
+     "ratio": "1:1",
+     "note": "fresher"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "spring onion",
+   "aliases": [
+    "spring onions",
+    "scallion",
+    "scallions",
+    "green onion",
+    "green onions"
+   ],
+   "swaps": [
+    {
+     "use": "Use chives, snipped.",
+     "ratio": "1:1",
+     "note": "grassier"
+    },
+    {
+     "use": "Use a little finely sliced red onion or the green part of a leek.",
+     "ratio": "1:1",
+     "note": "stronger, so use a little less"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "leek",
+   "aliases": [
+    "leeks"
+   ],
+   "swaps": [
+    {
+     "use": "Use onion or spring onions.",
+     "ratio": "1:1",
+     "note": "sweeter, so cook onion a little longer"
+    },
+    {
+     "use": "Use sliced fennel.",
+     "ratio": "1:1",
+     "note": "aniseed note"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "garlic",
+   "aliases": [
+    "garlic cloves",
+    "head garlic",
+    "garlic powder"
+   ],
+   "swaps": [
+    {
+     "use": "Use garlic powder, 1/4 teaspoon per clove.",
+     "ratio": "1/4 tsp per clove",
+     "note": "less sharp; add it with the liquid, not into hot oil"
+    },
+    {
+     "use": "Use garlic paste from a tube or jar.",
+     "ratio": "1/2 teaspoon per clove",
+     "note": "can be saltier"
+    },
+    {
+     "use": "Use finely chopped chives for a mild allium note.",
+     "ratio": "1 tablespoon per clove",
+     "note": "much gentler"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ginger",
+   "aliases": [
+    "fresh ginger",
+    "thumb ginger",
+    "thumb sized ginger",
+    "galangal ginger",
+    "root ginger",
+    "galangal"
+   ],
+   "swaps": [
+    {
+     "use": "Use ground ginger.",
+     "ratio": "1/4 teaspoon per 1 tablespoon fresh",
+     "note": "less sharp and warmer; add it early"
+    },
+    {
+     "use": "Use a little finely grated lemon zest with black pepper.",
+     "ratio": "1:1",
+     "note": "a rough match for heat and brightness"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "celery",
+   "aliases": [
+    "celery stalks",
+    "celery sticks",
+    "celeriac"
+   ],
+   "swaps": [
+    {
+     "use": "Use sliced fennel bulb.",
+     "ratio": "1:1",
+     "note": "aniseed note, milder"
+    },
+    {
+     "use": "Use a little extra carrot.",
+     "ratio": "1:1",
+     "note": "sweeter, without the savoury bitterness"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "carrot",
+   "aliases": [
+    "carrots",
+    "carrot strips"
+   ],
+   "swaps": [
+    {
+     "use": "Use parsnip or sweet potato, cut to the same size.",
+     "ratio": "1:1",
+     "note": "sweeter; parsnips cook a little faster"
+    },
+    {
+     "use": "Use swede or butternut squash.",
+     "ratio": "1:1",
+     "note": "softer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "potato",
+   "aliases": [
+    "potatoes",
+    "floury potatoes",
+    "waxy potatoes",
+    "baby new potatoes",
+    "new potatoes",
+    "floury roasting potatoes",
+    "russet yukon gold potatoes",
+    "warm boiled potatoes",
+    "maris piper"
+   ],
+   "swaps": [
+    {
+     "use": "Use another potato variety.",
+     "ratio": "1:1",
+     "note": "waxy hold their shape, floury mash better"
+    },
+    {
+     "use": "Use sweet potato or parsnip for roasting and mash.",
+     "ratio": "1:1",
+     "note": "sweeter, and cooks a little faster"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sweet potato",
+   "aliases": [
+    "sweet potatoes"
+   ],
+   "swaps": [
+    {
+     "use": "Use butternut squash or carrot.",
+     "ratio": "1:1",
+     "note": "softer, so check sooner"
+    },
+    {
+     "use": "Use ordinary potatoes.",
+     "ratio": "1:1",
+     "note": "less sweet"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tomato",
+   "aliases": [
+    "tomatoes",
+    "cherry tomatoes",
+    "plum tomato",
+    "vine tomatoes"
+   ],
+   "swaps": [
+    {
+     "use": "Use tinned chopped tomatoes, drained, in cooked dishes.",
+     "ratio": "1 tin to 4 tomatoes",
+     "note": "not for salads or raw uses"
+    },
+    {
+     "use": "Use roasted red peppers from a jar.",
+     "ratio": "1:1",
+     "note": "sweeter, less acidic"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red pepper",
+   "aliases": [
+    "red peppers",
+    "bell peppers",
+    "bell pepper",
+    "red yellow bell peppers",
+    "yellow pepper",
+    "green pepper",
+    "red bell pepper",
+    "peppers"
+   ],
+   "swaps": [
+    {
+     "use": "Use any colour of pepper.",
+     "ratio": "1:1",
+     "note": "green is more bitter, red and yellow are sweeter"
+    },
+    {
+     "use": "Use roasted red peppers from a jar, drained.",
+     "ratio": "1:1",
+     "note": "softer and more flavourful"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "courgette",
+   "aliases": [
+    "courgettes",
+    "zucchini"
+   ],
+   "swaps": [
+    {
+     "use": "Use aubergine or summer squash.",
+     "ratio": "1:1",
+     "note": "aubergine is spongier, so salt it first"
+    },
+    {
+     "use": "Use cucumber, raw only.",
+     "ratio": "1:1",
+     "note": "crunchier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "aubergine",
+   "aliases": [
+    "aubergines",
+    "eggplant"
+   ],
+   "swaps": [
+    {
+     "use": "Use courgette, in slightly thicker slices.",
+     "ratio": "1:1",
+     "note": "less creamy"
+    },
+    {
+     "use": "Use thickly sliced mushrooms.",
+     "ratio": "1:1",
+     "note": "meatier, less creamy"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cucumber",
+   "aliases": [
+    "cucumbers"
+   ],
+   "swaps": [
+    {
+     "use": "Use thinly sliced raw courgette or celery.",
+     "ratio": "1:1",
+     "note": "less watery; salt it"
+    },
+    {
+     "use": "Use radish or fennel for crunch.",
+     "ratio": "1:1",
+     "note": "sharper"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "spinach",
+   "aliases": [
+    "baby spinach",
+    "greens",
+    "fresh spinach"
+   ],
+   "swaps": [
+    {
+     "use": "Use kale or chard, stalks removed, cooked a few minutes longer.",
+     "ratio": "1:1",
+     "note": "tougher and slightly more bitter"
+    },
+    {
+     "use": "Use frozen spinach, thawed and squeezed dry, in cooked dishes.",
+     "ratio": "1 part frozen to 3 fresh",
+     "note": "cooked dishes only"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "kale",
+   "aliases": [
+    "cavolo nero",
+    "chard",
+    "swiss chard",
+    "bok choy",
+    "pak choi",
+    "heads pak choi"
+   ],
+   "swaps": [
+    {
+     "use": "Use spinach, added late.",
+     "ratio": "1:1",
+     "note": "cooks very fast"
+    },
+    {
+     "use": "Use savoy cabbage.",
+     "ratio": "1:1",
+     "note": "firmer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "lettuce",
+   "aliases": [
+    "leaf lettuce",
+    "little gem lettuce",
+    "romaine lettuce",
+    "cos romaine lettuce heart",
+    "romaine lettuce heart",
+    "romaine lettuce hearts",
+    "head butter lettuce",
+    "salad greens",
+    "leaves lettuce",
+    "rocket",
+    "arugula",
+    "leaf lettuce taste"
+   ],
+   "swaps": [
+    {
+     "use": "Use any crisp salad leaf such as little gem, cos or iceberg.",
+     "ratio": "1:1",
+     "note": "different bite, same job"
+    },
+    {
+     "use": "Use spinach or watercress for a peppery taste.",
+     "ratio": "1:1",
+     "note": "bolder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cabbage",
+   "aliases": [
+    "white cabbage",
+    "red cabbage",
+    "savoy cabbage"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other cabbage, shredded.",
+     "ratio": "1:1",
+     "note": "red is a little earthier"
+    },
+    {
+     "use": "Use kale or Brussels sprouts, shredded.",
+     "ratio": "1:1",
+     "note": "stronger"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "broccoli",
+   "aliases": [
+    "head broccoli",
+    "cauliflower"
+   ],
+   "swaps": [
+    {
+     "use": "Use cauliflower, or the other way round.",
+     "ratio": "1:1",
+     "note": "milder"
+    },
+    {
+     "use": "Use green beans or asparagus.",
+     "ratio": "1:1",
+     "note": "cooks faster"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "green beans",
+   "aliases": [
+    "fine beans",
+    "runner beans",
+    "french beans"
+   ],
+   "swaps": [
+    {
+     "use": "Use sugar snap peas or mangetout.",
+     "ratio": "1:1",
+     "note": "cook for less time"
+    },
+    {
+     "use": "Use broccoli stems or asparagus.",
+     "ratio": "1:1",
+     "note": "a little firmer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "frozen peas",
+   "aliases": [
+    "peas",
+    "petits pois",
+    "shelled frozen edamame beans",
+    "edamame beans"
+   ],
+   "swaps": [
+    {
+     "use": "Use frozen or fresh edamame or broad beans.",
+     "ratio": "1:1",
+     "note": "a little starchier",
+     "allergen": [
+      "soy"
+     ]
+    },
+    {
+     "use": "Use finely sliced green beans.",
+     "ratio": "1:1",
+     "note": "chewier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sweetcorn",
+   "aliases": [
+    "frozen sweetcorn",
+    "corn",
+    "tinned sweetcorn"
+   ],
+   "swaps": [
+    {
+     "use": "Use frozen peas or diced courgette.",
+     "ratio": "1:1",
+     "note": "less sweet"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mushrooms",
+   "aliases": [
+    "button mushrooms",
+    "brown mushrooms",
+    "brown cap mushrooms",
+    "chestnut mushrooms",
+    "shiitake button mushrooms",
+    "shiitake mushrooms",
+    "mushrooms mushroom trimmings"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other mushroom, or a mix.",
+     "ratio": "1:1",
+     "note": "shiitake and chestnut are meatier"
+    },
+    {
+     "use": "Use aubergine or courgette, diced and cooked until golden.",
+     "ratio": "1:1",
+     "note": "mild, lacking the earthy flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "avocado",
+   "aliases": [
+    "avocados",
+    "ripe avocado"
+   ],
+   "swaps": [
+    {
+     "use": "For a mash, use cooked peas blitzed with lime juice.",
+     "ratio": "1:1",
+     "note": "less creamy"
+    },
+    {
+     "use": "As a creamy topping, use a spoon of thick plain yogurt.",
+     "ratio": "1:1",
+     "note": "tangier; not a match for sliced avocado",
+     "allergen": [
+      "milk"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "jalapeno",
+   "aliases": [
+    "jalapeño",
+    "green chili",
+    "green chilli",
+    "green chillies",
+    "fresh chilli",
+    "fresh chili",
+    "red chilli",
+    "red chili",
+    "chilli",
+    "chili",
+    "scotch bonnet chili",
+    "scotch bonnet chilli",
+    "scotch bonnet pepper",
+    "dried chilli",
+    "dried red chillies",
+    "jalapeno green chilli"
+   ],
+   "swaps": [
+    {
+     "use": "Use any fresh chilli, adjusting for heat.",
+     "ratio": "1:1",
+     "note": "Scotch bonnet is much hotter, so use less"
+    },
+    {
+     "use": "Use chilli flakes.",
+     "ratio": "1/4 teaspoon per small chilli",
+     "note": "a drier heat"
+    },
+    {
+     "use": "Use a pinch of cayenne pepper.",
+     "ratio": "1/8 teaspoon per chilli",
+     "note": "hotter, so add it slowly"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chilli flakes",
+   "aliases": [
+    "chili flakes",
+    "red pepper flakes",
+    "crushed chilli",
+    "peppercorns chilli flakes"
+   ],
+   "swaps": [
+    {
+     "use": "Use a pinch of cayenne pepper.",
+     "ratio": "1/2 teaspoon cayenne per teaspoon of flakes",
+     "note": "hotter and finer, so add it slowly"
+    },
+    {
+     "use": "Use finely chopped fresh red chilli.",
+     "ratio": "1 chilli per teaspoon of flakes",
+     "note": "fresher, a little milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cayenne pepper",
+   "aliases": [
+    "cayenne",
+    "tiny cayenne pepper",
+    "salt tiny cayenne",
+    "cayenne pepper black pepper"
+   ],
+   "swaps": [
+    {
+     "use": "Use chilli flakes, a little more.",
+     "ratio": "1 1/2 teaspoons flakes per teaspoon",
+     "note": "coarser"
+    },
+    {
+     "use": "Use paprika with a pinch of black pepper.",
+     "ratio": "1:1",
+     "note": "much milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chilli powder",
+   "aliases": [
+    "chili powder",
+    "mild chilli powder",
+    "mild chili powder",
+    "hot chili powder"
+   ],
+   "swaps": [
+    {
+     "use": "Use paprika with a pinch of cayenne.",
+     "ratio": "1:1",
+     "note": "paprika is mild, so add cayenne for heat"
+    },
+    {
+     "use": "Use ground chilli flakes.",
+     "ratio": "1:1",
+     "note": "a little hotter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "paprika",
+   "aliases": [
+    "sweet paprika",
+    "smoked paprika",
+    "hot paprika",
+    "each ground cumin smoked paprika"
+   ],
+   "swaps": [
+    {
+     "use": "For smoked paprika, use sweet paprika with a tiny pinch of chipotle or ground chilli.",
+     "ratio": "1:1",
+     "note": "smokiness is weaker"
+    },
+    {
+     "use": "For sweet paprika, use mild chilli powder.",
+     "ratio": "1:1",
+     "note": "hotter, so use a little less"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ground cumin",
+   "aliases": [
+    "cumin",
+    "cumin seeds",
+    "cumin seed"
+   ],
+   "swaps": [
+    {
+     "use": "For ground cumin, use ground coriander with a pinch of caraway.",
+     "ratio": "1:1",
+     "note": "milder, less earthy"
+    },
+    {
+     "use": "For cumin seeds, use ground cumin, 1/2 teaspoon per teaspoon of seeds.",
+     "ratio": "1 to 2",
+     "note": "add it to the liquid, not hot oil"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ground coriander",
+   "aliases": [
+    "coriander seeds",
+    "coriander seed"
+   ],
+   "swaps": [
+    {
+     "use": "Use ground cumin.",
+     "ratio": "1:1",
+     "note": "earthier, less citrusy"
+    },
+    {
+     "use": "Use garam masala, a little less.",
+     "ratio": "3 parts to 4 parts",
+     "note": "more warming spice"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "garam masala",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use curry powder, a little less.",
+     "ratio": "3 parts curry powder to 4 parts garam masala",
+     "note": "more turmeric, less warming"
+    },
+    {
+     "use": "Use equal parts ground cumin, coriander and cinnamon, with a pinch of black pepper.",
+     "ratio": "1:1",
+     "note": "a simple stand-in"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "curry powder",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use garam masala with a pinch of turmeric.",
+     "ratio": "1:1",
+     "note": "less earthy"
+    },
+    {
+     "use": "Use equal parts ground cumin, coriander and turmeric, with a pinch of chilli.",
+     "ratio": "1:1",
+     "note": "a simple mix"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ground turmeric",
+   "aliases": [
+    "turmeric"
+   ],
+   "swaps": [
+    {
+     "use": "Use a pinch of mild curry powder for colour.",
+     "ratio": "1:1",
+     "note": "also adds other spices"
+    },
+    {
+     "use": "Use a tiny pinch of saffron for colour.",
+     "ratio": "tiny pinch",
+     "note": "different flavour, and costly"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ground cinnamon",
+   "aliases": [
+    "cinnamon",
+    "cinnamon stick",
+    "mixed spice"
+   ],
+   "swaps": [
+    {
+     "use": "Use ground allspice or mixed spice, a little less.",
+     "ratio": "3 parts to 4 parts",
+     "note": "warmer, more clove"
+    },
+    {
+     "use": "Use nutmeg, a smaller amount.",
+     "ratio": "1 to 2",
+     "note": "stronger and different"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "allspice",
+   "aliases": [
+    "ground allspice"
+   ],
+   "swaps": [
+    {
+     "use": "Use equal parts cinnamon, nutmeg and a tiny pinch of cloves.",
+     "ratio": "1:1",
+     "note": "a homemade stand-in"
+    },
+    {
+     "use": "Use mixed spice.",
+     "ratio": "1:1",
+     "note": "a bit sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "nutmeg",
+   "aliases": [
+    "grated nutmeg",
+    "ground nutmeg",
+    "little ground nutmeg",
+    "mace",
+    "nutmeg black pepper"
+   ],
+   "swaps": [
+    {
+     "use": "Use ground mace or allspice.",
+     "ratio": "1:1",
+     "note": "milder"
+    },
+    {
+     "use": "Use cinnamon, a little less.",
+     "ratio": "3 parts to 4 parts",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "star anise",
+   "aliases": [
+    "star aniseed"
+   ],
+   "swaps": [
+    {
+     "use": "Use fennel seeds.",
+     "ratio": "1/2 teaspoon per star",
+     "note": "milder"
+    },
+    {
+     "use": "Use a pinch of Chinese five-spice powder.",
+     "ratio": "1/4 teaspoon per star",
+     "note": "more spices, not just aniseed"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cardamom pods",
+   "aliases": [
+    "cardamom pod",
+    "green cardamom pods",
+    "cardamom",
+    "ground cardamom"
+   ],
+   "swaps": [
+    {
+     "use": "Use ground cardamom.",
+     "ratio": "1/8 teaspoon per pod",
+     "note": "less fragrant"
+    },
+    {
+     "use": "Use a pinch of cinnamon with a tiny pinch of nutmeg.",
+     "ratio": "1:1",
+     "note": "warm, without the citrus note"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bay leaf",
+   "aliases": [
+    "bay leaves",
+    "thyme bay leaf",
+    "thyme bay leaves"
+   ],
+   "swaps": [
+    {
+     "use": "Use a sprig of thyme.",
+     "ratio": "1 sprig per leaf",
+     "note": "slightly more herbal"
+    },
+    {
+     "use": "Use a pinch of dried oregano.",
+     "ratio": "1/4 teaspoon per leaf",
+     "note": "stronger and different"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "thyme",
+   "aliases": [
+    "thyme leaves",
+    "dried thyme",
+    "fresh thyme",
+    "thyme rosemary"
+   ],
+   "swaps": [
+    {
+     "use": "Use dried thyme, a third of the amount.",
+     "ratio": "1 to 3",
+     "note": "add it early"
+    },
+    {
+     "use": "Use oregano or rosemary, a little less.",
+     "ratio": "1:1",
+     "note": "stronger, less delicate"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "rosemary",
+   "aliases": [
+    "fresh rosemary",
+    "dried rosemary"
+   ],
+   "swaps": [
+    {
+     "use": "Use thyme.",
+     "ratio": "1:1",
+     "note": "gentler"
+    },
+    {
+     "use": "Use sage, a little less.",
+     "ratio": "1:1",
+     "note": "earthier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sage",
+   "aliases": [
+    "sage leaves"
+   ],
+   "swaps": [
+    {
+     "use": "Use thyme or rosemary, a little less.",
+     "ratio": "1:1",
+     "note": "less earthy"
+    },
+    {
+     "use": "Use dried sage, a third of the amount.",
+     "ratio": "1 to 3",
+     "note": "milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "oregano",
+   "aliases": [
+    "dried oregano",
+    "fresh oregano",
+    "marjoram"
+   ],
+   "swaps": [
+    {
+     "use": "Use marjoram or thyme.",
+     "ratio": "1:1",
+     "note": "sweeter or more delicate"
+    },
+    {
+     "use": "Use Italian mixed herbs.",
+     "ratio": "1:1",
+     "note": "less intense"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "basil",
+   "aliases": [
+    "basil leaves",
+    "fresh basil"
+   ],
+   "swaps": [
+    {
+     "use": "Use flat-leaf parsley with a pinch of dried oregano.",
+     "ratio": "1:1",
+     "note": "not the same sweetness"
+    },
+    {
+     "use": "Use dried basil, a third of the amount, in cooked dishes only.",
+     "ratio": "1 to 3",
+     "note": "only for cooked sauces"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "parsley",
+   "aliases": [
+    "flat leaf parsley",
+    "chopped parsley",
+    "parsley stems",
+    "soft herbs",
+    "fresh parsley",
+    "flat-leaf parsley"
+   ],
+   "swaps": [
+    {
+     "use": "Use coriander, chives or chervil.",
+     "ratio": "1:1",
+     "note": "coriander is stronger"
+    },
+    {
+     "use": "Use celery leaves.",
+     "ratio": "1:1",
+     "note": "bolder and more savoury",
+     "allergen": [
+      "celery"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "coriander",
+   "aliases": [
+    "fresh coriander",
+    "cilantro",
+    "coriander leaves",
+    "mint coriander"
+   ],
+   "swaps": [
+    {
+     "use": "Use flat-leaf parsley with a squeeze of lime.",
+     "ratio": "1:1",
+     "note": "milder, less soapy"
+    },
+    {
+     "use": "Use mint or basil.",
+     "ratio": "1:1",
+     "note": "fresher and different"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mint",
+   "aliases": [
+    "mint leaves",
+    "fresh mint",
+    "mint dill",
+    "mint parsley",
+    "dill mint"
+   ],
+   "swaps": [
+    {
+     "use": "Use basil or flat-leaf parsley.",
+     "ratio": "1:1",
+     "note": "less cooling"
+    },
+    {
+     "use": "Use dill.",
+     "ratio": "1:1",
+     "note": "aniseed note"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dill",
+   "aliases": [
+    "fresh dill",
+    "dill pickle"
+   ],
+   "swaps": [
+    {
+     "use": "Use fennel fronds or tarragon.",
+     "ratio": "1:1",
+     "note": "aniseed flavour"
+    },
+    {
+     "use": "Use parsley with a pinch of fennel seeds.",
+     "ratio": "1:1",
+     "note": "milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chives",
+   "aliases": [
+    "chive"
+   ],
+   "swaps": [
+    {
+     "use": "Use the green tops of spring onions, finely sliced.",
+     "ratio": "1:1",
+     "note": "stronger"
+    },
+    {
+     "use": "Use finely chopped shallot or onion.",
+     "ratio": "1:1",
+     "note": "stronger, so use less"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tarragon",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use fennel fronds, or parsley with a pinch of fennel seeds.",
+     "ratio": "1:1",
+     "note": "aniseed note, less sweet"
+    },
+    {
+     "use": "Use basil.",
+     "ratio": "1:1",
+     "note": "less aniseed"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "curry leaves",
+   "aliases": [],
+   "swaps": [],
+   "no_swap": true,
+   "note": "Their citrusy, nutty perfume has no real stand-in, so leave them out and expect a plainer dish."
+  },
+  {
+   "ingredient": "lemongrass",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use the zest of 1 lemon plus a little lime zest for 2 stalks.",
+     "ratio": "1 lemon to 2 stalks",
+     "note": "less aromatic, but the citrus is close"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "makrut lime leaves",
+   "aliases": [
+    "kaffir lime leaves",
+    "lime leaves"
+   ],
+   "swaps": [
+    {
+     "use": "Use the zest of a lime.",
+     "ratio": "1 lime to 4 leaves",
+     "note": "lighter and less floral"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pandan leaves",
+   "aliases": [
+    "pandan"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "Its grassy, coconutty scent has no true stand-in, so leave it out or choose another recipe."
+  },
+  {
+   "ingredient": "asafoetida",
+   "aliases": [
+    "hing"
+   ],
+   "swaps": [
+    {
+     "use": "Use garlic powder with finely chopped onion.",
+     "ratio": "1/4 teaspoon garlic powder per pinch",
+     "note": "less savoury and less sulphurous"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "aleppo pepper",
+   "aliases": [
+    "aleppo chilli",
+    "pul biber"
+   ],
+   "swaps": [
+    {
+     "use": "Use mild chilli flakes with a pinch of sweet paprika.",
+     "ratio": "1:1",
+     "note": "hotter and less fruity"
+    },
+    {
+     "use": "Use paprika with a pinch of cayenne.",
+     "ratio": "1:1",
+     "note": "smoother"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sumac",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use lemon zest with a squeeze of lemon juice.",
+     "ratio": "1 teaspoon sumac to 1 teaspoon zest + 1/2 teaspoon juice",
+     "note": "fresher and sharper"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "saffron",
+   "aliases": [
+    "saffron threads"
+   ],
+   "swaps": [
+    {
+     "use": "Use a pinch of turmeric for colour.",
+     "ratio": "small pinch",
+     "note": "colour only, with no saffron flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "rose water",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use a drop of vanilla extract or a squeeze of lemon.",
+     "ratio": "1/4 teaspoon per teaspoon",
+     "note": "not floral"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "black pepper",
+   "aliases": [
+    "pepper",
+    "black peppercorns",
+    "peppercorns",
+    "black mixed peppercorns",
+    "plenty black pepper",
+    "plenty ground black pepper",
+    "little black pepper",
+    "ground black pepper",
+    "white pepper",
+    "salt white pepper",
+    "salt black pepper",
+    "salt pepper",
+    "salt white black pepper",
+    "flaky salt black pepper"
+   ],
+   "swaps": [
+    {
+     "use": "Use white pepper, a little less.",
+     "ratio": "3 to 4",
+     "note": "sharper, more earthy"
+    },
+    {
+     "use": "Use a pinch of cayenne or chilli flakes.",
+     "ratio": "1/8 teaspoon per 1/2 teaspoon pepper",
+     "note": "hot rather than peppery"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sichuan peppercorns",
+   "aliases": [
+    "szechuan peppercorns"
+   ],
+   "swaps": [
+    {
+     "use": "Use black pepper with a little lemon zest.",
+     "ratio": "1:1",
+     "note": "no numbing tingle"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mustard seeds",
+   "aliases": [
+    "black mustard seeds",
+    "yellow mustard seeds",
+    "mustard powder"
+   ],
+   "swaps": [
+    {
+     "use": "Use cumin seeds.",
+     "ratio": "1:1",
+     "note": "a different taste, with the same toasted note"
+    },
+    {
+     "use": "Use prepared mustard, for stews and dressings only.",
+     "ratio": "1 teaspoon per 1/2 teaspoon seeds",
+     "note": "will not pop in oil"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "fennel seeds",
+   "aliases": [
+    "fennel seed"
+   ],
+   "swaps": [
+    {
+     "use": "Use aniseed or a pinch of caraway.",
+     "ratio": "1:1",
+     "note": "stronger aniseed note"
+    },
+    {
+     "use": "Use dill seeds or cumin.",
+     "ratio": "1:1",
+     "note": "less sweet"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "salt",
+   "aliases": [
+    "fine salt",
+    "coarse salt",
+    "flaky salt",
+    "flaky sea salt",
+    "sea salt",
+    "table salt",
+    "kosher salt",
+    "salted water",
+    "fine salt dry salting",
+    "fine salt litre cold water",
+    "salt all"
+   ],
+   "swaps": [
+    {
+     "use": "Use fine sea salt or table salt, a little less than flaky salt.",
+     "ratio": "3/4 teaspoon fine per 1 teaspoon flaky",
+     "note": "fine salt is saltier by volume, so taste"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "minced beef",
+   "aliases": [
+    "beef mince",
+    "ground beef",
+    "lean minced beef",
+    "mince",
+    "minced lamb",
+    "minced pork",
+    "minced beef pork",
+    "lean ground turkey",
+    "ground turkey",
+    "turkey mince",
+    "pork mince"
+   ],
+   "swaps": [
+    {
+     "use": "Use minced pork, lamb or turkey in the same weight, cooked until no pink remains.",
+     "ratio": "1:1",
+     "note": "turkey is leaner, so add a little extra oil"
+    },
+    {
+     "use": "Use finely chopped mushrooms and cooked lentils.",
+     "ratio": "1:1",
+     "note": "vegetarian, with a softer texture"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chicken",
+   "aliases": [
+    "boneless chicken thighs",
+    "bone chicken thighs drumsticks",
+    "chicken thighs",
+    "chicken breast",
+    "chicken drumsticks",
+    "skinless chicken",
+    "chicken thigh",
+    "boneless skinless chicken thighs"
+   ],
+   "swaps": [
+    {
+     "use": "Swap thighs for breast, or breast for thighs, and adjust the time.",
+     "ratio": "1:1",
+     "note": "thighs stay juicier; cook until the thickest part is 75°C and the juices run clear"
+    },
+    {
+     "use": "Use turkey breast cut to the same size, cooked through.",
+     "ratio": "1:1",
+     "note": "leaner, so do not overcook"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "steak",
+   "aliases": [
+    "beef steak",
+    "beef steaks"
+   ],
+   "swaps": [
+    {
+     "use": "Use another tender cut of beef such as sirloin, rump or ribeye.",
+     "ratio": "1:1",
+     "note": "fat and tenderness differ, so adjust the time"
+    },
+    {
+     "use": "Use lamb chops or a thick pork loin chop, cooked through.",
+     "ratio": "1:1",
+     "note": "pork must be cooked until it has no pink"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "stewing beef",
+   "aliases": [
+    "beef chuck shoulder",
+    "braising beef",
+    "beef shin",
+    "beef chuck"
+   ],
+   "swaps": [
+    {
+     "use": "Use beef shin, brisket or shoulder.",
+     "ratio": "1:1",
+     "note": "all need the same slow cooking"
+    },
+    {
+     "use": "Use lamb shoulder or pork shoulder.",
+     "ratio": "1:1",
+     "note": "different flavour, same slow method"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pork loin chops",
+   "aliases": [
+    "boneless pork loin chops",
+    "pork chops",
+    "pork loin"
+   ],
+   "swaps": [
+    {
+     "use": "Use chicken thighs or lamb chops.",
+     "ratio": "1:1",
+     "note": "adjust the time and make sure they are cooked through"
+    },
+    {
+     "use": "Use thick turkey steaks.",
+     "ratio": "1:1",
+     "note": "leaner, so avoid overcooking"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "lamb chops",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use pork chops, cooked until there is no pink.",
+     "ratio": "1:1",
+     "note": "milder"
+    },
+    {
+     "use": "Use chicken thighs, cooked through.",
+     "ratio": "1:1",
+     "note": "milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bacon",
+   "aliases": [
+    "rashers streaky bacon",
+    "smoked bacon lardons",
+    "pancetta",
+    "lardons",
+    "cooked ham",
+    "ham"
+   ],
+   "swaps": [
+    {
+     "use": "Use pancetta or smoked ham, cooked until crisp.",
+     "ratio": "1:1",
+     "note": "less smoky if unsmoked"
+    },
+    {
+     "use": "Use sliced chorizo.",
+     "ratio": "1:1",
+     "note": "spicier, and paprika-red oil"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pork sausages",
+   "aliases": [
+    "sausages"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other raw sausage such as chicken or beef, cooked until no pink remains.",
+     "ratio": "1:1",
+     "note": "spicing differs"
+    },
+    {
+     "use": "Use vegetarian sausages.",
+     "ratio": "1:1",
+     "note": "cook as the packet says"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "salmon",
+   "aliases": [
+    "skin on salmon fillets",
+    "skinless salmon fillets",
+    "skin on fish fillets",
+    "salmon fillets"
+   ],
+   "swaps": [
+    {
+     "use": "Use trout.",
+     "ratio": "1:1",
+     "note": "same cooking time, milder"
+    },
+    {
+     "use": "Use mackerel fillets, cooked until they flake.",
+     "ratio": "1:1",
+     "note": "stronger flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "white fish fillets",
+   "aliases": [
+    "firm white fish fillets",
+    "cod",
+    "haddock",
+    "pollock",
+    "white fish",
+    "sea bass",
+    "firm white fish"
+   ],
+   "swaps": [
+    {
+     "use": "Use any firm white fish such as cod, haddock, pollock or hake.",
+     "ratio": "1:1",
+     "note": "cook until it flakes and is opaque"
+    },
+    {
+     "use": "Use salmon or trout, cooked until it flakes.",
+     "ratio": "1:1",
+     "note": "richer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "raw peeled shrimp",
+   "aliases": [
+    "peeled raw shrimp",
+    "raw shrimp",
+    "prawns",
+    "raw prawns",
+    "king prawns",
+    "peeled prawns",
+    "shrimp"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other raw prawns, cooked until pink and opaque.",
+     "ratio": "1:1",
+     "note": "size changes the time"
+    },
+    {
+     "use": "Use chunks of firm white fish, cooked until it flakes.",
+     "ratio": "1:1",
+     "note": "no shellfish; milder",
+     "allergen": [
+      "fish"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sea scallops",
+   "aliases": [
+    "scallops"
+   ],
+   "swaps": [
+    {
+     "use": "Use chunks of firm white fish or large raw prawns, cooked until opaque.",
+     "ratio": "1:1",
+     "note": "different texture",
+     "allergen": [
+      "fish",
+      "crustaceans"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "live mussels",
+   "aliases": [
+    "mussels",
+    "clams"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "Live shellfish are the dish itself, and a swap would change the whole method, so choose another recipe."
+  },
+  {
+   "ingredient": "anchovy fillets",
+   "aliases": [
+    "anchovies",
+    "anchovy",
+    "anchovy fillets oil"
+   ],
+   "swaps": [
+    {
+     "use": "Use a splash of fish sauce.",
+     "ratio": "1 teaspoon per 2 fillets",
+     "note": "no fish chunks"
+    },
+    {
+     "use": "Use chopped capers and olives, with a little extra salt.",
+     "ratio": "1:1",
+     "note": "salty, but not the same savoury taste"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "smoked salmon",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use smoked trout or hot-smoked mackerel.",
+     "ratio": "1:1",
+     "note": "firmer and smokier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tuna",
+   "aliases": [
+    "tuna spring water",
+    "tinned tuna",
+    "canned tuna"
+   ],
+   "swaps": [
+    {
+     "use": "Use tinned salmon or mackerel, drained.",
+     "ratio": "1:1",
+     "note": "richer"
+    },
+    {
+     "use": "Use mashed chickpeas or white beans for a vegetarian version.",
+     "ratio": "1:1",
+     "note": "softer and plainer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "firm tofu",
+   "aliases": [
+    "tofu",
+    "silken tofu",
+    "soft silken tofu"
+   ],
+   "swaps": [
+    {
+     "use": "Use paneer or halloumi in cooked dishes.",
+     "ratio": "1:1",
+     "note": "milkier and saltier",
+     "allergen": [
+      "milk"
+     ]
+    },
+    {
+     "use": "Use drained, cooked chickpeas.",
+     "ratio": "1:1",
+     "note": "softer and rounder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "black beans",
+   "aliases": [
+    "black eyed peas",
+    "kidney beans",
+    "cannellini beans",
+    "white beans",
+    "dried white beans",
+    "drained tinned black beans",
+    "pinto beans",
+    "tinned beans",
+    "fava beans",
+    "borlotti beans"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other tinned or cooked bean, such as kidney, pinto, cannellini or black beans.",
+     "ratio": "1:1",
+     "note": "colour and creaminess change"
+    },
+    {
+     "use": "Use drained, cooked chickpeas.",
+     "ratio": "1:1",
+     "note": "firmer and nuttier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chickpeas",
+   "aliases": [
+    "tinned chickpeas",
+    "canned chickpeas"
+   ],
+   "swaps": [
+    {
+     "use": "Use white beans such as cannellini or butter beans.",
+     "ratio": "1:1",
+     "note": "softer and creamier"
+    },
+    {
+     "use": "Use cooked lentils.",
+     "ratio": "1:1",
+     "note": "softer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red lentils",
+   "aliases": [
+    "brown green lentils",
+    "puy green lentils",
+    "green lentils",
+    "brown lentils",
+    "dried brown green lentils",
+    "lentils"
+   ],
+   "swaps": [
+    {
+     "use": "Use another lentil, and adjust the time.",
+     "ratio": "1:1",
+     "note": "red break down in 15 to 20 minutes, green or brown stay whole for 25 to 30"
+    },
+    {
+     "use": "Use yellow split peas.",
+     "ratio": "1:1",
+     "note": "needs about 45 minutes"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "aquafaba",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use the liquid from any tin of white beans.",
+     "ratio": "1:1",
+     "note": "slightly beany, whisks the same"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pasta",
+   "aliases": [
+    "dried pasta",
+    "spaghetti",
+    "linguine",
+    "dried tagliatelle",
+    "rigatoni",
+    "dried fusilli trofie",
+    "dried macaroni",
+    "dried macaroni other short pasta",
+    "orzo",
+    "tagliatelle",
+    "penne",
+    "fusilli",
+    "macaroni",
+    "fresh pasta"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other dried pasta of a similar shape and size.",
+     "ratio": "1:1",
+     "note": "check the packet for the cooking time"
+    },
+    {
+     "use": "Use rice noodles in a sauce dish.",
+     "ratio": "1:1",
+     "note": "softer; cook to their own packet time"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "noodles",
+   "aliases": [
+    "dried egg noodles",
+    "dried wheat noodles",
+    "flat rice noodles",
+    "dried rice vermicelli",
+    "egg noodles",
+    "rice noodles",
+    "ramen noodles",
+    "udon noodles",
+    "glass noodles"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other noodle of a similar thickness.",
+     "ratio": "1:1",
+     "note": "check the packet for the time"
+    },
+    {
+     "use": "Use spaghetti, cooked a minute or two past al dente.",
+     "ratio": "1:1",
+     "note": "closest chew for wheat noodles"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "long grain rice",
+   "aliases": [
+    "white rice",
+    "long grain white rice",
+    "basmati rice",
+    "jasmine rice",
+    "long grain parboiled rice",
+    "cooked rice",
+    "pouch ready cooked rice",
+    "rice"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other long grain rice, following its packet water and time.",
+     "ratio": "1:1",
+     "note": "basmati is drier, jasmine is stickier"
+    },
+    {
+     "use": "Use quinoa.",
+     "ratio": "1:1",
+     "note": "nuttier, about 15 minutes"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "risotto rice",
+   "aliases": [
+    "arborio",
+    "carnaroli",
+    "arborio rice"
+   ],
+   "swaps": [
+    {
+     "use": "Use pudding rice or any short grain rice.",
+     "ratio": "1:1",
+     "note": "less creamy and less forgiving; add stock gradually"
+    },
+    {
+     "use": "Use pearl barley.",
+     "ratio": "1:1",
+     "note": "chewier, needs 30 to 40 minutes",
+     "allergen": [
+      "gluten"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sushi rice",
+   "aliases": [
+    "short grain rice",
+    "short grain sushi rice",
+    "sushi rice short grain rice",
+    "glutinous rice",
+    "pudding rice"
+   ],
+   "swaps": [
+    {
+     "use": "Use any short grain rice such as pudding rice, with slightly less water.",
+     "ratio": "1:1",
+     "note": "less sticky"
+    },
+    {
+     "use": "Use risotto rice, cooked without stirring.",
+     "ratio": "1:1",
+     "note": "creamier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "couscous",
+   "aliases": [
+    "quinoa",
+    "bulgur"
+   ],
+   "swaps": [
+    {
+     "use": "Use bulgur or quinoa, cooked to the packet.",
+     "ratio": "1:1",
+     "note": "bulgur is chewier, quinoa is nuttier"
+    },
+    {
+     "use": "Use rice, cooked and cooled.",
+     "ratio": "1:1",
+     "note": "stickier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bread",
+   "aliases": [
+    "crusty bread",
+    "white bread",
+    "white sandwich bread",
+    "rye bread",
+    "sourdough wholemeal bread",
+    "ciabatta sourdough",
+    "baguette",
+    "baguettes",
+    "ciabatta",
+    "day old bread brioche",
+    "sourdough",
+    "brioche"
+   ],
+   "swaps": [
+    {
+     "use": "Use any similar bread, ideally a day old.",
+     "ratio": "1:1",
+     "note": "fresh bread is softer, so toast it first"
+    },
+    {
+     "use": "Use pitta or flatbread.",
+     "ratio": "1:1",
+     "note": "thinner, so use less"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tortillas",
+   "aliases": [
+    "corn tortillas",
+    "flour tortillas",
+    "corn tortilla chips",
+    "flatbreads",
+    "pita breads",
+    "pitta",
+    "pitta bread"
+   ],
+   "swaps": [
+    {
+     "use": "Use flatbread or pitta, warmed.",
+     "ratio": "1:1",
+     "note": "thicker and chewier"
+    },
+    {
+     "use": "Use large lettuce leaves for a no-bread wrap.",
+     "ratio": "1:1",
+     "note": "fresher"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "burger buns",
+   "aliases": [
+    "soft burger buns",
+    "english muffins",
+    "bread rolls"
+   ],
+   "swaps": [
+    {
+     "use": "Use soft bread rolls or two slices of toasted bread.",
+     "ratio": "1:1",
+     "note": "slightly less rich"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "filo pastry",
+   "aliases": [
+    "sheets filo pastry"
+   ],
+   "swaps": [
+    {
+     "use": "Use thin puff pastry, rolled thin and brushed with a little oil.",
+     "ratio": "1:1",
+     "note": "richer and softer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dumpling wrappers",
+   "aliases": [
+    "round dumpling wrappers made wheat flour",
+    "wonton wrappers",
+    "gyoza wrappers"
+   ],
+   "swaps": [
+    {
+     "use": "Use wonton wrappers, cut round.",
+     "ratio": "1:1",
+     "note": "thinner, so cook a little less"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "potato gnocchi",
+   "aliases": [
+    "gnocchi"
+   ],
+   "swaps": [
+    {
+     "use": "Use short dried pasta in the same sauce.",
+     "ratio": "1:1",
+     "note": "firmer; cook to the packet time"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pine nuts",
+   "aliases": [
+    "flaked almonds",
+    "pistachios",
+    "shelled pistachios",
+    "walnuts",
+    "walnut halves",
+    "almonds",
+    "cashews",
+    "hazelnuts"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other toasted nut, chopped, such as almonds or cashews.",
+     "ratio": "1:1",
+     "note": "flavour changes",
+     "allergen": [
+      "tree nuts"
+     ]
+    },
+    {
+     "use": "Use toasted sunflower or pumpkin seeds.",
+     "ratio": "1:1",
+     "note": "nut-free, and a little earthier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "peanuts",
+   "aliases": [
+    "raw peanuts",
+    "roasted peanuts",
+    "salted peanuts"
+   ],
+   "swaps": [
+    {
+     "use": "Use cashews or almonds.",
+     "ratio": "1:1",
+     "note": "milder",
+     "allergen": [
+      "tree nuts"
+     ]
+    },
+    {
+     "use": "Use toasted sunflower seeds.",
+     "ratio": "1:1",
+     "note": "nut-free and earthier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sesame seeds",
+   "aliases": [
+    "toasted sesame seeds",
+    "black sesame seeds"
+   ],
+   "swaps": [
+    {
+     "use": "Use poppy seeds or toasted sunflower seeds.",
+     "ratio": "1:1",
+     "note": "milder, still crunchy"
+    },
+    {
+     "use": "Use finely chopped toasted peanuts.",
+     "ratio": "1:1",
+     "note": "nuttier",
+     "allergen": [
+      "peanuts"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "chia seeds",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use ground flaxseed.",
+     "ratio": "1:1",
+     "note": "thickens in the same way"
+    },
+    {
+     "use": "Use rolled oats in puddings.",
+     "ratio": "1:1",
+     "note": "softer and less gelled"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "coconut water",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use plain water with a pinch of sugar and salt.",
+     "ratio": "1:1",
+     "note": "less fruity"
+    },
+    {
+     "use": "Use diluted apple juice.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pineapple juice",
+   "aliases": [
+    "pineapple"
+   ],
+   "swaps": [
+    {
+     "use": "Use orange juice with a squeeze of lime.",
+     "ratio": "1:1",
+     "note": "less tropical"
+    },
+    {
+     "use": "Use apple juice.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "coffee",
+   "aliases": [
+    "strong coffee espresso",
+    "dark roast coffee",
+    "coffee beans",
+    "turkish coffee",
+    "espresso",
+    "instant coffee"
+   ],
+   "swaps": [
+    {
+     "use": "Use strong instant coffee, 2 teaspoons per 100 ml of hot water.",
+     "ratio": "1:1",
+     "note": "not as rich"
+    },
+    {
+     "use": "For sweet baking only, use strong black tea.",
+     "ratio": "1:1",
+     "note": "milder, with no coffee flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "tea",
+   "aliases": [
+    "black tea bags",
+    "loose black tea leaves",
+    "gunpowder green tea other loose green tea",
+    "green tea",
+    "black tea"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other black or green tea in the same amount.",
+     "ratio": "1:1",
+     "note": "flavour and strength differ"
+    },
+    {
+     "use": "Use a tea bag in place of loose tea.",
+     "ratio": "1 bag per teaspoon",
+     "note": "weaker"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "matcha powder",
+   "aliases": [
+    "matcha"
+   ],
+   "swaps": [
+    {
+     "use": "Use finely ground green tea leaves.",
+     "ratio": "1:1",
+     "note": "less intense and less sweet"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "kombu",
+   "aliases": [
+    "dried kombu"
+   ],
+   "swaps": [
+    {
+     "use": "Use a dried shiitake mushroom.",
+     "ratio": "1 mushroom per strip",
+     "note": "earthier, less savoury"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "katsuobushi",
+   "aliases": [
+    "bonito flakes"
+   ],
+   "swaps": [
+    {
+     "use": "Use instant dashi granules.",
+     "ratio": "1/2 teaspoon per 2 tablespoons of flakes",
+     "note": "also contains fish"
+    },
+    {
+     "use": "Use a dried shiitake mushroom, soaked.",
+     "ratio": "1 mushroom per 2 tablespoons",
+     "note": "earthier, no fish"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dashi",
+   "aliases": [
+    "dashi granules"
+   ],
+   "swaps": [
+    {
+     "use": "Use light stock with a splash of soy sauce.",
+     "ratio": "1:1",
+     "note": "less deep",
+     "allergen": [
+      "soy",
+      "gluten",
+      "wheat"
+     ]
+    },
+    {
+     "use": "Steep a dried shiitake mushroom in hot water.",
+     "ratio": "1:1",
+     "note": "earthier, no fish"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "nori",
+   "aliases": [
+    "sheets nori",
+    "nori sheets",
+    "seaweed"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "The seaweed sheet is the point of the dish and nothing else wraps or tastes the same, so choose another recipe."
+  },
+  {
+   "ingredient": "poha",
+   "aliases": [
+    "beaten rice",
+    "flattened rice"
+   ],
+   "swaps": [
+    {
+     "use": "Use rolled oats, briefly soaked.",
+     "ratio": "1:1",
+     "note": "a different texture"
+    },
+    {
+     "use": "Use cooked rice, left to dry out.",
+     "ratio": "1:1",
+     "note": "softer and plainer"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "popcorn kernels",
+   "aliases": [
+    "popcorn"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "The kernels are the whole dish, so there is no stand-in."
+  },
+  {
+   "ingredient": "black tapioca pearls",
+   "aliases": [
+    "quick cook black tapioca pearls",
+    "tapioca pearls",
+    "boba"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "The pearls are the point of the drink, and no other ingredient gives the same chew."
+  },
+  {
+   "ingredient": "ready made meringue nests",
+   "aliases": [
+    "meringue nests"
+   ],
+   "swaps": [
+    {
+     "use": "Use crushed shortbread or crisp biscuits as a base.",
+     "ratio": "1:1",
+     "note": "denser and less sweet",
+     "allergen": [
+      "gluten",
+      "wheat"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "digestive biscuits",
+   "aliases": [
+    "digestive biscuit",
+    "graham crackers",
+    "graham cracker"
+   ],
+   "swaps": [
+    {
+     "use": "Use any plain, crisp biscuit such as shortbread, ginger nut or oat biscuit.",
+     "ratio": "1:1",
+     "note": "flavour changes"
+    },
+    {
+     "use": "Use crushed oatcakes with a spoon of sugar.",
+     "ratio": "1:1",
+     "note": "less sweet"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "custard",
+   "aliases": [
+    "ready made custard",
+    "single cream ready made custard"
+   ],
+   "swaps": [
+    {
+     "use": "Use lightly whipped double cream, sweetened.",
+     "ratio": "1:1",
+     "note": "thinner and richer, with no egg flavour"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "raspberry jam",
+   "aliases": [
+    "jam",
+    "jelly",
+    "strawberry jam"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other fruit jam or marmalade.",
+     "ratio": "1:1",
+     "note": "sweeter or more bitter"
+    },
+    {
+     "use": "Use mashed fresh berries with a spoon of sugar, cooked a few minutes.",
+     "ratio": "1:1",
+     "note": "looser"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "strawberries",
+   "aliases": [
+    "raspberries",
+    "blueberries",
+    "mixed berries",
+    "blueberries raspberries",
+    "strawberries raspberries",
+    "berries",
+    "cherries",
+    "frozen berries"
+   ],
+   "swaps": [
+    {
+     "use": "Use any other berry, or a mix.",
+     "ratio": "1:1",
+     "note": "sweetness and acidity change"
+    },
+    {
+     "use": "Use frozen berries, thawed and drained.",
+     "ratio": "1:1",
+     "note": "softer, so use them in cooked dishes or sauces"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bananas",
+   "aliases": [
+    "banana",
+    "very bananas",
+    "frozen bananas",
+    "ripe bananas"
+   ],
+   "swaps": [
+    {
+     "use": "Use unsweetened apple sauce in baking.",
+     "ratio": "1:1",
+     "note": "less rich, with less flavour"
+    },
+    {
+     "use": "Use mashed pumpkin or sweet potato in baking.",
+     "ratio": "1:1",
+     "note": "less sweet, so add a spoon of sugar"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "apples",
+   "aliases": [
+    "firm apples",
+    "apple",
+    "but firm pears",
+    "pears",
+    "pear"
+   ],
+   "swaps": [
+    {
+     "use": "Use firm pears.",
+     "ratio": "1:1",
+     "note": "softer and sweeter, so bake for less time"
+    },
+    {
+     "use": "Use firm plums or quince.",
+     "ratio": "1:1",
+     "note": "tarter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "mango",
+   "aliases": [
+    "mangoes",
+    "frozen mango chunks",
+    "frozen mango",
+    "peach",
+    "peaches"
+   ],
+   "swaps": [
+    {
+     "use": "Use peaches or nectarines, or tinned peaches, drained.",
+     "ratio": "1:1",
+     "note": "less tropical"
+    },
+    {
+     "use": "Use frozen pineapple chunks.",
+     "ratio": "1:1",
+     "note": "tangier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "dates",
+   "aliases": [
+    "medjool dates",
+    "dried dates",
+    "prunes"
+   ],
+   "swaps": [
+    {
+     "use": "Use soft dried figs or prunes, chopped.",
+     "ratio": "1:1",
+     "note": "less caramel"
+    },
+    {
+     "use": "Use raisins soaked in hot water for 10 minutes.",
+     "ratio": "1:1",
+     "note": "less sticky"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "raisins",
+   "aliases": [
+    "sultanas",
+    "currants",
+    "dried cranberries"
+   ],
+   "swaps": [
+    {
+     "use": "Use sultanas, currants or chopped dried apricots.",
+     "ratio": "1:1",
+     "note": "different flavour"
+    },
+    {
+     "use": "Use chopped dates or prunes.",
+     "ratio": "1:1",
+     "note": "stickier"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pomegranate seeds",
+   "aliases": [
+    "pomegranate"
+   ],
+   "swaps": [
+    {
+     "use": "Use dried cranberries or finely chopped red grapes.",
+     "ratio": "1:1",
+     "note": "less tart and not as juicy"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "passion fruit",
+   "aliases": [
+    "passionfruit"
+   ],
+   "swaps": [
+    {
+     "use": "Use lime juice and a spoonful of mango or pineapple pulp.",
+     "ratio": "1:1",
+     "note": "less fragrant"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "watermelon",
+   "aliases": [
+    "seedless watermelon"
+   ],
+   "swaps": [
+    {
+     "use": "Use cantaloupe or honeydew melon.",
+     "ratio": "1:1",
+     "note": "sweeter, less watery"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "pineapple wedges",
+   "aliases": [
+    "pineapple chunks",
+    "tinned pineapple"
+   ],
+   "swaps": [
+    {
+     "use": "Use tinned pineapple, drained.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    },
+    {
+     "use": "Use mango or peach.",
+     "ratio": "1:1",
+     "note": "less tart"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bean sprouts",
+   "aliases": [
+    "beansprouts"
+   ],
+   "swaps": [
+    {
+     "use": "Use shredded cabbage, grated carrot or finely sliced celery.",
+     "ratio": "1:1",
+     "note": "less crisp, but a similar crunch",
+     "allergen": [
+      "celery"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "daikon radish",
+   "aliases": [
+    "daikon",
+    "mooli",
+    "radish",
+    "radishes",
+    "pickled yellow radish"
+   ],
+   "swaps": [
+    {
+     "use": "Use radishes or turnip, in the same weight.",
+     "ratio": "1:1",
+     "note": "sharper and smaller"
+    },
+    {
+     "use": "Use kohlrabi.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sweet red bean paste",
+   "aliases": [
+    "red bean paste",
+    "anko"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "The paste is the filling that defines the dish, and nothing else tastes like it, so choose another recipe."
+  },
+  {
+   "ingredient": "artichoke hearts",
+   "aliases": [
+    "artichoke hearts water",
+    "artichokes",
+    "canned artichoke hearts"
+   ],
+   "swaps": [
+    {
+     "use": "Use hearts of palm or white asparagus, tinned or jarred.",
+     "ratio": "1:1",
+     "note": "milder"
+    },
+    {
+     "use": "Use roasted red peppers from a jar.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "olives",
+   "aliases": [
+    "black olives",
+    "pitted black olives",
+    "green olives",
+    "kalamata olives",
+    "capers",
+    "capers brine"
+   ],
+   "swaps": [
+    {
+     "use": "Use capers, rinsed, for a salty hit.",
+     "ratio": "1 tablespoon capers per 4 olives",
+     "note": "sharper, with no softness"
+    },
+    {
+     "use": "Use another olive variety.",
+     "ratio": "1:1",
+     "note": "green are more bitter, black are milder"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "kimchi",
+   "aliases": [
+    "kimchi juice from jar"
+   ],
+   "swaps": [
+    {
+     "use": "Use sauerkraut with a pinch of chilli flakes.",
+     "ratio": "1:1",
+     "note": "less spicy, and without the fish sauce"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "sweet vermouth",
+   "aliases": [
+    "dry vermouth"
+   ],
+   "swaps": [
+    {
+     "use": "Use port or sweet sherry.",
+     "ratio": "1:1",
+     "note": "richer"
+    },
+    {
+     "use": "Use dry red wine plus a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "less herbal"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "orange liqueur",
+   "aliases": [
+    "triple sec",
+    "orange liquor"
+   ],
+   "swaps": [
+    {
+     "use": "Use orange juice with a little orange zest.",
+     "ratio": "1:1",
+     "note": "no alcohol, lighter"
+    },
+    {
+     "use": "Use brandy with a pinch of sugar and orange zest.",
+     "ratio": "1:1",
+     "note": "less citrus"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "coffee liqueur",
+   "aliases": [],
+   "swaps": [
+    {
+     "use": "Use strong coffee with a pinch of sugar.",
+     "ratio": "1:1",
+     "note": "no alcohol"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "bourbon",
+   "aliases": [
+    "whisky",
+    "whiskey",
+    "dark rum"
+   ],
+   "swaps": [
+    {
+     "use": "Use brandy or dark rum.",
+     "ratio": "1:1",
+     "note": "fruitier or sweeter"
+    },
+    {
+     "use": "Use strong black tea with a drop of vanilla.",
+     "ratio": "1:1",
+     "note": "no alcohol"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "aromatic bitters",
+   "aliases": [
+    "dashes aromatic bitters",
+    "bitters",
+    "angostura bitters"
+   ],
+   "swaps": [
+    {
+     "use": "Use a pinch of ground cinnamon with a drop of vanilla and a squeeze of orange.",
+     "ratio": "1 dash to a pinch",
+     "note": "sweeter, less bitter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "red bitter aperitivo",
+   "aliases": [
+    "aperitivo",
+    "campari",
+    "aperol"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "The bitter orange liqueur is the signature of the drink, so no other ingredient gives the same colour and taste."
+  },
+  {
+   "ingredient": "prosecco",
+   "aliases": [
+    "chilled prosecco",
+    "sparkling wine",
+    "cava",
+    "champagne"
+   ],
+   "swaps": [
+    {
+     "use": "Use any dry sparkling wine such as cava or crémant.",
+     "ratio": "1:1",
+     "note": "same fizz, different fruit"
+    },
+    {
+     "use": "Use sparkling water with a splash of white grape juice.",
+     "ratio": "1:1",
+     "note": "no alcohol and less complex"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "soda water",
+   "aliases": [
+    "chilled soda water",
+    "sparkling water",
+    "club soda",
+    "tonic water",
+    "chilled kombucha"
+   ],
+   "swaps": [
+    {
+     "use": "Use any sparkling mineral water.",
+     "ratio": "1:1",
+     "note": "fizz and mineral taste differ"
+    },
+    {
+     "use": "Use still water with a pinch of bicarbonate of soda and a squeeze of lemon.",
+     "ratio": "1:1",
+     "note": "less fizzy"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "ice",
+   "aliases": [
+    "ice cubes",
+    "crushed ice",
+    "ice cold water",
+    "bowl ice cold water",
+    "ice bowl",
+    "cold water"
+   ],
+   "swaps": [
+    {
+     "use": "Use very cold water, and chill the dish in the fridge for longer.",
+     "ratio": "1:1",
+     "note": "not as cold, so allow more time"
+    },
+    {
+     "use": "Use a bag of frozen peas for a quick ice bath for food.",
+     "ratio": "1:1",
+     "note": "for chilling food only, not for drinks"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "beef bones",
+   "aliases": [
+    "bone",
+    "chicken bones",
+    "white fish bones heads",
+    "fish bones",
+    "bones"
+   ],
+   "swaps": [
+    {
+     "use": "Use chicken wings or a carcass for chicken stock, or fish bones for fish stock.",
+     "ratio": "1:1",
+     "note": "each gives its own stock, so the flavour is different"
+    },
+    {
+     "use": "Use a stock cube dissolved in hot water.",
+     "ratio": "1 cube per 500 ml",
+     "note": "saltier and thinner"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "water",
+   "aliases": [
+    "boiling water",
+    "just boiled water",
+    "hot water",
+    "warm water",
+    "lukewarm water",
+    "litre water",
+    "litres water",
+    "litres cold water",
+    "litre cold water",
+    "pot water"
+   ],
+   "swaps": [],
+   "no_swap": true,
+   "note": "Plain water is always at hand, and the only thing to check is the temperature the recipe asks for."
+  },
+  {
+   "ingredient": "salsa",
+   "aliases": [
+    "tablespoons salsa",
+    "salsa to serve"
+   ],
+   "swaps": [
+    {
+     "use": "Chop a ripe tomato with a little onion, lime juice, salt and fresh chilli or coriander.",
+     "ratio": "1 tomato per 4 tablespoons",
+     "note": "fresher and chunkier"
+    },
+    {
+     "use": "Use drained tinned chopped tomatoes with lime juice, onion and chilli flakes.",
+     "ratio": "1:1",
+     "note": "looser and sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "plantains",
+   "aliases": [
+    "very ripe plantains"
+   ],
+   "swaps": [
+    {
+     "use": "Use very ripe bananas.",
+     "ratio": "1:1",
+     "note": "softer and sweeter, so cook for less time and handle gently"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cornmeal",
+   "aliases": [
+    "fine yellow cornmeal",
+    "polenta",
+    "maize meal"
+   ],
+   "swaps": [
+    {
+     "use": "Use fine polenta or any fine maize flour.",
+     "ratio": "1:1",
+     "note": "slightly coarser"
+    },
+    {
+     "use": "Use plain flour for a similar bake, with less crunch.",
+     "ratio": "1:1",
+     "note": "softer crumb",
+     "allergen": [
+      "gluten",
+      "wheat"
+     ]
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "cloves",
+   "aliases": [
+    "whole cloves",
+    "ground cloves"
+   ],
+   "swaps": [
+    {
+     "use": "Use ground allspice, a little.",
+     "ratio": "1/4 teaspoon allspice per clove",
+     "note": "milder"
+    },
+    {
+     "use": "Use a pinch of cinnamon with a tiny pinch of nutmeg.",
+     "ratio": "1:1",
+     "note": "sweeter"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "gelatine",
+   "aliases": [
+    "powdered gelatine",
+    "gelatin",
+    "gelatine leaves"
+   ],
+   "swaps": [
+    {
+     "use": "Use agar powder, a third of the amount by weight, and boil it for 2 minutes.",
+     "ratio": "1 to 3",
+     "note": "firmer and snappier; sets at room temperature"
+    }
+   ],
+   "no_swap": false
+  },
+  {
+   "ingredient": "hibiscus",
+   "aliases": [
+    "dried hibiscus flowers",
+    "hibiscus tea"
+   ],
+   "swaps": [
+    {
+     "use": "Use hibiscus tea bags.",
+     "ratio": "1 bag per 2 g of flowers",
+     "note": "same colour and tartness"
+    },
+    {
+     "use": "Use a tart red fruit tea with a squeeze of lemon juice.",
+     "ratio": "1:1",
+     "note": "less sharp"
+    }
+   ],
+   "no_swap": false
+  }
+ ]
+}

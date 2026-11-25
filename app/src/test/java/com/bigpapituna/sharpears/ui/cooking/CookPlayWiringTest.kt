@@ -21,7 +21,8 @@ class CookPlayWiringTest {
         assertTrue(opening > 0 && s.indexOf("say(CookPlay.TASTE_ASK, onScreen = true)") > opening)
         assertTrue("at !in tasted && CookPlay.asksToTaste(step)" in s && "talk != CookTalk.QUIET && play.taste.isNotEmpty()" in s)
         // A wait moment is offered from the clock only, through CookPlay.waitDue, with everything else that may be on as busy.
-        assertTrue("busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn" in s)
+        // cook-step 5: the swap sheet holds them too.
+        assertTrue("busy = asking || card != null || peek >= 0 || rescueOpen || swapOpen, offered = waits, offeredOn = waitedOn" in s)
         assertTrue("quietMs = now - maxOf(voiceAt, quietFrom, stepAt)" in s)
         assertTrue("say(m.say, onScreen = true)" in s && "waits++; waitedOn += at" in s)
     }
@@ -31,7 +32,7 @@ class CookPlayWiringTest {
         assertTrue("c.kind != CardKind.TASTE && c.picked < 0 && CookPlay.timerClosing(timers, now)" in s)
         // Moving on and a question close the card; the CHATTY question waits for a card to leave.
         assertTrue("dropCard(\"moved on\"); peek = -1" in s && "dropCard(\"a question\")" in s)
-        assertTrue("!asking && card == null && asks < CookPace.MAX_ASKS" in s)
+        assertTrue("!asking && card == null && !swapOpen && asks < CookPace.MAX_ASKS" in s)     // cook-step 5: nor over the swap sheet
         // The recogniser hears the card's answers only while one waits, and pauses while the voice talks, as before.
         assertTrue("val picks by rememberUpdatedState(CookPlay.ears(card, play))" in s && "CookCommand.of(h, picks)" in s)
         assertTrue("LaunchedEffect(talking) { if (talking) ears.pause() else { delay(300); ears.resume() } }" in s)

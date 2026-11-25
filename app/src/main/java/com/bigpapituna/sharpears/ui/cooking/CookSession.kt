@@ -121,6 +121,8 @@ import com.bigpapituna.sharpears.engine.cooking.PlayCard
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.Servings
 import com.bigpapituna.sharpears.engine.cooking.StepFit
+import com.bigpapituna.sharpears.engine.cooking.Substitutions
+import com.bigpapituna.sharpears.engine.cooking.SwapTable
 import com.bigpapituna.sharpears.engine.cooking.TalkTurns
 import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.engine.cooking.Taste
@@ -223,6 +225,12 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     var rescueOpen by rememberSaveable { mutableStateOf(false) }
     var rescueId by rememberSaveable { mutableStateOf<String?>(null) }
     var rescueFix by rememberSaveable { mutableStateOf("") }
+    // cook-step 5: "Missing something?": the sheet open, the ingredient line picked (saved state); the swap table, read off the main
+    // thread once a process (engine/cooking/Substitutions.kt).
+    var swapOpen by rememberSaveable { mutableStateOf(false) }
+    var swapPick by rememberSaveable { mutableStateOf<String?>(null) }
+    val swapTable = remember { mutableStateOf<SwapTable?>(null) }
+    LaunchedEffect(Unit) { swapTable.value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Substitutions.table } }
     // cook-audit: when Next last came (the double-tap guard; a recreate starts it again) and when the last step's Next armed the finish.
     val lastNext = remember { longArrayOf(0L) }
     var finishAt by rememberSaveable { mutableLongStateOf(0L) }
@@ -614,7 +622,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 }
             }
             val askIn = if (asks == 0) CookPace.askAfter(steps[at]) else CookPace.REASK
-            if (talk == CookTalk.CHATTY && phase == Phase.COOK && !asking && card == null && asks < CookPace.MAX_ASKS && askIn > 0 && now - quietFrom >= askIn * 1000L)
+            if (talk == CookTalk.CHATTY && phase == Phase.COOK && !asking && card == null && !swapOpen && asks < CookPace.MAX_ASKS && askIn > 0 && now - quietFrom >= askIn * 1000L)
                 ask("${(now - quietFrom) / 1000} s quiet")
             if (talk == CookTalk.NORMAL && phase == Phase.COOK && CookPace.checkInDue(now - quietFrom, steps[at].checkIn, checkedIn)) {
                 checkedIn = true
@@ -637,7 +645,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 Log.d(TAG, "cook: step ${at + 1}'s question expired unanswered")
             }
             if (phase == Phase.COOK && CookTwo.waits(play, together).isNotEmpty() && CookPlay.waitDue(talk, steps[at], at, view == at, timers, now,
-                    quietMs = now - maxOf(voiceAt, quietFrom, stepAt), busy = asking || card != null || peek >= 0 || rescueOpen, offered = waits, offeredOn = waitedOn))
+                    quietMs = now - maxOf(voiceAt, quietFrom, stepAt), busy = asking || card != null || peek >= 0 || rescueOpen || swapOpen, offered = waits, offeredOn = waitedOn))
                 offerWait(now)
             delay(250)
         }
@@ -708,8 +716,15 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                         transitionSpec = { stepWords(still, targetState > initialState, rise) }, label = "step words") { v ->
                         // cook-audit: words longer than their room fade at the bottom while more is below (large text), and scroll.
                         val words = rememberScrollState()
-                        Text(steps[v].text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
-                            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words))
+                        // cook-step 5: "Missing something?" under the words, in their scroll (no row of its own: on its side the words keep it).
+                        Column(Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words)) {
+                            Text(steps[v].text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
+                                color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth())
+                            if (needs.isNotEmpty()) TextButton(onClick = {
+                                quietFrom = SystemClock.elapsedRealtime(); swapOpen = true; swapPick = null
+                                Log.d(TAG, "cook: missing something? on step ${v + 1}")
+                            }, Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 0.dp)) { Text(MISSING, style = MaterialTheme.typography.titleSmall) }
+                        }
                     } },
                     clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) { a -> timerAct(view, a) } },
                     extras = {
@@ -782,6 +797,15 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                         say(rescueFix, interrupt = true, onScreen = true)
                     },
                     onBack = { rescueId = null }, onDismiss = { rescueOpen = false; rescueId = null })
+                // cook-step 5: the shown step's ingredients and their swaps; written, not said (no recordings of them yet).
+                val table = swapTable.value
+                if (swapOpen && table != null) SwapSheet(Substitutions.forStep(steps[view].text, needs, table), table, swapPick,
+                    onPick = { line ->
+                        quietFrom = SystemClock.elapsedRealtime(); swapPick = line
+                        val item = table.find(line)
+                        Log.d(TAG, "cook: missing \"$line\" on step ${view + 1}: ${item?.let { if (it.noSwap) "${it.ingredient}, no swap" else "${it.ingredient}, ${it.swaps.size} swap(s)" } ?: "not in the table"}")
+                    },
+                    onBack = { swapPick = null }, onDismiss = { swapOpen = false; swapPick = null })
             }
         }
     }

@@ -79,4 +79,20 @@ class CookStepWiringTest {
         val hush = s.substringAfter("fun hush(by: String) {").substringBefore("\n    }")
         assertTrue("timerUp" !in hush && "Stage" !in hush)
     }
+
+    /** Item 5: "Missing something?" under the step's words opens the step's ingredients and their swaps, written and never said. */
+    @Test fun aMissingIngredientShowsItsSwap() {
+        assertTrue("Column(Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words)) {" in s)
+        assertTrue("if (needs.isNotEmpty()) TextButton(onClick = {" in s && "Text(MISSING, style = MaterialTheme.typography.titleSmall)" in s)
+        assertTrue("SwapSheet(Substitutions.forStep(steps[view].text, needs, table), table, swapPick," in s)
+        assertTrue(Regex("""var swapOpen by rememberSaveable[ ({]""").containsMatchIn(s) && Regex("""var swapPick by rememberSaveable[ ({]""").containsMatchIn(s))
+        assertTrue("rescueOpen || swapOpen," in s && "card == null && !swapOpen &&" in s)
+        // Text only: nothing in the sheet or its wiring speaks.
+        val sheet = src("ui/cooking/SwapSheet.kt")
+        assertTrue("speak" !in sheet && "say(" !in sheet)
+        val wiring = s.substringAfter("val table = swapTable.value").substringBefore("onDismiss = { swapOpen = false; swapPick = null })")
+        assertTrue("say(" !in wiring && "speak" !in wiring)
+        // The table ships as an asset, beside the play file (not a recipe: RecipeTest lists only the top folder).
+        assertTrue(File("src/main/assets/cooking/swaps/substitutions.json").isFile)
+    }
 }
