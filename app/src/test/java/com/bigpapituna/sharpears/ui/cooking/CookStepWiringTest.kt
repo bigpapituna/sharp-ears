@@ -73,7 +73,7 @@ class CookStepWiringTest {
         assertTrue(say.indexOf("CookCaptions.timed(mode, onScreen, silent)") in 0 until say.indexOf("if (hushed) {"))
         assertTrue(say.indexOf("if (hushed) {") < say.indexOf("voice.speak(line, interrupt = interrupt)"))
         assertTrue("if (hushed) { voice.stop(); Extras.hush() }" in s)
-        assertTrue("if (phase == Phase.COOK) HushButton(hushed) { hush(\"button\") }" in s)
+        assertTrue("if (phase == Phase.COOK && (voice.enabled || Extras.narratesCooking() || hushed)) HushButton(hushed) { hush(\"button\") }" in s)
         assertTrue("IconToggleButton(checked = hushed, onCheckedChange = { onTap() }, modifier = Modifier.size(MID_COOK_BUTTON))" in s)
         // The timers' chime is the Stage's own sound, outside say: muting never silences it.
         val hush = s.substringAfter("fun hush(by: String) {").substringBefore("\n    }")

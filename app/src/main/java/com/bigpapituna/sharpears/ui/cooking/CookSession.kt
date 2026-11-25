@@ -494,7 +494,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val onHeard by rememberUpdatedState(::heardFlash)
     val ears = remember { CookListener(context, { h -> CookCommand.of(h, picks) }) { c, heard -> onHeard(c); onCommand(c, "voice (\"$heard\")") } }
     // cook-audit: the microphone asked for in the kitchen's own words (MicTrust.kitchenCard), by itself once a profile
-    // (CookEars.askOnOpen), then from the "Voice off" chip, which also starts a recogniser that switched itself off again.
+    // (CookEars.askOnOpen), then from the "Mic off" chip, which also starts a recogniser that switched itself off again.
     fun earsAgain() {
         if (phase == Phase.FINISH) return
         ears.retry(deps.mic.hasPermission())
@@ -677,7 +677,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             } else Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
                 else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value, onTap = ::earTap, short = largeText())
-            if (phase == Phase.COOK) HushButton(hushed) { hush("button") }
+            // walk-238: the mute only while something can talk (the voice on, or the coach narrating), or while it is on.
+            if (phase == Phase.COOK && (voice.enabled || Extras.narratesCooking() || hushed)) HushButton(hushed) { hush("button") }
         }
         // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
         if (phase == Phase.COOK && !compact) StepBar(steps, at, view, timers, now, still, onTap = onBarTap)
@@ -1068,6 +1069,8 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, oneRow
 /**
  * The mic's state in words: what you can say ([hint]: a question's or a card's answers), waiting for the voice, or off (the buttons).
  * cook-motion: [heard] (its words and when) turns it green for [HEARD_MS]: "Heard: next".
+ * walk-238 ("Voice off" beside the mute while Liam talked read as a bug): the chip is about listening, so it says "Mic" and wears
+ * the mic (struck through when off); the speaker beside it is the only thing about speaking.
  */
 @Composable
 private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? = null, onTap: (() -> Unit)? = null,
@@ -1075,25 +1078,27 @@ private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? =
                     short: Boolean = false) {
     val (dot, words) = when (state) {
         EarState.LISTENING -> Color(0xFF4CAF50) to (if (short) "Listening" else hint ?: "Say next, repeat, how long")
-        EarState.PAUSED -> Color(0xFFFFB300) to (if (short) "Paused" else "Paused while I talk")
-        EarState.STARTING -> Color(0xFFFFB300) to (if (short) "Starting" else "Starting the mic")
-        EarState.OFF -> MaterialTheme.colorScheme.outline to (if (short) "Voice off" else if (onTap != null) VOICE_OFF_TAP else "Voice off, use the buttons")
+        EarState.PAUSED -> Color(0xFFFFB300) to (if (short) "Mic paused" else "Mic paused while I talk")
+        EarState.STARTING -> Color(0xFFFFB300) to (if (short) "Mic starting" else "Starting the mic")
+        EarState.OFF -> MaterialTheme.colorScheme.outline to (if (short) MIC_OFF else if (onTap != null) VOICE_OFF_TAP else "$MIC_OFF, use the buttons")
     }
     val flash = remember(heard) { mutableStateOf(heard != null && SystemClock.elapsedRealtime() - heard.second < HEARD_MS) }
     LaunchedEffect(heard) { if (heard != null) { delay((HEARD_MS - (SystemClock.elapsedRealtime() - heard.second)).coerceAtLeast(0)); flash.value = false } }
     val on = flash.value && heard != null
     val bg by animateColorAsState(if (on) Good.copy(alpha = 0.28f) else MaterialTheme.colorScheme.surfaceContainerHigh, tween(150), label = "heard")
     // cook-audit: off, the chip is a button (48 dp of touch around the pill): the mic asked for, or a fresh recogniser.
-    val tap = if (state == EarState.OFF && onTap != null) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = "Turn on voice control") { onTap() } else Modifier
+    val tap = if (state == EarState.OFF && onTap != null) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = "Turn on voice commands") { onTap() } else Modifier
     Box(tap, contentAlignment = Alignment.Center) {
     Row(Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(8.dp).clip(CircleShape).background(if (on) Good else dot))
-        Spacer(Modifier.size(6.dp))
+        Icon(painterResource(if (state == EarState.OFF) R.drawable.ic_mic_off else R.drawable.ic_mic), contentDescription = null,
+            tint = if (on) Good else dot, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.size(4.dp))
         Text(if (on) "Heard: ${heard!!.first}" else words, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
     }
     }
 }
 
-/** cook-audit: the "Voice off" chip, a button now. */
-internal const val VOICE_OFF_TAP = "Voice off, tap to turn on"
+/** cook-audit: the "Mic off" chip, a button now (walk-238: "Mic", not "Voice", which is what the speaker button mutes). */
+internal const val MIC_OFF = "Mic off"
+internal const val VOICE_OFF_TAP = "$MIC_OFF, tap to turn on"

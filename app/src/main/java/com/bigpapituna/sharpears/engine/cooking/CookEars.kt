@@ -1,6 +1,6 @@
 package com.bigpapituna.sharpears.engine.cooking
 
-/** cook-audit: what a tap on the session's "Voice off" chip does. */
+/** cook-audit: what a tap on the session's "Mic off" chip does. */
 enum class EarTap { ASK, RETRY }
 
 /**
@@ -14,6 +14,6 @@ object CookEars {
      */
     fun askOnOpen(allowed: Boolean, askedBefore: Boolean): Boolean = !allowed && !askedBefore
 
-    /** The "Voice off" chip, tapped: ask for the mic when it is not allowed, else a fresh recogniser (it switched itself off). */
+    /** The "Mic off" chip, tapped: ask for the mic when it is not allowed, else a fresh recogniser (it switched itself off). */
     fun onChipTap(allowed: Boolean): EarTap = if (allowed) EarTap.RETRY else EarTap.ASK
 }

@@ -55,7 +55,7 @@ class KitchenStore(context: Context, val profileId: String) {
     var lastPick: String?
         get() = p.getString("pick", null)
         set(v) { p.edit { if (v.isNullOrEmpty()) remove("pick") else putString("pick", v) } }
-    /** cook-audit: a cook session has asked this profile for the microphone once (after that only the "Voice off" chip asks). */
+    /** cook-audit: a cook session has asked this profile for the microphone once (after that only the "Mic off" chip asks). */
     var micAsked: Boolean
         get() = p.getString("mic_asked", null) == "yes"
         set(v) { p.edit { if (v) putString("mic_asked", "yes") else remove("mic_asked") } }

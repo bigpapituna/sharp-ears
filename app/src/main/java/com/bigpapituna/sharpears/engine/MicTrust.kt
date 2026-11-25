@@ -82,7 +82,7 @@ object MicTrust {
     fun kitchenCard(): MicCardCopy = MicCardCopy(KITCHEN_TITLE, KITCHEN_WHY, listOf(
         TrustSection("What it listens for", "Short commands like next, back, repeat and how long, only while a cook is open on screen, never in the background."),
         TrustSection("What happens to the sound", "Your phone's own speech recognition turns what it hears into words. Sharp Ears keeps none of the sound and sends none of it anywhere."),
-        TrustSection("Cooking without the mic", "Use the buttons. Tap \"Voice off\" at the top of a step to turn voice on later."),
+        TrustSection("Cooking without the mic", "Use the buttons. Tap \"Mic off\" at the top of a step to turn voice commands on later."),
     ), ALLOW, NOT_NOW, CLOSE)
 
     /** 2.17 (audit H1): the short card's title and its link to the whole card. */

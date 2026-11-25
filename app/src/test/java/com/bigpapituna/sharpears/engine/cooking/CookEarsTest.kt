@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** cook-audit item 4: the kitchen asks for the microphone once by itself, then only when the "Voice off" chip is tapped. */
+/** cook-audit item 4: the kitchen asks for the microphone once by itself, then only when the "Mic off" chip is tapped. */
 class CookEarsTest {
     @Test fun theFirstCookWithoutTheMicAsksOnceAndNeverNags() {
         // A profile's cooks in turn: what the session does as each opens, and the kitchen file's flag after it.
@@ -27,7 +27,7 @@ class CookEarsTest {
         assertTrue("next" in c.lead && "microphone" in c.lead)
         assertFalse("never the piano's words", Regex("(?i)piano|notes you play|MIDI|keys").containsMatchIn(c.all))
         assertTrue("says no sound is kept or sent", "keeps none of the sound and sends none of it anywhere" in c.all)
-        assertTrue("says how to turn it on later", "Voice off" in c.all)
+        assertTrue("says how to turn it on later", "Mic off" in c.all)
         assertEquals(MicTrust.ALLOW, c.allow); assertEquals(MicTrust.NOT_NOW, c.notNow)
         // The card's copy rules (MicTrustTest.copyRules): no dashes, sentence-case headings.
         assertFalse(c.all.contains(Char(0x2014)) || c.all.contains(Char(0x2013)) || c.all.contains(" - "))
