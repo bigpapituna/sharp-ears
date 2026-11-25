@@ -4,6 +4,11 @@
     <!-- The daily practice reminder: a notification (asked for when the reminder is switched on), set again after a restart. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- cook-audit: a kitchen timer's alarm at its end while the cook is off screen (reminder/KitchenAlarm.kt), exact where the
+         app may set one: USE_EXACT_ALARM from Android 13 (granted at install; Play allows it for timer and alarm apps), and
+         SCHEDULE_EXACT_ALARM on Android 12 only. Without either the alarm is inexact (setAndAllowWhileIdle). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <!-- Tutorial videos stream through YouTube's embedded player. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Reports go out only on Wi-Fi or another unmetered network (data/Reporter.kt). -->
@@ -65,7 +70,10 @@
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
-        <!-- The parent brief by email (reminder/EmailJob.kt): one alarm for the family, set again after a restart, a new time zone or a clock set by hand. -->
+        <!-- cook-audit: a kitchen timer's alarm went off: "Time's up" posted unless the cook is on screen (reminder/KitchenAlarm.kt). -->
+        <receiver android:name=".reminder.KitchenAlarmReceiver" android:exported="false" />
+        <!-- The parent brief by email (reminder/EmailJob.kt)
+: one alarm for the family, set again after a restart, a new time zone or a clock set by hand. -->
         <receiver android:name=".reminder.EmailReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

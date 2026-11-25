@@ -29,7 +29,7 @@ class CookAuditWiringTest {
         val voiceBranch = s.indexOf("if (due.isNotEmpty() && !voice.extraTalking.value) {")
         assertTrue(ring in 1 until voiceBranch)
         assertTrue("val sounded = com.bigpapituna.sharpears.audio.Stage.timerUp()" in s)
-        assertTrue("if (phase == Phase.COOK) timers = CookTimers.ack(timers, quietFrom)" in s)
+        assertTrue("if (phase == Phase.COOK) putAway(CookTimers.ack(timers, quietFrom))" in s)
         assertTrue("Text(if (up) CookTimers.UP else CookPace.clock(left)" in s)
         val stage = src("audio/Stage.kt")
         assertTrue("setUsage(AudioAttributes.USAGE_ALARM)" in stage && "p.ding = it.load(app, R.raw.stage_ding, 1)" in stage)
@@ -45,5 +45,28 @@ class CookAuditWiringTest {
         // The retry clears the OFF state that open(), listen() and resume() stop on.
         val ears = src("ui/cooking/CookListener.kt")
         assertTrue("paused = false; retries = 0; generation++\n        state = EarState.STARTING" in ears)
+    }
+
+    /** Item 6: a running timer's alarm, exact where allowed, its receiver not exported; cancelled as it is put away or the cook ends. */
+    @Test fun aTimerOffScreenHasAnAlarm() {
+        val manifest = File("src/main/AndroidManifest.xml").readText()
+        assertTrue("<uses-permission android:name=\"android.permission.USE_EXACT_ALARM\" />" in manifest)
+        assertTrue("<uses-permission android:name=\"android.permission.SCHEDULE_EXACT_ALARM\" android:maxSdkVersion=\"32\" />" in manifest)
+        assertTrue("<receiver android:name=\".reminder.KitchenAlarmReceiver\" android:exported=\"false\" />" in manifest)
+        val alarm = src("reminder/KitchenAlarm.kt")
+        assertTrue("val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()" in alarm)
+        assertTrue("setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, t.endsAt, pi)" in alarm &&
+            "setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, t.endsAt, pi)" in alarm)
+        assertTrue("if (KitchenAlarm.inFront) {" in alarm && "if (!Reminder.canNotify(context))" in alarm)
+        // The session: set as the step's timer starts (and the permission asked once), again after a recreate; down when put
+        // away, at the finish and on leaving.
+        assertTrue("?.let { KitchenAlarm.schedule(context, it); askNotify() }" in s)
+        assertTrue("CookTimers.running(timersNow, SystemClock.elapsedRealtime()).forEach { KitchenAlarm.schedule(context, it) }" in s)
+        assertTrue(".forEach { KitchenAlarm.cancel(context, it.step) }\n        timers = next" in s)
+        assertTrue("LaunchedEffect(phase == Phase.FINISH) { if (phase == Phase.FINISH) KitchenAlarm.cancelAll(context, steps.size) }" in s)
+        assertTrue("else KitchenAlarm.cancelAll(context, steps.size)" in s)
+        assertTrue("if (android.os.Build.VERSION.SDK_INT < 33 || Reminder.canNotify(context) || kitchen.notifyAsked) return" in s)
+        // Every clear goes through putAway.
+        assertTrue("timers = CookTimers.clear(" !in s && "timers = CookTimers.ack(" !in s)
     }
 }

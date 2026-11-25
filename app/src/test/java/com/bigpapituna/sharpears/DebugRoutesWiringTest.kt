@@ -20,7 +20,8 @@ class DebugRoutesWiringTest {
     @Test fun onlyTheKnownDoorsReadIntentExtras() {
         val readers = root.walkTopDown().filter { it.extension == "kt" && readsExtras.containsMatchIn(it.readText()) }
             .map { it.relativeTo(root).invariantSeparatorsPath }.toSortedSet()
-        assertEquals(sortedSetOf("MainActivity.kt", "reminder/BriefReminder.kt", "ui/brief/BriefDemo.kt", "ui/brief/email/EmailDemo.kt",
+        // cook-audit: reminder/KitchenAlarm.kt is a kitchen timer's own alarm receiver (not exported): the step it set, read back.
+        assertEquals(sortedSetOf("MainActivity.kt", "reminder/BriefReminder.kt", "reminder/KitchenAlarm.kt", "ui/brief/BriefDemo.kt", "ui/brief/email/EmailDemo.kt",
             "ui/pup/PupDebug.kt", "ui/skin/SkinDemo.kt", "ui/theory/TheoryScreen.kt", "ui/world/WorldDemo.kt"), readers)
     }
 

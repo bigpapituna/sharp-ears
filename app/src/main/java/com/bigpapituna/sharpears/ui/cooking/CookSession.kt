@@ -122,6 +122,8 @@ import com.bigpapituna.sharpears.engine.cooking.Taste
 import com.bigpapituna.sharpears.engine.playground.Game
 import com.bigpapituna.sharpears.engine.praise.PaceBag
 import com.bigpapituna.sharpears.extras.Extras
+import com.bigpapituna.sharpears.reminder.KitchenAlarm
+import com.bigpapituna.sharpears.reminder.Reminder
 import com.bigpapituna.sharpears.ui.ChunkyButton
 import com.bigpapituna.sharpears.ui.LessonDeps
 import com.bigpapituna.sharpears.ui.Numeric
@@ -255,6 +257,11 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         }
         voice.speak(line, interrupt = interrupt)
     }
+    /** cook-audit: the timers after a clear or an ack; one just put away has its alarm and notification taken down (KitchenAlarm). */
+    fun putAway(next: List<KitchenTimer>) {
+        next.filter { n -> n.cleared && timers.none { it.step == n.step && it.cleared } }.forEach { KitchenAlarm.cancel(context, it.step) }
+        timers = next
+    }
     fun dropCard(why: String) { card?.let { Log.d(TAG, "cook: step ${it.step + 1} ${it.kind.name.lowercase()} card ${it.id} left ($why)"); card = null } }
 
     /** cook-two: the pair's line as the session opens, once (not QUIET). */
@@ -313,7 +320,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} next by $by after ${(t - stepAt) / 100 / 10.0} s " +
             "(expected ${step.seconds} s): ${pace?.name?.lowercase() ?: "untimed"}${line?.let { " \"$it\"" } ?: ""}")
         line?.let { say(it, interrupt = true) }
-        timers = CookTimers.clear(timers, at, t)
+        putAway(CookTimers.clear(timers, at, t))
         if (at == steps.lastIndex) {
             stars = CookPace.stars(paces)
             Log.d(TAG, "cook: ${recipe.id} finished, ${paces.count { it == Pace.LATE }} step(s) over double time, $stars stars")
@@ -338,7 +345,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     fun back(by: String) {
         if (phase != Phase.COOK || view == 0) return
         view = CookPace.back(view); peek = -1
-        timers = CookTimers.clear(timers, view, SystemClock.elapsedRealtime())
+        putAway(CookTimers.clear(timers, view, SystemClock.elapsedRealtime()))
         Log.d(TAG, "cook: back to step ${view + 1} by $by (cooking step ${at + 1})")
     }
     /** cook-play: a wait moment from the bag (every one before any repeats, per profile), on a card, its question said. */
@@ -367,7 +374,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     fun command(c: CookCommand, by: String) {
         quietFrom = SystemClock.elapsedRealtime()
         // cook-audit: anything the cook says or taps means the screen was seen: a timer that is up is put away.
-        if (phase == Phase.COOK) timers = CookTimers.ack(timers, quietFrom)
+        if (phase == Phase.COOK) putAway(CookTimers.ack(timers, quietFrom))
         when {
             phase == Phase.PREP -> when (c) {
                 CookCommand.NEXT, CookCommand.YES, CookCommand.YES_CHEF -> start(by)
@@ -413,6 +420,16 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
     val onCommand by rememberUpdatedState(::command)
 
+    // cook-audit: the first timer a profile starts asks for notifications (Android 13 on), once: an alarm off screen needs them.
+    val notifyAsk = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        Log.d(TAG, "cook: notifications ${if (ok) "allowed" else "not allowed"} for the timers")
+    }
+    fun askNotify() {
+        if (android.os.Build.VERSION.SDK_INT < 33 || Reminder.canNotify(context) || kitchen.notifyAsked) return
+        kitchen.notifyAsked = true
+        Log.d(TAG, "cook: asking for notifications (the first timer)")
+        notifyAsk.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
     // The mic is the session's: the note matcher must not hold it too.
     // cook-play: the card's answers are heard while it waits for one (CookPlay.ears), never otherwise.
     val picks by rememberUpdatedState(CookPlay.ears(card, play))
@@ -459,6 +476,27 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     LaunchedEffect(phase == Phase.PREP) { if (phase == Phase.PREP) { Log.d(TAG, "cook: ${recipe.id} prep, ${needs.size} things, talk ${talk.name.lowercase()}"); if (talk != CookTalk.QUIET) { greetTwo(); say(PREP_LINE) } } }
     // QA-2.21 K-02: the mic closes at the finish, not when the screen goes (the camera and the rating come first).
     LaunchedEffect(phase == Phase.FINISH) { if (phase == Phase.FINISH) ears.release() }
+    // cook-audit: a finished cook has no timers: their alarms and notifications go.
+    LaunchedEffect(phase == Phase.FINISH) { if (phase == Phase.FINISH) KitchenAlarm.cancelAll(context, steps.size) }
+    // cook-audit: whether the cook is on screen (an alarm that fires then posts nothing: the chime has it); back on screen, a
+    // posted "Time's up" goes (the chips say it). A recreate or a restore sets every running timer's alarm again; leaving the
+    // cook takes them all down, but not when Android only destroys the activity behind the cook's back (they still go off).
+    val life = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    val timersNow by rememberUpdatedState(timers)
+    DisposableEffect(life) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_START) { KitchenAlarm.inFront = true; KitchenAlarm.clearPosted(context, steps.size) }
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) KitchenAlarm.inFront = false
+        }
+        life.lifecycle.addObserver(obs)
+        if (phase == Phase.COOK) CookTimers.running(timersNow, SystemClock.elapsedRealtime()).forEach { KitchenAlarm.schedule(context, it) }
+        onDispose {
+            life.lifecycle.removeObserver(obs); KitchenAlarm.inFront = false
+            val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()
+            val behindTheBack = life.lifecycle.currentState == androidx.lifecycle.Lifecycle.State.DESTROYED && activity?.isFinishing == false
+            if (behindTheBack) Log.d(TAG, "cook: activity destroyed, the timers' alarms stay") else KitchenAlarm.cancelAll(context, steps.size)
+        }
+    }
     // Each step: said as it opens, its clock started, its timer (if it has one) started.
     LaunchedEffect(at, phase == Phase.COOK) {
         if (phase != Phase.COOK) return@LaunchedEffect
@@ -468,6 +506,9 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         val step = steps[at]
         stepAt = t; quietFrom = t; checkedIn = false; asking = false; asks = 0
         if (step.timer) timers = CookTimers.start(timers, at, step.seconds, CookTimers.shortName(step.text), t)
+        // cook-audit: its alarm for when the cook is off screen, and (Android 13 on, the first timer a profile starts) the
+        // notification permission that alarm needs.
+        if (step.timer) timers.firstOrNull { it.step == at && t < it.endsAt }?.let { KitchenAlarm.schedule(context, it); askNotify() }
         Log.d(TAG, "cook: ${recipe.id} step ${at + 1}/${steps.size} (${step.seconds} s${if (step.timer) ", timer \"${CookTimers.shortName(step.text) ?: "step ${at + 1}"}\", ${timers.count { now < it.endsAt }} running" else ""}${if (step.checkIn > 0) ", check-in ${step.checkIn} s" else ""}${if (together) ", ${CookTwo.whose(at, swapped).name.lowercase()}" else ""})")
         // cook-two: the pair greeted as the session opens (a dish with no checklist); as the turn changes, the step handed over first.
         if (together) {
@@ -508,6 +549,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 if (ring.isNotEmpty()) {
                     timers = CookTimers.rung(timers, ring)
                     val sounded = com.bigpapituna.sharpears.audio.Stage.timerUp()
+                    // cook-audit: on screen the chime had it; its alarm would post nothing, so it goes now.
+                    if (KitchenAlarm.inFront) ring.forEach { KitchenAlarm.cancel(context, it.step) }
                     haptics.success()        // cook-motion: once as a timer ends (its chip and clock pulse until seen)
                     Log.d(TAG, "cook: timer chime for step ${ring.joinToString { "${it.step + 1}" }}${if (sounded) "" else " (no sound bank)"}")
                 }
@@ -559,7 +602,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         if (phase == Phase.COOK) StepBar(steps, at, view, timers, now, still) { t ->
             Log.d(TAG, "cook: step bar, step ${t.step + 1}'s timer tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
             view = t.step
-            timers = CookTimers.clear(timers, t.step, now)
+            putAway(CookTimers.clear(timers, t.step, now))
         }
         // 2.32.0: on the checklist and the finish, what the voice could not say shows over them (the pair's start, the dinner's stars line).
         if (phase != Phase.COOK && shownLines.isNotEmpty()) ShownCard(shownLines.map { it.first }, Modifier.heightIn(max = 160.dp))
@@ -575,7 +618,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 if (bar.size > 1 || bar.singleOrNull()?.step?.let { it != view } == true) TimerBar(bar, now, view) { t ->
                     Log.d(TAG, "cook: timer of step ${t.step + 1} tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
                     view = t.step
-                    timers = CookTimers.clear(timers, t.step, now)
+                    putAway(CookTimers.clear(timers, t.step, now))
                 }
                 val shown = card?.takeIf { it.step == view }
                 // cook-motion: what an extra showed last, so it can leave with its words (they empty before it has gone).

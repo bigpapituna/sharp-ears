@@ -38,6 +38,19 @@ class CookTimersTest {
         assertEquals(emptyList<KitchenTimer>(), CookTimers.toRing(CookTimers.rung(t, CookTimers.toRing(t, 900_000)), 900_250))
     }
 
+    /** cook-audit item 6: the timers that hold an alarm, and the notification's words. */
+    @Test fun runningTimersHoldAnAlarmAndItSaysWhichStep() {
+        var t = CookTimers.start(emptyList(), 2, 60, "rice", now = 0)
+        t = CookTimers.start(t, 4, 300, null, now = 10_000)
+        assertEquals("both counting", listOf(2, 4), CookTimers.running(t, 59_999).map { it.step })
+        assertEquals("the rice is up: no alarm left to set for it", listOf(4), CookTimers.running(t, 60_000).map { it.step })
+        assertEquals(emptyList<KitchenTimer>(), CookTimers.running(t, 310_000))
+        assertEquals("Rice, step 3", CookTimers.alarmText(2, CookTimers.label(t[0])))
+        assertEquals("Step 5", CookTimers.alarmText(4, CookTimers.label(t[1])))
+        assertEquals("a name already with its step", "Steaks, step 6", CookTimers.alarmText(5, "Steaks, step 6"))
+        assertEquals("Step 1", CookTimers.alarmText(0, null))
+    }
+
     @Test fun twoTimersRunAtOnceAndEachIsSaidOnce() {
         var t = CookTimers.start(emptyList(), 4, 360, "onion", now = 0)
         t = CookTimers.start(t, 4, 360, "onion", now = 50_000)          // back on step 5: not started again

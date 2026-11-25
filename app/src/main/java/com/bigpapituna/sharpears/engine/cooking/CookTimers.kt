@@ -50,6 +50,20 @@ object CookTimers {
     /** cook-audit: an ended timer's chip, until it is seen (it said "Up"). */
     const val UP = "Time's up"
 
+    /** cook-audit: the timers still counting at [now]: each has a system alarm at its end (reminder/KitchenAlarm.kt). */
+    fun running(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { now < it.endsAt }
+
+    /**
+     * cook-audit: the off-screen notification's words under "Time's up": the bar's label and the step ("Onion, step 5"), or the
+     * step alone when the label is only that ("Step 5", "Steaks, step 6" as it is).
+     */
+    fun alarmText(step: Int, label: String?): String = when {
+        label.isNullOrBlank() || label.equals("Step ${step + 1}", ignoreCase = true) -> "Step ${step + 1}"
+        label.contains("step ${step + 1}", ignoreCase = true) -> label
+        else -> "$label, step ${step + 1}"
+    }
+
+
     /** What the bar shows: every timer not cleared
 , the one ending soonest first (ended ones lead). */
     fun shown(timers: List<KitchenTimer>): List<KitchenTimer> = timers.filter { !it.cleared }.sortedBy { it.endsAt }

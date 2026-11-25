@@ -44,6 +44,10 @@ class KitchenStore(context: Context, val profileId: String) {
     var micAsked: Boolean
         get() = p.getString("mic_asked", null) == "yes"
         set(v) { p.edit { if (v) putString("mic_asked", "yes") else remove("mic_asked") } }
+    /** cook-audit: the first timer this profile started asked for notifications (Android 13 on), once. */
+    var notifyAsked: Boolean
+        get() = p.getString("notify_asked", null) == "yes"
+        set(v) { p.edit { if (v) putString("notify_asked", "yes") else remove("notify_asked") } }
     /** Where the plates' photos are kept (the camera writes there through the FileProvider, res/xml/file_paths.xml). */
     val photos: File = File(context.filesDir, "cookbook").apply { mkdirs() }
 
