@@ -35,4 +35,25 @@ object KitchenHello {
         !answered(intro) -> Card.INTRO
         else -> Card.REPLAY
     }
+
+    /**
+     * cook-hello 2, a decision for Roy (sharp-ears-audit/REPORT.md, "Decisions for you" 4): a grown-up who opens the kitchen for
+     * the first time with the coach off is offered Liam, once, on one card. false (or dropping this commit) takes it out whole.
+     */
+    const val OFFER_VOICE = true
+
+    /** Cookbook.extra key: the offer was answered Not now (or its notice or question closed without going on); absent until then. */
+    const val OFFER_KEY = "hello_offer"
+    const val NOT_NOW = "not_now"
+
+    /**
+     * The offer of the coach shows for [audience]: cooking is theirs, no voice is chosen ([voiceChosen]), the Plain look is off,
+     * it was never answered, and the kitchen is new to them ([cookedBefore]: no cook logged), or the offered voice's download
+     * runs or failed ([pending]: the card shows how it goes until the voice is on). Only while [on] ([OFFER_VOICE]).
+     */
+    fun offers(audience: Audience, voiceChosen: Boolean, plain: Boolean, answered: Boolean, cookedBefore: Boolean, pending: Boolean,
+               on: Boolean = OFFER_VOICE): Boolean = when {
+        !on || !cooks(audience) || voiceChosen || plain || answered -> false
+        else -> pending || !cookedBefore
+    }
 }

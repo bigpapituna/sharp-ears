@@ -44,6 +44,9 @@ import com.bigpapituna.sharpears.BuildConfig
 import com.bigpapituna.sharpears.R
 import com.bigpapituna.sharpears.TAG
 import com.bigpapituna.sharpears.data.KitchenStore
+import com.bigpapituna.sharpears.data.Prefs
+import com.bigpapituna.sharpears.ui.LocalPlain
+import com.bigpapituna.sharpears.ui.family.LocalParentGate
 import com.bigpapituna.sharpears.engine.cooking.KitchenHello
 import com.bigpapituna.sharpears.ui.ChunkyButton
 import com.bigpapituna.sharpears.ui.cooking.HostedVideo
@@ -102,7 +105,7 @@ internal fun kitchenHelloShown(kitchen: KitchenStore): Boolean {
     if (narrates) LaunchedEffect(Unit) { LiamIntro.ask() }
     val kv = kitchen.version.intValue
     val intro = remember(kv) { kitchen.book.extra(KitchenHello.INTRO_KEY) }
-    return KitchenHello.card(me.audience, narrates, LiamIntro.there.value, intro) != KitchenHello.Card.NONE
+    return KitchenHello.card(me.audience, narrates, LiamIntro.there.value, intro) != KitchenHello.Card.NONE || offer(kitchen, prefs) != null
 }
 
 /**
@@ -123,13 +126,16 @@ internal fun KitchenHelloPart(kitchen: KitchenStore, onIntro: (watched: Boolean,
     val intro = remember(kv) { kitchen.book.extra(KitchenHello.INTRO_KEY) }
     val card = KitchenHello.card(me.audience, narrates, LiamIntro.there.value, intro)
     var playing by remember { mutableStateOf<Boolean?>(null) }     // a play open: is it a replay?
+    // cook-hello 2: the coach off, a grown-up new to the kitchen: the offer of Liam instead (KitchenHello.offers).
+    val offered = offer(kitchen, prefs)
     fun answer(how: String) { kitchen.book.setExtra(KitchenHello.INTRO_KEY, how); Log.d(TAG, "coach: intro $how by ${me.id}") }
     val still = reducedMotion()
     // The row appears with the card in it: a fade and a short grow, so the shelves below move down, not jump (none with reduced motion).
     val enter = remember { MutableTransitionState(still) }.apply { targetState = true }
     AnimatedVisibility(enter, enter = if (still) EnterTransition.None else fadeIn(tween(150)) + expandVertically(tween(220, easing = FastOutSlowInEasing))) {
+        if (offered != null) OfferCard(kitchen, prefs, offered)
         // The intro answered: the card gives way to the small replay, a cross-fade as the row shrinks.
-        AnimatedContent(card, transitionSpec = {
+        else AnimatedContent(card, transitionSpec = {
             if (still) EnterTransition.None togetherWith ExitTransition.None
             else (fadeIn(tween(150)) togetherWith fadeOut(tween(120))).using(SizeTransform(clip = false) { _, _ -> tween(220, easing = FastOutSlowInEasing) })
         }, label = "hello") { shown ->
@@ -153,6 +159,69 @@ internal fun KitchenHelloPart(kitchen: KitchenStore, onIntro: (watched: Boolean,
             VideoEnd.FAILED -> LiamIntro.failed()
         }
     }
+}
+
+/** cook-hello 2: the voice the kitchen offers ([voice]: Liam, else the build's first) and its download's state, while the offer stands. */
+internal class Offer(val voice: String, val pack: VoicePacks.State?)
+
+/** cook-hello 2: Liam's id (assets/coach/male_us). */
+private const val LIAM = "male_us"
+
+/** cook-hello 2: the offer of Liam for the profile open (KitchenHello.offers), or null. */
+@Composable
+private fun offer(kitchen: KitchenStore, prefs: Prefs): Offer? {
+    val me = LocalProfile.current
+    val voices = remember { CoachHost.voices() }
+    val voice = (voices.firstOrNull { it.id == LIAM } ?: voices.firstOrNull())?.id ?: return null
+    val pv = prefs.version.intValue
+    val kv = kitchen.version.intValue
+    val chosen = remember(pv) { CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), voices.map { it.id }) != null }
+    val answered = remember(kv) { kitchen.book.extra(KitchenHello.OFFER_KEY) != null }
+    val cooked = remember(kv) { kitchen.book.cooks().isNotEmpty() }
+    val pack = VoicePacks.states[voice]
+    return if (KitchenHello.offers(me.audience, chosen, LocalPlain.current.on, answered, cooked, pending = pack != null)) Offer(voice, pack) else null
+}
+
+/** cook-hello 2: the words of the kitchen's offer. */
+internal object OfferCopy {
+    const val TITLE = "Cook with Liam?"
+    const val LINE = "A grown-up voice that talks you through every step and listens for \"next\". Flirty, never explicit, and for adults " +
+        "only. He stays off unless you turn him on."
+    const val YES = "Turn Liam on"
+    const val NO = "Not now"
+    fun loading(fraction: Float?) = "Getting Liam's voice ready" + (fraction?.let { ", ${(it * 100).toInt()}%" } ?: "")
+    const val FAILED = "Liam's voice did not download. Try again, or later from Settings, Playing, Coach voice."
+}
+
+/**
+ * cook-hello 2: "Cook with Liam?" at the top of Tonight. Turn Liam on goes the way Settings does, and nowhere else: the parent
+ * gate (LocalParentGate.guard), then CoachTurnOn: the adults-only notice once, how he should talk to you once, the 60 MB pack
+ * downloaded when it is not on the phone (the card shows its progress, and a failed one can be tried again). Not now, or
+ * closing the notice or the question, answers the offer for good; Settings keeps the way on.
+ */
+@Composable
+private fun OfferCard(kitchen: KitchenStore, prefs: Prefs, offer: Offer) {
+    val gate = LocalParentGate.current
+    val turn = rememberTurnOn(prefs)
+    fun notNow(why: String) { kitchen.book.setExtra(KitchenHello.OFFER_KEY, KitchenHello.NOT_NOW); Log.d(TAG, "coach: kitchen offer, $why") }
+    turn.declined = { notNow("declined in the notice or the question") }
+    val c = MaterialTheme.colorScheme
+    val pack = offer.pack
+    Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp).clip(MaterialTheme.shapes.large)
+        .background(c.surfaceContainerHigh).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(OfferCopy.TITLE, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        Text(when (pack) {
+            is VoicePacks.State.Loading -> OfferCopy.loading(pack.fraction)
+            VoicePacks.State.Failed -> OfferCopy.FAILED
+            null -> OfferCopy.LINE
+        }, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        if (pack !is VoicePacks.State.Loading) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ChunkyButton(onClick = { Log.d(TAG, "coach: kitchen offer, turn on"); gate.guard { turn.proceed(offer.voice) } }) { Text(OfferCopy.YES) }
+            if (pack == null) TextButton(onClick = { notNow("not now") }, Modifier.heightIn(min = 48.dp)) { Text(OfferCopy.NO) }
+        }
+    }
+    turn.Dialogs()
 }
 
 /** "Meet Liam": what it is in a line, Play (the screen's main action) and Skip. */
