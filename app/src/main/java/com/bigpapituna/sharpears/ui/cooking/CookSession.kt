@@ -366,6 +366,8 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     }
     fun command(c: CookCommand, by: String) {
         quietFrom = SystemClock.elapsedRealtime()
+        // cook-audit: anything the cook says or taps means the screen was seen: a timer that is up is put away.
+        if (phase == Phase.COOK) timers = CookTimers.ack(timers, quietFrom)
         when {
             phase == Phase.PREP -> when (c) {
                 CookCommand.NEXT, CookCommand.YES, CookCommand.YES_CHEF -> start(by)
@@ -431,6 +433,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val view0 = LocalView.current
     DisposableEffect(ears) {
         if (deps.mic.source.value != null) { deps.mic.stop(); Log.d(TAG, "cook: piano mic stopped, the session owns the mic") }
+        com.bigpapituna.sharpears.audio.Stage.init(context)      // cook-audit: the timers' chime (the bank is loaded once a process)
         val allowed = deps.mic.hasPermission()
         ears.open(allowed)
         if (CookEars.askOnOpen(allowed, kitchen.micAsked)) { kitchen.micAsked = true; Log.d(TAG, "cook: asking for the microphone (the first cook without it)"); micAsk.ask() }
@@ -499,12 +502,20 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             // 2.32.0 walk fix: only while cooking; a finished cook shows no timers and says no "Time's up".
             if (phase == Phase.COOK) {
                 val due = CookTimers.due(timers, now)
+                // cook-audit: the timer's own chime as it ends, at once (not the voice's queue: never late, never cut off by a tap,
+                // with Spoken guidance off too); its chip reads "Time's up" until the cook has seen it (CookTimers.ack).
+                val ring = CookTimers.toRing(timers, now)
+                if (ring.isNotEmpty()) {
+                    timers = CookTimers.rung(timers, ring)
+                    val sounded = com.bigpapituna.sharpears.audio.Stage.timerUp()
+                    haptics.success()        // cook-motion: once as a timer ends (its chip and clock pulse until seen)
+                    Log.d(TAG, "cook: timer chime for step ${ring.joinToString { "${it.step + 1}" }}${if (sounded) "" else " (no sound bank)"}")
+                }
                 // 2.30.0: the build's extra talking through the speaker (Voice.extraTalking: a coach line, or the voice note on
                 // the finish screen, Extras.CookNote) is not talked over: a timer's line waits for its end, then is said.
                 if (due.isNotEmpty() && !voice.extraTalking.value) {
                     voiceAt = now
                     timers = CookTimers.said(timers, due)
-                    haptics.success()        // cook-motion: once as a timer ends (its chip and clock pulse until seen)
                     due.forEach { t -> CookTimers.line(t).let { Log.d(TAG, "cook: step ${t.step + 1} timer up: \"$it\""); say(it) } }
                     if (talk == CookTalk.CHATTY && phase == Phase.COOK && asks == 0 && due.any { it.step == at }) ask("its timer ended")
                 }
@@ -839,7 +850,8 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
                 Spacer(Modifier.size(6.dp))
                 Text(CookTimers.label(t), style = MaterialTheme.typography.labelLarge, color = ink)
                 Spacer(Modifier.size(8.dp))
-                Text(if (up) "Up" else CookPace.clock(left), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = ink)
+                Text(if (up) CookTimers.UP else CookPace.clock(left), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = ink)
+
             }
         } }
     }

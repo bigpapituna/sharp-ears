@@ -13,6 +13,31 @@ class CookTimersTest {
         @BeforeClass @JvmStatic fun bind() { Recipes.read = { File("src/main/assets/cooking", it).readText() } }
     }
 
+    /**
+     * cook-audit item 5: a timer chimes once as it ends, whatever the voice does: an interrupting tap that cleared the spoken
+     * line's queue, or the voice switched off, does not stop it; its chip says "Time's up" until the cook has seen the screen.
+     */
+    @Test fun aTimerChimesAtOnceAndStaysUpUntilSeen() {
+        var t = CookTimers.start(emptyList(), 2, 60, "rice", now = 0)
+        t = CookTimers.start(t, 4, 300, "sauce", now = 10_000)
+        assertEquals("nothing yet", emptyList<KitchenTimer>(), CookTimers.toRing(t, 59_999))
+        // The rice ends while the voice is busy: the line waits (said stays false), the chime does not.
+        val ring = CookTimers.toRing(t, 60_000)
+        assertEquals(listOf(2), ring.map { it.step })
+        t = CookTimers.rung(t, ring)
+        assertEquals("chimes once", emptyList<KitchenTimer>(), CookTimers.toRing(t, 61_000))
+        assertEquals("the spoken line still comes after", listOf(2), CookTimers.due(t, 61_000).map { it.step })
+        // The chip stays up (an interrupting tap that drops the queued line changes nothing here) until the cook is seen to act.
+        assertEquals(listOf(2, 4), CookTimers.shown(t).map { it.step })
+        assertEquals("Time's up", CookTimers.UP)
+        t = CookTimers.ack(t, 62_000)
+        assertEquals("seen: off the bar, the running one stays", listOf(4), CookTimers.shown(t).map { it.step })
+        assertTrue("ack never puts away a running timer", !t.single { it.step == 4 }.cleared)
+        // The sauce, later: its own chime, once.
+        assertEquals(listOf(4), CookTimers.toRing(t, 900_000).map { it.step })
+        assertEquals(emptyList<KitchenTimer>(), CookTimers.toRing(CookTimers.rung(t, CookTimers.toRing(t, 900_000)), 900_250))
+    }
+
     @Test fun twoTimersRunAtOnceAndEachIsSaidOnce() {
         var t = CookTimers.start(emptyList(), 4, 360, "onion", now = 0)
         t = CookTimers.start(t, 4, 360, "onion", now = 50_000)          // back on step 5: not started again

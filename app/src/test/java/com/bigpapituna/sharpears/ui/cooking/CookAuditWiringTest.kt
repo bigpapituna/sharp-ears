@@ -23,6 +23,18 @@ class CookAuditWiringTest {
         assertTrue("BackHandler { voice.stop(); leave() }" in src("MainActivity.kt"))
     }
 
+    /** Item 5: the chime is rung from the clock before (and outside) the voice's branch; any command puts an ended timer away. */
+    @Test fun aTimerChimesOutsideTheVoice() {
+        val ring = s.indexOf("val ring = CookTimers.toRing(timers, now)")
+        val voiceBranch = s.indexOf("if (due.isNotEmpty() && !voice.extraTalking.value) {")
+        assertTrue(ring in 1 until voiceBranch)
+        assertTrue("val sounded = com.bigpapituna.sharpears.audio.Stage.timerUp()" in s)
+        assertTrue("if (phase == Phase.COOK) timers = CookTimers.ack(timers, quietFrom)" in s)
+        assertTrue("Text(if (up) CookTimers.UP else CookPace.clock(left)" in s)
+        val stage = src("audio/Stage.kt")
+        assertTrue("setUsage(AudioAttributes.USAGE_ALARM)" in stage && "p.ding = it.load(app, R.raw.stage_ding, 1)" in stage)
+    }
+
     /** Item 4: the kitchen asks through rememberMicAsk with its own card, once by itself, then from the chip. */
     @Test fun theKitchenAsksForTheMic() {
         assertTrue("rememberMicAsk(deps.mic, kitchen = true)" in s)

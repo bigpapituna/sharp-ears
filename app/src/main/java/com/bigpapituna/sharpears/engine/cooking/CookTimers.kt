@@ -6,7 +6,9 @@ package com.bigpapituna.sharpears.engine.cooking
  * after it ended, or its step left after it ended). 2.22.1 (review R-01): Serializable, so the session's saved state carries the
  * running timers through a recreate or a process death ([endsAt] is elapsedRealtime, which keeps counting).
  */
-data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false) : java.io.Serializable
+data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false,
+                        /** cook-audit: its chime has sounded (CookTimers.toRing). */
+                        val rung: Boolean = false) : java.io.Serializable
 
 /** The timers' bookkeeping, Android-free (CookTimersTest): every function takes the list and gives the new one. */
 object CookTimers {
@@ -30,7 +32,26 @@ object CookTimers {
     /** [due] ones marked said. */
     fun said(timers: List<KitchenTimer>, due: List<KitchenTimer>): List<KitchenTimer> = timers.map { t -> if (due.any { it.step == t.step }) t.copy(said = true) else t }
 
-    /** What the bar shows: every timer not cleared, the one ending soonest first (ended ones lead). */
+    /**
+     * cook-audit: the timers that have ended at [now] and not chimed yet. The chime is the timer's own (audio/Stage.timerUp), not
+     * the voice's queue: it sounds at once, whatever the voice is saying, and nothing the cook taps can drop it.
+     */
+    fun toRing(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { !it.rung && now >= it.endsAt }
+
+    /** [ring] ones marked rung. */
+    fun rung(timers: List<KitchenTimer>, ring: List<KitchenTimer>): List<KitchenTimer> = timers.map { t -> if (ring.any { it.step == t.step }) t.copy(rung = true) else t }
+
+    /**
+     * cook-audit: the cook has seen the screen (a command heard, Next or another button): every timer that has ended is put away,
+     * its chip's [UP] with it. A running one stays.
+     */
+    fun ack(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.map { if (!it.cleared && now >= it.endsAt) it.copy(cleared = true) else it }
+
+    /** cook-audit: an ended timer's chip, until it is seen (it said "Up"). */
+    const val UP = "Time's up"
+
+    /** What the bar shows: every timer not cleared
+, the one ending soonest first (ended ones lead). */
     fun shown(timers: List<KitchenTimer>): List<KitchenTimer> = timers.filter { !it.cleared }.sortedBy { it.endsAt }
 
     /** [step]'s timer off the bar once it has ended (a running one stays: it is still counting for you). */

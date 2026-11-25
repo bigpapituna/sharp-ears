@@ -76,6 +76,8 @@ object Stage {
     /** The pools and what was loaded into them. Sound and stream ids carry the pool in [POOL_BIT]. */
     private class Pools(val music: SoundPool, val effects: SoundPool) {
         fun of(id: Int): SoundPool = if (id and POOL_BIT != 0) effects else music
+        /** cook-audit: the kitchen timer's chime on the alarm stream ([timerUp]), so media volume at zero does not silence it. */
+        var alarm: SoundPool? = null; var ding = 0
         val raw = HashMap<Int, Int>()                     // R.raw id -> sound
         var accent = 0; var beat = 0; var drum = 0
         val kit = HashMap<PopPlay.Kit, Int>()
@@ -142,6 +144,8 @@ object Stage {
         p.drum = synth("pup-drum", drumSamples(), 48_000)
         for (kit in PopPlay.Kit.entries) p.kit[kit] = synth("band-${kit.name.lowercase()}", BandSounds.samples(kit), BandSounds.RATE)
         for (res in WORLD) p.raw[res] = p.effects.load(app, res, 1) or POOL_BIT
+        p.alarm = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build().also { p.ding = it.load(app, R.raw.stage_ding, 1) }
         pools = p
     }
 
@@ -197,7 +201,7 @@ object Stage {
         core.strings(emptyMap())                    // 2.22.1 (R-03): a set's ids belong to the pool going away
         settled.value = emptySet()                  // and the next pool loads its sets again (S-06)
         val p = synchronized(this) { pools.also { pools = null } } ?: return
-        p.music.release(); p.effects.release()
+        p.music.release(); p.effects.release(); p.alarm?.release()
     }
 
     // ---- the rule ------------------------------------------------------------------------------------------------------
@@ -268,7 +272,23 @@ object Stage {
     /** One of the band's kit sounds at [volume]. */
     fun band(kit: PopPlay.Kit, volume: Float) { val p = pools ?: return; core.effect(p.kit[kit] ?: return, volume) }
 
+    /**
+     * cook-audit: a kitchen timer is up: the stage's ding [TIMER_DINGS] times, [TIMER_GAP_MS] apart, on the alarm stream (the
+     * alarm volume; Do Not Disturb lets alarms through by default). Not the voice's queue, so never late and never cut off by a
+     * tap, and not App sound's or Spoken guidance's to switch off: it is the timer itself. Returns whether it sounded.
+     */
+    fun timerUp(): Boolean {
+        val p = pools ?: return false
+        val pool = p.alarm ?: return false
+        if (p.ding == 0) return false
+        repeat(TIMER_DINGS) { i -> main.postDelayed({ pool.play(p.ding, 1f, 1f, 1, 0, 1f) }, i * TIMER_GAP_MS) }
+        return true
+    }
+    const val TIMER_DINGS = 3
+    const val TIMER_GAP_MS = 380L
+
     /** One of the world's sounds (res/raw) at [volume] and [rate]. */
+
     fun world(res: Int, volume: Float, rate: Float = 1f): Boolean { val p = pools ?: return false; core.effect(p.raw[res] ?: return false, volume, rate); return true }
 
     private const val POOL_BIT = 1 shl 30
