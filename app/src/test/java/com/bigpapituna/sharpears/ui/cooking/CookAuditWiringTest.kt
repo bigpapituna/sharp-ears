@@ -119,4 +119,10 @@ class CookAuditWiringTest {
             assertTrue("p.stopWhenUnplugged = ::phonesOnly" in host && "ClipPlayer(" !in host.replace("ClipPlayer(c).also { p ->", ""))
         }
     }
+
+    /** Extra (session S3): the recogniser is told the commands are English, whatever the phone's language. */
+    @Test fun theRecogniserListensForEnglish() {
+        val ears = src("ui/cooking/CookListener.kt")
+        assertTrue(".putExtra(RecognizerIntent.EXTRA_LANGUAGE, COMMAND_LANGUAGE)" in ears && "const val COMMAND_LANGUAGE = \"en-US\"" in ears)
+    }
 }

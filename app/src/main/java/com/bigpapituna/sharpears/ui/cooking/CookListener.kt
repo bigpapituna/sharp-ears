@@ -101,6 +101,8 @@ class CookListener(private val context: Context, private val parse: (String) -> 
         if (paused || state == EarState.OFF) return
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            // cook-audit (session audit S3): the commands are English words; a phone set to French heard "next" in French.
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, COMMAND_LANGUAGE)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
             .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
@@ -115,7 +117,11 @@ class CookListener(private val context: Context, private val parse: (String) -> 
         release()
     }
 
-    private companion object { const val MAX_RETRIES = 5 }
+    internal companion object {
+        const val MAX_RETRIES = 5
+        /** The language the commands are in (CookCommand.of reads English words). */
+        const val COMMAND_LANGUAGE = "en-US"
+    }
 
     private val listener = object : RecognitionListener {
         private var gen = 0
