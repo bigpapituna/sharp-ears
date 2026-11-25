@@ -615,11 +615,6 @@
   "coach": "[warmly] Wash your hands, the board and the sink area with hot, soapy water. Then set the chicken on a plate on the bottom shelf of the fridge, uncovered, for at least one hour, or overnight."
  },
  {
-  "key": "515aa1c9cb835c4b",
-  "orig": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius the bird is safe, and the juices run clear.",
-  "coach": "[warmly] The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius the bird is safe, and the juices run clear."
- },
- {
   "key": "e71c36bcaf8113dc",
   "orig": "Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?",
   "coach": "[warmly] Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?"
@@ -1499,5 +1494,95 @@
   "key": "e594b7ca0e80e99a",
   "orig": "Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp.",
   "coach": "[warmly] Fry for about six minutes, adjusting the heat to keep the oil near 175 degrees Celsius, or 350 Fahrenheit, until golden and crisp."
+ },
+ {
+  "key": "8b5f321bb699cb55",
+  "orig": "This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup. And 2 tablespoons tomato paste, 200 g dried pasta, such as tagliatelle or spaghetti, 30 g Parmesan cheese, 1 tablespoon olive oil, salt.",
+  "coach": "[warmly] This serves 2 and takes about 90 minutes. You need 300 g ground beef, 1 onion, 1 carrot, 2 cloves garlic, 400 g tin of tomatoes, and 125 ml of water, about half a cup. And 2 tablespoons tomato paste, 200 g dried pasta, such as tagliatelle or spaghetti, 30 g Parmesan cheese, 1 tablespoon olive oil, salt."
+ },
+ {
+  "key": "5d7a2d057967fd03",
+  "orig": "This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil. And 2 teaspoons ground cumin, 2 tomatoes, 1 lime, 1 small avocado, 4 tablespoons plain yogurt. And a small handful of coriander, salt.",
+  "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 60 g long-grain rice, 400 g tin of black beans, 1 onion, 2 cloves garlic, 2 teaspoons olive oil. And 2 teaspoons ground cumin, 2 tomatoes, 1 lime, 1 small avocado, 4 tablespoons plain yogurt. And a small handful of coriander, salt."
+ },
+ {
+  "key": "a5ee7186c9f6bfdd",
+  "orig": "You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper. And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray.",
+  "coach": "[warmly] You need 2 boneless, skinless chicken breasts (about 400 g in all), 60 g plain flour, 2 eggs, 100 g dry breadcrumbs, such as panko, salt and black pepper. And about 250 ml neutral oil, such as sunflower, a wire rack set over a tray."
+ },
+ {
+  "key": "4e580e0277140b4f",
+  "orig": "You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes. And 100 ml olive oil, half a teaspoon salt.",
+  "coach": "[warmly] You need 1 big bunch flat-leaf parsley, 3 cloves garlic, 3 tablespoons red wine vinegar, half a teaspoon dried oregano, half a teaspoon chilli flakes. And 100 ml olive oil, half a teaspoon salt."
+ },
+ {
+  "key": "1e2b0ed5da5f200b",
+  "orig": "You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour. And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray.",
+  "coach": "[warmly] You need 150 g unsalted butter, softened, 150 g caster or light brown sugar, 2 eggs, at room temperature, 1 teaspoon vanilla extract, 250 g plain flour. And 1 teaspoon baking powder, a pinch of salt, baking paper, to line the tray."
+ },
+ {
+  "key": "3d7ce001c2ec896f",
+  "orig": "This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, 1/2 teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary. And flaky sea salt.",
+  "coach": "[warmly] This serves 4 and takes about 60 minutes. You need 1 kg floury roasting potatoes, 4 tablespoons sunflower oil, 1/2 teaspoon bicarbonate of soda, 4 cloves garlic, left whole in their skins, 4 sprigs of rosemary. And flaky sea salt."
+ },
+ {
+  "key": "b34c2aa7abddaaae",
+  "orig": "You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer. And a wire rack over a tray, a slotted spoon, and a lid that fits the pot.",
+  "coach": "[warmly] You need about 1 litre neutral oil with a high smoke point, such as sunflower or rapeseed, 500 g potatoes, cut into chips about 1 cm thick, or other food to fry, salt, for seasoning, a deep heavy pot, a thermometer. And a wire rack over a tray, a slotted spoon, and a lid that fits the pot."
+ },
+ {
+  "key": "fb93c026963de9d4",
+  "orig": "You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander. And juice of 1 lime.",
+  "coach": "[warmly] You need 4 ripe tomatoes, about 500 g, half a teaspoon salt, plus more to taste, half a white onion, 1 jalapeno or green chilli, a small handful of fresh coriander. And juice of 1 lime."
+ },
+ {
+  "key": "f5597d8e356793ce",
+  "orig": "This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods. And 1 bay leaf, half a teaspoon salt, a small handful of coriander.",
+  "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 150 g basmati rice, 300 ml water, 1 tablespoon ghee or butter, 1 teaspoon cumin seeds, 2 green cardamom pods. And 1 bay leaf, half a teaspoon salt, a small handful of coriander."
+ },
+ {
+  "key": "7aa06dbc006ab342",
+  "orig": "This serves 2 and takes about 55 minutes. You need 4 boneless, skin-on chicken thighs, 500 g small potatoes, 3 cloves garlic, 1 lemon, 2 tablespoons butter. And 1 tablespoon olive oil, salt and pepper.",
+  "coach": "[warmly] This serves 2 and takes about 55 minutes. You need 4 boneless, skin-on chicken thighs, 500 g small potatoes, 3 cloves garlic, 1 lemon, 2 tablespoons butter. And 1 tablespoon olive oil, salt and pepper."
+ },
+ {
+  "key": "ff892c6bd4c83c81",
+  "orig": "This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml. And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt.",
+  "coach": "[warmly] This serves 2 and takes about 45 minutes. You need 1 cup risotto rice, about 200 g, such as arborio, 1 onion, 2 cloves garlic, 4 cups warm vegetable stock, about 1 litre, half a cup of dry white wine, about 120 ml. And 2 tablespoons butter, 50 g Parmesan cheese, 1 lemon, 1 tablespoon olive oil, salt."
+ },
+ {
+  "key": "003c68a452cc3275",
+  "orig": "You need a handful of roasted peanuts, for topping, 1 tablespoon neutral oil, 2 cloves garlic, minced, a 2 cm piece of ginger, grated, 1 tablespoon red curry paste. And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime. And a little water, salt.",
+  "coach": "[warmly] You need a handful of roasted peanuts, for topping, 1 tablespoon neutral oil, 2 cloves garlic, minced, a 2 cm piece of ginger, grated, 1 tablespoon red curry paste. And 150 g smooth peanut butter, 200 ml coconut milk, 2 tablespoons soy sauce, 1 tablespoon brown sugar, juice of 1 lime. And a little water, salt."
+ },
+ {
+  "key": "8d6b22c387a4c1c3",
+  "orig": "You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns. And a few parsley stems, a food thermometer, if you have one.",
+  "coach": "[warmly] You need 2 boneless, skinless chicken breasts, about 400 g in all, about 1 litre water, or low-salt stock, 2 teaspoons salt, 1 bay leaf, 5 peppercorns. And a few parsley stems, a food thermometer, if you have one."
+ },
+ {
+  "key": "bce30c9dc930bdd3",
+  "orig": "This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach. And 2 tablespoons butter, 1 tablespoon oil, salt and pepper.",
+  "coach": "[warmly] This serves 2 and takes about 35 minutes. You need 2 skin-on fish fillets, salmon or trout, 1 cup white rice, about 200 g, one and a half cups of water, about 350 ml, 1 lemon, a big handful of greens, such as spinach. And 2 tablespoons butter, 1 tablespoon oil, salt and pepper."
+ },
+ {
+  "key": "68e177752fb8523d",
+  "orig": "You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt. And a wide shallow bowl and a wooden spoon.",
+  "coach": "[warmly] You need 300 g sushi rice or short-grain rice, 360 ml water, plus water for rinsing, 3 tablespoons rice vinegar, 1 tablespoon sugar, 1 teaspoon salt. And a wide shallow bowl and a wooden spoon."
+ },
+ {
+  "key": "a677bd8416180255",
+  "orig": "You need 4 tablespoons tahini, stirred well, 1 clove garlic, juice of 1 lemon, about 5 tablespoons ice-cold water, half a teaspoon salt.",
+  "coach": "[warmly] You need 4 tablespoons tahini, stirred well, 1 clove garlic, juice of 1 lemon, about 5 tablespoons ice-cold water, half a teaspoon salt."
+ },
+ {
+  "key": "b2e5c796dad462ac",
+  "orig": "You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder. And a small airtight jar.",
+  "coach": "[warmly] You need 2 tablespoons cumin seeds, 2 tablespoons coriander seeds, 1 teaspoon fennel seeds, 1 teaspoon black peppercorns, a mortar and pestle or spice grinder. And a small airtight jar."
+ },
+ {
+  "key": "755c60546d7cbcb0",
+  "orig": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius, or 165 Fahrenheit, the bird is safe, and the juices run clear.",
+  "coach": "[warmly] The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius, or 165 Fahrenheit, the bird is safe, and the juices run clear."
  }
 ]

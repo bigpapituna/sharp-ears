@@ -4220,6 +4220,11 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
 - Code: `engine/cooking/SpokenAmounts.kt`. `needs()` gave the voice `spokenTheory(caption)`, which turns "1/2" into "1 2" (the music rule for
   "4/4"): 39 what-you-need lines said "1 2 teaspoon" or "1 1 2 tablespoons" (7 of them the latter). `Scene.say` of a what-you-need scene is now `spokenAmounts` (words:
   "one and a half", "half a teaspoon", "a quarter of an onion") and `spokenMinutes` (2 hours and up in hours); the caption keeps the digits.
-  SpokenAmountsTest pins it for every bundled recipe. This changes 73 what-you-need lines (68 recipes + 5 of Trending W45).
+  SpokenAmountsTest pins it for every bundled recipe. This changes 73 what-you-need scene lines (68 of the 280 recipes + 5 of Trending W45) and 17 whole-step what-you-need texts that changed with an ingredient list.
 - Tests: packs-spoken-keys.txt regenerated (bundled step and what-you-need keys changed, the only legitimate cause); deep-frying step 6 is now 360 s so
   its checkIn is 120 (CourseContentTest, BasicsTest).
+- Afterdark tests (`-Psharpears.afterdark=true`, targeted Cook/Coach/Heat/Notes/Spoken/Packs/Course/Basics, 334): all pass except
+  CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines and CookAudioTest.everyHostedLineIsAskedForByALessonARecipeOrAPack, which fail on
+  purpose until the old takes of the replaced lines are deleted (the `old_key` of every rerecord.jsonl row; about 195 hosted takes and the
+  note's): they are the takes of lines that no longer exist. heat.json re-keyed for the two bag lines whose words changed (the tease-company
+  reaction, the "You smell like dinner now" note). Keyless: 2,343 tests, 1 failed (PopPrivateTest, which fails on any keyless checkout by design).
