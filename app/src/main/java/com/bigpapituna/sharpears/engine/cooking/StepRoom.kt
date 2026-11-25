@@ -27,7 +27,10 @@ data class StepRoom(val picture: Int, val words: Int, val extras: Int) {
             val rest = maxOf(height - fixed - part(extras), 0)          // the picture and the words
             val room = rest - wordsNeed - gap
             val picture = if (pictureFull <= 0 || room < pictureMin) 0 else minOf(pictureFull, room)
-            return StepRoom(picture, rest - part(picture), extras)
+            // cook-audit (walk 130): a picture that goes leaves no blank band under the words: they keep what they need, the
+            // clock and the extras follow them, and the room left is over the buttons. Two panes (no picture) fill as before.
+            val words = rest - part(picture)
+            return StepRoom(picture, if (pictureFull > 0 && picture == 0) minOf(words, wordsNeed) else words, extras)
         }
     }
 }

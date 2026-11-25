@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CoroutineScope
@@ -49,8 +51,32 @@ private val UNDER_PICTURE = 250.dp
 private val TEXT_PANE_MIN = 260.dp
 private val TEXT_PANE_SMALL = 360.dp
 private val GAP = 16.dp
-/** A stacked picture smaller than this goes, so the words keep the room. */
-private val PICTURE_MIN = 96.dp
+/**
+ * A stacked picture smaller than this goes, so the words keep the room. cook-audit (walk 130: at font scale 1.3 with three
+ * timers the clip went at about 90 dp and left a blank band): 64 dp, a small clip rather than none.
+ */
+private val PICTURE_MIN = 64.dp
+
+/** cook-audit: the system's font scale at which the step screen saves rows (the timer chips in one row, the ear chip a word). */
+internal const val LARGE_TEXT = 1.5f
+
+@Composable
+internal fun largeText(): Boolean = androidx.compose.ui.platform.LocalDensity.current.fontScale >= LARGE_TEXT
+
+/**
+ * cook-audit (walk 131: at font scale 2 the step showed "Stir in the garlic and thyme and", cut at a line's end, with nothing to
+ * say more was there): while [scroll] has more below, the bottom [FADE] of the words fades out.
+ */
+internal fun Modifier.moreBelow(scroll: androidx.compose.foundation.ScrollState): Modifier =
+    graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        if (scroll.value < scroll.maxValue) {
+            val fade = FADE.toPx().coerceAtMost(size.height / 2)
+            drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to androidx.compose.ui.graphics.Color.Black, 1f to androidx.compose.ui.graphics.Color.Transparent,
+                startY = size.height - fade, endY = size.height), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+        }
+    }
+private val FADE = 28.dp
 
 /**
  * The step screen's body under the header and the timer bar: [picture] (StepPicture, which fits its 16:9 or 4:3 shape into the

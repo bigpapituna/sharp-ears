@@ -36,8 +36,22 @@ class StepRoomTest {
     @Test fun aPictureTooSmallToSeeGoes() {
         val r = room(words = 6 * 34, extras = 44 + 190)
         assertEquals(0, r.picture)
-        assertTrue(r.words >= 6 * 34)
-        assertEquals(600, r.total())
+        // cook-audit (walk 130): the words keep what they need, no blank band under them; the room left sits over the buttons.
+        assertEquals(6 * 34, r.words)
+        assertTrue(r.total() <= 600)
+    }
+
+    /** cook-audit, walk 130: font scale 1.3, three timer chips in two rows, the turn chip: about 90 dp left for the clip. */
+    @Test fun aSmallClipRatherThanABlankBand() {
+        // The 2.32 minimum (96) dropped it and the words' box kept its 90 dp as a band; at the new minimum (64) a small clip shows.
+        val words = 3 * 44
+        val r = StepRoom.of(500, 184, words, 48, 52, 56 + 64 + 12, gap, pictureMin = 64)
+        assertTrue("a small clip: ${r.picture}", r.picture in 64 until 184)
+        assertEquals("the words exactly", words, r.words)
+        assertEquals(500, r.total() + 64 + 12)   // (the buttons here are two rows: 56 + 12 + 64)
+        val gone = StepRoom.of(500, 184, words, 48, 52, 56 + 64 + 12, gap, pictureMin = 96)
+        assertEquals(0, gone.picture)
+        assertEquals("no band where the clip was", words, gone.words)
     }
 
     /** Words longer than the share they keep against a card: the card stays whole when it can, the words scroll. */

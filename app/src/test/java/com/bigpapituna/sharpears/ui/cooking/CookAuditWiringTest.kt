@@ -39,7 +39,7 @@ class CookAuditWiringTest {
     @Test fun theKitchenAsksForTheMic() {
         assertTrue("rememberMicAsk(deps.mic, kitchen = true)" in s)
         assertTrue("if (CookEars.askOnOpen(allowed, kitchen.micAsked)) { kitchen.micAsked = true;" in s)
-        assertTrue("caught.value, onTap = ::earTap)" in s && "EarTap.ASK -> micAsk.ask(); EarTap.RETRY -> earsAgain()" in s)
+        assertTrue("caught.value, onTap = ::earTap" in s && "EarTap.ASK -> micAsk.ask(); EarTap.RETRY -> earsAgain()" in s)
         assertTrue("if (granted) earsAgain()" in s && "ears.retry(deps.mic.hasPermission())" in s)
         assertTrue("if (kitchen) MicTrust.kitchenCard() else" in src("ui/MicCard.kt"))
         // The retry clears the OFF state that open(), listen() and resume() stop on.
@@ -80,6 +80,16 @@ class CookAuditWiringTest {
         val tonight = src("ui/cooking/Tonight.kt")
         assertTrue("if (LibraryFeed.state.value == FeedState.FAILED && LibraryFeed.manifest.value == null) item(key = \"unreached\")" in tonight)
         assertTrue("LibraryFeed.start(asked = true); TrendingFeed.start(asked = true); ClipFeed.start(asked = true)" in tonight)
+    }
+
+    /** Item 10: at large text the timer chips take one row and the ear chip a word; words that do not fit fade and scroll. */
+    @Test fun largeTextKeepsTheStepReadable() {
+        assertTrue("if (largeText()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())" in s)
+        assertTrue("onTap = ::earTap, short = largeText())" in s)
+        assertTrue("Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words)" in s)
+        val layout = src("ui/cooking/CookLayout.kt")
+        assertTrue("internal const val LARGE_TEXT = 1.5f" in layout && "private val PICTURE_MIN = 64.dp" in layout)
+        assertTrue("if (scroll.value < scroll.maxValue)" in layout)
     }
 
     /** Item 9: a host cover that cannot load ends on the cooking tile; the shimmer only while it may still come. */

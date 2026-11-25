@@ -56,6 +56,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
@@ -596,7 +597,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
-                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value, onTap = ::earTap)
+                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value, onTap = ::earTap, short = largeText())
         }
         // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
         if (phase == Phase.COOK) StepBar(steps, at, view, timers, now, still) { t ->
@@ -634,8 +635,10 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                     // on, down and in going back (a timer's step, then back to the step being cooked).
                     text = { m, small -> AnimatedContent(view, m.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
                         transitionSpec = { stepWords(still, targetState > initialState, rise) }, label = "step words") { v ->
+                        // cook-audit: words longer than their room fade at the bottom while more is below (large text), and scroll.
+                        val words = rememberScrollState()
                         Text(steps[v].text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
-                            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
+                            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words))
                     } },
                     clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) },
                     extras = {
@@ -880,9 +883,7 @@ private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
 @Composable
 private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap: (KitchenTimer) -> Unit) {
     val c = MaterialTheme.colorScheme
-    // 2.32.0 walk fix: the chips wrap onto a second row (a LazyRow clipped the first and last of three on a phone).
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        timers.forEach { t -> key(t.step) {
+    val chips: @Composable () -> Unit = { timers.forEach { t -> key(t.step) {
             val left = CookTimers.leftMs(t, now)
             val up = left == 0L
             val bg = when { up -> c.primary; t.step == showing -> c.secondaryContainer; else -> c.surfaceContainerHigh }
@@ -895,8 +896,12 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
                 Spacer(Modifier.size(8.dp))
                 Text(if (up) CookTimers.UP else CookPace.clock(left), style = Numeric.merge(MaterialTheme.typography.labelLarge), color = ink)
             }
-        } }
-    }
+        } } }
+    // cook-audit (walk 131: three timers took three rows at font scale 2 and left the step two lines): at large text, one row that
+    // scrolls sideways (every chip reachable); else they wrap.
+    if (largeText()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+    // 2.32.0 walk fix: the chips wrap onto a second row (a LazyRow clipped the first and last of three on a phone).
+    else FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
 }
 
 /**
@@ -904,12 +909,14 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
  * cook-motion: [heard] (its words and when) turns it green for [HEARD_MS]: "Heard: next".
  */
 @Composable
-private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? = null, onTap: (() -> Unit)? = null) {
+private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? = null, onTap: (() -> Unit)? = null,
+                    /** cook-audit: large text (the chip wrapped to three lines at font scale 2 and crowded "Step 6 of 13"): a word or two. */
+                    short: Boolean = false) {
     val (dot, words) = when (state) {
-        EarState.LISTENING -> Color(0xFF4CAF50) to (hint ?: "Say next, repeat, how long")
-        EarState.PAUSED -> Color(0xFFFFB300) to "Paused while I talk"
-        EarState.STARTING -> Color(0xFFFFB300) to "Starting the mic"
-        EarState.OFF -> MaterialTheme.colorScheme.outline to (if (onTap != null) VOICE_OFF_TAP else "Voice off, use the buttons")
+        EarState.LISTENING -> Color(0xFF4CAF50) to (if (short) "Listening" else hint ?: "Say next, repeat, how long")
+        EarState.PAUSED -> Color(0xFFFFB300) to (if (short) "Paused" else "Paused while I talk")
+        EarState.STARTING -> Color(0xFFFFB300) to (if (short) "Starting" else "Starting the mic")
+        EarState.OFF -> MaterialTheme.colorScheme.outline to (if (short) "Voice off" else if (onTap != null) VOICE_OFF_TAP else "Voice off, use the buttons")
     }
     val flash = remember(heard) { mutableStateOf(heard != null && SystemClock.elapsedRealtime() - heard.second < HEARD_MS) }
     LaunchedEffect(heard) { if (heard != null) { delay((HEARD_MS - (SystemClock.elapsedRealtime() - heard.second)).coerceAtLeast(0)); flash.value = false } }
