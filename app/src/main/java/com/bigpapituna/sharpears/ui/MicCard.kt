@@ -123,7 +123,9 @@ class MicAsk internal constructor(private val askNow: (Boolean, String?) -> Unit
 @Composable
 fun rememberMicAsk(mic: MicInput? = LocalMic.current, gated: Boolean? = null,
                    /** 2.17: the short card (three lines and More) for a grown-up's first playing step. */
-                   short: Boolean = false, onResult: (granted: Boolean) -> Unit): MicAsk {
+                   short: Boolean = false,
+                   /** cook-audit: a cook session's card (MicTrust.kitchenCard: voice commands, not notes). */
+                   kitchen: Boolean = false, onResult: (granted: Boolean) -> Unit): MicAsk {
     val gate = com.bigpapituna.sharpears.ui.family.LocalParentGate.current
     val profileNow = com.bigpapituna.sharpears.ui.family.LocalProfile.current
     val profile by rememberUpdatedState(profileNow)
@@ -156,8 +158,8 @@ fun rememberMicAsk(mic: MicInput? = LocalMic.current, gated: Boolean? = null,
     }
     if (showing && mic != null) {
         val shortCard = short && forChild == null
-        val copy = remember(forChild, shortCard) { if (shortCard) MicTrust.shortCard(micFacts(mic)) else MicTrust.card(micFacts(mic), forChild) }
-        MicCardDialog(copy, asking = true, short = shortCard,
+        val copy = remember(forChild, shortCard) { if (kitchen) MicTrust.kitchenCard() else if (shortCard) MicTrust.shortCard(micFacts(mic)) else MicTrust.card(micFacts(mic), forChild) }
+        MicCardDialog(copy, asking = true, short = shortCard || kitchen,
             onAllow = {
                 showing = false; mic.micCardSeen = true; mic.micNotNow = false
                 Log.d(TAG, "mic card: allow")

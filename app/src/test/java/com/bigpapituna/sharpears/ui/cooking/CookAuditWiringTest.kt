@@ -22,4 +22,16 @@ class CookAuditWiringTest {
         // The lesson's own Back that Leave hands on to (and that the arrow reached before) is unchanged.
         assertTrue("BackHandler { voice.stop(); leave() }" in src("MainActivity.kt"))
     }
+
+    /** Item 4: the kitchen asks through rememberMicAsk with its own card, once by itself, then from the chip. */
+    @Test fun theKitchenAsksForTheMic() {
+        assertTrue("rememberMicAsk(deps.mic, kitchen = true)" in s)
+        assertTrue("if (CookEars.askOnOpen(allowed, kitchen.micAsked)) { kitchen.micAsked = true;" in s)
+        assertTrue("caught.value, onTap = ::earTap)" in s && "EarTap.ASK -> micAsk.ask(); EarTap.RETRY -> earsAgain()" in s)
+        assertTrue("if (granted) earsAgain()" in s && "ears.retry(deps.mic.hasPermission())" in s)
+        assertTrue("if (kitchen) MicTrust.kitchenCard() else" in src("ui/MicCard.kt"))
+        // The retry clears the OFF state that open(), listen() and resume() stop on.
+        val ears = src("ui/cooking/CookListener.kt")
+        assertTrue("paused = false; retries = 0; generation++\n        state = EarState.STARTING" in ears)
+    }
 }

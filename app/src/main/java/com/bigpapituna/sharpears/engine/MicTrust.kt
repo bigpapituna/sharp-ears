@@ -73,6 +73,18 @@ object MicTrust {
         return MicCardCopy(TITLE, lead, sections, ALLOW, NOT_NOW, CLOSE)
     }
 
+    /**
+     * cook-audit: the card a cook session shows before it first asks (ui/cooking/CookSession.kt): one sentence of why, the rest
+     * behind More. The kitchen listens for words through Android's speech recognition, not for notes, and keeps no sound.
+     */
+    const val KITCHEN_TITLE = "Voice control"
+    const val KITCHEN_WHY = "Allow the microphone and you can say next, repeat or how long instead of touching the screen with messy hands."
+    fun kitchenCard(): MicCardCopy = MicCardCopy(KITCHEN_TITLE, KITCHEN_WHY, listOf(
+        TrustSection("What it listens for", "Short commands like next, back, repeat and how long, only while a cook is open on screen, never in the background."),
+        TrustSection("What happens to the sound", "Your phone's own speech recognition turns what it hears into words. Sharp Ears keeps none of the sound and sends none of it anywhere."),
+        TrustSection("Cooking without the mic", "Use the buttons. Tap \"Voice off\" at the top of a step to turn voice on later."),
+    ), ALLOW, NOT_NOW, CLOSE)
+
     /** 2.17 (audit H1): the short card's title and its link to the whole card. */
     const val SHORT_TITLE = "Listening to your piano"
     const val MORE = "More"

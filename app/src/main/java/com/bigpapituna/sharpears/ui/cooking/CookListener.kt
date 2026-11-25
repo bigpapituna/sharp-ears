@@ -75,6 +75,19 @@ class CookListener(private val context: Context, private val parse: (String) -> 
         listen()
     }
 
+    /**
+     * cook-audit: voice control again after it went [EarState.OFF] (the mic just allowed, or the "Voice off" chip tapped after
+     * an error switched it off): a fresh recogniser, its error count and pause cleared. The session pauses it again at once
+     * while its voice talks.
+     */
+    fun retry(micAllowed: Boolean) {
+        release()
+        paused = false; retries = 0; generation++
+        state = EarState.STARTING
+        Log.d(TAG, "cook: voice control asked to start again")
+        open(micAllowed)
+    }
+
     fun release() {
         main.removeCallbacksAndMessages(null)
         recognizer?.let { runCatching { it.destroy() } }

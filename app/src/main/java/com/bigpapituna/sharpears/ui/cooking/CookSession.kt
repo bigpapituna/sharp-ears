@@ -102,6 +102,8 @@ import com.bigpapituna.sharpears.engine.Report
 import com.bigpapituna.sharpears.engine.cooking.CardKind
 import com.bigpapituna.sharpears.engine.cooking.Cook
 import com.bigpapituna.sharpears.engine.cooking.CookCommand
+import com.bigpapituna.sharpears.engine.cooking.CookEars
+import com.bigpapituna.sharpears.engine.cooking.EarTap
 import com.bigpapituna.sharpears.engine.cooking.CookPace
 import com.bigpapituna.sharpears.engine.cooking.CookPlay
 import com.bigpapituna.sharpears.engine.cooking.CookStep
@@ -414,10 +416,24 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val picks by rememberUpdatedState(CookPlay.ears(card, play))
     val onHeard by rememberUpdatedState(::heardFlash)
     val ears = remember { CookListener(context, { h -> CookCommand.of(h, picks) }) { c, heard -> onHeard(c); onCommand(c, "voice (\"$heard\")") } }
+    // cook-audit: the microphone asked for in the kitchen's own words (MicTrust.kitchenCard), by itself once a profile
+    // (CookEars.askOnOpen), then from the "Voice off" chip, which also starts a recogniser that switched itself off again.
+    fun earsAgain() {
+        if (phase == Phase.FINISH) return
+        ears.retry(deps.mic.hasPermission())
+        if (voice.speaking.value || voice.extraTalking.value) ears.pause()
+    }
+    val micAsk = com.bigpapituna.sharpears.ui.rememberMicAsk(deps.mic, kitchen = true) { granted ->
+        Log.d(TAG, "cook: microphone ${if (granted) "allowed, voice control on" else "not allowed, the buttons"}")
+        if (granted) earsAgain()
+    }
+    fun earTap() = when (CookEars.onChipTap(deps.mic.hasPermission())) { EarTap.ASK -> micAsk.ask(); EarTap.RETRY -> earsAgain() }
     val view0 = LocalView.current
     DisposableEffect(ears) {
         if (deps.mic.source.value != null) { deps.mic.stop(); Log.d(TAG, "cook: piano mic stopped, the session owns the mic") }
-        ears.open(deps.mic.hasPermission())
+        val allowed = deps.mic.hasPermission()
+        ears.open(allowed)
+        if (CookEars.askOnOpen(allowed, kitchen.micAsked)) { kitchen.micAsked = true; Log.d(TAG, "cook: asking for the microphone (the first cook without it)"); micAsk.ask() }
         view0.keepScreenOn = true        // hands are busy: the screen stays on while the session is open
         onDispose { ears.release(); view0.keepScreenOn = false }
     }
@@ -526,7 +542,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
-                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value)
+                else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value, onTap = ::earTap)
         }
         // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
         if (phase == Phase.COOK) StepBar(steps, at, view, timers, now, still) { t ->
@@ -834,21 +850,29 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
  * cook-motion: [heard] (its words and when) turns it green for [HEARD_MS]: "Heard: next".
  */
 @Composable
-private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? = null) {
+private fun EarChip(state: EarState, hint: String?, heard: Pair<String, Long>? = null, onTap: (() -> Unit)? = null) {
     val (dot, words) = when (state) {
         EarState.LISTENING -> Color(0xFF4CAF50) to (hint ?: "Say next, repeat, how long")
         EarState.PAUSED -> Color(0xFFFFB300) to "Paused while I talk"
         EarState.STARTING -> Color(0xFFFFB300) to "Starting the mic"
-        EarState.OFF -> MaterialTheme.colorScheme.outline to "Voice off, use the buttons"
+        EarState.OFF -> MaterialTheme.colorScheme.outline to (if (onTap != null) VOICE_OFF_TAP else "Voice off, use the buttons")
     }
     val flash = remember(heard) { mutableStateOf(heard != null && SystemClock.elapsedRealtime() - heard.second < HEARD_MS) }
     LaunchedEffect(heard) { if (heard != null) { delay((HEARD_MS - (SystemClock.elapsedRealtime() - heard.second)).coerceAtLeast(0)); flash.value = false } }
     val on = flash.value && heard != null
     val bg by animateColorAsState(if (on) Good.copy(alpha = 0.28f) else MaterialTheme.colorScheme.surfaceContainerHigh, tween(150), label = "heard")
+    // cook-audit: off, the chip is a button (48 dp of touch around the pill): the mic asked for, or a fresh recogniser.
+    val tap = if (state == EarState.OFF && onTap != null) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = "Turn on voice control") { onTap() } else Modifier
+    Box(tap, contentAlignment = Alignment.Center) {
     Row(Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(if (on) Good else dot))
         Spacer(Modifier.size(6.dp))
         Text(if (on) "Heard: ${heard!!.first}" else words, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)
     }
+    }
 }
+
+/** cook-audit: the "Voice off" chip, a button now. */
+internal const val VOICE_OFF_TAP = "Voice off, tap to turn on"
+
