@@ -415,6 +415,10 @@ fun LessonScreen(
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         // 2.26.1: a cook session's column (and the Back row under it) is 1200 dp wide at most, not 720 (a landscape tablet's clip).
         val cookWide = step.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession
+        // cook-step 3 (audit ux 9): a cook on a phone on its side: the header is the arrow and one line of title (no shelf, no dots),
+        // so the step keeps the rows (engine/cooking/StepFit.compact).
+        val cookShort = cookWide && androidx.compose.ui.platform.LocalConfiguration.current.let {
+            com.bigpapituna.sharpears.engine.cooking.StepFit.compact(it.screenWidthDp, it.screenHeightDp) }
         Column(Modifier.widthIn(max = if (cookWide) 1200.dp else 720.dp).fillMaxWidth().weight(1f).padding(horizontal = 16.dp)) {
             Column(Modifier.fillMaxWidth().onGloballyPositioned { headerBox.value = it.boundsInRoot() }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -426,15 +430,15 @@ fun LessonScreen(
                 }
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
                     // cook-shelves: a cooking skill names its shelf only (no number: the shelves have no order).
-                    if (!kid) Text(if (level == null) "Tonight" else if (subject == com.bigpapituna.sharpears.engine.subject.Subject.COOKING) level.title else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
+                    if (!kid && !cookShort) Text(if (level == null) "Tonight" else if (subject == com.bigpapituna.sharpears.engine.subject.Subject.COOKING) level.title else "${level.title}, lesson ${path.numberOf(lessonIn).takeIf { it > 0 } ?: (level.lessons.indexOf(lessonIn) + 1)}", style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary)
                     // 2.22.1 (QA K-07): a long Trending title ends in an ellipsis, not cut mid-word. 2.32.0 walk fix: a cook session's
                     // title wraps to a second line first ("Lemon garlic chicken with ..." on a phone).
-                    Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = if (cookWide) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    Text(lesson.title, style = MaterialTheme.typography.titleLarge, maxLines = if (cookWide && !cookShort) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                         modifier = Modifier.semantics { heading() })
                 }
             }
-            StepDots(lesson.steps.size, index, finished, Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
+            if (!cookShort) StepDots(lesson.steps.size, index, finished, Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
             }
             if (finished) {
                 // The celebration covers the screen (below).

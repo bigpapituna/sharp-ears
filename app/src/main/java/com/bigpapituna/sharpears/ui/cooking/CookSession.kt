@@ -120,6 +120,7 @@ import com.bigpapituna.sharpears.engine.cooking.Pace
 import com.bigpapituna.sharpears.engine.cooking.PlayCard
 import com.bigpapituna.sharpears.engine.cooking.Recipes
 import com.bigpapituna.sharpears.engine.cooking.Servings
+import com.bigpapituna.sharpears.engine.cooking.StepFit
 import com.bigpapituna.sharpears.engine.cooking.TalkTurns
 import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.engine.cooking.Taste
@@ -631,24 +632,35 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         }
     }
 
-    Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // cook-step 3 (audit ux 9): a phone on its side (StepFit.compact) gives the step its rows back: less padding, no dish thumbnail,
+    // the step bar inside the header row, the timer chips in one row that scrolls; CookStepLayout puts the clip beside the words.
+    val window = androidx.compose.ui.platform.LocalConfiguration.current
+    val compact = StepFit.compact(window.screenWidthDp, window.screenHeightDp)
+    val onBarTap: (KitchenTimer) -> Unit = { t ->
+        Log.d(TAG, "cook: step bar, step ${t.step + 1}'s timer tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
+        view = t.step
+        putAway(CookTimers.clear(timers, t.step, now))
+    }
+    Column(modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = if (compact) 6.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
         // 2.32.0 walk fix: a skill's finish has no status row (it said "Ready" beside nothing that listens); a dinner's says it is ready.
         if (phase != Phase.FINISH || recipe.category == "dinner") Row(verticalAlignment = Alignment.CenterVertically) {
             // 2.20 merge: the dish (or the skill) in the header; 2.21: a Trending dish's own photo too.
-            RecipeImage(recipe.id, Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)))
-            Spacer(Modifier.size(10.dp))
+            if (!compact) {
+                RecipeImage(recipe.id, Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)))
+                Spacer(Modifier.size(10.dp))
+            }
             Text(when (phase) { Phase.PREP -> "Before you start"; Phase.FINISH -> "Dinner's ready"
                 else -> "Step ${view + 1} of ${steps.size}" }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.weight(1f))
+            if (compact && phase == Phase.COOK) {
+                Spacer(Modifier.size(12.dp))
+                StepBar(steps, at, view, timers, now, still, Modifier.weight(1f), onTap = onBarTap)
+                Spacer(Modifier.size(12.dp))
+            } else Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
                 else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value, onTap = ::earTap, short = largeText())
         }
         // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
-        if (phase == Phase.COOK) StepBar(steps, at, view, timers, now, still) { t ->
-            Log.d(TAG, "cook: step bar, step ${t.step + 1}'s timer tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
-            view = t.step
-            putAway(CookTimers.clear(timers, t.step, now))
-        }
+        if (phase == Phase.COOK && !compact) StepBar(steps, at, view, timers, now, still, onTap = onBarTap)
         // 2.32.0: on the checklist and the finish, what the voice could not say shows over them (the pair's start, the dinner's stars line).
         // cook-step 1: and the caption of the line being said (the checklist's line).
         val said = CookCaptions.lines(shownLines.map { it.first }, caption.value)
@@ -662,7 +674,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                 val step = steps[view]
                 val bar = CookTimers.shown(timers)
                 // The slim bar: every timer, unless the only one is the step on screen (its own clock is below).
-                if (bar.size > 1 || bar.singleOrNull()?.step?.let { it != view } == true) TimerBar(bar, now, view) { t ->
+                if (bar.size > 1 || bar.singleOrNull()?.step?.let { it != view } == true) TimerBar(bar, now, view, oneRow = compact) { t ->
                     Log.d(TAG, "cook: timer of step ${t.step + 1} tapped (${CookTimers.leftMs(t, now) / 1000} s left), showing it")
                     view = t.step
                     putAway(CookTimers.clear(timers, t.step, now))
@@ -931,9 +943,9 @@ internal fun heardWords(c: CookCommand, answer: String?): String = when {
  * its step, as its chip in the timer bar does. Hidden from TalkBack but for those targets: the header says "Step 3 of 8".
  */
 @Composable
-private fun StepBar(steps: List<CookStep>, at: Int, view: Int, timers: List<KitchenTimer>, now: Long, still: Boolean, onTap: (KitchenTimer) -> Unit) {
+private fun StepBar(steps: List<CookStep>, at: Int, view: Int, timers: List<KitchenTimer>, now: Long, still: Boolean, modifier: Modifier = Modifier, onTap: (KitchenTimer) -> Unit) {
     val c = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().height(20.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().height(20.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         steps.forEachIndexed { i, s ->
             val t = timers.firstOrNull { it.step == i && !it.cleared }
             val fill by animateFloatAsState(if (i <= at) 1f else 0f, if (still) snap() else tween(250, easing = FastOutSlowInEasing), label = "step fill")
@@ -975,7 +987,7 @@ private fun TurnChip(who: Cook, canSwap: Boolean, onSwap: () -> Unit) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap: (KitchenTimer) -> Unit) {
+private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, oneRow: Boolean = false, onTap: (KitchenTimer) -> Unit) {
     val c = MaterialTheme.colorScheme
     val chips: @Composable () -> Unit = { timers.forEach { t -> key(t.step) {
             val left = CookTimers.leftMs(t, now)
@@ -992,8 +1004,9 @@ private fun TimerBar(timers: List<KitchenTimer>, now: Long, showing: Int, onTap:
             }
         } } }
     // cook-audit (walk 131: three timers took three rows at font scale 2 and left the step two lines): at large text, one row that
-    // scrolls sideways (every chip reachable); else they wrap.
-    if (largeText()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+    // scrolls sideways (every chip reachable); else they wrap. cook-step 3: and on a phone on its side ([oneRow]), where a second row
+    // is a line of the step's words.
+    if (largeText() || oneRow) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
     // 2.32.0 walk fix: the chips wrap onto a second row (a LazyRow clipped the first and last of three on a phone).
     else FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
 }

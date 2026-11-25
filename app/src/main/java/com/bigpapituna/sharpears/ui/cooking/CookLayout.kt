@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
+import com.bigpapituna.sharpears.engine.cooking.StepFit
 import com.bigpapituna.sharpears.engine.cooking.StepRoom
 
 /*
@@ -45,12 +49,8 @@ import com.bigpapituna.sharpears.engine.cooking.StepRoom
  * [PICTURE_MIN]); words that still do not fit scroll, and a card's own words scroll inside it.
  */
 
-/** Under a stacked picture: about three lines of words, the slim clock row, the buttons, the gaps (used to choose a stack or two panes). */
-private val UNDER_PICTURE = 250.dp
-/** Two panes: the words' pane at its narrowest, and below this width the words are set smaller. */
-private val TEXT_PANE_MIN = 260.dp
-private val TEXT_PANE_SMALL = 360.dp
-private val GAP = 16.dp
+/** The gap between the two panes (cook-step 3: the shape's numbers are engine/cooking/StepFit.kt's, JVM-tested). */
+private val GAP = StepFit.GAP.dp
 /**
  * A stacked picture smaller than this goes, so the words keep the room. cook-audit (walk 130: at font scale 1.3 with three
  * timers the clip went at about 90 dp and left a blank band): 64 dp, a small clip rather than none.
@@ -97,18 +97,13 @@ internal fun CookStepLayout(
     extra: Dp = 0.dp,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val w = maxWidth
-        val h = maxHeight
-        // The picture's height in a stack, and its width in two panes.
-        val stackedH = max(min(w / aspect, h - UNDER_PICTURE - extra), 0.dp)
-        val paneW = min((w - GAP) * 0.6f, h * aspect)
-        // the two panes' picture area against the stack's, both at the picture's shape
-        val twoPane = w - GAP - paneW >= TEXT_PANE_MIN && paneW.value * paneW.value / aspect > 1.15f * stackedH.value * stackedH.value * aspect
-        if (twoPane) {
+        // Two panes or a stack, the clock tall or slim, the words smaller (StepFit). cook-step 3: a short pane (a phone on its
+        // side) has the slim clock and a narrower clip, so a timed step keeps its words.
+        val fit = StepFit.of(maxWidth.value, maxHeight.value, aspect, extra.value)
+        if (fit.twoPane) {
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(GAP), verticalAlignment = Alignment.CenterVertically) {
-                picture(Modifier.width(paneW).fillMaxHeight())
-                val small = w - GAP - paneW < TEXT_PANE_SMALL
-                StepColumn(Modifier.weight(0.4f).fillMaxHeight(), 0f, null, { text(it, small) }, { clock(false) }, extras, buttons)
+                picture(Modifier.width(fit.pictureW.dp).fillMaxHeight())
+                StepColumn(Modifier.weight(0.4f).fillMaxHeight(), 0f, null, { text(it, fit.smallWords) }, { clock(fit.slimClock) }, extras, buttons)
             }
         } else {
             StepColumn(Modifier.fillMaxSize(), aspect, picture, { text(it, false) }, { clock(true) }, extras, buttons)
@@ -164,6 +159,24 @@ private fun StepColumn(modifier: Modifier, aspect: Float, picture: (@Composable 
             put(extraP, extH)
             rowP.forEach { it.placeRelative(0, h - it.height) }
         }
+    }
+}
+
+/**
+ * cook-step 3: a phone on its side (Pixel 7, 915 x 412 dp, less the bars and the compact headers): the clip beside the words, the
+ * slim clock, the buttons. A look in Android Studio; how it sits on a real phone needs a device.
+ */
+@androidx.compose.ui.tooling.preview.Preview(name = "Cook step, phone on its side", widthDp = 883, heightDp = 240, showBackground = true)
+@Composable
+private fun CookStepSidewaysPreview() {
+    androidx.compose.material3.MaterialTheme {
+        CookStepLayout(16f / 9f, Modifier.fillMaxSize(),
+            picture = { androidx.compose.foundation.layout.Box(it.background(androidx.compose.ui.graphics.Color(0xFF8D6E63))) },
+            text = { m, small -> androidx.compose.material3.Text("Lay the chicken in the hot pan, skin side down, and leave it alone for six minutes, until the skin lets go of the pan by itself.",
+                m, fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp) },
+            clock = { slim -> androidx.compose.material3.Text(if (slim) "5:57  Timer  [pause] [again] [+1 min]" else "5:57\nTimer", Modifier.height(56.dp)) },
+            extras = {},
+            buttons = { Row(Modifier.fillMaxWidth().height(56.dp).background(androidx.compose.ui.graphics.Color(0xFFE0E0E0))) {} })
     }
 }
 

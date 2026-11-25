@@ -84,7 +84,7 @@ class CookAuditWiringTest {
 
     /** Item 10: at large text the timer chips take one row and the ear chip a word; words that do not fit fade and scroll. */
     @Test fun largeTextKeepsTheStepReadable() {
-        assertTrue("if (largeText()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())" in s)
+        assertTrue("if (largeText() || oneRow) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())" in s)     // cook-step 3: and on its side
         assertTrue("onTap = ::earTap, short = largeText())" in s)
         assertTrue("Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words)" in s)
         val layout = src("ui/cooking/CookLayout.kt")

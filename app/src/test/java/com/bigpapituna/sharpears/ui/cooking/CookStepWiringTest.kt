@@ -48,4 +48,19 @@ class CookStepWiringTest {
         assertTrue("if (t.paused) { cancel(context, t.step); return }" in src("reminder/KitchenAlarm.kt"))
         assertTrue("fun running(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { alarmAt(it, now) != null }" in src("engine/cooking/CookTimers.kt"))
     }
+
+    /** Item 3: on its side the clip is beside the words with the slim clock (StepFit), and the headers give back their rows. */
+    @Test fun aPhoneOnItsSideKeepsTheWords() {
+        val layout = src("ui/cooking/CookLayout.kt")
+        assertTrue("val fit = StepFit.of(maxWidth.value, maxHeight.value, aspect, extra.value)" in layout)
+        assertTrue("{ text(it, fit.smallWords) }, { clock(fit.slimClock) }" in layout && "picture(Modifier.width(fit.pictureW.dp).fillMaxHeight())" in layout)
+        assertTrue("@androidx.compose.ui.tooling.preview.Preview(name = \"Cook step, phone on its side\", widthDp = 883, heightDp = 240" in layout)
+        assertTrue("val compact = StepFit.compact(window.screenWidthDp, window.screenHeightDp)" in s)
+        assertTrue("StepBar(steps, at, view, timers, now, still, Modifier.weight(1f), onTap = onBarTap)" in s)
+        assertTrue("if (phase == Phase.COOK && !compact) StepBar(steps, at, view, timers, now, still, onTap = onBarTap)" in s)
+        assertTrue("TimerBar(bar, now, view, oneRow = compact)" in s)
+        val lesson = src("ui/LessonScreen.kt")
+        assertTrue("com.bigpapituna.sharpears.engine.cooking.StepFit.compact(it.screenWidthDp, it.screenHeightDp) }" in lesson)
+        assertTrue("if (!kid && !cookShort) Text(" in lesson && "if (!cookShort) StepDots(" in lesson)
+    }
 }

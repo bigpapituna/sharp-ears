@@ -56,7 +56,7 @@ class WalkFixWiringTest {
 
     @Test fun lessonScreenGivesACookSessionNoBackAndATwoLineTitle() {
         val lesson = src("ui/LessonScreen.kt")
-        assertTrue("maxLines = if (cookWide) 2 else 1" in lesson)
+        assertTrue("maxLines = if (cookWide && !cookShort) 2 else 1" in lesson)     // cook-step 3: one line on its side
         assertTrue("!kid && !finished && !cookWide && (index > 0" in lesson)
         assertTrue("if (!cookWide || finished) Row(" in lesson)
     }
