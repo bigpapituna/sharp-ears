@@ -175,17 +175,30 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (hello) item(key = "hello") { com.bigpapituna.sharpears.extras.Extras.KitchenHello(kitchen) { w, r -> com.bigpapituna.sharpears.analytics.Events.cookIntro(w, r) } }
         item(key = "plan") {
-            Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            val title: @Composable (Modifier) -> Unit = { m ->
                 Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, Kitchen.planWord(planned, dinners))} planned",
-                    style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).clickable(enabled = planned.isNotEmpty()) { planning = true })
-                // cook-find: the shopping list, with how many things are left to buy.
-                val left = remember(kitchen.version.intValue) { kitchen.shop.items().count { !it.done } }
+                    style = MaterialTheme.typography.titleMedium, modifier = m.clickable(enabled = planned.isNotEmpty()) { planning = true })
+            }
+            // cook-find: the shopping list, with how many things are left to buy.
+            val left = remember(kitchen.version.intValue) { kitchen.shop.items().count { !it.done } }
+            // walk-238 (font scale 2: the badge's "6" covered the cart): the count keeps its size at any font scale, the icon says it to TalkBack.
+            val badgeSize = with(LocalDensity.current) { 11.dp.toSp() }
+            val tools: @Composable () -> Unit = {
                 IconButton(onClick = { shopping = ""; Log.d(TAG, "tonight: shopping list opened, $left left") }, Modifier.size(48.dp)) {
-                    BadgedBox(badge = { if (left > 0) Badge { Text("$left") } }) {
+                    BadgedBox(badge = { if (left > 0) Badge { Text(if (left > 99) "99+" else "$left", fontSize = badgeSize, lineHeight = badgeSize) } }) {
                         Icon(painterResource(R.drawable.ic_shopping_cart), contentDescription = if (left == 0) "Shopping list" else "Shopping list, ${plural(left, "thing")} to buy")
                     }
                 }
                 OutlinedButton(onClick = { planning = true; Log.d(TAG, "tonight: plan my week opened") }) { Text("Plan my week") }
+            }
+            // walk-238 (font scale 2: the title was a column of one or two words beside the buttons): at large text the title has the
+            // row to itself and the cart and Plan my week go under it.
+            if (largeText()) Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                title(Modifier.fillMaxWidth())
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { tools() }
+            } else Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                title(Modifier.weight(1f))
+                tools()
             }
         }
         // cook-find: one box over every dish, built-in and library, by name and main ingredient (engine/cooking/DishSearch.kt).
@@ -213,11 +226,14 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
             }
             // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
             item(key = "picker") {
-                Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
+                val ask: @Composable () -> Unit = { ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") } }
+                val help: @Composable (Modifier) -> Unit = { m -> Text(PICKER_HELP, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = m) }
+                // walk-238 (font scale 2: the line beside the button broke mid-word, "quic / k"): at large text it goes under the button.
+                if (largeText()) Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ask(); help(Modifier.fillMaxWidth())
+                } else Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ChunkyButton(onClick = { choosing = true; Log.d(TAG, "tonight: what should I eat opened") }) { Text("What should I eat?") }
-                    Text("A few quick taps, then every dish that fits", style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    ask(); help(Modifier.weight(1f))
                 }
             }
             // cook-audit: the library could not be reached (every try failed) and none was kept: one line, and Try again.
@@ -439,18 +455,27 @@ private fun PickCard(r: Recipe, why: (Recipe) -> String, still: Boolean, onOpen:
                 RecipeImage(d.id, Modifier.fillMaxWidth().aspectRatio(16f / 9f), maxPx = 900)
                 Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Tonight's pick", style = MaterialTheme.typography.labelLarge, color = c.primary)
-                    Text(d.title, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    // walk-238 (S4): two lines kept for a one-line title, so Something else does not move the row under the card.
+                    Text(d.title, style = MaterialTheme.typography.titleLarge, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(why(d), style = Numeric.merge(MaterialTheme.typography.bodyMedium), color = c.onSurfaceVariant)
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        // walk-238 (font scale 2: "Let's cook this" wrapped into a round blob cut off by the card): at large text the main action
+        // takes the card's width and Something else goes under it.
+        if (largeText()) Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            ChunkyButton(onClick = { onOpen(r) }, Modifier.fillMaxWidth()) { Text("Let's cook this") }
+            TextButton(onClick = onAgain, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Something else") }
+        } else Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onAgain, Modifier.heightIn(min = 48.dp)) { Text("Something else") }
             Spacer(Modifier.weight(1f))
             ChunkyButton(onClick = { onOpen(r) }) { Text("Let's cook this") }
         }
     }
 }
+
+/** cook-pick: the line beside (at large text, under) "What should I eat?". */
+internal const val PICKER_HELP = "A few quick taps, then every dish that fits"
 
 /** cook-find: one dish the search found, as a row: its photo, title, kind and time. */
 @Composable
