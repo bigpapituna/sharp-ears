@@ -37,4 +37,16 @@ class CookFindWiringTest {
         // In the profile's own kitchen file, so backup, import and deleting the profile cover it.
         assertTrue("val shop = Shopping(storage)" in src("data/KitchenStore.kt"))
     }
+
+    /** Item 6: a kid's or big kid's download is the pictures only; a downloaded clip plays from the mirror. */
+    @Test fun aDownloadNeverFetchesTheCoachForAKid() {
+        val d = src("ui/cooking/RecipeDownloads.kt")
+        assertTrue("val grownUp = who.kind == ProfileKind.ADULT && !who.isKid && !who.bigKid" in d)
+        assertTrue("val voice = grownUp && com.bigpapituna.sharpears.extras.Extras.narratesCooking()" in d)
+        assertTrue("if (voice) listOf(Narration.recipe(r), Narration.pack(Narration.KITCHEN)) else emptyList()" in d)
+        assertTrue("Offline.set(r, r.steps.indices.map { stepPhoto(r.id, it)?.path }, clips, cover, voice)" in d)
+        assertTrue("OfflineRow(r" in src("ui/cooking/RecipePage.kt"))
+        val clip = src("ui/cooking/StepClip.kt")
+        assertTrue("if (kept != null) player.setMediaSource(ProgressiveMediaSource.Factory(DefaultDataSource.Factory(context))" in clip)
+    }
 }

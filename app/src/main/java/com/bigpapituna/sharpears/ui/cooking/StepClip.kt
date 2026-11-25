@@ -41,7 +41,9 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.database.StandaloneDatabaseProvider
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.cache.CacheDataSource
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.datasource.cache.CacheWriter
 import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
@@ -71,6 +73,11 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
     LaunchedEffect(Unit) { ClipFeed.start() }
     val hosted = ClipFeed.manifest.value?.clips?.get(recipeId)
     val url = Recipes.clipUrl(base, recipeId, index)
+    // cook-find: a clip downloaded for offline (RecipeDownloads) plays from the mirror, not over the network.
+    val kept = remember(url, RecipeDownloads.version.intValue) {
+        url?.let { Recipes.clipPath(recipeId, index) }?.let { p -> MediaHost.root?.let { File(it, p) } }?.takeIf { it.isFile }
+    }
+    val src = kept?.let { Uri.fromFile(it).toString() } ?: url
     val player = remember(recipeId, hosted) {
         if (base.isEmpty() || hosted.isNullOrEmpty() && Recipes.remote[recipeId]?.clips.isNullOrEmpty()) null
         else ExoPlayer.Builder(context).setMediaSourceFactory(DefaultMediaSourceFactory(ClipCache.source(context))).build()
@@ -95,11 +102,15 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
         player?.addListener(listener)
         onDispose { player?.run { release(); Log.d(TAG, "cook: clip player released") } }
     }
-    LaunchedEffect(player, index, url) {
+    LaunchedEffect(player, index, src) {
         player ?: return@LaunchedEffect
         showing = null
-        if (url == null) player.clearMediaItems()
-        else { player.setMediaItem(MediaItem.fromUri(url)); player.prepare(); player.playWhenReady = visible; Log.d(TAG, "cook: clip loading $url") }
+        if (src == null) player.clearMediaItems()
+        else {
+            if (kept != null) player.setMediaSource(ProgressiveMediaSource.Factory(DefaultDataSource.Factory(context)).createMediaSource(MediaItem.fromUri(src)))
+            else player.setMediaItem(MediaItem.fromUri(src))
+            player.prepare(); player.playWhenReady = visible; Log.d(TAG, "cook: clip loading $src")
+        }
         Recipes.clipUrl(base, recipeId, index + 1)?.takeIf { it != url }?.let { ClipCache.prefetch(context, it) }
     }
 
@@ -113,7 +124,7 @@ internal fun StepPicture(recipeId: String, index: Int, modifier: Modifier = Modi
             }
             // cook-motion: 250 ms at most (the photo's 600 and the clip's 400 outlasted the step's words); a cut with reduced motion.
             val still = com.bigpapituna.sharpears.ui.reducedMotion()
-            val photo by animateFloatAsState(if (url != null && showing == url) 0f else 1f, if (still) androidx.compose.animation.core.snap() else tween(250), label = "photo")
+            val photo by animateFloatAsState(if (src != null && showing == src) 0f else 1f, if (still) androidx.compose.animation.core.snap() else tween(250), label = "photo")
             Crossfade(index, Modifier.fillMaxSize().graphicsLayer { alpha = photo }, if (still) androidx.compose.animation.core.snap() else tween(250), label = "step photo") { i ->
                 // 2.21: a photo on the media host shows the dish's own picture until it is here (and offline, if it never comes).
                 val p = stepPhoto(recipeId, i)

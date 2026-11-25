@@ -90,10 +90,12 @@ object Recipes {
      * Where [recipeId]'s step [index] clip streams from: null without a clip or without a media host ([base] empty). A Trending
      * or library recipe names its own clip paths (2.21); a built-in one's are in [clips].
      */
-    fun clipUrl(base: String, recipeId: String, index: Int): String? {
-        if (base.isEmpty()) return null
-        remote[recipeId]?.let { r -> return r.clips[index]?.let { base + it } }
-        return clips[recipeId]?.get(index)?.let { base + it }
+    fun clipUrl(base: String, recipeId: String, index: Int): String? = if (base.isEmpty()) null else clipPath(recipeId, index)?.let { base + it }
+
+    /** cook-find: [recipeId]'s step [index] clip as a path on the media host (and in its mirror, once downloaded), or null. */
+    fun clipPath(recipeId: String, index: Int): String? {
+        remote[recipeId]?.let { r -> return r.clips[index] }
+        return clips[recipeId]?.get(index)
     }
 
     /** 2.21: Tonight's tagged shelves (engine/cooking/Kitchen.kt Shelf); a Trending recipe's unknown ones are dropped. */
