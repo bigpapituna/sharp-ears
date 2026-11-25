@@ -245,7 +245,10 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     val captioned = remember { HashSet<String>() }
     val caption = remember { mutableStateOf<String?>(null) }
     var askLine by rememberSaveable { mutableStateOf("") }
-    fun captions() = CookCaptions.mode(kidWall || voice.kid(), voice.enabled, hushed = false, always = deps.prefs.captionsAlways)
+    // cook-step 4: the cook's mute (the header's speaker button): nothing is said for the rest of the cook, or until it is tapped
+    // again; every line is written instead (CookCaptions). Not the phone's volume: the timers' chime still sounds (audio/Stage).
+    var hushed by rememberSaveable { mutableStateOf(false) }
+    fun captions() = CookCaptions.mode(kidWall || voice.kid(), voice.enabled, hushed = hushed, always = deps.prefs.captionsAlways)
     // cook-motion: a heard command flashes on the ear chip ("Heard: next", green, HEARD_MS) with a tick, so a voice command is
     // answered within a beat even before the step changes; "next" also presses the Next button, so voice and touch look alike.
     val caught = remember { mutableStateOf<Pair<String, Long>?>(null) }
@@ -278,6 +281,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         } else if (CookCaptions.whileSaid(mode, onScreen, silent)) {
             captioned += line; captioned += com.bigpapituna.sharpears.engine.family.PlainLook.calm(line, spoken = true)
         }
+        if (hushed) { Log.d(TAG, "cook: muted, not said: \"$line\""); return }
         voice.speak(line, interrupt = interrupt)
     }
     /** cook-audit: the timers after a clear or an ack; one just put away has its alarm and notification taken down (KitchenAlarm). */
@@ -299,6 +303,13 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
         val alarm = CookTimers.alarmAt(mine, t)
         if (alarm != null) KitchenAlarm.schedule(context, mine) else KitchenAlarm.cancel(context, step)
         Log.d(TAG, "cook: step ${step + 1} timer ${action.name.lowercase()}, ${CookTimers.leftMs(mine, t) / 1000} s left, alarm ${if (alarm != null) "set" else "off"}")
+    }
+    /** cook-step 4: the mute on or off; on, what is being said stops now (the voice and the build's extra), the chime is untouched. */
+    fun hush(by: String) {
+        hushed = !hushed
+        if (hushed) { voice.stop(); Extras.hush() }
+        haptics.tick()
+        Log.d(TAG, "cook: voice ${if (hushed) "muted" else "back on"} by $by on step ${at + 1}")
     }
     fun dropCard(why: String) { card?.let { Log.d(TAG, "cook: step ${it.step + 1} ${it.kind.name.lowercase()} card ${it.id} left ($why)"); card = null } }
 
@@ -658,6 +669,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
             } else Spacer(Modifier.weight(1f))
             if (phase != Phase.FINISH) EarChip(ears.state, card?.takeIf { it.picked < 0 && phase == Phase.COOK }?.let(CookPlay::earsHint) ?: if (phase == Phase.COOK && CookPace.finishArmed(finishAt, now)) FINISH_AGAIN_EARS else if (asking) ASK_HINT
                 else if (together && phase == Phase.COOK) "Say next, swap, repeat" else null, caught.value, onTap = ::earTap, short = largeText())
+            if (phase == Phase.COOK) HushButton(hushed) { hush("button") }
         }
         // cook-motion: where you are in the dish, one segment a step (a dot over a timed one); a segment whose timer runs shows its step.
         if (phase == Phase.COOK && !compact) StepBar(steps, at, view, timers, now, still, onTap = onBarTap)
@@ -965,6 +977,24 @@ private fun StepBar(steps: List<CookStep>, at: Int, view: Int, timers: List<Kitc
         }
     }
 }
+
+/**
+ * cook-step 4 (audit ux 11, the doorbell): the cook's mute, a toggle: the speaker, or the speaker struck through in the accent
+ * while muted. 56 dp (wet hands); the icon swaps with a 150 ms fade (a cut with reduced motion).
+ */
+@Composable
+private fun HushButton(hushed: Boolean, onTap: () -> Unit) {
+    val still = reducedMotion()
+    androidx.compose.material3.IconToggleButton(checked = hushed, onCheckedChange = { onTap() }, modifier = Modifier.size(MID_COOK_BUTTON)) {
+        androidx.compose.animation.Crossfade(hushed, animationSpec = if (still) snap() else tween(150), label = "mute icon") { off ->
+            Icon(painterResource(if (off) R.drawable.ic_volume_off else R.drawable.ic_volume_up), contentDescription = MUTE_LABEL,
+                tint = if (off) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** cook-step 4: the mute's name for TalkBack (the toggle reads on or off itself). */
+internal const val MUTE_LABEL = "Mute the voice for this cook"
 
 /** cook-two: whose step it is; [canSwap] (the step being cooked is on screen), a tap gives it to the other cook. */
 @Composable

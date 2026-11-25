@@ -63,4 +63,20 @@ class CookStepWiringTest {
         assertTrue("com.bigpapituna.sharpears.engine.cooking.StepFit.compact(it.screenWidthDp, it.screenHeightDp) }" in lesson)
         assertTrue("if (!kid && !cookShort) Text(" in lesson && "if (!cookShort) StepDots(" in lesson)
     }
+
+    /** Item 4: one tap mutes the voice for the rest of the cook (saved state), its lines written instead; the chime is not touched. */
+    @Test fun theCookCanMuteTheVoiceWithoutLeaving() {
+        assertTrue(Regex("""var hushed by rememberSaveable[ ({]""").containsMatchIn(s))
+        assertTrue("CookCaptions.mode(kidWall || voice.kid(), voice.enabled, hushed = hushed," in s)
+        // say: captioned first, then nothing said while muted.
+        val say = s.substringAfter("    fun say(line: String, interrupt: Boolean = false, onScreen: Boolean = false) {").substringBefore("\n    }\n")
+        assertTrue(say.indexOf("CookCaptions.timed(mode, onScreen, silent)") in 0 until say.indexOf("if (hushed) {"))
+        assertTrue(say.indexOf("if (hushed) {") < say.indexOf("voice.speak(line, interrupt = interrupt)"))
+        assertTrue("if (hushed) { voice.stop(); Extras.hush() }" in s)
+        assertTrue("if (phase == Phase.COOK) HushButton(hushed) { hush(\"button\") }" in s)
+        assertTrue("IconToggleButton(checked = hushed, onCheckedChange = { onTap() }, modifier = Modifier.size(MID_COOK_BUTTON))" in s)
+        // The timers' chime is the Stage's own sound, outside say: muting never silences it.
+        val hush = s.substringAfter("fun hush(by: String) {").substringBefore("\n    }")
+        assertTrue("timerUp" !in hush && "Stage" !in hush)
+    }
 }
