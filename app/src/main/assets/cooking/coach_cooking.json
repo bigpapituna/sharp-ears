@@ -50,9 +50,9 @@
     "coach": "[warmly] Wash the knife by hand, wiping away from the edge, and dry it. Take care of the tools and they take care of you."
   },
   {
-    "key": "238e02517108ff7a",
-    "orig": "Set the dry pan on the burner and turn the heat to medium.",
-    "coach": "[warmly] Set the dry pan on the burner and turn the heat to medium. Nothing in it yet... just warmth."
+    "key": "b978ba40593bb2c6",
+    "orig": "Set the dry steel or cast iron pan on the burner and turn the heat to medium. Never heat an empty non-stick pan.",
+    "coach": "[warmly] Set the dry steel or cast iron pan on the burner and turn the heat to medium. Never heat an empty non-stick pan."
   },
   {
     "key": "9de19f0e70f983cd",
@@ -355,9 +355,9 @@
     "coach": "[seductive] Season both sides with salt and pepper. Generously... don't be shy."
   },
   {
-    "key": "89b30ff75b260357",
-    "orig": "Heat a heavy pan over medium-high heat for three minutes.",
-    "coach": "[low voice] Heat a heavy pan over medium-high heat for three minutes. I want it good and hot."
+    "key": "18efe4e3a2e7e1e9",
+    "orig": "Heat a heavy steel or cast iron pan over medium-high heat for three minutes. Never heat an empty non-stick pan.",
+    "coach": "[warmly] Heat a heavy steel or cast iron pan over medium-high heat for three minutes. Never heat an empty non-stick pan."
   },
   {
     "key": "4e5086c946e7caf9",
@@ -3215,9 +3215,9 @@
     "coach": "[low voice] Pour in the wine and scrape up the browned bits as it bubbles down by half, about three minutes. Scrape it up. Every bit."
   },
   {
-    "key": "cfe08e89fe39248f",
-    "orig": "Return the beef and its juices to the pot, add the stock and the herbs, and bring it to a gentle bubble.",
-    "coach": "[warmly] Return the beef and its juices to the pot, add the stock and the herbs, and bring it to a gentle bubble. Tuck it all in."
+    "key": "9424803291118957",
+    "orig": "Return the beef and its juices to the pot, add the stock, the thyme and the bay leaves, and bring it to a gentle bubble.",
+    "coach": "[warmly] Return the beef and its juices to the pot, add the stock, the thyme and the bay leaves, and bring it to a gentle bubble."
   },
   {
     "key": "b0185d7e450276cb",
@@ -5183,11 +5183,6 @@
     "key": "208ebcf9b15be226",
     "orig": "Dust the eggs with the paprika, snip the chives over the top, and keep them in the fridge until serving. Do not leave them out longer than two hours.",
     "coach": "[low voice] Dust the eggs with the paprika, snip the chives over the top, and keep them in the fridge until serving. Do not leave them out longer than two hours. Pretty, aren't they."
-  },
-  {
-    "key": "5d3ddf702844c306",
-    "orig": "Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day.",
-    "coach": "[warmly] Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day."
   },
   {
     "key": "b3e240e8c730c112",
@@ -8025,9 +8020,9 @@
     "coach": "[warmly] Gentle bubbles only. A hard boil can make the yogurt split and the chicken tough."
   },
   {
-    "key": "0085bad1b7668e9d",
-    "orig": "Does the thickest piece read 74 degrees?",
-    "coach": "[low voice] Does the thickest piece read 74 degrees?"
+    "key": "df2b71617e2739dd",
+    "orig": "Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "ee25c337e7453a5a",
@@ -8410,9 +8405,9 @@
     "coach": "[low voice] Check the thickest strip. No pink inside and clear juices. Not there yet? Give it two more minutes."
   },
   {
-    "key": "b3442e75fccc0f5c",
-    "orig": "Does the thickest chicken strip read 74 degrees?",
-    "coach": "[warmly] Does the thickest chicken strip read 74 degrees?"
+    "key": "39f7931ca8364787",
+    "orig": "Does the thickest chicken strip read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest chicken strip read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "7dbdbbfa9bdcc1a6",
@@ -8565,9 +8560,9 @@
     "coach": "[warmly] Skim off any grey foam. No thermometer? Cut the thickest breast open. It should be white all through."
   },
   {
-    "key": "e85e1c2c0e4a8885",
-    "orig": "Does the thickest breast read 74 degrees?",
-    "coach": "[low voice] Does the thickest breast read 74 degrees?"
+    "key": "076fdf5daead5b06",
+    "orig": "Does the thickest breast read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest breast read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "103d1a9b520793db",
@@ -8690,9 +8685,9 @@
     "coach": "[low voice] Put the thermometer into the thickest cutlet, below the cheese. Not there yet? Give it three more minutes."
   },
   {
-    "key": "11a105e1ad843b44",
-    "orig": "Does the thickest cutlet read 74 degrees?",
-    "coach": "[warmly] Does the thickest cutlet read 74 degrees?"
+    "key": "24c308ecb00fcf82",
+    "orig": "Does the thickest cutlet read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest cutlet read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "c5e12722d397ca21",
@@ -9575,14 +9570,14 @@
     "coach": "[warmly] Put the thermometer in the thickest part without touching the bone. Not there yet? Give it five more minutes."
   },
   {
-    "key": "22d60b8c2b5aa9f5",
-    "orig": "Does the thickest thigh read 74 degrees?",
-    "coach": "[low voice] Does the thickest thigh read 74 degrees?"
+    "key": "3a2843d6f55dfa6a",
+    "orig": "Does the thickest thigh read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest thigh read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
-    "key": "e76198c890082710",
-    "orig": "Resting lets the juices settle back into the meat instead of running out.",
-    "coach": "[warmly] Resting lets the juices settle back into the meat instead of running out."
+    "key": "dc7e2c89255c297e",
+    "orig": "Resting lets the meat cool a little, so less juice runs out.",
+    "coach": "[warmly] Resting lets the meat cool a little, so less juice runs out."
   },
   {
     "key": "2882e8a8eec3abc1",
@@ -11695,14 +11690,14 @@
     "coach": "[warmly] Hold each chop on its fatty edge for a few seconds with tongs to crisp the fat."
   },
   {
-    "key": "0137fb5f48747f46",
-    "orig": "Does the thickest chop read 63 degrees?",
-    "coach": "[low voice] Does the thickest chop read 63 degrees?"
+    "key": "6f39f616c3dc7a25",
+    "orig": "Does the thickest chop read 63 degrees Celsius, or 145 Fahrenheit?",
+    "coach": "[warmly] Does the thickest chop read 63 degrees Celsius, or 145 Fahrenheit?"
   },
   {
-    "key": "d57716f314c337f1",
-    "orig": "Resting lets the juices settle, so the lamb stays tender and pink instead of leaking onto the plate.",
-    "coach": "[warmly] Resting lets the juices settle, so the lamb stays tender and pink instead of leaking onto the plate."
+    "key": "329e282c47a3a12b",
+    "orig": "Resting lets the meat cool a little, so less juice leaks onto the plate and the lamb stays tender and pink.",
+    "coach": "[warmly] Resting lets the meat cool a little, so less juice leaks onto the plate and the lamb stays tender and pink."
   },
   {
     "key": "4328edba367579e7",
@@ -12845,9 +12840,9 @@
     "coach": "[warmly] No thermometer? The juices should run clear and the meat should feel springy, with a blush of pink at most."
   },
   {
-    "key": "15c21a2fe23145ea",
-    "orig": "Resting lets the juices settle back into the meat, so they do not run out when you cut it.",
-    "coach": "[low voice] Resting lets the juices settle back into the meat, so they do not run out when you cut it."
+    "key": "95e3ef467b00b00e",
+    "orig": "Resting lets the meat cool a little, so less juice runs out when you cut it.",
+    "coach": "[low voice] Resting lets the meat cool a little, so less juice runs out when you cut it."
   },
   {
     "key": "c2122f2e75f3c2c1",
@@ -13205,14 +13200,14 @@
     "coach": "[warmly] Put the thermometer in the thigh beside the body, away from the bone. The juices should run clear. Not there? Ten more minutes."
   },
   {
-    "key": "9de0784f5fee34c7",
-    "orig": "Does the thickest part of the thigh read 74 degrees?",
-    "coach": "[low voice] Does the thickest part of the thigh read 74 degrees?"
+    "key": "a2f99a0445e3fee6",
+    "orig": "Does the thickest part of the thigh read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest part of the thigh read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
-    "key": "986a70e664627f20",
-    "orig": "Resting lets the juices settle back into the meat, so the breast carves moist instead of dry.",
-    "coach": "[warmly] Resting lets the juices settle back into the meat, so the breast carves moist instead of dry."
+    "key": "0ff920abf54181f0",
+    "orig": "Resting lets the meat cool a little, so less juice runs out and the breast carves moist instead of dry.",
+    "coach": "[warmly] Resting lets the meat cool a little, so less juice runs out and the breast carves moist instead of dry."
   },
   {
     "key": "0ac2553fa01fd336",
@@ -13580,9 +13575,9 @@
     "coach": "[low voice] Are the edges dark and lacy?"
   },
   {
-    "key": "639d13e91653946f",
-    "orig": "A thin patty cooks through in about three and a half minutes. A thin probe from the side should read 71 degrees Celsius, or 160 Fahrenheit.",
-    "coach": "[warmly] A thin patty cooks through in about three and a half minutes. A thin probe from the side should read 71 degrees Celsius, or 160 Fahrenheit."
+    "key": "c0ade701cf7a2c21",
+    "orig": "A thin patty cooks through in about three and a half minutes. Probed from the side, it should read 71 degrees Celsius, or 160 Fahrenheit.",
+    "coach": "[warmly] A thin patty cooks through in about three and a half minutes. Probed from the side, it should read 71 degrees Celsius, or 160 Fahrenheit."
   },
   {
     "key": "6702985c586e2166",
@@ -21945,9 +21940,9 @@
     "coach": "[low voice] Is the skin crisp and deeply golden?"
   },
   {
-    "key": "41613e7cc82f4972",
-    "orig": "Five minutes is enough for the juices to settle.",
-    "coach": "[warmly] Five minutes is enough for the juices to settle."
+    "key": "e7a9116070a8f48a",
+    "orig": "Five minutes is enough for the meat to cool a little and hold its juice.",
+    "coach": "[warmly] Five minutes is enough for the meat to cool a little and hold its juice."
   },
   {
     "key": "8ccec4adda67f84f",
@@ -27170,9 +27165,9 @@
     "coach": "[warmly] The edges will look golden and the meat will feel firm but springy under a finger."
   },
   {
-    "key": "b389cf6f55a5e9bb",
-    "orig": "Is the thickest chop reading 63 degrees?",
-    "coach": "[low voice] Is the thickest chop reading 63 degrees?"
+    "key": "931914131686027b",
+    "orig": "Is the thickest chop reading 63 degrees Celsius, or 145 Fahrenheit?",
+    "coach": "[warmly] Is the thickest chop reading 63 degrees Celsius, or 145 Fahrenheit?"
   },
   {
     "key": "2a9a5fd2c059699b",
@@ -27745,9 +27740,9 @@
     "coach": "[low voice] The skin should be deep gold and the legs should wiggle loosely in their joints."
   },
   {
-    "key": "ee9903d5917909f5",
-    "orig": "Is the skin deep golden, and does the thermometer show 74 degrees?",
-    "coach": "[warmly] Is the skin deep golden, and does the thermometer show 74 degrees?"
+    "key": "c020c942f4992f70",
+    "orig": "Is the skin golden, and does the thermometer show 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Is the skin golden, and does the thermometer show 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "9edf872043446507",
@@ -33220,9 +33215,9 @@
     "coach": "[seductive] Sprinkle the salt and pepper all over the chicken, inside the cavity too, and rub them in. Rub it in. Do not be shy."
   },
   {
-    "key": "1a115e0695d00b9f",
-    "orig": "Set the chicken on a plate in the fridge, uncovered, for at least one hour, or overnight if you can.",
-    "coach": "[low voice] Set the chicken on a plate in the fridge, uncovered, for at least one hour, or overnight if you can."
+    "key": "1dd38af6fffe2fc8",
+    "orig": "Wash your hands, the board and the sink area with hot, soapy water. Then set the chicken on a plate on the bottom shelf of the fridge, uncovered, for at least one hour, or overnight.",
+    "coach": "[warmly] Wash your hands, the board and the sink area with hot, soapy water. Then set the chicken on a plate on the bottom shelf of the fridge, uncovered, for at least one hour, or overnight."
   },
   {
     "key": "2d6650c64e1752d4",
@@ -33705,9 +33700,9 @@
     "coach": "[chuckles softly] Taste the sauce, and add salt, or a pinch of sugar if the tomatoes taste sharp. Deep, warm and a little spicy. Just my type."
   },
   {
-    "key": "2daa3e32e8f3ffca",
-    "orig": "Stir in a tin of drained chickpeas and simmer for ten minutes. For chicken, simmer until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit.",
-    "coach": "[seductive] Stir in a tin of drained chickpeas and simmer for ten minutes. For chicken, simmer until the thickest piece reads 74 degrees Celsius, or 165 Fahrenheit. Now everything is ready for you."
+    "key": "a72c752a90ae4617",
+    "orig": "Stir in a tin of drained chickpeas and simmer for ten minutes.",
+    "coach": "[warmly] Stir in a tin of drained chickpeas and simmer for ten minutes."
   },
   {
     "key": "4804e081c46c9abd",
@@ -34705,9 +34700,9 @@
     "coach": "[low voice] Add a slice of onion or a few slices of ginger if you have them. Each flavours the meat and the liquid."
   },
   {
-    "key": "1e533eee70ebb4ec",
-    "orig": "Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius. A hard boil makes chicken tight and stringy.",
-    "coach": "[warmly] Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius. A hard boil makes chicken tight and stringy."
+    "key": "5bc7790fb9afe148",
+    "orig": "Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius, or 175 Fahrenheit. A hard boil makes chicken tight and stringy.",
+    "coach": "[warmly] Poaching means cooking in liquid that is hot but not bubbling, around 80 degrees Celsius, or 175 Fahrenheit. A hard boil makes chicken tight and stringy."
   },
   {
     "key": "6c3b70c70299ac2b",
@@ -34715,9 +34710,9 @@
     "coach": "[low voice] The surface should shiver and steam. Fast bubbles mean the water is too hot, so turn the heat down at once."
   },
   {
-    "key": "c8b1a0e3d09d2612",
-    "orig": "With a thermometer, aim for about 80 degrees Celsius in the liquid, and never above 85 degrees Celsius.",
-    "coach": "[warmly] With a thermometer, aim for about 80 degrees Celsius in the liquid, and never above 85 degrees Celsius."
+    "key": "02bd8bcb83b11ab9",
+    "orig": "With a thermometer, aim for about 80 degrees Celsius, or 175 Fahrenheit, in the liquid, and never above 85 degrees Celsius, or 185 Fahrenheit.",
+    "coach": "[warmly] With a thermometer, aim for about 80 degrees Celsius, or 175 Fahrenheit, in the liquid, and never above 85 degrees Celsius, or 185 Fahrenheit."
   },
   {
     "key": "77b52c1339b372d8",
@@ -35845,9 +35840,9 @@
     "coach": "[low voice] Lukewarm should feel barely warm on your wrist. Hot water kills the yeast, and cold water makes it sluggish."
   },
   {
-    "key": "8a2af83b00ce3e21",
-    "orig": "If you have a thermometer, aim for about thirty-five degrees Celsius. Test it on your wrist if you do not.",
-    "coach": "[warmly] If you have a thermometer, aim for about thirty-five degrees Celsius. Test it on your wrist if you do not."
+    "key": "1bcd1c5f2152ef3f",
+    "orig": "If you have a thermometer, aim for about thirty-five degrees Celsius, or 95 Fahrenheit. Test it on your wrist if you do not.",
+    "coach": "[warmly] If you have a thermometer, aim for about thirty-five degrees Celsius, or 95 Fahrenheit. Test it on your wrist if you do not."
   },
   {
     "key": "08e8f08c8312c885",
@@ -36245,14 +36240,14 @@
     "coach": "[low voice] Is the outside golden brown?"
   },
   {
-    "key": "e5c09d6ec181d47e",
-    "orig": "Has the thickest part reached 74 degrees Celsius?",
-    "coach": "[warmly] Has the thickest part reached 74 degrees Celsius?"
+    "key": "373b01895eb72b11",
+    "orig": "Has the thickest part reached 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Has the thickest part reached 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
-    "key": "d3b269971ea41e1d",
-    "orig": "Resting lets the juices settle, so they stay in the meat instead of running out onto the board.",
-    "coach": "[low voice] Resting lets the juices settle, so they stay in the meat instead of running out onto the board."
+    "key": "5ca466c6804d30ac",
+    "orig": "Resting lets the meat cool a little, so less juice runs out onto the board.",
+    "coach": "[low voice] Resting lets the meat cool a little, so less juice runs out onto the board."
   },
   {
     "key": "311cd2b87d6d7d58",
@@ -36495,9 +36490,9 @@
     "coach": "[low voice] Use the thin, flexible spatula to lift the whole fillet in one go. Two spatulas make it easier still."
   },
   {
-    "key": "b30a579fca00fb0e",
-    "orig": "A short rest lets the juices settle. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate.",
-    "coach": "[warmly] A short rest lets the juices settle. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate."
+    "key": "2b5823070407b06d",
+    "orig": "A short rest lets the fish cool a little, so it holds its juice. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate.",
+    "coach": "[warmly] A short rest lets the fish cool a little, so it holds its juice. Lemon and wet sauces on the skin would soften it, so keep them on the flesh or the plate."
   },
   {
     "key": "8fa9c8b82bab29ce",
@@ -37130,9 +37125,9 @@
     "coach": "[warmly] Is the skin crisp and golden over the whole breast?"
   },
   {
-    "key": "b9ff81fef633570b",
-    "orig": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees the bird is safe, and the juices run clear.",
-    "coach": "[low voice] The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees the bird is safe, and the juices run clear."
+    "key": "515aa1c9cb835c4b",
+    "orig": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius the bird is safe, and the juices run clear.",
+    "coach": "[warmly] The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius the bird is safe, and the juices run clear."
   },
   {
     "key": "7fc92c2a059170ab",
@@ -37145,9 +37140,9 @@
     "coach": "[low voice] No thermometer? Pierce the thigh. The juices must run clear, and the leg should wiggle freely in the joint."
   },
   {
-    "key": "35b74ba3a2c4ce53",
-    "orig": "Does the thermometer read at least 74 degrees?",
-    "coach": "[warmly] Does the thermometer read at least 74 degrees?"
+    "key": "e71c36bcaf8113dc",
+    "orig": "Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "4dc5c0f5d7f7928c",
@@ -37155,9 +37150,9 @@
     "coach": "[low voice] Do the juices from the thigh run clear?"
   },
   {
-    "key": "5473f82cfe6c28b1",
-    "orig": "Resting lets the juices that were pushed to the surface settle back through the meat. Cut it too soon and they run out onto the board.",
-    "coach": "[warmly] Resting lets the juices that were pushed to the surface settle back through the meat. Cut it too soon and they run out onto the board."
+    "key": "16f639212f91014f",
+    "orig": "Resting lets the meat cool a little, so it holds more of its juice. Cut it too soon and the juice runs out onto the board.",
+    "coach": "[warmly] Resting lets the meat cool a little, so it holds more of its juice. Cut it too soon and the juice runs out onto the board."
   },
   {
     "key": "9a8078b4db939b6e",
@@ -38040,9 +38035,9 @@
     "coach": "[warmly] Is it smooth and pale yellow, with no streaks of white?"
   },
   {
-    "key": "84b188a4f60a97c3",
-    "orig": "Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius the yolks thicken, and the egg is cooked enough to be much safer.",
-    "coach": "[low voice] Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius the yolks thicken, and the egg is cooked enough to be much safer."
+    "key": "d69035c06ad75e3b",
+    "orig": "Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius, or 160 Fahrenheit, the yolks thicken, and the egg is cooked enough to be much safer.",
+    "coach": "[warmly] Constant whisking moves the heat around, so no part of the yolk sets. At 71 degrees Celsius, or 160 Fahrenheit, the yolks thicken, and the egg is cooked enough to be much safer."
   },
   {
     "key": "62dd5f87b45cd390",
@@ -38330,9 +38325,9 @@
     "coach": "[warmly] A line that runs back together means it needs another minute or two. Test it once more after thirty seconds."
   },
   {
-    "key": "f474e4a6dc49b465",
-    "orig": "A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius.",
-    "coach": "[low voice] A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius."
+    "key": "42f0270a7c81fc4e",
+    "orig": "A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius, or 175 Fahrenheit.",
+    "coach": "[warmly] A thermometer is a good friend here, if you have one. Stop at about eighty degrees Celsius, or 175 Fahrenheit."
   },
   {
     "key": "c74b22076d4e194e",
@@ -44925,14 +44920,14 @@
     "coach": "[chuckles softly] Taste, and adjust with a splash of water if it is too salty, or a little more sugar if it is too sharp. Salty and sweet, in perfect balance. Like us."
   },
   {
-    "key": "f4301294c1182ad6",
-    "orig": "Brush the glaze over salmon, chicken or tofu during the last few minutes of cooking, and once more at serving.",
-    "coach": "[seductive] Brush the glaze over salmon, chicken or tofu during the last few minutes of cooking, and once more at serving. A late brush of glaze. Take your time."
+    "key": "ff59e01732f0093f",
+    "orig": "Pour a little glaze into a separate bowl. Brush it over salmon, chicken or tofu in the last few minutes, and once more at serving.",
+    "coach": "[warmly] Pour a little glaze into a separate bowl. Brush it over salmon, chicken or tofu in the last few minutes, and once more at serving."
   },
   {
-    "key": "02a5755d6b3ecebe",
-    "orig": "Scatter on sesame seeds, and keep any spare glaze in a jar in the fridge for up to two weeks.",
-    "coach": "[low voice] Scatter on sesame seeds, and keep any spare glaze in a jar in the fridge for up to two weeks."
+    "key": "5fbf7878dfb91d5d",
+    "orig": "Scatter on sesame seeds, throw away what is left in the brushing bowl, and keep the spare glaze in a jar in the fridge for up to two weeks.",
+    "coach": "[warmly] Scatter on sesame seeds, throw away what is left in the brushing bowl, and keep the spare glaze in a jar in the fridge for up to two weeks."
   },
   {
     "key": "effc7021e170681e",
@@ -45380,9 +45375,9 @@
     "coach": "[low voice] Add the flour mixture in two goes, folding with a spatula until just combined, with no streaks of flour."
   },
   {
-    "key": "31649ac19cfc7e91",
-    "orig": "Cover the dough and chill it for thirty minutes.",
-    "coach": "[warmly] Cover the dough and chill it for thirty minutes."
+    "key": "ad74a8ad44f6a597",
+    "orig": "Cover the dough and chill it for thirty minutes, and heat the oven to 180 degrees Celsius, or 350 Fahrenheit.",
+    "coach": "[warmly] Cover the dough and chill it for thirty minutes, and heat the oven to 180 degrees Celsius, or 350 Fahrenheit."
   },
   {
     "key": "8b252a20f7a1ce58",
@@ -46910,9 +46905,9 @@
     "coach": "[low voice] Is it pale and evenly mixed?"
   },
   {
-    "key": "bd088b41068bcdad",
-    "orig": "Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius they are cooked enough to be much safer.",
-    "coach": "[warmly] Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius they are cooked enough to be much safer."
+    "key": "fe6dd5980c7509fd",
+    "orig": "Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius, or 160 Fahrenheit, they are cooked enough to be much safer.",
+    "coach": "[warmly] Constant whisking spreads the heat so the yolks thicken without setting. At 71 degrees Celsius, or 160 Fahrenheit, they are cooked enough to be much safer."
   },
   {
     "key": "47a3e7ab179b140f",
@@ -47410,9 +47405,9 @@
     "coach": "[low voice] Is the kombu soft and slightly swollen?"
   },
   {
-    "key": "be6411a4b6eedfed",
-    "orig": "The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius. Boiling makes it bitter and slimy.",
-    "coach": "[warmly] The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius. Boiling makes it bitter and slimy."
+    "key": "6fbf1c5b5079a9bd",
+    "orig": "The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius, or 140 Fahrenheit. Boiling makes it bitter and slimy.",
+    "coach": "[warmly] The kombu gives its best flavour at a gentle heat, around 60 degrees Celsius, or 140 Fahrenheit. Boiling makes it bitter and slimy."
   },
   {
     "key": "fcc572b159d13e97",
@@ -47650,9 +47645,9 @@
     "coach": "[low voice] Hot water loosens the bits fastest. Pour it through a sieve, if the bits are burnt."
   },
   {
-    "key": "32dbc325edf04588",
-    "orig": "Cold water draws out flavour slowly and keeps the stock clear. Hot water would seal in the proteins.",
-    "coach": "[warmly] Cold water draws out flavour slowly and keeps the stock clear. Hot water would seal in the proteins."
+    "key": "7b2f636bc765d308",
+    "orig": "Cold water draws out flavour slowly. Starting cold lets the proteins release before they set, and a gentle simmer keeps the stock clear.",
+    "coach": "[warmly] Cold water draws out flavour slowly. Starting cold lets the proteins release before they set, and a gentle simmer keeps the stock clear."
   },
   {
     "key": "5da1fa9741c79f9e",
@@ -50200,9 +50195,9 @@
     "coach": "[low voice] If the oil starts to smoke, turn the heat down at once."
   },
   {
-    "key": "646fc8ac752d3603",
-    "orig": "Does the thermometer read about 175 degrees?",
-    "coach": "[warmly] Does the thermometer read about 175 degrees?"
+    "key": "bb903b34cdbd136f",
+    "orig": "Does the thermometer read about 175 degrees Celsius, or 350 Fahrenheit?",
+    "coach": "[warmly] Does the thermometer read about 175 degrees Celsius, or 350 Fahrenheit?"
   },
   {
     "key": "ea586550865c97d0",
@@ -50300,9 +50295,9 @@
     "coach": "[low voice] Check the thermometer between batches."
   },
   {
-    "key": "d4e97f3fd88e7347",
-    "orig": "Turn the heat down for a moment if the oil climbs past 190 degrees.",
-    "coach": "[warmly] Turn the heat down for a moment if the oil climbs past 190 degrees."
+    "key": "59591a8febbbecfc",
+    "orig": "Turn the heat down for a moment if the oil climbs past 190 degrees Celsius, or 375 Fahrenheit.",
+    "coach": "[warmly] Turn the heat down for a moment if the oil climbs past 190 degrees Celsius, or 375 Fahrenheit."
   },
   {
     "key": "9c235ce66403f9d9",
@@ -50535,9 +50530,9 @@
     "coach": "[warmly] Butter at the right softness holds air when beaten. Cold butter will not blend, and melted butter will not hold air."
   },
   {
-    "key": "17f2f22d2e9eb42f",
-    "orig": "The right temperature is about 18 degrees Celsius, cool to the touch.",
-    "coach": "[low voice] The right temperature is about 18 degrees Celsius, cool to the touch."
+    "key": "f72581a5847a14dd",
+    "orig": "The right temperature is about 18 degrees Celsius, or 65 Fahrenheit, cool to the touch.",
+    "coach": "[warmly] The right temperature is about 18 degrees Celsius, or 65 Fahrenheit, cool to the touch."
   },
   {
     "key": "ce10eaad684b1d59",
@@ -50990,9 +50985,9 @@
     "coach": "[low voice] Stir slowly and scrape the sides. Steam can drip into the chocolate, so keep the bowl dry."
   },
   {
-    "key": "df499bf901217c1f",
-    "orig": "Keep the heat low. Chocolate overheats at around 50 degrees.",
-    "coach": "[warmly] Keep the heat low. Chocolate overheats at around 50 degrees."
+    "key": "2d5000130f71b6bf",
+    "orig": "Keep the heat low. Chocolate overheats at around 50 degrees Celsius, or 120 Fahrenheit.",
+    "coach": "[warmly] Keep the heat low. Chocolate overheats at around 50 degrees Celsius, or 120 Fahrenheit."
   },
   {
     "key": "a91ba319178fb8d5",
@@ -51340,9 +51335,9 @@
     "coach": "[low voice] Are they browned and cooked through?"
   },
   {
-    "key": "4098b0744c69fe42",
-    "orig": "Resting lets the juices settle, so each bite stays juicy.",
-    "coach": "[warmly] Resting lets the juices settle, so each bite stays juicy."
+    "key": "e2c31e518d92c4cb",
+    "orig": "Resting lets the meat cool a little, so each bite stays juicy.",
+    "coach": "[warmly] Resting lets the meat cool a little, so each bite stays juicy."
   },
   {
     "key": "2dab4085a9583f82",
@@ -52985,9 +52980,9 @@
     "coach": "[low voice] Tip the potato starch onto a plate and press each piece of chicken into it, shaking off the extra. A light dusting, nothing heavy."
   },
   {
-    "key": "326e03b65b8ba886",
-    "orig": "Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of starch sizzles at once. Never leave hot oil alone.",
-    "coach": "[warmly] Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of starch sizzles at once. Never leave hot oil alone."
+    "key": "f915d8c0b5b12594",
+    "orig": "Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of starch sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of starch sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "25fb6e2f1f78682e",
@@ -53165,9 +53160,9 @@
     "coach": "[chuckles softly] Leave the chocolate and cream to sit for one minute, then stir until the sauce is smooth and glossy. Stir slow. Look at that shine."
   },
   {
-    "key": "184a7ba7c1867e52",
-    "orig": "Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of dough sizzles at once. Never leave hot oil alone.",
-    "coach": "[warmly] Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of dough sizzles at once. Never leave hot oil alone."
+    "key": "8b6dfcd502f42a4e",
+    "orig": "Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of dough sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy pot, one third full at most, and heat it until a pinch of dough sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "fd0855df287c619c",
@@ -54530,9 +54525,9 @@
     "coach": "[seductive] Roll the dough into small, smooth balls, about the size of a large grape, as they will swell. Round and smooth, like little pearls."
   },
   {
-    "key": "463eb0173c6a7e9e",
-    "orig": "Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Never leave hot oil alone.",
-    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Never leave hot oil alone."
+    "key": "c24c178b15025f33",
+    "orig": "Pour the oil into a deep, heavy saucepan, one third full at most, and heat it gently until a pinch of dough rises with bubbles. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, one third full at most, and heat it gently until a pinch of dough rises with bubbles. Never leave hot oil alone."
   },
   {
     "key": "f7f6ea82b6bb35e2",
@@ -55545,9 +55540,9 @@
     "coach": "[warmly] Leave the batter to rest for ten minutes so the flour can swell. Good things take a moment."
   },
   {
-    "key": "2bcaef263ca0e627",
-    "orig": "Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over medium heat until a drop of batter sizzles at once. Never leave hot oil alone.",
-    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over medium heat until a drop of batter sizzles at once. Never leave hot oil alone."
+    "key": "d084d163a3ed6d44",
+    "orig": "Pour the oil into a deep, heavy saucepan, one third full at most, and heat it until a drop of batter sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, one third full at most, and heat it until a drop of batter sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "5f5fe221a33b3ed7",
@@ -56130,9 +56125,9 @@
     "coach": "[warmly] Toss the mango, onion and coriander with the juice of the other lime and a pinch of salt. Sweet, sharp, fresh."
   },
   {
-    "key": "9b43959abed244fc",
-    "orig": "Rest the chicken on the rack for five minutes, so the juices settle.",
-    "coach": "[seductive] Rest the chicken on the rack for five minutes, so the juices settle. Hold on, almost there."
+    "key": "abe8827d26beb4ac",
+    "orig": "Rest the chicken on the rack for five minutes, so less juice runs out when you cut it.",
+    "coach": "[seductive] Rest the chicken on the rack for five minutes, so less juice runs out when you cut it. Hold on, almost there."
   },
   {
     "key": "706182c1c47460b9",
@@ -56750,14 +56745,14 @@
     "coach": "[low voice] Cut each rope into bite-sized pieces, about three centimetres long, and spread them on a floured tray. Bite-sized pieces."
   },
   {
-    "key": "2d57bd37d4548631",
-    "orig": "Bring the water to a boil in a large, deep saucepan, then carefully stir in the bicarbonate of soda. It will fizz up.",
-    "coach": "[seductive] Bring the water to a boil in a large, deep saucepan, then carefully stir in the bicarbonate of soda. It will fizz up. Careful, it fizzes."
+    "key": "36a37e3697cc3b64",
+    "orig": "Boil the water in a large, deep saucepan, take it off the heat, and stir in the bicarbonate with a long spoon. It foams, so stand back.",
+    "coach": "[warmly] Boil the water in a large, deep saucepan, take it off the heat, and stir in the bicarbonate with a long spoon. It foams, so stand back."
   },
   {
-    "key": "fd03f903a69fc269",
-    "orig": "Lower the pieces into the bath in small batches, poach for thirty seconds, then lift them out with a slotted spoon onto the baking trays.",
-    "coach": "[warmly] Lower the pieces into the bath in small batches, poach for thirty seconds, then lift them out with a slotted spoon onto the baking trays. A quick dip."
+    "key": "c01080945f58959f",
+    "orig": "Return the bath to a simmer, then poach the pieces in small batches for thirty seconds and lift them out with a slotted spoon onto the trays.",
+    "coach": "[warmly] Return the bath to a simmer, then poach the pieces in small batches for thirty seconds and lift them out with a slotted spoon onto the trays."
   },
   {
     "key": "40bb9971bc06fe94",
@@ -57520,9 +57515,9 @@
     "coach": "[warmly] Does the onion look glossy and soft?"
   },
   {
-    "key": "6a8a9d7b7a941ba6",
-    "orig": "Toasting seals the outside of each grain, so the rice stays firm while it turns creamy.",
-    "coach": "[low voice] Toasting seals the outside of each grain, so the rice stays firm while it turns creamy."
+    "key": "a34d93102043ed90",
+    "orig": "Toasting coats each grain in fat, so the rice stays firm while it turns creamy.",
+    "coach": "[low voice] Toasting coats each grain in fat, so the rice stays firm while it turns creamy."
   },
   {
     "key": "2c580d93d06ad4b2",
@@ -57885,9 +57880,9 @@
     "coach": "[low voice] Are the meatballs browned all over?"
   },
   {
-    "key": "9fb0c905b5eae7ef",
-    "orig": "Does the biggest meatball read 71 degrees in the middle?",
-    "coach": "[warmly] Does the biggest meatball read 71 degrees in the middle?"
+    "key": "bb55e4995362e761",
+    "orig": "Does the biggest meatball read 71 degrees Celsius, or 160 Fahrenheit in the middle?",
+    "coach": "[warmly] Does the biggest meatball read 71 degrees Celsius, or 160 Fahrenheit in the middle?"
   },
   {
     "key": "ead8d233ee29de51",
@@ -59165,9 +59160,9 @@
     "coach": "[low voice] Lower each piece in with tongs, close to the surface, to avoid splashes."
   },
   {
-    "key": "415dd58c5b929c29",
-    "orig": "The first fry cooks the meat through. The second fry makes it crisp.",
-    "coach": "[warmly] The first fry cooks the meat through. The second fry makes it crisp."
+    "key": "17e2b73fd2ad4266",
+    "orig": "The first fry cooks most of the way. The second fry finishes it and makes it crisp.",
+    "coach": "[warmly] The first fry cooks most of the way. The second fry finishes it and makes it crisp."
   },
   {
     "key": "b135eec3d9265243",
@@ -59535,9 +59530,9 @@
     "coach": "[low voice] Is the thickest strip white all through?"
   },
   {
-    "key": "da1bbe70a7aadd52",
-    "orig": "Does the thickest strip read 74 degrees?",
-    "coach": "[warmly] Does the thickest strip read 74 degrees?"
+    "key": "c11f554db7a67f46",
+    "orig": "Does the thickest strip read 74 degrees Celsius, or 165 Fahrenheit?",
+    "coach": "[warmly] Does the thickest strip read 74 degrees Celsius, or 165 Fahrenheit?"
   },
   {
     "key": "22f1d90e71c4983c",
@@ -63095,9 +63090,9 @@
     "coach": "[low voice] The oil should be hot enough to sizzle, but not smoking."
   },
   {
-    "key": "a6a641824c4d9712",
-    "orig": "A hot pan seals the outside quickly. Cool oil makes greasy falafel.",
-    "coach": "[warmly] A hot pan seals the outside quickly. Cool oil makes greasy falafel."
+    "key": "65fc50418c9aebc7",
+    "orig": "A hot pan crisps the outside quickly. Cool oil makes greasy falafel.",
+    "coach": "[warmly] A hot pan crisps the outside quickly. Cool oil makes greasy falafel."
   },
   {
     "key": "f32c5245bfe77a12",
@@ -72000,9 +71995,9 @@
     "coach": "[warmly] Check one dumpling by cutting it open. The pork should be grey, with clear juices."
   },
   {
-    "key": "e64b88b1f3ba3c6a",
-    "orig": "Does the filling read 71 degrees, with no pink inside?",
-    "coach": "[low voice] Does the filling read 71 degrees, with no pink inside?"
+    "key": "4edc9d7ae1338fb8",
+    "orig": "Does the filling read 71 degrees Celsius, or 160 Fahrenheit, with no pink inside?",
+    "coach": "[warmly] Does the filling read 71 degrees Celsius, or 160 Fahrenheit, with no pink inside?"
   },
   {
     "key": "f644c9df230b79d4",
@@ -74230,9 +74225,9 @@
     "coach": "[warmly] Do not touch the bath with bare hands. The water is hot and the soda irritates the skin."
   },
   {
-    "key": "5d6e24ed31e48f42",
-    "orig": "Is the water at a steady boil?",
-    "coach": "[low voice] Is the water at a steady boil?"
+    "key": "b733cf182220a554",
+    "orig": "Has the foam settled?",
+    "coach": "[warmly] Has the foam settled?"
   },
   {
     "key": "d36c925a000f48ad",
@@ -78405,11 +78400,6 @@
     "coach": "[warmly] Pat the chicken dry and season both sides with salt and pepper. Do not rinse raw chicken, as rinsing only splashes germs around the sink."
   },
   {
-    "key": "df2b71617e2739dd",
-    "orig": "Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?",
-    "coach": "[warmly] Does the thickest piece read 74 degrees Celsius, or 165 Fahrenheit?"
-  },
-  {
     "key": "d43ecb49ca7f6562",
     "orig": "Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat.",
     "coach": "[warmly] Wash your hands and the board with hot, soapy water, then heat the olive oil in a large frying pan over medium-high heat."
@@ -78520,19 +78510,9 @@
     "coach": "[warmly] Melt half the butter in a small nonstick saucepan over low heat. Cook the eggs firm, and skip the salmon, for anyone pregnant, very young, elderly or unwell."
   },
   {
-    "key": "737dc5131ac9e466",
-    "orig": "Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste. Use pasteurised eggs for anyone pregnant, very young, elderly or unwell.",
-    "coach": "[warmly] Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste. Use pasteurised eggs for anyone pregnant, very young, elderly or unwell."
-  },
-  {
     "key": "046883fe2eace0e5",
     "orig": "Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell.",
     "coach": "[warmly] Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell."
-  },
-  {
-    "key": "36eeefa707d33885",
-    "orig": "Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce. Use a firm egg for anyone pregnant, very young, elderly or unwell.",
-    "coach": "[warmly] Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce. Use a firm egg for anyone pregnant, very young, elderly or unwell."
   },
   {
     "key": "b109d2999816e0f5",
@@ -78548,5 +78528,50 @@
     "key": "d97500623a203643",
     "orig": "Bring a small pot of water to a gentle boil. All three eggs end soft, so cook them firm for anyone pregnant, very young, elderly or unwell.",
     "coach": "[warmly] Bring a small pot of water to a gentle boil. All three eggs end soft, so cook them firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "4781037c547cd72b",
+    "orig": "Take the chicken out of its packaging and pat it very dry all over, inside and out, with paper towels. Do not rinse the bird.",
+    "coach": "[warmly] Take the chicken out of its packaging and pat it very dry all over, inside and out, with paper towels. Do not rinse the bird."
+  },
+  {
+    "key": "6bea2031f309e16a",
+    "orig": "Lower the eggs into a saucepan of boiling water and boil for nine minutes. When the timer rings, lift them into cold water.",
+    "coach": "[warmly] Lower the eggs into a saucepan of boiling water and boil for nine minutes. When the timer rings, lift them into cold water."
+  },
+  {
+    "key": "9a7b3a35411a024f",
+    "orig": "Fish out the bay leaves. Press a chunk of beef with a spoon: it should fall apart. Taste, adjust the salt, and ladle the stew into bowls.",
+    "coach": "[warmly] Fish out the bay leaves. Press a chunk of beef with a spoon: it should fall apart. Taste, adjust the salt, and ladle the stew into bowls."
+  },
+  {
+    "key": "cf5665ff0a488842",
+    "orig": "Always start dry. The water test needs a bare pan, and the oil goes in once the pan is hot.",
+    "coach": "[warmly] Always start dry. The water test needs a bare pan, and the oil goes in once the pan is hot."
+  },
+  {
+    "key": "060e54ae83e8dcfc",
+    "orig": "Resting lets the meat cool a little, so more juice stays in it and less runs onto the board.",
+    "coach": "[warmly] Resting lets the meat cool a little, so more juice stays in it and less runs onto the board."
+  },
+  {
+    "key": "8cfef96f8474d484",
+    "orig": "Resting on the plate lets the meat cool a little, so less juice runs out and every slice stays moist.",
+    "coach": "[warmly] Resting on the plate lets the meat cool a little, so less juice runs out and every slice stays moist."
+  },
+  {
+    "key": "5d69ed36ac1076b1",
+    "orig": "It keeps cooking a little as it rests, and less juice runs out when you slice it.",
+    "coach": "[warmly] It keeps cooking a little as it rests, and less juice runs out when you slice it."
+  },
+  {
+    "key": "0fde56ee8f823728",
+    "orig": "Grate the cheese finely into a mixing bowl. The eggs barely cook, so use pasteurised ones for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Grate the cheese finely into a mixing bowl. The eggs barely cook, so use pasteurised ones for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "d115555cae3006ff",
+    "orig": "Heat half the vegetable oil in a large non-stick frying pan over medium-high heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Heat half the vegetable oil in a large non-stick frying pan over medium-high heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
   }
 ]

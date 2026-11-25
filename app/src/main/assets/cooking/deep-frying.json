@@ -43,7 +43,7 @@
       "timer": true,
       "checkIn": 120,
       "chat": "At this temperature, food crisps quickly without burning outside and staying raw in the middle. Do not walk away.",
-      "ask": "Does the thermometer read about 175 degrees?"
+      "ask": "Does the thermometer read about 175 degrees Celsius, or 350 Fahrenheit?"
     },
     {
       "text": "Test the oil with a wooden spoon handle: a steady stream of small bubbles around it means it is ready.",

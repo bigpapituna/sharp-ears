@@ -15,7 +15,7 @@
   "skill": true,
   "steps": [
     {
-      "text": "Take the chicken out of its packaging and pat it very dry all over, inside and out, with paper towels.",
+      "text": "Take the chicken out of its packaging and pat it very dry all over, inside and out, with paper towels. Do not rinse the bird.",
       "seconds": 120,
       "timer": false,
       "checkIn": 0,
@@ -29,7 +29,7 @@
       "chat": "Salt on the surface pulls out moisture, then the meat soaks it back as a light brine. That seasons it deeply and dries the skin."
     },
     {
-      "text": "Set the chicken on a plate in the fridge, uncovered, for at least one hour, or overnight if you can.",
+      "text": "Wash your hands, the board and the sink area with hot, soapy water. Then set the chicken on a plate on the bottom shelf of the fridge, uncovered, for at least one hour, or overnight.",
       "seconds": 3600,
       "timer": true,
       "checkIn": 120,
@@ -69,15 +69,15 @@
       "seconds": 120,
       "timer": false,
       "checkIn": 0,
-      "chat": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees the bird is safe, and the juices run clear.",
-      "ask": "Does the thermometer read at least 74 degrees?"
+      "chat": "The thigh is the slowest part to cook, and a thermometer touching bone reads too high. At 74 degrees Celsius the bird is safe, and the juices run clear.",
+      "ask": "Does the thermometer read at least 74 degrees Celsius, or 165 Fahrenheit?"
     },
     {
       "text": "Lift the chicken onto a board, cover it loosely with foil and rest it for twenty minutes.",
       "seconds": 1200,
       "timer": true,
       "checkIn": 120,
-      "chat": "Resting lets the juices that were pushed to the surface settle back through the meat. Cut it too soon and they run out onto the board."
+      "chat": "Resting lets the meat cool a little, so it holds more of its juice. Cut it too soon and the juice runs out onto the board."
     },
     {
       "text": "Pull a leg away from the body and cut through the skin and joint, to take the whole leg off. Do the same on the other side.",

@@ -19,8 +19,7 @@
     "1 lemon",
     "2 tablespoons butter",
     "1 tablespoon olive oil",
-    "salt and pepper",
-    "a handful of parsley"
+    "salt and pepper"
   ],
   "skill": false,
   "steps": [
@@ -97,7 +96,7 @@
       "seconds": 30,
       "timer": false,
       "checkIn": 0,
-      "chat": "Resting on the plate lets the juices settle back into the meat, so every slice stays moist."
+      "chat": "Resting on the plate lets the meat cool a little, so less juice runs out and every slice stays moist."
     },
     {
       "text": "Tip the potatoes into the pan and press each one flat with a spatula.",

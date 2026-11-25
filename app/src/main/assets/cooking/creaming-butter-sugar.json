@@ -10,7 +10,8 @@
     "1 teaspoon vanilla extract",
     "250 g plain flour",
     "1 teaspoon baking powder",
-    "a pinch of salt"
+    "a pinch of salt",
+    "baking paper, to line the tray"
   ],
   "skill": true,
   "steps": [
@@ -68,7 +69,7 @@
       "ask": "Is the flour just mixed in, with no dry streaks?"
     },
     {
-      "text": "Cover the dough and chill it for thirty minutes.",
+      "text": "Cover the dough and chill it for thirty minutes, and heat the oven to 180 degrees Celsius, or 350 Fahrenheit.",
       "seconds": 1800,
       "timer": true,
       "checkIn": 120,

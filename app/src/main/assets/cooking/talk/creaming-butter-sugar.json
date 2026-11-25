@@ -2,7 +2,7 @@
  "steps": {
   "0": {
    "chat": [
-    "The right temperature is about 18 degrees Celsius, cool to the touch.",
+    "The right temperature is about 18 degrees Celsius, or 65 Fahrenheit, cool to the touch.",
     "Cut it into cubes if you are in a hurry. It softens faster."
    ],
    "ask": [
