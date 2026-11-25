@@ -1775,9 +1775,9 @@
     "coach": "[warmly] Return the chicken and its juices to the pan, spoon the sauce over, and scatter the parsley on top. Now sit down and enjoy it with me."
   },
   {
-    "key": "d7212d84ddca0386",
-    "orig": "Tip the cold rice from the fridge into a bowl and break up any clumps with your fingers.",
-    "coach": "[warmly] Tip the cold rice from the fridge into a bowl and break up any clumps with your fingers. Cold rice, my secret weapon."
+    "key": "5d3ddf702844c306",
+    "orig": "Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day.",
+    "coach": "[warmly] Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day."
   },
   {
     "key": "4d3b02e174b46a39",
@@ -1940,14 +1940,14 @@
     "coach": "[low voice] Season the patties with salt and pepper, and cook until the edges are dark and lacy, about two minutes. Listen to that sizzle."
   },
   {
-    "key": "7227fd318a8ea0b4",
-    "orig": "Scrape under the patties and flip them, then top with the cheese and cook until no pink shows and they read 71 degrees Celsius, or 160 Fahrenheit.",
-    "coach": "[seductive] Scrape under the patties and flip them, then top with the cheese and cook until no pink shows and they read 71 degrees Celsius, or 160 Fahrenheit. Cheese melting... look at that."
+    "key": "280184ad76f2c4e1",
+    "orig": "Scrape under the patties and flip them, then top with the cheese and cook for a minute and a half, until the cheese melts.",
+    "coach": "[warmly] Scrape under the patties and flip them, then top with the cheese and cook for a minute and a half, until the cheese melts."
   },
   {
-    "key": "a589058da417c5f9",
-    "orig": "Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, until no pink shows.",
-    "coach": "[chuckles softly] Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, until no pink shows. Round two. Same rules."
+    "key": "8c5ffcf96e4596ea",
+    "orig": "Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, for the same times.",
+    "coach": "[warmly] Stack the cooked patties on a plate and tent with foil. Smash and cook the rest of the balls the same way, for the same times."
   },
   {
     "key": "ef938c0038bddcfb",
@@ -5185,9 +5185,9 @@
     "coach": "[low voice] Dust the eggs with the paprika, snip the chives over the top, and keep them in the fridge until serving. Do not leave them out longer than two hours. Pretty, aren't they."
   },
   {
-    "key": "04cc370c1dd19aaa",
-    "orig": "Tip the cold rice into a bowl and break it up with your fingers until there are no big clumps.",
-    "coach": "[warmly] Tip the cold rice into a bowl and break it up with your fingers until there are no big clumps. Break it up gently."
+    "key": "5d3ddf702844c306",
+    "orig": "Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day.",
+    "coach": "[warmly] Tip the cold rice into a bowl and break up the clumps. Cool rice fast after cooking, chill it within an hour, and use it within a day."
   },
   {
     "key": "b3e240e8c730c112",
@@ -13580,14 +13580,14 @@
     "coach": "[low voice] Are the edges dark and lacy?"
   },
   {
-    "key": "997add1df7cce7c4",
-    "orig": "A thin patty is hard to probe. Look for brown all over, clear juices and no pink at all.",
-    "coach": "[warmly] A thin patty is hard to probe. Look for brown all over, clear juices and no pink at all."
+    "key": "639d13e91653946f",
+    "orig": "A thin patty cooks through in about three and a half minutes. A thin probe from the side should read 71 degrees Celsius, or 160 Fahrenheit.",
+    "coach": "[warmly] A thin patty cooks through in about three and a half minutes. A thin probe from the side should read 71 degrees Celsius, or 160 Fahrenheit."
   },
   {
-    "key": "cf2a70dc2ba090f3",
-    "orig": "Is the cheese melted and the patty brown with no pink?",
-    "coach": "[low voice] Is the cheese melted and the patty brown with no pink?"
+    "key": "6702985c586e2166",
+    "orig": "Has the cheese melted over the patties?",
+    "coach": "[warmly] Has the cheese melted over the patties?"
   },
   {
     "key": "4c1275480a1aef0e",
@@ -25690,9 +25690,9 @@
     "coach": "[warmly] Are some grains a pale gold colour?"
   },
   {
-    "key": "ac4339b82ba35c00",
-    "orig": "Listen as the wine hits the pan. A loud sizzle that quietens means the alcohol is cooking off.",
-    "coach": "[low voice] Listen as the wine hits the pan. A loud sizzle that quietens means the alcohol is cooking off."
+    "key": "23657c0b026cdc9f",
+    "orig": "Listen as the wine hits the pan. A loud sizzle that quietens means most of the alcohol is cooking off.",
+    "coach": "[warmly] Listen as the wine hits the pan. A loud sizzle that quietens means most of the alcohol is cooking off."
   },
   {
     "key": "d48cc893a769e3b2",
@@ -45275,9 +45275,9 @@
     "coach": "[warmly] Lower a small batch of food into the oil gently with a slotted spoon, moving it away from you."
   },
   {
-    "key": "218022b8d8e1f98c",
-    "orig": "Fry for about five minutes, adjusting the heat to keep the oil between 170 degrees and 180 degrees, until golden and crisp.",
-    "coach": "[seductive] Fry for about five minutes, adjusting the heat to keep the oil between 170 degrees and 180 degrees, until golden and crisp. Golden and crisp. Watch it carefully."
+    "key": "42fcf94c45550586",
+    "orig": "Fry for about six minutes, adjusting the heat to keep the oil between 170 and 180 degrees Celsius, or 340 and 355 Fahrenheit, until golden and crisp.",
+    "coach": "[warmly] Fry for about six minutes, adjusting the heat to keep the oil between 170 and 180 degrees Celsius, or 340 and 355 Fahrenheit, until golden and crisp."
   },
   {
     "key": "ee1aa58d82a3f580",
@@ -46030,9 +46030,9 @@
     "coach": "[low voice] Are they translucent and soft?"
   },
   {
-    "key": "2904932f8621feca",
-    "orig": "Reducing boils off alcohol and water, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down.",
-    "coach": "[warmly] Reducing boils off alcohol and water, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down."
+    "key": "da1b127433e1552f",
+    "orig": "Reducing boils off water and most of the alcohol, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down.",
+    "coach": "[warmly] Reducing boils off water and most of the alcohol, leaving concentrated fruit and tannin. Raw wine in a sauce tastes sharp, so cook it down."
   },
   {
     "key": "c811a1d28ed1e5ca",
@@ -46270,9 +46270,9 @@
     "coach": "[low voice] Scrape with a wooden spoon, so the browned bits melt into the sauce."
   },
   {
-    "key": "fc9a886b5c1f0a22",
-    "orig": "Let the alcohol cook off. You should smell fruit rather than spirit.",
-    "coach": "[warmly] Let the alcohol cook off. You should smell fruit rather than spirit."
+    "key": "a5ee29bd6a0a7b5c",
+    "orig": "Let most of the alcohol cook off. You should smell fruit rather than spirit.",
+    "coach": "[warmly] Let most of the alcohol cook off. You should smell fruit rather than spirit."
   },
   {
     "key": "8ff8c6e1a6e9ca0d",
@@ -46455,9 +46455,9 @@
     "coach": "[warmly] Does the pan smell warm and peppery?"
   },
   {
-    "key": "6c347d335fe8fe48",
-    "orig": "The alcohol lifts the browned bits and cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite.",
-    "coach": "[low voice] The alcohol lifts the browned bits and cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite."
+    "key": "45ed121188836342",
+    "orig": "The alcohol lifts the browned bits and mostly cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite.",
+    "coach": "[warmly] The alcohol lifts the browned bits and mostly cooks off, leaving a deep, sweet note. Keep it from a gas flame, as the vapour can ignite."
   },
   {
     "key": "24736db79ce67cf9",
@@ -47280,9 +47280,9 @@
     "coach": "[low voice] Wine adds a gentle acidity that brightens the stock. The herbs are light, because fish stock is delicate."
   },
   {
-    "key": "d3980a3aa92007b1",
-    "orig": "Boil the wine briefly, so the alcohol cooks away before the water goes in.",
-    "coach": "[warmly] Boil the wine briefly, so the alcohol cooks away before the water goes in."
+    "key": "e407608c7f0106e0",
+    "orig": "Boil the wine briefly, so most of the alcohol cooks away before the water goes in.",
+    "coach": "[warmly] Boil the wine briefly, so most of the alcohol cooks away before the water goes in."
   },
   {
     "key": "0c64a7727df2524e",
@@ -52630,9 +52630,9 @@
     "coach": "[seductive] Whisk the egg yolks, the lemon juice and a splash of water in a heatproof bowl. Golden and silky."
   },
   {
-    "key": "f5b90b925a90a1b7",
-    "orig": "Set the bowl over a small saucepan of barely simmering water and whisk until thick enough to leave a trail, about three minutes.",
-    "coach": "[low voice] Set the bowl over a small saucepan of barely simmering water and whisk until thick enough to leave a trail, about three minutes. Keep whisking... you are doing well."
+    "key": "cc5a9a78d25e4a92",
+    "orig": "Set the bowl over a pan of barely simmering water and whisk until the sauce leaves a trail and reads 71 degrees Celsius, or 160 Fahrenheit, about three minutes.",
+    "coach": "[warmly] Set the bowl over a pan of barely simmering water and whisk until the sauce leaves a trail and reads 71 degrees Celsius, or 160 Fahrenheit, about three minutes."
   },
   {
     "key": "0dd5ff0b72e437b6",
@@ -52985,9 +52985,9 @@
     "coach": "[low voice] Tip the potato starch onto a plate and press each piece of chicken into it, shaking off the extra. A light dusting, nothing heavy."
   },
   {
-    "key": "933a29d359f58780",
-    "orig": "Heat the oil in a deep heavy pot over medium heat until a pinch of starch sizzles at once.",
-    "coach": "[seductive] Heat the oil in a deep heavy pot over medium heat until a pinch of starch sizzles at once. Let it get properly hot."
+    "key": "326e03b65b8ba886",
+    "orig": "Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of starch sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of starch sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "25fb6e2f1f78682e",
@@ -53165,9 +53165,9 @@
     "coach": "[chuckles softly] Leave the chocolate and cream to sit for one minute, then stir until the sauce is smooth and glossy. Stir slow. Look at that shine."
   },
   {
-    "key": "1a9918b48784123a",
-    "orig": "Heat the oil in a deep heavy pot over medium heat until a pinch of dough sizzles at once.",
-    "coach": "[warmly] Heat the oil in a deep heavy pot over medium heat until a pinch of dough sizzles at once. Let it get properly hot."
+    "key": "184a7ba7c1867e52",
+    "orig": "Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of dough sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy pot, no more than one third full, and heat it over medium heat until a pinch of dough sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "fd0855df287c619c",
@@ -53280,9 +53280,9 @@
     "coach": "[chuckles softly] Put the rice and the cinnamon stick in a bowl and pour over the hot water. Hot water, soft rice."
   },
   {
-    "key": "2417275e38c72c0b",
-    "orig": "Cover the bowl and leave the rice to soak at room temperature for four hours.",
-    "coach": "[warmly] Cover the bowl and leave the rice to soak at room temperature for four hours. Now we wait. Good things do."
+    "key": "9be963ea6dd9373b",
+    "orig": "Cover the bowl and leave the rice to soak in the fridge for four hours.",
+    "coach": "[warmly] Cover the bowl and leave the rice to soak in the fridge for four hours."
   },
   {
     "key": "1bf796ade5b21ab1",
@@ -53735,9 +53735,9 @@
     "coach": "[chuckles softly] Wrap a strip of nori round each rice triangle, and sprinkle the sesame seeds over the chicken. Almost a work of art."
   },
   {
-    "key": "0af6613a7e2830a7",
-    "orig": "Let the chicken cool, then pack it into a box with the rice triangles and the drained pickles.",
-    "coach": "[seductive] Let the chicken cool, then pack it into a box with the rice triangles and the drained pickles. Pack it with care."
+    "key": "1ef17c83140dd594",
+    "orig": "Cool the chicken and rice triangles for thirty minutes at most, then pack them with the drained pickles and an ice pack. Eat it the same day.",
+    "coach": "[warmly] Cool the chicken and rice triangles for thirty minutes at most, then pack them with the drained pickles and an ice pack. Eat it the same day."
   },
   {
     "key": "7c214de6e2814245",
@@ -54530,9 +54530,9 @@
     "coach": "[seductive] Roll the dough into small, smooth balls, about the size of a large grape, as they will swell. Round and smooth, like little pearls."
   },
   {
-    "key": "4c62655062a51c80",
-    "orig": "Heat the oil in a deep, heavy saucepan over low to medium heat until a tiny pinch of dough rises slowly with small bubbles.",
-    "coach": "[low voice] Heat the oil in a deep, heavy saucepan over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Slow and steady."
+    "key": "463eb0173c6a7e9e",
+    "orig": "Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over low to medium heat until a tiny pinch of dough rises slowly with small bubbles. Never leave hot oil alone."
   },
   {
     "key": "f7f6ea82b6bb35e2",
@@ -55545,9 +55545,9 @@
     "coach": "[warmly] Leave the batter to rest for ten minutes so the flour can swell. Good things take a moment."
   },
   {
-    "key": "04f70ddadbcd2fe8",
-    "orig": "Pour the oil into a deep, heavy saucepan and heat it over medium heat until a drop of batter sizzles at once.",
-    "coach": "[low voice] Pour the oil into a deep, heavy saucepan and heat it over medium heat until a drop of batter sizzles at once. Slow and low... then hot."
+    "key": "2bcaef263ca0e627",
+    "orig": "Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over medium heat until a drop of batter sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the oil into a deep, heavy saucepan, no more than one third full, and heat it over medium heat until a drop of batter sizzles at once. Never leave hot oil alone."
   },
   {
     "key": "5f5fe221a33b3ed7",
@@ -56205,9 +56205,9 @@
     "coach": "[warmly] Roll up tightly from the near edge, pressing firmly as you go, and seal the far edge with a few grains of rice. Tight and sure."
   },
   {
-    "key": "2b1f334f8596eee0",
-    "orig": "Roll the other sheets the same way, then slice each roll into rounds about two centimetres thick with a sharp, damp knife.",
-    "coach": "[chuckles softly] Roll the other sheets the same way, then slice each roll into rounds about two centimetres thick with a sharp, damp knife. Go on, take a bite."
+    "key": "6670abed2c943be9",
+    "orig": "Roll the other sheets the same way, then slice each roll into rounds two centimetres thick with a sharp, damp knife. Chill leftovers and eat them within a day.",
+    "coach": "[warmly] Roll the other sheets the same way, then slice each roll into rounds two centimetres thick with a sharp, damp knife. Chill leftovers and eat them within a day."
   },
   {
     "key": "98f84d14a89eb1a2",
@@ -56705,9 +56705,9 @@
     "coach": "[seductive] Roll each ball in flour, dip it in egg, then coat it in breadcrumbs, pressing so they stick. Set the balls on a plate. Flour, egg, crumbs."
   },
   {
-    "key": "9afcc8e898769f19",
-    "orig": "Pour the sunflower oil into a deep, heavy saucepan, no more than half full, and heat it to 170 degrees Celsius, or 340 Fahrenheit.",
-    "coach": "[warmly] Pour the sunflower oil into a deep, heavy saucepan, no more than half full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Careful with the hot oil."
+    "key": "2d9ad5f59df4e288",
+    "orig": "Pour the sunflower oil into a deep, heavy saucepan, no more than one third full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Never leave hot oil alone.",
+    "coach": "[warmly] Pour the sunflower oil into a deep, heavy saucepan, no more than one third full, and heat it to 170 degrees Celsius, or 340 Fahrenheit. Never leave hot oil alone."
   },
   {
     "key": "9c02328d0e83f896",
@@ -61055,9 +61055,9 @@
     "coach": "[low voice] Scrape the base as you stir. The flour sticks there first."
   },
   {
-    "key": "2e76e3ac3b98e2a0",
-    "orig": "Boiling the wine drives off the harsh alcohol and leaves the fruity depth behind.",
-    "coach": "[warmly] Boiling the wine drives off the harsh alcohol and leaves the fruity depth behind."
+    "key": "cff626402eb7a5fd",
+    "orig": "Boiling the wine drives off most of the alcohol and leaves the fruity depth behind.",
+    "coach": "[warmly] Boiling the wine drives off most of the alcohol and leaves the fruity depth behind."
   },
   {
     "key": "d64f850788333b75",
@@ -78453,5 +78453,100 @@
     "key": "9896a4c4a824682f",
     "orig": "Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables.",
     "coach": "[warmly] Slice the chicken thinly across the grain into short strips. Then wash your hands, the knife and the board in hot, soapy water before you cut the vegetables."
+  },
+  {
+    "key": "7dd205f58762ceda",
+    "orig": "Let it bubble hard for a minute so the harsh alcohol smell fades. Some alcohol always stays.",
+    "coach": "[warmly] Let it bubble hard for a minute so the harsh alcohol smell fades. Some alcohol always stays."
+  },
+  {
+    "key": "7987e43500ee2e54",
+    "orig": "Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once. Never leave hot oil alone.",
+    "coach": "[warmly] Pour oil about half a centimetre deep into a wide frying pan and heat it over medium heat until a crumb dropped in sizzles at once. Never leave hot oil alone."
+  },
+  {
+    "key": "ccf0fa12859b4576",
+    "orig": "Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone.",
+    "coach": "[warmly] Heat the oil over medium-high heat until the thermometer reads 175 degrees Celsius, or 350 Fahrenheit. Never leave hot oil alone."
+  },
+  {
+    "key": "5fe4084f6a8c99ae",
+    "orig": "Fluff the rice with a fork. Put leftovers in the fridge within an hour, eat them within a day, and reheat until steaming hot.",
+    "coach": "[warmly] Fluff the rice with a fork. Put leftovers in the fridge within an hour, eat them within a day, and reheat until steaming hot."
+  },
+  {
+    "key": "3aff87187f08f361",
+    "orig": "Cover the rice with a damp cloth, and let it cool to body temperature before using it. Use it the same day.",
+    "coach": "[warmly] Cover the rice with a damp cloth, and let it cool to body temperature before using it. Use it the same day."
+  },
+  {
+    "key": "65be51268392cd63",
+    "orig": "Pour the horchata over ice in tall glasses and dust each one with ground cinnamon. Keep leftovers in the fridge and drink them within two days.",
+    "coach": "[warmly] Pour the horchata over ice in tall glasses and dust each one with ground cinnamon. Keep leftovers in the fridge and drink them within two days."
+  },
+  {
+    "key": "1772d9252c7a5bba",
+    "orig": "Whisk the egg yolks, the lemon juice and a splash of water in a heatproof bowl. Skip this sauce and runny yolks for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Whisk the egg yolks, the lemon juice and a splash of water in a heatproof bowl. Skip this sauce and runny yolks for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "f3b2fc21c1675c08",
+    "orig": "Poach the eggs for about three minutes, until the whites are set and the yolks still wobble. Cook them firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Poach the eggs for about three minutes, until the whites are set and the yolks still wobble. Cook them firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "3d97aa4364e14251",
+    "orig": "Chop the dill, and crack each egg into its own small cup. Cook the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Chop the dill, and crack each egg into its own small cup. Cook the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "b061ef41e8caab6d",
+    "orig": "Heat the rest of the oil in the same pan over medium heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Heat the rest of the oil in the same pan over medium heat until it shimmers. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "8ad4751a3bb0a6a5",
+    "orig": "Melt the rest of the butter in the frying pan over medium heat until it foams. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Melt the rest of the butter in the frying pan over medium heat until it foams. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "ee5284a1b63d4466",
+    "orig": "Lower the eggs into a saucepan of gently boiling water and boil for six minutes. Boil them for ten minutes instead for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Lower the eggs into a saucepan of gently boiling water and boil for six minutes. Boil them for ten minutes instead for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "db76beb322b833df",
+    "orig": "Melt half the butter in a small nonstick saucepan over low heat. Cook the eggs firm, and skip the salmon, for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Melt half the butter in a small nonstick saucepan over low heat. Cook the eggs firm, and skip the salmon, for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "737dc5131ac9e466",
+    "orig": "Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste. Use pasteurised eggs for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Crack the eggs into the cheese, add plenty of black pepper, and whisk with a fork into a thick paste. Use pasteurised eggs for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "046883fe2eace0e5",
+    "orig": "Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Divide the batter between the ramekins, then stand them on a baking tray. The centres stay runny, so skip these for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "36eeefa707d33885",
+    "orig": "Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce. Use a firm egg for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Spoon the rice into two bowls, arrange the vegetables around it, top with the egg, and add the sauce. Use a firm egg for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "b109d2999816e0f5",
+    "orig": "Move the hash browns to a warm plate and wipe out the pan. Fry the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Move the hash browns to a warm plate and wipe out the pan. Fry the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "0ae8fa60967ab26a",
+    "orig": "Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft. Cook the eggs firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Cover the pan and cook for six minutes, until the whites are set and the yolks are still soft. Cook the eggs firm for anyone pregnant, very young, elderly or unwell."
+  },
+  {
+    "key": "d97500623a203643",
+    "orig": "Bring a small pot of water to a gentle boil. All three eggs end soft, so cook them firm for anyone pregnant, very young, elderly or unwell.",
+    "coach": "[warmly] Bring a small pot of water to a gentle boil. All three eggs end soft, so cook them firm for anyone pregnant, very young, elderly or unwell."
   }
 ]
