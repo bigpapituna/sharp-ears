@@ -241,6 +241,8 @@ internal fun CoachSettings(prefs: Prefs, sub: @Composable (String) -> Unit) {
             }
             Switch(phones, onCheckedChange = null)
         }
+        // cook-hello: Liam's intro again, once the media host has it.
+        IntroReplayRow()
     }
     val waiting = turningOn
     if (waiting != null && notice) AlertDialog(onDismissRequest = { turningOn = null; notice = false },

@@ -172,5 +172,16 @@ object Extras {
     @Composable fun CookNotes(kitchen: com.bigpapituna.sharpears.data.KitchenStore, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) =
         com.bigpapituna.sharpears.afterdark.CookNotesSection(kitchen, modifier)
 
+    /** cook-hello: Tonight has a first-run card for the profile open (afterdark/CoachHello.kt), so it makes a row for it. */
+    @Composable fun helloShown(kitchen: com.bigpapituna.sharpears.data.KitchenStore): Boolean =
+        com.bigpapituna.sharpears.afterdark.kitchenHelloShown(kitchen)
+
+    /**
+     * cook-hello: that card, at the top of Tonight: Liam's intro (Play or Skip) the first time a grown-up opens the kitchen with
+     * him narrating it, then a small replay. [onIntro]: how a play of it ended (watched to its end or skipped; a replay or not).
+     */
+    @Composable fun KitchenHello(kitchen: com.bigpapituna.sharpears.data.KitchenStore, onIntro: (watched: Boolean, replay: Boolean) -> Unit) =
+        com.bigpapituna.sharpears.afterdark.KitchenHelloPart(kitchen, onIntro)
+
     @Composable fun Overlay() = CoachOverlay()
 }

@@ -118,8 +118,10 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     val week = Cookbook.week(AppClock.today())
     val planned = remember(kitchen.version.intValue, week) { kitchen.book.plan(week) }
     fun show(r: Recipe, from: String) { Log.d(TAG, "tonight: ${r.id} opened from $from"); open = r }
+    val hello = com.bigpapituna.sharpears.extras.Extras.helloShown(kitchen)   // cook-hello: a first-run card from the build's extra, or no row
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 48.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        if (hello) item(key = "hello") { com.bigpapituna.sharpears.extras.Extras.KitchenHello(kitchen) { _, _ -> } }
         item(key = "plan") {
             Row(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(start = 20.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (planned.isEmpty()) "What are we cooking tonight?" else "This week: ${plural(planned.size, Kitchen.planWord(planned, dinners))} planned",
