@@ -144,6 +144,9 @@ object Extras {
     /** The step pop's chime sounds for [ms]: a line playing stops, one waiting waits. */
     fun chime(ms: Long) = CoachHost.chime(ms)
 
+    /** cook-audit: the coach's "Only with headphones" (headphones coming out stop his line, audio/ClipPlayer.kt). */
+    fun phonesOnly(): Boolean = CoachHost.phonesOnly()
+
     /** Whatever plays or waits stops (a page moving on, a screen left). */
     fun hush() = CoachHost.hush()
 

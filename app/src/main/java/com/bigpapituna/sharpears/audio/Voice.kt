@@ -68,6 +68,7 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     private val clipSpeaker = object : Speaker {
         override fun say(u: Utterance, started: (Long?) -> Unit, ended: (Boolean) -> Unit) {
             Log.d(TAG, "voice: (${if (u.source == Source.RECORDING) "recorded" else "narrated ${u.asset}"}) ${u.text}")
+            narrating = u.source == Source.NARRATION
             clips.play(u.asset!!, started, ended)
         }
         override fun stop() = clips.stop()
@@ -103,8 +104,15 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     /** The Kokoro model is on the phone (else only the recorded lines use the natural voice). */
     val naturalModelInstalled get() = model.installed
 
+    /** cook-audit: the clip playing is the coach's narration (Liam), which "Only with headphones" keeps off the speaker. */
+    @Volatile private var narrating = false
+
     init {
         PlainVoice.assets = recorded
+        // cook-audit: a call, an alarm or (the coach's narration, "Only with headphones" on) headphones coming out stop the line
+        // playing (ClipPlayer's audio focus) and everything queued after it, which was chosen for the headphones.
+        clips.onInterrupted = { why -> Log.d(TAG, "voice: $why, the queued lines stop"); main.post { policy.stop() } }
+        clips.stopWhenUnplugged = { narrating && com.bigpapituna.sharpears.extras.Extras.phonesOnly() }
         mic.onStopped = { onMain { policy.micStopped() } }
         // The recorded list and the coach's course list load in the background while the first screen opens.
         Thread({

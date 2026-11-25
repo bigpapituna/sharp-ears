@@ -281,11 +281,26 @@ object Stage {
         val p = pools ?: return false
         val pool = p.alarm ?: return false
         if (p.ding == 0) return false
+        duckFor((TIMER_DINGS - 1) * TIMER_GAP_MS + TIMER_RING_MS)
         repeat(TIMER_DINGS) { i -> main.postDelayed({ pool.play(p.ding, 1f, 1f, 1, 0, 1f) }, i * TIMER_GAP_MS) }
         return true
     }
+
+    /**
+     * cook-audit: the cook's music (and Liam, who ducks rather than stops: audio/ClipPlayer.kt) ducks under the timer's dings for
+     * [ms], then the focus goes back. Refused (a call is on), the dings sound all the same: they are the timer.
+     */
+    private fun duckFor(ms: Long) {
+        val am = audio ?: return
+        val req = android.media.AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+            .build()
+        if (am.requestAudioFocus(req) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) main.postDelayed({ am.abandonAudioFocusRequest(req) }, ms)
+    }
     const val TIMER_DINGS = 3
     const val TIMER_GAP_MS = 380L
+    /** The ding's length (stage_ding.wav, 0.6 s) and a little ring. */
+    private const val TIMER_RING_MS = 800L
 
     /** One of the world's sounds (res/raw) at [volume] and [rate]. */
     fun world(res: Int, volume: Float, rate: Float = 1f): Boolean { val p = pools ?: return false; core.effect(p.raw[res] ?: return false, volume, rate); return true }

@@ -266,7 +266,7 @@ internal object CoachHost {
         val c = context ?: return
         hush()
         voice?.stop()
-        val player = clips ?: ClipPlayer(c).also { clips = it }
+        val player = clipPlayer(c)
         Log.d(TAG, "coach: voice note ${n.path}")
         val token = Any()
         note = token
@@ -450,7 +450,7 @@ internal object CoachHost {
     /** 2.20: the picker's preview of [voice], a greeting of five seconds at most from its bank (the start_* lines stay in the APK). */
     fun preview(voice: String) {
         val c = context ?: return
-        val player = clips ?: ClipPlayer(c).also { clips = it }
+        val player = clipPlayer(c)
         if (playing != null) return
         val id = runCatching { CoachBank.parse(c.assets.open("coach/$voice/lines.json").reader(Charsets.UTF_8).use { it.readText() }) }
             .getOrNull()?.preview()?.id ?: return
@@ -513,10 +513,22 @@ internal object CoachHost {
 
     /** The clip player the voice uses too (audio/ClipPlayer.kt), one line at a time. */
     private var clips: ClipPlayer? = null
+    /**
+     * cook-audit: the coach's clip player, made once: a call or an alarm (its audio focus lost) or, with "Only with headphones"
+     * on, headphones coming out stop the line and hush the coach (nothing it queued plays on through the speaker).
+     */
+    private fun clipPlayer(c: Context): ClipPlayer = clips ?: ClipPlayer(c).also { p ->
+        p.onInterrupted = { why -> Log.d(TAG, "coach: $why, hushed"); main.post { hush() } }
+        p.stopWhenUnplugged = ::phonesOnly
+        clips = p
+    }
+
+    /** cook-audit: "Only with headphones" (VoiceNotes.PHONES_KEY) is on for the profile open. */
+    fun phonesOnly(): Boolean = prefs?.extraFlag(VoiceNotes.PHONES_KEY) == true
 
     private fun play(p: Pending) {
         val c = context ?: return settle()
-        val player = clips ?: ClipPlayer(c).also { clips = it }
+        val player = clipPlayer(c)
         playing = p
         player.play(VoicePacks.path("coach/${p.voice}/${p.line.id}.ogg"), started = { length ->
             if (playing !== p) return@play

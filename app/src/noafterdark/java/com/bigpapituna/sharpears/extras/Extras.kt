@@ -69,6 +69,9 @@ object Extras {
     /** The step pop's chime sounds for [ms]. */
     fun chime(ms: Long) {}
 
+    /** cook-audit: the extra's voice may sound only through headphones (none here). */
+    fun phonesOnly(): Boolean = false
+
     /** Whatever the extra plays stops (a page moving on, a screen left). */
     fun hush() {}
 

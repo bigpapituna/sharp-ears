@@ -100,4 +100,23 @@ class CookAuditWiringTest {
         assertTrue("rememberMedia(trending, maxOf(maxPx, 900), missed)" in tonight)
         assertTrue("if (art == null && (trending == null || (img == null && missed.value))) {\n        Image(painterResource(R.drawable.tile_cooking)" in tonight)
     }
+
+    /** Item 11: the one clip player holds may-duck focus while a line plays; a call, an alarm or headphones out stop the queue. */
+    @Test fun spokenLinesTakeAudioFocus() {
+        val clip = src("audio/ClipPlayer.kt")
+        assertTrue("AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)" in clip)
+        assertTrue("if (!takeFocus()) {" in clip && "FocusRule.stops(change)" in clip)
+        assertTrue("AudioManager.ACTION_AUDIO_BECOMING_NOISY" in clip && "if (!stopWhenUnplugged()) return" in clip)
+        assertTrue("main.postDelayed(giveBack, FocusRule.TAIL_MS)" in clip)
+        val voice = src("audio/Voice.kt")
+        assertTrue("main.post { policy.stop() }" in voice && "narrating && com.bigpapituna.sharpears.extras.Extras.phonesOnly()" in voice)
+        // The step clips stay silent and take no focus (ExoPlayer handles focus only when asked to).
+        assertTrue("setAudioAttributes" !in src("ui/cooking/StepClip.kt"))
+        // The timer's dings duck the music on their own.
+        assertTrue("duckFor((TIMER_DINGS - 1) * TIMER_GAP_MS + TIMER_RING_MS)" in src("audio/Stage.kt"))
+        File("src/afterdark/java/com/bigpapituna/sharpears/afterdark/CoachHost.kt").takeIf { it.exists() }?.readText()?.let { host ->
+            assertTrue("p.onInterrupted = { why -> Log.d(TAG, \"coach: \$why, hushed\"); main.post { hush() } }" in host)
+            assertTrue("p.stopWhenUnplugged = ::phonesOnly" in host && "ClipPlayer(" !in host.replace("ClipPlayer(c).also { p ->", ""))
+        }
+    }
 }
