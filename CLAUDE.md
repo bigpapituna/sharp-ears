@@ -4242,3 +4242,9 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines and CookAudioTest.everyHostedLineIsAskedForByALessonARecipeOrAPack, red until the
   old takes of the replaced lines are deleted). APK assembleDebug: default 88,927,897 bytes, afterdark 97,274,183 bytes; neither holds
   assets/cooking/coach_cooking.json, both hold assets/cooking/swaps/substitutions.json. Release notes draft: sharp-ears-audit/NOTES-2.38.0.md.
+- Public build (walk-238): `scripts/build-public.ps1` builds the release-style APK (assembleDebug, `-Psharpears.afterdark=true`,
+  `-Psharpears.mediabaseurl=https://pub-7518ad1cba3b4747815b445b25704d47.r2.dev/`, `-Psharpears.posthog=false`) with no keys. It refuses to
+  run while secrets.properties is in the worktree root (`-AllowSecrets` overrides, for a private build only), then counts key-shaped strings
+  in classes*.dex (sk-or-v1-, xkeysib-, phc_: all must be 0), checks the media URL is in the dex, prints versionName/versionCode (aapt2) and
+  copies the APK to build/public/sharp-ears-<versionName>.apk (or `-Out`). The mediabaseurl property sits in defaultConfig, so it holds for
+  every build type ("debug builds only" in build.gradle.kts is about plain-http localhost hosts); VOICE_PACK_URL falls back to <host>voices/.

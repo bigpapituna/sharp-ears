@@ -81,7 +81,8 @@ android {
         // Songs marked privateOnly (engine/chords/PopSongsTemp.kt) show only when secrets.properties says PRIVATE_BUILD=true (scripts/set-private-build.ps1); public by default.
         buildConfigField("boolean", "PRIVATE_BUILD", "${secret("PRIVATE_BUILD", "false").trim().equals("true", ignoreCase = true)}")
         // 2.20.2: where streamed media lives (cooking step clips at <base>cooking/<file>.mp4, ui/cooking/StepClip.kt);
-        // `-Psharpears.mediabaseurl=<url>` (http://127.0.0.1:8766/ with adb reverse, debug builds only), else secrets.properties'
+        // `-Psharpears.mediabaseurl=<url>` (http://127.0.0.1:8766/ with adb reverse: plain http works in debug builds only; an https
+        // host, such as the public one scripts/build-public.ps1 passes, in every build type), else secrets.properties'
         // MEDIA_BASE_URL, else empty: nothing streams and every step shows its photo.
         val mediaUrl = providers.gradleProperty("sharpears.mediabaseurl").orNull ?: secret("MEDIA_BASE_URL")
         buildConfigField("String", "MEDIA_BASE_URL", "\"$mediaUrl\"")
