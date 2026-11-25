@@ -39,8 +39,12 @@ object KitchenAlarm {
     private fun pending(context: Context, step: Int, label: String?, flags: Int): PendingIntent? = PendingIntent.getBroadcast(context, BASE + step,
         Intent(context, KitchenAlarmReceiver::class.java).putExtra(EXTRA_STEP, step).putExtra(EXTRA_LABEL, label), PendingIntent.FLAG_IMMUTABLE or flags)
 
-    /** [t]'s alarm at its end (set again, the same one, when it already is). */
+    /**
+     * [t]'s alarm at its end (set again, the same one, when it already is: a resumed or extended timer's old time is replaced).
+     * cook-step 2: a paused timer has none (CookTimers.alarmAt): its alarm is taken down instead.
+     */
     fun schedule(context: Context, t: KitchenTimer) {
+        if (t.paused) { cancel(context, t.step); return }
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
         val pi = pending(context, t.step, CookTimers.label(t), PendingIntent.FLAG_UPDATE_CURRENT) ?: return
         val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()

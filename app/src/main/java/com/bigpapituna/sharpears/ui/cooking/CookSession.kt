@@ -90,6 +90,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -122,6 +123,7 @@ import com.bigpapituna.sharpears.engine.cooking.Servings
 import com.bigpapituna.sharpears.engine.cooking.TalkTurns
 import com.bigpapituna.sharpears.engine.cooking.Talks
 import com.bigpapituna.sharpears.engine.cooking.Taste
+import com.bigpapituna.sharpears.engine.cooking.TimerAction
 import com.bigpapituna.sharpears.engine.playground.Game
 import com.bigpapituna.sharpears.engine.praise.PaceBag
 import com.bigpapituna.sharpears.extras.Extras
@@ -281,6 +283,21 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
     fun putAway(next: List<KitchenTimer>) {
         next.filter { n -> n.cleared && timers.none { it.step == n.step && it.cleared } }.forEach { KitchenAlarm.cancel(context, it.step) }
         timers = next
+    }
+    /**
+     * cook-step 2: [action] on [step]'s timer from its clock (CookTimers.act): ended timers are put away first (the screen was
+     * seen), then its alarm follows it (CookTimers.alarmAt): set again at the new end (the same PendingIntent: the old time
+     * goes), or taken down while it is paused. A timer started again or given a minute after it ended chimes and is said again.
+     */
+    fun timerAct(step: Int, action: TimerAction) {
+        val t = SystemClock.elapsedRealtime()
+        quietFrom = t
+        putAway(CookTimers.ack(timers, t))
+        timers = CookTimers.act(timers, step, action, steps[step].seconds, t)
+        val mine = timers.firstOrNull { it.step == step } ?: return
+        val alarm = CookTimers.alarmAt(mine, t)
+        if (alarm != null) KitchenAlarm.schedule(context, mine) else KitchenAlarm.cancel(context, step)
+        Log.d(TAG, "cook: step ${step + 1} timer ${action.name.lowercase()}, ${CookTimers.leftMs(mine, t) / 1000} s left, alarm ${if (alarm != null) "set" else "off"}")
     }
     fun dropCard(why: String) { card?.let { Log.d(TAG, "cook: step ${it.step + 1} ${it.kind.name.lowercase()} card ${it.id} left ($why)"); card = null } }
 
@@ -670,7 +687,7 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
                         Text(steps[v].text, style = MaterialTheme.typography.headlineSmall.copy(fontSize = if (small) 22.sp else 26.sp, lineHeight = if (small) 29.sp else 34.sp),
                             color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.fillMaxWidth().moreBelow(words).verticalScroll(words))
                     } },
-                    clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) },
+                    clock = { slim -> StepClock(step, timers.firstOrNull { it.step == view }, now, slim) { a -> timerAct(view, a) } },
                     extras = {
                         // cook-two: whose step it is; a tap gives the step being cooked to the other cook (a timer's step shown: just whose).
                         if (together) TurnChip(CookTwo.whose(view, swapped), view == at) { command(CookCommand.SWAP, "button") }
@@ -751,30 +768,72 @@ fun CookSession(game: Game.CookSession, deps: LessonDeps, onEnded: (Report) -> U
  * [slim]: the timer as one row, its time and its word side by side (CookStepLayout under a stacked picture).
  */
 @Composable
-private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Boolean = false) {
+private fun StepClock(step: CookStep, mine: KitchenTimer?, now: Long, slim: Boolean = false, onAct: (TimerAction) -> Unit = {}) {
     // cook-motion: a timer that is up and not seen yet pulses (CookTimers.clear marks it seen); still with reduced motion.
     val up = mine != null && step.timer && !mine.cleared && CookTimers.leftMs(mine, now) == 0L
     if (step.timer && mine != null && slim) {
         val left = CookTimers.leftMs(mine, now)
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 6.dp),
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(start = 16.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Text(CookPace.clock(left), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.pulse(up),
-                color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.size(12.dp))
-            Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // cook-step 2: the word under the time, so the controls keep their width on a phone.
+            Column(Modifier.weight(1f)) {
+                Text(CookPace.clock(left), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.pulse(up),
+                    color = clockInk(mine, left))
+                Text(clockWord(mine, left), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            TimerControls(mine, left, onAct)
         }
     } else if (step.timer && mine != null) {
         val left = CookTimers.leftMs(mine, now)
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
             Text(CookPace.clock(left), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, modifier = Modifier.pulse(up),
-                color = if (left > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary)
-            Text(if (left > 0) "Timer" else CookPace.TIMER_UP, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                color = clockInk(mine, left))
+            Text(clockWord(mine, left), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TimerControls(mine, left, onAct)
         }
     } else if (step.seconds > 0) {
         Text("About ${CookPace.words(step.seconds * 1000L)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
+
+/** cook-step 2: the clock's ink: the accent once it is up, dimmed while paused. */
+@Composable
+private fun clockInk(t: KitchenTimer, left: Long): Color = when {
+    left <= 0 -> MaterialTheme.colorScheme.primary
+    t.paused -> MaterialTheme.colorScheme.onSurfaceVariant
+    else -> MaterialTheme.colorScheme.onSurface
+}
+
+/** cook-step 2: the word under or beside the clock. */
+private fun clockWord(t: KitchenTimer, left: Long): String = when { left <= 0 -> CookPace.TIMER_UP; t.paused -> TIMER_PAUSED; else -> "Timer" }
+
+/**
+ * cook-step 2 (audit ux 5): the step's own timer in the cook's hands: Pause or Resume while it has time left, Start again, and
+ * "+1 min" (which brings an ended one back). 56 dp each (wet hands); the icon flips with a short fade (a cut with reduced motion).
+ */
+@Composable
+private fun TimerControls(t: KitchenTimer, left: Long, onAct: (TimerAction) -> Unit) {
+    val still = reducedMotion()
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (left > 0) IconButton(onClick = { onAct(if (t.paused) TimerAction.RESUME else TimerAction.PAUSE) }, Modifier.size(MID_COOK_BUTTON)) {
+            androidx.compose.animation.Crossfade(t.paused, animationSpec = if (still) snap() else tween(150), label = "pause icon") { paused ->
+                Icon(painterResource(if (paused) R.drawable.ic_play_arrow else R.drawable.ic_pause), contentDescription = if (paused) "Resume the timer" else "Pause the timer")
+            }
+        }
+        IconButton(onClick = { onAct(TimerAction.RESTART) }, Modifier.size(MID_COOK_BUTTON)) {
+            Icon(painterResource(R.drawable.ic_replay), contentDescription = "Start the timer again")
+        }
+        TextButton(onClick = { onAct(TimerAction.EXTEND) }, Modifier.heightIn(min = MID_COOK_BUTTON).semantics { contentDescription = "Add a minute to the timer" },
+            contentPadding = PaddingValues(horizontal = 12.dp)) {
+            Text(PLUS_MINUTE, style = MaterialTheme.typography.titleSmall)
+        }
+    }
+}
+
+/** cook-step 2: the clock's words while paused, and its "+1 min". */
+internal const val TIMER_PAUSED = "Paused"
+internal const val PLUS_MINUTE = "+1 min"
 
 /**
  * The mise en place: each thing the dish needs, a box to tick; Ready (or "next") starts the steps, Skip does too. cook-two:

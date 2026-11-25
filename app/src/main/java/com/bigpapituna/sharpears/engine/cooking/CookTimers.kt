@@ -8,7 +8,18 @@ package com.bigpapituna.sharpears.engine.cooking
  */
 data class KitchenTimer(val step: Int, val name: String?, val endsAt: Long, val said: Boolean = false, val cleared: Boolean = false,
                         /** cook-audit: its chime has sounded (CookTimers.toRing). */
-                        val rung: Boolean = false) : java.io.Serializable
+                        val rung: Boolean = false,
+                        /**
+                         * cook-step 2: the time it had left when the cook paused it (ms), -1 while it counts. Paused, [endsAt] is
+                         * [CookTimers.PAUSED_END], so nothing that asks whether it has ended (due, toRing, ack, clear) ever sees it end.
+                         */
+                        val pausedLeft: Long = -1L) : java.io.Serializable {
+    /** cook-step 2: the cook paused it (its clock stands, no chime, no alarm). */
+    val paused: Boolean get() = pausedLeft >= 0
+}
+
+/** cook-step 2: what the cook can do to a timer from its clock: pause it, set it going again, start it again, give it a minute more. */
+enum class TimerAction { PAUSE, RESUME, RESTART, EXTEND }
 
 /** The timers' bookkeeping, Android-free (CookTimersTest): every function takes the list and gives the new one. */
 object CookTimers {
@@ -51,7 +62,7 @@ object CookTimers {
     const val UP = "Time's up"
 
     /** cook-audit: the timers still counting at [now]: each has a system alarm at its end (reminder/KitchenAlarm.kt). */
-    fun running(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { now < it.endsAt }
+    fun running(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { alarmAt(it, now) != null }
 
     /**
      * cook-audit: the off-screen notification's words under "Time's up": the bar's label and the step ("Onion, step 5"), or the
@@ -70,7 +81,40 @@ object CookTimers {
     fun clear(timers: List<KitchenTimer>, step: Int, now: Long): List<KitchenTimer> =
         timers.map { if (it.step == step && now >= it.endsAt) it.copy(cleared = true) else it }
 
-    fun leftMs(t: KitchenTimer, now: Long): Long = (t.endsAt - now).coerceAtLeast(0)
+    fun leftMs(t: KitchenTimer, now: Long): Long = if (t.paused) t.pausedLeft else (t.endsAt - now).coerceAtLeast(0)
+
+    /** cook-step 2: a paused timer's [KitchenTimer.endsAt]: it never comes. */
+    const val PAUSED_END = Long.MAX_VALUE
+    /** cook-step 2: the clock's "+1 min". */
+    const val EXTEND_MS = 60_000L
+
+    /**
+     * cook-step 2 (audit ux 5): [action] on [step]'s timer at [now]; [seconds] is the step's (Start again starts it over at that).
+     * - PAUSE: a counting timer stands with its time left (an ended or paused one is as it was).
+     * - RESUME: a paused one counts again from [now] with that time left.
+     * - RESTART: [seconds] from [now], counting, as new: its chime, its line and its chip come again when it ends.
+     * - EXTEND: a minute more: added to the time left (paused or counting), or, once it has ended, a minute from [now], as new.
+     * Every other timer is as it was. The session then sets the timer's alarm by [alarmAt].
+     */
+    fun act(timers: List<KitchenTimer>, step: Int, action: TimerAction, seconds: Int, now: Long): List<KitchenTimer> = timers.map { t ->
+        if (t.step != step) t else when (action) {
+            TimerAction.PAUSE -> if (!t.paused && now < t.endsAt) t.copy(pausedLeft = t.endsAt - now, endsAt = PAUSED_END) else t
+            TimerAction.RESUME -> if (t.paused) t.copy(endsAt = now + t.pausedLeft, pausedLeft = -1L) else t
+            TimerAction.RESTART -> if (seconds > 0) fresh(t, now + seconds * 1000L) else t
+            TimerAction.EXTEND -> when {
+                t.paused -> t.copy(pausedLeft = t.pausedLeft + EXTEND_MS)
+                now < t.endsAt -> t.copy(endsAt = t.endsAt + EXTEND_MS)
+                else -> fresh(t, now + EXTEND_MS)
+            }
+        }
+    }
+    private fun fresh(t: KitchenTimer, endsAt: Long) = t.copy(endsAt = endsAt, pausedLeft = -1L, said = false, rung = false, cleared = false)
+
+    /**
+     * cook-step 2: when [t]'s system alarm (reminder/KitchenAlarm.kt) should go off at [now]: its end while it counts, else null
+     * (paused, or ended): the session sets it again (the same PendingIntent, so the old time is replaced) or takes it down.
+     */
+    fun alarmAt(t: KitchenTimer, now: Long): Long? = if (!t.paused && now < t.endsAt) t.endsAt else null
 
     /**
      * The spoken line: "Time's up on step 5." 2.27.2: by the step's number, not its food ("Time's up: the onion."), so the lines

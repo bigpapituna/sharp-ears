@@ -34,4 +34,18 @@ class CookStepWiringTest {
         // TalkBack does not read a caption over the voice saying it.
         assertTrue("announce = shownLines.isNotEmpty()" in s)
     }
+
+    /** Item 2: the step's clock has Pause / Resume, Start again and +1 min; each sets or takes down the timer's alarm. */
+    @Test fun theCookHasAHandOnTheTimer() {
+        assertTrue("StepClock(step, timers.firstOrNull { it.step == view }, now, slim) { a -> timerAct(view, a) }" in s)
+        assertTrue("putAway(CookTimers.ack(timers, t))\n        timers = CookTimers.act(timers, step, action, steps[step].seconds, t)" in s)
+        assertTrue("if (alarm != null) KitchenAlarm.schedule(context, mine) else KitchenAlarm.cancel(context, step)" in s)
+        assertEquals("both clocks have the controls", 2, Regex("""TimerControls\(mine, left, onAct\)""").findAll(s).count())
+        assertTrue("TimerAction.RESUME else TimerAction.PAUSE" in s && "onAct(TimerAction.RESTART)" in s && "onAct(TimerAction.EXTEND)" in s)
+        assertEquals("each control 56 dp", 3, Regex("""size\(MID_COOK_BUTTON\)\) \{|heightIn\(min = MID_COOK_BUTTON\)\.semantics""").findAll(
+            s.substringAfter("private fun TimerControls(").substringBefore("internal const val TIMER_PAUSED")).count())
+        // A paused timer's alarm never goes up, from the session or after a recreate (CookTimers.running leaves it out).
+        assertTrue("if (t.paused) { cancel(context, t.step); return }" in src("reminder/KitchenAlarm.kt"))
+        assertTrue("fun running(timers: List<KitchenTimer>, now: Long): List<KitchenTimer> = timers.filter { alarmAt(it, now) != null }" in src("engine/cooking/CookTimers.kt"))
+    }
 }

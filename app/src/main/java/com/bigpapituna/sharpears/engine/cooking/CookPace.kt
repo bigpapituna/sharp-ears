@@ -158,7 +158,7 @@ object CookPace {
      */
     fun howLong(step: CookStep, index: Int, timers: List<KitchenTimer>, now: Long): String {
         val own = timers.firstOrNull { it.step == index }
-        val soonest = timers.filter { now < it.endsAt }.minByOrNull { it.endsAt }
+        val soonest = CookTimers.running(timers, now).minByOrNull { it.endsAt }     // cook-step 2: not a paused one
         return when {
             own != null -> CookTimers.leftMs(own, now).let { left -> if (left == 0L) "The timer is up." else "About ${words(left)} left on the timer." }
             step.seconds > 0 -> "This step takes about ${words(step.seconds * 1000L)}."
