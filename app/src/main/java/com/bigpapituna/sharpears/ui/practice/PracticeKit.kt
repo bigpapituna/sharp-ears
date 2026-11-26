@@ -261,6 +261,7 @@ private fun Chevron(left: Boolean, color: Color, size: Dp) {
 /** The pup and his one line, in a bubble sized for a sentence or two. */
 @Composable
 internal fun PupLine(pose: Pose, line: String, modifier: Modifier = Modifier, size: Dp = 60.dp) {
+    if (com.bigpapituna.sharpears.ui.LocalNoPup.current) { com.bigpapituna.sharpears.ui.PlainWords(line, modifier, MaterialTheme.typography.bodyMedium); return }
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Pup(pose, size = size, onTap = {})
         SpeechBubble(line, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium))

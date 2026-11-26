@@ -49,6 +49,12 @@ data class PlainMode(val on: Boolean = false, val stepSound: Boolean = false)
 /** Provided by MainActivity (non-static: it flips live from Settings). Previews, tests and the picker get it off. */
 val LocalPlain = compositionLocalOf { PlainMode() }
 
+/**
+ * 2.38 (Roy, 2026-11-26: the dog mascot does not look right for grown-ups): true on a grown-up profile, where every pup is
+ * the Plain look's stand-in (PlainMark, PlainWords) and the backdrop has no paw prints. Kids keep him. MainActivity provides it.
+ */
+val LocalNoPup = compositionLocalOf { false }
+
 /** True while the Plain look is on for the profile playing. */
 @Composable @ReadOnlyComposable
 fun plainLook(): Boolean = LocalPlain.current.on

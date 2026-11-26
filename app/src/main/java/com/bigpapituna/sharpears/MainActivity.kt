@@ -1020,7 +1020,8 @@ class MainActivity : ComponentActivity() {
                 LocalProfiles provides profiles, LocalParentGate provides gate, LocalWorld provides world, LocalPupOutfit provides world.state.outfit,
                 com.bigpapituna.sharpears.ui.brief.LocalBriefNav provides briefNav, com.bigpapituna.sharpears.ui.LocalLayout provides layoutMode,
                 com.bigpapituna.sharpears.ui.LocalMic provides mic, com.bigpapituna.sharpears.ui.LocalPlain provides plainMode,
-                com.bigpapituna.sharpears.ui.LocalCandle provides candle) {
+                com.bigpapituna.sharpears.ui.LocalCandle provides candle,
+                com.bigpapituna.sharpears.ui.LocalNoPup provides (current.audience == com.bigpapituna.sharpears.engine.family.Audience.GROWN_UP)) {
             SharpEarsTheme(dark = playerShown(screen) || isSystemInDarkTheme()) {
                 // Every touch anywhere wakes the pups (their idle clock restarts); it takes nothing from the screens.
                 Surface(Modifier.fillMaxSize().paper().wakesPup(), color = androidx.compose.ui.graphics.Color.Transparent,

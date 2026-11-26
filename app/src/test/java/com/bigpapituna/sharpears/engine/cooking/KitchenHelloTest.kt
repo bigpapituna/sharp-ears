@@ -15,6 +15,13 @@ import java.io.File
 class KitchenHelloTest {
     private val grown = Audience.GROWN_UP
 
+    // 2.38: Liam on by default: "Liam is on" shows only while unanswered, and never to a kid.
+    @Test fun theDefaultOnNoticeWaitsForItsAnswerAndSkipsKids() {
+        assertTrue(KitchenHello.notice(grown, KitchenHello.ON_DEFAULT))
+        for (s in listOf(null, KitchenHello.KEPT, KitchenHello.NOT_NOW)) assertFalse(s.toString(), KitchenHello.notice(grown, s))
+        for (kid in listOf(Audience.LITTLE_KID, Audience.BIG_KID)) assertFalse(KitchenHello.notice(kid, KitchenHello.ON_DEFAULT))
+    }
+
     @Test fun theIntroShowsOnceForAGrownUpWithTheVoiceOn() {
         assertEquals(Card.INTRO, KitchenHello.card(grown, narrates = true, introThere = true, intro = null))
         assertEquals(Card.REPLAY, KitchenHello.card(grown, true, true, KitchenHello.WATCHED))

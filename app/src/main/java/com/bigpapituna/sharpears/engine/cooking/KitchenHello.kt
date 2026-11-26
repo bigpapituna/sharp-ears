@@ -45,6 +45,15 @@ object KitchenHello {
     /** Cookbook.extra key: the offer was answered Not now (or its notice or question closed without going on); absent until then. */
     const val OFFER_KEY = "hello_offer"
     const val NOT_NOW = "not_now"
+    /**
+     * 2.38 (Roy, 2026-11-26: Liam on by default): where [offers] holds, Liam is turned on by himself and the card says so,
+     * "Liam is on", with Keep Liam and Turn him off: [ON_DEFAULT] while it waits for that answer, then [KEPT] or [NOT_NOW].
+     */
+    const val ON_DEFAULT = "on_default"
+    const val KEPT = "kept"
+
+    /** The "Liam is on" card shows: cooking is [audience]'s and the default-on is not answered yet ([stored], Cookbook.extra). */
+    fun notice(audience: Audience, stored: String?): Boolean = cooks(audience) && stored == ON_DEFAULT
 
     /**
      * The offer of the coach shows for [audience]: cooking is theirs, no voice is chosen ([voiceChosen]), the Plain look is off,

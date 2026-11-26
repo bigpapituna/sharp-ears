@@ -188,6 +188,8 @@ fun PupClip(name: String, modifier: Modifier = Modifier, size: Dp = 160.dp, fall
             replay: Int = 0, onTap: (() -> Unit)? = null) {
     // 2.15: no clips in the Plain look (ui/Plain.kt).
     if (com.bigpapituna.sharpears.ui.LocalPlain.current.on) return
+    // 2.38: no pup for a grown-up (ui/Plain.kt LocalNoPup).
+    if (com.bigpapituna.sharpears.ui.LocalNoPup.current && !com.bigpapituna.sharpears.ui.LocalCandle.current) return com.bigpapituna.sharpears.ui.PlainMark(size, modifier)
     // 2.24, the Candlelight look: a clip is a moment, so the glow catches like a candle instead.
     if (com.bigpapituna.sharpears.ui.LocalCandle.current) return com.bigpapituna.sharpears.ui.CandleGlow(size, modifier, flare = true)
     val context = LocalContext.current

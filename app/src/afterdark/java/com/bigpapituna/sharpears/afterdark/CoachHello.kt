@@ -105,7 +105,9 @@ internal fun kitchenHelloShown(kitchen: KitchenStore): Boolean {
     if (narrates) LaunchedEffect(Unit) { LiamIntro.ask() }
     val kv = kitchen.version.intValue
     val intro = remember(kv) { kitchen.book.extra(KitchenHello.INTRO_KEY) }
-    return KitchenHello.card(me.audience, narrates, LiamIntro.there.value, intro) != KitchenHello.Card.NONE || offer(kitchen, prefs) != null
+    val stored = remember(kv) { kitchen.book.extra(KitchenHello.OFFER_KEY) }
+    return KitchenHello.card(me.audience, narrates, LiamIntro.there.value, intro) != KitchenHello.Card.NONE || offer(kitchen, prefs) != null ||
+        KitchenHello.notice(me.audience, stored)
 }
 
 /**
@@ -133,7 +135,11 @@ internal fun KitchenHelloPart(kitchen: KitchenStore, onIntro: (watched: Boolean,
     // The row appears with the card in it: a fade and a short grow, so the shelves below move down, not jump (none with reduced motion).
     val enter = remember { MutableTransitionState(still) }.apply { targetState = true }
     AnimatedVisibility(enter, enter = if (still) EnterTransition.None else fadeIn(tween(150)) + expandVertically(tween(220, easing = FastOutSlowInEasing))) {
-        if (offered != null) OfferCard(kitchen, prefs, offered)
+        // 2.38: Liam on by default. Where the offer would show he goes on by himself, and "Liam is on" says so until answered.
+        val stored = remember(kv) { kitchen.book.extra(KitchenHello.OFFER_KEY) }
+        if (offered != null && OfferCopy.ON_BY_DEFAULT) DefaultOn(kitchen, prefs, offered.voice)
+        else if (KitchenHello.notice(me.audience, stored)) DefaultCard(kitchen, prefs)
+        else if (offered != null) OfferCard(kitchen, prefs, offered)
         // The intro answered: the card gives way to the small replay, a cross-fade as the row shrinks.
         else AnimatedContent(card, transitionSpec = {
             if (still) EnterTransition.None togetherWith ExitTransition.None
@@ -191,6 +197,13 @@ internal object OfferCopy {
     const val NO = "Not now"
     fun loading(fraction: Float?) = "Getting Liam's voice ready" + (fraction?.let { ", ${(it * 100).toInt()}%" } ?: "")
     const val FAILED = "Liam's voice did not download. Try again, or later from Settings, Playing, Coach voice."
+    /** 2.38 (Roy, 2026-11-26): Liam on by default, this card his notice. false brings back the "Cook with Liam?" offer. */
+    const val ON_BY_DEFAULT = true
+    const val ON_TITLE = "Liam is on"
+    const val ON_LINE = "Liam is a grown-up voice who talks you through every step and listens for \"next\". Flirty, never explicit, " +
+        "and for adults only. He calls you by your name. Turn him off here, or any time in Settings."
+    const val KEEP = "Keep Liam"
+    const val OFF = "Turn him off"
 }
 
 /**
@@ -222,6 +235,44 @@ private fun OfferCard(kitchen: KitchenStore, prefs: Prefs, offer: Offer) {
         }
     }
     turn.Dialogs()
+}
+
+/** 2.38: turns [voice] on by default once (CoachTurnOn.byDefault) and marks the card to show; draws nothing itself. */
+@Composable
+private fun DefaultOn(kitchen: KitchenStore, prefs: Prefs, voice: String) {
+    val turn = rememberTurnOn(prefs)
+    val app = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    LaunchedEffect(voice) {
+        turn.byDefault(voice, com.bigpapituna.sharpears.data.Network.unmetered(app))
+        kitchen.book.setExtra(KitchenHello.OFFER_KEY, KitchenHello.ON_DEFAULT)
+    }
+}
+
+/**
+ * 2.38: "Liam is on", the adults-only notice for a coach turned on by default: Keep Liam (the notice seen, his voice fetched
+ * if it is not in yet, its progress shown here) or Turn him off (off, as Settings' Off). Answered for good either way.
+ */
+@Composable
+private fun DefaultCard(kitchen: KitchenStore, prefs: Prefs) {
+    val turn = rememberTurnOn(prefs)
+    val voice = remember(prefs.version.intValue) { CoachGate.voiceOf(prefs.extraString(CoachGate.KEY), CoachHost.voices().map { it.id }) }
+    fun answer(how: String) { kitchen.book.setExtra(KitchenHello.OFFER_KEY, how); Log.d(TAG, "coach: default on, $how") }
+    val c = MaterialTheme.colorScheme
+    val pack = voice?.let { VoicePacks.states[it] }
+    Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp).clip(MaterialTheme.shapes.large)
+        .background(c.surfaceContainerHigh).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(OfferCopy.ON_TITLE, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        Text(OfferCopy.ON_LINE, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        when (pack) {
+            is VoicePacks.State.Loading -> Text(OfferCopy.loading(pack.fraction), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            VoicePacks.State.Failed -> Text(OfferCopy.FAILED, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            null -> {}
+        }
+        Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ChunkyButton(onClick = { voice?.let(turn::keep); answer(KitchenHello.KEPT) }) { Text(OfferCopy.KEEP) }
+            TextButton(onClick = { turn.set(null); answer(KitchenHello.NOT_NOW) }, Modifier.heightIn(min = 48.dp)) { Text(OfferCopy.OFF) }
+        }
+    }
 }
 
 /** "Meet Liam": what it is in a line, Play (the screen's main action) and Skip. */

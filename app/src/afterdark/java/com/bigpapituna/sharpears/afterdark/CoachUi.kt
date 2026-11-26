@@ -262,6 +262,22 @@ internal class CoachTurnOn(private val prefs: Prefs, private val me: Profile) {
     }
     fun turnOn(voice: String) = if (CoachHost.ready(voice)) set(voice) else fetch(voice, switch = true)
     fun setFor(w: String) { prefs.setExtraString(CoachGate.FOR_KEY, w); CoachHost.on(); Log.d(TAG, "coach: talks to ${me.id} as $w"); com.bigpapituna.sharpears.audio.Narration.again() }
+    /**
+     * 2.38, Liam on by default (Roy, 2026-11-26): a grown-up new to the kitchen gets [voice] on without a tap, talking to them
+     * by name; its pack downloads now only on Wi-Fi ([unmetered]), else at Keep Liam. Until it is in, he says nothing.
+     * The kitchen's "Liam is on" card is the adults-only notice: [keep] marks it seen, Turn him off is [set] (null).
+     */
+    fun byDefault(voice: String, unmetered: Boolean) {
+        if (!CoachGate.answered(prefs.extraString(CoachGate.FOR_KEY))) prefs.setExtraString(CoachGate.FOR_KEY, CoachGate.NAME)
+        set(voice)
+        if (!CoachHost.ready(voice) && unmetered) fetch(voice, switch = false)
+        Log.d(TAG, "coach: $voice on by default for ${me.id}")
+    }
+    fun keep(voice: String) {
+        prefs.setExtraFlag(CoachGate.NOTICE_KEY, true)
+        if (!CoachHost.ready(voice) && VoicePacks.states[voice] == null) fetch(voice, switch = false)
+    }
+
     /** After the gate: the notice once, the question once, then on. */
     fun proceed(voice: String) {
         when {

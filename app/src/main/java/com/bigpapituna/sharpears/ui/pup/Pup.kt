@@ -143,6 +143,8 @@ fun Pup(
     // 2.15, the Plain look (ui/Plain.kt): no pup anywhere on the profile's screens, no clips, moods or taps. Screens that need
     // something in his place draw PlainMark themselves.
     if (com.bigpapituna.sharpears.ui.LocalPlain.current.on) return
+    // 2.38: no pup for a grown-up (ui/Plain.kt LocalNoPup): the Plain look's mark in his place, the same size.
+    if (com.bigpapituna.sharpears.ui.LocalNoPup.current) { if (size != Dp.Unspecified) com.bigpapituna.sharpears.ui.PlainMark(size, modifier); return }
     // 2.24, the Candlelight look (ui/Candle.kt): the coach's glow in his place, at his size.
     if (com.bigpapituna.sharpears.ui.LocalCandle.current) return com.bigpapituna.sharpears.ui.CandleGlow(size, modifier)
     val still = reducedMotion()
