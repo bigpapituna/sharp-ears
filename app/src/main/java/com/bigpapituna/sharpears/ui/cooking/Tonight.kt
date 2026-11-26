@@ -98,7 +98,10 @@ import com.bigpapituna.sharpears.engine.CourseLesson
 import com.bigpapituna.sharpears.engine.cooking.FeedState
 import com.bigpapituna.sharpears.engine.cooking.Cookbook
 import com.bigpapituna.sharpears.engine.cooking.Allergen
+import androidx.compose.material3.HorizontalDivider
+import com.bigpapituna.sharpears.engine.cooking.Cuisines
 import com.bigpapituna.sharpears.engine.cooking.Diet
+import com.bigpapituna.sharpears.engine.cooking.Main
 import com.bigpapituna.sharpears.engine.cooking.DishFilter
 import com.bigpapituna.sharpears.engine.cooking.DishFilters
 import com.bigpapituna.sharpears.engine.cooking.DishSearch
@@ -361,7 +364,7 @@ internal const val NOTHING_FOUND = "Nothing by that name. Try the main thing in 
 private fun SearchBox(query: String, onQuery: (String) -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
     OutlinedTextField(query, { onQuery(it.take(60)) }, Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 20.dp),
-        placeholder = { Text("Search a dish or an ingredient") }, singleLine = true, shape = RoundedCornerShape(28.dp),
+        placeholder = { Text("Search a dish, ingredient or cuisine") }, singleLine = true, shape = RoundedCornerShape(28.dp),
         leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
         trailingIcon = if (query.isEmpty()) null else ({
             IconButton(onClick = { onQuery(""); Log.d(TAG, "tonight: search cleared") }) { Icon(painterResource(R.drawable.ic_close), contentDescription = "Clear the search") }
@@ -376,7 +379,7 @@ internal const val DIET_NOTE = "Read from the ingredients. Parmesan, gelatine an
 internal const val ALLERGEN_NOTE = "A dish shows only when its label says it has none of these, \"may contain\" included. A dish with no allergen label stays hidden while one is on. Always check the packets too."
 
 /** cook-find: the line under Tonight's filters while one is on: how many fit, and how many are hidden for want of a label. */
-internal fun fitLine(f: Filtered): String = (if (f.shown.isEmpty()) "No dish fits all of these. Try fewer." else "${plural(f.shown.size, "dish", "dishes")} fit.") +
+internal fun fitLine(f: Filtered): String = (if (f.shown.isEmpty()) "No dish fits all of these. Try fewer." else "${plural(f.shown.size, "dish", "dishes")} ${if (f.shown.size == 1) "fits" else "fit"}.") +
     if (f.unknown > 0) " ${plural(f.unknown, "more has", "more have")} no allergen label, so ${if (f.unknown == 1) "it is" else "they are"} hidden." else ""
 
 /**
@@ -390,6 +393,9 @@ private fun FilterRow(filter: DishFilter, fitted: Filtered, onOpen: () -> Unit, 
             verticalAlignment = Alignment.CenterVertically) {
             FilterChip(selected = !filter.isEmpty, onClick = onOpen, label = { Text(if (filter.isEmpty) "Filters" else "Filters, ${filter.count}") },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_filter_list), contentDescription = null, Modifier.size(FilterChipDefaults.IconSize)) })
+            Recipes.CATEGORIES.filter { it in filter.kinds }.forEach { k -> OnChip(Kitchen.categoryLabel(k)) { onChange(filter.copy(kinds = filter.kinds - k)) } }
+            filter.mains.sortedBy { it.ordinal }.forEach { m -> OnChip(m.label) { onChange(filter.copy(mains = filter.mains - m)) } }
+            Cuisines.ALL.filterKeys { it in filter.cuisines }.forEach { (k, l) -> OnChip(l) { onChange(filter.copy(cuisines = filter.cuisines - k)) } }
             filter.diet?.let { d -> OnChip(d.label) { onChange(filter.copy(diet = null)) } }
             filter.avoid.sortedBy { it.ordinal }.forEach { a -> OnChip("No ${a.label.lowercase()}") { onChange(filter.copy(avoid = filter.avoid - a)) } }
             filter.time?.let { t -> OnChip(t.label) { onChange(filter.copy(time = null)) } }
@@ -418,10 +424,28 @@ private fun FilterSheet(filter: DishFilter, dishes: List<Recipe>, onChange: (Dis
     @Composable fun Pick(label: String, on: Boolean, onClick: () -> Unit) = FilterChip(selected = on, onClick = onClick, label = { Text(label) },
         leadingIcon = if (on) ({ Icon(painterResource(R.drawable.ic_check), contentDescription = null, Modifier.size(FilterChipDefaults.IconSize)) }) else null)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), sheetMaxWidth = 720.dp) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // cook-filters: the chips scroll; how many fit and Show stay pinned under them (the sheet is taller than a phone now).
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).navigationBarsPadding()) {
+        Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Filters", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-            Text("Diet", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            // cook-filters: meal, main ingredient and cuisine first, pick any of each; only the kinds and cuisines there are dishes for.
+            val kinds = remember(dishes) { Recipes.CATEGORIES.filter { k -> dishes.any { it.category == k } } }
+            val cuisines = remember(dishes) { Cuisines.present(dishes) }
+            Text("Meal", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                kinds.forEach { k -> Pick(Kitchen.categoryLabel(k), k in filter.kinds) { onChange(filter.copy(kinds = if (k in filter.kinds) filter.kinds - k else filter.kinds + k)) } }
+            }
+            Text("Main ingredient", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp).semantics { heading() })
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Main.entries.forEach { m -> Pick(m.label, m in filter.mains) { onChange(filter.copy(mains = if (m in filter.mains) filter.mains - m else filter.mains + m)) } }
+            }
+            if (cuisines.isNotEmpty()) {
+                Text("Cuisine", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp).semantics { heading() })
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    cuisines.forEach { k -> Pick(Cuisines.ALL.getValue(k), k in filter.cuisines) { onChange(filter.copy(cuisines = if (k in filter.cuisines) filter.cuisines - k else filter.cuisines + k)) } }
+                }
+            }
+            Text("Diet", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 6.dp).semantics { heading() })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Diet.entries.forEach { d -> Pick(d.label, filter.diet == d) { onChange(filter.copy(diet = if (filter.diet == d) null else d)) } }
             }
@@ -435,7 +459,9 @@ private fun FilterSheet(filter: DishFilter, dishes: List<Recipe>, onChange: (Dis
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TimeBucket.entries.forEach { t -> Pick(t.label, filter.time == t) { onChange(filter.copy(time = if (filter.time == t) null else t)) } }
             }
-            if (!filter.isEmpty) Text(fitLine(left), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        }
+            HorizontalDivider(Modifier.padding(top = 8.dp))
+            if (!filter.isEmpty) Text(fitLine(left), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { onChange(DishFilter()) }, enabled = !filter.isEmpty) { Text("Clear all") }
                 Spacer(Modifier.weight(1f))

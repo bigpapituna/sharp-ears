@@ -31,7 +31,9 @@ data class Recipe(val id: String, val title: String, val serves: Int, val minute
                    * cook-find: the file says what it contains ("allergens" is there, even as []): an empty [allergens] is then "none of
                    * them". A file without it (a library recipe never labelled; since cook-safety every built-in dinner has one) is not labelled: its allergens are unknown, never "none".
                    */
-                  val allergensLabelled: Boolean = false)
+                  val allergensLabelled: Boolean = false,
+                  /** cook-filters: its cuisine, a key of [Cuisines.ALL] ("thai"), or null; read it through [Cuisines.of]. */
+                  val cuisine: String? = null)
 data class CookStep(val text: String, val seconds: Int = 0, val timer: Boolean = false, val checkIn: Int = 0,
                     val chat: String = "", val ask: String = "", val taste: Boolean? = null)
 // seconds: expected time at the step (0 = untimed). timer: the step runs a kitchen timer the coach announces at the end.
@@ -111,7 +113,7 @@ object Recipes {
     /** A path on the media host read from a remote file: relative, plain characters, no way out of the folder it is kept in. */
     fun safePath(p: String): Boolean = Regex("[a-z0-9][a-z0-9/_.-]*").matches(p) && ".." !in p && "//" !in p
 
-    private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill", "shelves", "pairing", "category", "allergens", "inspiredBy", "calories")
+    private val TOP = setOf("id", "title", "serves", "minutes", "ingredients", "steps", "skill", "shelves", "pairing", "category", "allergens", "inspiredBy", "calories", "cuisine")
     private val REMOTE = setOf("photos", "clips")
     private val STEP = setOf("text", "seconds", "timer", "checkIn", "chat", "ask")
 
@@ -180,6 +182,8 @@ object Recipes {
             }
         return Recipe(rid, str(root, "title", "title"), serves, int(root, "minutes", "minutes", null), ingredients, steps, skill,
             shelves, opt("pairing"), category, paths("photos"), paths("clips"), texts("allergens"), opt("inspiredBy"),
-            int(root, "calories", "calories", 0), allergensLabelled = root.containsKey("allergens"))
+            int(root, "calories", "calories", 0), allergensLabelled = root.containsKey("allergens"),
+            // cook-filters: a cuisine this version does not know is dropped from a remote file, an error in a bundled one.
+            cuisine = opt("cuisine")?.let { c -> c.takeIf { it in Cuisines.ALL } ?: if (remote) null else fail("cuisine", "\"$c\" is not one of ${Cuisines.ALL.keys.joinToString()}") })
     }
 }
