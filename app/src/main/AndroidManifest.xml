@@ -29,10 +29,13 @@
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:theme="@android:style/Theme.Material.NoActionBar">
+        <!-- walk-238: font size and bold text (fontScale, fontWeightAdjustment) are handled in place like display size (density):
+             Compose re-reads them (AndroidComposeView.onConfigurationChanged sets a new LocalDensity and font resolver), and a
+             recreate in the middle of a cook brought the session back at its first step. ConfigChangesWiringTest. -->
         <activity
             android:name=".MainActivity"
             android:launchMode="singleTop"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|fontWeightAdjustment|keyboardHidden"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
