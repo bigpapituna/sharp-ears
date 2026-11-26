@@ -12,12 +12,25 @@
 # every build type. VOICE_PACK_URL falls back to <MEDIA_BASE_URL>voices/. The checks after the build count key-shaped strings in
 # classes*.dex (sk-or-v1-, xkeysib-, phc_), which must all be 0, look for the media URL, and print versionCode and versionName
 # (aapt2). Exit 1 when a check fails.
-param([string]$Out = "", [switch]$AllowSecrets, [string]$MediaBaseUrl = "https://pub-7518ad1cba3b4747815b445b25704d47.r2.dev/")
+#
+# -PostHogOnly (2.38.1, Roy 2026-11-26): tester analytics on in a public build. secrets.properties may then hold only POSTHOG_KEY
+# and POSTHOG_HOST (PostHog's project key is write-only, made to ship inside apps); any other name stops the build. Only the
+# names are looked at, never the values. The checks then want phc_ present and the AI and email keys still 0.
+param([string]$Out = "", [switch]$AllowSecrets, [switch]$PostHogOnly, [string]$MediaBaseUrl = "https://pub-7518ad1cba3b4747815b445b25704d47.r2.dev/")
 
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 
-if ((Test-Path (Join-Path $root "secrets.properties")) -and -not $AllowSecrets) {
+$sp = Join-Path $root "secrets.properties"
+if ($PostHogOnly) {
+    if (-not (Test-Path $sp)) { Write-Error "-PostHogOnly needs secrets.properties with POSTHOG_KEY in $root."; exit 1 }
+    $names = Get-Content $sp | Where-Object { $_ -match '^\s*[A-Za-z_]+\s*=' } | ForEach-Object { ($_ -split '=', 2)[0].Trim() }
+    $other = $names | Where-Object { $_ -notin @("POSTHOG_KEY", "POSTHOG_HOST") }
+    if ($other) { Write-Error ("secrets.properties holds more than PostHog: " + ($other -join ", ") + ". Remove those for a public build."); exit 1 }
+    if ("POSTHOG_KEY" -notin $names) { Write-Error "secrets.properties has no POSTHOG_KEY."; exit 1 }
+    $AllowSecrets = $true
+}
+if ((Test-Path $sp) -and -not $AllowSecrets) {
     Write-Error "secrets.properties is in $root. A public build must have no keys: move it out of the worktree (or pass -AllowSecrets for a private build)."
     exit 1
 }
@@ -28,7 +41,8 @@ if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA "A
 if (-not $env:JAVA_HOME -and (Test-Path "C:\Program Files\Android\Android Studio\jbr")) { $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr" }
 
 # Quoted: PowerShell 5.1 splits an unquoted -Pa.b=c at the dot.
-& .\gradlew.bat assembleDebug "-Psharpears.afterdark=true" "-Psharpears.mediabaseurl=$MediaBaseUrl" "-Psharpears.posthog=false"
+$ph = if ($PostHogOnly) { "-Psharpears.posthog=true" } else { "-Psharpears.posthog=false" }
+& .\gradlew.bat assembleDebug "-Psharpears.afterdark=true" "-Psharpears.mediabaseurl=$MediaBaseUrl" $ph
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
 $apk = Join-Path $root "app\build\outputs\apk\debug\app-debug.apk"
@@ -55,7 +69,10 @@ try {
 } finally { $zip.Dispose() }
 
 $bad = $false
-foreach ($k in $counts.Keys) { Write-Host ("key check  {0,-10} {1}" -f $k, $counts[$k]); if ($counts[$k] -ne 0) { $bad = $true } }
+foreach ($k in $counts.Keys) {
+    Write-Host ("key check  {0,-10} {1}" -f $k, $counts[$k])
+    if ($PostHogOnly -and $k -eq "phc_") { if ($counts[$k] -eq 0) { $bad = $true } } elseif ($counts[$k] -ne 0) { $bad = $true }
+}
 Write-Host ("media URL  {0} ({1} in dex)" -f $(if ($url -gt 0) { "present" } else { "MISSING" }), $url)
 if ($url -eq 0) { $bad = $true }
 Write-Host "version    $name ($code)"
