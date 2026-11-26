@@ -16,7 +16,7 @@
 # -PostHogOnly (2.38.1, Roy 2026-11-26): tester analytics on in a public build. secrets.properties may then hold only POSTHOG_KEY
 # and POSTHOG_HOST (PostHog's project key is write-only, made to ship inside apps); any other name stops the build. Only the
 # names are looked at, never the values. The checks then want phc_ present and the AI and email keys still 0.
-param([string]$Out = "", [switch]$AllowSecrets, [switch]$PostHogOnly, [string]$MediaBaseUrl = "https://pub-7518ad1cba3b4747815b445b25704d47.r2.dev/")
+param([string]$Out = "", [switch]$AllowSecrets, [switch]$PostHogOnly, [string]$Proxy = "", [string]$MediaBaseUrl = "https://pub-7518ad1cba3b4747815b445b25704d47.r2.dev/")
 
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
@@ -42,7 +42,8 @@ if (-not $env:JAVA_HOME -and (Test-Path "C:\Program Files\Android\Android Studio
 
 # Quoted: PowerShell 5.1 splits an unquoted -Pa.b=c at the dot.
 $ph = if ($PostHogOnly) { "-Psharpears.posthog=true" } else { "-Psharpears.posthog=false" }
-& .\gradlew.bat assembleDebug "-Psharpears.afterdark=true" "-Psharpears.mediabaseurl=$MediaBaseUrl" $ph
+$px = if ($Proxy) { "-Psharpears.proxy=$Proxy" } else { "-Psharpears.noproxy=1" }
+& .\gradlew.bat assembleDebug "-Psharpears.afterdark=true" "-Psharpears.mediabaseurl=$MediaBaseUrl" $ph $px
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
 $apk = Join-Path $root "app\build\outputs\apk\debug\app-debug.apk"
