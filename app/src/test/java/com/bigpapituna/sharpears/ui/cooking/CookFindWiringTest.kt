@@ -60,4 +60,13 @@ class CookFindWiringTest {
         val start = d.substring(d.indexOf("fun start(set: OfflineSet"))
         assertTrue(start.indexOf("while (go() != DataGo.NOW) delay(WAIT_POLL_MS)") < start.indexOf("voice.forEach { Narration.want(it) }"))
     }
+
+    /** walk-238: Tonight's pick is held for the day once shown (TonightPickTest.aPickShownHoldsWhenAFeedAddsDishes has the rule). */
+    @Test fun tonightsPickIsHeldOnceShown() {
+        assertTrue("var held by remember(kitchen.profileId, day) { mutableStateOf(TonightPick.heldOn(kitchen.tonightPick, day)) }" in tonight)
+        assertTrue("TonightPick.shown(picks, held)?.let { r ->" in tonight)
+        assertTrue("LaunchedEffect(r.id, day) { if (r.id != held) { holdPick(r.id)" in tonight)
+        assertTrue("onAgain = { TonightPick.next(picks, r)?.let { n -> holdPick(n.id)" in tonight)
+        assertTrue("TonightPick.pick(" !in tonight && "var roll" !in tonight && "roll++" !in tonight)
+    }
 }

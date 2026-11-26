@@ -34,12 +34,44 @@ class TonightPickTest {
     @Test fun theSameDayGivesTheSamePickAndTheRerollWalksEveryDish() {
         val a = TonightPick.order(dishes, 19, emptySet(), TonightPick.seed(20_000, "owner"))
         assertEquals(a, TonightPick.order(dishes, 19, emptySet(), TonightPick.seed(20_000, "owner")))
-        val seen = (0 until a.size).map { TonightPick.pick(a, it)!!.id }
+        val seen = generateSequence(TonightPick.shown(a, null)) { TonightPick.next(a, it) }.take(a.size).map { it.id }.toList()
         assertEquals(a.map { it.id }, seen)
-        assertEquals(a.first(), TonightPick.pick(a, a.size))   // round again
-        assertNull(TonightPick.pick(emptyList(), 3))
+        assertEquals(a.first(), TonightPick.next(a, a.last()))   // round again
+        assertNull(TonightPick.shown(emptyList(), "pasta"))
+        assertNull(TonightPick.next(emptyList(), a.first()))
         // Some other day shuffles the dinners differently.
         assertTrue((20_001L..20_030L).any { d -> TonightPick.order(dishes, 19, emptySet(), TonightPick.seed(d, "owner")).first() != a.first() })
+    }
+
+    /** walk-238: the card swapped by itself once when a feed loaded: the day's shuffle of the longer list started elsewhere. */
+    @Test fun aPickShownHoldsWhenAFeedAddsDishes() {
+        val library = (1..40).map { dish("lib-$it", if (it % 4 == 0) "lunch" else "dinner") }
+        val day = 20_000L
+        var swappedBefore = 0
+        for (profile in listOf("owner", "p2", "p3", "p4", "p5", "p6")) {
+            val seed = TonightPick.seed(day, profile)
+            val bundled = TonightPick.order(dishes, 19, emptySet(), seed)
+            val first = TonightPick.shown(bundled, null)!!
+            val loaded = TonightPick.order(dishes + library, 19, emptySet(), seed)
+            if (loaded.first().id != first.id) swappedBefore++   // what the card did: it followed the order's first
+            assertEquals(first, TonightPick.shown(loaded, first.id))
+            // Kept for the day, read back the same day only.
+            val kept = TonightPick.hold(day, first.id)
+            assertEquals(first.id, TonightPick.heldOn(kept, day))
+            assertNull(TonightPick.heldOn(kept, day + 1))
+            // "Something else" walks on from the held dish in the longer order, and the next one holds in turn.
+            val other = TonightPick.next(loaded, first)!!
+            assertTrue(other.id != first.id)
+            assertEquals(other, TonightPick.shown(loaded, other.id))
+        }
+        assertTrue("the old card would have swapped for some profile", swappedBefore > 0)
+        // A held dish no longer in the order (a filter leaves it out) gives way to the first; a new day holds nothing.
+        val o = TonightPick.order(dishes, 19, emptySet(), 7)
+        assertEquals(o.first(), TonightPick.shown(o, "gone"))
+        assertNull(TonightPick.heldOn(null, day))
+        assertNull(TonightPick.heldOn("junk", day))
+        assertNull(TonightPick.heldOn("$day:", day))
+        assertEquals("cook:with-colon", TonightPick.heldOn(TonightPick.hold(day, "cook:with-colon"), day))
     }
 
     @Test fun whySaysTheTimeAndWhetherItIsNew() {

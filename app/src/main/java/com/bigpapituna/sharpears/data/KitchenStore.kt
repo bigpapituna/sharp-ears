@@ -55,6 +55,13 @@ class KitchenStore(context: Context, val profileId: String) {
     var lastPick: String?
         get() = p.getString("pick", null)
         set(v) { p.edit { if (v.isNullOrEmpty()) remove("pick") else putString("pick", v) } }
+    /**
+     * walk-238: Tonight's one-tap pick as shown today (TonightPick.hold, "<epoch day>:<id>"), so a feed that loads later, a tab
+     * switch or a restart does not swap it; only "Something else" (or a filter that leaves it out) moves it. No version bump.
+     */
+    var tonightPick: String?
+        get() = p.getString("tonight_pick", null)
+        set(v) { p.edit { if (v.isNullOrEmpty()) remove("tonight_pick") else putString("tonight_pick", v) } }
     /** cook-audit: a cook session has asked this profile for the microphone once (after that only the "Mic off" chip asks). */
     var micAsked: Boolean
         get() = p.getString("mic_asked", null) == "yes"

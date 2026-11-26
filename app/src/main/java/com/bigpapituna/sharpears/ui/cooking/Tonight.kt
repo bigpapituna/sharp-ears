@@ -59,7 +59,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -157,8 +156,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
     val fit = fitted.shown
     val found = remember(fit, query) { DishSearch.search(fit, query) }
     // cook-find: Tonight in one tap: one dish from what fits, the hour's kind first, not cooked this week first (TonightPick).
-    var roll by rememberSaveable { mutableIntStateOf(0) }
     val today = AppClock.today()
+    // walk-238: the pick held for the day once shown (KitchenStore.tonightPick): the order below is computed again as the
+    // library and Trending arrive, and the card used to follow its first, so it swapped by itself. Only "Something else" moves it.
+    val day = today.toEpochDay()
+    var held by remember(kitchen.profileId, day) { mutableStateOf(TonightPick.heldOn(kitchen.tonightPick, day)) }
+    fun holdPick(id: String) { held = id; kitchen.tonightPick = TonightPick.hold(day, id) }
     val cooks = remember(kitchen.version.intValue) { kitchen.book.cooks() }
     val picks = remember(fit, today, cooks) {
         TonightPick.order(fit, AppClock.now().hour, cooks.filter { it.day >= today.minusDays(7) }.map { it.recipeId }.toSet(),
@@ -218,10 +221,12 @@ fun KitchenTonight(kitchen: KitchenStore, done: (String) -> Boolean, onCook: (Co
                     placementSpec = if (still) null else tween(220, easing = FastOutSlowInEasing), fadeOutSpec = if (still) null else tween(120)))
             }
         } else {
-            TonightPick.pick(picks, roll)?.let { r ->
+            TonightPick.shown(picks, held)?.let { r ->
                 item(key = "pick") {
+                    // Held as it is shown (a held dish a filter now leaves out gives way to the first that fits, held in turn).
+                    LaunchedEffect(r.id, day) { if (r.id != held) { holdPick(r.id); Log.d(TAG, "tonight: pick held for today, ${r.id}") } }
                     PickCard(r, why = { d -> TonightPick.why(d, cooks.map { it.recipeId }.toSet()) }, still, onOpen = { d -> show(d, "pick") },
-                        onAgain = { roll++; haptics.tick(); Log.d(TAG, "tonight: something else, ${TonightPick.pick(picks, roll)?.id}") })
+                        onAgain = { TonightPick.next(picks, r)?.let { n -> holdPick(n.id); haptics.tick(); Log.d(TAG, "tonight: something else, ${n.id}") } })
                 }
             }
             // 2.27: a few questions, then every dish that fits (WhatToEat.kt; cook-pick: no cap of three), for when the shelves are too many to choose from.
