@@ -42,10 +42,12 @@ object DishSearch {
         val title = words(r.title)
         val main = r.ingredients.take(MAIN_LINES).flatMap(::words)
         val kind = Picker.protein(r.ingredients)
+        // cook-filters: its cuisine's words count as the main ingredient's ("thai" finds the Thai dishes, "west african" too).
+        val cuisine = Cuisines.of(r)?.let { words(Cuisines.ALL.getValue(it)) }.orEmpty()
         var titleHits = 0
         for (w in q) {
             val inTitle = title.any { hit(w, it) }
-            val inMain = main.any { hit(w, it) } || KINDS[w] == kind
+            val inMain = main.any { hit(w, it) } || KINDS[w] == kind || cuisine.any { hit(w, it) }
             if (!inTitle && !inMain) return null
             if (inTitle) titleHits++
         }

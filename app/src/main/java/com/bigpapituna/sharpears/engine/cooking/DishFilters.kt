@@ -57,14 +57,39 @@ enum class TimeBucket(val label: String, val from: Int, val upTo: Int) {
     fun fits(r: Recipe): Boolean = r.minutes in from..upTo
 }
 
-/** The filters on: one diet or none, the allergens to leave out, one time or none. */
-data class DishFilter(val diet: Diet? = null, val avoid: Set<Allergen> = emptySet(), val time: TimeBucket? = null) {
-    val isEmpty: Boolean get() = diet == null && avoid.isEmpty() && time == null
-    /** How many filters are on (the Filters button's count). */
-    val count: Int get() = (if (diet == null) 0 else 1) + avoid.size + (if (time == null) 0 else 1)
+/** cook-filters: the main-ingredient chips, by what Picker.protein reads from the ingredient lines (vegetarian is a Diet). */
+enum class Main(val label: String, val protein: Protein) { CHICKEN("Chicken", Protein.CHICKEN), MEAT("Meat", Protein.MEAT), FISH("Fish and seafood", Protein.FISH) }
 
-    /** Kept as one string ("diet=vegan;avoid=MILK,EGG;time=HALF"); an unknown part is dropped. */
-    fun encode(): String = listOfNotNull(diet?.let { "diet=${it.name}" }, avoid.takeIf { it.isNotEmpty() }?.let { a -> "avoid=" + a.sortedBy { it.ordinal }.joinToString(",") { it.name } },
+/** cook-filters: the cuisines a dish can have, key to its chip's words, in the chips' order. */
+object Cuisines {
+    val ALL: Map<String, String> = linkedMapOf("american" to "American", "british" to "British", "caribbean" to "Caribbean",
+        "chinese" to "Chinese", "filipino" to "Filipino", "french" to "French", "indian" to "Indian", "italian" to "Italian",
+        "japanese" to "Japanese", "korean" to "Korean", "lebanese" to "Lebanese", "mediterranean" to "Mediterranean",
+        "mexican" to "Mexican", "thai" to "Thai", "vietnamese" to "Vietnamese", "west-african" to "West African")
+
+    /** [r]'s cuisine: its file's own, else the tag kept in the app (CUISINE_TAGS), else null. */
+    fun of(r: Recipe): String? = r.cuisine ?: CUISINE_TAGS[r.id]
+
+    /** The cuisines [dishes] have, in [ALL]'s order (the sheet shows only these). */
+    fun present(dishes: List<Recipe>): List<String> = dishes.mapNotNullTo(HashSet(), ::of).let { have -> ALL.keys.filter { it in have } }
+}
+
+/**
+ * The filters on: meal kinds ([Recipes.CATEGORIES]), main ingredients and cuisines, any of each (a dish fits one of them);
+ * one diet or none, the allergens to leave out, one time or none. Groups add up: a Thai lunch with chicken is all three.
+ */
+data class DishFilter(val diet: Diet? = null, val avoid: Set<Allergen> = emptySet(), val time: TimeBucket? = null,
+                      val kinds: Set<String> = emptySet(), val mains: Set<Main> = emptySet(), val cuisines: Set<String> = emptySet()) {
+    val isEmpty: Boolean get() = count == 0
+    /** How many filters are on (the Filters button's count). */
+    val count: Int get() = (if (diet == null) 0 else 1) + avoid.size + (if (time == null) 0 else 1) + kinds.size + mains.size + cuisines.size
+
+    /** Kept as one string ("kind=lunch;main=CHICKEN;cuisine=thai;diet=VEGAN;avoid=MILK,EGG;time=HALF"); an unknown part is dropped. */
+    fun encode(): String = listOfNotNull(
+        kinds.takeIf { it.isNotEmpty() }?.let { k -> "kind=" + Recipes.CATEGORIES.filter { it in k }.joinToString(",") },
+        mains.takeIf { it.isNotEmpty() }?.let { m -> "main=" + m.sortedBy { it.ordinal }.joinToString(",") { it.name } },
+        cuisines.takeIf { it.isNotEmpty() }?.let { c -> "cuisine=" + Cuisines.ALL.keys.filter { it in c }.joinToString(",") },
+        diet?.let { "diet=${it.name}" }, avoid.takeIf { it.isNotEmpty() }?.let { a -> "avoid=" + a.sortedBy { it.ordinal }.joinToString(",") { it.name } },
         time?.let { "time=${it.name}" }).joinToString(";")
 
     companion object {
@@ -76,6 +101,9 @@ data class DishFilter(val diet: Diet? = null, val avoid: Set<Allergen> = emptySe
                     "diet" -> Diet.entries.firstOrNull { it.name == v }?.let { f = f.copy(diet = it) }
                     "avoid" -> f = f.copy(avoid = v.split(',').mapNotNull { n -> Allergen.entries.firstOrNull { it.name == n } }.toSet())
                     "time" -> TimeBucket.entries.firstOrNull { it.name == v }?.let { f = f.copy(time = it) }
+                    "kind" -> f = f.copy(kinds = v.split(',').filter { it in Recipes.CATEGORIES }.toSet())
+                    "main" -> f = f.copy(mains = v.split(',').mapNotNull { n -> Main.entries.firstOrNull { it.name == n } }.toSet())
+                    "cuisine" -> f = f.copy(cuisines = v.split(',').filter { it in Cuisines.ALL }.toSet())
                 }
             }
             return f
@@ -119,7 +147,10 @@ object DishFilters {
     fun vegan(r: Recipe): Boolean = vegetarian(r) && known(r, Allergen.MILK) == Known.FREE && known(r, Allergen.EGG) == Known.FREE &&
         r.ingredients.none { NOT_VEGAN.containsMatchIn(it.lowercase()) }
 
-    fun fits(r: Recipe, f: DishFilter): Boolean = (f.time?.fits(r) ?: true) && when (f.diet) {
+    fun fits(r: Recipe, f: DishFilter): Boolean = (f.time?.fits(r) ?: true) &&
+        (f.kinds.isEmpty() || r.category in f.kinds) &&
+        (f.cuisines.isEmpty() || Cuisines.of(r) in f.cuisines) &&
+        (f.mains.isEmpty() || Picker.protein(r.ingredients).let { p -> f.mains.any { it.protein == p } }) && when (f.diet) {
         null -> true
         Diet.VEGETARIAN -> vegetarian(r)
         Diet.VEGAN -> vegan(r)

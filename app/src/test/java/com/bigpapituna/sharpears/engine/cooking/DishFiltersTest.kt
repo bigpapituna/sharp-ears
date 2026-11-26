@@ -109,4 +109,33 @@ class DishFiltersTest {
         assertEquals(Known.FREE, DishFilters.known(with, Allergen.SESAME))
         assertEquals(Known.UNKNOWN, DishFilters.known(without, Allergen.SESAME))
     }
+
+    // cook-filters: meal, main ingredient and cuisine; any of a group, and every group on.
+    @Test fun mealMainAndCuisineFilters() {
+        val curry = Recipe("thai-curry", "Thai curry", 2, 30, listOf("400 g chicken thighs", "1 tin coconut milk"), listOf(CookStep("Cook.")), cuisine = "thai")
+        val pancakes = Recipe("fluffy-pancakes", "Pancakes", 2, 20, listOf("200 g flour", "2 eggs"), listOf(CookStep("Cook.")), category = "breakfast")
+        val tacos = Recipe("fish-tacos", "Fish tacos", 2, 25, listOf("400 g cod", "8 tortillas"), listOf(CookStep("Cook.")), category = "lunch", cuisine = "mexican")
+        val dishes = listOf(curry, pancakes, tacos)
+        fun ids(f: DishFilter) = DishFilters.apply(dishes, f).shown.map { it.id }
+        assertEquals(listOf("fluffy-pancakes", "fish-tacos"), ids(DishFilter(kinds = setOf("breakfast", "lunch"))))
+        assertEquals(listOf("thai-curry", "fish-tacos"), ids(DishFilter(mains = setOf(Main.CHICKEN, Main.FISH))))
+        assertEquals(listOf("fish-tacos"), ids(DishFilter(kinds = setOf("lunch"), mains = setOf(Main.FISH), cuisines = setOf("mexican"))))
+        assertEquals(listOf("fluffy-pancakes"), ids(DishFilter(cuisines = setOf("american"))))   // from the app's tags, not the file
+        assertEquals(listOf("thai", "american", "mexican").sorted(), Cuisines.present(dishes).sorted())
+        val f = DishFilter(kinds = setOf("lunch", "breakfast"), mains = setOf(Main.FISH), cuisines = setOf("thai", "korean"), time = TimeBucket.HALF)
+        assertEquals("kind=breakfast,lunch;main=FISH;cuisine=korean,thai;time=HALF", f.encode())
+        assertEquals(f, DishFilter.decode(f.encode()))
+        assertEquals(6, f.count)
+        assertEquals(DishFilter(kinds = setOf("lunch")), DishFilter.decode("kind=lunch,brunch;cuisine=martian"))
+        assertEquals(listOf("thai-curry"), DishSearch.search(dishes, "thai").map { it.id })
+        assertEquals(listOf("fish-tacos"), DishSearch.search(dishes, "mexican fish").map { it.id })
+    }
+
+    @Test fun everyCuisineTagIsKnownAndEveryBuiltInDinnerChecked() {
+        assertTrue(CUISINE_TAGS.values.filter { it !in Cuisines.ALL }.toString(), CUISINE_TAGS.values.all { it in Cuisines.ALL })
+        assertEquals("italian", Cuisines.of(Recipes.all.first { it.id == "beef-bolognese" }))
+        val r = Recipes.parse("z.json", """{"id":"z","title":"Z","serves":2,"minutes":10,"ingredients":["1 egg"],"steps":[{"text":"Fry."}],"cuisine":"martian"}""", remote = true, id = "z")
+        assertEquals(null, r.cuisine)
+        assertEquals("korean", Recipes.parse("k.json", """{"id":"k","title":"K","serves":2,"minutes":10,"ingredients":["1 egg"],"steps":[{"text":"Fry."}],"cuisine":"korean"}""", remote = true, id = "k").cuisine)
+    }
 }
