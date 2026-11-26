@@ -14,7 +14,15 @@ val secrets = Properties().apply {
     val f = rootProject.file("secrets.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-fun secret(name: String, default: String = "") = (secrets.getProperty(name) ?: default).replace("\\", "\\\\").replace("\"", "\\\"")
+// 2.38.2 (Roy, 2026-11-26): `-Psharpears.proxy=<https url>` sends the AI brief and the emails through Roy's Cloudflare Worker
+// (C:\dev\sharp-ears-proxy), which holds the OpenRouter and Brevo keys, the sender and the diary address. The APK then carries
+// only the Worker's address and these public placeholders (the Worker swaps the sender and diary ones for the real addresses).
+val proxy = providers.gradleProperty("sharpears.proxy").orNull?.trim()?.trimEnd('/')
+val proxied: Map<String, String> = if (proxy.isNullOrEmpty()) emptyMap() else mapOf(
+    "AI_KEY" to "sharp-ears-app", "AI_BASE_URL" to "$proxy/ai",
+    "EMAIL_KEY" to "sharp-ears-app", "EMAIL_BASE_URL" to "$proxy/email",
+    "EMAIL_FROM" to "sender@sharp-ears.invalid", "DIARY_TO" to "diary@sharp-ears.invalid")
+fun secret(name: String, default: String = "") = (proxied[name] ?: secrets.getProperty(name) ?: default).replace("\\", "\\\\").replace("\"", "\\\"")
 
 // Tester analytics (CLAUDE.md "Tester analytics"): the PostHog SDK and the code that starts it are compiled in only when
 // secrets.properties has a POSTHOG_KEY. Without one the build takes src/noposthog (a stub that does nothing) and has no
