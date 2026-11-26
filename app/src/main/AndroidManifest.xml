@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <!-- Tutorial videos stream through YouTube's embedded player. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 2.38.3: the in-app update hands a downloaded release to Android's installer (data/Updater.kt). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Reports go out only on Wi-Fi or another unmetered network (data/Reporter.kt). -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Android 11+ package visibility: the TextToSpeech engine is a service the app must be allowed to see. -->

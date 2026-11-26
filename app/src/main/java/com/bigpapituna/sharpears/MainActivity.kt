@@ -1026,6 +1026,7 @@ class MainActivity : ComponentActivity() {
                 // Every touch anywhere wakes the pups (their idle clock restarts); it takes nothing from the screens.
                 Surface(Modifier.fillMaxSize().paper().wakesPup(), color = androidx.compose.ui.graphics.Color.Transparent,
                     contentColor = MaterialTheme.colorScheme.onBackground) {   // textured page (ui/Backdrop.kt)
+                    com.bigpapituna.sharpears.ui.UpdatePrompt()   // 2.38.3: a newer release on GitHub, for a grown-up
                     var libraryVersion by remember { mutableIntStateOf(0) }       // bumps after an import
                     var importError by remember { mutableStateOf<String?>(null) }
                     var importInto by remember { mutableStateOf<SongMeta?>(null) }

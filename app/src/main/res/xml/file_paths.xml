@@ -7,5 +7,7 @@
 -->
 <paths>
     <cache-path name="share" path="share/" />
+    <!-- 2.38.3: a downloaded release, for Android's installer only (data/Updater.kt). -->
+    <cache-path name="update" path="update/" />
     <files-path name="cookbook" path="cookbook/" />
 </paths>
