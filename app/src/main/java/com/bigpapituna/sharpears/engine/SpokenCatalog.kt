@@ -14,7 +14,8 @@ import java.security.MessageDigest
 /**
  * Every line the voice can say that is known ahead of time. scripts/render_voice.py records each one with the
  * natural (Kokoro) voice into assets/voice/<key>.ogg; at run time a line found there plays instantly, and anything
- * else (feedback that names notes, times and scores) is generated on the phone.
+ * else (a kid's name, a game's answer naming two notes) is generated on the phone. 2.39.0: the feedback is said in fixed
+ * sentences ([feedback]), so it is listed too.
  */
 /** What the pup says when a lesson step passes after a few tries. */
 const val HIGH_FIVE = "High five! You stuck with it."
@@ -78,10 +79,20 @@ object SpokenCatalog {
         library.forEach { add(SessionPart.Song(it, it, 0.0, 0.0).next) }
         // 2.13: the cheer pops a grown-up hears with "Say it aloud" on (the step passed lines are shown, never said).
         com.bigpapituna.sharpears.engine.lessons.CheerLines.spoken(kid = false).forEach(::add)
+        // 2.39.0: every sentence a step's feedback, a chess step's and the rhythm game's verdict can be aloud (no live numbers).
+        feedback().forEach(::add)
         // 2.1: the kid skin's words, the Playground's call-outs, the play corner, and Practice today said the kid way.
         kidLines().forEach(::add)
         return lines.toList()
     }
+
+    /**
+     * 2.39.0 (Roy: the feedback "you were 151 ms behind" came in a robot voice, not Liam's): the spoken feedback, a fixed set so
+     * the coach can record it: a lesson step's line (feedbackLine, FeedbackWords.midiStep), a chess step's (ChessWords) and the
+     * rhythm game's verdict (RhythmWords). The screen keeps the numbers. The groups export names them "feedback".
+     */
+    fun feedback(): List<String> = (FeedbackWords.spokenLines() + com.bigpapituna.sharpears.engine.chess.ChessWords.spokenLines() +
+        com.bigpapituna.sharpears.engine.ear.RhythmWords.spokenLines()).map(::normalize).distinct()
 
     /**
      * The lines a kid hears, recorded slower (scripts/render_voice.py, speed [KID_SPEED]): the kid skin (stars, steps,
@@ -163,8 +174,8 @@ object SpokenCatalog {
 
     /**
      * Ear training lines whose words are fixed by the game (engine/ear): the prompts, and the answers that name a note,
-     * a step of the scale or a progression rather than a timing. Rhythm verdicts with numbers past "spot on" stay
-     * generated on the phone.
+     * a step of the scale or a progression rather than a timing. The rhythm verdicts are in [feedback] (2.39.0: said without
+     * their numbers).
      */
     internal fun earLines(): List<String> = buildList {
         add("Which note is it?"); add("Which step of the scale is this?"); add("Which progression is this?"); add("Listen, then tap the rhythm.")
@@ -199,7 +210,7 @@ object SpokenCatalog {
             cat.filter { it.minor == t.minor && it.id != t.id }.forEach { add("That was ${t.nickname}. ${t.spokenBlurb} You picked ${it.nickname}.") }
         }
         // Rhythm tap: a clean round.
-        for (n in 1..16) add("Spot on: all $n notes within 80 milliseconds.")
+        for (n in 1..com.bigpapituna.sharpears.engine.ear.RhythmWords.MAX_NOTES) add(com.bigpapituna.sharpears.engine.ear.RhythmWords.spotOn(n))
         // Game scores out of ten are in the lesson block above.
     }
 }

@@ -290,11 +290,13 @@ fun LessonScreen(
         onDispose { com.bigpapituna.sharpears.extras.Extras.hold(false) }
     }
     // 2.27.2 (Roy: "make sure that Liam's voice is the only one playing"): a dish says only the coach's recorded lines when he is
-    // on (audio/Voice.narratedOnly), the rest is shown. Every other lesson, and a kid, as before.
+    // on, the rest is shown. 2.39.0 (Roy: the feedback "sounds very off" in a robot voice): every lesson does, once the coach
+    // has its own first lines recorded (audio/Voice.narrateOnly; a dish asks its kitchen line, COOK_ALONG). A kid, as before.
     val cooking = com.bigpapituna.sharpears.engine.cooking.recipeIdOf(lesson.id) != null
-    DisposableEffect(cooking) {
-        voice.narratedOnly = cooking
-        onDispose { voice.narratedOnly = false }
+    DisposableEffect(lesson.id) {
+        val release = voice.narrateOnly(if (cooking) listOf(com.bigpapituna.sharpears.engine.cooking.COOK_ALONG)
+            else com.bigpapituna.sharpears.engine.voice.SpokenGroups.probes(lesson))
+        onDispose(release)
     }
     // Read each exercise step out as it opens. After an automatic advance the feedback line is already queued, so no interrupt.
     LaunchedEffect(index) {
@@ -369,15 +371,14 @@ fun LessonScreen(
         val line = if (s.kind == StepKind.LISTEN) null
             else if (letGo) com.bigpapituna.sharpears.engine.playground.PlaygroundLines.LET_GO.let { com.bigpapituna.sharpears.engine.Feedback(it, it) }
             else if (kid) RunWords.kidStepLine(passed, last, who.name).let { com.bigpapituna.sharpears.engine.Feedback(it, it) }
-            else if (s.kind.needsMidi) (report.extraScore ?: 0).let { score ->
-                val what = if (s.kind == StepKind.PEDAL) "Pedal changes in time" else "Notes at the right loudness"
-                val text = "$what: $score percent. " + if (passed) (if (last) "Passed." else "Passed. On to the next step.") else "You need ${s.exercise?.pass ?: 80}. Play it again."
-                com.bigpapituna.sharpears.engine.Feedback(text, text)
-            }
-            // packs (chess): moves, not notes (engine/chess ChessWords); the stage ends a step only once it is solved.
+            // 2.39.0: the screen keeps the score, the voice a fixed sentence the coach can record (FeedbackWords.midiStep).
+            else if (s.kind.needsMidi) com.bigpapituna.sharpears.engine.FeedbackWords.midiStep(s.kind == StepKind.PEDAL, report.extraScore ?: 0,
+                s.exercise?.pass ?: 80, passed, last)
+            // packs (chess): moves, not notes (engine/chess ChessWords); the stage ends a step only once it is solved. 2.39.0: said
+            // without the counts (ChessWords.puzzlesLine, reachLine).
             else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle || s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessReach)
-                (if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle) com.bigpapituna.sharpears.engine.chess.ChessWords.puzzles(report.groups, report.wrongKeys, !last)
-                else com.bigpapituna.sharpears.engine.chess.ChessWords.reach(report.groups, report.wrongKeys, !last)).let { com.bigpapituna.sharpears.engine.Feedback(it, it) }
+                (if (s.game is com.bigpapituna.sharpears.engine.playground.Game.ChessPuzzle) com.bigpapituna.sharpears.engine.chess.ChessWords.puzzlesLine(report.groups, report.wrongKeys, !last)
+                else com.bigpapituna.sharpears.engine.chess.ChessWords.reachLine(report.groups, report.wrongKeys, !last))
             // Packs: a cooking session says its own finish (CookPace.finish); the bar shows the stars' words.
             else if (s.game is com.bigpapituna.sharpears.engine.playground.Game.CookSession) null
             else if (s.kind == StepKind.RAMP) com.bigpapituna.sharpears.engine.Feedback("Full speed. " + if (last) "Lesson done." else "On to the next step.",

@@ -128,4 +128,19 @@ class PuzzlesTest {
         assertEquals("3 solved. No wrong moves. On to the next step.", ChessWords.puzzles(3, 0, next = true))
         assertEquals("Solved. One wrong move on the way.", ChessWords.puzzles(1, 1, next = false))
     }
+
+    /** 2.39.0: the screen keeps the counts, the voice says one of a few fixed sentences the coach can record. */
+    @Test fun theWordsAreSaidWithoutTheCounts() {
+        val f = ChessWords.puzzlesLine(3, 7, next = true)
+        assertEquals("3 solved. 7 wrong moves on the way. On to the next step.", f.text)
+        assertEquals("All solved. A few wrong moves on the way. On to the next step.", f.spoken)
+        assertEquals("Every square, all 12. No wrong squares.", ChessWords.reachLine(12, 0, next = false).text)
+        assertEquals("Every square. No wrong squares.", ChessWords.reachLine(12, 0, next = false).spoken)
+        val said = ChessWords.spokenLines().toSet()
+        for (solved in 1..5) for (wrong in 0..9) for (next in listOf(true, false)) {
+            assertTrue(ChessWords.puzzlesLine(solved, wrong, next).spoken in said)
+            assertTrue(ChessWords.reachLine(solved * 4, wrong, next).spoken in said)
+        }
+        assertTrue(said.all { it in com.bigpapituna.sharpears.engine.SpokenCatalog.feedback() })
+    }
 }

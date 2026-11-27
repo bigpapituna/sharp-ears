@@ -90,38 +90,131 @@ fun writtenNote(midi: Int, flats: Boolean = false): String =
 /**
  * The one feedback line after a Play or Perform run. [perform]: the step was scored against [pass] (percent).
  * [next]: another step follows, so a clean run says so. Order of concerns: failing the pass mark, a note
- * missed again and again, timing, then a few one-off slips. The text shows notes as they are written ([writtenNote]); the
- * spoken form names them as words ([spokenNote]) and reads milliseconds out.
+ * missed again and again, timing, then a few one-off slips. The text shows notes as they are written ([writtenNote]) and
+ * the exact numbers (percent, ms, counts).
+ *
+ * 2.39.0 (Roy: "you hit the key too slowly within 151 ms" came in a robot voice, not Liam's): the spoken form carries no live
+ * number, so it is always one of [FeedbackWords.spokenLines] (SpokenCatalog lists them) and the coach can record it. Timing
+ * is "ahead of the beat" or "behind the beat"; a fail is "Not quite there yet." with the reason and "Play it again."; a note
+ * missed again and again is "You keep missing middle C."; a pass with a percent is "Passed." Notes are named by
+ * [spokenFeedbackNote] (17 names in all).
  */
 fun feedbackLine(r: Report, perform: Boolean, pass: Int = 80, next: Boolean = true, flats: Boolean = false): Feedback =
-    Feedback(feedbackText(r, perform, pass, next, flats, ::writtenNote),
-        feedbackText(r, perform, pass, next, flats, ::spokenFeedbackNote).replace(Regex("(\\d+) ms"), "$1 milliseconds"))
+    verdict(r, perform, pass, next).let { v -> Feedback(FeedbackWords.text(v, flats), FeedbackWords.spoken(v, flats)) }
 
-private fun feedbackText(r: Report, perform: Boolean, pass: Int, next: Boolean, flats: Boolean, note: (Int, Boolean) -> String): String {
-    val onward = if (next) " On to the next step." else ""
+/** What a run's line says, decided once; [FeedbackWords] writes it for the screen and for the voice. */
+internal sealed class Verdict {
+    data class Clean(val onward: Boolean) : Verdict()
+    /** A note missed [count] times (two or more): "Try that bar slowly." */
+    data class Missed(val note: Int, val count: Int) : Verdict()
+    /** A Perform run on average early (negative [biasMs]) or late. */
+    data class Timing(val biasMs: Int) : Verdict()
+    data class Passed(val accuracy: Int, val onward: Boolean) : Verdict()
+    data class Slip(val note: Int, val onward: Boolean) : Verdict()
+    data class Retries(val retries: Int, val onward: Boolean) : Verdict()
+    /** Below the pass mark, for [why]: a [Missed], a [Timing], [NothingHeard] or [Late]. */
+    data class Failed(val accuracy: Int, val pass: Int, val why: Verdict) : Verdict()
+    object NothingHeard : Verdict()
+    data class Late(val miss: Int) : Verdict()
+}
+
+internal fun verdict(r: Report, perform: Boolean, pass: Int, next: Boolean): Verdict {
     val (worst, count) = r.missed.firstOrNull() ?: (0 to 0)
-    val missedLine = if (count >= 2) "You missed ${note(worst, flats)} ${times(count)}." else null
+    val missed = if (count >= 2) Verdict.Missed(worst, count) else null
     val recap = r.recap
     if (perform && recap != null) {
         val bias = recap.biasMs
-        val timing = when {
-            recap.good + recap.ok == 0 -> null
-            bias <= -40 -> "A little rushed: you were ${-bias} ms early on average."
-            bias >= 40 -> "A little late: you were $bias ms behind on average."
-            else -> null
-        }
-        if (recap.accuracy < pass) {
-            val why = missedLine ?: timing ?: if (recap.good + recap.ok == 0) "No notes were heard in time." else "${plural(recap.miss, "note")} came late or not at all."
-            return "${recap.accuracy} percent, and you need $pass. $why Play it again."
-        }
-        if (missedLine != null) return "$missedLine Try that bar slowly."
+        val timing = if (recap.good + recap.ok == 0 || (bias > -40 && bias < 40)) null else Verdict.Timing(bias)
+        if (recap.accuracy < pass) return Verdict.Failed(recap.accuracy, pass,
+            missed ?: timing ?: if (recap.good + recap.ok == 0) Verdict.NothingHeard else Verdict.Late(recap.miss))
+        if (missed != null) return missed
         if (timing != null) return timing
-        return if (r.clean) "Clean.$onward" else "${recap.accuracy} percent. Passed.$onward"
+        return if (r.clean) Verdict.Clean(next) else Verdict.Passed(recap.accuracy, next)
     }
     return when {
-        r.wrongKeys == 0 -> "Clean.$onward"
-        missedLine != null -> "$missedLine Try that bar slowly."
-        r.retries == 1 && r.missed.isNotEmpty() -> "Nearly clean: one slip, on ${note(worst, flats)}.$onward"
-        else -> "Nearly clean: ${plural(r.retries, "note")} needed a second try.$onward"
+        r.wrongKeys == 0 -> Verdict.Clean(next)
+        missed != null -> missed
+        r.retries == 1 && r.missed.isNotEmpty() -> Verdict.Slip(worst, next)
+        else -> Verdict.Retries(r.retries, next)
     }
+}
+
+/**
+ * 2.39.0: the words of a [Verdict], for the screen ([text], the numbers as they are) and for the voice ([spoken], a fixed
+ * sentence), and every sentence the voice can say ([spokenLines]), which SpokenCatalog.feedback lists for the coach to record.
+ */
+object FeedbackWords {
+    const val ONWARD = " On to the next step."
+    const val NOT_YET = "Not quite there yet."
+    const val AGAIN = "Play it again."
+    const val RUSHED = "A little rushed: you were ahead of the beat."
+    const val DRAGGED = "A little late: you were behind the beat."
+    const val NOTHING_HEARD = "No notes were heard in time."
+
+    private fun onward(on: Boolean) = if (on) ONWARD else ""
+
+    internal fun text(v: Verdict, flats: Boolean): String = when (v) {
+        is Verdict.Clean -> "Clean.${onward(v.onward)}"
+        is Verdict.Missed -> "${missedText(v, flats)} Try that bar slowly."
+        is Verdict.Timing -> timingText(v)
+        is Verdict.Passed -> "${v.accuracy} percent. Passed.${onward(v.onward)}"
+        is Verdict.Slip -> "Nearly clean: one slip, on ${writtenNote(v.note, flats)}.${onward(v.onward)}"
+        is Verdict.Retries -> "Nearly clean: ${plural(v.retries, "note")} needed a second try.${onward(v.onward)}"
+        is Verdict.Failed -> "${v.accuracy} percent, and you need ${v.pass}. ${whyText(v.why, flats)} $AGAIN"
+        Verdict.NothingHeard -> NOTHING_HEARD
+        is Verdict.Late -> "${plural(v.miss, "note")} came late or not at all."
+    }
+
+    internal fun spoken(v: Verdict, flats: Boolean): String = when (v) {
+        is Verdict.Clean -> "Clean.${onward(v.onward)}"
+        is Verdict.Missed -> "${keepMissing(v.note, flats)} Try that bar slowly."
+        is Verdict.Timing -> if (v.biasMs < 0) RUSHED else DRAGGED
+        is Verdict.Passed -> "Passed.${onward(v.onward)}"
+        is Verdict.Slip -> "Nearly clean: one slip, on ${spokenFeedbackNote(v.note, flats)}.${onward(v.onward)}"
+        is Verdict.Retries -> "Nearly clean: ${if (v.retries <= 1) "one note" else "a few notes"} needed a second try.${onward(v.onward)}"
+        is Verdict.Failed -> "$NOT_YET ${if (v.why is Verdict.Missed) keepMissing(v.why.note, flats) else spoken(v.why, flats)} $AGAIN"
+        Verdict.NothingHeard -> NOTHING_HEARD
+        is Verdict.Late -> if (v.miss == 1) "One note came late or not at all." else "Some notes came late or not at all."
+    }
+
+    private fun missedText(v: Verdict.Missed, flats: Boolean) = "You missed ${writtenNote(v.note, flats)} ${times(v.count)}."
+    private fun keepMissing(note: Int, flats: Boolean) = "You keep missing ${spokenFeedbackNote(note, flats)}."
+    private fun timingText(v: Verdict.Timing) =
+        if (v.biasMs < 0) "A little rushed: you were ${-v.biasMs} ms early on average." else "A little late: you were ${v.biasMs} ms behind on average."
+    private fun whyText(v: Verdict, flats: Boolean) = when (v) {
+        is Verdict.Missed -> missedText(v, flats)
+        else -> text(v, flats)
+    }
+
+    /** Every name [spokenFeedbackNote] gives a key of the piano, sharps and flats: "middle C", "F sharp", "D flat" (17). */
+    fun spokenNoteNames(): List<String> = (21..108).flatMap { listOf(spokenFeedbackNote(it), spokenFeedbackNote(it, flats = true)) }.distinct()
+
+    /**
+     * A MIDI-only step's line (the sustain pedal, soft and loud): the screen keeps the step's score in percent, the voice says
+     * "Passed." or what to watch, with no number.
+     */
+    fun midiStep(pedal: Boolean, score: Int, pass: Int, passed: Boolean, last: Boolean): Feedback {
+        val what = if (pedal) "Pedal changes in time" else "Notes at the right loudness"
+        val text = "$what: $score percent. " + if (passed) (if (last) "Passed." else "Passed. On to the next step.") else "You need $pass. $AGAIN"
+        return Feedback(text, midiSpoken(pedal, passed, last))
+    }
+
+    private fun midiSpoken(pedal: Boolean, passed: Boolean, last: Boolean) =
+        if (passed) "Passed.${onward(!last)}" else "$NOT_YET ${if (pedal) "Watch the pedal changes." else "Watch how loud each note is."} $AGAIN"
+
+    /** Every sentence [feedbackLine] and [midiStep] can say aloud: a finite set with no live numbers. */
+    fun spokenLines(): List<String> = buildList {
+        val names = spokenNoteNames()
+        for (on in listOf(false, true)) {
+            add("Clean.${onward(on)}"); add("Passed.${onward(on)}")
+            for (n in names) add("Nearly clean: one slip, on $n.${onward(on)}")
+            add("Nearly clean: one note needed a second try.${onward(on)}"); add("Nearly clean: a few notes needed a second try.${onward(on)}")
+        }
+        for (n in names) add("You keep missing $n. Try that bar slowly.")
+        add(RUSHED); add(DRAGGED)
+        val whys = names.map { "You keep missing $it." } + listOf(RUSHED, DRAGGED, NOTHING_HEARD,
+            "One note came late or not at all.", "Some notes came late or not at all.")
+        for (why in whys) add("$NOT_YET $why $AGAIN")
+        for (pedal in listOf(true, false)) for (passed in listOf(true, false)) for (last in listOf(true, false)) add(midiSpoken(pedal, passed, last))
+    }.distinct()
 }

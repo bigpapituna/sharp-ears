@@ -4248,3 +4248,42 @@ the first tab shown, so cooking opens on Tonight and a piano tab kept never land
   in classes*.dex (sk-or-v1-, xkeysib-, phc_: all must be 0), checks the media URL is in the dex, prints versionName/versionCode (aapt2) and
   copies the APK to build/public/sharp-ears-<versionName>.apk (or `-Out`). The mediabaseurl property sits in defaultConfig, so it holds for
   every build type ("debug builds only" in build.gradle.kts is about plain-http localhost hosts); VOICE_PACK_URL falls back to <host>voices/.
+
+## 2.39.0 voice-flow: Liam says the feedback, no robot fill-in, steady reactions (2026-11-27, branch `voice-flow` from cook-238 2.38.3 a1afea4b1, versionCode 77; not pushed, not released)
+- Roy (grown-up, coach Liam on): the in-lesson feedback ("you were 151 ms behind") came in a robot voice, not Liam's, and his tone jumped
+  between scenes. A separate GPU job re-records Liam's lesson narration with a steady tone; this branch is the code side.
+- 1. Finite spoken feedback. engine/Feedback.kt `feedbackLine` decides a `Verdict` once; `FeedbackWords` writes it twice: the screen keeps
+  the numbers ("73 percent, and you need 80. A little late: you were 151 ms behind on average. Play it again."), the voice says a fixed
+  sentence ("Not quite there yet. A little late: you were behind the beat. Play it again."). Timing is "ahead of"/"behind the beat", a
+  note missed twice or more is "You keep missing middle C." (spokenFeedbackNote, 17 names), a pass with a percent "Passed.", retries
+  "one note"/"a few notes needed a second try". The MIDI steps (`FeedbackWords.midiStep`: "Watch the pedal changes." / "Watch how loud
+  each note is."), chess (`ChessWords.puzzlesLine`/`reachLine`: "All solved. A few wrong moves on the way.") and the rhythm game
+  (engine/ear/RhythmGame.kt `RhythmWords`: "Good. Note three came late.", "You tend to tap a little early."; the spot-on line as before)
+  say no live number either. `SpokenCatalog.feedback()` lists every such sentence (FeedbackWords.spokenLines + ChessWords.spokenLines +
+  RhythmWords.spokenLines) and `all()` includes it, so coach_bank.py keeps their takes; SpokenGroupsTest.exportTheGroups names them
+  "feedback" (stage_audio.py files that group under pack:common). PerformTiming's lines and the song recap are shown, never said, so
+  they keep their numbers; Sight-read's "Done: N seconds" (not a lesson) still has one.
+- Render list: build-notes/feedback_lines.json, [{key, text}], 235 sentences Liam has not recorded (CoachRulesTest
+  theFeedbackLinesLiamHasNotRecordedAreInTheRenderList; rewrite it with FEEDBACK_LINES_OUT=<file>). The pup's (Kokoro) takes of them
+  wait for the next render_voice.py run: SpokenCatalogTest lets only these lines go without one (`pupPending`); until then a grown-up
+  without the coach hears them from the on-phone model, as before.
+- 2. No robot fill-in. 2.27.2's kitchen rule now covers every lesson and theory lesson: `Voice.narrateOnly(lines)` (was the
+  `narratedOnly` flag) takes what is open: LessonScreen hands `SpokenGroups.probes(lesson)` (its first 3 own lines; a dish still
+  COOK_ALONG), TheoryScreen the theory lesson's (Watch, Quiz, Done). World.narratedOnly is true when the coach has one of them recorded
+  for this grown-up (Extras.narration), so a voice whose pack lacks a subject leaves it to the normal voice as before. Then any line he
+  has not recorded is shown, not said ("voice: shown, not said (no coach narration)"). A dropped line never sets `speaking`, so the
+  waits (autoStart, Quiz, the coach's turn) go on; Explainer gives a silent scene its reading time (Voice.silent). Kids: unchanged.
+- 3. Steady reactions. afterdark CoachRules.kt `CoachMoments.IN_FLOW` (step_passed, mistake, nudge, hard, steady, recovery, the run
+  banks) draw only the soft lines: `steady()` leaves out the 2.25.0 tone takes (`toneTake`: "<moment>_tNN"), keeps the "_hNN" heat
+  takes for the dial, and never empties a pool. start, finish, stars2/3, streak, halfway, hard_passed, comeback, goodnight and focus keep
+  the livelier ones. Same bag keys, so the shuffle rounds and history carry on.
+- Tests: FeedbackTest (+2: no-number pass/fail/slip lines; 20,000 random runs all land in spokenLines), RhythmTest (+1 random taps, the
+  ms assertion now the fixed sentence), PuzzlesTest (+1), VoicePolicyTest (+2: a lesson the coach narrates; the wiring), SpokenGroupsTest
+  (+1: feedback in the catalog, no live numbers), CoachRulesTest (+2: in-flow moments keep to the soft lines; the render list). The
+  packs-spoken-keys.txt snapshot gains the 235 keys (no line removed). Afterdark 2,577, 3 failed, all as at 2.38.0: PopPrivateTest (by
+  design), CoachRulesTest.theCourseFilesAreTheCatalogsGrownUpLines (stops at an old orphan take, 0003796a3f8a39fb; past it, it will
+  also name the 235 feedback lines until Liam's takes land), CookAudioTest.everyHostedLineIsAskedForByALessonARecipeOrAPack (195 hosted
+  lines nothing asks for). Default 2,480, 1 failed (PopPrivateTest). NarrationQueueTest's timing test failed once under the full run's
+  load and passed alone. Not built, not walked on an emulator or a phone, not pushed.
+- Open: a lesson step whose instruction is shown, not said, starts by itself after 700 ms (PlayerScreen autoStart), as with the voice
+  off. Ear training, chord games, sight-reading and Practice today are not under the rule (they still fall back to the pup / phone).

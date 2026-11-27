@@ -4,6 +4,7 @@ import com.bigpapituna.sharpears.engine.ChordGame
 import com.bigpapituna.sharpears.engine.ear.Grade
 import com.bigpapituna.sharpears.engine.ear.Meter
 import com.bigpapituna.sharpears.engine.ear.RhythmTapGame
+import com.bigpapituna.sharpears.engine.ear.RhythmWords
 import com.bigpapituna.sharpears.engine.ear.Slot
 import com.bigpapituna.sharpears.engine.ear.gradeFor
 import com.bigpapituna.sharpears.engine.ear.gradeTaps
@@ -144,7 +145,10 @@ class RhythmTest {
         val times = g.pattern.noteTimesMs
         val late = g.grade(times.mapIndexed { i, t -> if (i == 1) t + 200 else t })
         assertTrue(late.line!!.text, late.line!!.text.contains("Note 2 was 200 ms late"))
-        assertTrue(late.line!!.spoken.contains("milliseconds"))
+        // 2.39.0: the voice says it without the ms, one of the fixed sentences the coach can record.
+        assertTrue(late.line!!.spoken, late.line!!.spoken.endsWith("Note two came late."))
+        assertTrue(late.line!!.spoken, late.line!!.spoken in RhythmWords.spokenLines())
+        assertTrue(none.line!!.spoken, none.line!!.spoken in RhythmWords.spokenLines())
         // A tap on a rest, in a pattern that has one.
         val g2 = RhythmTapGame(0, seed = 2, rounds = 100)
         while (g2.pattern.slots.none { it.rest }) g2.skip()
@@ -163,6 +167,24 @@ class RhythmTest {
         val text = a.line!!.text
         assertTrue(text, text.startsWith("Not quite: 0 of $n notes right on the beat, $n close."))
         assertFalse(text, text.contains("$n of $n"))
+    }
+
+    /** 2.39.0: whatever was tapped, the spoken verdict is one of RhythmWords' fixed sentences (no ms, no counts past spot on). */
+    @Test fun theSpokenVerdictIsAlwaysAFixedSentence() {
+        val said = RhythmWords.spokenLines().toSet()
+        val rnd = java.util.Random(5)
+        for (level in 0..2) {
+            val g = RhythmTapGame(level, seed = 40L + level, rounds = 400)
+            repeat(400) {
+                val taps = g.pattern.noteTimesMs.filter { rnd.nextInt(8) != 0 }.map { it + rnd.nextInt(500) - 250 } +
+                    List(rnd.nextInt(2)) { rnd.nextInt(g.pattern.noteTimesMs.last().toInt() + 1).toLong() }
+                val a = g.grade(taps)
+                assertTrue("\"${a.line!!.spoken}\" for \"${a.line!!.text}\"", a.line!!.spoken in said)
+                assertTrue(g.pattern.notes.size <= RhythmWords.MAX_NOTES)
+                g.next()
+            }
+        }
+        assertTrue(said.all { it in com.bigpapituna.sharpears.engine.SpokenCatalog.feedback() })
     }
 
     @Test fun outputLatencyIsSubtractedBeforeGrading() {

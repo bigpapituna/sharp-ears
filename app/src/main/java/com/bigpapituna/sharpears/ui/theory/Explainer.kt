@@ -175,8 +175,10 @@ internal fun rememberScenePlayback(
         runClock(pb.clock, scene.visual.durationMs, scene.visual.cues, sound)
         if (pb.last) return@LaunchedEffect
         withTimeoutOrNull(15_000) { snapshotFlow { voice.speaking.value }.first { !it } }
-        // With the voice off, leave time to read the caption.
-        val readMs = if (voice.enabled) 0L else 1500L + scene.caption.split(' ').size * 260L
+        // With the voice off, leave time to read the caption. 2.39.0: and when its line is shown, not said (the coach narrates
+        // this lesson and has not recorded it: Voice.silent), so the scene does not move on before it is read.
+        val readMs = if (voice.enabled && !voice.silent(com.bigpapituna.sharpears.engine.theory.spokenTheory(scene.say))) 0L
+            else 1500L + scene.caption.split(' ').size * 260L
         delay(maxOf(1100L, readMs - (System.currentTimeMillis() - shownAt)))
         Log.d(TAG, "$tag autoplay to scene ${pb.index + 2}")
         pb.go(pb.index + 1)

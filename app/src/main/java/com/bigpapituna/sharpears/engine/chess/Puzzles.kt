@@ -180,4 +180,27 @@ object ChessWords {
         val onward = if (next) " On to the next step." else ""
         return "Every square, all $squares." + (if (wrong == 0) " No wrong squares." else "") + onward
     }
+
+    /** 2.39.0: [puzzles] on the screen, and said with no counts, so the coach can record every line it can be ([spokenLines]). */
+    fun puzzlesLine(solved: Int, wrong: Int, next: Boolean) = com.bigpapituna.sharpears.engine.Feedback(puzzles(solved, wrong, next),
+        puzzlesSaid(solved == 1, wrong.coerceAtMost(2), next))
+
+    /** 2.39.0: [reach] on the screen, "Every square." aloud. */
+    fun reachLine(squares: Int, wrong: Int, next: Boolean) = com.bigpapituna.sharpears.engine.Feedback(reach(squares, wrong, next), reachSaid(wrong == 0, next))
+
+    private fun puzzlesSaid(one: Boolean, wrong: Int, next: Boolean) = (if (one) "Solved." else "All solved.") + when (wrong) {
+        0 -> " No wrong moves."
+        1 -> " One wrong move on the way."
+        else -> " A few wrong moves on the way."
+    } + if (next) " On to the next step." else ""
+
+    private fun reachSaid(clean: Boolean, next: Boolean) = "Every square." + (if (clean) " No wrong squares." else "") + if (next) " On to the next step." else ""
+
+    /** Every sentence [puzzlesLine] and [reachLine] say aloud. */
+    fun spokenLines(): List<String> = buildList {
+        for (next in listOf(false, true)) {
+            for (one in listOf(true, false)) for (w in 0..2) add(puzzlesSaid(one, w, next))
+            for (clean in listOf(true, false)) add(reachSaid(clean, next))
+        }
+    }
 }

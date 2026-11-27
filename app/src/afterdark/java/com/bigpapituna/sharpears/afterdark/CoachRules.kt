@@ -178,6 +178,23 @@ object CoachMoments {
     val FOCUS_MINUTES = setOf(5, 10, 15, 20, 30)
 
     /**
+     * 2.39.0 (Roy: between lesson scenes Liam's tone jumps around): the moments inside a lesson's flow, between one scene or try
+     * and the next. They draw only from the soft lines ([steady]): not the livelier tone takes (2.25.0, ids "<moment>_tNN", playful
+     * or proud). The bigger moments (start, finish, stars, streak, halfway, hard_passed, comeback, goodnight, focus) keep them.
+     */
+    val IN_FLOW = setOf(Moment.STEP_PASSED, Moment.MISTAKE, Moment.NUDGE, Moment.HARD, Moment.STEADY, Moment.RECOVERY, Moment.RUN)
+
+    /** [l] is one of 2.25.0's livelier tone takes: its id is its bank's name, "_t" and a number ("step_passed_t03", "run5_t02_w"). */
+    fun toneTake(l: CoachLine): Boolean = l.id.startsWith(l.moment + "_t") && l.id.getOrNull(l.moment.length + 2)?.isDigit() == true
+
+    /**
+     * The lines [m] draws from [pool]: an [IN_FLOW] moment's without the tone takes (the heat takes, "_hNN", stay: the dial draws
+     * them as before), unless that leaves none; any other moment's all of them.
+     */
+    fun steady(m: Moment, pool: List<CoachLine>): List<CoachLine> =
+        if (m !in IN_FLOW) pool else pool.filterNot(::toneTake).ifEmpty { pool }
+
+    /**
      * The bank for [m]: a run of 20 or 40 always says its number; 5 and 10 roll ([numbered]) between their number and the plain
      * run lines, as the cheer pops do (CheerCoach.pool), so the plain ones are heard too; a run with another count is plain. A
      * focus pop names its minutes (null when none are recorded for them).
@@ -235,7 +252,9 @@ class CoachBrain(seed: Long = System.nanoTime(), bags: com.bigpapituna.sharpears
              dial: Int? = null, heats: Map<String, Int> = emptyMap()): CoachLine? {
         if (!allowed(m, nowMs, frequency)) return null
         val name = CoachMoments.bankOf(m, count, numbered = random.nextBoolean())
-        val pool = name?.let { bank.of(it, forWho) }.orEmpty()
+        // 2.39.0: a moment inside a lesson's flow keeps to the soft lines (CoachMoments.steady); the bag's key is the same, so
+        // its round and history carry on (PraiseBags tracks the lines of the pool it is handed).
+        val pool = CoachMoments.steady(m, name?.let { bank.of(it, forWho) }.orEmpty())
         if (pool.isEmpty()) return null
         val heat = pool.associate { it.id to (it.heat ?: heats[it.id] ?: Heat.DEFAULT) }
         val id = bags.heated("coach.$name.${forWho ?: "-"}", pool.map { it.id }, dial) { heat.getValue(it) }

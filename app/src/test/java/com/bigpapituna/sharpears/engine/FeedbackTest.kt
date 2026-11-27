@@ -43,7 +43,7 @@ class FeedbackTest {
         val r = Report(listOf(48 to 5, 60 to 1), retries = 5, wrongKeys = 6, recap = null)
         val f = feedbackLine(r, perform = false)
         assertEquals("You missed C3 five times. Try that bar slowly.", f.text)
-        assertEquals("You missed the C below middle C five times. Try that bar slowly.", f.spoken)
+        assertEquals("You keep missing the C below middle C. Try that bar slowly.", f.spoken)
         assertEquals("C3", writtenNote(48)); assertEquals("C4", writtenNote(60)); assertEquals("D", writtenNote(62))
         assertEquals("F sharp", writtenNote(66)); assertEquals("B flat", writtenNote(70, flats = true))
         // Nothing but a note's name differs between the two forms, and no line shows "three five".
@@ -60,10 +60,14 @@ class FeedbackTest {
             feedbackLine(Report(listOf(62 to 1, 64 to 1), 2, 2, null), perform = false).text)
     }
 
-    @Test fun performTimingIsSpokenInMilliseconds() {
+    /** 2.39.0: the screen keeps the ms, the voice says which side of the beat (a sentence the coach can record). */
+    @Test fun performTimingIsShownInMsAndSaidInWords() {
         val f = feedbackLine(Report(emptyList(), 0, 0, recap(10, bias = -60)), perform = true)
         assertEquals("A little rushed: you were 60 ms early on average.", f.text)
-        assertEquals("A little rushed: you were 60 milliseconds early on average.", f.spoken)
+        assertEquals("A little rushed: you were ahead of the beat.", f.spoken)
+        val late = feedbackLine(Report(emptyList(), 0, 0, recap(10, bias = 151)), perform = true)
+        assertEquals("A little late: you were 151 ms behind on average.", late.text)
+        assertEquals("A little late: you were behind the beat.", late.spoken)
         assertEquals("A little late: you were 75 ms behind on average.",
             feedbackLine(Report(emptyList(), 0, 0, recap(10, bias = 75)), perform = true).text)
     }
@@ -72,7 +76,7 @@ class FeedbackTest {
         val f = feedbackLine(Report(listOf(60 to 2), 2, 2, recap(7, miss = 3)), perform = true, pass = 80)
         // 2.14 (Dana: "You missed C three five times" read like a typo): the screen writes the C with its octave, the voice says it.
         assertEquals("70 percent, and you need 80. You missed C4 twice. Play it again.", f.text)
-        assertEquals("70 percent, and you need 80. You missed middle C twice. Play it again.", f.spoken)
+        assertEquals("Not quite there yet. You keep missing middle C. Play it again.", f.spoken)
         assertEquals("0 percent, and you need 80. No notes were heard in time. Play it again.",
             feedbackLine(Report(emptyList(), 0, 0, recap(0, miss = 9)), perform = true).text)
     }
@@ -106,9 +110,55 @@ class FeedbackTest {
             assertFalse(spoken, Regex("(one|two|three|four|five|six|seven) (twice|once|three|four|five|six) ?times?").containsMatchIn(spoken))
             assertFalse(spoken, Regex("\b(one|two|three|four|five|six|seven) twice").containsMatchIn(spoken))
         }
-        assertEquals("You missed the C below middle C three times. Try that bar slowly.",
+        assertEquals("You keep missing the C below middle C. Try that bar slowly.",
             feedbackLine(Report(listOf(48 to 3), 3, 3, null), perform = false).spoken)
         assertEquals("You missed C3 three times. Try that bar slowly.", feedbackLine(Report(listOf(48 to 3), 3, 3, null), perform = false).text)
-        assertEquals("You missed C twice. Try that bar slowly.", feedbackLine(Report(listOf(36 to 2), 2, 2, null), perform = false).spoken)
+        assertEquals("You keep missing C. Try that bar slowly.", feedbackLine(Report(listOf(36 to 2), 2, 2, null), perform = false).spoken)
+    }
+
+    /** 2.39.0: a pass with a percent, a fail and the slips are said in fixed words; the screen keeps the numbers. */
+    @Test fun passesFailsAndSlipsAreSaidWithoutNumbers() {
+        val pass = feedbackLine(Report(emptyList(), 0, 0, recap(9, miss = 1)), perform = true)
+        assertEquals("90 percent. Passed. On to the next step.", pass.text)
+        assertEquals("Passed. On to the next step.", pass.spoken)
+        val fail = feedbackLine(Report(emptyList(), 0, 0, recap(10, miss = 4, bias = 151)), perform = true, pass = 80, next = false)
+        assertEquals("71 percent, and you need 80. A little late: you were 151 ms behind on average. Play it again.", fail.text)
+        assertEquals("Not quite there yet. A little late: you were behind the beat. Play it again.", fail.spoken)
+        assertEquals("Not quite there yet. Some notes came late or not at all. Play it again.",
+            feedbackLine(Report(emptyList(), 0, 0, recap(7, miss = 3)), perform = true).spoken)
+        assertEquals("Not quite there yet. One note came late or not at all. Play it again.",
+            feedbackLine(Report(emptyList(), 0, 0, recap(2, miss = 1)), perform = true).spoken)
+        assertEquals("Not quite there yet. No notes were heard in time. Play it again.",
+            feedbackLine(Report(emptyList(), 0, 0, recap(0, miss = 9)), perform = true).spoken)
+        val retries = feedbackLine(Report(listOf(62 to 1, 64 to 1), 3, 3, null), perform = false)
+        assertEquals("Nearly clean: 3 notes needed a second try. On to the next step.", retries.text)
+        assertEquals("Nearly clean: a few notes needed a second try. On to the next step.", retries.spoken)
+    }
+
+    /**
+     * 2.39.0 (Roy: "you hit the key too slowly within 151 ms" in a robot voice): whatever the run, the spoken line is one of
+     * FeedbackWords.spokenLines, so a recording of the coach's can always match its SpokenCatalog key.
+     */
+    @Test fun everySpokenLineIsOneOfTheFixedSentences() {
+        val lines = FeedbackWords.spokenLines().toSet()
+        val catalog = SpokenCatalog.all().toSet()
+        assertTrue(lines.all { it in catalog })
+        val rnd = java.util.Random(7)
+        repeat(20_000) {
+            val notes = rnd.nextInt(20)
+            val good = rnd.nextInt(notes + 1); val ok = rnd.nextInt(notes - good + 1); val miss = notes - good - ok
+            val missed = List(rnd.nextInt(3)) { (21 + rnd.nextInt(88)) to (1 + rnd.nextInt(6)) }.sortedBy { -it.second }
+            val wrong = missed.sumOf { it.second } + rnd.nextInt(2)
+            val r = Report(missed, retries = if (wrong == 0) 0 else 1 + rnd.nextInt(wrong), wrongKeys = wrong,
+                recap = if (rnd.nextBoolean()) Recap(good, ok, miss, rnd.nextInt(600) - 300, good) else null)
+            val f = feedbackLine(r, perform = rnd.nextBoolean(), pass = 60 + rnd.nextInt(41), next = rnd.nextBoolean(), flats = rnd.nextBoolean())
+            assertTrue("\"${f.spoken}\" for \"${f.text}\"", f.spoken in lines)
+        }
+        for (pedal in listOf(true, false)) for (score in listOf(0, 55, 100)) for (passed in listOf(true, false)) for (last in listOf(true, false)) {
+            val f = FeedbackWords.midiStep(pedal, score, 80, passed, last)
+            assertTrue(f.spoken, f.spoken in lines)
+            assertTrue(f.text, f.text.contains("$score percent"))
+        }
+        assertEquals(17, FeedbackWords.spokenNoteNames().size)
     }
 }

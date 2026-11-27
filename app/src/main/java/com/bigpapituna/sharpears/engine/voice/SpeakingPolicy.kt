@@ -62,7 +62,8 @@ object RecordingChoice {
  * - one line at a time, in order, whichever speaker says it (the natural voice and the phone's voice no longer overlap);
  * - the recording to use ([RecordingChoice]: the coach's narration for a grown-up, the recording, the model, the phone);
  * - the pup-only rule ([sayInPupVoice]: a kid hears the pup or reads, never the phone's voice);
- * - the coach-only rule (2.27.2, [World.narratedOnly]: in the kitchen a grown-up with the coach on hears him or reads);
+ * - the coach-only rule (2.27.2, [World.narratedOnly]: in the kitchen a grown-up with the coach on hears him or reads; 2.39.0:
+ *   in any lesson or theory lesson he narrates, its feedback included);
  * - [speaking] and [holdsMic] for screens that wait for the voice.
  * Everything on one thread (the main one on Android).
  */
@@ -101,6 +102,7 @@ class SpeakingPolicy(
         /**
          * 2.27.2 (Roy: "make sure that Liam's voice is the only one playing"): a cooking lesson is open and the coach narrates for
          * this grown-up: a line with no narration of his is shown, never said in the pup's voice, the model's or the phone's.
+         * 2.39.0: any lesson or theory lesson he narrates (audio/Voice.narrateOnly), not only a dish. A kid is never asked.
          */
         val narratedOnly: Boolean get() = false
         /** The Stage's line window: deaf from now until [lineEnds] (audio/Stage.lineStarts). */

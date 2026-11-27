@@ -307,13 +307,40 @@ class CoachRulesTest {
             // coach_bank.py and record the missing ones before a copy change ships. Kid lines never have his narration.
             // 2.30.0: the message says how many of the missing wait in the render list (scripts/liam_cooking_gap.json), so a
             // failure that is only "not recorded yet" reads as such; it still fails until they are recorded.
-            val gap = File("../scripts/liam_cooking_gap.json").takeIf(File::isFile)?.readText()
-                ?.let { Regex("\"key\": \"([0-9a-f]{16})\"").findAll(it).map { m -> m.groupValues[1] }.toSet() }.orEmpty()
+            // 2.39.0: and the feedback's new fixed sentences (build-notes/feedback_lines.json, feedbackLinesToRender).
+            val gap = listOf("../scripts/liam_cooking_gap.json", "../build-notes/feedback_lines.json").map(::File).filter(File::isFile).flatMap { f ->
+                Regex("\"key\": ?\"([0-9a-f]{16})\"").findAll(f.readText()).map { m -> m.groupValues[1] }.toList() }.toSet()
             if (dir.name == "male_us") assertTrue("Liam narrates every grown-up line; missing: ${(grown - byKey.keys).take(10)} of ${(grown - byKey.keys).size}" +
-                " (${(grown - byKey.keys).count { it in gap }} of them in scripts/liam_cooking_gap.json, not yet recorded; not listed: ${(grown - byKey.keys - gap).take(10)})",
+                " (${(grown - byKey.keys).count { it in gap }} of them in scripts/liam_cooking_gap.json or build-notes/feedback_lines.json, not yet recorded; not listed: ${(grown - byKey.keys - gap).take(10)})",
                 (grown - byKey.keys).isEmpty())
             if (dir.name == "male_us") assertTrue("Liam recorded every voice note", (notes - byKey.keys).isEmpty())
         }
+    }
+
+    /** Liam's narrated keys: his course folder in the APK and the hosted one (cook-audio, 2.33.0). */
+    private fun liamKeys(): Set<String> = listOfNotNull(File(root, "male_us/course"), File("../hosted/coach/male_us/course").takeIf { it.isDirectory })
+        .flatMap { it.listFiles { f -> f.name.endsWith(".ogg") }!!.toList() }.map { it.name.removeSuffix(".ogg").substringBefore('_') }.toSet()
+
+    /** 2.39.0: the spoken feedback's sentences Liam has not recorded yet, as [{key, text}], in the catalog's order. */
+    private fun feedbackLinesToRender(): List<Map<String, String>> = liamKeys().let { have ->
+        com.bigpapituna.sharpears.engine.SpokenCatalog.feedback().map { com.bigpapituna.sharpears.engine.SpokenCatalog.key(it) to it }
+            .filter { it.first !in have }.map { (k, t) -> mapOf("key" to k, "text" to t) }
+    }
+
+    /**
+     * 2.39.0: build-notes/feedback_lines.json is the render list for the feedback's fixed sentences: every one Liam has not
+     * recorded is in it (so the GPU job renders them all). With FEEDBACK_LINES_OUT set (a file) it is written there.
+     */
+    @Test fun theFeedbackLinesLiamHasNotRecordedAreInTheRenderList() {
+        val rows = feedbackLinesToRender()
+        System.getenv("FEEDBACK_LINES_OUT")?.takeIf { it.isNotBlank() }?.let { out ->
+            File(out).writeText(com.bigpapituna.sharpears.engine.MiniJson.write(rows)); println("feedback: ${rows.size} lines to render, written to $out")
+        }
+        val list = File("../build-notes/feedback_lines.json")
+        assertTrue("build-notes/feedback_lines.json", list.isFile)
+        val listed = Regex("\"key\": ?\"([0-9a-f]{16})\"").findAll(list.readText()).map { it.groupValues[1] }.toSet()
+        val missing = rows.map { it.getValue("key") }.filter { it !in listed }
+        assertTrue("not in the render list: ${rows.filter { it["key"] in missing }.take(5)} (run with FEEDBACK_LINES_OUT)", missing.isEmpty())
     }
 
     /**
@@ -406,6 +433,46 @@ class CoachRulesTest {
         assertNull("a run says less than the failed try's mistake line", hold.claim(CoachHold.rank(Moment.MISTAKE), 32_500))
         hold.offer("mistake", CoachHold.rank(Moment.MISTAKE), 40_000)
         assertNull("stale by the step's end", hold.claim(CoachHold.rank(Moment.STEP_PASSED), 48_500))
+    }
+
+    /**
+     * 2.39.0 (Roy: between lesson scenes Liam's tone jumps around): a moment inside a lesson's flow draws only the soft lines, never
+     * a livelier "_tNN" take; the heat takes ("_hNN") stay for the dial; the bigger moments keep the livelier takes; the bag
+     * still gives every soft line before one repeats.
+     */
+    @Test fun inFlowMomentsKeepToTheSoftLines() {
+        assertTrue(CoachMoments.toneTake(CoachLine("step_passed_t03", "step_passed", "any", "x", 1000)))
+        assertTrue(CoachMoments.toneTake(CoachLine("run5_t02_w", "run5", "w", "x", 1000)))
+        assertFalse(CoachMoments.toneTake(CoachLine("step_passed_03", "step_passed", "any", "x", 1000)))
+        assertFalse(CoachMoments.toneTake(CoachLine("step_passed_h03", "step_passed", "any", "x", 1000)))
+        assertFalse(CoachMoments.toneTake(CoachLine("stars3_top", "stars3", "any", "x", 1000)))
+        assertEquals(setOf(Moment.STEP_PASSED, Moment.MISTAKE, Moment.NUDGE, Moment.HARD, Moment.STEADY, Moment.RECOVERY, Moment.RUN), CoachMoments.IN_FLOW)
+        // Every in-flow bank keeps soft lines of its own for a woman and a man (so filtering never leaves one silent).
+        for (name in listOf("step_passed", "mistake", "nudge", "hard", "steady", "recovery", "run", "run5", "run10", "run20", "run40"))
+            for (w in listOf("w", "m")) assertTrue("$name $w", bank.of(name, w).any { !CoachMoments.toneTake(it) })
+        for ((m, count) in listOf(Moment.STEP_PASSED to null, Moment.MISTAKE to null, Moment.NUDGE to null, Moment.HARD to null,
+                Moment.STEADY to null, Moment.RECOVERY to null, Moment.RUN to 3, Moment.RUN to 5, Moment.RUN to 20)) {
+            val b = CoachBrain(21)
+            val got = (0 until 60).mapNotNull { i -> b.stepBegan(); b.pick(m, count, i * 100_000L, CheerFrequency.OFTEN, bank, "w") }
+            assertTrue("$m", got.isNotEmpty())
+            assertTrue("$m drew a tone take: ${got.filter(CoachMoments::toneTake).map { it.id }}", got.none(CoachMoments::toneTake))
+        }
+        // The shuffle bag holds: every soft step_passed line for a woman before any repeats, never the same twice in a row.
+        val soft = bank.of("step_passed", "w").filterNot(CoachMoments::toneTake)
+        val b = CoachBrain(22)
+        val round = (0 until soft.size).map { b.pick(Moment.STEP_PASSED, null, it * 100_000L, CheerFrequency.OFTEN, bank, "w")!!.id }
+        assertEquals(soft.map { it.id }.toSet(), round.toSet())
+        // The bigger moments still draw the livelier takes.
+        for (m in listOf(Moment.START, Moment.FINISH, Moment.STARS3, Moment.STARS2, Moment.STREAK, Moment.HALFWAY, Moment.HARD_PASSED, Moment.COMEBACK, Moment.GOODNIGHT)) {
+            val c = CoachBrain(23)
+            val got = (0 until 80).mapNotNull { i -> c.pick(m, null, i * 100_000L, CheerFrequency.OFTEN, bank, "w") }
+            assertTrue("$m keeps its tone takes", got.any(CoachMoments::toneTake))
+        }
+        val f = CoachBrain(24)
+        assertTrue((0 until 40).mapNotNull { f.pick(Moment.FOCUS, 5, it * 100_000L, CheerFrequency.OFTEN, bank, "w") }.any(CoachMoments::toneTake))
+        // A pool of tone takes alone is not left silent.
+        val only = listOf(CoachLine("nudge_t01", "nudge", "any", "x", 1000))
+        assertEquals(only, CoachMoments.steady(Moment.NUDGE, only))
     }
 
     /** 2.24: the voice notes go in order, then the ones that name no count come back in turn; none without notes. */

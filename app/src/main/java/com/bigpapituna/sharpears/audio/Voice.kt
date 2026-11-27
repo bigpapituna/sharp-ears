@@ -41,10 +41,24 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
     @Volatile var kid: () -> Boolean = { false }
     val enabled get() = com.bigpapituna.sharpears.engine.family.PlainLook.voiceOn(plain(), prefs.voice, prefs.plainVoice)
     /**
-     * 2.27.2: a cooking lesson is open (LessonScreen sets it): with the coach narrating the kitchen for a grown-up (Extras.narratesCooking), a line
-     * he has not recorded is shown, never said in another voice (SpeakingPolicy.World.narratedOnly).
+     * 2.27.2: a cooking lesson is open: with the coach narrating the kitchen for a grown-up (Extras.narratesCooking), a line he has
+     * not recorded is shown, never said in another voice (SpeakingPolicy.World.narratedOnly).
+     * 2.39.0 (Roy: the feedback came in a robot voice, not Liam's): any lesson, theory lesson or dish. What is open hands its own
+     * first lines ([narrateOnly]: LessonScreen, TheoryScreen; a dish, COOK_ALONG, as narratesCooking asks); when the coach has one
+     * of them recorded for this grown-up, he narrates here, and a line he has not recorded is shown, not said. Empty: as before.
      */
-    @Volatile var narratedOnly = false
+    @Volatile var narratedBy: List<String> = emptyList(); private set
+
+    /** 2.39.0: [lines] are what is open now ([narratedBy]); the returned function ends it (only if nothing replaced it). */
+    fun narrateOnly(lines: List<String>): () -> Unit {
+        narratedBy = lines
+        return { if (narratedBy === lines) narratedBy = emptyList() }
+    }
+
+    /** The coach narrates what is open for this profile: one of [narratedBy] has his recording (never for a kid: no narration). */
+    private fun coachNarratesHere(): Boolean = narratedBy.let { by ->
+        by.isNotEmpty() && by.any { com.bigpapituna.sharpears.extras.Extras.narration(com.bigpapituna.sharpears.engine.SpokenCatalog.key(it)) != null }
+    }
 
     /**
      * How fast lines made on the phone are spoken: 1 for grown-ups, 0.85 for kids (KIDS-PLAN 3.8, "big and slow";
@@ -89,7 +103,7 @@ class Voice(private val context: Context, private val prefs: Prefs, private val 
         // 2.33.0: the APK's recording (the starter set), else the one downloaded from the media host (PlainVoice).
         override fun recording(key: String) = PlainVoice.recording(key, recorded)
         override val modelReady get() = model.usable
-        override val narratedOnly get() = this@Voice.narratedOnly && com.bigpapituna.sharpears.extras.Extras.narratesCooking()
+        override val narratedOnly get() = coachNarratesHere()
         override fun lineStarts(owner: Any, lengthMs: Long?) = Stage.lineStarts(owner, lengthMs)
         override fun lineLength(owner: Any, lengthMs: Long) = Stage.lineLength(owner, lengthMs)
         override fun lineEnds(owner: Any, tailMs: Long) = Stage.lineEnds(owner, tailMs)

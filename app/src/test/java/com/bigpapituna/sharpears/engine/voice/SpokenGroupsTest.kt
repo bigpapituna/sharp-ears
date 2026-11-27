@@ -29,6 +29,19 @@ class SpokenGroupsTest {
         for (l in PLAYGROUND_LEVELS.flatMap { it.lessons }) assertTrue(l.id, SpokenGroups.lesson(l).filterNot { it.startsWith("Next: the lesson") }.all { it in kid })
     }
 
+    /** 2.39.0: the feedback's fixed sentences are catalog lines (so coach_bank.py keeps their takes) with no live number. */
+    @Test fun theFeedbackIsInTheCatalogAndHasNoLiveNumbers() {
+        val all = SpokenCatalog.all(titles).toSet()
+        val feedback = SpokenCatalog.feedback()
+        assertTrue(feedback.size > 200)
+        for (l in feedback) {
+            assertTrue(l, l in all)
+            // The only digits are the spot-on line's fixed "80 milliseconds" and its note count (1 to 16, a closed set).
+            assertTrue(l, !Regex("\\d").containsMatchIn(l.replace(Regex("^Spot on: all \\d+ notes within 80 milliseconds\\."), "")))
+            assertTrue(l, "ms" !in l.split(' ') && "percent" !in l && '—' !in l && '–' !in l)
+        }
+    }
+
     /**
      * 2.33.0: what stays in the APK so a fresh install speaks offline: the first run's middle C, the first grown-up lesson ("sit")
      * and the first Playground page's lesson, a lesson's outcome lines and cheers, the Playground's call-outs, the kitchen's own
@@ -50,7 +63,7 @@ class SpokenGroupsTest {
      * With SPOKEN_GROUPS_OUT set (a file; COOK_RECIPES as CookingVoiceTest.exportTheLines takes it, the library's folders), every
      * spoken line as [{key, text, groups}]: "lesson:<id>" (every subject's, the Playground's), "theory:<id>", "recipe:<id>"
      * (CookLines.of with its talk file), "cook" (CookLines.fixed and the checklist's line), "kid" (SpokenCatalog.kidLines),
-     * "catalog" (SpokenCatalog.all with the songs' titles). Without it, nothing.
+     * "feedback" (2.39.0: SpokenCatalog.feedback), "catalog" (SpokenCatalog.all with the songs' titles). Without it, nothing.
      */
     @Test fun exportTheGroups() {
         val out = System.getenv("SPOKEN_GROUPS_OUT")?.takeIf { it.isNotBlank() } ?: return
@@ -68,6 +81,7 @@ class SpokenGroupsTest {
         (CookLines.fixed() + PREP_LINE).forEach { add(it, "cook") }
         SpokenCatalog.kidLines().forEach { add(it, "kid") }
         SpokenCatalog.games().forEach { add(it, "games") }
+        SpokenCatalog.feedback().forEach { add(it, "feedback") }      // 2.39.0: the steps' and games' spoken feedback, fixed sentences
         starter().forEach { add(it, "starter") }
         SpokenCatalog.all(titles).forEach { add(it, "catalog") }
         File(out).writeText(MiniJson.write(rows.map { (k, v) -> mapOf("key" to k, "text" to v.first, "groups" to v.second.toList()) }))

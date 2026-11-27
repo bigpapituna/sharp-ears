@@ -26,4 +26,13 @@ object SpokenGroups {
     }.map(SpokenCatalog::normalize).filter(String::isNotBlank).distinct()
 
     fun keys(lines: List<String>): List<String> = lines.map(SpokenCatalog::key).distinct()
+
+    /**
+     * 2.39.0: the lines that tell whether the coach narrates a lesson (audio/Voice.narrateOnly): its first [PROBES] own lines.
+     * One of them recorded for the player means he narrates it, so a line of it he has not recorded is shown, not said; a
+     * voice whose pack lacks the lesson (another subject's) leaves it to the normal voice, as before.
+     */
+    fun probes(l: CourseLesson): List<String> = lesson(l).take(PROBES)
+    fun probes(l: TheoryLesson): List<String> = theory(l).take(PROBES)
+    const val PROBES = 3
 }

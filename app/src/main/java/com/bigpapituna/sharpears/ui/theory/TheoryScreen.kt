@@ -138,6 +138,14 @@ fun TheoryScreen(
     var nav by remember { mutableStateOf(fromTab?.let { Nav.Watch(it, 0, com.bigpapituna.sharpears.engine.ForegroundClock.app.nowMs()) } ?: debugStart(context)) }
     val version = store.version.intValue
 
+    // 2.39.0: a theory lesson open (its scenes, quiz and finish) says only the coach's recorded lines when he narrates it for this
+    // grown-up (audio/Voice.narrateOnly, as LessonScreen); the rest is shown, never said in another voice. A kid, as before.
+    val openLesson = when (val n = nav) { is Nav.Watch -> n.lessonId; is Nav.Quiz -> n.lessonId; is Nav.Done -> n.lessonId; Nav.Path -> null }
+    DisposableEffect(openLesson) {
+        val release = openLesson?.let(::theoryLesson)?.let { (_, l) -> voice.narrateOnly(com.bigpapituna.sharpears.engine.voice.SpokenGroups.probes(l)) }
+        onDispose { release?.invoke() }
+    }
+
     fun open(lessonId: String) { xpAtOpen = progress?.xp ?: 0; nav = Nav.Watch(lessonId, 0, com.bigpapituna.sharpears.engine.ForegroundClock.app.nowMs()) }
     fun toPath() { voice.stop(); if (fromTab != null) onBack() else nav = Nav.Path }
 

@@ -241,28 +241,64 @@ class RhythmTapGame(level: Int, seed: Long = System.nanoTime(), rounds: Int = 10
         val n = r.notes.size
         val hits = r.good + r.ok
         val head = when {
-            r.good == n && r.extraTaps.isEmpty() -> "Spot on: all $n notes within 80 milliseconds."
+            r.good == n && r.extraTaps.isEmpty() -> RhythmWords.spotOn(n)
             r.passed -> "Good: $hits of $n notes on the beat."
             // 2.19.0 (QA B-08): a failed round counts only the notes right on the beat ("Not quite: 6 of 6" read as a pass).
             r.ok > 0 -> "Not quite: ${r.good} of $n notes right on the beat, ${r.ok} close."
             else -> "Not quite: ${r.good} of $n notes on the beat."
         }
         val issue = issue(r)
-        val spokenIssue = issue?.replace(" ms ", " milliseconds ")
         val words = "It was: ${pattern.words()}."
-        return GameLine(listOfNotNull(head, issue, words).joinToString(" "), listOfNotNull(head, spokenIssue).joinToString(" "))
+        // 2.39.0: the voice says a fixed sentence (RhythmWords.spokenLines, no counts or ms past the spot-on line), so the coach
+        // can record it; the screen keeps the numbers.
+        val spokenHead = when {
+            r.good == n && r.extraTaps.isEmpty() -> head
+            r.passed -> RhythmWords.GOOD
+            else -> RhythmWords.NOT_QUITE
+        }
+        return GameLine(listOfNotNull(head, issue?.first, words).joinToString(" "), listOfNotNull(spokenHead, issue?.second).joinToString(" "))
     }
 
-    private fun issue(r: RhythmResult): String? {
-        r.notes.firstOrNull { it.grade == Grade.MISSED }?.let { return "You missed note ${it.index + 1}, the ${pattern.notes[it.index].name}." }
+    /** The round's main slip, as the screen writes it and as the voice says it. */
+    private fun issue(r: RhythmResult): Pair<String, String>? {
+        r.notes.firstOrNull { it.grade == Grade.MISSED }?.let {
+            return "You missed note ${it.index + 1}, the ${pattern.notes[it.index].name}." to RhythmWords.missed(it.index + 1)
+        }
         r.notes.filter { it.grade == Grade.OFF }.maxByOrNull { abs(it.errorMs!!) }?.let {
-            return "Note ${it.index + 1} was ${abs(it.errorMs!!)} ms ${if (it.errorMs > 0) "late" else "early"}."
+            val late = it.errorMs!! > 0
+            return "Note ${it.index + 1} was ${abs(it.errorMs)} ms ${if (late) "late" else "early"}." to RhythmWords.off(it.index + 1, late)
         }
         r.extraTaps.firstOrNull()?.let { t ->
-            return if (pattern.slotAt(t)?.rest == true) "You tapped on a rest." else "You tapped one extra time."
+            val line = if (pattern.slotAt(t)?.rest == true) RhythmWords.ON_A_REST else RhythmWords.EXTRA_TAP
+            return line to line
         }
         val bias = r.bias
-        if (bias != null && abs(bias) >= 40 && r.notes.size >= 3) return "You tend to tap about ${abs(bias)} ms ${if (bias > 0) "late" else "early"}."
+        if (bias != null && abs(bias) >= 40 && r.notes.size >= 3)
+            return "You tend to tap about ${abs(bias)} ms ${if (bias > 0) "late" else "early"}." to RhythmWords.tends(bias > 0)
         return null
+    }
+}
+
+/** 2.39.0: the rhythm game's spoken verdicts, a fixed set (a pattern has 16 notes at most: two bars of eighths in 4/4). */
+object RhythmWords {
+    const val GOOD = "Good."
+    const val NOT_QUITE = "Not quite."
+    const val ON_A_REST = "You tapped on a rest."
+    const val EXTRA_TAP = "You tapped one extra time."
+    const val MAX_NOTES = 16
+    private val NUMBERS = listOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+        "thirteen", "fourteen", "fifteen", "sixteen")
+
+    private fun number(n: Int) = NUMBERS.getOrNull(n - 1) ?: n.toString()
+    fun missed(note: Int) = "You missed note ${number(note)}."
+    fun off(note: Int, late: Boolean) = "Note ${number(note)} came ${if (late) "late" else "early"}."
+    fun tends(late: Boolean) = "You tend to tap a little ${if (late) "late" else "early"}."
+    fun spotOn(n: Int) = "Spot on: all $n notes within 80 milliseconds."
+
+    /** Every sentence the round's verdict can be aloud. */
+    fun spokenLines(): List<String> = buildList {
+        val issues = (1..MAX_NOTES).flatMap { listOf(missed(it), off(it, true), off(it, false)) } + listOf(ON_A_REST, EXTRA_TAP, tends(true), tends(false))
+        for (head in listOf(GOOD, NOT_QUITE)) { add(head); issues.forEach { add("$head $it") } }
+        for (n in 1..MAX_NOTES) { add(spotOn(n)); add("${spotOn(n)} ${tends(true)}"); add("${spotOn(n)} ${tends(false)}") }
     }
 }

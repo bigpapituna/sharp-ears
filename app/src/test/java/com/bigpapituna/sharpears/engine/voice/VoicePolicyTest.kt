@@ -109,6 +109,54 @@ class VoicePolicyTest {
         world.narratedOnly = true; world.kid = true; assertFalse(policy.silent(handoff))
     }
 
+    /**
+     * 2.39.0 (Roy: "it's a generic robot voice that says it, not Liam"): in any lesson the coach narrates, a step's feedback is
+     * his recording (its spoken form is a fixed sentence, so it has a key he can record), and a line he has not recorded is
+     * shown, never said in the pup's, the model's or the phone's voice. Nothing waits on it: the voice never says it speaks.
+     */
+    @Test fun aLessonTheCoachNarratesSaysOnlyHisLinesAndNothingWaitsOnTheRest() {
+        world.narratedOnly = true; world.modelReady = true
+        val late = com.bigpapituna.sharpears.engine.feedbackLine(com.bigpapituna.sharpears.engine.Report(emptyList(), 0, 0,
+            com.bigpapituna.sharpears.engine.Recap(10, 0, 0, 151, 10)), perform = true)
+        assertEquals("A little late: you were behind the beat.", late.spoken)
+        world.narrated[SpokenCatalog.key(late.spoken)] = "coach/male_us/course/late.ogg"
+        record("Lesson complete.")
+        policy.speak(late.spoken)
+        assertEquals(listOf("clip:${late.spoken}"), order)
+        clip.finish()
+        assertFalse(policy.speaking)
+        // Not recorded by him (the pup has it, the model could make it): shown, not said, and never "speaking".
+        val changes = ArrayList<Boolean>()
+        val watched = object : SpeakingPolicy.World by world { override fun changed(speaking: Boolean) { changes += speaking } }
+        val p = SpeakingPolicy(watched, { s -> if (s == Source.NARRATION) clip else system }, { now })
+        assertTrue(p.silent("Lesson complete.")); assertTrue(p.silent("Something nobody recorded."))
+        p.speak("Lesson complete."); p.speak("Something nobody recorded.", interrupt = true); p.speakOverMic("Your turn.")
+        assertFalse(p.speaking); assertFalse(p.holdsMic); assertFalse(p.talkingOrAboutTo)
+        assertTrue("never told it speaks", true !in changes)
+        assertEquals(1, order.size)
+        // A kid hears the pup as before (the coach never narrates for a kid).
+        world.kid = true
+        assertFalse(policy.silent("Lesson complete."))
+        policy.speak("Lesson complete.")
+        assertEquals("clip:Lesson complete.", order.last())
+    }
+
+    /** 2.39.0: the rule's wiring: every lesson and theory lesson hands its own lines (Voice.narrateOnly), not only a dish. */
+    @Test fun everyLessonAndTheoryLessonAsksWhetherTheCoachNarratesIt() {
+        fun src(p: String) = java.io.File("src/main/java/com/bigpapituna/sharpears/$p").readText()
+        val voice = src("audio/Voice.kt")
+        assertTrue("override val narratedOnly get() = coachNarratesHere()" in voice)
+        assertTrue("Extras.narration(com.bigpapituna.sharpears.engine.SpokenCatalog.key(it)) != null" in voice)
+        val lesson = src("ui/LessonScreen.kt")
+        assertTrue("val release = voice.narrateOnly(if (cooking) listOf(com.bigpapituna.sharpears.engine.cooking.COOK_ALONG)" in lesson)
+        assertTrue("else com.bigpapituna.sharpears.engine.voice.SpokenGroups.probes(lesson))" in lesson)
+        assertTrue("voice.narrateOnly(com.bigpapituna.sharpears.engine.voice.SpokenGroups.probes(l))" in src("ui/theory/TheoryScreen.kt"))
+        // A scene whose line is shown, not said, still leaves time to read it before the next.
+        assertTrue("!voice.silent(com.bigpapituna.sharpears.engine.theory.spokenTheory(scene.say))" in src("ui/theory/Explainer.kt"))
+        val probes = SpokenGroups.probes(com.bigpapituna.sharpears.engine.subject.Courses.lessons().first())
+        assertTrue(probes.size in 1..SpokenGroups.PROBES)
+    }
+
     @Test fun anInterruptCutsOffWhatIsSaidAndWhatWaits() {
         policy.speak("One."); policy.speak("Two.")
         policy.speak("Three.", interrupt = true)
